@@ -102,6 +102,7 @@ export const REAL_PROGRAMS = [
       'packages/pob/test/try.e2e.test.ts',
       'packages/pob/test/uniques.e2e.test.ts',
       'packages/pob/test/waystone.e2e.test.ts',
+      'packages/pob/test/weights-squire.e2e.test.ts',
       'packages/pob/test/weights.e2e.test.ts',
       'packages/pob/test/why-moved.e2e.test.ts',
       'packages/pob/test/why-poe1.e2e.test.ts',

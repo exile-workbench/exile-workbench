@@ -42,6 +42,8 @@ export type Weighed =
   | {
       /** The base the lines were put on. */
       readonly base: string;
+      /** The Squire's level, where the slot is his. */
+      readonly hisLevel?: number;
       /** In the order of their trade ids. A `gain` that is not a number = a stat of the score is none with this line. */
       readonly lines: readonly LineGain[];
       /** The trade ids of the lines that grant a skill: an item of the category can have them, and they are not weighed. */

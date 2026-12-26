@@ -2,7 +2,7 @@
 import { loadScaledMs } from '@exile-workbench/config/testing';
 import { describe, expect, it } from 'vitest';
 import type { Outputs } from '../src/engine/protocol.ts';
-import type { Weighed, WeightsRequest } from '../src/engine/weights-request.ts';
+import type { WeightsRequest } from '../src/engine/weights-request.ts';
 import {
   measuredOf,
   sharedEngine,
@@ -12,11 +12,10 @@ import {
   type Ask,
   type Vendor,
 } from './corpus.testkit.ts';
+import { pageOf, pagesOf, refusedOf } from './weights.testkit.ts';
 
 const ENGINE_MS = loadScaledMs(60_000);
 const withShared = sharedEngine();
-
-type Page = Exclude<Weighed, { readonly refused: unknown }>;
 
 const BY = [
   { output: 'CombinedDPS', weight: 1 },
@@ -32,30 +31,7 @@ const asked = (
   ...part,
 });
 
-const weighedOf = async (ask: Ask, request: WeightsRequest): Promise<Weighed> => {
-  const answer = await ask(request);
-  if (!answer.ok) {
-    throw new Error(`${answer.code}: ${answer.message}`);
-  }
-  return answer.value;
-};
-
-const pageOf = async (ask: Ask, request: WeightsRequest): Promise<Page> => {
-  const value = await weighedOf(ask, request);
-  if ('refused' in value) {
-    throw new Error(`${value.refused.code}: ${value.refused.message}`);
-  }
-  return value;
-};
-
-/** Every page of a category, one after the other. */
-const pagesOf = async (ask: Ask, request: WeightsRequest): Promise<readonly Page[]> => {
-  const pages = [await pageOf(ask, request)];
-  for (let last = pages[0]?.last ?? null; last !== null; last = pages.at(-1)?.last ?? null) {
-    pages.push(await pageOf(ask, { ...request, after: last }));
-  }
-  return pages;
-};
+type Page = Awaited<ReturnType<typeof pageOf>>;
 
 const gains = ({ lines }: Page): readonly number[] => lines.map(({ gain }) => gain);
 
@@ -229,10 +205,7 @@ describe('the weights of PoE2', () => {
 
         const said: string[] = [];
         for (const request of refusals) {
-          const value = await weighedOf(ask, request);
-          said.push(
-            'refused' in value ? `${value.refused.code}: ${value.refused.message}` : 'taken',
-          );
+          said.push(await refusedOf(ask, request));
         }
 
         expect(said).toEqual([

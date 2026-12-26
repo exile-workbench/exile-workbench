@@ -125,6 +125,52 @@ describe('the slot table', () => {
     },
   );
 
+  /** The lines of each key of QueryMods.lua by its sections, a rune apart: it is no line of the item. */
+  const rolledIn = (game: Game): ReadonlySet<string> => {
+    const sections = readPob(game, 'Data/QueryMods.lua').split(/\n\t(?=\["\w+"\] = \{)/u);
+    const own = sections.filter((section) => !section.startsWith('["Rune"]'));
+    return new Set(
+      own.flatMap((section) =>
+        Array.from(section.matchAll(/\n\t{3}\["(\w+)"\] = \{/gu), ([, key]) => key ?? ''),
+      ),
+    );
+  };
+
+  it('has rolled lines in QueryMods.lua for every row of PoE1, and for all but the shields of PoE2', () => {
+    const without = GAMES.map(({ game }) => {
+      const rolled = rolledIn(game);
+      return Object.entries(tableOf(game).rows)
+        .filter(([, { queryModsKey }]) => !rolled.has(queryModsKey))
+        .map(([name]) => name);
+    });
+
+    expect(without).toEqual([[], ['Tower Shield', 'Targe', 'Crest Shield', 'Buckler']]);
+  });
+
+  // PoB gives a category the lines its bases can roll when it finds them by this name: where it does not, weights.lua makes them (`MISSED`).
+  it('names the rows whose bases PoB 2 does not find for its file as weights.lua does', () => {
+    const generator = readPob('poe2', 'Classes/TradeQueryGenerator.lua');
+    const names = new Map(
+      Array.from(generator.matchAll(/\n\t\["(\w+)"\] = \{ ("[^}]*") ?\}/gu), ([, key, list]) => [
+        key ?? '',
+        Array.from((list ?? '').matchAll(/"([^"]+)"/gu), ([, name]) => name ?? ''),
+      ]),
+    );
+    const bases = new Set(basesOf('poe2').map(({ type }) => type));
+    const missed = Object.values(slotsPoe2().rows)
+      .map(({ queryModsKey }) => queryModsKey)
+      .filter((key) => !(names.get(key) ?? []).some((name) => bases.has(name)));
+
+    const weights = Buffer.from(
+      bundleReader(new URL('../../engine/lua/', import.meta.url))('weights.lua'),
+    ).toString('utf8');
+    const made = /local MISSED = \{([^}]*)\}/u.exec(weights)?.[1] ?? '';
+    expect(missed.toSorted()).toEqual(
+      Array.from(made.matchAll(/(\w+) = "/gu), ([, key]) => key ?? '').toSorted(),
+    );
+    expect(missed).toContain('Quarterstaff');
+  });
+
   // Since EE2 66029a3d the site has no armour.shield: PoB's tags name the kind of a shield, a tower shield has none. PoB has a type for each since 4e6c7b154.
   const SHIELD_CATEGORY_OF_TAG = [
     ['buckler', 'armour.buckler'],

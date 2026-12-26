@@ -2,6 +2,7 @@
 -- The one file that may call PoB's quick calculator: its numbers make a trade query, never a row and never an answer.
 local encode = require("ew.encode")
 local changes = require("ew.changes")
+local squire = require("ew.squire")
 local requests = require("ew.serve").requests
 
 local PAGE = 20
@@ -46,16 +47,72 @@ local function sortedKeys(of)
 	return keys
 end
 
+-- PoB 2 looks the tags of these up under a name its list of bases does not have, "Tower Shield" for "Tower Shield: Armour" and
+-- "Staff: Warstaff" for "Quarterstaff" (TradeQueryGenerator.lua, tradeCategoryNames). So its file has their runes and what an essence
+-- gives, and none of the lines they roll. Those are made here by PoB's own step.
+local MISSED = {
+	TowerShield = "Tower Shield", Targe = "Targe", CrestShield = "Crest Shield", Buckler = "Buckler", Quarterstaff = "Quarterstaff",
+}
+-- The lists PoB makes the lines of a worn item of (BuildModData).
+local ROLLED = { "Item", "Desecrated", "Bloodmarked", "Corruption" }
+local missedMods = { }
+
+-- The first tag of the line that the base has decides. "default" is on every base, and PoB leaves it out.
+local function canHave(tags, mod)
+	for i, tag in ipairs(mod.weightKey) do
+		if tag ~= "default" and tags[tag] then
+			return mod.weightVal[i] > 0
+		end
+	end
+	return false
+end
+
+local function rolledOn(type)
+	local found = { }
+	for _, base in pairs(data.itemBases) do
+		if base.type == type and not base.hidden then
+			for _, name in ipairs(ROLLED) do
+				for key, mod in pairs(data.itemMods[name]) do
+					if canHave(base.tags, mod) then
+						found[name .. key] = mod
+					end
+				end
+			end
+		end
+	end
+	return found
+end
+
+-- In lists of their own: the lines of the other slots do not hang on whether one of these was asked for before.
+local function missedOf(category)
+	if not missedMods[category] then
+		local whole, own = queryMods(), { }
+		for _, name in ipairs({ "Explicit", "Corrupted" }) do
+			own[name] = { }
+			for key, entry in pairs(whole[name]) do
+				own[name][key] = { tradeMod = entry.tradeMod, specialCaseData = { } }
+			end
+		end
+		generator.modData = own
+		generator:GenerateModData(rolledOn(MISSED[category]), nil, { [category] = true })
+		generator.modData = whole
+		missedMods[category] = own
+	end
+	return missedMods[category]
+end
+
 -- The lines of a category, each trade id once, in the order of the ids.
 local function linesOf(category)
-	local mods, seen, list = queryMods(), { }, { }
-	for _, section in ipairs(sectionNames(mods)) do
-		for _, key in ipairs(sortedKeys(mods[section])) do
-			local entry = mods[section][key]
-			local id = entry.tradeMod.id
-			if entry[category] and not seen[id] then
-				seen[id] = true
-				list[#list + 1] = entry
+	local seen, list = { }, { }
+	for _, mods in ipairs({ queryMods(), MISSED[category] and missedOf(category) }) do
+		for _, section in ipairs(sectionNames(mods)) do
+			for _, key in ipairs(sortedKeys(mods[section])) do
+				local entry = mods[section][key]
+				local id = entry.tradeMod.id
+				if entry[category] and not seen[id] then
+					seen[id] = true
+					list[#list + 1] = entry
+				end
 			end
 		end
 	end
@@ -117,6 +174,11 @@ local function needScale(modDB, base)
 	return calcLib.mod(modDB, nil, unpack(names))
 end
 
+-- What he asks for is no more than his level until `squire.cannotWear` counts his attributes.
+local function canSquireWear(item, level)
+	return (item.requirements.level or 0) <= level and not (squire.cannotWear and squire.cannotWear(item))
+end
+
 local function canWear(item)
 	local modDB, output, needs = build.calcsTab.mainEnv.modDB, build.calcsTab.mainOutput, item.requirements
 	if (needs.level or 0) > build.characterLevel then
@@ -137,8 +199,15 @@ local function canWear(item)
 	return true
 end
 
--- of the bases the character can wear the one with the highest level requirement, a tie by name.
-local function bestBase(on, slot)
+local function fitsWearer(item, slot, hisLevel)
+	if hisLevel then
+		return slot.accepts(item) and canSquireWear(item, hisLevel)
+	end
+	return build.itemsTab:IsItemValidForSlot(item, slot.slotName) and canWear(item)
+end
+
+-- of the bases the wearer can wear the one with the highest level requirement, a tie by name.
+local function bestBase(on, slot, hisLevel)
 	local found = { }
 	for key, base in pairs(data.itemBases) do
 		if not base.hidden and isOfTypes(base, on) then
@@ -155,7 +224,7 @@ local function bestBase(on, slot)
 	end)
 	for _, one in ipairs(found) do
 		local item = blankItem(one.name, one.base)
-		if build.itemsTab:IsItemValidForSlot(item, slot.slotName) and canWear(item) then
+		if fitsWearer(item, slot, hisLevel) then
 			return item
 		end
 	end
@@ -163,12 +232,19 @@ local function bestBase(on, slot)
 	changes.refuse("does-not-fit", "PoB has no base of " .. types .. " that fits " .. slot.slotName .. " and can be worn today")
 end
 
+local function minionValue(output, name)
+	return output and output.Minion and output.Minion[name]
+end
+
+-- `output` holds the pass of the build in `own` and the Squire's in `his`, each when a stat asks for it.
 local function valueIn(output, name)
-	local minion = name:match("^Minion%.(.+)$")
-	if minion then
-		return output.Minion and output.Minion[minion]
+	local his, minion = name:match("^Squire%.(.+)$"), name:match("^Minion%.(.+)$")
+	if his then
+		return minionValue(output.his, his)
+	elseif minion then
+		return minionValue(output.own, minion)
 	end
-	return output[name]
+	return output.own[name]
 end
 
 local function isFinite(value)
@@ -213,7 +289,7 @@ end
 local function weighed(entry, at)
 	local text, output
 	local understood = true
-	local function measure(override)
+	local function measure()
 		local told = { }
 		for i, modLine in ipairs(at.item.explicitModLines) do
 			told[i] = modLine.line
@@ -221,7 +297,7 @@ local function weighed(entry, at)
 		end
 		text = table.concat(told, "\n")
 		if #at.item.grantedSkills == at.granted then
-			output = at.calculate(override)
+			output = at.calculate()
 		end
 		return at.base
 	end
@@ -251,20 +327,109 @@ local function weighed(entry, at)
 	}
 end
 
-local function placeOf(request)
-	local slot = build.itemsTab.slots[request.slot] or changes.refuse("unknown-slot", "the build has no slot " .. request.slot)
+local function isSameSkill(a, b)
+	return a.activeEffect.srcInstance == b.activeEffect.srcInstance and a.activeEffect.grantedEffect == b.activeEffect.grantedEffect
+end
+
+-- Runs `act(...)` with `skill` as the build's main one. An item can take a granted group away: the groups are held by themselves, not by their places.
+local function asMain(skill, act, ...)
+	local groups, group = build.skillsTab.socketGroupList, skill.socketGroup
+	local main, chosen = groups[build.mainSocketGroup], group.mainActiveSkill
+	build.mainSocketGroup = isValueInArray(groups, group)
+	for i, one in ipairs(group.displaySkillList) do
+		if isSameSkill(one, skill) then
+			group.mainActiveSkill = i
+		end
+	end
+	local first, second = act(...)
+	group.mainActiveSkill = chosen
+	build.mainSocketGroup = isValueInArray(groups, main) or 1
+	return first, second
+end
+
+-- Whether a stat of `by` is a number of the Squire, or one of the build's own.
+local function reads(by, isHis)
+	for _, stat in ipairs(by) do
+		if (stat.output:find("^Squire%.") ~= nil) == isHis then
+			return true
+		end
+	end
+	return false
+end
+
+-- PoB counts a minion only while its skill is the main one, so a number of the Squire takes a pass of his own unless he is that
+-- already. Only the passes run that a stat of `by` reads. Gives the numbers of the build, and the function for those with an item.
+local function calculatorFor(by, actor)
+	local summons = actor and actor.parent.mainSkill
+	local isMain = summons and isSameSkill(summons, build.calcsTab.mainEnv.player.mainSkill)
+	local own = reads(by, false)
 	local quick, base = build.calcsTab:GetMiscCalculator()
-	local ruler = rulerOf(request.by, base)
-	local item = request.on.base and blankOf(request.on.base, slot) or bestBase(request.on, slot)
-	local at = { slot = slot, category = request.category, baseName = item.baseName, item = item, base = base, ruler = ruler }
-	at.calculate = function(override)
-		-- The key of PoB's cache does not see the item.
+	if isMain or not summons or not reads(by, true) then
+		return { own = base, his = summons and base }, function(override)
+			-- The key of PoB's cache does not see the item.
+			wipeGlobalCache()
+			local output = quick(override)
+			return { own = output, his = summons and output }
+		end
+	end
+	wipeGlobalCache()
+	local hisQuick, hisBase = asMain(summons, build.calcsTab.calcs.getMiscCalculator, build)
+	return { own = base, his = hisBase }, function(override)
+		local output = { }
+		if own then
+			wipeGlobalCache()
+			output.own = quick(override)
+		end
 		wipeGlobalCache()
-		return quick(override)
+		output.his = asMain(summons, hisQuick, override)
+		return output
+	end
+end
+
+-- What puts the item into the slot for a calculation. The next request puts the build back.
+-- PoB 2 takes the off hand away beside a replaced main hand of a type it has no weapon data for, a sceptre: such a one is held
+-- in the slot itself. It replaces an item of a minion's set by the slot without its owner, and there a two-handed weapon takes
+-- the other hand, as PoB's window has it (ItemsTab.lua).
+local function overrideOf(slot, item, isHis)
+	if not isHis and slot.slotName:find("^Weapon 1") and not data.weaponTypeInfo[item.base.type] then
+		local blankId = -1
+		build.itemsTab.items[blankId], slot.selItemId = item, blankId
+		return nil
+	elseif not isHis then
+		return { repSlotName = slot.slotName, repItem = item }
+	end
+	local name = slot.slotName:sub(#squire.PREFIX + 1)
+	local override = { id = squire.itemSet().id, [name] = item }
+	if name == "Weapon 1" and item.base.tags.twohand then
+		override["Weapon 2"] = false
+	end
+	return { minionItems = override }
+end
+
+local function placeOf(request)
+	local slot = squire.slotOf(request.slot) or changes.refuse("unknown-slot", "the build has no slot " .. request.slot)
+	local isHis = not build.itemsTab.slots[request.slot]
+	local actor = (isHis or reads(request.by, true)) and squire.actor() or nil
+	if isHis and not actor then
+		changes.refuse("bad-arguments", "the build gives the Squire no gear of his own, so nothing of his can be weighed: put an item on him first")
+	end
+	local base, calculate = calculatorFor(request.by, actor)
+	local ruler = rulerOf(request.by, base)
+	local hisLevel = isHis and actor.level or nil
+	local item = request.on.base and blankOf(request.on.base, slot) or bestBase(request.on, slot, hisLevel)
+	local override = overrideOf(slot, item, isHis)
+	local at = { slot = slot, category = request.category, baseName = item.baseName, item = item, base = base, ruler = ruler, hisLevel = hisLevel }
+	-- PoB changes the one blank item in place, line by line.
+	at.calculate = function()
+		return calculate(override)
 	end
 	at.granted = #item.grantedSkills
-	at.blank = scoreOf(ruler, at.calculate({ repSlotName = slot.slotName, repItem = at.item }))
+	at.blank = scoreOf(ruler, at.calculate())
 	return at
+end
+
+local function pageOf(at, last, lines, skipped)
+	return { base = at.baseName, hisLevel = at.hisLevel, lines = encode.list(lines), skipped = encode.list(skipped), last = last }
 end
 
 local function page(request)
@@ -278,11 +443,11 @@ local function page(request)
 				skipped[#skipped + 1] = entry.tradeMod.id
 			end
 			if #lines == PAGE and i < #entries then
-				return { base = at.baseName, lines = encode.list(lines), skipped = encode.list(skipped), last = entry.tradeMod.id }
+				return pageOf(at, entry.tradeMod.id, lines, skipped)
 			end
 		end
 	end
-	return { base = at.baseName, lines = encode.list(lines), skipped = encode.list(skipped), last = encode.null }
+	return pageOf(at, encode.null, lines, skipped)
 end
 
 function requests.weights(request)
