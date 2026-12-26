@@ -57,4 +57,20 @@ describe('all skills on one weapon set', () => {
     },
     GAME_MS,
   );
+
+  it(
+    'leaves a skill its weapon grants on the set of that weapon, and says so',
+    async () => {
+      await shared.withPob(async (pob) => {
+        const id = await pob.made('load', { xml: fileOf('p2-flameblast') });
+
+        const { text } = await pob.answered('try', { build_id: id, changes: [ALL] });
+
+        expect(text).toContain(
+          'not on weapon set 2: Unleash (Weapon 1 grants it, so it runs on the set of that slot)',
+        );
+      });
+    },
+    GAME_MS,
+  );
 });

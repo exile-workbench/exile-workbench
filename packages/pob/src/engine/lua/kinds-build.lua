@@ -140,7 +140,8 @@ local function moveAll(sets)
 	for _, group in ipairs(tab.socketGroupList) do
 		local names = namesOf(group)
 		if names and tab:IsSocketGroupWeaponSetLocked(group) then
-			if not standsOn(group, sets) then
+			-- PoB makes the bare attack of each weapon itself: nobody chose it.
+			if group.source ~= "Default Attack" and not standsOn(group, sets) then
 				made.stays[#made.stays + 1] = names .. " (" .. group.slot .. " grants it, so it runs on the set of that slot)"
 			end
 		elseif names then
