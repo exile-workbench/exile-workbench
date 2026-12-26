@@ -1,0 +1,8 @@
+{
+  "name": "fixture-plugin",
+  "identities": [
+    { "id": "a-1", "account": "x#1", "exit": "proxied" },
+    { "id": "a-2", "account": "y#2", "exit": "proxied" }
+  ],
+  "policy": "allow"
+}

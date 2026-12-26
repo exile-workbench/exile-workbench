@@ -1,0 +1,24 @@
+Item Class: Belts
+Rarity: Rare
+Storm Trap
+Utility Belt
+--------
+Requires: Level 55
+--------
+Item Level: 66
+--------
+{ Implicit Modifier }
+20% of Flask Recovery applied Instantly
+{ Implicit Modifier — Charm }
+Has 1(1-3) Charm Slot
+--------
+{ Prefix Modifier "Ribbed" (Tier: 8) — Armour }
++58(52-68) to Armour
+{ Prefix Modifier "Inspiring" (Tier: 1) — Mana }
+39(35-40)% increased Flask Mana Recovery rate
+{ Suffix Modifier "of the Tempest" (Tier: 4) — Elemental, Lightning, Resistance }
++29(26-30)% to Lightning Resistance
+{ Suffix Modifier "of Frugality" (Tier: 5) — Charm }
+11(13-11)% reduced Charm Charges used
+--------
+Note: ~b/o 40 exalted

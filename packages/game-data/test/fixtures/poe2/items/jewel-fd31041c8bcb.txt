@@ -1,0 +1,13 @@
+Item Class: Jewels
+Rarity: Rare
+Ghoul Sliver
+Emerald
+--------
+Item Level: 81
+--------
+{ Suffix Modifier "of Sequencing" (Tier: 1) }
+4(2-4)% increased Attack Speed with Quarterstaves
+{ Prefix Modifier "Engaging" (Tier: 1) }
+13(10-20)% increased Melee Damage if you've dealt a Projectile Attack Hit in the past eight seconds
+{ Suffix Modifier "of Glaciers" (Tier: 1) }
+15(10-20)% increased Freeze Buildup with Quarterstaves

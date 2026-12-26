@@ -1,0 +1,17 @@
+{
+  "extends": "../../packages/config/tsconfig/vue.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "allowJs": true,
+    "checkJs": true
+  },
+  "include": [
+    "src/**/*.ts",
+    "src/**/*.vue",
+    "build/**/*.ts",
+    "build/**/*.mjs",
+    "test/**/*.ts",
+    "../../packages/price-panel/src/raw-css.d.ts"
+  ]
+}

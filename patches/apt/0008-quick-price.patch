@@ -1,0 +1,133 @@
+apt/0008-quick-price: the quick price widget's registration and its host (registerPoe1 over APT's Host) in widget-registry.ts,
+the price-check widget's two members suggestQuickKey (CapsLock) and suggestAutoCopy (on) as defaults and as the stored
+config's every-load upgrade with no configVersion bump, the quick key's hotkey row and its copy-item action to the quick
+widget with focusOverlay, and the auto-copy checkbox (S24 R6; the PoE2 twin ee2/0003).
+The screen price key's action and its hotkey row stand beside the quick key's (S39 R1).
+
+diff --git a/renderer/src/web/Config.ts b/renderer/src/web/Config.ts
+index c0f2292..8405451 100644
+--- a/renderer/src/web/Config.ts
++++ b/renderer/src/web/Config.ts
+@@ -7,6 +7,7 @@ import type { StashSearchWidget } from './stash-search/widget'
+ import type { ItemCheckWidget } from './item-check/widget'
+ import type { ItemSearchWidget } from './item-search/widget'
+ import { registry as widgetRegistry } from './overlay/widget-registry.js'
++import { poe1Quick } from '@ew/poe1-adapter/quick-config'
+ 
+ const _config = shallowRef<Config | null>(null)
+ let _lastSavedConfig: Config | null = null
+@@ -396,6 +397,8 @@ function upgradeConfig (_config: Config): Config {
+   if (priceCheck.merchantOnly === undefined) {
+     priceCheck.merchantOnly = true
+   }
++  // EW: the quick price's settings and widget, on every load; APT owns configVersion (S24 R6).
++  poe1Quick.upgrade(config as unknown as { widgets: Record<string, unknown>[] })
+   if (priceCheck.defaultCurrency === undefined) {
+     priceCheck.defaultCurrency = null
+   }
+@@ -458,6 +461,12 @@ function getConfigForHost (): HostConfig {
+       action: { type: 'copy-item', target: 'price-check', focusOverlay: true }
+     })
+   }
++  // EW: the quick price key (CapsLock by default, S24 R6), its item to the quick widget with the overlay focused.
++  const quick = poe1Quick.action(priceCheck)
++  if (quick) actions.push(quick)
++  // EW: the screen price key (Alt + G by default, S39 R1), main's screen read in place of a copy.
++  const screenPrice = poe1Quick.screenAction(priceCheck)
++  if (screenPrice) actions.push(screenPrice)
+   actions.push({
+     shortcut: config.overlayKey,
+     action: { type: 'toggle-overlay' },
+diff --git a/renderer/src/web/overlay/widget-registry.ts b/renderer/src/web/overlay/widget-registry.ts
+index 200ea1c..8037e27 100644
+--- a/renderer/src/web/overlay/widget-registry.ts
++++ b/renderer/src/web/overlay/widget-registry.ts
+@@ -9,6 +9,12 @@ import WidgetImageStrip from './WidgetImageStrip.vue'
+ import WidgetDelveGrid from './WidgetDelveGrid.vue'
+ import WidgetItemSearch from '../item-search/WidgetItemSearch.vue'
+ import WidgetSettings from '../settings/SettingsWindow.vue'
++import Widget from './Widget.vue'
++import { Host } from '@/web/background/IPC'
++import { AppConfig } from '@/web/Config'
++import Poe1QuickWidget from '@ew/poe1-adapter/Poe1QuickWidget.vue'
++import { poe1Quick } from '@ew/poe1-adapter/quick-config'
++import { registerPoe1 } from '@ew/poe1-adapter/register'
+ 
+ type WidgetComponent = Component & { widget: WidgetSpec }
+ 
+@@ -31,3 +37,6 @@ registry.widgets.push(PriceCheckWindow as unknown as WidgetComponent)
+ registry.widgets.push(WidgetItemCheck as unknown as WidgetComponent)
+ registry.widgets.push(WidgetImageStrip as unknown as WidgetComponent)
+ registry.widgets.push(WidgetDelveGrid as unknown as WidgetComponent)
++// EW: the quick price widget (S24 R6) and the host it shares with the price window's panel (R11), registered at load.
++const ewHost = registerPoe1({ ipc: Host, priceCheck: () => AppConfig('price-check'), frame: Widget })
++registry.widgets.push(poe1Quick.widget(Poe1QuickWidget, ewHost) as unknown as WidgetComponent)
+diff --git a/renderer/src/web/price-check/PriceCheckWindow.vue b/renderer/src/web/price-check/PriceCheckWindow.vue
+index f49d2a9..1761fc7 100644
+--- a/renderer/src/web/price-check/PriceCheckWindow.vue
++++ b/renderer/src/web/price-check/PriceCheckWindow.vue
+@@ -86,6 +86,7 @@ import CheckPositionCircle from './CheckPositionCircle.vue'
+ import AppTitleBar from '@/web/ui/AppTitlebar.vue'
+ import ItemQuickPrice from '@/web/ui/ItemQuickPrice.vue'
+ import { PriceCheckWidget, WidgetManager, WidgetSpec } from '../overlay/interfaces'
++import { poe1Quick } from '@ew/poe1-adapter/quick-config'
+ 
+ type ParseError = { name: string; message: string; rawText: ParsedItem['rawText'] }
+ 
+@@ -116,6 +117,7 @@ export default defineComponent({
+         showCursor: true,
+         requestPricePrediction: false,
+         merchantOnly: true,
++        ...poe1Quick.defaults, // EW: the quick price's settings (S24 R6)
+         defaultCurrency: null
+       }
+     }
+diff --git a/renderer/src/web/price-check/settings-price-check.vue b/renderer/src/web/price-check/settings-price-check.vue
+index a8b764d..c86aeec 100644
+--- a/renderer/src/web/price-check/settings-price-check.vue
++++ b/renderer/src/web/price-check/settings-price-check.vue
+@@ -56,6 +56,9 @@
+       v-model="requestPricePrediction">{{ t(':show_prediction') }} <span class="bg-gray-700 px-1 rounded">www.poeprices.info</span></ui-checkbox>
+     <ui-checkbox class="mb-4"
+       v-model="showCursor">{{ t(':cursor_pos') }}</ui-checkbox>
++    <!-- EW: auto-copy of the quick price (S24 R6); English only, no i18n key. -->
++    <ui-checkbox class="mb-4"
++      v-model="suggestAutoCopy">Copy the suggested price to the clipboard</ui-checkbox>
+     <div class="border-2 rounded border-gray-700 mb-4">
+       <div class="bg-gray-700 p-2">{{ t(':default_settings') }}</div>
+       <online-filter-core class="p-2"
+@@ -131,6 +134,7 @@ export default defineComponent({
+       showSeller: configModelValue(() => configWidget.value, 'showSeller'),
+       activateStockFilter: configModelValue(() => configWidget.value, 'activateStockFilter'),
+       showCursor: configModelValue(() => configWidget.value, 'showCursor'),
++      suggestAutoCopy: configModelValue(() => configWidget.value as PriceCheckWidget & { suggestAutoCopy: boolean }, 'suggestAutoCopy'),
+       builtinBrowser: configModelValue(() => configWidget.value, 'builtinBrowser'),
+       requestPricePrediction: configModelValue(() => configWidget.value, 'requestPricePrediction'),
+       collapseListings: configModelValue(() => configWidget.value, 'collapseListings'),
+diff --git a/renderer/src/web/settings/hotkeys.vue b/renderer/src/web/settings/hotkeys.vue
+index d623016..1d30c85 100644
+--- a/renderer/src/web/settings/hotkeys.vue
++++ b/renderer/src/web/settings/hotkeys.vue
+@@ -28,6 +28,7 @@ import { useI18n } from 'vue-i18n'
+ import { configProp, configModelValue, _configModelValue, findWidget } from './utils'
+ import { PriceCheckWidget, DelveGridWidget } from '@/web/overlay/interfaces'
+ import { ItemCheckWidget } from '../item-check/widget.js'
++import { poe1Quick } from '@ew/poe1-adapter/quick-config'
+ 
+ import UiRadio from '@/web/ui/UiRadio.vue'
+ import HotkeysGeneric, { HotkeySchema } from '../settings/HotkeysGeneric.vue'
+@@ -49,6 +50,14 @@ const hotkeys = computed<HotkeySchema[]>(() => {
+     }, {
+       translationKey: 'price_check.hotkey_locked',
+       config: _configModelValue(priceCheckWidget, 'hotkeyLocked')
++    }, {
++      // EW: the quick price key (S24 R6); the label is the text, English only.
++      translationKey: 'Quick price',
++      config: _configModelValue(priceCheckWidget as PriceCheckWidget & { suggestQuickKey: string | null }, 'suggestQuickKey')
++    }, {
++      // EW: the screen price key (S39 R1); its label says so when the key is another action's.
++      translationKey: poe1Quick.screenLabel(props.config, priceCheckWidget),
++      config: _configModelValue(priceCheckWidget as PriceCheckWidget & { screenPriceKey: string | null }, 'screenPriceKey')
+     }]
+   }, {
+     translationKey: 'settings.overlay',

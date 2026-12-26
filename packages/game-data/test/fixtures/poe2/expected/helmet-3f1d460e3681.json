@@ -1,0 +1,486 @@
+{
+  "oracle": "poe2/renderer/src: parseClipboard -> createPresets (the active preset) -> createTradeRequest over the suggester rung 0 (cloneStats + unimpose); pseudo rules on (#513); the live trade-data lookups stubbed to no-ops",
+  "item": "helmet-3f1d460e3681.txt",
+  "opts": {
+    "league": "Standard",
+    "currency": null,
+    "listingType": "securable",
+    "collapseListings": "api",
+    "activateStockFilter": false,
+    "searchStatRange": 10,
+    "useEn": true,
+    "defaultAllSelected": false
+  },
+  "active": "filters.preset_pseudo",
+  "parsed": {
+    "rarity": "Rare",
+    "category": "Helmet",
+    "name": "Jade Tiara",
+    "refName": "Jade Tiara",
+    "itemLevel": 53,
+    "quality": null,
+    "isUnidentified": false,
+    "isCorrupted": false,
+    "isMirrored": false,
+    "isFractured": false,
+    "isSanctified": false,
+    "requires": {
+      "level": 50,
+      "str": 0,
+      "dex": 0,
+      "int": 71
+    },
+    "note": null,
+    "unknownModifiers": [],
+    "newMods": [
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Fearless",
+          "tier": 4,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% increased Energy Shield",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_4015621042"
+                ],
+                "fractured": [
+                  "fractured.stat_4015621042"
+                ],
+                "enchant": [
+                  "enchant.stat_4015621042"
+                ],
+                "desecrated": [
+                  "desecrated.stat_4015621042"
+                ],
+                "crafted": [
+                  "crafted.stat_4015621042"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% increased Energy Shield"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 63,
+              "min": 56,
+              "max": 67
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Hale",
+          "tier": 10,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "# to maximum Life",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_3299347043"
+                ],
+                "implicit": [
+                  "implicit.stat_3299347043"
+                ],
+                "fractured": [
+                  "fractured.stat_3299347043"
+                ],
+                "enchant": [
+                  "enchant.stat_3299347043"
+                ],
+                "rune": [
+                  "rune.stat_3299347043"
+                ],
+                "desecrated": [
+                  "desecrated.stat_3299347043"
+                ],
+                "crafted": [
+                  "crafted.stat_3299347043"
+                ]
+              }
+            },
+            "translation": {
+              "string": "# to maximum Life"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 11,
+              "min": 10,
+              "max": 19
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Hoarder's",
+          "tier": 1,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% increased Rarity of Items found",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_3917489142"
+                ],
+                "implicit": [
+                  "implicit.stat_3917489142"
+                ],
+                "fractured": [
+                  "fractured.stat_3917489142"
+                ],
+                "enchant": [
+                  "enchant.stat_3917489142"
+                ],
+                "rune": [
+                  "rune.stat_3917489142"
+                ],
+                "desecrated": [
+                  "desecrated.stat_3917489142"
+                ],
+                "crafted": [
+                  "crafted.stat_3917489142"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% increased Rarity of Items found"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 19,
+              "min": 16,
+              "max": 19
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Student",
+          "tier": 8,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "# to Intelligence",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_328541901"
+                ],
+                "implicit": [
+                  "implicit.stat_328541901"
+                ],
+                "fractured": [
+                  "fractured.stat_328541901"
+                ],
+                "enchant": [
+                  "enchant.stat_328541901"
+                ],
+                "rune": [
+                  "rune.stat_328541901"
+                ],
+                "desecrated": [
+                  "desecrated.stat_328541901"
+                ],
+                "crafted": [
+                  "crafted.stat_328541901"
+                ]
+              }
+            },
+            "translation": {
+              "string": "# to Intelligence"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 11,
+              "min": 9,
+              "max": 12
+            }
+          }
+        ]
+      }
+    ],
+    "statsByType": [
+      {
+        "ref": "#% increased Energy Shield",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 63,
+            "min": 56,
+            "max": 67
+          }
+        ]
+      },
+      {
+        "ref": "# to maximum Life",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 11,
+            "min": 10,
+            "max": 19
+          }
+        ]
+      },
+      {
+        "ref": "#% increased Rarity of Items found",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 19,
+            "min": 16,
+            "max": 19
+          }
+        ]
+      },
+      {
+        "ref": "# to Intelligence",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 11,
+            "min": 9,
+            "max": 12
+          }
+        ]
+      }
+    ]
+  },
+  "filters": {
+    "searchExact": {
+      "baseType": "Jade Tiara",
+      "baseTypeTrade": "Jade Tiara"
+    },
+    "trade": {
+      "offline": false,
+      "onlineInLeague": false,
+      "listingType": "securable",
+      "listed": null,
+      "league": "Standard",
+      "collapseListings": "api"
+    },
+    "searchRelaxed": {
+      "category": "Helmet",
+      "disabled": false
+    },
+    "augmentSockets": {
+      "value": 1,
+      "disabled": true
+    },
+    "itemEditorSelection": {
+      "disabled": true,
+      "editing": false,
+      "value": "None"
+    },
+    "requires": {
+      "level": {
+        "value": 50,
+        "disabled": true
+      }
+    },
+    "corrupted": {
+      "value": false,
+      "twice": false,
+      "exact": false
+    },
+    "rarity": {
+      "value": "nonunique",
+      "disabled": false
+    },
+    "itemLevel": {
+      "value": 53,
+      "disabled": true
+    },
+    "tempAugmentStorage": []
+  },
+  "stats": [
+    {
+      "tradeId": [
+        "item.energy_shield"
+      ],
+      "statRef": "Energy Shield: #",
+      "text": "Energy Shield: #",
+      "tag": "property",
+      "disabled": false,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Fearless",
+          "tier": 4,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 142,
+        "min": 136,
+        "default": {
+          "min": 136,
+          "max": 147
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.636363636363635
+      }
+    },
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_intelligence"
+      ],
+      "statRef": "+# total to Intelligence",
+      "text": "+# total to Intelligence ",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Student",
+          "tier": 8,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 11,
+        "min": 9,
+        "default": {
+          "min": 9,
+          "max": 12
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.6666666666666666
+      }
+    },
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_life"
+      ],
+      "statRef": "+# total maximum Life",
+      "text": "+# total maximum Life ",
+      "tag": "pseudo",
+      "disabled": false,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Hale",
+          "tier": 10,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 11,
+        "min": 10,
+        "default": {
+          "min": 10,
+          "max": 13
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.1111111111111111
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_3917489142"
+      ],
+      "statRef": "#% increased Rarity of Items found",
+      "text": "#% increased Rarity of Items found",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Hoarder's",
+          "tier": 1,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 19,
+        "min": 17,
+        "default": {
+          "min": 17,
+          "max": 19
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 1
+      }
+    },
+    {
+      "tradeId": [
+        "item.has_empty_modifier"
+      ],
+      "statRef": "# Empty Modifier",
+      "text": "# Empty Modifier",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": "filters.hide_empty_mod",
+      "option": {
+        "value": 2
+      },
+      "oils": null,
+      "sources": [],
+      "roll": {
+        "value": 2,
+        "min": 2,
+        "default": {
+          "min": 2,
+          "max": 2
+        },
+        "dp": false,
+        "isNegated": false
+      }
+    }
+  ],
+  "rung0": {
+    "stats": [
+      "item.energy_shield",
+      "pseudo.pseudo_total_intelligence",
+      "pseudo.pseudo_total_life",
+      "explicit.stat_3917489142"
+    ],
+    "body": "{\"query\":{\"status\":{\"option\":\"securable\"},\"stats\":[{\"type\":\"and\",\"filters\":[{\"id\":\"pseudo.pseudo_total_intelligence\",\"value\":{\"min\":9},\"disabled\":false},{\"id\":\"pseudo.pseudo_total_life\",\"value\":{\"min\":10},\"disabled\":false},{\"id\":\"explicit.stat_3917489142\",\"value\":{\"min\":17},\"disabled\":false}]}],\"filters\":{\"trade_filters\":{\"filters\":{\"collapse\":{\"option\":\"true\"}}},\"type_filters\":{\"filters\":{\"category\":{\"option\":\"armour.helmet\"},\"rarity\":{\"option\":\"nonunique\"}}},\"misc_filters\":{\"filters\":{\"identified\":{\"option\":\"true\"},\"corrupted\":{\"option\":\"false\"},\"mirrored\":{\"option\":\"false\"},\"sanctified\":{\"option\":\"false\"}}},\"equipment_filters\":{\"filters\":{\"es\":{\"min\":136}}}}},\"sort\":{\"price\":\"asc\"}}",
+    "bodyError": null
+  }
+}

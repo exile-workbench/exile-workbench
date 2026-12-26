@@ -1,0 +1,643 @@
+{
+  "oracle": "poe2/renderer/src: parseClipboard -> createPresets (the active preset) -> createTradeRequest over the suggester rung 0 (cloneStats + unimpose); pseudo rules on (#513); the live trade-data lookups stubbed to no-ops",
+  "item": "amulet-3c621b2ac5b0.txt",
+  "opts": {
+    "league": "Standard",
+    "currency": null,
+    "listingType": "securable",
+    "collapseListings": "api",
+    "activateStockFilter": false,
+    "searchStatRange": 10,
+    "useEn": true,
+    "defaultAllSelected": false
+  },
+  "active": "filters.preset_pseudo",
+  "parsed": {
+    "rarity": "Rare",
+    "category": "Amulet",
+    "name": "Gold Amulet",
+    "refName": "Gold Amulet",
+    "itemLevel": 82,
+    "quality": null,
+    "isUnidentified": false,
+    "isCorrupted": false,
+    "isMirrored": false,
+    "isFractured": false,
+    "isSanctified": false,
+    "requires": {
+      "level": 52,
+      "str": 0,
+      "dex": 0,
+      "int": 0
+    },
+    "note": null,
+    "unknownModifiers": [],
+    "newMods": [
+      {
+        "info": {
+          "type": "implicit",
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% increased Rarity of Items found",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_3917489142"
+                ],
+                "implicit": [
+                  "implicit.stat_3917489142"
+                ],
+                "fractured": [
+                  "fractured.stat_3917489142"
+                ],
+                "enchant": [
+                  "enchant.stat_3917489142"
+                ],
+                "rune": [
+                  "rune.stat_3917489142"
+                ],
+                "desecrated": [
+                  "desecrated.stat_3917489142"
+                ],
+                "crafted": [
+                  "crafted.stat_3917489142"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% increased Rarity of Items found"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 12,
+              "min": 12,
+              "max": 20
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Wraith's",
+          "tier": 4,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% increased Evasion Rating",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_2106365538"
+                ],
+                "fractured": [
+                  "fractured.stat_2106365538"
+                ],
+                "enchant": [
+                  "enchant.stat_2106365538"
+                ],
+                "desecrated": [
+                  "desecrated.stat_2106365538"
+                ],
+                "crafted": [
+                  "crafted.stat_2106365538"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% increased Evasion Rating"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 27,
+              "min": 27,
+              "max": 32
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Dauntless",
+          "tier": 3,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% increased maximum Energy Shield",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_2482852589"
+                ],
+                "fractured": [
+                  "fractured.stat_2482852589"
+                ],
+                "enchant": [
+                  "enchant.stat_2482852589"
+                ],
+                "desecrated": [
+                  "desecrated.stat_2482852589"
+                ],
+                "crafted": [
+                  "crafted.stat_2482852589"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% increased maximum Energy Shield"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 36,
+              "min": 33,
+              "max": 38
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Leviathan",
+          "tier": 2,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "# to Strength",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_4080418644"
+                ],
+                "implicit": [
+                  "implicit.stat_4080418644"
+                ],
+                "fractured": [
+                  "fractured.stat_4080418644"
+                ],
+                "enchant": [
+                  "enchant.stat_4080418644"
+                ],
+                "rune": [
+                  "rune.stat_4080418644"
+                ],
+                "desecrated": [
+                  "desecrated.stat_4080418644"
+                ],
+                "crafted": [
+                  "crafted.stat_4080418644"
+                ]
+              }
+            },
+            "translation": {
+              "string": "# to Strength"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 28,
+              "min": 28,
+              "max": 30
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Savant",
+          "tier": 2,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "# to Intelligence",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_328541901"
+                ],
+                "implicit": [
+                  "implicit.stat_328541901"
+                ],
+                "fractured": [
+                  "fractured.stat_328541901"
+                ],
+                "enchant": [
+                  "enchant.stat_328541901"
+                ],
+                "rune": [
+                  "rune.stat_328541901"
+                ],
+                "desecrated": [
+                  "desecrated.stat_328541901"
+                ],
+                "crafted": [
+                  "crafted.stat_328541901"
+                ]
+              }
+            },
+            "translation": {
+              "string": "# to Intelligence"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 28,
+              "min": 28,
+              "max": 30
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Troll",
+          "tier": 5,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "# Life Regeneration per second",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_3325883026"
+                ],
+                "implicit": [
+                  "implicit.stat_3325883026"
+                ],
+                "fractured": [
+                  "fractured.stat_3325883026"
+                ],
+                "rune": [
+                  "rune.stat_3325883026"
+                ],
+                "desecrated": [
+                  "desecrated.stat_3325883026"
+                ]
+              }
+            },
+            "translation": {
+              "string": "# Life Regeneration per second"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": true,
+              "value": 10,
+              "min": 9.1,
+              "max": 13
+            }
+          }
+        ]
+      }
+    ],
+    "statsByType": [
+      {
+        "ref": "#% increased Rarity of Items found",
+        "type": "implicit",
+        "sources": [
+          {
+            "value": 12,
+            "min": 12,
+            "max": 20
+          }
+        ]
+      },
+      {
+        "ref": "#% increased Evasion Rating",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 27,
+            "min": 27,
+            "max": 32
+          }
+        ]
+      },
+      {
+        "ref": "#% increased maximum Energy Shield",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 36,
+            "min": 33,
+            "max": 38
+          }
+        ]
+      },
+      {
+        "ref": "# to Strength",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 28,
+            "min": 28,
+            "max": 30
+          }
+        ]
+      },
+      {
+        "ref": "# to Intelligence",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 28,
+            "min": 28,
+            "max": 30
+          }
+        ]
+      },
+      {
+        "ref": "# Life Regeneration per second",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 10,
+            "min": 9.1,
+            "max": 13
+          }
+        ]
+      }
+    ]
+  },
+  "filters": {
+    "searchExact": {
+      "baseType": "Gold Amulet",
+      "baseTypeTrade": "Gold Amulet"
+    },
+    "trade": {
+      "offline": false,
+      "onlineInLeague": false,
+      "listingType": "securable",
+      "listed": null,
+      "league": "Standard",
+      "collapseListings": "api"
+    },
+    "searchRelaxed": {
+      "category": "Amulet",
+      "disabled": false
+    },
+    "itemEditorSelection": {
+      "disabled": true,
+      "editing": false,
+      "value": "None"
+    },
+    "corrupted": {
+      "value": false,
+      "twice": false,
+      "exact": false
+    },
+    "rarity": {
+      "value": "nonunique",
+      "disabled": false
+    },
+    "itemLevel": {
+      "value": 82,
+      "disabled": true
+    }
+  },
+  "stats": [
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_strength"
+      ],
+      "statRef": "+# total to Strength",
+      "text": "+# total to Strength ",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Leviathan",
+          "tier": 2,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 28,
+        "min": 28,
+        "default": {
+          "min": 28,
+          "max": 30
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0
+      }
+    },
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_intelligence"
+      ],
+      "statRef": "+# total to Intelligence",
+      "text": "+# total to Intelligence ",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Savant",
+          "tier": 2,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 28,
+        "min": 28,
+        "default": {
+          "min": 28,
+          "max": 30
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0
+      }
+    },
+    {
+      "tradeId": [
+        "pseudo.pseudo_increased_energy_shield"
+      ],
+      "statRef": "#% total increased maximum Energy Shield",
+      "text": "#% total increased maximum Energy Shield ",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Dauntless",
+          "tier": 3,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 36,
+        "min": 33,
+        "default": {
+          "min": 33,
+          "max": 38
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.6
+      }
+    },
+    {
+      "tradeId": [
+        "implicit.stat_3917489142"
+      ],
+      "statRef": "#% increased Rarity of Items found",
+      "text": "#% increased Rarity of Items found",
+      "tag": "implicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "implicit",
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 12,
+        "min": 12,
+        "default": {
+          "min": 12,
+          "max": 14
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_2106365538"
+      ],
+      "statRef": "#% increased Evasion Rating",
+      "text": "#% increased Evasion Rating",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Wraith's",
+          "tier": 4,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 27,
+        "min": 27,
+        "default": {
+          "min": 27,
+          "max": 30
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_3325883026"
+      ],
+      "statRef": "# Life Regeneration per second",
+      "text": "# Life Regeneration per second",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Troll",
+          "tier": 5,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 10,
+        "min": 9.1,
+        "default": {
+          "min": 9.1,
+          "max": 11
+        },
+        "dp": true,
+        "isNegated": false,
+        "goodness": 0.23076923076923084
+      }
+    },
+    {
+      "tradeId": [
+        "item.has_empty_modifier"
+      ],
+      "statRef": "# Empty Modifier",
+      "text": "# Empty Modifier",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": "filters.hide_empty_mod",
+      "option": {
+        "value": 1
+      },
+      "oils": null,
+      "sources": [],
+      "roll": {
+        "value": 1,
+        "min": 1,
+        "default": {
+          "min": 1,
+          "max": 1
+        },
+        "dp": false,
+        "isNegated": false
+      }
+    }
+  ],
+  "rung0": {
+    "stats": [
+      "pseudo.pseudo_total_strength",
+      "pseudo.pseudo_total_intelligence",
+      "pseudo.pseudo_increased_energy_shield",
+      "implicit.stat_3917489142",
+      "explicit.stat_2106365538",
+      "explicit.stat_3325883026"
+    ],
+    "body": "{\"query\":{\"status\":{\"option\":\"securable\"},\"stats\":[{\"type\":\"and\",\"filters\":[{\"id\":\"pseudo.pseudo_total_strength\",\"value\":{\"min\":28},\"disabled\":false},{\"id\":\"pseudo.pseudo_total_intelligence\",\"value\":{\"min\":28},\"disabled\":false},{\"id\":\"pseudo.pseudo_increased_energy_shield\",\"value\":{\"min\":33},\"disabled\":false},{\"id\":\"implicit.stat_3917489142\",\"value\":{\"min\":12},\"disabled\":false},{\"id\":\"explicit.stat_2106365538\",\"value\":{\"min\":27},\"disabled\":false},{\"id\":\"explicit.stat_3325883026\",\"value\":{\"min\":9.1},\"disabled\":false}]}],\"filters\":{\"trade_filters\":{\"filters\":{\"collapse\":{\"option\":\"true\"}}},\"type_filters\":{\"filters\":{\"category\":{\"option\":\"accessory.amulet\"},\"rarity\":{\"option\":\"nonunique\"}}},\"misc_filters\":{\"filters\":{\"identified\":{\"option\":\"true\"},\"corrupted\":{\"option\":\"false\"},\"mirrored\":{\"option\":\"false\"},\"sanctified\":{\"option\":\"false\"}}}}},\"sort\":{\"price\":\"asc\"}}",
+    "bodyError": null
+  }
+}

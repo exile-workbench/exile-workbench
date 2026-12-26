@@ -1,0 +1,245 @@
+{
+  "oracle": "poe2/renderer/src: parseClipboard -> createPresets (the active preset) -> createTradeRequest over the suggester rung 0 (cloneStats + unimpose); pseudo rules on (#513); the live trade-data lookups stubbed to no-ops",
+  "item": "spec-hand-magic-mana-flask.txt",
+  "opts": {
+    "league": "Standard",
+    "currency": null,
+    "listingType": "securable",
+    "collapseListings": "api",
+    "activateStockFilter": false,
+    "searchStatRange": 10,
+    "useEn": true,
+    "defaultAllSelected": false
+  },
+  "active": "filters.preset_exact",
+  "parsed": {
+    "rarity": "Magic",
+    "category": "Flask",
+    "name": "Transcendent Mana Flask",
+    "refName": "Transcendent Mana Flask",
+    "itemLevel": 54,
+    "quality": 20,
+    "isUnidentified": false,
+    "isCorrupted": false,
+    "isMirrored": false,
+    "isFractured": false,
+    "isSanctified": false,
+    "requires": {
+      "level": 50,
+      "str": 0,
+      "dex": 0,
+      "int": 0
+    },
+    "note": null,
+    "unknownModifiers": [],
+    "newMods": [
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Compact",
+          "tier": 7,
+          "tags": [
+            "Flask"
+          ]
+        },
+        "stats": [
+          {
+            "ref": "#% increased Amount Recovered",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_700317374"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% increased Amount Recovered"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 50,
+              "min": 46,
+              "max": 50
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Sylvan",
+          "tier": 1,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "Gains # Charges per Second",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_1873752457"
+                ]
+              }
+            },
+            "translation": {
+              "string": "Gains # Charges per Second"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": true,
+              "value": 0.25,
+              "min": 0.25,
+              "max": 0.25
+            }
+          }
+        ]
+      }
+    ],
+    "statsByType": [
+      {
+        "ref": "#% increased Amount Recovered",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 50,
+            "min": 46,
+            "max": 50
+          }
+        ]
+      },
+      {
+        "ref": "Gains # Charges per Second",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 0.25,
+            "min": 0.25,
+            "max": 0.25
+          }
+        ]
+      }
+    ]
+  },
+  "filters": {
+    "searchExact": {
+      "baseType": "Transcendent Mana Flask",
+      "baseTypeTrade": "Transcendent Mana Flask"
+    },
+    "trade": {
+      "offline": false,
+      "onlineInLeague": false,
+      "listingType": "securable",
+      "listed": null,
+      "league": "Standard",
+      "collapseListings": "api"
+    },
+    "searchRelaxed": {
+      "category": "Flask",
+      "disabled": true
+    },
+    "quality": {
+      "value": 20,
+      "disabled": true
+    },
+    "itemEditorSelection": {
+      "disabled": true,
+      "editing": false,
+      "value": "None"
+    },
+    "corrupted": {
+      "value": false,
+      "twice": false,
+      "exact": false
+    },
+    "rarity": {
+      "value": "nonunique",
+      "disabled": false
+    },
+    "fractured": {
+      "value": false
+    },
+    "itemLevel": {
+      "value": 54,
+      "disabled": true
+    }
+  },
+  "stats": [
+    {
+      "tradeId": [
+        "explicit.stat_700317374"
+      ],
+      "statRef": "#% increased Amount Recovered",
+      "text": "#% increased Amount Recovered",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Compact",
+          "tier": 7,
+          "tags": [
+            "Flask"
+          ]
+        }
+      ],
+      "roll": {
+        "value": 50,
+        "min": 49,
+        "default": {
+          "min": 49,
+          "max": 50
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 1
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_1873752457"
+      ],
+      "statRef": "Gains # Charges per Second",
+      "text": "Gains # Charges per Second",
+      "tag": "explicit",
+      "disabled": false,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Sylvan",
+          "tier": 1,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 0.25,
+        "min": 0.25,
+        "default": {
+          "min": 0.25,
+          "max": 0.26
+        },
+        "dp": true,
+        "isNegated": false,
+        "goodness": 1
+      }
+    }
+  ],
+  "rung0": {
+    "stats": [
+      "explicit.stat_700317374",
+      "explicit.stat_1873752457"
+    ],
+    "body": "{\"query\":{\"status\":{\"option\":\"securable\"},\"stats\":[{\"type\":\"and\",\"filters\":[{\"id\":\"explicit.stat_700317374\",\"value\":{\"min\":49},\"disabled\":false},{\"id\":\"explicit.stat_1873752457\",\"value\":{\"min\":0.25},\"disabled\":false}]}],\"filters\":{\"trade_filters\":{\"filters\":{\"collapse\":{\"option\":\"true\"}}},\"type_filters\":{\"filters\":{\"rarity\":{\"option\":\"nonunique\"}}},\"misc_filters\":{\"filters\":{\"identified\":{\"option\":\"true\"},\"corrupted\":{\"option\":\"false\"},\"fractured_item\":{\"option\":\"false\"},\"mirrored\":{\"option\":\"false\"},\"sanctified\":{\"option\":\"false\"}}}},\"type\":\"Transcendent Mana Flask\"},\"sort\":{\"price\":\"asc\"}}",
+    "bodyError": null
+  }
+}

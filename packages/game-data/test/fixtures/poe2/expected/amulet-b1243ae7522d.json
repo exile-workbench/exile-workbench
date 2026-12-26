@@ -1,0 +1,634 @@
+{
+  "oracle": "poe2/renderer/src: parseClipboard -> createPresets (the active preset) -> createTradeRequest over the suggester rung 0 (cloneStats + unimpose); pseudo rules on (#513); the live trade-data lookups stubbed to no-ops",
+  "item": "amulet-b1243ae7522d.txt",
+  "opts": {
+    "league": "Standard",
+    "currency": null,
+    "listingType": "securable",
+    "collapseListings": "api",
+    "activateStockFilter": false,
+    "searchStatRange": 10,
+    "useEn": true,
+    "defaultAllSelected": false
+  },
+  "active": "filters.preset_pseudo",
+  "parsed": {
+    "rarity": "Rare",
+    "category": "Amulet",
+    "name": "Bloodstone Amulet",
+    "refName": "Bloodstone Amulet",
+    "itemLevel": 81,
+    "quality": null,
+    "isUnidentified": false,
+    "isCorrupted": false,
+    "isMirrored": false,
+    "isFractured": false,
+    "isSanctified": false,
+    "requires": {
+      "level": 48,
+      "str": 0,
+      "dex": 0,
+      "int": 0
+    },
+    "note": null,
+    "unknownModifiers": [],
+    "newMods": [
+      {
+        "info": {
+          "type": "implicit",
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "# to maximum Life",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_3299347043"
+                ],
+                "implicit": [
+                  "implicit.stat_3299347043"
+                ],
+                "fractured": [
+                  "fractured.stat_3299347043"
+                ],
+                "enchant": [
+                  "enchant.stat_3299347043"
+                ],
+                "rune": [
+                  "rune.stat_3299347043"
+                ],
+                "desecrated": [
+                  "desecrated.stat_3299347043"
+                ],
+                "crafted": [
+                  "crafted.stat_3299347043"
+                ]
+              }
+            },
+            "translation": {
+              "string": "# to maximum Life"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 40,
+              "min": 30,
+              "max": 40
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Wraith's",
+          "tier": 4,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% increased Evasion Rating",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_2106365538"
+                ],
+                "fractured": [
+                  "fractured.stat_2106365538"
+                ],
+                "enchant": [
+                  "enchant.stat_2106365538"
+                ],
+                "desecrated": [
+                  "desecrated.stat_2106365538"
+                ],
+                "crafted": [
+                  "crafted.stat_2106365538"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% increased Evasion Rating"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 31,
+              "min": 27,
+              "max": 32
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Glowing",
+          "tier": 7,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "# to maximum Energy Shield",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_3489782002"
+                ],
+                "implicit": [
+                  "implicit.stat_3489782002"
+                ],
+                "fractured": [
+                  "fractured.stat_3489782002"
+                ],
+                "rune": [
+                  "rune.stat_3489782002"
+                ],
+                "desecrated": [
+                  "desecrated.stat_3489782002"
+                ]
+              }
+            },
+            "translation": {
+              "string": "# to maximum Energy Shield"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 25,
+              "min": 25,
+              "max": 33
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Disaster",
+          "tier": 4,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% increased Critical Hit Chance",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_587431675"
+                ],
+                "fractured": [
+                  "fractured.stat_587431675"
+                ],
+                "rune": [
+                  "rune.stat_587431675"
+                ],
+                "desecrated": [
+                  "desecrated.stat_587431675"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% increased Critical Hit Chance"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 23,
+              "min": 20,
+              "max": 24
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Legerdemain",
+          "tier": 2,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% increased Cast Speed",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_2891184298"
+                ],
+                "implicit": [
+                  "implicit.stat_2891184298"
+                ],
+                "fractured": [
+                  "fractured.stat_2891184298"
+                ],
+                "enchant": [
+                  "enchant.stat_2891184298"
+                ],
+                "rune": [
+                  "rune.stat_2891184298"
+                ],
+                "desecrated": [
+                  "desecrated.stat_2891184298"
+                ],
+                "crafted": [
+                  "crafted.stat_2891184298"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% increased Cast Speed"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 23,
+              "min": 22,
+              "max": 24
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Troll",
+          "tier": 5,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "# Life Regeneration per second",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_3325883026"
+                ],
+                "implicit": [
+                  "implicit.stat_3325883026"
+                ],
+                "fractured": [
+                  "fractured.stat_3325883026"
+                ],
+                "rune": [
+                  "rune.stat_3325883026"
+                ],
+                "desecrated": [
+                  "desecrated.stat_3325883026"
+                ]
+              }
+            },
+            "translation": {
+              "string": "# Life Regeneration per second"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": true,
+              "value": 10.4,
+              "min": 9.1,
+              "max": 13
+            }
+          }
+        ]
+      }
+    ],
+    "statsByType": [
+      {
+        "ref": "# to maximum Life",
+        "type": "implicit",
+        "sources": [
+          {
+            "value": 40,
+            "min": 30,
+            "max": 40
+          }
+        ]
+      },
+      {
+        "ref": "#% increased Evasion Rating",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 31,
+            "min": 27,
+            "max": 32
+          }
+        ]
+      },
+      {
+        "ref": "# to maximum Energy Shield",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 25,
+            "min": 25,
+            "max": 33
+          }
+        ]
+      },
+      {
+        "ref": "#% increased Critical Hit Chance",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 23,
+            "min": 20,
+            "max": 24
+          }
+        ]
+      },
+      {
+        "ref": "#% increased Cast Speed",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 23,
+            "min": 22,
+            "max": 24
+          }
+        ]
+      },
+      {
+        "ref": "# Life Regeneration per second",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 10.4,
+            "min": 9.1,
+            "max": 13
+          }
+        ]
+      }
+    ]
+  },
+  "filters": {
+    "searchExact": {
+      "baseType": "Bloodstone Amulet",
+      "baseTypeTrade": "Bloodstone Amulet"
+    },
+    "trade": {
+      "offline": false,
+      "onlineInLeague": false,
+      "listingType": "securable",
+      "listed": null,
+      "league": "Standard",
+      "collapseListings": "api"
+    },
+    "searchRelaxed": {
+      "category": "Amulet",
+      "disabled": false
+    },
+    "itemEditorSelection": {
+      "disabled": true,
+      "editing": false,
+      "value": "None"
+    },
+    "corrupted": {
+      "value": false,
+      "twice": false,
+      "exact": false
+    },
+    "rarity": {
+      "value": "nonunique",
+      "disabled": false
+    },
+    "itemLevel": {
+      "value": 81,
+      "disabled": true
+    }
+  },
+  "stats": [
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_life"
+      ],
+      "statRef": "+# total maximum Life",
+      "text": "+# total maximum Life ",
+      "tag": "pseudo",
+      "disabled": false,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "implicit",
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 40,
+        "min": 36,
+        "default": {
+          "min": 36,
+          "max": 40
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 1
+      }
+    },
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_energy_shield"
+      ],
+      "statRef": "+# total maximum Energy Shield",
+      "text": "+# total maximum Energy Shield ",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Glowing",
+          "tier": 7,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 25,
+        "min": 25,
+        "default": {
+          "min": 25,
+          "max": 28
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_2106365538"
+      ],
+      "statRef": "#% increased Evasion Rating",
+      "text": "#% increased Evasion Rating",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Wraith's",
+          "tier": 4,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 31,
+        "min": 27,
+        "default": {
+          "min": 27,
+          "max": 32
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.8
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_587431675"
+      ],
+      "statRef": "#% increased Critical Hit Chance",
+      "text": "#% increased Critical Hit Chance",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Disaster",
+          "tier": 4,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 23,
+        "min": 20,
+        "default": {
+          "min": 20,
+          "max": 24
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.75
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_2891184298"
+      ],
+      "statRef": "#% increased Cast Speed",
+      "text": "#% increased Cast Speed",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Legerdemain",
+          "tier": 2,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 23,
+        "min": 22,
+        "default": {
+          "min": 22,
+          "max": 24
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.5
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_3325883026"
+      ],
+      "statRef": "# Life Regeneration per second",
+      "text": "# Life Regeneration per second",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Troll",
+          "tier": 5,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 10,
+        "min": 9.1,
+        "default": {
+          "min": 9.1,
+          "max": 12
+        },
+        "dp": true,
+        "isNegated": false,
+        "goodness": 0.3333333333333335
+      }
+    },
+    {
+      "tradeId": [
+        "item.has_empty_modifier"
+      ],
+      "statRef": "# Empty Modifier",
+      "text": "# Empty Modifier",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": "filters.hide_empty_mod",
+      "option": {
+        "value": 1
+      },
+      "oils": null,
+      "sources": [],
+      "roll": {
+        "value": 1,
+        "min": 1,
+        "default": {
+          "min": 1,
+          "max": 1
+        },
+        "dp": false,
+        "isNegated": false
+      }
+    }
+  ],
+  "rung0": {
+    "stats": [
+      "pseudo.pseudo_total_life",
+      "pseudo.pseudo_total_energy_shield",
+      "explicit.stat_2106365538",
+      "explicit.stat_587431675",
+      "explicit.stat_2891184298",
+      "explicit.stat_3325883026"
+    ],
+    "body": "{\"query\":{\"status\":{\"option\":\"securable\"},\"stats\":[{\"type\":\"and\",\"filters\":[{\"id\":\"pseudo.pseudo_total_life\",\"value\":{\"min\":36},\"disabled\":false},{\"id\":\"pseudo.pseudo_total_energy_shield\",\"value\":{\"min\":25},\"disabled\":false},{\"id\":\"explicit.stat_2106365538\",\"value\":{\"min\":27},\"disabled\":false},{\"id\":\"explicit.stat_587431675\",\"value\":{\"min\":20},\"disabled\":false},{\"id\":\"explicit.stat_2891184298\",\"value\":{\"min\":22},\"disabled\":false},{\"id\":\"explicit.stat_3325883026\",\"value\":{\"min\":9.1},\"disabled\":false}]}],\"filters\":{\"trade_filters\":{\"filters\":{\"collapse\":{\"option\":\"true\"}}},\"type_filters\":{\"filters\":{\"category\":{\"option\":\"accessory.amulet\"},\"rarity\":{\"option\":\"nonunique\"}}},\"misc_filters\":{\"filters\":{\"identified\":{\"option\":\"true\"},\"corrupted\":{\"option\":\"false\"},\"mirrored\":{\"option\":\"false\"},\"sanctified\":{\"option\":\"false\"}}}}},\"sort\":{\"price\":\"asc\"}}",
+    "bodyError": null
+  }
+}

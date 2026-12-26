@@ -1,0 +1,71 @@
+{
+  name: 'planted',
+  dependsOn: [],
+  settings: z.strictObject({}),
+  optional: false,
+  register: async (ctx) => {
+    ctx.routes.post('/planted/:id', () => ({ ok: true }));
+    const answer = z.strictObject({});
+    ctx.routes.post(
+      '/planted-loose',
+      {
+        schema: {
+          body: z.object({ inner: z.looseObject({}), kept: z.strictObject({}) }),
+          response: { 200: answer, 400: answer, 500: answer },
+        },
+      },
+      () => ({}),
+    );
+    ctx.routes.post(
+      '/planted-unbounded',
+      {
+        schema: {
+          body: z.strictObject({ text: z.string(), list: z.array(z.string().max(5)) }),
+          response: { 200: answer, 400: answer, 500: answer },
+        },
+      },
+      () => ({}),
+    );
+    // A guard status declared as a catch-all, and one as the ApiError shape, which refuses the guard's body.
+    const guard = z.strictObject({ ok: z.literal(false), error: z.string().max(100) });
+    const apiError = z.strictObject({ code: z.string().max(40), message: z.string().max(200) });
+    ctx.routes.get(
+      '/planted-any',
+      { schema: { response: { 200: answer, 500: answer, 401: z.any(), 403: guard, 421: guard } } },
+      () => ({}),
+    );
+    ctx.routes.get(
+      '/planted-apierror',
+      { schema: { response: { 200: answer, 500: answer, 401: apiError, 403: guard, 421: guard } } },
+      () => ({}),
+    );
+    // TS-MOD-25: a list whose limit has no max and a page with no limit are named, a capped limit passes.
+    const guards = { 401: guard, 403: guard, 421: guard, 500: answer };
+    ctx.routes.get(
+      '/planted-list',
+      {
+        schema: {
+          querystring: z.strictObject({ limit: z.coerce.number().int().min(1) }),
+          response: { 200: z.array(answer), ...guards },
+        },
+      },
+      () => [],
+    );
+    ctx.routes.get(
+      '/planted-page',
+      { schema: { response: { 200: z.strictObject({ items: z.array(answer) }), ...guards } } },
+      () => ({ items: [] }),
+    );
+    ctx.routes.get(
+      '/planted-capped',
+      {
+        schema: {
+          querystring: z.strictObject({ limit: z.coerce.number().int().min(1).max(50) }),
+          response: { 200: z.array(answer), ...guards },
+        },
+      },
+      () => [],
+    );
+    return {};
+  },
+}

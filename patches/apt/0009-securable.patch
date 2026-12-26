@@ -1,0 +1,86 @@
+apt/0009-securable: every search body APT builds carries status.option securable (merchantOnly fixed on, the
+offline and merchant toggles fixed), and every bulk exchange body carries securable, so the daemon's refusal of a
+non-instant search (S22 R4) never fires on APT's own window (S24 R7, AC4).
+
+diff --git a/renderer/src/web/price-check/filters/create-item-filters.ts b/renderer/src/web/price-check/filters/create-item-filters.ts
+index 8720e53..20b2a1e 100644
+--- a/renderer/src/web/price-check/filters/create-item-filters.ts
++++ b/renderer/src/web/price-check/filters/create-item-filters.ts
+@@ -29,10 +29,7 @@ export function createFilters (
+     trade: {
+       offline: false,
+       onlineInLeague: false,
+-      merchantOnly: opts.merchantOnly &&
+-        // these are Divination Cards, and some items at start of league
+-        // that are on Currency Exchange but was not added to Bulk section of site yet
+-        !(item.info.exchangeable && !item.info.tradeTag),
++      merchantOnly: true, // EW: instant buyout only, a stored choice is not loaded (S24 R7)
+       listed: null,
+       currency: opts.currency,
+       league: opts.league,
+diff --git a/renderer/src/web/price-check/trade/OnlineFilterCore.vue b/renderer/src/web/price-check/trade/OnlineFilterCore.vue
+index 22446c5..48051d7 100644
+--- a/renderer/src/web/price-check/trade/OnlineFilterCore.vue
++++ b/renderer/src/web/price-check/trade/OnlineFilterCore.vue
+@@ -3,7 +3,7 @@
+     <div class="flex flex-col gap-y-1">
+       <div class="mb-1">
+         <UiToggle
+-          :disabled="context === 'settings'"
++          disabled
+           :modelValue="filters.offline"
+           @update:modelValue="onOfflineUpdate">{{ t(':offline_toggle') }}</UiToggle>
+       </div>
+@@ -19,9 +19,9 @@
+     </div>
+     <div class="flex flex-col gap-y-1">
+       <div class="mb-1">
+-        <UiToggle v-if="api === 'bulk'" :class="{ 'invisible': filters.offline }"
++        <UiToggle v-if="api === 'bulk'" :class="{ 'invisible': filters.offline }" disabled
+           v-model="filters.onlineInLeague">{{ t(':in_league_toggle') }}</UiToggle>
+-        <UiToggle v-if="api === 'trade'" :class="{ 'invisible': filters.offline }"
++        <UiToggle v-if="api === 'trade'" :class="{ 'invisible': filters.offline }" disabled
+           v-model="filters.merchantOnly">{{ t(':merchant_toggle') }}</UiToggle>
+       </div>
+       <UiRadio v-for="league of tradeLeagues" :key="league.id"
+diff --git a/renderer/src/web/price-check/trade/pathofexile-bulk.ts b/renderer/src/web/price-check/trade/pathofexile-bulk.ts
+index 5829e9a..3dd5a35 100644
+--- a/renderer/src/web/price-check/trade/pathofexile-bulk.ts
++++ b/renderer/src/web/price-check/trade/pathofexile-bulk.ts
+@@ -9,7 +9,7 @@ import { Cache } from './Cache'
+ interface TradeRequest {
+   engine: 'new'
+   query: {
+-    status: { option: 'online' | 'onlineleague' | 'any' }
++    status: { option: 'online' | 'onlineleague' | 'any' | 'securable' }
+     have: string[]
+     want: string[]
+     minimum?: number
+@@ -123,9 +123,8 @@ export function createTradeRequest (filters: ItemFilters, item: ParsedItem, have
+       have: have,
+       want: [tradeTag(item)!],
+       status: {
+-        option: filters.trade.offline
+-          ? 'any'
+-          : (filters.trade.onlineInLeague ? 'onlineleague' : 'online')
++        // EW: instant buyout only, whatever the listing filters hold (S24 R7, the exchange takes securable as EE2's ee2/0002)
++        option: 'securable'
+       },
+       minimum: (filters.stackSize && !filters.stackSize.disabled) ? filters.stackSize.value : undefined
+       // fulfillable: null
+diff --git a/renderer/src/web/price-check/trade/pathofexile-trade.ts b/renderer/src/web/price-check/trade/pathofexile-trade.ts
+index 7d53652..0d327dd 100644
+--- a/renderer/src/web/price-check/trade/pathofexile-trade.ts
++++ b/renderer/src/web/price-check/trade/pathofexile-trade.ts
+@@ -274,9 +274,8 @@ export function createTradeRequest (filters: ItemFilters, stats: FilterOrGroup[]
+   const body: TradeRequest = {
+     query: {
+       status: {
+-        option: filters.trade.offline
+-          ? 'any'
+-          : (filters.trade.merchantOnly ? 'securable' : 'available')
++        // EW: instant buyout only, whatever the listing filters hold (S24 R7)
++        option: 'securable'
+       },
+       stats: [
+         { type: 'and', filters: [] }

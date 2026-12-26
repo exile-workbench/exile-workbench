@@ -1,0 +1,719 @@
+{
+  "oracle": "poe2/renderer/src: parseClipboard -> createPresets (the active preset) -> createTradeRequest over the suggester rung 0 (cloneStats + unimpose); pseudo rules on (#513); the live trade-data lookups stubbed to no-ops",
+  "item": "ring-4c4ca5515e47.txt",
+  "opts": {
+    "league": "Standard",
+    "currency": null,
+    "listingType": "securable",
+    "collapseListings": "api",
+    "activateStockFilter": false,
+    "searchStatRange": 10,
+    "useEn": true,
+    "defaultAllSelected": false
+  },
+  "active": "filters.preset_pseudo",
+  "parsed": {
+    "rarity": "Rare",
+    "category": "Ring",
+    "name": "Amethyst Ring",
+    "refName": "Amethyst Ring",
+    "itemLevel": 79,
+    "quality": null,
+    "isUnidentified": false,
+    "isCorrupted": false,
+    "isMirrored": false,
+    "isFractured": false,
+    "isSanctified": false,
+    "requires": {
+      "level": 44,
+      "str": 0,
+      "dex": 0,
+      "int": 0
+    },
+    "note": null,
+    "unknownModifiers": [],
+    "newMods": [
+      {
+        "info": {
+          "type": "implicit",
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% to Chaos Resistance",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_2923486259"
+                ],
+                "implicit": [
+                  "implicit.stat_2923486259"
+                ],
+                "fractured": [
+                  "fractured.stat_2923486259"
+                ],
+                "enchant": [
+                  "enchant.stat_2923486259"
+                ],
+                "rune": [
+                  "rune.stat_2923486259"
+                ],
+                "desecrated": [
+                  "desecrated.stat_2923486259"
+                ],
+                "crafted": [
+                  "crafted.stat_2923486259"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% to Chaos Resistance"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 9,
+              "min": 7,
+              "max": 13
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Charged",
+          "tier": 6,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% increased Lightning Damage",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_2231156303"
+                ],
+                "implicit": [
+                  "implicit.stat_2231156303"
+                ],
+                "fractured": [
+                  "fractured.stat_2231156303"
+                ],
+                "desecrated": [
+                  "desecrated.stat_2231156303"
+                ],
+                "crafted": [
+                  "crafted.stat_2231156303"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% increased Lightning Damage"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 6,
+              "min": 3,
+              "max": 7
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Aqua",
+          "tier": 7,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "# to maximum Mana",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_1050105434"
+                ],
+                "implicit": [
+                  "implicit.stat_1050105434"
+                ],
+                "fractured": [
+                  "fractured.stat_1050105434"
+                ],
+                "enchant": [
+                  "enchant.stat_1050105434"
+                ],
+                "rune": [
+                  "rune.stat_1050105434"
+                ],
+                "desecrated": [
+                  "desecrated.stat_1050105434"
+                ],
+                "crafted": [
+                  "crafted.stat_1050105434"
+                ]
+              }
+            },
+            "translation": {
+              "string": "# to maximum Mana"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 76,
+              "min": 65,
+              "max": 79
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Leopard",
+          "tier": 3,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "# to Dexterity",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_3261801346"
+                ],
+                "implicit": [
+                  "implicit.stat_3261801346"
+                ],
+                "fractured": [
+                  "fractured.stat_3261801346"
+                ],
+                "enchant": [
+                  "enchant.stat_3261801346"
+                ],
+                "rune": [
+                  "rune.stat_3261801346"
+                ],
+                "desecrated": [
+                  "desecrated.stat_3261801346"
+                ],
+                "crafted": [
+                  "crafted.stat_3261801346"
+                ]
+              }
+            },
+            "translation": {
+              "string": "# to Dexterity"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 27,
+              "min": 25,
+              "max": 27
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Troll",
+          "tier": 2,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "# Life Regeneration per second",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_3325883026"
+                ],
+                "implicit": [
+                  "implicit.stat_3325883026"
+                ],
+                "fractured": [
+                  "fractured.stat_3325883026"
+                ],
+                "rune": [
+                  "rune.stat_3325883026"
+                ],
+                "desecrated": [
+                  "desecrated.stat_3325883026"
+                ]
+              }
+            },
+            "translation": {
+              "string": "# Life Regeneration per second"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": true,
+              "value": 12.5,
+              "min": 9.1,
+              "max": 13
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Kindling",
+          "tier": 2,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% increased Mana Regeneration Rate",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_789117908"
+                ],
+                "implicit": [
+                  "implicit.stat_789117908"
+                ],
+                "fractured": [
+                  "fractured.stat_789117908"
+                ],
+                "enchant": [
+                  "enchant.stat_789117908"
+                ],
+                "rune": [
+                  "rune.stat_789117908"
+                ],
+                "desecrated": [
+                  "desecrated.stat_789117908"
+                ],
+                "crafted": [
+                  "crafted.stat_789117908"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% increased Mana Regeneration Rate"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 15,
+              "min": 13,
+              "max": 17
+            }
+          },
+          {
+            "ref": "#% increased Light Radius",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_1263695895"
+                ],
+                "fractured": [
+                  "fractured.stat_1263695895"
+                ],
+                "desecrated": [
+                  "desecrated.stat_1263695895"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% increased Light Radius"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 10,
+              "min": 10,
+              "max": 10
+            }
+          }
+        ]
+      }
+    ],
+    "statsByType": [
+      {
+        "ref": "#% to Chaos Resistance",
+        "type": "implicit",
+        "sources": [
+          {
+            "value": 9,
+            "min": 7,
+            "max": 13
+          }
+        ]
+      },
+      {
+        "ref": "#% increased Lightning Damage",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 6,
+            "min": 3,
+            "max": 7
+          }
+        ]
+      },
+      {
+        "ref": "# to maximum Mana",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 76,
+            "min": 65,
+            "max": 79
+          }
+        ]
+      },
+      {
+        "ref": "# to Dexterity",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 27,
+            "min": 25,
+            "max": 27
+          }
+        ]
+      },
+      {
+        "ref": "# Life Regeneration per second",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 12.5,
+            "min": 9.1,
+            "max": 13
+          }
+        ]
+      },
+      {
+        "ref": "#% increased Mana Regeneration Rate",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 15,
+            "min": 13,
+            "max": 17
+          }
+        ]
+      },
+      {
+        "ref": "#% increased Light Radius",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 10,
+            "min": 10,
+            "max": 10
+          }
+        ]
+      }
+    ]
+  },
+  "filters": {
+    "searchExact": {
+      "baseType": "Amethyst Ring",
+      "baseTypeTrade": "Amethyst Ring"
+    },
+    "trade": {
+      "offline": false,
+      "onlineInLeague": false,
+      "listingType": "securable",
+      "listed": null,
+      "league": "Standard",
+      "collapseListings": "api"
+    },
+    "searchRelaxed": {
+      "category": "Ring",
+      "disabled": false
+    },
+    "itemEditorSelection": {
+      "disabled": true,
+      "editing": false,
+      "value": "None"
+    },
+    "corrupted": {
+      "value": false,
+      "twice": false,
+      "exact": false
+    },
+    "rarity": {
+      "value": "nonunique",
+      "disabled": false
+    },
+    "itemLevel": {
+      "value": 79,
+      "disabled": true
+    }
+  },
+  "stats": [
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_chaos_resistance"
+      ],
+      "statRef": "#% total to Chaos Resistance",
+      "text": "#% total to Chaos Resistance ",
+      "tag": "pseudo",
+      "disabled": false,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "implicit",
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 9,
+        "min": 8,
+        "default": {
+          "min": 8,
+          "max": 10
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.3333333333333333
+      }
+    },
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_dexterity"
+      ],
+      "statRef": "+# total to Dexterity",
+      "text": "+# total to Dexterity ",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Leopard",
+          "tier": 3,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 27,
+        "min": 25,
+        "default": {
+          "min": 25,
+          "max": 27
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 1
+      }
+    },
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_mana"
+      ],
+      "statRef": "+# total maximum Mana",
+      "text": "+# total maximum Mana ",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Aqua",
+          "tier": 7,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 76,
+        "min": 68,
+        "default": {
+          "min": 68,
+          "max": 79
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.7857142857142857
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_2231156303"
+      ],
+      "statRef": "#% increased Lightning Damage",
+      "text": "#% increased Lightning Damage",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Charged",
+          "tier": 6,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 6,
+        "min": 5,
+        "default": {
+          "min": 5,
+          "max": 7
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.75
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_3325883026"
+      ],
+      "statRef": "# Life Regeneration per second",
+      "text": "# Life Regeneration per second",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Troll",
+          "tier": 2,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 12,
+        "min": 11,
+        "default": {
+          "min": 11,
+          "max": 13
+        },
+        "dp": true,
+        "isNegated": false,
+        "goodness": 0.8717948717948718
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_789117908"
+      ],
+      "statRef": "#% increased Mana Regeneration Rate",
+      "text": "#% increased Mana Regeneration Rate",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Kindling",
+          "tier": 2,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 15,
+        "min": 13,
+        "default": {
+          "min": 13,
+          "max": 17
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.5
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_1263695895"
+      ],
+      "statRef": "#% increased Light Radius",
+      "text": "#% increased Light Radius",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Kindling",
+          "tier": 2,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 10,
+        "min": 10,
+        "default": {
+          "min": 10,
+          "max": 10
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 1
+      }
+    },
+    {
+      "tradeId": [
+        "item.has_empty_modifier"
+      ],
+      "statRef": "# Empty Modifier",
+      "text": "# Empty Modifier",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": "filters.hide_empty_mod",
+      "option": {
+        "value": 1
+      },
+      "oils": null,
+      "sources": [],
+      "roll": {
+        "value": 1,
+        "min": 1,
+        "default": {
+          "min": 1,
+          "max": 1
+        },
+        "dp": false,
+        "isNegated": false
+      }
+    }
+  ],
+  "rung0": {
+    "stats": [
+      "pseudo.pseudo_total_chaos_resistance",
+      "pseudo.pseudo_total_dexterity",
+      "pseudo.pseudo_total_mana",
+      "explicit.stat_2231156303",
+      "explicit.stat_3325883026",
+      "explicit.stat_789117908",
+      "explicit.stat_1263695895"
+    ],
+    "body": "{\"query\":{\"status\":{\"option\":\"securable\"},\"stats\":[{\"type\":\"and\",\"filters\":[{\"id\":\"pseudo.pseudo_total_chaos_resistance\",\"value\":{\"min\":8},\"disabled\":false},{\"id\":\"pseudo.pseudo_total_dexterity\",\"value\":{\"min\":25},\"disabled\":false},{\"id\":\"pseudo.pseudo_total_mana\",\"value\":{\"min\":68},\"disabled\":false},{\"id\":\"explicit.stat_2231156303\",\"value\":{\"min\":5},\"disabled\":false},{\"id\":\"explicit.stat_3325883026\",\"value\":{\"min\":11},\"disabled\":false},{\"id\":\"explicit.stat_789117908\",\"value\":{\"min\":13},\"disabled\":false},{\"id\":\"explicit.stat_1263695895\",\"value\":{\"min\":10},\"disabled\":false}]}],\"filters\":{\"trade_filters\":{\"filters\":{\"collapse\":{\"option\":\"true\"}}},\"type_filters\":{\"filters\":{\"category\":{\"option\":\"accessory.ring\"},\"rarity\":{\"option\":\"nonunique\"}}},\"misc_filters\":{\"filters\":{\"identified\":{\"option\":\"true\"},\"corrupted\":{\"option\":\"false\"},\"mirrored\":{\"option\":\"false\"},\"sanctified\":{\"option\":\"false\"}}}}},\"sort\":{\"price\":\"asc\"}}",
+    "bodyError": null
+  }
+}

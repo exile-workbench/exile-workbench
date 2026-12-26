@@ -1,0 +1,280 @@
+{
+  "oracle": "poe2/renderer/src: parseClipboard -> createPresets (the active preset) -> createTradeRequest over the suggester rung 0 (cloneStats + unimpose); pseudo rules on (#513); the live trade-data lookups stubbed to no-ops",
+  "item": "spec-hand-staff-item-level-84.txt",
+  "opts": {
+    "league": "Standard",
+    "currency": null,
+    "listingType": "securable",
+    "collapseListings": "api",
+    "activateStockFilter": false,
+    "searchStatRange": 10,
+    "useEn": true,
+    "defaultAllSelected": false
+  },
+  "active": "filters.preset_pseudo",
+  "parsed": {
+    "rarity": "Rare",
+    "category": "Staff",
+    "name": "Voltaic Staff",
+    "refName": "Voltaic Staff",
+    "itemLevel": 84,
+    "quality": null,
+    "isUnidentified": false,
+    "isCorrupted": false,
+    "isMirrored": false,
+    "isFractured": false,
+    "isSanctified": false,
+    "requires": {
+      "level": 75,
+      "str": 0,
+      "dex": 0,
+      "int": 168
+    },
+    "note": null,
+    "unknownModifiers": [],
+    "newMods": [
+      {
+        "info": {
+          "type": "skill",
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "Grants Skill: Level # Lightning Bolt",
+            "trade": {
+              "ids": {
+                "skill": [
+                  "skill.lightning_bolt"
+                ]
+              }
+            },
+            "translation": {
+              "string": "Grants Skill: Level # Lightning Bolt"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 19,
+              "min": 19,
+              "max": 19
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Sage",
+          "tier": 3,
+          "tags": [
+            "Attribute"
+          ]
+        },
+        "stats": [
+          {
+            "ref": "# to Intelligence",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_328541901"
+                ],
+                "implicit": [
+                  "implicit.stat_328541901"
+                ],
+                "fractured": [
+                  "fractured.stat_328541901"
+                ],
+                "enchant": [
+                  "enchant.stat_328541901"
+                ],
+                "rune": [
+                  "rune.stat_328541901"
+                ],
+                "desecrated": [
+                  "desecrated.stat_328541901"
+                ],
+                "crafted": [
+                  "crafted.stat_328541901"
+                ]
+              }
+            },
+            "translation": {
+              "string": "# to Intelligence"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 27,
+              "min": 25,
+              "max": 27
+            }
+          }
+        ]
+      }
+    ],
+    "statsByType": [
+      {
+        "ref": "Grants Skill: Level # Lightning Bolt",
+        "type": "skill",
+        "sources": [
+          {
+            "value": 19,
+            "min": 19,
+            "max": 19
+          }
+        ]
+      },
+      {
+        "ref": "# to Intelligence",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 27,
+            "min": 25,
+            "max": 27
+          }
+        ]
+      }
+    ]
+  },
+  "filters": {
+    "searchExact": {
+      "baseType": "Voltaic Staff",
+      "baseTypeTrade": "Voltaic Staff"
+    },
+    "trade": {
+      "offline": false,
+      "onlineInLeague": false,
+      "listingType": "securable",
+      "listed": null,
+      "league": "Standard",
+      "collapseListings": "api"
+    },
+    "searchRelaxed": {
+      "category": "Staff",
+      "disabled": false
+    },
+    "augmentSockets": {
+      "value": 2,
+      "disabled": true
+    },
+    "itemEditorSelection": {
+      "disabled": true,
+      "editing": false,
+      "value": "None"
+    },
+    "corrupted": {
+      "value": false,
+      "twice": false,
+      "exact": false
+    },
+    "rarity": {
+      "value": "nonunique",
+      "disabled": false
+    },
+    "itemLevel": {
+      "value": 81,
+      "disabled": true
+    },
+    "tempAugmentStorage": []
+  },
+  "stats": [
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_intelligence"
+      ],
+      "statRef": "+# total to Intelligence",
+      "text": "+# total to Intelligence ",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Sage",
+          "tier": 3,
+          "tags": [
+            "Attribute"
+          ]
+        }
+      ],
+      "roll": {
+        "value": 27,
+        "min": 25,
+        "default": {
+          "min": 25,
+          "max": 27
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 1
+      }
+    },
+    {
+      "tradeId": [
+        "skill.lightning_bolt"
+      ],
+      "statRef": "Grants Skill: Level # Lightning Bolt",
+      "text": "Grants Skill: Level # Lightning Bolt",
+      "tag": "skill",
+      "disabled": false,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "skill",
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 19,
+        "min": 19,
+        "default": {
+          "min": 19,
+          "max": 19
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 1
+      }
+    },
+    {
+      "tradeId": [
+        "item.has_empty_modifier"
+      ],
+      "statRef": "# Empty Modifier",
+      "text": "# Empty Modifier",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": "filters.hide_empty_mod",
+      "option": {
+        "value": 0
+      },
+      "oils": null,
+      "sources": [],
+      "roll": {
+        "value": 5,
+        "min": 5,
+        "default": {
+          "min": 5,
+          "max": 5
+        },
+        "dp": false,
+        "isNegated": false
+      }
+    }
+  ],
+  "rung0": {
+    "stats": [
+      "pseudo.pseudo_total_intelligence",
+      "skill.lightning_bolt"
+    ],
+    "body": "{\"query\":{\"status\":{\"option\":\"securable\"},\"stats\":[{\"type\":\"and\",\"filters\":[{\"id\":\"pseudo.pseudo_total_intelligence\",\"value\":{\"min\":25},\"disabled\":false},{\"id\":\"skill.lightning_bolt\",\"value\":{\"min\":19},\"disabled\":false}]}],\"filters\":{\"trade_filters\":{\"filters\":{\"collapse\":{\"option\":\"true\"}}},\"type_filters\":{\"filters\":{\"category\":{\"option\":\"weapon.staff\"},\"rarity\":{\"option\":\"nonunique\"}}},\"misc_filters\":{\"filters\":{\"identified\":{\"option\":\"true\"},\"corrupted\":{\"option\":\"false\"},\"mirrored\":{\"option\":\"false\"},\"sanctified\":{\"option\":\"false\"}}}}},\"sort\":{\"price\":\"asc\"}}",
+    "bodyError": null
+  }
+}

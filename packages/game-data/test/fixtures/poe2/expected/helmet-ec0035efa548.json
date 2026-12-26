@@ -1,0 +1,528 @@
+{
+  "oracle": "poe2/renderer/src: parseClipboard -> createPresets (the active preset) -> createTradeRequest over the suggester rung 0 (cloneStats + unimpose); pseudo rules on (#513); the live trade-data lookups stubbed to no-ops",
+  "item": "helmet-ec0035efa548.txt",
+  "opts": {
+    "league": "Standard",
+    "currency": null,
+    "listingType": "securable",
+    "collapseListings": "api",
+    "activateStockFilter": false,
+    "searchStatRange": 10,
+    "useEn": true,
+    "defaultAllSelected": false
+  },
+  "active": "filters.preset_pseudo",
+  "parsed": {
+    "rarity": "Rare",
+    "category": "Helmet",
+    "name": "Closed Helm",
+    "refName": "Closed Helm",
+    "itemLevel": 71,
+    "quality": null,
+    "isUnidentified": false,
+    "isCorrupted": false,
+    "isMirrored": false,
+    "isFractured": false,
+    "isSanctified": false,
+    "requires": {
+      "level": 52,
+      "str": 28,
+      "dex": 28,
+      "int": 0
+    },
+    "note": null,
+    "unknownModifiers": [],
+    "newMods": [
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Beryl",
+          "tier": 10,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "# to maximum Mana",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_1050105434"
+                ],
+                "implicit": [
+                  "implicit.stat_1050105434"
+                ],
+                "fractured": [
+                  "fractured.stat_1050105434"
+                ],
+                "enchant": [
+                  "enchant.stat_1050105434"
+                ],
+                "rune": [
+                  "rune.stat_1050105434"
+                ],
+                "desecrated": [
+                  "desecrated.stat_1050105434"
+                ],
+                "crafted": [
+                  "crafted.stat_1050105434"
+                ]
+              }
+            },
+            "translation": {
+              "string": "# to maximum Mana"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 10,
+              "min": 10,
+              "max": 14
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Archaeology",
+          "tier": 1,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% increased Rarity of Items found",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_3917489142"
+                ],
+                "implicit": [
+                  "implicit.stat_3917489142"
+                ],
+                "fractured": [
+                  "fractured.stat_3917489142"
+                ],
+                "enchant": [
+                  "enchant.stat_3917489142"
+                ],
+                "rune": [
+                  "rune.stat_3917489142"
+                ],
+                "desecrated": [
+                  "desecrated.stat_3917489142"
+                ],
+                "crafted": [
+                  "crafted.stat_3917489142"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% increased Rarity of Items found"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 18,
+              "min": 15,
+              "max": 18
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Apt",
+          "tier": 4,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% increased Attribute Requirements",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_3639275092"
+                ],
+                "fractured": [
+                  "fractured.stat_3639275092"
+                ],
+                "enchant": [
+                  "enchant.stat_3639275092"
+                ],
+                "desecrated": [
+                  "desecrated.stat_3639275092"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% reduced Attribute Requirements"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": -20,
+              "min": -20,
+              "max": -20
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Furring",
+          "tier": 1,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% of Armour also applies to Elemental Damage",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_3362812763"
+                ],
+                "implicit": [
+                  "implicit.stat_3362812763"
+                ],
+                "fractured": [
+                  "fractured.stat_3362812763"
+                ],
+                "rune": [
+                  "rune.stat_3362812763"
+                ],
+                "desecrated": [
+                  "desecrated.stat_3362812763"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% of Armour also applies to Elemental Damage"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 42,
+              "min": 38,
+              "max": 43
+            }
+          }
+        ]
+      }
+    ],
+    "statsByType": [
+      {
+        "ref": "# to maximum Mana",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 10,
+            "min": 10,
+            "max": 14
+          }
+        ]
+      },
+      {
+        "ref": "#% increased Rarity of Items found",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 18,
+            "min": 15,
+            "max": 18
+          }
+        ]
+      },
+      {
+        "ref": "#% increased Attribute Requirements",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": -20,
+            "min": -20,
+            "max": -20
+          }
+        ]
+      },
+      {
+        "ref": "#% of Armour also applies to Elemental Damage",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 42,
+            "min": 38,
+            "max": 43
+          }
+        ]
+      }
+    ]
+  },
+  "filters": {
+    "searchExact": {
+      "baseType": "Closed Helm",
+      "baseTypeTrade": "Closed Helm"
+    },
+    "trade": {
+      "offline": false,
+      "onlineInLeague": false,
+      "listingType": "securable",
+      "listed": null,
+      "league": "Standard",
+      "collapseListings": "api"
+    },
+    "searchRelaxed": {
+      "category": "Helmet",
+      "disabled": false
+    },
+    "augmentSockets": {
+      "value": 1,
+      "disabled": true
+    },
+    "itemEditorSelection": {
+      "disabled": true,
+      "editing": false,
+      "value": "None"
+    },
+    "requires": {
+      "level": {
+        "value": 52,
+        "disabled": true
+      }
+    },
+    "corrupted": {
+      "value": false,
+      "twice": false,
+      "exact": false
+    },
+    "rarity": {
+      "value": "nonunique",
+      "disabled": false
+    },
+    "itemLevel": {
+      "value": 71,
+      "disabled": true
+    },
+    "tempAugmentStorage": []
+  },
+  "stats": [
+    {
+      "tradeId": [
+        "item.armour"
+      ],
+      "statRef": "Armour: #",
+      "text": "Armour: #",
+      "tag": "property",
+      "disabled": false,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [],
+      "roll": {
+        "value": 153,
+        "min": 153,
+        "default": {
+          "min": 153,
+          "max": 154
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 1
+      }
+    },
+    {
+      "tradeId": [
+        "item.evasion_rating"
+      ],
+      "statRef": "Evasion Rating: #",
+      "text": "Evasion Rating: #",
+      "tag": "property",
+      "disabled": false,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [],
+      "roll": {
+        "value": 138,
+        "min": 137,
+        "default": {
+          "min": 137,
+          "max": 138
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 1
+      }
+    },
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_mana"
+      ],
+      "statRef": "+# total maximum Mana",
+      "text": "+# total maximum Mana ",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Beryl",
+          "tier": 10,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 10,
+        "min": 10,
+        "default": {
+          "min": 10,
+          "max": 11
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_3917489142"
+      ],
+      "statRef": "#% increased Rarity of Items found",
+      "text": "#% increased Rarity of Items found",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Archaeology",
+          "tier": 1,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 18,
+        "min": 16,
+        "default": {
+          "min": 16,
+          "max": 18
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 1
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_3639275092"
+      ],
+      "statRef": "#% increased Attribute Requirements",
+      "text": "#% reduced Attribute Requirements",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Apt",
+          "tier": 4,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 20,
+        "min": 20,
+        "default": {
+          "min": 20,
+          "max": 20
+        },
+        "dp": false,
+        "isNegated": true,
+        "tradeInvert": true,
+        "goodness": 1
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_3362812763"
+      ],
+      "statRef": "#% of Armour also applies to Elemental Damage",
+      "text": "#% of Armour also applies to Elemental Damage",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Furring",
+          "tier": 1,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 42,
+        "min": 38,
+        "default": {
+          "min": 38,
+          "max": 43
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.8
+      }
+    },
+    {
+      "tradeId": [
+        "item.has_empty_modifier"
+      ],
+      "statRef": "# Empty Modifier",
+      "text": "# Empty Modifier",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": "filters.hide_empty_mod",
+      "option": {
+        "value": 1
+      },
+      "oils": null,
+      "sources": [],
+      "roll": {
+        "value": 2,
+        "min": 2,
+        "default": {
+          "min": 2,
+          "max": 2
+        },
+        "dp": false,
+        "isNegated": false
+      }
+    }
+  ],
+  "rung0": {
+    "stats": [
+      "item.armour",
+      "item.evasion_rating",
+      "pseudo.pseudo_total_mana",
+      "explicit.stat_3917489142",
+      "explicit.stat_3639275092",
+      "explicit.stat_3362812763"
+    ],
+    "body": "{\"query\":{\"status\":{\"option\":\"securable\"},\"stats\":[{\"type\":\"and\",\"filters\":[{\"id\":\"pseudo.pseudo_total_mana\",\"value\":{\"min\":10},\"disabled\":false},{\"id\":\"explicit.stat_3917489142\",\"value\":{\"min\":16},\"disabled\":false},{\"id\":\"explicit.stat_3639275092\",\"value\":{\"max\":-20},\"disabled\":false},{\"id\":\"explicit.stat_3362812763\",\"value\":{\"min\":38},\"disabled\":false}]}],\"filters\":{\"trade_filters\":{\"filters\":{\"collapse\":{\"option\":\"true\"}}},\"type_filters\":{\"filters\":{\"category\":{\"option\":\"armour.helmet\"},\"rarity\":{\"option\":\"nonunique\"}}},\"misc_filters\":{\"filters\":{\"identified\":{\"option\":\"true\"},\"corrupted\":{\"option\":\"false\"},\"mirrored\":{\"option\":\"false\"},\"sanctified\":{\"option\":\"false\"}}},\"equipment_filters\":{\"filters\":{\"ar\":{\"min\":153},\"ev\":{\"min\":137}}}}},\"sort\":{\"price\":\"asc\"}}",
+    "bodyError": null
+  }
+}

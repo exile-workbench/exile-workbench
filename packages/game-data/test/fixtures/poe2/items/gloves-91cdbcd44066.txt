@@ -1,0 +1,22 @@
+Item Class: Gloves
+Rarity: Rare
+Agony Hold
+Commander Gauntlets
+--------
+Armour: 94
+Evasion Rating: 85
+--------
+Requires: Level 70, 48 Str, 48 Dex
+--------
+Item Level: 71
+--------
+{ Prefix Modifier "Precise" (Tier: 9) }
++17(11-32) to Accuracy Rating
+{ Prefix Modifier "Teal" (Tier: 6) }
++52(35-54) to maximum Mana
+{ Suffix Modifier "of the Falcon" (Tier: 6) }
++20(17-20) to Dexterity
+{ Suffix Modifier "of the Thunderhead" (Tier: 5) }
++22(21-25)% to Lightning Resistance
+{ Suffix Modifier "of Regrowth" (Tier: 2) }
+Gain 4 Life per Enemy Hit with Attacks

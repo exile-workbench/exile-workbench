@@ -1,0 +1,23 @@
+Item Class: Helmets
+Rarity: Rare
+Eagle Corona
+Desert Cap
+--------
+Evasion Rating: 481 (augmented)
+--------
+Requires: Level 70, 99 Dex
+--------
+Item Level: 76
+--------
+{ Prefix Modifier "Blurred" (Tier: 4) }
++107(88-116) to Evasion Rating
+{ Prefix Modifier "Drifter's" (Tier: 5) }
+15(14-20)% increased Evasion Rating
+{ Prefix Modifier "Hunter's" (Tier: 3) }
++277(237-346) to Accuracy Rating
+{ Prefix Modifier "Drifter's" (Tier: 5) }
++11(9-16) to maximum Mana
+{ Suffix Modifier "of Archaeology" (Tier: 1) }
+18(15-18)% increased Rarity of Items found
+{ Suffix Modifier "of the Storm" (Tier: 6) }
++17(16-20)% to Lightning Resistance

@@ -1,0 +1,18 @@
+Item Class: One Hand Maces
+Rarity: Rare
+Storm Knell
+Warpick
+--------
+Physical Damage: 40-60
+Elemental Damage: 5-95 (lightning)
+Critical Hit Chance: 7.00%
+Attacks per Second: 1.45
+--------
+Requires: Level 60, 108 Str
+--------
+Item Level: 75
+--------
+{ Prefix Modifier "Shocking" (Tier: 4) — Damage, Elemental, Lightning, Attack }
+Adds 5(1-5) to 95(62-99) Lightning Damage
+{ Suffix Modifier "of Radiance" (Tier: 1) — Attack }
++57(41-60) to Accuracy Rating

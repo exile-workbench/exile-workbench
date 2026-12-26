@@ -1,0 +1,647 @@
+{
+  "oracle": "poe2/renderer/src: parseClipboard -> createPresets (the active preset) -> createTradeRequest over the suggester rung 0 (cloneStats + unimpose); pseudo rules on (#513); the live trade-data lookups stubbed to no-ops",
+  "item": "belt-f914dace5fca.txt",
+  "opts": {
+    "league": "Standard",
+    "currency": null,
+    "listingType": "securable",
+    "collapseListings": "api",
+    "activateStockFilter": false,
+    "searchStatRange": 10,
+    "useEn": true,
+    "defaultAllSelected": false
+  },
+  "active": "filters.preset_pseudo",
+  "parsed": {
+    "rarity": "Rare",
+    "category": "Belt",
+    "name": "Mail Belt",
+    "refName": "Mail Belt",
+    "itemLevel": 78,
+    "quality": null,
+    "isUnidentified": false,
+    "isCorrupted": false,
+    "isMirrored": false,
+    "isFractured": false,
+    "isSanctified": false,
+    "requires": {
+      "level": 40,
+      "str": 0,
+      "dex": 0,
+      "int": 0
+    },
+    "note": null,
+    "unknownModifiers": [],
+    "newMods": [
+      {
+        "info": {
+          "type": "implicit",
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% reduced Flask Charges used",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_644456512"
+                ],
+                "implicit": [
+                  "implicit.stat_644456512"
+                ],
+                "fractured": [
+                  "fractured.stat_644456512"
+                ],
+                "desecrated": [
+                  "desecrated.stat_644456512"
+                ]
+              },
+              "inverted": true
+            },
+            "translation": {
+              "string": "#% reduced Flask Charges used"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": -15,
+              "min": -15,
+              "max": -10
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "implicit",
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "Has # Charm Slot",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_1416292992"
+                ],
+                "implicit": [
+                  "implicit.stat_1416292992"
+                ]
+              }
+            },
+            "translation": {
+              "string": "Has # Charm Slot"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 1,
+              "min": 1,
+              "max": 3,
+              "option": 1
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Robust",
+          "tier": 5,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "# to maximum Life",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_3299347043"
+                ],
+                "implicit": [
+                  "implicit.stat_3299347043"
+                ],
+                "fractured": [
+                  "fractured.stat_3299347043"
+                ],
+                "enchant": [
+                  "enchant.stat_3299347043"
+                ],
+                "rune": [
+                  "rune.stat_3299347043"
+                ],
+                "desecrated": [
+                  "desecrated.stat_3299347043"
+                ],
+                "crafted": [
+                  "crafted.stat_3299347043"
+                ]
+              }
+            },
+            "translation": {
+              "string": "# to maximum Life"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 81,
+              "min": 70,
+              "max": 84
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Refreshing",
+          "tier": 3,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% increased Flask Life Recovery rate",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_51994685"
+                ],
+                "fractured": [
+                  "fractured.stat_51994685"
+                ],
+                "desecrated": [
+                  "desecrated.stat_51994685"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% increased Flask Life Recovery rate"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 28,
+              "min": 23,
+              "max": 28
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Storm",
+          "tier": 6,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% to Lightning Resistance",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_1671376347"
+                ],
+                "implicit": [
+                  "implicit.stat_1671376347"
+                ],
+                "fractured": [
+                  "fractured.stat_1671376347"
+                ],
+                "enchant": [
+                  "enchant.stat_1671376347"
+                ],
+                "rune": [
+                  "rune.stat_1671376347"
+                ],
+                "desecrated": [
+                  "desecrated.stat_1671376347"
+                ],
+                "crafted": [
+                  "crafted.stat_1671376347"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% to Lightning Resistance"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 20,
+              "min": 16,
+              "max": 20
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Restraint",
+          "tier": 3,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% reduced Charm Charges used",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_1570770415"
+                ],
+                "implicit": [
+                  "implicit.stat_1570770415"
+                ],
+                "fractured": [
+                  "fractured.stat_1570770415"
+                ],
+                "desecrated": [
+                  "desecrated.stat_1570770415"
+                ]
+              },
+              "inverted": true
+            },
+            "translation": {
+              "string": "#% reduced Charm Charges used"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": -19,
+              "min": -19,
+              "max": -17
+            }
+          }
+        ]
+      }
+    ],
+    "statsByType": [
+      {
+        "ref": "#% reduced Flask Charges used",
+        "type": "implicit",
+        "sources": [
+          {
+            "value": -15,
+            "min": -15,
+            "max": -10
+          }
+        ]
+      },
+      {
+        "ref": "Has # Charm Slot",
+        "type": "implicit",
+        "sources": [
+          {
+            "value": 1,
+            "min": 1,
+            "max": 3
+          }
+        ]
+      },
+      {
+        "ref": "# to maximum Life",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 81,
+            "min": 70,
+            "max": 84
+          }
+        ]
+      },
+      {
+        "ref": "#% increased Flask Life Recovery rate",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 28,
+            "min": 23,
+            "max": 28
+          }
+        ]
+      },
+      {
+        "ref": "#% to Lightning Resistance",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 20,
+            "min": 16,
+            "max": 20
+          }
+        ]
+      },
+      {
+        "ref": "#% reduced Charm Charges used",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": -19,
+            "min": -19,
+            "max": -17
+          }
+        ]
+      }
+    ]
+  },
+  "filters": {
+    "searchExact": {
+      "baseType": "Mail Belt",
+      "baseTypeTrade": "Mail Belt"
+    },
+    "trade": {
+      "offline": false,
+      "onlineInLeague": false,
+      "listingType": "securable",
+      "listed": null,
+      "league": "Standard",
+      "collapseListings": "api"
+    },
+    "searchRelaxed": {
+      "category": "Belt",
+      "disabled": false
+    },
+    "itemEditorSelection": {
+      "disabled": true,
+      "editing": false,
+      "value": "None"
+    },
+    "corrupted": {
+      "value": false,
+      "twice": false,
+      "exact": false
+    },
+    "rarity": {
+      "value": "nonunique",
+      "disabled": false
+    },
+    "itemLevel": {
+      "value": 78,
+      "disabled": true
+    }
+  },
+  "stats": [
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_elemental_resistance"
+      ],
+      "statRef": "#% total Elemental Resistance",
+      "text": "#% total Elemental Resistance ",
+      "tag": "pseudo",
+      "disabled": false,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Storm",
+          "tier": 6,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 20,
+        "min": 18,
+        "default": {
+          "min": 18,
+          "max": 20
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 1
+      }
+    },
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_lightning_resistance"
+      ],
+      "statRef": "#% total to Lightning Resistance",
+      "text": "#% total to Lightning Resistance ",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": "filters.hide_ele_res",
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Storm",
+          "tier": 6,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 20,
+        "min": 18,
+        "default": {
+          "min": 18,
+          "max": 20
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 1
+      }
+    },
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_life"
+      ],
+      "statRef": "+# total maximum Life",
+      "text": "+# total maximum Life ",
+      "tag": "pseudo",
+      "disabled": false,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Robust",
+          "tier": 5,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 81,
+        "min": 72,
+        "default": {
+          "min": 72,
+          "max": 84
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.7857142857142857
+      }
+    },
+    {
+      "tradeId": [
+        "implicit.stat_644456512"
+      ],
+      "statRef": "#% reduced Flask Charges used",
+      "text": "#% reduced Flask Charges used",
+      "tag": "implicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "implicit",
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 15,
+        "min": 13,
+        "default": {
+          "min": 13,
+          "max": 15
+        },
+        "dp": false,
+        "isNegated": true,
+        "tradeInvert": false,
+        "goodness": 1
+      }
+    },
+    {
+      "tradeId": [
+        "implicit.stat_1416292992"
+      ],
+      "statRef": "Has # Charm Slot",
+      "text": "Has # Charm Slot",
+      "tag": "implicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "implicit",
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 1,
+        "min": 1,
+        "default": {
+          "min": 1,
+          "max": 2
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_51994685"
+      ],
+      "statRef": "#% increased Flask Life Recovery rate",
+      "text": "#% increased Flask Life Recovery rate",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Refreshing",
+          "tier": 3,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 28,
+        "min": 25,
+        "default": {
+          "min": 25,
+          "max": 28
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 1
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_1570770415"
+      ],
+      "statRef": "#% reduced Charm Charges used",
+      "text": "#% reduced Charm Charges used",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Restraint",
+          "tier": 3,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 19,
+        "min": 17,
+        "default": {
+          "min": 17,
+          "max": 19
+        },
+        "dp": false,
+        "isNegated": true,
+        "tradeInvert": false,
+        "goodness": 1
+      }
+    },
+    {
+      "tradeId": [
+        "item.has_empty_modifier"
+      ],
+      "statRef": "# Empty Modifier",
+      "text": "# Empty Modifier",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": "filters.hide_empty_mod",
+      "option": {
+        "value": 0
+      },
+      "oils": null,
+      "sources": [],
+      "roll": {
+        "value": 2,
+        "min": 2,
+        "default": {
+          "min": 2,
+          "max": 2
+        },
+        "dp": false,
+        "isNegated": false
+      }
+    }
+  ],
+  "rung0": {
+    "stats": [
+      "pseudo.pseudo_total_elemental_resistance",
+      "pseudo.pseudo_total_life",
+      "implicit.stat_644456512",
+      "implicit.stat_1416292992",
+      "explicit.stat_51994685",
+      "explicit.stat_1570770415"
+    ],
+    "body": "{\"query\":{\"status\":{\"option\":\"securable\"},\"stats\":[{\"type\":\"and\",\"filters\":[{\"id\":\"pseudo.pseudo_total_elemental_resistance\",\"value\":{\"min\":18},\"disabled\":false},{\"id\":\"pseudo.pseudo_total_life\",\"value\":{\"min\":72},\"disabled\":false},{\"id\":\"implicit.stat_644456512\",\"value\":{\"min\":13},\"disabled\":false},{\"id\":\"implicit.stat_1416292992\",\"value\":{\"min\":1},\"disabled\":false},{\"id\":\"explicit.stat_51994685\",\"value\":{\"min\":25},\"disabled\":false},{\"id\":\"explicit.stat_1570770415\",\"value\":{\"min\":17},\"disabled\":false}]}],\"filters\":{\"trade_filters\":{\"filters\":{\"collapse\":{\"option\":\"true\"}}},\"type_filters\":{\"filters\":{\"category\":{\"option\":\"accessory.belt\"},\"rarity\":{\"option\":\"nonunique\"}}},\"misc_filters\":{\"filters\":{\"identified\":{\"option\":\"true\"},\"corrupted\":{\"option\":\"false\"},\"mirrored\":{\"option\":\"false\"},\"sanctified\":{\"option\":\"false\"}}}}},\"sort\":{\"price\":\"asc\"}}",
+    "bodyError": null
+  }
+}

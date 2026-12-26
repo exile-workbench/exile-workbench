@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "anyOf": [
+    {
+      "type": "string",
+      "enum": [
+        "search",
+        "fetch",
+        "exchange",
+        "history",
+        "trade-data",
+        "ninja",
+        "cdn",
+        "stash-items",
+        "character",
+        "ninja-builds",
+        "character-poe2"
+      ]
+    },
+    {
+      "type": "string",
+      "pattern": "^plugin\\.[\\s\\S]{0,}\\.[\\s\\S]{0,}$"
+    }
+  ]
+}

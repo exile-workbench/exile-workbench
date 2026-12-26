@@ -1,0 +1,541 @@
+{
+  "oracle": "poe2/renderer/src: parseClipboard -> createPresets (the active preset) -> createTradeRequest over the suggester rung 0 (cloneStats + unimpose); pseudo rules on (#513); the live trade-data lookups stubbed to no-ops",
+  "item": "ring-72b39432bc65.txt",
+  "opts": {
+    "league": "Standard",
+    "currency": null,
+    "listingType": "securable",
+    "collapseListings": "api",
+    "activateStockFilter": false,
+    "searchStatRange": 10,
+    "useEn": true,
+    "defaultAllSelected": false
+  },
+  "active": "filters.preset_pseudo",
+  "parsed": {
+    "rarity": "Rare",
+    "category": "Ring",
+    "name": "Iron Ring",
+    "refName": "Iron Ring",
+    "itemLevel": 81,
+    "quality": null,
+    "isUnidentified": false,
+    "isCorrupted": false,
+    "isMirrored": false,
+    "isFractured": false,
+    "isSanctified": false,
+    "requires": {
+      "level": 52,
+      "str": 0,
+      "dex": 0,
+      "int": 0
+    },
+    "note": null,
+    "unknownModifiers": [],
+    "newMods": [
+      {
+        "info": {
+          "type": "implicit",
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "Adds # to # Physical Damage to Attacks",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_3032590688"
+                ],
+                "implicit": [
+                  "implicit.stat_3032590688"
+                ],
+                "fractured": [
+                  "fractured.stat_3032590688"
+                ],
+                "rune": [
+                  "rune.stat_3032590688"
+                ],
+                "desecrated": [
+                  "desecrated.stat_3032590688"
+                ]
+              }
+            },
+            "translation": {
+              "string": "Adds # to # Physical Damage to Attacks"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 2.5,
+              "min": 2.5,
+              "max": 2.5
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Blistering",
+          "tier": 4,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% increased Fire Damage",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_3962278098"
+                ],
+                "fractured": [
+                  "fractured.stat_3962278098"
+                ],
+                "rune": [
+                  "rune.stat_3962278098"
+                ],
+                "desecrated": [
+                  "desecrated.stat_3962278098"
+                ],
+                "crafted": [
+                  "crafted.stat_3962278098"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% increased Fire Damage"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 15,
+              "min": 13,
+              "max": 17
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Hailing",
+          "tier": 2,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% increased Cold Damage",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_3291658075"
+                ],
+                "fractured": [
+                  "fractured.stat_3291658075"
+                ],
+                "desecrated": [
+                  "desecrated.stat_3291658075"
+                ],
+                "crafted": [
+                  "crafted.stat_3291658075"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% increased Cold Damage"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 24,
+              "min": 23,
+              "max": 26
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Coursing",
+          "tier": 3,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% increased Lightning Damage",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_2231156303"
+                ],
+                "implicit": [
+                  "implicit.stat_2231156303"
+                ],
+                "fractured": [
+                  "fractured.stat_2231156303"
+                ],
+                "desecrated": [
+                  "desecrated.stat_2231156303"
+                ],
+                "crafted": [
+                  "crafted.stat_2231156303"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% increased Lightning Damage"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 20,
+              "min": 18,
+              "max": 22
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Goliath",
+          "tier": 3,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "# to Strength",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_4080418644"
+                ],
+                "implicit": [
+                  "implicit.stat_4080418644"
+                ],
+                "fractured": [
+                  "fractured.stat_4080418644"
+                ],
+                "enchant": [
+                  "enchant.stat_4080418644"
+                ],
+                "rune": [
+                  "rune.stat_4080418644"
+                ],
+                "desecrated": [
+                  "desecrated.stat_4080418644"
+                ],
+                "crafted": [
+                  "crafted.stat_4080418644"
+                ]
+              }
+            },
+            "translation": {
+              "string": "# to Strength"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 27,
+              "min": 25,
+              "max": 27
+            }
+          }
+        ]
+      }
+    ],
+    "statsByType": [
+      {
+        "ref": "Adds # to # Physical Damage to Attacks",
+        "type": "implicit",
+        "sources": [
+          {
+            "value": 2.5,
+            "min": 2.5,
+            "max": 2.5
+          }
+        ]
+      },
+      {
+        "ref": "#% increased Fire Damage",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 15,
+            "min": 13,
+            "max": 17
+          }
+        ]
+      },
+      {
+        "ref": "#% increased Cold Damage",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 24,
+            "min": 23,
+            "max": 26
+          }
+        ]
+      },
+      {
+        "ref": "#% increased Lightning Damage",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 20,
+            "min": 18,
+            "max": 22
+          }
+        ]
+      },
+      {
+        "ref": "# to Strength",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 27,
+            "min": 25,
+            "max": 27
+          }
+        ]
+      }
+    ]
+  },
+  "filters": {
+    "searchExact": {
+      "baseType": "Iron Ring",
+      "baseTypeTrade": "Iron Ring"
+    },
+    "trade": {
+      "offline": false,
+      "onlineInLeague": false,
+      "listingType": "securable",
+      "listed": null,
+      "league": "Standard",
+      "collapseListings": "api"
+    },
+    "searchRelaxed": {
+      "category": "Ring",
+      "disabled": false
+    },
+    "itemEditorSelection": {
+      "disabled": true,
+      "editing": false,
+      "value": "None"
+    },
+    "corrupted": {
+      "value": false,
+      "twice": false,
+      "exact": false
+    },
+    "rarity": {
+      "value": "nonunique",
+      "disabled": false
+    },
+    "itemLevel": {
+      "value": 81,
+      "disabled": true
+    }
+  },
+  "stats": [
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_strength"
+      ],
+      "statRef": "+# total to Strength",
+      "text": "+# total to Strength ",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Goliath",
+          "tier": 3,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 27,
+        "min": 25,
+        "default": {
+          "min": 25,
+          "max": 27
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 1
+      }
+    },
+    {
+      "tradeId": [
+        "implicit.stat_3032590688"
+      ],
+      "statRef": "Adds # to # Physical Damage to Attacks",
+      "text": "Adds # to # Physical Damage to Attacks",
+      "tag": "implicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "implicit",
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 2,
+        "min": 2,
+        "default": {
+          "min": 2,
+          "max": 3
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 1
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_3962278098"
+      ],
+      "statRef": "#% increased Fire Damage",
+      "text": "#% increased Fire Damage",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Blistering",
+          "tier": 4,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 15,
+        "min": 13,
+        "default": {
+          "min": 13,
+          "max": 17
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.5
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_3291658075"
+      ],
+      "statRef": "#% increased Cold Damage",
+      "text": "#% increased Cold Damage",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Hailing",
+          "tier": 2,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 24,
+        "min": 23,
+        "default": {
+          "min": 23,
+          "max": 26
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.3333333333333333
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_2231156303"
+      ],
+      "statRef": "#% increased Lightning Damage",
+      "text": "#% increased Lightning Damage",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Coursing",
+          "tier": 3,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 20,
+        "min": 18,
+        "default": {
+          "min": 18,
+          "max": 22
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.5
+      }
+    },
+    {
+      "tradeId": [
+        "item.has_empty_modifier"
+      ],
+      "statRef": "# Empty Modifier",
+      "text": "# Empty Modifier",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": "filters.hide_empty_mod",
+      "option": {
+        "value": 2
+      },
+      "oils": null,
+      "sources": [],
+      "roll": {
+        "value": 2,
+        "min": 2,
+        "default": {
+          "min": 2,
+          "max": 2
+        },
+        "dp": false,
+        "isNegated": false
+      }
+    }
+  ],
+  "rung0": {
+    "stats": [
+      "pseudo.pseudo_total_strength",
+      "implicit.stat_3032590688",
+      "explicit.stat_3962278098",
+      "explicit.stat_3291658075",
+      "explicit.stat_2231156303"
+    ],
+    "body": "{\"query\":{\"status\":{\"option\":\"securable\"},\"stats\":[{\"type\":\"and\",\"filters\":[{\"id\":\"pseudo.pseudo_total_strength\",\"value\":{\"min\":25},\"disabled\":false},{\"id\":\"implicit.stat_3032590688\",\"value\":{\"min\":2},\"disabled\":false},{\"id\":\"explicit.stat_3962278098\",\"value\":{\"min\":13},\"disabled\":false},{\"id\":\"explicit.stat_3291658075\",\"value\":{\"min\":23},\"disabled\":false},{\"id\":\"explicit.stat_2231156303\",\"value\":{\"min\":18},\"disabled\":false}]}],\"filters\":{\"trade_filters\":{\"filters\":{\"collapse\":{\"option\":\"true\"}}},\"type_filters\":{\"filters\":{\"category\":{\"option\":\"accessory.ring\"},\"rarity\":{\"option\":\"nonunique\"}}},\"misc_filters\":{\"filters\":{\"identified\":{\"option\":\"true\"},\"corrupted\":{\"option\":\"false\"},\"mirrored\":{\"option\":\"false\"},\"sanctified\":{\"option\":\"false\"}}}}},\"sort\":{\"price\":\"asc\"}}",
+    "bodyError": null
+  }
+}

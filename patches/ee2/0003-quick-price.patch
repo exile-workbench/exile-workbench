@@ -1,0 +1,241 @@
+ee2/0003-quick-price: the quick price widget's registration in widget-registry.ts (from @ew/poe2-panel/quick), the
+price-check widget's suggestQuickKey and suggestAutoCopy with their defaults, the quick key's hotkey row and its copy-item
+action to price-suggest-quick with focusOverlay, the auto-copy checkbox, and the upgrade of a stored config on every load
+without a configVersion bump (S6 R5, R32, AC5, AC31). The host the registration builds is also the ew-price-panel's
+(setPanelHost), and both auto-copy through main's set-clipboard, which ipc/types.ts adds to IpcUserAction (S6 R13, R31).
+The host also relays main's price progress (MAIN->CLIENT::ew-price-progress, added to IpcEvent) as onProgress (S21 R17).
+The screen price key's action and its hotkey row stand beside the quick key's, and the registration mounts the layer its
+labels are drawn on, over two more IpcEvents (S39 R1, R2, R13).
+The My Market widget is registered on the same host and put once, closed, into a stored config (S20 R29).
+
+diff --git a/ipc/types.ts b/ipc/types.ts
+index 9ddef094..4a4ca90a 100644
+--- a/ipc/types.ts
++++ b/ipc/types.ts
+@@ -95,7 +95,12 @@ export type IpcEvent =
+   | IpcConfigChanged
+   | IpcUserAction
+   | IpcWriteToFile
+-  | IpcReparseLog;
++  | IpcReparseLog
++  // EW: main's price progress relay, one frame per event (S21 R17).
++  | IpcEwPriceProgress
++  // EW: the screen price's labels and the page's word that they are off the screen (S39 R2).
++  | IpcEwScreenPrice
++  | IpcEwScreenCleared;
+ 
+ export type IpcEventPayload<
+   Name extends IpcEvent["name"],
+@@ -180,6 +185,19 @@ type IpcWidgetAction = Event<
+   }
+ >;
+ 
++// EW: the payload is parsed by the panel's PoE2 adapter (S21 R17, R18).
++type IpcEwPriceProgress = Event<
++  "MAIN->CLIENT::ew-price-progress",
++  { seq: number; progress: unknown }
++>;
++
++// EW: the payload is parsed by the labels' mount (S39 R2, R13).
++type IpcEwScreenPrice = Event<"MAIN->CLIENT::ew-screen-price", unknown>;
++type IpcEwScreenCleared = Event<
++  "CLIENT->MAIN::ew-screen-cleared",
++  { seq: number }
++>;
++
+ type IpcItemText = Event<
+   "MAIN->CLIENT::item-text",
+   {
+@@ -223,6 +241,11 @@ type IpcUserAction = Event<
+       action: "stash-search";
+       text: string;
+     }
++  | {
++      // EW: main writes text to the system clipboard (apt/0004, S6 R13, R31).
++      action: "set-clipboard";
++      text: string;
++    }
+ >;
+ 
+ type IpcWriteToFile = Event<
+diff --git a/renderer/src/web/Config.ts b/renderer/src/web/Config.ts
+index 68b7afb3..7ea328b0 100644
+--- a/renderer/src/web/Config.ts
++++ b/renderer/src/web/Config.ts
+@@ -2,6 +2,9 @@ import { reactive as deepReactive, shallowRef, toRaw } from "vue";
+ import isDeepEqual from "fast-deep-equal";
+ import { Host } from "@/web/background/IPC";
+ import { HostConfig, ShortcutAction } from "@ipc/types";
++import { upgradeMyMarket } from "@ew/poe2-panel/my-market/my-market-config";
++import { quickAction, upgradeQuick } from "@ew/poe2-panel/quick/quick-config";
++import { screenAction } from "@ew/poe2-panel/quick/screen-key";
+ import type * as widget from "./overlay/widgets";
+ import type { StashSearchWidget } from "./stash-search/widget";
+ import type { ItemCheckWidget } from "./item-check/widget";
+@@ -680,6 +683,10 @@ function upgradeConfig(_config: Config): Config {
+     config.configVersion = 34;
+   }
+ 
++  // EW: the quick price's settings and widget, on every load; EE2 owns configVersion (S6 R5).
++  upgradeQuick(config as unknown as { widgets: Record<string, unknown>[] });
++  // EW: the My Market widget, once and closed (S20 R29).
++  upgradeMyMarket(config as unknown as { widgets: Record<string, unknown>[] });
+   if (config.configVersion < 35) {
+     // NOTE: v0.16.0 || poe0.5.5
+     const priceCheck = config.widgets.find(
+@@ -735,6 +742,12 @@ function getConfigForHost(): HostConfig {
+       action: { type: "copy-item", target: "price-check", focusOverlay: true },
+     });
+   }
++  // EW: the quick price key (CapsLock by default, S6 R5).
++  const quick = quickAction(priceCheck);
++  if (quick) actions.push(quick);
++  // EW: the screen price key (Alt + G by default, S39 R1), main's screen read in place of a copy.
++  const screenPrice = screenAction(priceCheck);
++  if (screenPrice) actions.push(screenPrice);
+   actions.push({
+     shortcut: config.overlayKey,
+     action: { type: "toggle-overlay" },
+diff --git a/renderer/src/web/overlay/widget-registry.ts b/renderer/src/web/overlay/widget-registry.ts
+index 9c6c0d69..0b8c2668 100644
+--- a/renderer/src/web/overlay/widget-registry.ts
++++ b/renderer/src/web/overlay/widget-registry.ts
+@@ -12,6 +12,19 @@ import WidgetSettings from "../settings/SettingsWindow.vue";
+ import WidgetXpTracker from "../leveling/WidgetXpTracker.vue";
+ import WidgetNotepad from "../notepad/WidgetNotepad.vue";
+ import WidgetLibrary from "../library/WidgetLibrary.vue";
++import Widget from "./Widget.vue";
++import { MainProcess } from "@/web/background/IPC";
++import { AppConfig } from "@/web/Config";
++import MyMarketWidget from "@ew/poe2-panel/my-market/MyMarketWidget.vue";
++import { myMarketWidget } from "@ew/poe2-panel/my-market/my-market-config";
++import QuickPriceWidget from "@ew/poe2-panel/quick/QuickPriceWidget.vue";
++import {
++  mainBusClipboard,
++  quickWidget,
++  setPanelHost,
++  type QuickHost,
++} from "@ew/poe2-panel/quick/quick-config";
++import { mountScreenLabels } from "@ew/poe2-panel/quick/screen-labels";
+ 
+ type WidgetComponent = Component & { widget: WidgetSpec };
+ 
+@@ -37,3 +50,36 @@ registry.widgets.push(WidgetImageStrip as unknown as WidgetComponent);
+ registry.widgets.push(WidgetDelveGrid as unknown as WidgetComponent);
+ registry.widgets.push(WidgetNotepad as unknown as WidgetComponent);
+ registry.widgets.push(WidgetLibrary as unknown as WidgetComponent);
++// EW: the host the quick widget (S6 R5, R32) and ew-price-panel (R31) share: the quick key's item, main's /ew/price,
++// the user's settings, and auto-copy through main's set-clipboard (apt/0004), which works while the overlay lacks focus.
++const ewHost: QuickHost = {
++  onItemText: (listener) => {
++    const subscription = MainProcess.onEvent("MAIN->CLIENT::item-text", listener);
++    return () => subscription.abort();
++  },
++  fetch: (path, init) => fetch(path, init),
++  setClipboard: mainBusClipboard((event) => {
++    MainProcess.sendEvent(event);
++  }),
++  focusGame: () => {
++    MainProcess.sendEvent({ name: "OVERLAY->MAIN::focus-game", payload: undefined });
++  },
++  settings: () => {
++    const priceCheck = AppConfig("price-check") as unknown as Record<string, unknown>;
++    return {
++      unit: priceCheck.coreCurrency === "chaos" ? "chaos" : "exalted",
++      suggestAutoCopy: priceCheck.suggestAutoCopy === true,
++    };
++  },
++  frame: Widget,
++  onProgress: (listener) => {
++    const subscription = MainProcess.onEvent("MAIN->CLIENT::ew-price-progress", listener);
++    return () => subscription.abort();
++  },
++};
++setPanelHost(ewHost);
++registry.widgets.push(quickWidget(QuickPriceWidget, ewHost) as unknown as WidgetComponent);
++// EW: the screen price's labels, a layer of their own over every widget (S39 R13-R19).
++mountScreenLabels(MainProcess, () => ewHost.settings().unit, () => AppConfig("price-check"));
++// EW: the user's listings, opened from the menu (S20 R29).
++registry.widgets.push(myMarketWidget(MyMarketWidget, ewHost) as unknown as WidgetComponent);
+diff --git a/renderer/src/web/price-check/PriceCheckWindow.vue b/renderer/src/web/price-check/PriceCheckWindow.vue
+index 0022ad32..24752a6a 100644
+--- a/renderer/src/web/price-check/PriceCheckWindow.vue
++++ b/renderer/src/web/price-check/PriceCheckWindow.vue
+@@ -156,6 +156,7 @@ import UnidentifiedResolver from "./unidentified-resolver/UnidentifiedResolver.v
+ import CheckPositionCircle from "./CheckPositionCircle.vue";
+ import AppTitleBar from "@/web/ui/AppTitlebar.vue";
+ import ItemQuickPrice from "@/web/ui/ItemQuickPrice.vue";
++import { QUICK_DEFAULTS } from "@ew/poe2-panel/quick/quick-config";
+ import {
+   PriceCheckWidget,
+   WidgetManager,
+@@ -208,6 +209,7 @@ export default defineComponent({
+         listingType: "securable",
+         savedAugments: {},
+         showItemCheck: true,
++        ...QUICK_DEFAULTS, // EW: the quick price's settings (S6 R5)
+       };
+     },
+   } satisfies WidgetSpec,
+diff --git a/renderer/src/web/price-check/settings-price-check.vue b/renderer/src/web/price-check/settings-price-check.vue
+index 1d3fba96..67458852 100644
+--- a/renderer/src/web/price-check/settings-price-check.vue
++++ b/renderer/src/web/price-check/settings-price-check.vue
+@@ -103,6 +103,10 @@
+         </ui-radio>
+       </div>
+     </div>
++    <!-- EW: auto-copy of the quick price (S6 R5, R31); English only, no i18n key. -->
++    <ui-checkbox class="mb-4" v-model="suggestAutoCopy"
++      >Copy the suggested price to the clipboard</ui-checkbox
++    >
+ 
+     <ui-checkbox class="mb-4" v-model="activateStockFilter">{{
+       t(":select_stock")
+@@ -345,6 +349,10 @@ export default defineComponent({
+         () => configWidget.value,
+         "lockedInitialSearch",
+       ),
++      suggestAutoCopy: configModelValue(
++        () => configWidget.value as PriceCheckWidget & { suggestAutoCopy: boolean },
++        "suggestAutoCopy",
++      ),
+       coreCurrency: configModelValue(() => configWidget.value, "coreCurrency"),
+       currencyVolume: configModelValue(
+         () => configWidget.value,
+diff --git a/renderer/src/web/settings/hotkeys.vue b/renderer/src/web/settings/hotkeys.vue
+index 66a5dc16..7a4a1b87 100644
+--- a/renderer/src/web/settings/hotkeys.vue
++++ b/renderer/src/web/settings/hotkeys.vue
+@@ -37,6 +37,8 @@ import {
+ } from "./utils";
+ import { PriceCheckWidget, DelveGridWidget } from "@/web/overlay/interfaces";
+ import { ItemCheckWidget } from "../item-check/widget.js";
++import type { QuickSettings } from "@ew/poe2-panel/quick/quick-config";
++import { screenKeyLabel } from "@ew/poe2-panel/quick/screen-key";
+ 
+ import UiRadio from "@/web/ui/UiRadio.vue";
+ import HotkeysGeneric, { HotkeySchema } from "../settings/HotkeysGeneric.vue";
+@@ -71,6 +73,22 @@ const hotkeys = computed<HotkeySchema[]>(() => {
+           translationKey: "price_check.hotkey_locked",
+           config: _configModelValue(priceCheckWidget, "hotkeyLocked"),
+         },
++        // EW: the quick price key (S6 R5); the label is the text, English only.
++        {
++          translationKey: "Quick price",
++          config: _configModelValue(
++            priceCheckWidget as PriceCheckWidget & { suggestQuickKey: QuickSettings["suggestQuickKey"] },
++            "suggestQuickKey",
++          ),
++        },
++        // EW: the screen price key (S39 R1); its label says so when the key is another action's.
++        {
++          translationKey: screenKeyLabel(props.config, priceCheckWidget),
++          config: _configModelValue(
++            priceCheckWidget as PriceCheckWidget & { screenPriceKey: QuickSettings["screenPriceKey"] },
++            "screenPriceKey",
++          ),
++        },
+       ],
+     },
+     {

@@ -1,0 +1,22 @@
+Item Class: Belts
+Rarity: Rare
+Soul Girdle
+Mail Belt
+--------
+Requires: Level 40
+--------
+Item Level: 78
+--------
+{ Implicit Modifier }
+15(15-10)% reduced Flask Charges used
+{ Implicit Modifier }
+Has 1(1-3) Charm Slot
+--------
+{ Prefix Modifier "Robust" (Tier: 5) }
++81(70-84) to maximum Life
+{ Prefix Modifier "Refreshing" (Tier: 3) }
+28(23-28)% increased Flask Life Recovery rate
+{ Suffix Modifier "of the Storm" (Tier: 6) }
++20(16-20)% to Lightning Resistance
+{ Suffix Modifier "of Restraint" (Tier: 3) }
+19(19-17)% reduced Charm Charges used

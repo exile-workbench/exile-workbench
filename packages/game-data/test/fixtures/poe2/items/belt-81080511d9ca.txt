@@ -1,0 +1,22 @@
+Item Class: Belts
+Rarity: Rare
+Golem Snare
+Double Belt
+--------
+Requires: Level 44
+--------
+Item Level: 67
+--------
+{ Implicit Modifier }
+Has 1(1-3) Charm Slot
+{ Implicit Modifier }
+28(20-30)% increased Charm Charges gained
+--------
+{ Prefix Modifier "Encased" (Tier: 4) }
++209(187-225) to Armour
+{ Prefix Modifier "Stout" (Tier: 6) }
++69(60-69) to maximum Life
+{ Suffix Modifier "of Convalescence" (Tier: 3) }
+13.8(13.1-18) Life Regeneration per second
+{ Suffix Modifier "of Replenishing" (Tier: 4) }
+21(17-22)% increased Flask Charges gained

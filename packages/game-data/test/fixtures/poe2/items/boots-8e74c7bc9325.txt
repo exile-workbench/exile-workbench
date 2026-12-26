@@ -1,0 +1,20 @@
+Item Class: Boots
+Rarity: Rare
+Gale March
+Charmed Shoes
+--------
+Evasion Rating: 168 (augmented)
+Energy Shield: 51 (augmented)
+--------
+Requires: Level 70, 51 Dex, 51 Int
+--------
+Item Level: 80
+--------
+{ Prefix Modifier "Illusionist's" (Tier: 3) }
+31(27-32)% increased Evasion and Energy Shield
+{ Suffix Modifier "of Diversion" (Tier: 2) }
+Gain Deflection Rating equal to 18(18-20)% of Evasion Rating
+{ Suffix Modifier "of Buffering" (Tier: 1) }
+19(16-19)% increased Energy Shield Recharge Rate
+{ Suffix Modifier "of Titanium Skin" (Tier: 1) }
++385(305-352) to Stun Threshold

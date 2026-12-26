@@ -1,0 +1,21 @@
+Item Class: Helmets
+Rarity: Rare
+Hypnotic Guardian
+Warmonger Greathelm
+--------
+Armour: 413 (augmented)
+--------
+Requires: Level 65, 91 Str
+--------
+Item Level: 69
+--------
+{ Prefix Modifier "Colossal" (Tier: 3) }
+27(27-32)% increased Armour
+{ Suffix Modifier "of Light" (Tier: 2) }
++22(21-40) to Accuracy Rating
+{ Prefix Modifier "Gentian" (Tier: 3) }
++123(90-104) to maximum Mana
+{ Suffix Modifier "of the Savant" (Tier: 3) }
++29(28-30) to Intelligence
+{ Suffix Modifier "of Light" (Tier: 2) }
+10% increased Light Radius

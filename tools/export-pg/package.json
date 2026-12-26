@@ -1,0 +1,19 @@
+{
+  "name": "@exile-workbench/export-pg",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "dependencies": {
+    "@exile-workbench/contracts": "workspace:*",
+    "@exile-workbench/store": "workspace:*",
+    "pg": "8.23.1",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@exile-workbench/config": "workspace:*",
+    "@types/node": "catalog:",
+    "@types/pg": "8.23.1",
+    "vitest": "catalog:"
+  }
+}

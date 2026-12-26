@@ -1,0 +1,573 @@
+{
+  "oracle": "poe2/renderer/src: parseClipboard -> createPresets (the active preset) -> createTradeRequest over the suggester rung 0 (cloneStats + unimpose); pseudo rules on (#513); the live trade-data lookups stubbed to no-ops",
+  "item": "helmet-b77607a0f10a.txt",
+  "opts": {
+    "league": "Standard",
+    "currency": null,
+    "listingType": "securable",
+    "collapseListings": "api",
+    "activateStockFilter": false,
+    "searchStatRange": 10,
+    "useEn": true,
+    "defaultAllSelected": false
+  },
+  "active": "filters.preset_pseudo",
+  "parsed": {
+    "rarity": "Rare",
+    "category": "Helmet",
+    "name": "Jade Tiara",
+    "refName": "Jade Tiara",
+    "itemLevel": 50,
+    "quality": null,
+    "isUnidentified": false,
+    "isCorrupted": false,
+    "isMirrored": false,
+    "isFractured": false,
+    "isSanctified": false,
+    "requires": {
+      "level": 50,
+      "str": 0,
+      "dex": 0,
+      "int": 71
+    },
+    "note": null,
+    "unknownModifiers": [],
+    "newMods": [
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Celestial",
+          "tier": 3,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% increased Energy Shield",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_4015621042"
+                ],
+                "fractured": [
+                  "fractured.stat_4015621042"
+                ],
+                "enchant": [
+                  "enchant.stat_4015621042"
+                ],
+                "desecrated": [
+                  "desecrated.stat_4015621042"
+                ],
+                "crafted": [
+                  "crafted.stat_4015621042"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% increased Energy Shield"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 30,
+              "min": 27,
+              "max": 32
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Healthy",
+          "tier": 9,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "# to maximum Life",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_3299347043"
+                ],
+                "implicit": [
+                  "implicit.stat_3299347043"
+                ],
+                "fractured": [
+                  "fractured.stat_3299347043"
+                ],
+                "enchant": [
+                  "enchant.stat_3299347043"
+                ],
+                "rune": [
+                  "rune.stat_3299347043"
+                ],
+                "desecrated": [
+                  "desecrated.stat_3299347043"
+                ],
+                "crafted": [
+                  "crafted.stat_3299347043"
+                ]
+              }
+            },
+            "translation": {
+              "string": "# to maximum Life"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 27,
+              "min": 20,
+              "max": 29
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Celestial",
+          "tier": 3,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "# to maximum Mana",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_1050105434"
+                ],
+                "implicit": [
+                  "implicit.stat_1050105434"
+                ],
+                "fractured": [
+                  "fractured.stat_1050105434"
+                ],
+                "enchant": [
+                  "enchant.stat_1050105434"
+                ],
+                "rune": [
+                  "rune.stat_1050105434"
+                ],
+                "desecrated": [
+                  "desecrated.stat_1050105434"
+                ],
+                "crafted": [
+                  "crafted.stat_1050105434"
+                ]
+              }
+            },
+            "translation": {
+              "string": "# to maximum Mana"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 21,
+              "min": 21,
+              "max": 26
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Collector's",
+          "tier": 2,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% increased Rarity of Items found",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_3917489142"
+                ],
+                "implicit": [
+                  "implicit.stat_3917489142"
+                ],
+                "fractured": [
+                  "fractured.stat_3917489142"
+                ],
+                "enchant": [
+                  "enchant.stat_3917489142"
+                ],
+                "rune": [
+                  "rune.stat_3917489142"
+                ],
+                "desecrated": [
+                  "desecrated.stat_3917489142"
+                ],
+                "crafted": [
+                  "crafted.stat_3917489142"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% increased Rarity of Items found"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 15,
+              "min": 12,
+              "max": 15
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Lizard",
+          "tier": 7,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "# Life Regeneration per second",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_3325883026"
+                ],
+                "implicit": [
+                  "implicit.stat_3325883026"
+                ],
+                "fractured": [
+                  "fractured.stat_3325883026"
+                ],
+                "rune": [
+                  "rune.stat_3325883026"
+                ],
+                "desecrated": [
+                  "desecrated.stat_3325883026"
+                ]
+              }
+            },
+            "translation": {
+              "string": "# Life Regeneration per second"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": true,
+              "value": 2.8,
+              "min": 2.1,
+              "max": 3
+            }
+          }
+        ]
+      }
+    ],
+    "statsByType": [
+      {
+        "ref": "#% increased Energy Shield",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 30,
+            "min": 27,
+            "max": 32
+          }
+        ]
+      },
+      {
+        "ref": "# to maximum Life",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 27,
+            "min": 20,
+            "max": 29
+          }
+        ]
+      },
+      {
+        "ref": "# to maximum Mana",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 21,
+            "min": 21,
+            "max": 26
+          }
+        ]
+      },
+      {
+        "ref": "#% increased Rarity of Items found",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 15,
+            "min": 12,
+            "max": 15
+          }
+        ]
+      },
+      {
+        "ref": "# Life Regeneration per second",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 2.8,
+            "min": 2.1,
+            "max": 3
+          }
+        ]
+      }
+    ]
+  },
+  "filters": {
+    "searchExact": {
+      "baseType": "Jade Tiara",
+      "baseTypeTrade": "Jade Tiara"
+    },
+    "trade": {
+      "offline": false,
+      "onlineInLeague": false,
+      "listingType": "securable",
+      "listed": null,
+      "league": "Standard",
+      "collapseListings": "api"
+    },
+    "searchRelaxed": {
+      "category": "Helmet",
+      "disabled": false
+    },
+    "augmentSockets": {
+      "value": 1,
+      "disabled": true
+    },
+    "itemEditorSelection": {
+      "disabled": true,
+      "editing": false,
+      "value": "None"
+    },
+    "requires": {
+      "level": {
+        "value": 50,
+        "disabled": true
+      }
+    },
+    "corrupted": {
+      "value": false,
+      "twice": false,
+      "exact": false
+    },
+    "rarity": {
+      "value": "nonunique",
+      "disabled": false
+    },
+    "itemLevel": {
+      "value": 50,
+      "disabled": true
+    },
+    "tempAugmentStorage": []
+  },
+  "stats": [
+    {
+      "tradeId": [
+        "item.energy_shield"
+      ],
+      "statRef": "Energy Shield: #",
+      "text": "Energy Shield: #",
+      "tag": "property",
+      "disabled": false,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Celestial",
+          "tier": 3,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 114,
+        "min": 111,
+        "default": {
+          "min": 111,
+          "max": 116
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.6000000000000032
+      }
+    },
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_life"
+      ],
+      "statRef": "+# total maximum Life",
+      "text": "+# total maximum Life ",
+      "tag": "pseudo",
+      "disabled": false,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Healthy",
+          "tier": 9,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 27,
+        "min": 24,
+        "default": {
+          "min": 24,
+          "max": 29
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.7777777777777778
+      }
+    },
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_mana"
+      ],
+      "statRef": "+# total maximum Mana",
+      "text": "+# total maximum Mana ",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Celestial",
+          "tier": 3,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 21,
+        "min": 21,
+        "default": {
+          "min": 21,
+          "max": 24
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_3917489142"
+      ],
+      "statRef": "#% increased Rarity of Items found",
+      "text": "#% increased Rarity of Items found",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Collector's",
+          "tier": 2,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 15,
+        "min": 13,
+        "default": {
+          "min": 13,
+          "max": 15
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 1
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_3325883026"
+      ],
+      "statRef": "# Life Regeneration per second",
+      "text": "# Life Regeneration per second",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Lizard",
+          "tier": 7,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 2.8,
+        "min": 2.5,
+        "default": {
+          "min": 2.5,
+          "max": 3
+        },
+        "dp": true,
+        "isNegated": false,
+        "goodness": 0.7777777777777776
+      }
+    },
+    {
+      "tradeId": [
+        "item.has_empty_modifier"
+      ],
+      "statRef": "# Empty Modifier",
+      "text": "# Empty Modifier",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": "filters.hide_empty_mod",
+      "option": {
+        "value": 0
+      },
+      "oils": null,
+      "sources": [],
+      "roll": {
+        "value": 1,
+        "min": 1,
+        "default": {
+          "min": 1,
+          "max": 1
+        },
+        "dp": false,
+        "isNegated": false
+      }
+    }
+  ],
+  "rung0": {
+    "stats": [
+      "item.energy_shield",
+      "pseudo.pseudo_total_life",
+      "pseudo.pseudo_total_mana",
+      "explicit.stat_3917489142",
+      "explicit.stat_3325883026"
+    ],
+    "body": "{\"query\":{\"status\":{\"option\":\"securable\"},\"stats\":[{\"type\":\"and\",\"filters\":[{\"id\":\"pseudo.pseudo_total_life\",\"value\":{\"min\":24},\"disabled\":false},{\"id\":\"pseudo.pseudo_total_mana\",\"value\":{\"min\":21},\"disabled\":false},{\"id\":\"explicit.stat_3917489142\",\"value\":{\"min\":13},\"disabled\":false},{\"id\":\"explicit.stat_3325883026\",\"value\":{\"min\":2.5},\"disabled\":false}]}],\"filters\":{\"trade_filters\":{\"filters\":{\"collapse\":{\"option\":\"true\"}}},\"type_filters\":{\"filters\":{\"category\":{\"option\":\"armour.helmet\"},\"rarity\":{\"option\":\"nonunique\"}}},\"misc_filters\":{\"filters\":{\"identified\":{\"option\":\"true\"},\"corrupted\":{\"option\":\"false\"},\"mirrored\":{\"option\":\"false\"},\"sanctified\":{\"option\":\"false\"}}},\"equipment_filters\":{\"filters\":{\"es\":{\"min\":111}}}}},\"sort\":{\"price\":\"asc\"}}",
+    "bodyError": null
+  }
+}

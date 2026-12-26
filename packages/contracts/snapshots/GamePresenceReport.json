@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "running": {
+      "type": "boolean"
+    },
+    "atMs": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+    },
+    "game": {
+      "type": "string",
+      "enum": ["poe1", "poe2"]
+    }
+  },
+  "required": ["running", "atMs"],
+  "additionalProperties": false
+}

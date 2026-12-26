@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "ok": {
+          "type": "boolean",
+          "const": true
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "data": {}
+      },
+      "required": ["ok", "text", "data"],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "ok": {
+          "type": "boolean",
+          "const": false
+        },
+        "code": {
+          "type": "string",
+          "enum": [
+            "unknown-command",
+            "bad-arguments",
+            "unknown-build",
+            "bad-build",
+            "unknown-option",
+            "unknown-skill",
+            "unknown-stage",
+            "file-unreadable",
+            "engine-died",
+            "engine-timeout",
+            "off",
+            "unknown-slot",
+            "unknown-item",
+            "unknown-passive",
+            "unknown-gem",
+            "unknown-rune",
+            "name-shared",
+            "choice-needed",
+            "does-not-fit",
+            "group-full",
+            "not-applied",
+            "too-many",
+            "unknown-run",
+            "control-moved",
+            "base-differs",
+            "unknown-handle",
+            "busy",
+            "daemon-refused",
+            "bad-import",
+            "link-unknown",
+            "needs-browser",
+            "not-found",
+            "site-wait",
+            "site-down",
+            "not-a-build",
+            "file-exists",
+            "own-file",
+            "outside-folder",
+            "file-changed",
+            "save-failed",
+            "slot-not-searchable",
+            "no-rates",
+            "line-not-mapped",
+            "market-refused"
+          ]
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1
+        },
+        "hint": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": ["ok", "code", "message"],
+      "additionalProperties": false
+    }
+  ]
+}

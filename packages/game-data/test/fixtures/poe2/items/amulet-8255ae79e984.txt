@@ -1,0 +1,20 @@
+Item Class: Amulets
+Rarity: Rare
+Corruption Pendant
+Lunar Amulet
+--------
+Requires: Level 46
+--------
+Item Level: 82
+--------
+{ Implicit Modifier }
++30(20-30) to maximum Energy Shield
+--------
+{ Prefix Modifier "Steady" (Tier: 3) }
++194(168-236) to Accuracy Rating
+{ Suffix Modifier "of Raiding" (Tier: 2) }
+23(11-14)% increased Rarity of Items found
+{ Suffix Modifier "of Sortilege" (Tier: 3) }
+21(19-21)% increased Cast Speed
+{ Suffix Modifier "of Recuperation" (Tier: 3) }
+20.6(18.1-23) Life Regeneration per second

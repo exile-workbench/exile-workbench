@@ -1,0 +1,22 @@
+Item Class: Amulets
+Rarity: Rare
+Soul Collar
+Azure Amulet
+--------
+Requires: Level 60
+--------
+Item Level: 81
+--------
+{ Implicit Modifier }
+23(20-30)% increased Mana Regeneration Rate
+--------
+{ Prefix Modifier "Protective" (Tier: 7) }
+14(10-14)% increased maximum Energy Shield
+{ Prefix Modifier "Hoarder's" (Tier: 1) }
+19(16-19)% increased Rarity of Items found
+{ Suffix Modifier "of the Multiverse" (Tier: 2) }
++21(21-22) to all Attributes
+{ Suffix Modifier "of the Drake" (Tier: 6) }
++17(16-20)% to Fire Resistance
+{ Suffix Modifier "of the Lizard" (Tier: 9) }
+2.6(2.1-3) Life Regeneration per second

@@ -1,0 +1,148 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "rarity": {
+      "type": "string",
+      "enum": ["normal", "magic", "rare", "unique"]
+    },
+    "category": {
+      "type": "string",
+      "maxLength": 500
+    },
+    "baseType": {
+      "type": "string",
+      "maxLength": 500
+    },
+    "name": {
+      "type": "string",
+      "maxLength": 500
+    },
+    "corrupted": {
+      "type": "boolean"
+    },
+    "mods": {
+      "type": "object",
+      "properties": {
+        "implicit": {
+          "maxItems": 64,
+          "type": "array",
+          "items": {
+            "minItems": 1,
+            "maxItems": 16,
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "explicit": {
+          "maxItems": 64,
+          "type": "array",
+          "items": {
+            "minItems": 1,
+            "maxItems": 16,
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "enchant": {
+          "maxItems": 64,
+          "type": "array",
+          "items": {
+            "minItems": 1,
+            "maxItems": 16,
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "crafted": {
+          "maxItems": 64,
+          "type": "array",
+          "items": {
+            "minItems": 1,
+            "maxItems": 16,
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "fractured": {
+          "maxItems": 64,
+          "type": "array",
+          "items": {
+            "minItems": 1,
+            "maxItems": 16,
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "rune": {
+          "maxItems": 64,
+          "type": "array",
+          "items": {
+            "minItems": 1,
+            "maxItems": 16,
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "desecrated": {
+          "maxItems": 64,
+          "type": "array",
+          "items": {
+            "minItems": 1,
+            "maxItems": 16,
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "mutated": {
+          "maxItems": 64,
+          "type": "array",
+          "items": {
+            "minItems": 1,
+            "maxItems": 16,
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "purpose": {
+      "type": "string",
+      "maxLength": 500
+    },
+    "build": {
+      "anyOf": [
+        {
+          "type": "string",
+          "maxLength": 500
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "game": {
+      "type": "string",
+      "enum": ["poe1", "poe2"]
+    }
+  },
+  "required": ["rarity", "mods", "purpose"],
+  "additionalProperties": false
+}

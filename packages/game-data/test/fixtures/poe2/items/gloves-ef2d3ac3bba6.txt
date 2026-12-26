@@ -1,0 +1,24 @@
+Item Class: Gloves
+Rarity: Rare
+Carrion Paw
+Gleaming Cuffs
+--------
+Armour: 94
+Energy Shield: 26
+--------
+Requires: Level 75, 52 Str, 52 Int
+--------
+Item Level: 82
+--------
+{ Prefix Modifier "Flaring" (Tier: 1) }
+Adds 18(12-19) to 22(22-32) Physical Damage to Attacks
+{ Prefix Modifier "Sparking" (Tier: 5) }
+Adds 1 to 28(28-32) Lightning damage to Attacks
+{ Prefix Modifier "Virile" (Tier: 2) }
++109(100-119) to maximum Life
+{ Suffix Modifier "of Archaeology" (Tier: 1) }
+15(15-18)% increased Rarity of Items found
+{ Suffix Modifier "of Fury" (Tier: 2) }
+26(25-29)% increased Critical Damage Bonus
+{ Suffix Modifier "of the Maelstrom" (Tier: 3) }
++34(31-35)% to Lightning Resistance

@@ -1,0 +1,6 @@
+@import 'tailwindcss-v4/theme.css';
+@import 'tailwindcss-v4/utilities.css' source(none);
+
+.x {
+  @apply nope;
+}

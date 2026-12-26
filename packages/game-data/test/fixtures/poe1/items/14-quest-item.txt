@@ -1,0 +1,5 @@
+Item Class: Quest Items
+Rarity: Quest
+Medicine Chest
+--------
+Take this to Tarkleigh in Lioneye's Watch.

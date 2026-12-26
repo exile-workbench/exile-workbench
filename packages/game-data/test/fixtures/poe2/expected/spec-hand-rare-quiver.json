@@ -1,0 +1,483 @@
+{
+  "oracle": "poe2/renderer/src: parseClipboard -> createPresets (the active preset) -> createTradeRequest over the suggester rung 0 (cloneStats + unimpose); pseudo rules on (#513); the live trade-data lookups stubbed to no-ops",
+  "item": "spec-hand-rare-quiver.txt",
+  "opts": {
+    "league": "Standard",
+    "currency": null,
+    "listingType": "securable",
+    "collapseListings": "api",
+    "activateStockFilter": false,
+    "searchStatRange": 10,
+    "useEn": true,
+    "defaultAllSelected": false
+  },
+  "active": "filters.preset_pseudo",
+  "parsed": {
+    "rarity": "Rare",
+    "category": "Quiver",
+    "name": "Volant Quiver",
+    "refName": "Volant Quiver",
+    "itemLevel": 82,
+    "quality": null,
+    "isUnidentified": false,
+    "isCorrupted": false,
+    "isMirrored": false,
+    "isFractured": false,
+    "isSanctified": false,
+    "requires": {
+      "level": 60,
+      "str": 0,
+      "dex": 0,
+      "int": 0
+    },
+    "note": null,
+    "unknownModifiers": [
+      {
+        "text": "+52(41-60)% Surpassing chance to fire an additional Arrow",
+        "type": "explicit"
+      }
+    ],
+    "newMods": [
+      {
+        "info": {
+          "type": "implicit",
+          "tags": [
+            "Attack",
+            "Speed"
+          ]
+        },
+        "stats": [
+          {
+            "ref": "#% increased Arrow Speed",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_1207554355"
+                ],
+                "implicit": [
+                  "implicit.stat_1207554355"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% increased Arrow Speed"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 26,
+              "min": 20,
+              "max": 30
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Tempered",
+          "tier": 2,
+          "tags": [
+            "Damage",
+            "Physical",
+            "Attack"
+          ]
+        },
+        "stats": [
+          {
+            "ref": "Adds # to # Physical Damage to Attacks",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_3032590688"
+                ],
+                "implicit": [
+                  "implicit.stat_3032590688"
+                ],
+                "fractured": [
+                  "fractured.stat_3032590688"
+                ],
+                "rune": [
+                  "rune.stat_3032590688"
+                ],
+                "desecrated": [
+                  "desecrated.stat_3032590688"
+                ]
+              }
+            },
+            "translation": {
+              "string": "Adds # to # Physical Damage to Attacks"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 17,
+              "min": 14,
+              "max": 20.5
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Lacerating",
+          "tier": 2,
+          "tags": [
+            "Damage"
+          ]
+        },
+        "stats": [
+          {
+            "ref": "#% increased Damage with Bow Skills",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_1241625305"
+                ],
+                "fractured": [
+                  "fractured.stat_1241625305"
+                ],
+                "desecrated": [
+                  "desecrated.stat_1241625305"
+                ],
+                "crafted": [
+                  "crafted.stat_1241625305"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% increased Damage with Bow Skills"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 47,
+              "min": 43,
+              "max": 50
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Renown",
+          "tier": 1,
+          "tags": [
+            "Attack",
+            "Speed"
+          ]
+        },
+        "stats": [
+          {
+            "ref": "#% increased Attack Speed",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_681332047"
+                ],
+                "implicit": [
+                  "implicit.stat_681332047"
+                ],
+                "fractured": [
+                  "fractured.stat_681332047"
+                ],
+                "rune": [
+                  "rune.stat_681332047"
+                ],
+                "desecrated": [
+                  "desecrated.stat_681332047"
+                ],
+                "crafted": [
+                  "crafted.stat_681332047"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% increased Attack Speed"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 15,
+              "min": 14,
+              "max": 16
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Splintering",
+          "tier": 1,
+          "tags": [
+            "Attack"
+          ]
+        },
+        "stats": []
+      }
+    ],
+    "statsByType": [
+      {
+        "ref": "#% increased Arrow Speed",
+        "type": "implicit",
+        "sources": [
+          {
+            "value": 26,
+            "min": 20,
+            "max": 30
+          }
+        ]
+      },
+      {
+        "ref": "Adds # to # Physical Damage to Attacks",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 17,
+            "min": 14,
+            "max": 20.5
+          }
+        ]
+      },
+      {
+        "ref": "#% increased Damage with Bow Skills",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 47,
+            "min": 43,
+            "max": 50
+          }
+        ]
+      },
+      {
+        "ref": "#% increased Attack Speed",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 15,
+            "min": 14,
+            "max": 16
+          }
+        ]
+      }
+    ]
+  },
+  "filters": {
+    "searchExact": {
+      "baseType": "Volant Quiver",
+      "baseTypeTrade": "Volant Quiver"
+    },
+    "trade": {
+      "offline": false,
+      "onlineInLeague": false,
+      "listingType": "securable",
+      "listed": null,
+      "league": "Standard",
+      "collapseListings": "api"
+    },
+    "searchRelaxed": {
+      "category": "Quiver",
+      "disabled": false
+    },
+    "itemEditorSelection": {
+      "disabled": true,
+      "editing": false,
+      "value": "None"
+    },
+    "corrupted": {
+      "value": false,
+      "twice": false,
+      "exact": false
+    },
+    "rarity": {
+      "value": "nonunique",
+      "disabled": false
+    },
+    "itemLevel": {
+      "value": 82,
+      "disabled": true
+    }
+  },
+  "stats": [
+    {
+      "tradeId": [
+        "implicit.stat_1207554355"
+      ],
+      "statRef": "#% increased Arrow Speed",
+      "text": "#% increased Arrow Speed",
+      "tag": "implicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "implicit",
+          "tags": [
+            "Attack",
+            "Speed"
+          ]
+        }
+      ],
+      "roll": {
+        "value": 26,
+        "min": 23,
+        "default": {
+          "min": 23,
+          "max": 29
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.6
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_3032590688"
+      ],
+      "statRef": "Adds # to # Physical Damage to Attacks",
+      "text": "Adds # to # Physical Damage to Attacks",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Tempered",
+          "tier": 2,
+          "tags": [
+            "Damage",
+            "Physical",
+            "Attack"
+          ]
+        }
+      ],
+      "roll": {
+        "value": 17,
+        "min": 15,
+        "default": {
+          "min": 15,
+          "max": 19
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.46153846153846156
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_1241625305"
+      ],
+      "statRef": "#% increased Damage with Bow Skills",
+      "text": "#% increased Damage with Bow Skills",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Lacerating",
+          "tier": 2,
+          "tags": [
+            "Damage"
+          ]
+        }
+      ],
+      "roll": {
+        "value": 47,
+        "min": 43,
+        "default": {
+          "min": 43,
+          "max": 50
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.5714285714285714
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_681332047"
+      ],
+      "statRef": "#% increased Attack Speed",
+      "text": "#% increased Attack Speed",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Renown",
+          "tier": 1,
+          "tags": [
+            "Attack",
+            "Speed"
+          ]
+        }
+      ],
+      "roll": {
+        "value": 15,
+        "min": 14,
+        "default": {
+          "min": 14,
+          "max": 16
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.5
+      }
+    },
+    {
+      "tradeId": [
+        "item.has_empty_modifier"
+      ],
+      "statRef": "# Empty Modifier",
+      "text": "# Empty Modifier",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": "filters.hide_empty_mod",
+      "option": {
+        "value": 0
+      },
+      "oils": null,
+      "sources": [],
+      "roll": {
+        "value": 2,
+        "min": 2,
+        "default": {
+          "min": 2,
+          "max": 2
+        },
+        "dp": false,
+        "isNegated": false
+      }
+    }
+  ],
+  "rung0": {
+    "stats": [
+      "implicit.stat_1207554355",
+      "explicit.stat_3032590688",
+      "explicit.stat_1241625305",
+      "explicit.stat_681332047"
+    ],
+    "body": "{\"query\":{\"status\":{\"option\":\"securable\"},\"stats\":[{\"type\":\"and\",\"filters\":[{\"id\":\"implicit.stat_1207554355\",\"value\":{\"min\":23},\"disabled\":false},{\"id\":\"explicit.stat_3032590688\",\"value\":{\"min\":15},\"disabled\":false},{\"id\":\"explicit.stat_1241625305\",\"value\":{\"min\":43},\"disabled\":false},{\"id\":\"explicit.stat_681332047\",\"value\":{\"min\":14},\"disabled\":false},{\"id\":\"explicit.stat_2463230181\",\"value\":{\"min\":46},\"disabled\":false}]}],\"filters\":{\"trade_filters\":{\"filters\":{\"collapse\":{\"option\":\"true\"}}},\"type_filters\":{\"filters\":{\"category\":{\"option\":\"armour.quiver\"},\"rarity\":{\"option\":\"nonunique\"}}},\"misc_filters\":{\"filters\":{\"identified\":{\"option\":\"true\"},\"corrupted\":{\"option\":\"false\"},\"mirrored\":{\"option\":\"false\"},\"sanctified\":{\"option\":\"false\"}}}}},\"sort\":{\"price\":\"asc\"}}",
+    "bodyError": "refused: unmapped-lines: unmapped lines: explicit line: +52(41-60)% Surpassing chance to fire an additional Arrow"
+  }
+}

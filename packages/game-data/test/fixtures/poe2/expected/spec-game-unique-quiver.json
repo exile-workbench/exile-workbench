@@ -1,0 +1,636 @@
+{
+  "oracle": "poe2/renderer/src: parseClipboard -> createPresets (the active preset) -> createTradeRequest over the suggester rung 0 (cloneStats + unimpose); pseudo rules on (#513); the live trade-data lookups stubbed to no-ops",
+  "item": "spec-game-unique-quiver.txt",
+  "opts": {
+    "league": "Standard",
+    "currency": null,
+    "listingType": "securable",
+    "collapseListings": "api",
+    "activateStockFilter": false,
+    "searchStatRange": 10,
+    "useEn": true,
+    "defaultAllSelected": false
+  },
+  "active": "filters.preset_pseudo",
+  "parsed": {
+    "rarity": "Unique",
+    "category": "Quiver",
+    "name": "Murkshaft",
+    "refName": "Murkshaft",
+    "itemLevel": 39,
+    "quality": null,
+    "isUnidentified": false,
+    "isCorrupted": false,
+    "isMirrored": false,
+    "isFractured": false,
+    "isSanctified": false,
+    "requires": {
+      "level": 39,
+      "str": 0,
+      "dex": 0,
+      "int": 0
+    },
+    "note": null,
+    "unknownModifiers": [],
+    "newMods": [
+      {
+        "info": {
+          "type": "implicit",
+          "tags": [
+            "Chaos",
+            "Attack",
+            "Ailment"
+          ]
+        },
+        "stats": [
+          {
+            "ref": "#% chance to Poison on Hit with Attacks",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_3954735777"
+                ],
+                "implicit": [
+                  "implicit.stat_3954735777"
+                ],
+                "fractured": [
+                  "fractured.stat_3954735777"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% chance to Poison on Hit with Attacks"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 27,
+              "min": 20,
+              "max": 30
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "skill",
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "Grants Skill: Level # Bursting Fen Toad",
+            "trade": {
+              "ids": {
+                "skill": [
+                  "skill.exploding_poison_toad"
+                ]
+              }
+            },
+            "translation": {
+              "string": "Grants Skill: Level # Bursting Fen Toad"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 10,
+              "min": 10,
+              "max": 10
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "tags": [
+            "Damage",
+            "Physical",
+            "Attack"
+          ]
+        },
+        "stats": [
+          {
+            "ref": "Adds # to # Physical Damage to Attacks",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_3032590688"
+                ],
+                "implicit": [
+                  "implicit.stat_3032590688"
+                ],
+                "fractured": [
+                  "fractured.stat_3032590688"
+                ],
+                "rune": [
+                  "rune.stat_3032590688"
+                ],
+                "desecrated": [
+                  "desecrated.stat_3032590688"
+                ]
+              }
+            },
+            "translation": {
+              "string": "Adds # to # Physical Damage to Attacks"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 13,
+              "min": 9.5,
+              "max": 13.5
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "tags": [
+            "Mana"
+          ]
+        },
+        "stats": [
+          {
+            "ref": "Gain # Mana per enemy killed",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_1368271171"
+                ],
+                "implicit": [
+                  "implicit.stat_1368271171"
+                ],
+                "fractured": [
+                  "fractured.stat_1368271171"
+                ],
+                "enchant": [
+                  "enchant.stat_1368271171"
+                ],
+                "rune": [
+                  "rune.stat_1368271171"
+                ],
+                "desecrated": [
+                  "desecrated.stat_1368271171"
+                ]
+              }
+            },
+            "translation": {
+              "string": "Gain # Mana per enemy killed"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 11,
+              "min": 10,
+              "max": 15
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "tags": [
+            "Chaos",
+            "Ailment"
+          ]
+        },
+        "stats": [
+          {
+            "ref": "#% increased Poison Duration",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_2011656677"
+                ],
+                "fractured": [
+                  "fractured.stat_2011656677"
+                ],
+                "rune": [
+                  "rune.stat_2011656677"
+                ],
+                "desecrated": [
+                  "desecrated.stat_2011656677"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% increased Poison Duration"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 10,
+              "min": 10,
+              "max": 20
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "tags": [
+            "Chaos",
+            "Attack",
+            "Ailment"
+          ]
+        },
+        "stats": [
+          {
+            "ref": "#% chance to Poison on Hit with Attacks",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_3954735777"
+                ],
+                "implicit": [
+                  "implicit.stat_3954735777"
+                ],
+                "fractured": [
+                  "fractured.stat_3954735777"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% chance to Poison on Hit with Attacks"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 23,
+              "min": 20,
+              "max": 30
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "Blind Targets when you Poison them",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_60826109"
+                ]
+              }
+            },
+            "translation": {
+              "string": "Blind Targets when you Poison them"
+            },
+            "roll": null
+          }
+        ]
+      }
+    ],
+    "statsByType": [
+      {
+        "ref": "#% chance to Poison on Hit with Attacks",
+        "type": "implicit",
+        "sources": [
+          {
+            "value": 27,
+            "min": 20,
+            "max": 30
+          }
+        ]
+      },
+      {
+        "ref": "Grants Skill: Level # Bursting Fen Toad",
+        "type": "skill",
+        "sources": [
+          {
+            "value": 10,
+            "min": 10,
+            "max": 10
+          }
+        ]
+      },
+      {
+        "ref": "Adds # to # Physical Damage to Attacks",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 13,
+            "min": 9.5,
+            "max": 13.5
+          }
+        ]
+      },
+      {
+        "ref": "Gain # Mana per enemy killed",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 11,
+            "min": 10,
+            "max": 15
+          }
+        ]
+      },
+      {
+        "ref": "#% increased Poison Duration",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 10,
+            "min": 10,
+            "max": 20
+          }
+        ]
+      },
+      {
+        "ref": "#% chance to Poison on Hit with Attacks",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 23,
+            "min": 20,
+            "max": 30
+          }
+        ]
+      },
+      {
+        "ref": "Blind Targets when you Poison them",
+        "type": "explicit",
+        "sources": [
+          {}
+        ]
+      }
+    ]
+  },
+  "filters": {
+    "searchExact": {
+      "name": "Murkshaft",
+      "nameTrade": "Murkshaft",
+      "baseTypeTrade": "Toxic Quiver"
+    },
+    "trade": {
+      "offline": false,
+      "onlineInLeague": false,
+      "listingType": "securable",
+      "listed": null,
+      "league": "Standard",
+      "collapseListings": "api"
+    },
+    "itemEditorSelection": {
+      "disabled": true,
+      "editing": false,
+      "value": "None"
+    },
+    "corrupted": {
+      "value": false,
+      "twice": false,
+      "exact": false
+    }
+  },
+  "stats": [
+    {
+      "tradeId": [
+        "implicit.stat_3954735777"
+      ],
+      "statRef": "#% chance to Poison on Hit with Attacks",
+      "text": "#% chance to Poison on Hit with Attacks",
+      "tag": "implicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "implicit",
+          "tags": [
+            "Chaos",
+            "Attack",
+            "Ailment"
+          ]
+        }
+      ],
+      "roll": {
+        "value": 27,
+        "min": 26,
+        "default": {
+          "min": 26,
+          "max": 28
+        },
+        "bounds": {
+          "min": 20,
+          "max": 30
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.7
+      }
+    },
+    {
+      "tradeId": [
+        "skill.exploding_poison_toad"
+      ],
+      "statRef": "Grants Skill: Level # Bursting Fen Toad",
+      "text": "Grants Skill: Level # Bursting Fen Toad",
+      "tag": "skill",
+      "disabled": true,
+      "hidden": "filters.hide_not_max_level",
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "skill",
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 10,
+        "min": 10,
+        "default": {
+          "min": 10,
+          "max": 10
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 1
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_3032590688"
+      ],
+      "statRef": "Adds # to # Physical Damage to Attacks",
+      "text": "Adds # to # Physical Damage to Attacks",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "tags": [
+            "Damage",
+            "Physical",
+            "Attack"
+          ]
+        }
+      ],
+      "roll": {
+        "value": 13,
+        "min": 12,
+        "default": {
+          "min": 12,
+          "max": 14
+        },
+        "bounds": {
+          "min": 9,
+          "max": 14
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.875
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_1368271171"
+      ],
+      "statRef": "Gain # Mana per enemy killed",
+      "text": "Gain # Mana per enemy killed",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "tags": [
+            "Mana"
+          ]
+        }
+      ],
+      "roll": {
+        "value": 11,
+        "min": 10,
+        "default": {
+          "min": 10,
+          "max": 12
+        },
+        "bounds": {
+          "min": 10,
+          "max": 15
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.2
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_2011656677"
+      ],
+      "statRef": "#% increased Poison Duration",
+      "text": "#% increased Poison Duration",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "tags": [
+            "Chaos",
+            "Ailment"
+          ]
+        }
+      ],
+      "roll": {
+        "value": 10,
+        "min": 10,
+        "default": {
+          "min": 10,
+          "max": 11
+        },
+        "bounds": {
+          "min": 10,
+          "max": 20
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_3954735777"
+      ],
+      "statRef": "#% chance to Poison on Hit with Attacks",
+      "text": "#% chance to Poison on Hit with Attacks",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "tags": [
+            "Chaos",
+            "Attack",
+            "Ailment"
+          ]
+        }
+      ],
+      "roll": {
+        "value": 23,
+        "min": 22,
+        "default": {
+          "min": 22,
+          "max": 24
+        },
+        "bounds": {
+          "min": 20,
+          "max": 30
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.3
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_60826109"
+      ],
+      "statRef": "Blind Targets when you Poison them",
+      "text": "Blind Targets when you Poison them",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": "filters.hide_const_roll",
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "tags": []
+        }
+      ],
+      "roll": null
+    }
+  ],
+  "rung0": {
+    "stats": [
+      "implicit.stat_3954735777",
+      "explicit.stat_3032590688",
+      "explicit.stat_1368271171",
+      "explicit.stat_2011656677",
+      "explicit.stat_3954735777"
+    ],
+    "body": "{\"query\":{\"status\":{\"option\":\"securable\"},\"stats\":[{\"type\":\"and\",\"filters\":[{\"id\":\"implicit.stat_3954735777\",\"value\":{\"min\":26},\"disabled\":false},{\"id\":\"explicit.stat_3032590688\",\"value\":{\"min\":12},\"disabled\":false},{\"id\":\"explicit.stat_1368271171\",\"value\":{\"min\":10},\"disabled\":false},{\"id\":\"explicit.stat_2011656677\",\"value\":{\"min\":10},\"disabled\":false},{\"id\":\"explicit.stat_3954735777\",\"value\":{\"min\":22},\"disabled\":false}]}],\"filters\":{\"trade_filters\":{\"filters\":{\"collapse\":{\"option\":\"true\"}}},\"misc_filters\":{\"filters\":{\"identified\":{\"option\":\"true\"},\"corrupted\":{\"option\":\"false\"}}}},\"name\":\"Murkshaft\",\"type\":\"Toxic Quiver\"},\"sort\":{\"price\":\"asc\"}}",
+    "bodyError": null
+  }
+}

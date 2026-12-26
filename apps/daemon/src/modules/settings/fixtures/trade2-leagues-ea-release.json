@@ -1,0 +1,16 @@
+{
+  "result": [
+    { "id": "Conquerors of Wraeclast", "realm": "poe2", "text": "Conquerors of Wraeclast" },
+    { "id": "HC Conquerors of Wraeclast", "realm": "poe2", "text": "HC Conquerors of Wraeclast" },
+    { "id": "SSF Conquerors of Wraeclast", "realm": "poe2", "text": "SSF Conquerors of Wraeclast" },
+    {
+      "id": "HC SSF Conquerors of Wraeclast",
+      "realm": "poe2",
+      "text": "HC SSF Conquerors of Wraeclast"
+    },
+    { "id": "Early Access Standard", "realm": "poe2", "text": "Early Access Standard" },
+    { "id": "Early Access Hardcore", "realm": "poe2", "text": "Early Access Hardcore" },
+    { "id": "Standard", "realm": "poe2", "text": "Standard" },
+    { "id": "Hardcore", "realm": "poe2", "text": "Hardcore" }
+  ]
+}

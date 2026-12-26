@@ -1,0 +1,20 @@
+Item Class: Amulets
+Rarity: Rare
+Armageddon Charm
+Jade Amulet
+--------
+Requires: Level 52
+--------
+Item Level: 79
+--------
+{ Implicit Modifier }
++15(10-15) to Dexterity
+--------
+{ Prefix Modifier "Apprentice's" (Tier: 6) }
+6(3-7)% increased Spell Damage
+{ Prefix Modifier "Dazzling" (Tier: 3) }
++64(62-70) to maximum Energy Shield
+{ Prefix Modifier "Gentian" (Tier: 6) }
++91(90-104) to maximum Mana
+{ Suffix Modifier "of Disaster" (Tier: 4) }
+21(20-24)% increased Critical Hit Chance

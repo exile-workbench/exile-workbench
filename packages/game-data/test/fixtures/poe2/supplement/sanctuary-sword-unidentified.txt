@@ -1,0 +1,16 @@
+Item Class: One Hand Swords
+Rarity: Unique
+Sanctuary Sword
+--------
+Physical Damage: 10-17
+Critical Hit Chance: 5.00%
+Attacks per Second: 1.45
+--------
+Requires: 11 Strength, 15 Dex
+--------
+Item Level: 68
+--------
+{ Implicit Modifier }
+Parried lasts for an additional +1(1-2) second
+--------
+Unidentified

@@ -1,0 +1,23 @@
+Item Class: Body Armours
+Rarity: Rare
+Kraken Carapace
+Death Mantle
+--------
+Armour: 472 (augmented)
+Energy Shield: 131 (augmented)
+--------
+Requires: Level 75, 67 Str, 67 Int
+--------
+Item Level: 80
+--------
+{ Implicit Modifier }
++1% to all Maximum Elemental Resistances
+--------
+{ Prefix Modifier "Inculcated" (Tier: 4) }
+73(68-79)% increased Armour and Energy Shield
+{ Prefix Modifier "Virile" (Tier: 6) }
++107(100-119) to maximum Life
+{ Suffix Modifier "of Immortality" (Tier: 2) }
+31.9(29.1-33) Life Regeneration per second
+{ Suffix Modifier "of Staunching" (Tier: 1) }
+56(60-56)% reduced Duration of Bleeding on You

@@ -1,0 +1,599 @@
+{
+  "oracle": "poe2/renderer/src: parseClipboard -> createPresets (the active preset) -> createTradeRequest over the suggester rung 0 (cloneStats + unimpose); pseudo rules on (#513); the live trade-data lookups stubbed to no-ops",
+  "item": "helmet-06421fd54dca.txt",
+  "opts": {
+    "league": "Standard",
+    "currency": null,
+    "listingType": "securable",
+    "collapseListings": "api",
+    "activateStockFilter": false,
+    "searchStatRange": 10,
+    "useEn": true,
+    "defaultAllSelected": false
+  },
+  "active": "filters.preset_pseudo",
+  "parsed": {
+    "rarity": "Rare",
+    "category": "Helmet",
+    "name": "Noble Greathelm",
+    "refName": "Noble Greathelm",
+    "itemLevel": 77,
+    "quality": null,
+    "isUnidentified": false,
+    "isCorrupted": false,
+    "isMirrored": false,
+    "isFractured": false,
+    "isSanctified": false,
+    "requires": {
+      "level": 59,
+      "str": 83,
+      "dex": 0,
+      "int": 0
+    },
+    "note": null,
+    "unknownModifiers": [],
+    "newMods": [
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Chieftain's",
+          "tier": 2,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% increased Armour",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_1062208444"
+                ],
+                "fractured": [
+                  "fractured.stat_1062208444"
+                ],
+                "enchant": [
+                  "enchant.stat_1062208444"
+                ],
+                "desecrated": [
+                  "desecrated.stat_1062208444"
+                ],
+                "crafted": [
+                  "crafted.stat_1062208444"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% increased Armour"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 33,
+              "min": 33,
+              "max": 38
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Hunter's",
+          "tier": 3,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "# to Accuracy Rating",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_803737631"
+                ],
+                "implicit": [
+                  "implicit.stat_803737631"
+                ],
+                "fractured": [
+                  "fractured.stat_803737631"
+                ],
+                "enchant": [
+                  "enchant.stat_803737631"
+                ],
+                "rune": [
+                  "rune.stat_803737631"
+                ],
+                "desecrated": [
+                  "desecrated.stat_803737631"
+                ],
+                "crafted": [
+                  "crafted.stat_803737631"
+                ]
+              }
+            },
+            "translation": {
+              "string": "# to Accuracy Rating"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 346,
+              "min": 237,
+              "max": 346
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Chieftain's",
+          "tier": 2,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "# to maximum Mana",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_1050105434"
+                ],
+                "implicit": [
+                  "implicit.stat_1050105434"
+                ],
+                "fractured": [
+                  "fractured.stat_1050105434"
+                ],
+                "enchant": [
+                  "enchant.stat_1050105434"
+                ],
+                "rune": [
+                  "rune.stat_1050105434"
+                ],
+                "desecrated": [
+                  "desecrated.stat_1050105434"
+                ],
+                "crafted": [
+                  "crafted.stat_1050105434"
+                ]
+              }
+            },
+            "translation": {
+              "string": "# to maximum Mana"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 30,
+              "min": 27,
+              "max": 32
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Thunderhead",
+          "tier": 5,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% to Lightning Resistance",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_1671376347"
+                ],
+                "implicit": [
+                  "implicit.stat_1671376347"
+                ],
+                "fractured": [
+                  "fractured.stat_1671376347"
+                ],
+                "enchant": [
+                  "enchant.stat_1671376347"
+                ],
+                "rune": [
+                  "rune.stat_1671376347"
+                ],
+                "desecrated": [
+                  "desecrated.stat_1671376347"
+                ],
+                "crafted": [
+                  "crafted.stat_1671376347"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% to Lightning Resistance"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 22,
+              "min": 21,
+              "max": 25
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Lining",
+          "tier": 3,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% of Armour also applies to Elemental Damage",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_3362812763"
+                ],
+                "implicit": [
+                  "implicit.stat_3362812763"
+                ],
+                "fractured": [
+                  "fractured.stat_3362812763"
+                ],
+                "rune": [
+                  "rune.stat_3362812763"
+                ],
+                "desecrated": [
+                  "desecrated.stat_3362812763"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% of Armour also applies to Elemental Damage"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 27,
+              "min": 26,
+              "max": 31
+            }
+          }
+        ]
+      }
+    ],
+    "statsByType": [
+      {
+        "ref": "#% increased Armour",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 33,
+            "min": 33,
+            "max": 38
+          }
+        ]
+      },
+      {
+        "ref": "# to Accuracy Rating",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 346,
+            "min": 237,
+            "max": 346
+          }
+        ]
+      },
+      {
+        "ref": "# to maximum Mana",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 30,
+            "min": 27,
+            "max": 32
+          }
+        ]
+      },
+      {
+        "ref": "#% to Lightning Resistance",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 22,
+            "min": 21,
+            "max": 25
+          }
+        ]
+      },
+      {
+        "ref": "#% of Armour also applies to Elemental Damage",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 27,
+            "min": 26,
+            "max": 31
+          }
+        ]
+      }
+    ]
+  },
+  "filters": {
+    "searchExact": {
+      "baseType": "Noble Greathelm",
+      "baseTypeTrade": "Noble Greathelm"
+    },
+    "trade": {
+      "offline": false,
+      "onlineInLeague": false,
+      "listingType": "securable",
+      "listed": null,
+      "league": "Standard",
+      "collapseListings": "api"
+    },
+    "searchRelaxed": {
+      "category": "Helmet",
+      "disabled": false
+    },
+    "augmentSockets": {
+      "value": 1,
+      "disabled": true
+    },
+    "itemEditorSelection": {
+      "disabled": true,
+      "editing": false,
+      "value": "None"
+    },
+    "corrupted": {
+      "value": false,
+      "twice": false,
+      "exact": false
+    },
+    "rarity": {
+      "value": "nonunique",
+      "disabled": false
+    },
+    "itemLevel": {
+      "value": 77,
+      "disabled": true
+    },
+    "tempAugmentStorage": []
+  },
+  "stats": [
+    {
+      "tradeId": [
+        "item.armour"
+      ],
+      "statRef": "Armour: #",
+      "text": "Armour: #",
+      "tag": "property",
+      "disabled": false,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Chieftain's",
+          "tier": 2,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 474,
+        "min": 473,
+        "default": {
+          "min": 473,
+          "max": 492
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0
+      }
+    },
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_elemental_resistance"
+      ],
+      "statRef": "#% total Elemental Resistance",
+      "text": "#% total Elemental Resistance ",
+      "tag": "pseudo",
+      "disabled": false,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Thunderhead",
+          "tier": 5,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 22,
+        "min": 21,
+        "default": {
+          "min": 21,
+          "max": 25
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.25
+      }
+    },
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_lightning_resistance"
+      ],
+      "statRef": "#% total to Lightning Resistance",
+      "text": "#% total to Lightning Resistance ",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": "filters.hide_ele_res",
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Thunderhead",
+          "tier": 5,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 22,
+        "min": 21,
+        "default": {
+          "min": 21,
+          "max": 25
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.25
+      }
+    },
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_mana"
+      ],
+      "statRef": "+# total maximum Mana",
+      "text": "+# total maximum Mana ",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Chieftain's",
+          "tier": 2,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 30,
+        "min": 27,
+        "default": {
+          "min": 27,
+          "max": 32
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.6
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_803737631"
+      ],
+      "statRef": "# to Accuracy Rating",
+      "text": "# to Accuracy Rating",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Hunter's",
+          "tier": 3,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 346,
+        "min": 311,
+        "default": {
+          "min": 311,
+          "max": 346
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 1
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_3362812763"
+      ],
+      "statRef": "#% of Armour also applies to Elemental Damage",
+      "text": "#% of Armour also applies to Elemental Damage",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Lining",
+          "tier": 3,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 27,
+        "min": 26,
+        "default": {
+          "min": 26,
+          "max": 30
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.2
+      }
+    },
+    {
+      "tradeId": [
+        "item.has_empty_modifier"
+      ],
+      "statRef": "# Empty Modifier",
+      "text": "# Empty Modifier",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": "filters.hide_empty_mod",
+      "option": {
+        "value": 2
+      },
+      "oils": null,
+      "sources": [],
+      "roll": {
+        "value": 1,
+        "min": 1,
+        "default": {
+          "min": 1,
+          "max": 1
+        },
+        "dp": false,
+        "isNegated": false
+      }
+    }
+  ],
+  "rung0": {
+    "stats": [
+      "item.armour",
+      "pseudo.pseudo_total_elemental_resistance",
+      "pseudo.pseudo_total_mana",
+      "explicit.stat_803737631",
+      "explicit.stat_3362812763"
+    ],
+    "body": "{\"query\":{\"status\":{\"option\":\"securable\"},\"stats\":[{\"type\":\"and\",\"filters\":[{\"id\":\"pseudo.pseudo_total_elemental_resistance\",\"value\":{\"min\":21},\"disabled\":false},{\"id\":\"pseudo.pseudo_total_mana\",\"value\":{\"min\":27},\"disabled\":false},{\"id\":\"explicit.stat_803737631\",\"value\":{\"min\":311},\"disabled\":false},{\"id\":\"explicit.stat_3362812763\",\"value\":{\"min\":26},\"disabled\":false}]}],\"filters\":{\"trade_filters\":{\"filters\":{\"collapse\":{\"option\":\"true\"}}},\"type_filters\":{\"filters\":{\"category\":{\"option\":\"armour.helmet\"},\"rarity\":{\"option\":\"nonunique\"}}},\"misc_filters\":{\"filters\":{\"identified\":{\"option\":\"true\"},\"corrupted\":{\"option\":\"false\"},\"mirrored\":{\"option\":\"false\"},\"sanctified\":{\"option\":\"false\"}}},\"equipment_filters\":{\"filters\":{\"ar\":{\"min\":473}}}}},\"sort\":{\"price\":\"asc\"}}",
+    "bodyError": null
+  }
+}

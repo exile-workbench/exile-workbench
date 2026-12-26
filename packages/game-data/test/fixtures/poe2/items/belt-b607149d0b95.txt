@@ -1,0 +1,28 @@
+Item Class: Belts
+Rarity: Rare
+Corpse Bond
+Wide Belt
+--------
+Requires: Level 40
+--------
+Item Level: 53
+--------
+{ Implicit Modifier }
+Has 2(1-2) Charm Slots
+{ Implicit Modifier }
+28(20-30)% increased Flask Charges gained
+--------
+{ Prefix Modifier "Studded" (Tier: 9) }
++29(23-51) to Armour
+{ Prefix Modifier "Teal" (Tier: 6) }
++41(35-54) to maximum Mana
+{ Prefix Modifier "Renewing" (Tier: 4) }
+21(17-22)% increased Flask Life Recovery rate
+{ Suffix Modifier "of the Walrus" (Tier: 4) }
++29(26-30)% to Cold Resistance
+{ Suffix Modifier "of the Storm" (Tier: 6) }
++17(16-20)% to Lightning Resistance
+{ Suffix Modifier "of Thick Skin" (Tier: 10) }
++10(6-11) to Stun Threshold
+--------
+Corrupted

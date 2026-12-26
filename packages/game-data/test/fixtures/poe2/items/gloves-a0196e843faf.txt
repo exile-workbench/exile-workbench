@@ -1,0 +1,24 @@
+Item Class: Gloves
+Rarity: Rare
+Beast Paw
+Secured Wraps
+--------
+Evasion Rating: 142 (augmented)
+Energy Shield: 44 (augmented)
+--------
+Requires: Level 80, 55 Dex, 55 Int
+--------
+Item Level: 84
+--------
+{ Prefix Modifier "Unworldly" (Tier: 5) }
+51(43-55)% increased Evasion and Energy Shield
+{ Prefix Modifier "Freezing" (Tier: 5) }
+Adds 10(9-10) to 15(15-17) Cold damage to Attacks
+{ Prefix Modifier "Shocking" (Tier: 3) }
+Adds 2(1-2) to 43(41-47) Lightning damage to Attacks
+{ Suffix Modifier "of Archaeology" (Tier: 1) }
+16(15-18)% increased Rarity of Items found
+{ Suffix Modifier "of the Jaguar" (Tier: 3) }
++30(28-30) to Dexterity
+{ Suffix Modifier "of the Vampire" (Tier: 1) }
+Leech 9.87(9-9.9)% of Physical Attack Damage as Life

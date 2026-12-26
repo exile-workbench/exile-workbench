@@ -1,0 +1,414 @@
+{
+  "oracle": "poe2/renderer/src: parseClipboard -> createPresets (the active preset) -> createTradeRequest over the suggester rung 0 (cloneStats + unimpose); pseudo rules on (#513); the live trade-data lookups stubbed to no-ops",
+  "item": "jewel-bdfab23f1b44.txt",
+  "opts": {
+    "league": "Standard",
+    "currency": null,
+    "listingType": "securable",
+    "collapseListings": "api",
+    "activateStockFilter": false,
+    "searchStatRange": 10,
+    "useEn": true,
+    "defaultAllSelected": false
+  },
+  "active": "filters.preset_pseudo",
+  "parsed": {
+    "rarity": "Rare",
+    "category": "Jewel",
+    "name": "Sapphire",
+    "refName": "Sapphire",
+    "itemLevel": 80,
+    "quality": null,
+    "isUnidentified": false,
+    "isCorrupted": false,
+    "isMirrored": false,
+    "isFractured": false,
+    "isSanctified": false,
+    "requires": null,
+    "note": null,
+    "unknownModifiers": [],
+    "newMods": [
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Chilling",
+          "tier": 1,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% increased Cold Damage",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_3291658075"
+                ],
+                "fractured": [
+                  "fractured.stat_3291658075"
+                ],
+                "desecrated": [
+                  "desecrated.stat_3291658075"
+                ],
+                "crafted": [
+                  "crafted.stat_3291658075"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% increased Cold Damage"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 11,
+              "min": 5,
+              "max": 15
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Annihilation",
+          "tier": 1,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% increased Critical Hit Chance",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_587431675"
+                ],
+                "fractured": [
+                  "fractured.stat_587431675"
+                ],
+                "rune": [
+                  "rune.stat_587431675"
+                ],
+                "desecrated": [
+                  "desecrated.stat_587431675"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% increased Critical Hit Chance"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 10,
+              "min": 5,
+              "max": 15
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Burning",
+          "tier": 1,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% increased Ignite Magnitude",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_3791899485"
+                ],
+                "implicit": [
+                  "implicit.stat_3791899485"
+                ],
+                "fractured": [
+                  "fractured.stat_3791899485"
+                ],
+                "enchant": [
+                  "enchant.stat_3791899485"
+                ],
+                "rune": [
+                  "rune.stat_3791899485"
+                ],
+                "desecrated": [
+                  "desecrated.stat_3791899485"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% increased Ignite Magnitude"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 10,
+              "min": 5,
+              "max": 15
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Wild",
+          "tier": 1,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% increased Skill Speed while Shapeshifted",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_918325986"
+                ],
+                "fractured": [
+                  "fractured.stat_918325986"
+                ],
+                "desecrated": [
+                  "desecrated.stat_918325986"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% increased Skill Speed while Shapeshifted"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 2,
+              "min": 2,
+              "max": 4
+            }
+          }
+        ]
+      }
+    ],
+    "statsByType": [
+      {
+        "ref": "#% increased Cold Damage",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 11,
+            "min": 5,
+            "max": 15
+          }
+        ]
+      },
+      {
+        "ref": "#% increased Critical Hit Chance",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 10,
+            "min": 5,
+            "max": 15
+          }
+        ]
+      },
+      {
+        "ref": "#% increased Ignite Magnitude",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 10,
+            "min": 5,
+            "max": 15
+          }
+        ]
+      },
+      {
+        "ref": "#% increased Skill Speed while Shapeshifted",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 2,
+            "min": 2,
+            "max": 4
+          }
+        ]
+      }
+    ]
+  },
+  "filters": {
+    "searchExact": {
+      "baseType": "Sapphire",
+      "baseTypeTrade": "Sapphire"
+    },
+    "trade": {
+      "offline": false,
+      "onlineInLeague": false,
+      "listingType": "securable",
+      "listed": null,
+      "league": "Standard",
+      "collapseListings": "api"
+    },
+    "searchRelaxed": {
+      "category": "Jewel",
+      "disabled": false
+    },
+    "itemEditorSelection": {
+      "disabled": true,
+      "editing": false,
+      "value": "None"
+    },
+    "corrupted": {
+      "value": false,
+      "twice": false,
+      "exact": false
+    },
+    "rarity": {
+      "value": "nonunique",
+      "disabled": false
+    }
+  },
+  "stats": [
+    {
+      "tradeId": [
+        "explicit.stat_3291658075"
+      ],
+      "statRef": "#% increased Cold Damage",
+      "text": "#% increased Cold Damage",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Chilling",
+          "tier": 1,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 11,
+        "min": 9,
+        "default": {
+          "min": 9,
+          "max": 13
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.6
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_587431675"
+      ],
+      "statRef": "#% increased Critical Hit Chance",
+      "text": "#% increased Critical Hit Chance",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Annihilation",
+          "tier": 1,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 10,
+        "min": 9,
+        "default": {
+          "min": 9,
+          "max": 11
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.5
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_3791899485"
+      ],
+      "statRef": "#% increased Ignite Magnitude",
+      "text": "#% increased Ignite Magnitude",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Burning",
+          "tier": 1,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 10,
+        "min": 9,
+        "default": {
+          "min": 9,
+          "max": 11
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.5
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_918325986"
+      ],
+      "statRef": "#% increased Skill Speed while Shapeshifted",
+      "text": "#% increased Skill Speed while Shapeshifted",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Wild",
+          "tier": 1,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 2,
+        "min": 2,
+        "default": {
+          "min": 2,
+          "max": 3
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0
+      }
+    }
+  ],
+  "rung0": {
+    "stats": [
+      "explicit.stat_3291658075",
+      "explicit.stat_587431675",
+      "explicit.stat_3791899485",
+      "explicit.stat_918325986"
+    ],
+    "body": "{\"query\":{\"status\":{\"option\":\"securable\"},\"stats\":[{\"type\":\"and\",\"filters\":[{\"id\":\"explicit.stat_3291658075\",\"value\":{\"min\":9},\"disabled\":false},{\"id\":\"explicit.stat_587431675\",\"value\":{\"min\":9},\"disabled\":false},{\"id\":\"explicit.stat_3791899485\",\"value\":{\"min\":9},\"disabled\":false},{\"id\":\"explicit.stat_918325986\",\"value\":{\"min\":2},\"disabled\":false}]}],\"filters\":{\"trade_filters\":{\"filters\":{\"collapse\":{\"option\":\"true\"}}},\"type_filters\":{\"filters\":{\"category\":{\"option\":\"jewel\"},\"rarity\":{\"option\":\"nonunique\"}}},\"misc_filters\":{\"filters\":{\"identified\":{\"option\":\"true\"},\"corrupted\":{\"option\":\"false\"},\"mirrored\":{\"option\":\"false\"},\"sanctified\":{\"option\":\"false\"}}}}},\"sort\":{\"price\":\"asc\"}}",
+    "bodyError": null
+  }
+}

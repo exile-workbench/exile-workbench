@@ -1,0 +1,23 @@
+Item Class: Helmets
+Rarity: Rare
+Tempest Ward
+Cryptic Helm
+--------
+Armour: 460 (augmented)
+Evasion Rating: 439 (augmented)
+--------
+Requires: Level 70, 54 Str, 54 Dex
+--------
+Item Level: 75
+--------
+{ Prefix Modifier "Flexible" (Tier: 3) }
++48(47-71) to Armour
++54(42-64) to Evasion Rating
+{ Prefix Modifier "Legend's" (Tier: 1) }
+95(92-100)% increased Armour and Evasion
+{ Prefix Modifier "Steady" (Tier: 4) }
++229(168-236) to Accuracy Rating
+{ Suffix Modifier "of Plunder" (Tier: 3) }
+9(6-10)% increased Rarity of Items found
+{ Suffix Modifier "of Convalescence" (Tier: 2) }
+17.1(13.1-18) Life Regeneration per second

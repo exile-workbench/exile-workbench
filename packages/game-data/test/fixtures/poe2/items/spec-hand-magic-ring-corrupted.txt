@@ -1,0 +1,17 @@
+Item Class: Rings
+Rarity: Magic
+Vaporous Prismatic Ring of the Penguin
+--------
+Requires: Level 45
+--------
+Item Level: 81
+--------
+{ Implicit Modifier — Elemental, Fire, Cold, Lightning, Resistance }
++8(7-10)% to all Elemental Resistances
+--------
+{ Prefix Modifier "Vaporous" (Tier: 3) — Defences }
++143(124-151) to Evasion Rating
+{ Suffix Modifier "of the Penguin" (Tier: 7) — Elemental, Cold, Resistance }
++15(11-15)% to Cold Resistance
+--------
+Corrupted

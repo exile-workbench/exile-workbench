@@ -1,0 +1,5 @@
+{
+  "oracle": "poe2/renderer/src: parseClipboard -> createPresets (the active preset) -> createTradeRequest over the suggester rung 0 (cloneStats + unimpose); pseudo rules on (#513); the live trade-data lookups stubbed to no-ops",
+  "item": "spec-hand-two-hand-sword-corrupted-low-quality.txt",
+  "error": "item.unknown"
+}

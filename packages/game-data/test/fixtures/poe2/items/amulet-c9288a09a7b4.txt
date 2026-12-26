@@ -1,0 +1,20 @@
+Item Class: Amulets
+Rarity: Rare
+Beast Heart
+Crimson Amulet
+--------
+Requires: Level 54
+--------
+Item Level: 80
+--------
+{ Implicit Modifier }
+2.6(2-4) Life Regeneration per second
+--------
+{ Prefix Modifier "Buttressed" (Tier: 4) }
+29(27-32)% increased Armour
+{ Prefix Modifier "Optimistic" (Tier: 2) }
+6(5-6)% increased maximum Life
+{ Suffix Modifier "of the Rainbow" (Tier: 2) }
++15(15-16)% to all Elemental Resistances
+{ Suffix Modifier "of Solace" (Tier: 4) }
+15(13-15)% of Damage taken Recouped as Mana

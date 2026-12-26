@@ -1,0 +1,28 @@
+Item Class: Belts
+Rarity: Rare
+Armageddon Cord
+Utility Belt
+--------
+Requires: Level 55
+--------
+Item Level: 59
+--------
+{ Implicit Modifier }
+20% of Flask Recovery applied Instantly
+{ Implicit Modifier — Charm }
+Has 1(1-2) Charm Slot
+--------
+{ Prefix Modifier "Robust" (Tier: 5) — Life }
++76(70-84) to maximum Life
+{ Prefix Modifier "Cerulean" (Tier: 5) — Mana }
++58(55-64) to maximum Mana
+{ Prefix Modifier "Conservative" (Tier: 5) — Charm }
+7(4-9)% increased Charm Effect Duration
+{ Suffix Modifier "of Relishing" (Tier: 4) }
+16(16-14)% reduced Flask Charges used
+{ Suffix Modifier "of Temperance" (Tier: 4) — Charm }
+16(16-14)% reduced Charm Charges used
+{ Suffix Modifier "of Surplus" (Tier: 5) — Charm }
+16(11-16)% increased Charm Charges gained
+--------
+Note: ~b/o 3 chaos

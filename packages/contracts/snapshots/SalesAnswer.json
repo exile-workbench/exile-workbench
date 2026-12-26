@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "ok": {
+      "type": "boolean",
+      "const": true
+    },
+    "league": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "listingId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9]{1,128}$"
+          },
+          "soldAt": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "price": {
+            "type": "object",
+            "properties": {
+              "amount": {
+                "type": "number"
+              },
+              "currency": {
+                "type": "string"
+              }
+            },
+            "required": ["amount", "currency"],
+            "additionalProperties": false
+          },
+          "chaosValue": {
+            "type": ["number", "null"]
+          },
+          "rates": {
+            "type": "object",
+            "properties": {
+              "divine": {
+                "type": ["number", "null"]
+              },
+              "exalted": {
+                "type": ["number", "null"]
+              }
+            },
+            "required": ["divine", "exalted"],
+            "additionalProperties": false
+          },
+          "item": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": {}
+          },
+          "stamped": {
+            "type": "boolean"
+          },
+          "ask": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "amount": {
+                    "type": ["number", "null"]
+                  },
+                  "currency": {
+                    "type": ["string", "null"]
+                  },
+                  "priceType": {
+                    "type": ["string", "null"]
+                  },
+                  "indexedAtMs": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": -9007199254740991,
+                        "maximum": 9007199254740991
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": ["amount", "currency", "priceType", "indexedAtMs"],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "listingId",
+          "soldAt",
+          "price",
+          "chaosValue",
+          "rates",
+          "item",
+          "stamped",
+          "ask"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "next": {
+      "type": ["string", "null"]
+    }
+  },
+  "required": ["ok", "league", "rows", "next"],
+  "additionalProperties": false
+}

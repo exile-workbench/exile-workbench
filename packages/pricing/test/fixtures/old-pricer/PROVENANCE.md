@@ -1,0 +1,15 @@
+# Provenance of the old-pricer fixtures
+
+Copies from the old repo `old-pricer/` at commit `6348fa10` (source paths are relative to its root), copied 28.10.2026. They are data: never regenerated, the old generator never runs here. `scrubbed: yes` = seller names, character names, whispers and tokens replaced as S1 R10 says (`Seller<N>#<NNNN>`, `Seller<N>Char`, `fixture whisper`, `fixture-token`) by a text substitution on string values, every other byte as copied. The sha256 is of the committed bytes. `old-pricer.test.ts` checks every row.
+
+| Fixture | Source | sha256 | scrubbed | generator | source member |
+| --- | --- | --- | --- | --- | --- |
+| `summarise.json` | `contract-fixtures/summarise.json` | `4bbca9569ef8d15453a820285f92029c9fb6c67bf84f6e9be2c0a7c0d1e4e381` | no | scripts/gen-contract-fixtures.mjs | renderer/src/web/price-check/price-suggest/summarise.ts over contract-fixtures/summarise-inputs.json |
+| `summarise-inputs.json` | `contract-fixtures/summarise-inputs.json` | `a702f52e37ce294e9f53e6fe0cb2d855b1eac5509d9af6f5a4d441445ea1de10` | no | scripts/sample-summarise-inputs.mjs | archived comparable pages from price-suggest.db (league Allflame), plus synthetic boundaries |
+| `ladder-pure.json` | `contract-fixtures/ladder-pure.json` | `8c1b5e1bd93c7e068039ecf654db92b4fcb74f2103e9014c600bd3608a88bfc0` | yes | scripts/gen-contract-fixtures.mjs | the real soften-min.ts, listing-age.ts, mod-vector.ts, resume.ts, own-listings.ts, type-scope.ts, count-oracle.ts, suggest-steps.ts, currency.ts and exact-suggest.ts, over the vectors of scripts/lib/ladder-pure-vectors.mjs (listing payloads: full-ladder-inputs.json by id) |
+| `full-ladder.json` | `contract-fixtures/full-ladder.json` | `8f61f43e44def211a220651d6e7375ac1191b6955560c99a5733fb6b414989e4` | yes | scripts/gen-contract-fixtures.mjs (inputs: scripts/sample-full-ladder-inputs.mjs, synthetic: scripts/lib/full-ladder-synthetic.mjs) | archived suggest_steps + listing_snapshots since 2026-09-11T00:00:00.000Z (closed cases only), through the real suggestPrice |
+| `full-ladder-inputs.json` | `contract-fixtures/full-ladder-inputs.json` | `75490ebfc07cec94be32536b68ab5c480a04287b6c4614d84654c2f74b75c89c` | yes | scripts/sample-full-ladder-inputs.mjs | archived suggest_steps + listing_snapshots since 2026-09-11T00:00:00.000Z (closed cases only), through the real suggestPrice |
+| `record-body.json` | `contract-fixtures/record-body.json` | `91d0673bea90495ed316faf3f4f6030237fc63e628ba78beb0a9b1aec47b8b9d` | no | scripts/gen-contract-fixtures.mjs | renderer/src/web/price-check/price-suggest/market-watch-logic.ts recordBodyFor, over summarise() of a chaos-only page |
+| `d35/r0.json` | `recordings/35-poe2-tracer-live-check/r0.json` | `802a3f81faa916db9ddfa421fb6f1094615416f913b39cc84c9099b9fc27b2c6` | yes | - | - |
+| `d35/door.json` | `recordings/35-poe2-tracer-live-check/door.json` | `f29217c8ce227a8836d4efa5f15a1d65f30b6682df0c0451ec186666f8a600ec` | no | - | - |
+| `d35/r0-true.json` | `recordings/35-poe2-tracer-live-check/r0-true.json` | `45472d8324fcbd638fb6271187dd3be4d90b12997e4b8d8577429a7b02d9d045` | yes | - | - |

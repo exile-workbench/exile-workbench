@@ -1,0 +1,545 @@
+{
+  "oracle": "poe2/renderer/src: parseClipboard -> createPresets (the active preset) -> createTradeRequest over the suggester rung 0 (cloneStats + unimpose); pseudo rules on (#513); the live trade-data lookups stubbed to no-ops",
+  "item": "gloves-10b4c85099ba.txt",
+  "opts": {
+    "league": "Standard",
+    "currency": null,
+    "listingType": "securable",
+    "collapseListings": "api",
+    "activateStockFilter": false,
+    "searchStatRange": 10,
+    "useEn": true,
+    "defaultAllSelected": false
+  },
+  "active": "filters.preset_pseudo",
+  "parsed": {
+    "rarity": "Rare",
+    "category": "Gloves",
+    "name": "Cultist Gauntlets",
+    "refName": "Cultist Gauntlets",
+    "itemLevel": 75,
+    "quality": null,
+    "isUnidentified": false,
+    "isCorrupted": false,
+    "isMirrored": false,
+    "isFractured": false,
+    "isSanctified": false,
+    "requires": {
+      "level": 75,
+      "str": 52,
+      "dex": 52,
+      "int": 0
+    },
+    "note": null,
+    "unknownModifiers": [],
+    "newMods": [
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Deliberate",
+          "tier": 6,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "# to Accuracy Rating",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_803737631"
+                ],
+                "implicit": [
+                  "implicit.stat_803737631"
+                ],
+                "fractured": [
+                  "fractured.stat_803737631"
+                ],
+                "enchant": [
+                  "enchant.stat_803737631"
+                ],
+                "rune": [
+                  "rune.stat_803737631"
+                ],
+                "desecrated": [
+                  "desecrated.stat_803737631"
+                ],
+                "crafted": [
+                  "crafted.stat_803737631"
+                ]
+              }
+            },
+            "translation": {
+              "string": "# to Accuracy Rating"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 112,
+              "min": 85,
+              "max": 123
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Kiln",
+          "tier": 5,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% to Fire Resistance",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_3372524247"
+                ],
+                "implicit": [
+                  "implicit.stat_3372524247"
+                ],
+                "fractured": [
+                  "fractured.stat_3372524247"
+                ],
+                "enchant": [
+                  "enchant.stat_3372524247"
+                ],
+                "rune": [
+                  "rune.stat_3372524247"
+                ],
+                "desecrated": [
+                  "desecrated.stat_3372524247"
+                ],
+                "crafted": [
+                  "crafted.stat_3372524247"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% to Fire Resistance"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 22,
+              "min": 21,
+              "max": 25
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Thunderhead",
+          "tier": 5,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% to Lightning Resistance",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_1671376347"
+                ],
+                "implicit": [
+                  "implicit.stat_1671376347"
+                ],
+                "fractured": [
+                  "fractured.stat_1671376347"
+                ],
+                "enchant": [
+                  "enchant.stat_1671376347"
+                ],
+                "rune": [
+                  "rune.stat_1671376347"
+                ],
+                "desecrated": [
+                  "desecrated.stat_1671376347"
+                ],
+                "crafted": [
+                  "crafted.stat_1671376347"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% to Lightning Resistance"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 23,
+              "min": 21,
+              "max": 25
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Enveloping",
+          "tier": 5,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "Gain # Mana per enemy killed",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_1368271171"
+                ],
+                "implicit": [
+                  "implicit.stat_1368271171"
+                ],
+                "fractured": [
+                  "fractured.stat_1368271171"
+                ],
+                "enchant": [
+                  "enchant.stat_1368271171"
+                ],
+                "rune": [
+                  "rune.stat_1368271171"
+                ],
+                "desecrated": [
+                  "desecrated.stat_1368271171"
+                ]
+              }
+            },
+            "translation": {
+              "string": "Gain # Mana per enemy killed"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 12,
+              "min": 10,
+              "max": 14
+            }
+          }
+        ]
+      }
+    ],
+    "statsByType": [
+      {
+        "ref": "# to Accuracy Rating",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 112,
+            "min": 85,
+            "max": 123
+          }
+        ]
+      },
+      {
+        "ref": "#% to Fire Resistance",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 22,
+            "min": 21,
+            "max": 25
+          }
+        ]
+      },
+      {
+        "ref": "#% to Lightning Resistance",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 23,
+            "min": 21,
+            "max": 25
+          }
+        ]
+      },
+      {
+        "ref": "Gain # Mana per enemy killed",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 12,
+            "min": 10,
+            "max": 14
+          }
+        ]
+      }
+    ]
+  },
+  "filters": {
+    "searchExact": {
+      "baseType": "Cultist Gauntlets",
+      "baseTypeTrade": "Cultist Gauntlets"
+    },
+    "trade": {
+      "offline": false,
+      "onlineInLeague": false,
+      "listingType": "securable",
+      "listed": null,
+      "league": "Standard",
+      "collapseListings": "api"
+    },
+    "searchRelaxed": {
+      "category": "Gloves",
+      "disabled": false
+    },
+    "augmentSockets": {
+      "value": 1,
+      "disabled": true
+    },
+    "itemEditorSelection": {
+      "disabled": true,
+      "editing": false,
+      "value": "None"
+    },
+    "requires": {
+      "level": {
+        "value": 75,
+        "disabled": true
+      }
+    },
+    "corrupted": {
+      "value": false,
+      "twice": false,
+      "exact": false
+    },
+    "rarity": {
+      "value": "nonunique",
+      "disabled": false
+    },
+    "itemLevel": {
+      "value": 75,
+      "disabled": true
+    },
+    "tempAugmentStorage": []
+  },
+  "stats": [
+    {
+      "tradeId": [
+        "item.armour"
+      ],
+      "statRef": "Armour: #",
+      "text": "Armour: #",
+      "tag": "property",
+      "disabled": false,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [],
+      "roll": {
+        "value": 117,
+        "min": 117,
+        "default": {
+          "min": 117,
+          "max": 118
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 1
+      }
+    },
+    {
+      "tradeId": [
+        "item.evasion_rating"
+      ],
+      "statRef": "Evasion Rating: #",
+      "text": "Evasion Rating: #",
+      "tag": "property",
+      "disabled": false,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [],
+      "roll": {
+        "value": 108,
+        "min": 107,
+        "default": {
+          "min": 107,
+          "max": 108
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 1
+      }
+    },
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_elemental_resistance"
+      ],
+      "statRef": "#% total Elemental Resistance",
+      "text": "#% total Elemental Resistance ",
+      "tag": "pseudo",
+      "disabled": false,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Kiln",
+          "tier": 5,
+          "tags": []
+        },
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Thunderhead",
+          "tier": 5,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 45,
+        "min": 42,
+        "default": {
+          "min": 42,
+          "max": 50
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.375
+      }
+    },
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_lightning_resistance"
+      ],
+      "statRef": "#% total to Lightning Resistance",
+      "text": "#% total to Lightning Resistance ",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": "filters.hide_ele_res",
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Thunderhead",
+          "tier": 5,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 23,
+        "min": 21,
+        "default": {
+          "min": 21,
+          "max": 25
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.5
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_803737631"
+      ],
+      "statRef": "# to Accuracy Rating",
+      "text": "# to Accuracy Rating",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Deliberate",
+          "tier": 6,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 112,
+        "min": 100,
+        "default": {
+          "min": 100,
+          "max": 123
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.7105263157894737
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_1368271171"
+      ],
+      "statRef": "Gain # Mana per enemy killed",
+      "text": "Gain # Mana per enemy killed",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Enveloping",
+          "tier": 5,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 12,
+        "min": 10,
+        "default": {
+          "min": 10,
+          "max": 14
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.5
+      }
+    },
+    {
+      "tradeId": [
+        "item.has_empty_modifier"
+      ],
+      "statRef": "# Empty Modifier",
+      "text": "# Empty Modifier",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": "filters.hide_empty_mod",
+      "option": {
+        "value": 1
+      },
+      "oils": null,
+      "sources": [],
+      "roll": {
+        "value": 2,
+        "min": 2,
+        "default": {
+          "min": 2,
+          "max": 2
+        },
+        "dp": false,
+        "isNegated": false
+      }
+    }
+  ],
+  "rung0": {
+    "stats": [
+      "item.armour",
+      "item.evasion_rating",
+      "pseudo.pseudo_total_elemental_resistance",
+      "explicit.stat_803737631",
+      "explicit.stat_1368271171"
+    ],
+    "body": "{\"query\":{\"status\":{\"option\":\"securable\"},\"stats\":[{\"type\":\"and\",\"filters\":[{\"id\":\"pseudo.pseudo_total_elemental_resistance\",\"value\":{\"min\":42},\"disabled\":false},{\"id\":\"explicit.stat_803737631\",\"value\":{\"min\":100},\"disabled\":false},{\"id\":\"explicit.stat_1368271171\",\"value\":{\"min\":10},\"disabled\":false}]}],\"filters\":{\"trade_filters\":{\"filters\":{\"collapse\":{\"option\":\"true\"}}},\"type_filters\":{\"filters\":{\"category\":{\"option\":\"armour.gloves\"},\"rarity\":{\"option\":\"nonunique\"}}},\"misc_filters\":{\"filters\":{\"identified\":{\"option\":\"true\"},\"corrupted\":{\"option\":\"false\"},\"mirrored\":{\"option\":\"false\"},\"sanctified\":{\"option\":\"false\"}}},\"equipment_filters\":{\"filters\":{\"ar\":{\"min\":117},\"ev\":{\"min\":107}}}}},\"sort\":{\"price\":\"asc\"}}",
+    "bodyError": null
+  }
+}

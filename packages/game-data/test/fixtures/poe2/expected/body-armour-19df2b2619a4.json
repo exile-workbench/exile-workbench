@@ -1,0 +1,567 @@
+{
+  "oracle": "poe2/renderer/src: parseClipboard -> createPresets (the active preset) -> createTradeRequest over the suggester rung 0 (cloneStats + unimpose); pseudo rules on (#513); the live trade-data lookups stubbed to no-ops",
+  "item": "body-armour-19df2b2619a4.txt",
+  "opts": {
+    "league": "Standard",
+    "currency": null,
+    "listingType": "securable",
+    "collapseListings": "api",
+    "activateStockFilter": false,
+    "searchStatRange": 10,
+    "useEn": true,
+    "defaultAllSelected": false
+  },
+  "active": "filters.preset_pseudo",
+  "parsed": {
+    "rarity": "Rare",
+    "category": "Body Armour",
+    "name": "Utzaal Cuirass",
+    "refName": "Utzaal Cuirass",
+    "itemLevel": 82,
+    "quality": null,
+    "isUnidentified": false,
+    "isCorrupted": false,
+    "isMirrored": false,
+    "isFractured": false,
+    "isSanctified": false,
+    "requires": {
+      "level": 75,
+      "str": 121,
+      "dex": 0,
+      "int": 0
+    },
+    "note": null,
+    "unknownModifiers": [],
+    "newMods": [
+      {
+        "info": {
+          "type": "implicit",
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% increased Stun Threshold",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_680068163"
+                ],
+                "implicit": [
+                  "implicit.stat_680068163"
+                ],
+                "fractured": [
+                  "fractured.stat_680068163"
+                ],
+                "enchant": [
+                  "enchant.stat_680068163"
+                ],
+                "desecrated": [
+                  "desecrated.stat_680068163"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% increased Stun Threshold"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 38,
+              "min": 30,
+              "max": 40
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Impregnable",
+          "tier": 2,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% increased Armour",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_1062208444"
+                ],
+                "fractured": [
+                  "fractured.stat_1062208444"
+                ],
+                "enchant": [
+                  "enchant.stat_1062208444"
+                ],
+                "desecrated": [
+                  "desecrated.stat_1062208444"
+                ],
+                "crafted": [
+                  "crafted.stat_1062208444"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% increased Armour"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 95,
+              "min": 92,
+              "max": 100
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Virile",
+          "tier": 6,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "# to maximum Life",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_3299347043"
+                ],
+                "implicit": [
+                  "implicit.stat_3299347043"
+                ],
+                "fractured": [
+                  "fractured.stat_3299347043"
+                ],
+                "enchant": [
+                  "enchant.stat_3299347043"
+                ],
+                "rune": [
+                  "rune.stat_3299347043"
+                ],
+                "desecrated": [
+                  "desecrated.stat_3299347043"
+                ],
+                "crafted": [
+                  "crafted.stat_3299347043"
+                ]
+              }
+            },
+            "translation": {
+              "string": "# to maximum Life"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 105,
+              "min": 100,
+              "max": 119
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Volcano",
+          "tier": 3,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% to Fire Resistance",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_3372524247"
+                ],
+                "implicit": [
+                  "implicit.stat_3372524247"
+                ],
+                "fractured": [
+                  "fractured.stat_3372524247"
+                ],
+                "enchant": [
+                  "enchant.stat_3372524247"
+                ],
+                "rune": [
+                  "rune.stat_3372524247"
+                ],
+                "desecrated": [
+                  "desecrated.stat_3372524247"
+                ],
+                "crafted": [
+                  "crafted.stat_3372524247"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% to Fire Resistance"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 31,
+              "min": 31,
+              "max": 35
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Maelstrom",
+          "tier": 3,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% to Lightning Resistance",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_1671376347"
+                ],
+                "implicit": [
+                  "implicit.stat_1671376347"
+                ],
+                "fractured": [
+                  "fractured.stat_1671376347"
+                ],
+                "enchant": [
+                  "enchant.stat_1671376347"
+                ],
+                "rune": [
+                  "rune.stat_1671376347"
+                ],
+                "desecrated": [
+                  "desecrated.stat_1671376347"
+                ],
+                "crafted": [
+                  "crafted.stat_1671376347"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% to Lightning Resistance"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 34,
+              "min": 31,
+              "max": 35
+            }
+          }
+        ]
+      }
+    ],
+    "statsByType": [
+      {
+        "ref": "#% increased Stun Threshold",
+        "type": "implicit",
+        "sources": [
+          {
+            "value": 38,
+            "min": 30,
+            "max": 40
+          }
+        ]
+      },
+      {
+        "ref": "#% increased Armour",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 95,
+            "min": 92,
+            "max": 100
+          }
+        ]
+      },
+      {
+        "ref": "# to maximum Life",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 105,
+            "min": 100,
+            "max": 119
+          }
+        ]
+      },
+      {
+        "ref": "#% to Fire Resistance",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 31,
+            "min": 31,
+            "max": 35
+          }
+        ]
+      },
+      {
+        "ref": "#% to Lightning Resistance",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 34,
+            "min": 31,
+            "max": 35
+          }
+        ]
+      }
+    ]
+  },
+  "filters": {
+    "searchExact": {
+      "baseType": "Utzaal Cuirass",
+      "baseTypeTrade": "Utzaal Cuirass"
+    },
+    "trade": {
+      "offline": false,
+      "onlineInLeague": false,
+      "listingType": "securable",
+      "listed": null,
+      "league": "Standard",
+      "collapseListings": "api"
+    },
+    "searchRelaxed": {
+      "category": "Body Armour",
+      "disabled": false
+    },
+    "augmentSockets": {
+      "value": 2,
+      "disabled": true
+    },
+    "itemEditorSelection": {
+      "disabled": true,
+      "editing": false,
+      "value": "None"
+    },
+    "corrupted": {
+      "value": false,
+      "twice": false,
+      "exact": false
+    },
+    "rarity": {
+      "value": "nonunique",
+      "disabled": false
+    },
+    "itemLevel": {
+      "value": 82,
+      "disabled": true
+    },
+    "tempAugmentStorage": []
+  },
+  "stats": [
+    {
+      "tradeId": [
+        "item.armour"
+      ],
+      "statRef": "Armour: #",
+      "text": "Armour: #",
+      "tag": "property",
+      "disabled": false,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Impregnable",
+          "tier": 2,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 1160,
+        "min": 1142,
+        "default": {
+          "min": 1142,
+          "max": 1191
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.37499999999999584
+      }
+    },
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_elemental_resistance"
+      ],
+      "statRef": "#% total Elemental Resistance",
+      "text": "#% total Elemental Resistance ",
+      "tag": "pseudo",
+      "disabled": false,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Volcano",
+          "tier": 3,
+          "tags": []
+        },
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Maelstrom",
+          "tier": 3,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 65,
+        "min": 62,
+        "default": {
+          "min": 62,
+          "max": 70
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.375
+      }
+    },
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_lightning_resistance"
+      ],
+      "statRef": "#% total to Lightning Resistance",
+      "text": "#% total to Lightning Resistance ",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": "filters.hide_ele_res",
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Maelstrom",
+          "tier": 3,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 34,
+        "min": 31,
+        "default": {
+          "min": 31,
+          "max": 35
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.75
+      }
+    },
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_life"
+      ],
+      "statRef": "+# total maximum Life",
+      "text": "+# total maximum Life ",
+      "tag": "pseudo",
+      "disabled": false,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Virile",
+          "tier": 6,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 105,
+        "min": 100,
+        "default": {
+          "min": 100,
+          "max": 116
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.2631578947368421
+      }
+    },
+    {
+      "tradeId": [
+        "implicit.stat_680068163"
+      ],
+      "statRef": "#% increased Stun Threshold",
+      "text": "#% increased Stun Threshold",
+      "tag": "implicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "implicit",
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 38,
+        "min": 34,
+        "default": {
+          "min": 34,
+          "max": 40
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.8
+      }
+    },
+    {
+      "tradeId": [
+        "item.has_empty_modifier"
+      ],
+      "statRef": "# Empty Modifier",
+      "text": "# Empty Modifier",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": "filters.hide_empty_mod",
+      "option": {
+        "value": 0
+      },
+      "oils": null,
+      "sources": [],
+      "roll": {
+        "value": 2,
+        "min": 2,
+        "default": {
+          "min": 2,
+          "max": 2
+        },
+        "dp": false,
+        "isNegated": false
+      }
+    }
+  ],
+  "rung0": {
+    "stats": [
+      "item.armour",
+      "pseudo.pseudo_total_elemental_resistance",
+      "pseudo.pseudo_total_life",
+      "implicit.stat_680068163"
+    ],
+    "body": "{\"query\":{\"status\":{\"option\":\"securable\"},\"stats\":[{\"type\":\"and\",\"filters\":[{\"id\":\"pseudo.pseudo_total_elemental_resistance\",\"value\":{\"min\":62},\"disabled\":false},{\"id\":\"pseudo.pseudo_total_life\",\"value\":{\"min\":100},\"disabled\":false},{\"id\":\"implicit.stat_680068163\",\"value\":{\"min\":34},\"disabled\":false}]}],\"filters\":{\"trade_filters\":{\"filters\":{\"collapse\":{\"option\":\"true\"}}},\"type_filters\":{\"filters\":{\"category\":{\"option\":\"armour.chest\"},\"rarity\":{\"option\":\"nonunique\"}}},\"misc_filters\":{\"filters\":{\"identified\":{\"option\":\"true\"},\"corrupted\":{\"option\":\"false\"},\"mirrored\":{\"option\":\"false\"},\"sanctified\":{\"option\":\"false\"}}},\"equipment_filters\":{\"filters\":{\"ar\":{\"min\":1142}}}}},\"sort\":{\"price\":\"asc\"}}",
+    "bodyError": null
+  }
+}

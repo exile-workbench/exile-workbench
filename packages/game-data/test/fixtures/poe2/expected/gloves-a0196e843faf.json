@@ -1,0 +1,644 @@
+{
+  "oracle": "poe2/renderer/src: parseClipboard -> createPresets (the active preset) -> createTradeRequest over the suggester rung 0 (cloneStats + unimpose); pseudo rules on (#513); the live trade-data lookups stubbed to no-ops",
+  "item": "gloves-a0196e843faf.txt",
+  "opts": {
+    "league": "Standard",
+    "currency": null,
+    "listingType": "securable",
+    "collapseListings": "api",
+    "activateStockFilter": false,
+    "searchStatRange": 10,
+    "useEn": true,
+    "defaultAllSelected": false
+  },
+  "active": "filters.preset_pseudo",
+  "parsed": {
+    "rarity": "Rare",
+    "category": "Gloves",
+    "name": "Secured Wraps",
+    "refName": "Secured Wraps",
+    "itemLevel": 84,
+    "quality": null,
+    "isUnidentified": false,
+    "isCorrupted": false,
+    "isMirrored": false,
+    "isFractured": false,
+    "isSanctified": false,
+    "requires": {
+      "level": 80,
+      "str": 0,
+      "dex": 55,
+      "int": 55
+    },
+    "note": null,
+    "unknownModifiers": [],
+    "newMods": [
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Unworldly",
+          "tier": 5,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% increased Evasion and Energy Shield",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_1999113824"
+                ],
+                "fractured": [
+                  "fractured.stat_1999113824"
+                ],
+                "enchant": [
+                  "enchant.stat_1999113824"
+                ],
+                "desecrated": [
+                  "desecrated.stat_1999113824"
+                ],
+                "crafted": [
+                  "crafted.stat_1999113824"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% increased Evasion and Energy Shield"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 51,
+              "min": 43,
+              "max": 55
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Freezing",
+          "tier": 5,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "Adds # to # Cold damage to Attacks",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_4067062424"
+                ],
+                "fractured": [
+                  "fractured.stat_4067062424"
+                ],
+                "desecrated": [
+                  "desecrated.stat_4067062424"
+                ]
+              }
+            },
+            "translation": {
+              "string": "Adds # to # Cold damage to Attacks"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 12.5,
+              "min": 12,
+              "max": 13.5
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Shocking",
+          "tier": 3,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "Adds # to # Lightning damage to Attacks",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_1754445556"
+                ],
+                "implicit": [
+                  "implicit.stat_1754445556"
+                ],
+                "fractured": [
+                  "fractured.stat_1754445556"
+                ],
+                "desecrated": [
+                  "desecrated.stat_1754445556"
+                ]
+              }
+            },
+            "translation": {
+              "string": "Adds # to # Lightning damage to Attacks"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 22.5,
+              "min": 21,
+              "max": 24.5
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Archaeology",
+          "tier": 1,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% increased Rarity of Items found",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_3917489142"
+                ],
+                "implicit": [
+                  "implicit.stat_3917489142"
+                ],
+                "fractured": [
+                  "fractured.stat_3917489142"
+                ],
+                "enchant": [
+                  "enchant.stat_3917489142"
+                ],
+                "rune": [
+                  "rune.stat_3917489142"
+                ],
+                "desecrated": [
+                  "desecrated.stat_3917489142"
+                ],
+                "crafted": [
+                  "crafted.stat_3917489142"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% increased Rarity of Items found"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 16,
+              "min": 15,
+              "max": 18
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Jaguar",
+          "tier": 3,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "# to Dexterity",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_3261801346"
+                ],
+                "implicit": [
+                  "implicit.stat_3261801346"
+                ],
+                "fractured": [
+                  "fractured.stat_3261801346"
+                ],
+                "enchant": [
+                  "enchant.stat_3261801346"
+                ],
+                "rune": [
+                  "rune.stat_3261801346"
+                ],
+                "desecrated": [
+                  "desecrated.stat_3261801346"
+                ],
+                "crafted": [
+                  "crafted.stat_3261801346"
+                ]
+              }
+            },
+            "translation": {
+              "string": "# to Dexterity"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 30,
+              "min": 28,
+              "max": 30
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Vampire",
+          "tier": 1,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "Leech #% of Physical Attack Damage as Life",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_2557965901"
+                ],
+                "fractured": [
+                  "fractured.stat_2557965901"
+                ],
+                "enchant": [
+                  "enchant.stat_2557965901"
+                ],
+                "desecrated": [
+                  "desecrated.stat_2557965901"
+                ]
+              }
+            },
+            "translation": {
+              "string": "Leech #% of Physical Attack Damage as Life"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": true,
+              "value": 9.87,
+              "min": 9,
+              "max": 9.9
+            }
+          }
+        ]
+      }
+    ],
+    "statsByType": [
+      {
+        "ref": "#% increased Evasion and Energy Shield",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 51,
+            "min": 43,
+            "max": 55
+          }
+        ]
+      },
+      {
+        "ref": "Adds # to # Cold damage to Attacks",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 12.5,
+            "min": 12,
+            "max": 13.5
+          }
+        ]
+      },
+      {
+        "ref": "Adds # to # Lightning damage to Attacks",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 22.5,
+            "min": 21,
+            "max": 24.5
+          }
+        ]
+      },
+      {
+        "ref": "#% increased Rarity of Items found",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 16,
+            "min": 15,
+            "max": 18
+          }
+        ]
+      },
+      {
+        "ref": "# to Dexterity",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 30,
+            "min": 28,
+            "max": 30
+          }
+        ]
+      },
+      {
+        "ref": "Leech #% of Physical Attack Damage as Life",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 9.87,
+            "min": 9,
+            "max": 9.9
+          }
+        ]
+      }
+    ]
+  },
+  "filters": {
+    "searchExact": {
+      "baseType": "Secured Wraps",
+      "baseTypeTrade": "Secured Wraps"
+    },
+    "trade": {
+      "offline": false,
+      "onlineInLeague": false,
+      "listingType": "securable",
+      "listed": null,
+      "league": "Standard",
+      "collapseListings": "api"
+    },
+    "searchRelaxed": {
+      "category": "Gloves",
+      "disabled": false
+    },
+    "augmentSockets": {
+      "value": 1,
+      "disabled": true
+    },
+    "itemEditorSelection": {
+      "disabled": true,
+      "editing": false,
+      "value": "None"
+    },
+    "corrupted": {
+      "value": false,
+      "twice": false,
+      "exact": false
+    },
+    "rarity": {
+      "value": "nonunique",
+      "disabled": false
+    },
+    "itemLevel": {
+      "value": 82,
+      "disabled": true
+    },
+    "tempAugmentStorage": []
+  },
+  "stats": [
+    {
+      "tradeId": [
+        "item.evasion_rating"
+      ],
+      "statRef": "Evasion Rating: #",
+      "text": "Evasion Rating: #",
+      "tag": "property",
+      "disabled": false,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Unworldly",
+          "tier": 5,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 170,
+        "min": 161,
+        "default": {
+          "min": 161,
+          "max": 175
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.6666666666666674
+      }
+    },
+    {
+      "tradeId": [
+        "item.energy_shield"
+      ],
+      "statRef": "Energy Shield: #",
+      "text": "Energy Shield: #",
+      "tag": "property",
+      "disabled": false,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Unworldly",
+          "tier": 5,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 52,
+        "min": 50,
+        "default": {
+          "min": 50,
+          "max": 55
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.6666666666666661
+      }
+    },
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_dexterity"
+      ],
+      "statRef": "+# total to Dexterity",
+      "text": "+# total to Dexterity ",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Jaguar",
+          "tier": 3,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 30,
+        "min": 28,
+        "default": {
+          "min": 28,
+          "max": 30
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 1
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_4067062424"
+      ],
+      "statRef": "Adds # to # Cold damage to Attacks",
+      "text": "Adds # to # Cold damage to Attacks",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Freezing",
+          "tier": 5,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 12,
+        "min": 12,
+        "default": {
+          "min": 12,
+          "max": 14
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.3333333333333333
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_1754445556"
+      ],
+      "statRef": "Adds # to # Lightning damage to Attacks",
+      "text": "Adds # to # Lightning damage to Attacks",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Shocking",
+          "tier": 3,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 22,
+        "min": 21,
+        "default": {
+          "min": 21,
+          "max": 25
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.42857142857142855
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_3917489142"
+      ],
+      "statRef": "#% increased Rarity of Items found",
+      "text": "#% increased Rarity of Items found",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Archaeology",
+          "tier": 1,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 16,
+        "min": 15,
+        "default": {
+          "min": 15,
+          "max": 18
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.3333333333333333
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_2557965901"
+      ],
+      "statRef": "Leech #% of Physical Attack Damage as Life",
+      "text": "Leech #% of Physical Attack Damage as Life",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Vampire",
+          "tier": 1,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 9.8,
+        "min": 9,
+        "default": {
+          "min": 9,
+          "max": 9.9
+        },
+        "dp": true,
+        "isNegated": false,
+        "goodness": 0.9666666666666655
+      }
+    }
+  ],
+  "rung0": {
+    "stats": [
+      "item.evasion_rating",
+      "item.energy_shield",
+      "pseudo.pseudo_total_dexterity",
+      "explicit.stat_4067062424",
+      "explicit.stat_1754445556",
+      "explicit.stat_3917489142",
+      "explicit.stat_2557965901"
+    ],
+    "body": "{\"query\":{\"status\":{\"option\":\"securable\"},\"stats\":[{\"type\":\"and\",\"filters\":[{\"id\":\"pseudo.pseudo_total_dexterity\",\"value\":{\"min\":28},\"disabled\":false},{\"id\":\"explicit.stat_4067062424\",\"value\":{\"min\":12},\"disabled\":false},{\"id\":\"explicit.stat_1754445556\",\"value\":{\"min\":21},\"disabled\":false},{\"id\":\"explicit.stat_3917489142\",\"value\":{\"min\":15},\"disabled\":false},{\"id\":\"explicit.stat_2557965901\",\"value\":{\"min\":9},\"disabled\":false}]}],\"filters\":{\"trade_filters\":{\"filters\":{\"collapse\":{\"option\":\"true\"}}},\"type_filters\":{\"filters\":{\"category\":{\"option\":\"armour.gloves\"},\"rarity\":{\"option\":\"nonunique\"}}},\"misc_filters\":{\"filters\":{\"identified\":{\"option\":\"true\"},\"corrupted\":{\"option\":\"false\"},\"mirrored\":{\"option\":\"false\"},\"sanctified\":{\"option\":\"false\"}}},\"equipment_filters\":{\"filters\":{\"ev\":{\"min\":161},\"es\":{\"min\":50}}}}},\"sort\":{\"price\":\"asc\"}}",
+    "bodyError": null
+  }
+}

@@ -1,0 +1,12 @@
+// Clean: state lives inside the factory, module-level values are frozen.
+export const limits = { max: 3 } as const;
+
+export const createCounter = (): (() => number) => {
+  let count = 0;
+  const seen = new Map<string, number>();
+  return () => {
+    count += 1;
+    seen.set('last', count);
+    return count;
+  };
+};

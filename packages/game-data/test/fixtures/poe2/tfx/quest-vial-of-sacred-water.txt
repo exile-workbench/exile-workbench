@@ -1,0 +1,5 @@
+Item Class: Quest Items
+Rarity: Quest
+Vial of Sacred Water
+--------
+Cool and pure, it represents hope in a bleak era.

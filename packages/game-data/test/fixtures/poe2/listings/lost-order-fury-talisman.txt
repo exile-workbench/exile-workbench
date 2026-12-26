@@ -1,0 +1,29 @@
+Item Class: Talismans
+Rarity: Rare
+Lost Order
+Fury Talisman
+--------
+Physical Damage: 84-156 (augmented)
+Lightning Damage: 4-59 (lightning)
+Critical Hit Chance: 8.00%
+Attacks per Second: 1.25
+--------
+Requires: Level 59, 52 (augmented) Str, 37 (augmented) Int
+--------
+Item Level: 62
+--------
+{ Implicit Modifier }
++9(7-10) to Maximum Rage
+--------
+{ Prefix Modifier "Crackling" (Tier: 7) — Damage, Elemental, Lightning, Attack }
+Adds 4(1-4) to 59(53-76) Lightning Damage
+{ Prefix Modifier "Wicked" (Tier: 6) — Damage, Physical, Attack }
+71(65-84)% increased Physical Damage
+{ Suffix Modifier "of the Lion" (Tier: 5) — Attribute }
++18(17-20) to Strength
+{ Suffix Modifier "of the Worthy" (Tier: 5) }
+15% reduced Attribute Requirements
+{ Suffix Modifier "of Staggering" (Tier: 2) }
+23(23-26)% increased Stun Duration
+--------
+Note: ~b/o 111 exalted

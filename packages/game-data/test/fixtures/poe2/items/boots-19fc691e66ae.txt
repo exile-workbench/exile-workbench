@@ -1,0 +1,20 @@
+Item Class: Boots
+Rarity: Rare
+Hate Pace
+Veteran Sabatons
+--------
+Armour: 134
+Evasion Rating: 122
+--------
+Requires: Level 65, 47 Str, 47 Dex
+--------
+Item Level: 65
+--------
+{ Prefix Modifier "Rotund" (Tier: 3) }
++94(85-99) to maximum Life
+{ Suffix Modifier "of the Furnace" (Tier: 4) }
++29(26-30)% to Fire Resistance
+{ Suffix Modifier "of the Thunderhead" (Tier: 5) }
++21(21-25)% to Lightning Resistance
+{ Suffix Modifier "of the Impedance" (Tier: 3) }
+46(46-50)% reduced Shock duration on you

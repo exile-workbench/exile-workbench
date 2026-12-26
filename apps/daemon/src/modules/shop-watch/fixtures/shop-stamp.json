@@ -1,0 +1,759 @@
+{
+  "topic": "shop-stamp",
+  "source": "main/src/price-suggest/shop-stamp.ts",
+  "generator": "scripts/gen-contract-fixtures.mjs",
+  "collapseRebasePolls": 3,
+  "staleBaselineMs": 21600000,
+  "evidence": [
+    {
+      "name": "the 2026-08-21 clear-out, as the column would have recorded it",
+      "seen": 53,
+      "total": 53,
+      "searched": 53,
+      "resolved": 0,
+      "baseline": {
+        "completeAt": 1787343834000,
+        "total": 56
+      },
+      "evidence": "{\"seen\":53,\"total\":53,\"searched\":53,\"resolved\":0,\"baseline\":{\"completeAt\":1787343834000,\"total\":56}}"
+    },
+    {
+      "name": "a sweep that closed the union",
+      "seen": 366,
+      "total": 366,
+      "searched": 288,
+      "resolved": 78,
+      "baseline": {
+        "completeAt": 1000,
+        "total": 365
+      },
+      "evidence": "{\"seen\":366,\"total\":366,\"searched\":288,\"resolved\":78,\"baseline\":{\"completeAt\":1000,\"total\":365}}"
+    },
+    {
+      "name": "a fractional total survives as the reference renders it",
+      "seen": 3,
+      "total": 2.5,
+      "searched": 2,
+      "resolved": 1,
+      "baseline": {
+        "completeAt": 1000,
+        "total": 3
+      },
+      "evidence": "{\"seen\":3,\"total\":2.5,\"searched\":2,\"resolved\":1,\"baseline\":{\"completeAt\":1000,\"total\":3}}"
+    },
+    {
+      "name": "a baseline with a predecessor carries the window it bounds",
+      "seen": 43,
+      "total": 43,
+      "searched": 43,
+      "resolved": 0,
+      "baseline": {
+        "completeAt": 1788480377853,
+        "total": 43,
+        "prevCompleteAt": 1788476777853
+      },
+      "evidence": "{\"seen\":43,\"total\":43,\"searched\":43,\"resolved\":0,\"baseline\":{\"completeAt\":1788480377853,\"total\":43,\"prevCompleteAt\":1788476777853}}"
+    }
+  ],
+  "anomaly": [
+    {
+      "name": "the 2026-08-21 clear-out: 455 stamped against 53 seen",
+      "seen": 53,
+      "total": 53,
+      "sold": 455,
+      "lastObserved": 56,
+      "anomaly": "mass stamp: 455 sold against 53 seen"
+    },
+    {
+      "name": "two sales on a shop of 49",
+      "seen": 49,
+      "total": 49,
+      "sold": 2,
+      "lastObserved": 49,
+      "anomaly": null
+    },
+    {
+      "name": "exactly a fifth is not a mass stamp",
+      "seen": 50,
+      "total": 50,
+      "sold": 10,
+      "lastObserved": 50,
+      "anomaly": null
+    },
+    {
+      "name": "one over a fifth is",
+      "seen": 50,
+      "total": 50,
+      "sold": 11,
+      "lastObserved": 50,
+      "anomaly": "mass stamp: 11 sold against 50 seen"
+    },
+    {
+      "name": "the 363 -> 207 step is under the halving bar",
+      "seen": 171,
+      "total": 207,
+      "sold": 0,
+      "lastObserved": 363,
+      "anomaly": null
+    },
+    {
+      "name": "the 207 -> 56 step is not",
+      "seen": 56,
+      "total": 56,
+      "sold": 0,
+      "lastObserved": 207,
+      "anomaly": "total collapsed: 207 -> 56"
+    },
+    {
+      "name": "exactly half is not a collapse",
+      "seen": 15,
+      "total": 15,
+      "sold": 0,
+      "lastObserved": 30,
+      "anomaly": null
+    },
+    {
+      "name": "no previous observation",
+      "seen": 53,
+      "total": 53,
+      "sold": 0,
+      "lastObserved": null,
+      "anomaly": null
+    },
+    {
+      "name": "an absent total",
+      "seen": 12,
+      "total": null,
+      "sold": 0,
+      "lastObserved": 30,
+      "anomaly": null
+    },
+    {
+      "name": "a mass stamp outranks a collapse in the message",
+      "seen": 53,
+      "total": 53,
+      "sold": 455,
+      "lastObserved": 363,
+      "anomaly": "mass stamp: 455 sold against 53 seen"
+    },
+    {
+      "name": "a fractional observation renders the reference way",
+      "seen": 1,
+      "total": 1,
+      "sold": 0,
+      "lastObserved": 2.5,
+      "anomaly": "total collapsed: 2.5 -> 1"
+    }
+  ],
+  "cases": [
+    {
+      "name": "a complete small shop with a baseline",
+      "seen": 30,
+      "total": 30,
+      "previous": {
+        "completeAt": 1000,
+        "total": 30
+      },
+      "lastObserved": null,
+      "collapse": null,
+      "at": 3601000,
+      "decision": {
+        "refusal": null,
+        "baseline": true,
+        "collapse": null,
+        "delist": false
+      }
+    },
+    {
+      "name": "the first complete poll, with nothing to compare against",
+      "seen": 30,
+      "total": 30,
+      "previous": null,
+      "lastObserved": null,
+      "collapse": null,
+      "at": 3601000,
+      "decision": {
+        "refusal": "no previous complete enumeration to compare against",
+        "baseline": true,
+        "collapse": null,
+        "delist": false
+      }
+    },
+    {
+      "name": "a shop of 398 fully enumerated",
+      "seen": 398,
+      "total": 398,
+      "previous": {
+        "completeAt": 1000,
+        "total": 390
+      },
+      "lastObserved": null,
+      "collapse": null,
+      "at": 3601000,
+      "decision": {
+        "refusal": null,
+        "baseline": true,
+        "collapse": null,
+        "delist": false
+      }
+    },
+    {
+      "name": "one page of a shop of 398 — the case that has been silently off",
+      "seen": 100,
+      "total": 398,
+      "previous": {
+        "completeAt": 1000,
+        "total": 398
+      },
+      "lastObserved": null,
+      "collapse": null,
+      "at": 3601000,
+      "decision": {
+        "refusal": "the enumeration is incomplete (100 of 398)",
+        "baseline": false,
+        "collapse": null,
+        "delist": false
+      }
+    },
+    {
+      "name": "the 2026-08-11 truncated poll, total intact",
+      "seen": 5,
+      "total": 30,
+      "previous": {
+        "completeAt": 1000,
+        "total": 30
+      },
+      "lastObserved": null,
+      "collapse": null,
+      "at": 3601000,
+      "decision": {
+        "refusal": "the enumeration is incomplete (5 of 30)",
+        "baseline": false,
+        "collapse": null,
+        "delist": false
+      }
+    },
+    {
+      "name": "the same poll with its total truncated too",
+      "seen": 5,
+      "total": 5,
+      "previous": {
+        "completeAt": 1000,
+        "total": 30
+      },
+      "lastObserved": null,
+      "collapse": null,
+      "at": 3601000,
+      "decision": {
+        "refusal": "the shop appears to have collapsed (30 -> 5) — 1 of 3 confirming polls",
+        "baseline": false,
+        "collapse": {
+          "total": 5,
+          "polls": 1
+        },
+        "delist": false
+      }
+    },
+    {
+      "name": "a halving exactly at the boundary is allowed",
+      "seen": 15,
+      "total": 15,
+      "previous": {
+        "completeAt": 1000,
+        "total": 30
+      },
+      "lastObserved": null,
+      "collapse": null,
+      "at": 3601000,
+      "decision": {
+        "refusal": null,
+        "baseline": true,
+        "collapse": null,
+        "delist": false
+      }
+    },
+    {
+      "name": "one listing under the boundary is not",
+      "seen": 14,
+      "total": 14,
+      "previous": {
+        "completeAt": 1000,
+        "total": 30
+      },
+      "lastObserved": null,
+      "collapse": null,
+      "at": 3601000,
+      "decision": {
+        "refusal": "the shop appears to have collapsed (30 -> 14) — 1 of 3 confirming polls",
+        "baseline": false,
+        "collapse": {
+          "total": 14,
+          "polls": 1
+        },
+        "delist": false
+      }
+    },
+    {
+      "name": "an absent total",
+      "seen": 12,
+      "total": null,
+      "previous": {
+        "completeAt": 1000,
+        "total": 12
+      },
+      "lastObserved": null,
+      "collapse": null,
+      "at": 3601000,
+      "decision": {
+        "refusal": "the search reported no total",
+        "baseline": false,
+        "collapse": null,
+        "delist": false
+      }
+    },
+    {
+      "name": "a poll that saw nothing",
+      "seen": 0,
+      "total": 0,
+      "previous": {
+        "completeAt": 1000,
+        "total": 30
+      },
+      "lastObserved": null,
+      "collapse": null,
+      "at": 3601000,
+      "decision": {
+        "refusal": "the poll saw no listings",
+        "baseline": false,
+        "collapse": null,
+        "delist": false
+      }
+    },
+    {
+      "name": "a shop that legitimately grew",
+      "seen": 400,
+      "total": 400,
+      "previous": {
+        "completeAt": 1000,
+        "total": 30
+      },
+      "lastObserved": null,
+      "collapse": null,
+      "at": 3601000,
+      "decision": {
+        "refusal": null,
+        "baseline": true,
+        "collapse": null,
+        "delist": false
+      }
+    },
+    {
+      "name": "a fractional total, because the wire carries numbers not integers",
+      "seen": 3,
+      "total": 2.5,
+      "previous": {
+        "completeAt": 1000,
+        "total": 3
+      },
+      "lastObserved": null,
+      "collapse": null,
+      "at": 3601000,
+      "decision": {
+        "refusal": null,
+        "baseline": true,
+        "collapse": null,
+        "delist": false
+      }
+    },
+    {
+      "name": "the ladder against observed, with no baseline at all",
+      "seen": 56,
+      "total": 56,
+      "previous": null,
+      "lastObserved": 207,
+      "collapse": null,
+      "at": 3601000,
+      "decision": {
+        "refusal": "the shop appears to have collapsed (207 -> 56) — 1 of 3 confirming polls",
+        "baseline": false,
+        "collapse": {
+          "total": 56,
+          "polls": 1
+        },
+        "delist": false
+      }
+    },
+    {
+      "name": "the ladder against a baseline, which outranks a lower observed",
+      "seen": 56,
+      "total": 56,
+      "previous": {
+        "completeAt": 1000,
+        "total": 400
+      },
+      "lastObserved": 207,
+      "collapse": null,
+      "at": 3601000,
+      "decision": {
+        "refusal": "the shop appears to have collapsed (400 -> 56) — 1 of 3 confirming polls",
+        "baseline": false,
+        "collapse": {
+          "total": 56,
+          "polls": 1
+        },
+        "delist": false
+      }
+    },
+    {
+      "name": "the second confirming poll, roughly agreeing with the first",
+      "seen": 53,
+      "total": 53,
+      "previous": null,
+      "lastObserved": 207,
+      "collapse": {
+        "total": 56,
+        "polls": 1
+      },
+      "at": 3601000,
+      "decision": {
+        "refusal": "the shop appears to have collapsed (207 -> 53) — 2 of 3 confirming polls",
+        "baseline": false,
+        "collapse": {
+          "total": 53,
+          "polls": 2
+        },
+        "delist": false
+      }
+    },
+    {
+      "name": "the third re-bases: delist the orphans, stamp no sale",
+      "seen": 53,
+      "total": 53,
+      "previous": null,
+      "lastObserved": 207,
+      "collapse": {
+        "total": 53,
+        "polls": 2
+      },
+      "at": 3601000,
+      "decision": {
+        "refusal": null,
+        "baseline": true,
+        "collapse": null,
+        "delist": true
+      }
+    },
+    {
+      "name": "a shop still falling restarts the ladder at one",
+      "seen": 20,
+      "total": 20,
+      "previous": null,
+      "lastObserved": 207,
+      "collapse": {
+        "total": 56,
+        "polls": 2
+      },
+      "at": 3601000,
+      "decision": {
+        "refusal": "the shop appears to have collapsed (207 -> 20) — 1 of 3 confirming polls",
+        "baseline": false,
+        "collapse": {
+          "total": 20,
+          "polls": 1
+        },
+        "delist": false
+      }
+    },
+    {
+      "name": "a recovered shop is not a collapse, so the counter clears",
+      "seen": 207,
+      "total": 207,
+      "previous": null,
+      "lastObserved": 207,
+      "collapse": {
+        "total": 56,
+        "polls": 2
+      },
+      "at": 3601000,
+      "decision": {
+        "refusal": "no previous complete enumeration to compare against",
+        "baseline": true,
+        "collapse": null,
+        "delist": false
+      }
+    },
+    {
+      "name": "an incomplete poll mid-ladder carries the counter forward",
+      "seen": 40,
+      "total": 56,
+      "previous": null,
+      "lastObserved": 207,
+      "collapse": {
+        "total": 56,
+        "polls": 2
+      },
+      "at": 3601000,
+      "decision": {
+        "refusal": "the enumeration is incomplete (40 of 56)",
+        "baseline": false,
+        "collapse": {
+          "total": 56,
+          "polls": 2
+        },
+        "delist": false
+      }
+    },
+    {
+      "name": "a poll that saw nothing mid-ladder carries it forward too",
+      "seen": 0,
+      "total": 0,
+      "previous": null,
+      "lastObserved": 207,
+      "collapse": {
+        "total": 56,
+        "polls": 2
+      },
+      "at": 3601000,
+      "decision": {
+        "refusal": "the poll saw no listings",
+        "baseline": false,
+        "collapse": {
+          "total": 56,
+          "polls": 2
+        },
+        "delist": false
+      }
+    },
+    {
+      "name": "the boundary again, now that the reference is a max",
+      "seen": 15,
+      "total": 15,
+      "previous": {
+        "completeAt": 1000,
+        "total": 30
+      },
+      "lastObserved": 30,
+      "collapse": null,
+      "at": 3601000,
+      "decision": {
+        "refusal": null,
+        "baseline": true,
+        "collapse": null,
+        "delist": false
+      }
+    },
+    {
+      "name": "one under it, with the progress in the message",
+      "seen": 14,
+      "total": 14,
+      "previous": {
+        "completeAt": 1000,
+        "total": 30
+      },
+      "lastObserved": 30,
+      "collapse": null,
+      "at": 3601000,
+      "decision": {
+        "refusal": "the shop appears to have collapsed (30 -> 14) — 1 of 3 confirming polls",
+        "baseline": false,
+        "collapse": {
+          "total": 14,
+          "polls": 1
+        },
+        "delist": false
+      }
+    },
+    {
+      "name": "a stale baseline re-bases and delists instead of stamping",
+      "seen": 30,
+      "total": 30,
+      "previous": {
+        "completeAt": 1000,
+        "total": 30
+      },
+      "lastObserved": null,
+      "collapse": null,
+      "at": 21601001,
+      "decision": {
+        "refusal": null,
+        "baseline": true,
+        "collapse": null,
+        "delist": true
+      }
+    },
+    {
+      "name": "a baseline exactly at the staleness bound still stamps",
+      "seen": 30,
+      "total": 30,
+      "previous": {
+        "completeAt": 1000,
+        "total": 30
+      },
+      "lastObserved": null,
+      "collapse": null,
+      "at": 21601000,
+      "decision": {
+        "refusal": null,
+        "baseline": true,
+        "collapse": null,
+        "delist": false
+      }
+    },
+    {
+      "name": "staleness does not excuse an incomplete poll",
+      "seen": 20,
+      "total": 30,
+      "previous": {
+        "completeAt": 1000,
+        "total": 30
+      },
+      "lastObserved": null,
+      "collapse": null,
+      "at": 21601001,
+      "decision": {
+        "refusal": "the enumeration is incomplete (20 of 30)",
+        "baseline": false,
+        "collapse": null,
+        "delist": false
+      }
+    },
+    {
+      "name": "a counting ladder outranks staleness",
+      "seen": 14,
+      "total": 14,
+      "previous": {
+        "completeAt": 1000,
+        "total": 30
+      },
+      "lastObserved": 30,
+      "collapse": {
+        "total": 14,
+        "polls": 1
+      },
+      "at": 21601001,
+      "decision": {
+        "refusal": "the shop appears to have collapsed (30 -> 14) — 2 of 3 confirming polls",
+        "baseline": false,
+        "collapse": {
+          "total": 14,
+          "polls": 2
+        },
+        "delist": false
+      }
+    }
+  ],
+  "replay": {
+    "name": "the shop collapse of 2026-08-22",
+    "start": {
+      "previous": null,
+      "lastObserved": 363,
+      "collapse": null
+    },
+    "steps": [
+      {
+        "name": "22:30 — 171 of 207, incomplete: no ladder, but the observed total falls to 207",
+        "at": 1787340654000,
+        "seen": 171,
+        "total": 207,
+        "decision": {
+          "refusal": "the enumeration is incomplete (171 of 207)",
+          "baseline": false,
+          "collapse": null,
+          "delist": false
+        },
+        "after": {
+          "previous": null,
+          "lastObserved": 207,
+          "collapse": null
+        }
+      },
+      {
+        "name": "23:23 — 56 of 56, against an observed 207: refused, one confirming poll",
+        "at": 1787343834000,
+        "seen": 56,
+        "total": 56,
+        "decision": {
+          "refusal": "the shop appears to have collapsed (207 -> 56) — 1 of 3 confirming polls",
+          "baseline": false,
+          "collapse": {
+            "total": 56,
+            "polls": 1
+          },
+          "delist": false
+        },
+        "after": {
+          "previous": null,
+          "lastObserved": 207,
+          "collapse": {
+            "total": 56,
+            "polls": 1
+          }
+        }
+      },
+      {
+        "name": "00:14:59 — 53 of 53, the poll that stamped 455 rows sold",
+        "at": 1787346899103,
+        "seen": 53,
+        "total": 53,
+        "decision": {
+          "refusal": "the shop appears to have collapsed (207 -> 53) — 2 of 3 confirming polls",
+          "baseline": false,
+          "collapse": {
+            "total": 53,
+            "polls": 2
+          },
+          "delist": false
+        },
+        "after": {
+          "previous": null,
+          "lastObserved": 207,
+          "collapse": {
+            "total": 53,
+            "polls": 2
+          }
+        }
+      },
+      {
+        "name": "the third counted poll re-bases and delists",
+        "at": 1787350499103,
+        "seen": 53,
+        "total": 53,
+        "decision": {
+          "refusal": null,
+          "baseline": true,
+          "collapse": null,
+          "delist": true
+        },
+        "after": {
+          "previous": {
+            "completeAt": 1787350499103,
+            "total": 53
+          },
+          "lastObserved": 53,
+          "collapse": null
+        }
+      },
+      {
+        "name": "one ordinary poll past the re-base, which must still stamp nothing",
+        "at": 1787354099103,
+        "seen": 53,
+        "total": 53,
+        "decision": {
+          "refusal": null,
+          "baseline": true,
+          "collapse": null,
+          "delist": false
+        },
+        "after": {
+          "previous": {
+            "completeAt": 1787354099103,
+            "total": 53,
+            "prevCompleteAt": 1787350499103
+          },
+          "lastObserved": 53,
+          "collapse": null
+        }
+      }
+    ]
+  }
+}

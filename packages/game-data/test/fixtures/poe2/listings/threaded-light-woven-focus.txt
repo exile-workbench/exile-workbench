@@ -1,0 +1,23 @@
+Item Class: Foci
+Rarity: Unique
+Threaded Light
+Woven Focus
+--------
+Energy Shield: 25 (augmented)
+--------
+Requires: Level 6, 10 (augmented) Int
+--------
+Item Level: 79
+--------
+{ Unique Modifier — Energy Shield }
+69(50-70)% increased Energy Shield
+{ Unique Modifier }
+12(8-12)% increased Spell Damage per 10 Spirit
+{ Unique Modifier — Mana }
+32(30-40)% increased Mana Regeneration Rate
+{ Unique Modifier }
+20% increased Light Radius
+--------
+A gift, a braid, of golden hair.
+The war, forgotten.
+The reason, remembered.

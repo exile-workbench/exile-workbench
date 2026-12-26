@@ -1,0 +1,9 @@
+// Planted: three kinds of module-level mutable state.
+let count = 0;
+export const cache = new Map<string, number>();
+export const seen = { total: 0 };
+
+export const bump = (): number => {
+  count += 1;
+  return count;
+};

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9]{1,128}$"
+    },
+    "chaos": {
+      "type": "number",
+      "minimum": 0
+    },
+    "amount": {
+      "type": "number",
+      "minimum": 0
+    },
+    "currency": {
+      "type": "string",
+      "pattern": "^[[\\p{Ll}&&\\p{Script=Latin}]0-9\\-]{1,64}$"
+    },
+    "indexed": {
+      "type": ["string", "null"]
+    },
+    "online": {
+      "type": "boolean"
+    }
+  },
+  "required": ["id", "chaos", "amount", "currency", "indexed", "online"],
+  "additionalProperties": false
+}

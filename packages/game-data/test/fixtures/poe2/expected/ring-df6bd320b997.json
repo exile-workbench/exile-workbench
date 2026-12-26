@@ -1,0 +1,657 @@
+{
+  "oracle": "poe2/renderer/src: parseClipboard -> createPresets (the active preset) -> createTradeRequest over the suggester rung 0 (cloneStats + unimpose); pseudo rules on (#513); the live trade-data lookups stubbed to no-ops",
+  "item": "ring-df6bd320b997.txt",
+  "opts": {
+    "league": "Standard",
+    "currency": null,
+    "listingType": "securable",
+    "collapseListings": "api",
+    "activateStockFilter": false,
+    "searchStatRange": 10,
+    "useEn": true,
+    "defaultAllSelected": false
+  },
+  "active": "filters.preset_pseudo",
+  "parsed": {
+    "rarity": "Rare",
+    "category": "Ring",
+    "name": "Topaz Ring",
+    "refName": "Topaz Ring",
+    "itemLevel": 80,
+    "quality": null,
+    "isUnidentified": false,
+    "isCorrupted": false,
+    "isMirrored": false,
+    "isFractured": false,
+    "isSanctified": false,
+    "requires": {
+      "level": 60,
+      "str": 0,
+      "dex": 0,
+      "int": 0
+    },
+    "note": null,
+    "unknownModifiers": [],
+    "newMods": [
+      {
+        "info": {
+          "type": "implicit",
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% to Lightning Resistance",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_1671376347"
+                ],
+                "implicit": [
+                  "implicit.stat_1671376347"
+                ],
+                "fractured": [
+                  "fractured.stat_1671376347"
+                ],
+                "enchant": [
+                  "enchant.stat_1671376347"
+                ],
+                "rune": [
+                  "rune.stat_1671376347"
+                ],
+                "desecrated": [
+                  "desecrated.stat_1671376347"
+                ],
+                "crafted": [
+                  "crafted.stat_1671376347"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% to Lightning Resistance"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 21,
+              "min": 20,
+              "max": 30
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Virile",
+          "tier": 1,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "# to maximum Life",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_3299347043"
+                ],
+                "implicit": [
+                  "implicit.stat_3299347043"
+                ],
+                "fractured": [
+                  "fractured.stat_3299347043"
+                ],
+                "enchant": [
+                  "enchant.stat_3299347043"
+                ],
+                "rune": [
+                  "rune.stat_3299347043"
+                ],
+                "desecrated": [
+                  "desecrated.stat_3299347043"
+                ],
+                "crafted": [
+                  "crafted.stat_3299347043"
+                ]
+              }
+            },
+            "translation": {
+              "string": "# to maximum Life"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 112,
+              "min": 100,
+              "max": 119
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Zaffre",
+          "tier": 1,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "# to maximum Mana",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_1050105434"
+                ],
+                "implicit": [
+                  "implicit.stat_1050105434"
+                ],
+                "fractured": [
+                  "fractured.stat_1050105434"
+                ],
+                "enchant": [
+                  "enchant.stat_1050105434"
+                ],
+                "rune": [
+                  "rune.stat_1050105434"
+                ],
+                "desecrated": [
+                  "desecrated.stat_1050105434"
+                ],
+                "crafted": [
+                  "crafted.stat_1050105434"
+                ]
+              }
+            },
+            "translation": {
+              "string": "# to maximum Mana"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 166,
+              "min": 165,
+              "max": 179
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Fury",
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% increased Critical Spell Damage Bonus",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_274716455"
+                ],
+                "fractured": [
+                  "fractured.stat_274716455"
+                ],
+                "desecrated": [
+                  "desecrated.stat_274716455"
+                ],
+                "crafted": [
+                  "crafted.stat_274716455"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% increased Critical Spell Damage Bonus"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 21,
+              "min": 18,
+              "max": 21
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Astute",
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% increased Mana Cost Efficiency of Spells",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_2653231923"
+                ],
+                "fractured": [
+                  "fractured.stat_2653231923"
+                ],
+                "desecrated": [
+                  "desecrated.stat_2653231923"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% increased Mana Cost Efficiency of Spells"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 18,
+              "min": 16,
+              "max": 18
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Amassing",
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "Remnants can be collected from #% further away",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_3482326075"
+                ],
+                "fractured": [
+                  "fractured.stat_3482326075"
+                ],
+                "rune": [
+                  "rune.stat_3482326075"
+                ],
+                "desecrated": [
+                  "desecrated.stat_3482326075"
+                ],
+                "crafted": [
+                  "crafted.stat_3482326075"
+                ]
+              }
+            },
+            "translation": {
+              "string": "Remnants can be collected from #% further away"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 28,
+              "min": 28,
+              "max": 35
+            }
+          }
+        ]
+      }
+    ],
+    "statsByType": [
+      {
+        "ref": "#% to Lightning Resistance",
+        "type": "implicit",
+        "sources": [
+          {
+            "value": 21,
+            "min": 20,
+            "max": 30
+          }
+        ]
+      },
+      {
+        "ref": "# to maximum Life",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 112,
+            "min": 100,
+            "max": 119
+          }
+        ]
+      },
+      {
+        "ref": "# to maximum Mana",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 166,
+            "min": 165,
+            "max": 179
+          }
+        ]
+      },
+      {
+        "ref": "#% increased Critical Spell Damage Bonus",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 21,
+            "min": 18,
+            "max": 21
+          }
+        ]
+      },
+      {
+        "ref": "#% increased Mana Cost Efficiency of Spells",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 18,
+            "min": 16,
+            "max": 18
+          }
+        ]
+      },
+      {
+        "ref": "Remnants can be collected from #% further away",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 28,
+            "min": 28,
+            "max": 35
+          }
+        ]
+      }
+    ]
+  },
+  "filters": {
+    "searchExact": {
+      "baseType": "Topaz Ring",
+      "baseTypeTrade": "Topaz Ring"
+    },
+    "trade": {
+      "offline": false,
+      "onlineInLeague": false,
+      "listingType": "securable",
+      "listed": null,
+      "league": "Standard",
+      "collapseListings": "api"
+    },
+    "searchRelaxed": {
+      "category": "Ring",
+      "disabled": false
+    },
+    "itemEditorSelection": {
+      "disabled": true,
+      "editing": false,
+      "value": "None"
+    },
+    "corrupted": {
+      "value": false,
+      "twice": false,
+      "exact": false
+    },
+    "rarity": {
+      "value": "nonunique",
+      "disabled": false
+    },
+    "itemLevel": {
+      "value": 80,
+      "disabled": true
+    }
+  },
+  "stats": [
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_elemental_resistance"
+      ],
+      "statRef": "#% total Elemental Resistance",
+      "text": "#% total Elemental Resistance ",
+      "tag": "pseudo",
+      "disabled": false,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "implicit",
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 21,
+        "min": 20,
+        "default": {
+          "min": 20,
+          "max": 24
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.1
+      }
+    },
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_lightning_resistance"
+      ],
+      "statRef": "#% total to Lightning Resistance",
+      "text": "#% total to Lightning Resistance ",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": "filters.hide_ele_res",
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "implicit",
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 21,
+        "min": 20,
+        "default": {
+          "min": 20,
+          "max": 24
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.1
+      }
+    },
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_life"
+      ],
+      "statRef": "+# total maximum Life",
+      "text": "+# total maximum Life ",
+      "tag": "pseudo",
+      "disabled": false,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Virile",
+          "tier": 1,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 112,
+        "min": 100,
+        "default": {
+          "min": 100,
+          "max": 119
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.631578947368421
+      }
+    },
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_mana"
+      ],
+      "statRef": "+# total maximum Mana",
+      "text": "+# total maximum Mana ",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Zaffre",
+          "tier": 1,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 166,
+        "min": 165,
+        "default": {
+          "min": 165,
+          "max": 179
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.07142857142857142
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_274716455"
+      ],
+      "statRef": "#% increased Critical Spell Damage Bonus",
+      "text": "#% increased Critical Spell Damage Bonus",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Fury",
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 21,
+        "min": 18,
+        "default": {
+          "min": 18,
+          "max": 21
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 1
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_2653231923"
+      ],
+      "statRef": "#% increased Mana Cost Efficiency of Spells",
+      "text": "#% increased Mana Cost Efficiency of Spells",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Astute",
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 18,
+        "min": 16,
+        "default": {
+          "min": 16,
+          "max": 18
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 1
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_3482326075"
+      ],
+      "statRef": "Remnants can be collected from #% further away",
+      "text": "Remnants can be collected from #% further away",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Amassing",
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 28,
+        "min": 28,
+        "default": {
+          "min": 28,
+          "max": 31
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0
+      }
+    },
+    {
+      "tradeId": [
+        "item.has_empty_modifier"
+      ],
+      "statRef": "# Empty Modifier",
+      "text": "# Empty Modifier",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": "filters.hide_empty_mod",
+      "option": {
+        "value": 2
+      },
+      "oils": null,
+      "sources": [],
+      "roll": {
+        "value": 1,
+        "min": 1,
+        "default": {
+          "min": 1,
+          "max": 1
+        },
+        "dp": false,
+        "isNegated": false
+      }
+    }
+  ],
+  "rung0": {
+    "stats": [
+      "pseudo.pseudo_total_elemental_resistance",
+      "pseudo.pseudo_total_life",
+      "pseudo.pseudo_total_mana",
+      "explicit.stat_274716455",
+      "explicit.stat_2653231923",
+      "explicit.stat_3482326075"
+    ],
+    "body": "{\"query\":{\"status\":{\"option\":\"securable\"},\"stats\":[{\"type\":\"and\",\"filters\":[{\"id\":\"pseudo.pseudo_total_elemental_resistance\",\"value\":{\"min\":20},\"disabled\":false},{\"id\":\"pseudo.pseudo_total_life\",\"value\":{\"min\":100},\"disabled\":false},{\"id\":\"pseudo.pseudo_total_mana\",\"value\":{\"min\":165},\"disabled\":false},{\"id\":\"explicit.stat_274716455\",\"value\":{\"min\":18},\"disabled\":false},{\"id\":\"explicit.stat_2653231923\",\"value\":{\"min\":16},\"disabled\":false},{\"id\":\"explicit.stat_3482326075\",\"value\":{\"min\":28},\"disabled\":false}]}],\"filters\":{\"trade_filters\":{\"filters\":{\"collapse\":{\"option\":\"true\"}}},\"type_filters\":{\"filters\":{\"category\":{\"option\":\"accessory.ring\"},\"rarity\":{\"option\":\"nonunique\"}}},\"misc_filters\":{\"filters\":{\"identified\":{\"option\":\"true\"},\"corrupted\":{\"option\":\"false\"},\"mirrored\":{\"option\":\"false\"},\"sanctified\":{\"option\":\"false\"}}}}},\"sort\":{\"price\":\"asc\"}}",
+    "bodyError": null
+  }
+}

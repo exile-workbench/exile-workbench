@@ -1,0 +1,22 @@
+Item Class: Rings
+Rarity: Rare
+Chimeric Hold
+Topaz Ring
+--------
+Requires: Level 60
+--------
+Item Level: 80
+--------
+{ Implicit Modifier }
++21(20-30)% to Lightning Resistance
+--------
+{ Prefix Modifier "Virile" (Tier: 1) }
++112(100-119) to maximum Life
+{ Prefix Modifier "Zaffre" (Tier: 1) }
++166(165-179) to maximum Mana
+{ Suffix Modifier "of Fury" (Tier: 0) }
+21(18-21)% increased Critical Spell Damage Bonus
+{ Prefix Modifier "Astute" (Tier: 0) }
+18(16-18)% increased Mana Cost Efficiency of Spells
+{ Suffix Modifier "of Amassing" (Tier: 0) }
+Remnants can be collected from 28(28-35)% further away

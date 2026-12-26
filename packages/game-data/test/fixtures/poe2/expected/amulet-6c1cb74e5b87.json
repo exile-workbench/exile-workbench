@@ -1,0 +1,687 @@
+{
+  "oracle": "poe2/renderer/src: parseClipboard -> createPresets (the active preset) -> createTradeRequest over the suggester rung 0 (cloneStats + unimpose); pseudo rules on (#513); the live trade-data lookups stubbed to no-ops",
+  "item": "amulet-6c1cb74e5b87.txt",
+  "opts": {
+    "league": "Standard",
+    "currency": null,
+    "listingType": "securable",
+    "collapseListings": "api",
+    "activateStockFilter": false,
+    "searchStatRange": 10,
+    "useEn": true,
+    "defaultAllSelected": false
+  },
+  "active": "filters.preset_pseudo",
+  "parsed": {
+    "rarity": "Rare",
+    "category": "Amulet",
+    "name": "Gold Amulet",
+    "refName": "Gold Amulet",
+    "itemLevel": 64,
+    "quality": null,
+    "isUnidentified": false,
+    "isCorrupted": false,
+    "isMirrored": false,
+    "isFractured": false,
+    "isSanctified": false,
+    "requires": {
+      "level": 35,
+      "str": 0,
+      "dex": 0,
+      "int": 0
+    },
+    "note": null,
+    "unknownModifiers": [],
+    "newMods": [
+      {
+        "info": {
+          "type": "implicit",
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% increased Rarity of Items found",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_3917489142"
+                ],
+                "implicit": [
+                  "implicit.stat_3917489142"
+                ],
+                "fractured": [
+                  "fractured.stat_3917489142"
+                ],
+                "enchant": [
+                  "enchant.stat_3917489142"
+                ],
+                "rune": [
+                  "rune.stat_3917489142"
+                ],
+                "desecrated": [
+                  "desecrated.stat_3917489142"
+                ],
+                "crafted": [
+                  "crafted.stat_3917489142"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% increased Rarity of Items found"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 19,
+              "min": 12,
+              "max": 20
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Shade's",
+          "tier": 7,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% increased Evasion Rating",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_2106365538"
+                ],
+                "fractured": [
+                  "fractured.stat_2106365538"
+                ],
+                "enchant": [
+                  "enchant.stat_2106365538"
+                ],
+                "desecrated": [
+                  "desecrated.stat_2106365538"
+                ],
+                "crafted": [
+                  "crafted.stat_2106365538"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% increased Evasion Rating"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 12,
+              "min": 10,
+              "max": 14
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Glimmering",
+          "tier": 9,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "# to maximum Energy Shield",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_3489782002"
+                ],
+                "implicit": [
+                  "implicit.stat_3489782002"
+                ],
+                "fractured": [
+                  "fractured.stat_3489782002"
+                ],
+                "rune": [
+                  "rune.stat_3489782002"
+                ],
+                "desecrated": [
+                  "desecrated.stat_3489782002"
+                ]
+              }
+            },
+            "translation": {
+              "string": "# to maximum Energy Shield"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 17,
+              "min": 15,
+              "max": 20
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Aqua",
+          "tier": 8,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "# to maximum Mana",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_1050105434"
+                ],
+                "implicit": [
+                  "implicit.stat_1050105434"
+                ],
+                "fractured": [
+                  "fractured.stat_1050105434"
+                ],
+                "enchant": [
+                  "enchant.stat_1050105434"
+                ],
+                "rune": [
+                  "rune.stat_1050105434"
+                ],
+                "desecrated": [
+                  "desecrated.stat_1050105434"
+                ],
+                "crafted": [
+                  "crafted.stat_1050105434"
+                ]
+              }
+            },
+            "translation": {
+              "string": "# to maximum Mana"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 75,
+              "min": 65,
+              "max": 79
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Expertise",
+          "tier": 4,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% increased Cast Speed",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_2891184298"
+                ],
+                "implicit": [
+                  "implicit.stat_2891184298"
+                ],
+                "fractured": [
+                  "fractured.stat_2891184298"
+                ],
+                "enchant": [
+                  "enchant.stat_2891184298"
+                ],
+                "rune": [
+                  "rune.stat_2891184298"
+                ],
+                "desecrated": [
+                  "desecrated.stat_2891184298"
+                ],
+                "crafted": [
+                  "crafted.stat_2891184298"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% increased Cast Speed"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 17,
+              "min": 16,
+              "max": 18
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Thunderhead",
+          "tier": 5,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% to Lightning Resistance",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_1671376347"
+                ],
+                "implicit": [
+                  "implicit.stat_1671376347"
+                ],
+                "fractured": [
+                  "fractured.stat_1671376347"
+                ],
+                "enchant": [
+                  "enchant.stat_1671376347"
+                ],
+                "rune": [
+                  "rune.stat_1671376347"
+                ],
+                "desecrated": [
+                  "desecrated.stat_1671376347"
+                ],
+                "crafted": [
+                  "crafted.stat_1671376347"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% to Lightning Resistance"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 21,
+              "min": 21,
+              "max": 25
+            }
+          }
+        ]
+      }
+    ],
+    "statsByType": [
+      {
+        "ref": "#% increased Rarity of Items found",
+        "type": "implicit",
+        "sources": [
+          {
+            "value": 19,
+            "min": 12,
+            "max": 20
+          }
+        ]
+      },
+      {
+        "ref": "#% increased Evasion Rating",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 12,
+            "min": 10,
+            "max": 14
+          }
+        ]
+      },
+      {
+        "ref": "# to maximum Energy Shield",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 17,
+            "min": 15,
+            "max": 20
+          }
+        ]
+      },
+      {
+        "ref": "# to maximum Mana",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 75,
+            "min": 65,
+            "max": 79
+          }
+        ]
+      },
+      {
+        "ref": "#% increased Cast Speed",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 17,
+            "min": 16,
+            "max": 18
+          }
+        ]
+      },
+      {
+        "ref": "#% to Lightning Resistance",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 21,
+            "min": 21,
+            "max": 25
+          }
+        ]
+      }
+    ]
+  },
+  "filters": {
+    "searchExact": {
+      "baseType": "Gold Amulet",
+      "baseTypeTrade": "Gold Amulet"
+    },
+    "trade": {
+      "offline": false,
+      "onlineInLeague": false,
+      "listingType": "securable",
+      "listed": null,
+      "league": "Standard",
+      "collapseListings": "api"
+    },
+    "searchRelaxed": {
+      "category": "Amulet",
+      "disabled": false
+    },
+    "itemEditorSelection": {
+      "disabled": true,
+      "editing": false,
+      "value": "None"
+    },
+    "requires": {
+      "level": {
+        "value": 35,
+        "disabled": true
+      }
+    },
+    "corrupted": {
+      "value": false,
+      "twice": false,
+      "exact": false
+    },
+    "rarity": {
+      "value": "nonunique",
+      "disabled": false
+    },
+    "itemLevel": {
+      "value": 64,
+      "disabled": true
+    }
+  },
+  "stats": [
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_elemental_resistance"
+      ],
+      "statRef": "#% total Elemental Resistance",
+      "text": "#% total Elemental Resistance ",
+      "tag": "pseudo",
+      "disabled": false,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Thunderhead",
+          "tier": 5,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 21,
+        "min": 21,
+        "default": {
+          "min": 21,
+          "max": 24
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0
+      }
+    },
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_lightning_resistance"
+      ],
+      "statRef": "#% total to Lightning Resistance",
+      "text": "#% total to Lightning Resistance ",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": "filters.hide_ele_res",
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Thunderhead",
+          "tier": 5,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 21,
+        "min": 21,
+        "default": {
+          "min": 21,
+          "max": 24
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0
+      }
+    },
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_mana"
+      ],
+      "statRef": "+# total maximum Mana",
+      "text": "+# total maximum Mana ",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Aqua",
+          "tier": 8,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 75,
+        "min": 67,
+        "default": {
+          "min": 67,
+          "max": 79
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.7142857142857143
+      }
+    },
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_energy_shield"
+      ],
+      "statRef": "+# total maximum Energy Shield",
+      "text": "+# total maximum Energy Shield ",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Glimmering",
+          "tier": 9,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 17,
+        "min": 15,
+        "default": {
+          "min": 15,
+          "max": 19
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.4
+      }
+    },
+    {
+      "tradeId": [
+        "implicit.stat_3917489142"
+      ],
+      "statRef": "#% increased Rarity of Items found",
+      "text": "#% increased Rarity of Items found",
+      "tag": "implicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "implicit",
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 19,
+        "min": 17,
+        "default": {
+          "min": 17,
+          "max": 20
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.875
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_2106365538"
+      ],
+      "statRef": "#% increased Evasion Rating",
+      "text": "#% increased Evasion Rating",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Shade's",
+          "tier": 7,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 12,
+        "min": 10,
+        "default": {
+          "min": 10,
+          "max": 14
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.5
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_2891184298"
+      ],
+      "statRef": "#% increased Cast Speed",
+      "text": "#% increased Cast Speed",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Expertise",
+          "tier": 4,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 17,
+        "min": 16,
+        "default": {
+          "min": 16,
+          "max": 18
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.5
+      }
+    },
+    {
+      "tradeId": [
+        "item.has_empty_modifier"
+      ],
+      "statRef": "# Empty Modifier",
+      "text": "# Empty Modifier",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": "filters.hide_empty_mod",
+      "option": {
+        "value": 2
+      },
+      "oils": null,
+      "sources": [],
+      "roll": {
+        "value": 1,
+        "min": 1,
+        "default": {
+          "min": 1,
+          "max": 1
+        },
+        "dp": false,
+        "isNegated": false
+      }
+    }
+  ],
+  "rung0": {
+    "stats": [
+      "pseudo.pseudo_total_elemental_resistance",
+      "pseudo.pseudo_total_mana",
+      "pseudo.pseudo_total_energy_shield",
+      "implicit.stat_3917489142",
+      "explicit.stat_2106365538",
+      "explicit.stat_2891184298"
+    ],
+    "body": "{\"query\":{\"status\":{\"option\":\"securable\"},\"stats\":[{\"type\":\"and\",\"filters\":[{\"id\":\"pseudo.pseudo_total_elemental_resistance\",\"value\":{\"min\":21},\"disabled\":false},{\"id\":\"pseudo.pseudo_total_mana\",\"value\":{\"min\":67},\"disabled\":false},{\"id\":\"pseudo.pseudo_total_energy_shield\",\"value\":{\"min\":15},\"disabled\":false},{\"id\":\"implicit.stat_3917489142\",\"value\":{\"min\":17},\"disabled\":false},{\"id\":\"explicit.stat_2106365538\",\"value\":{\"min\":10},\"disabled\":false},{\"id\":\"explicit.stat_2891184298\",\"value\":{\"min\":16},\"disabled\":false}]}],\"filters\":{\"trade_filters\":{\"filters\":{\"collapse\":{\"option\":\"true\"}}},\"type_filters\":{\"filters\":{\"category\":{\"option\":\"accessory.amulet\"},\"rarity\":{\"option\":\"nonunique\"}}},\"misc_filters\":{\"filters\":{\"identified\":{\"option\":\"true\"},\"corrupted\":{\"option\":\"false\"},\"mirrored\":{\"option\":\"false\"},\"sanctified\":{\"option\":\"false\"}}}}},\"sort\":{\"price\":\"asc\"}}",
+    "bodyError": null
+  }
+}

@@ -1,0 +1,19 @@
+apt/0012-foulborn-filter: a Foulborn unique's search writes foulborn_item true and a plain unique's false, so the Foulborn
+search lists only Foulborn copies; APT at its pin wrote only the false filter (S23 R14, AC10; S24 R10 as amended).
+
+diff --git a/renderer/src/web/price-check/trade/pathofexile-trade.ts b/renderer/src/web/price-check/trade/pathofexile-trade.ts
+index 0d327dd..2ab3836 100644
+--- a/renderer/src/web/price-check/trade/pathofexile-trade.ts
++++ b/renderer/src/web/price-check/trade/pathofexile-trade.ts
+@@ -352,8 +352,9 @@ export function createTradeRequest (filters: ItemFilters, stats: FilterOrGroup[]
+   if (filters.split?.disabled) {
+     propSet(query.filters, 'misc_filters.filters.split.option', String(false))
+   }
+-  if (filters.foulborn?.value === false) {
+-    propSet(query.filters, 'misc_filters.filters.foulborn_item.option', String(false))
++  // EW: the filter both ways, so a Foulborn unique's search lists only Foulborn copies (S23 R14).
++  if (filters.foulborn) {
++    propSet(query.filters, 'misc_filters.filters.foulborn_item.option', String(filters.foulborn.value))
+   }
+   if (filters.vestigial?.value === false) {
+     propSet(query.filters, 'misc_filters.filters.vestigial.option', String(false))

@@ -1,0 +1,620 @@
+{
+  "oracle": "poe2/renderer/src: parseClipboard -> createPresets (the active preset) -> createTradeRequest over the suggester rung 0 (cloneStats + unimpose); pseudo rules on (#513); the live trade-data lookups stubbed to no-ops",
+  "item": "body-armour-24e86c0385df.txt",
+  "opts": {
+    "league": "Standard",
+    "currency": null,
+    "listingType": "securable",
+    "collapseListings": "api",
+    "activateStockFilter": false,
+    "searchStatRange": 10,
+    "useEn": true,
+    "defaultAllSelected": false
+  },
+  "active": "filters.preset_pseudo",
+  "parsed": {
+    "rarity": "Rare",
+    "category": "Body Armour",
+    "name": "Shrouded Mail",
+    "refName": "Shrouded Mail",
+    "itemLevel": 71,
+    "quality": null,
+    "isUnidentified": false,
+    "isCorrupted": false,
+    "isMirrored": false,
+    "isFractured": false,
+    "isSanctified": false,
+    "requires": {
+      "level": 70,
+      "str": 67,
+      "dex": 67,
+      "int": 0
+    },
+    "note": null,
+    "unknownModifiers": [],
+    "newMods": [
+      {
+        "info": {
+          "type": "implicit",
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% to Cold Resistance",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_4220027924"
+                ],
+                "implicit": [
+                  "implicit.stat_4220027924"
+                ],
+                "fractured": [
+                  "fractured.stat_4220027924"
+                ],
+                "enchant": [
+                  "enchant.stat_4220027924"
+                ],
+                "rune": [
+                  "rune.stat_4220027924"
+                ],
+                "desecrated": [
+                  "desecrated.stat_4220027924"
+                ],
+                "crafted": [
+                  "crafted.stat_4220027924"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% to Cold Resistance"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 24,
+              "min": 20,
+              "max": 25
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Baronness'",
+          "tier": 7,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "# to Spirit",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_3981240776"
+                ],
+                "implicit": [
+                  "implicit.stat_3981240776"
+                ],
+                "fractured": [
+                  "fractured.stat_3981240776"
+                ],
+                "enchant": [
+                  "enchant.stat_3981240776"
+                ],
+                "rune": [
+                  "rune.stat_3981240776"
+                ],
+                "desecrated": [
+                  "desecrated.stat_3981240776"
+                ],
+                "crafted": [
+                  "crafted.stat_3981240776"
+                ]
+              }
+            },
+            "translation": {
+              "string": "# to Spirit"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 36,
+              "min": 34,
+              "max": 37
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Whelpling",
+          "tier": 8,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% to Fire Resistance",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_3372524247"
+                ],
+                "implicit": [
+                  "implicit.stat_3372524247"
+                ],
+                "fractured": [
+                  "fractured.stat_3372524247"
+                ],
+                "enchant": [
+                  "enchant.stat_3372524247"
+                ],
+                "rune": [
+                  "rune.stat_3372524247"
+                ],
+                "desecrated": [
+                  "desecrated.stat_3372524247"
+                ],
+                "crafted": [
+                  "crafted.stat_3372524247"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% to Fire Resistance"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 7,
+              "min": 6,
+              "max": 10
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Covering",
+          "tier": 6,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% of Armour also applies to Elemental Damage",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_3362812763"
+                ],
+                "implicit": [
+                  "implicit.stat_3362812763"
+                ],
+                "fractured": [
+                  "fractured.stat_3362812763"
+                ],
+                "rune": [
+                  "rune.stat_3362812763"
+                ],
+                "desecrated": [
+                  "desecrated.stat_3362812763"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% of Armour also applies to Elemental Damage"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 15,
+              "min": 14,
+              "max": 19
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Steel Skin",
+          "tier": 6,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "# to Stun Threshold",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_915769802"
+                ],
+                "fractured": [
+                  "fractured.stat_915769802"
+                ],
+                "rune": [
+                  "rune.stat_915769802"
+                ],
+                "desecrated": [
+                  "desecrated.stat_915769802"
+                ],
+                "crafted": [
+                  "crafted.stat_915769802"
+                ]
+              }
+            },
+            "translation": {
+              "string": "# to Stun Threshold"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 87,
+              "min": 73,
+              "max": 97
+            }
+          }
+        ]
+      }
+    ],
+    "statsByType": [
+      {
+        "ref": "#% to Cold Resistance",
+        "type": "implicit",
+        "sources": [
+          {
+            "value": 24,
+            "min": 20,
+            "max": 25
+          }
+        ]
+      },
+      {
+        "ref": "# to Spirit",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 36,
+            "min": 34,
+            "max": 37
+          }
+        ]
+      },
+      {
+        "ref": "#% to Fire Resistance",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 7,
+            "min": 6,
+            "max": 10
+          }
+        ]
+      },
+      {
+        "ref": "#% of Armour also applies to Elemental Damage",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 15,
+            "min": 14,
+            "max": 19
+          }
+        ]
+      },
+      {
+        "ref": "# to Stun Threshold",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 87,
+            "min": 73,
+            "max": 97
+          }
+        ]
+      }
+    ]
+  },
+  "filters": {
+    "searchExact": {
+      "baseType": "Shrouded Mail",
+      "baseTypeTrade": "Shrouded Mail"
+    },
+    "trade": {
+      "offline": false,
+      "onlineInLeague": false,
+      "listingType": "securable",
+      "listed": null,
+      "league": "Standard",
+      "collapseListings": "api"
+    },
+    "searchRelaxed": {
+      "category": "Body Armour",
+      "disabled": false
+    },
+    "augmentSockets": {
+      "value": 2,
+      "disabled": true
+    },
+    "itemEditorSelection": {
+      "disabled": true,
+      "editing": false,
+      "value": "None"
+    },
+    "requires": {
+      "level": {
+        "value": 70,
+        "disabled": true
+      }
+    },
+    "corrupted": {
+      "value": false,
+      "twice": false,
+      "exact": false
+    },
+    "rarity": {
+      "value": "nonunique",
+      "disabled": false
+    },
+    "itemLevel": {
+      "value": 71,
+      "disabled": true
+    },
+    "tempAugmentStorage": []
+  },
+  "stats": [
+    {
+      "tradeId": [
+        "item.armour"
+      ],
+      "statRef": "Armour: #",
+      "text": "Armour: #",
+      "tag": "property",
+      "disabled": false,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [],
+      "roll": {
+        "value": 327,
+        "min": 327,
+        "default": {
+          "min": 327,
+          "max": 328
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 1
+      }
+    },
+    {
+      "tradeId": [
+        "item.evasion_rating"
+      ],
+      "statRef": "Evasion Rating: #",
+      "text": "Evasion Rating: #",
+      "tag": "property",
+      "disabled": false,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [],
+      "roll": {
+        "value": 297,
+        "min": 297,
+        "default": {
+          "min": 297,
+          "max": 298
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 1
+      }
+    },
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_elemental_resistance"
+      ],
+      "statRef": "#% total Elemental Resistance",
+      "text": "#% total Elemental Resistance ",
+      "tag": "pseudo",
+      "disabled": false,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "implicit",
+          "tags": []
+        },
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Whelpling",
+          "tier": 8,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 31,
+        "min": 27,
+        "default": {
+          "min": 27,
+          "max": 35
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.5555555555555556
+      }
+    },
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_cold_resistance"
+      ],
+      "statRef": "#% total to Cold Resistance",
+      "text": "#% total to Cold Resistance ",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": "filters.hide_ele_res",
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "implicit",
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 24,
+        "min": 21,
+        "default": {
+          "min": 21,
+          "max": 25
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.8
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_3981240776"
+      ],
+      "statRef": "# to Spirit",
+      "text": "# to Spirit",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Baronness'",
+          "tier": 7,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 36,
+        "min": 34,
+        "default": {
+          "min": 34,
+          "max": 37
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.6666666666666666
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_3362812763"
+      ],
+      "statRef": "#% of Armour also applies to Elemental Damage",
+      "text": "#% of Armour also applies to Elemental Damage",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Covering",
+          "tier": 6,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 15,
+        "min": 14,
+        "default": {
+          "min": 14,
+          "max": 17
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.2
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_915769802"
+      ],
+      "statRef": "# to Stun Threshold",
+      "text": "# to Stun Threshold",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Steel Skin",
+          "tier": 6,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 87,
+        "min": 78,
+        "default": {
+          "min": 78,
+          "max": 96
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.5833333333333334
+      }
+    },
+    {
+      "tradeId": [
+        "item.has_empty_modifier"
+      ],
+      "statRef": "# Empty Modifier",
+      "text": "# Empty Modifier",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": "filters.hide_empty_mod",
+      "option": {
+        "value": 1
+      },
+      "oils": null,
+      "sources": [],
+      "roll": {
+        "value": 2,
+        "min": 2,
+        "default": {
+          "min": 2,
+          "max": 2
+        },
+        "dp": false,
+        "isNegated": false
+      }
+    }
+  ],
+  "rung0": {
+    "stats": [
+      "item.armour",
+      "item.evasion_rating",
+      "pseudo.pseudo_total_elemental_resistance",
+      "explicit.stat_3981240776",
+      "explicit.stat_3362812763",
+      "explicit.stat_915769802"
+    ],
+    "body": "{\"query\":{\"status\":{\"option\":\"securable\"},\"stats\":[{\"type\":\"and\",\"filters\":[{\"id\":\"pseudo.pseudo_total_elemental_resistance\",\"value\":{\"min\":27},\"disabled\":false},{\"id\":\"explicit.stat_3981240776\",\"value\":{\"min\":34},\"disabled\":false},{\"id\":\"explicit.stat_3362812763\",\"value\":{\"min\":14},\"disabled\":false},{\"id\":\"explicit.stat_915769802\",\"value\":{\"min\":78},\"disabled\":false}]}],\"filters\":{\"trade_filters\":{\"filters\":{\"collapse\":{\"option\":\"true\"}}},\"type_filters\":{\"filters\":{\"category\":{\"option\":\"armour.chest\"},\"rarity\":{\"option\":\"nonunique\"}}},\"misc_filters\":{\"filters\":{\"identified\":{\"option\":\"true\"},\"corrupted\":{\"option\":\"false\"},\"mirrored\":{\"option\":\"false\"},\"sanctified\":{\"option\":\"false\"}}},\"equipment_filters\":{\"filters\":{\"ar\":{\"min\":327},\"ev\":{\"min\":297}}}}},\"sort\":{\"price\":\"asc\"}}",
+    "bodyError": null
+  }
+}

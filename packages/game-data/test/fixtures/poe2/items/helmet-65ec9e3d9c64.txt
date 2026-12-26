@@ -1,0 +1,21 @@
+Item Class: Helmets
+Rarity: Rare
+Corpse Crown
+Faridun Mask
+--------
+Evasion Rating: 221 (augmented)
+Energy Shield: 67 (augmented)
+--------
+Requires: Level 70, 54 Dex, 54 Int
+--------
+Item Level: 75
+--------
+{ Prefix Modifier "Bard's" (Tier: 3) }
+29(27-32)% increased Evasion and Energy Shield
++32(26-32) to maximum Life
+{ Suffix Modifier "of Disaster" (Tier: 3) }
+24(20-24)% increased Critical Hit Chance
+{ Suffix Modifier "of the Yeti" (Tier: 5) }
++21(21-25)% to Cold Resistance
+{ Suffix Modifier "of Convalescence" (Tier: 2) }
+14.4(13.1-18) Life Regeneration per second

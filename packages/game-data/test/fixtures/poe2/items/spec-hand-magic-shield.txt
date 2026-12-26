@@ -1,0 +1,17 @@
+Item Class: Shields
+Rarity: Magic
+Vigorous Aged Tower Shield of Magma
+--------
+Block chance: 26%
+Armour: 145
+--------
+Requires: Level 33, 51 Str
+--------
+Item Level: 45
+--------
+Grants Skill: Raise Shield
+--------
+{ Prefix Modifier "Vigorous" (Tier: 3) — Life }
++176(175-189) to maximum Life
+{ Suffix Modifier "of Magma" (Tier: 2) — Elemental, Fire, Resistance }
++36(36-40)% to Fire Resistance

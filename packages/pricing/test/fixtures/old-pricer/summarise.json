@@ -1,0 +1,3204 @@
+{
+  "topic": "summarise",
+  "source": "renderer/src/web/price-check/price-suggest/summarise.ts over contract-fixtures/summarise-inputs.json",
+  "generator": "scripts/gen-contract-fixtures.mjs",
+  "minComparables": 5,
+  "archived": [
+    {
+      "name": "archived check 67 (20 observations)",
+      "expected": {
+        "status": "ok",
+        "band": {
+          "low": 1877.68,
+          "high": 2874
+        },
+        "mode": {
+          "amount": 15,
+          "currency": "divine",
+          "count": 4,
+          "chaos": 2874
+        },
+        "medianChaos": 2778.2,
+        "priceFixing": false,
+        "outliersRemoved": 0,
+        "comparables": 20,
+        "freshCount": 20,
+        "stale": false,
+        "keptIds": [
+          "928857115988ab998918a00994b8fb53dd2ac79832d79cebe3f9819ee77f2eef",
+          "681e9bd4ba8c2175d1aec47b98280b333dfdb0c973b2791cd4d276f0020edcf4",
+          "924e51cd63a1bc57ad5a41db892b2da8cd5f7fb2e20078bbe3626544b79e050d",
+          "14290c8c25f0eee87defc1af4133cf0e985ab0d4aeea253f65bf7aed245d4215",
+          "158f1c07079595eca910fde888aa821abe44b307ce2e3b26b3637981b82eb362",
+          "909c62c69cdc507a3c8244671d78e7c48572e57d1849a1341ec55e34e66eddd7",
+          "7fa5c8e1555d277009413851778396b624560b48cb931adac080b33e15063b09",
+          "3c471bed32b740490d9f2a475ee385dc4d794dd0ffc020988fd53e25fc801519",
+          "62631dffd20946b2fa96bd21c36fcc002e1d18c995ca2f90ac10a5def47274aa",
+          "d39c82763ac6fb8313fe734f59b403f07312d6eeefcb5425a781efab1c5947e9",
+          "61de04117c57852c8b3d1f90713336333ea3ab4fd96caa9623604daf3b9f1dea",
+          "07207d96f37d985dc30fd017f8598880c8d4fa7aba10ead21dc3dff283252668",
+          "30415fae7b45b3abd178c25b91745b3dacb29000879debb1534f0ec4fdd6b658",
+          "2e782bb3c0a21ff38ea3b33ab30a98ead7a42154ee93357bef0102844e8bd6ad",
+          "bba1b23629be484b21c24cee12524da5e732a1dcb8c22c83001bfdb7d561226b",
+          "9a0d30f9e16082aa2401671300ca0f0aa37753bc906ef9831ba39d79530d618f",
+          "d71fb0cf998b7b7db0e2202c6c0b97df30061f13d591c148f6d78af67ba72848",
+          "c6eecc0ac0fd0d8d9e82135bde11d53ff9f3227036fa49d8f77e8205f9e884f9",
+          "da56b56ea267c2f07ed262ebb55a51cbac1504c403375d251594544c8a02bc41",
+          "858846f6ce9e827a725734b353a7cbf24d55f0f6548fab015e7e8331057970c2"
+        ],
+        "keptChaos": [
+          574.8,
+          1341.2,
+          1532.8,
+          1724.3999999999999,
+          1916,
+          1916,
+          1916,
+          2299.2,
+          2299.2,
+          2682.4,
+          2874,
+          2874,
+          2874,
+          2874,
+          3065.6,
+          3832,
+          3832,
+          4790,
+          5173.2,
+          5173.2
+        ],
+        "rejectedIds": []
+      }
+    },
+    {
+      "name": "archived check 68 (20 observations)",
+      "expected": {
+        "status": "ok",
+        "band": {
+          "low": 1877.68,
+          "high": 3832
+        },
+        "mode": {
+          "amount": 15,
+          "currency": "divine",
+          "count": 3,
+          "chaos": 2874
+        },
+        "medianChaos": 2969.8,
+        "priceFixing": false,
+        "outliersRemoved": 0,
+        "comparables": 20,
+        "freshCount": 20,
+        "stale": false,
+        "keptIds": [
+          "7d0c606be97846e698e818d7d3342f36cb0ae7246d296ae56fd7cb860b458757",
+          "681e9bd4ba8c2175d1aec47b98280b333dfdb0c973b2791cd4d276f0020edcf4",
+          "924e51cd63a1bc57ad5a41db892b2da8cd5f7fb2e20078bbe3626544b79e050d",
+          "14290c8c25f0eee87defc1af4133cf0e985ab0d4aeea253f65bf7aed245d4215",
+          "158f1c07079595eca910fde888aa821abe44b307ce2e3b26b3637981b82eb362",
+          "d39c82763ac6fb8313fe734f59b403f07312d6eeefcb5425a781efab1c5947e9",
+          "1d89817ee2102bd4a788cd7309777289f7ada5d406dcca0061d722bfe9fa5ac7",
+          "30415fae7b45b3abd178c25b91745b3dacb29000879debb1534f0ec4fdd6b658",
+          "61de04117c57852c8b3d1f90713336333ea3ab4fd96caa9623604daf3b9f1dea",
+          "2e782bb3c0a21ff38ea3b33ab30a98ead7a42154ee93357bef0102844e8bd6ad",
+          "bba1b23629be484b21c24cee12524da5e732a1dcb8c22c83001bfdb7d561226b",
+          "d71fb0cf998b7b7db0e2202c6c0b97df30061f13d591c148f6d78af67ba72848",
+          "f06791b7811454b58a95a04a716ea9bdff9a925612c08cb8739c8a9e74f583a0",
+          "3a670854900a2264f5d2e8f7942272d4c5ae350f6bf6e8126a7c8a3fcf5e6609",
+          "c6eecc0ac0fd0d8d9e82135bde11d53ff9f3227036fa49d8f77e8205f9e884f9",
+          "858846f6ce9e827a725734b353a7cbf24d55f0f6548fab015e7e8331057970c2",
+          "da56b56ea267c2f07ed262ebb55a51cbac1504c403375d251594544c8a02bc41",
+          "b51fd58e28cf98b18d2d7d94db75ed0ab1bc7d64f1c6cd18edcaae0323d0d30a",
+          "c9ef425add6d820663fbdc5da28202087828b4e5dfa7795942c1d7b80dc6b5a7",
+          "05cde4ae73a59f384ca9f73c5d21aa9e2640dc0c84bc158cdfd79aabca19f30f"
+        ],
+        "keptChaos": [
+          383.2,
+          1341.2,
+          1532.8,
+          1724.3999999999999,
+          1916,
+          2490.7999999999997,
+          2682.4,
+          2874,
+          2874,
+          2874,
+          3065.6,
+          3832,
+          3832,
+          3832,
+          4790,
+          5173.2,
+          5173.2,
+          5364.8,
+          5364.8,
+          5556.4
+        ],
+        "rejectedIds": []
+      }
+    },
+    {
+      "name": "archived check 69 (20 observations)",
+      "expected": {
+        "status": "ok",
+        "band": {
+          "low": 1877.68,
+          "high": 2874
+        },
+        "mode": {
+          "amount": 15,
+          "currency": "divine",
+          "count": 4,
+          "chaos": 2874
+        },
+        "medianChaos": 2682.3999999999996,
+        "priceFixing": false,
+        "outliersRemoved": 0,
+        "comparables": 20,
+        "freshCount": 20,
+        "stale": false,
+        "keptIds": [
+          "928857115988ab998918a00994b8fb53dd2ac79832d79cebe3f9819ee77f2eef",
+          "681e9bd4ba8c2175d1aec47b98280b333dfdb0c973b2791cd4d276f0020edcf4",
+          "924e51cd63a1bc57ad5a41db892b2da8cd5f7fb2e20078bbe3626544b79e050d",
+          "14290c8c25f0eee87defc1af4133cf0e985ab0d4aeea253f65bf7aed245d4215",
+          "158f1c07079595eca910fde888aa821abe44b307ce2e3b26b3637981b82eb362",
+          "7fa5c8e1555d277009413851778396b624560b48cb931adac080b33e15063b09",
+          "909c62c69cdc507a3c8244671d78e7c48572e57d1849a1341ec55e34e66eddd7",
+          "62631dffd20946b2fa96bd21c36fcc002e1d18c995ca2f90ac10a5def47274aa",
+          "3c471bed32b740490d9f2a475ee385dc4d794dd0ffc020988fd53e25fc801519",
+          "d39c82763ac6fb8313fe734f59b403f07312d6eeefcb5425a781efab1c5947e9",
+          "61de04117c57852c8b3d1f90713336333ea3ab4fd96caa9623604daf3b9f1dea",
+          "2e782bb3c0a21ff38ea3b33ab30a98ead7a42154ee93357bef0102844e8bd6ad",
+          "07207d96f37d985dc30fd017f8598880c8d4fa7aba10ead21dc3dff283252668",
+          "30415fae7b45b3abd178c25b91745b3dacb29000879debb1534f0ec4fdd6b658",
+          "bba1b23629be484b21c24cee12524da5e732a1dcb8c22c83001bfdb7d561226b",
+          "9a0d30f9e16082aa2401671300ca0f0aa37753bc906ef9831ba39d79530d618f",
+          "d71fb0cf998b7b7db0e2202c6c0b97df30061f13d591c148f6d78af67ba72848",
+          "c6eecc0ac0fd0d8d9e82135bde11d53ff9f3227036fa49d8f77e8205f9e884f9",
+          "da56b56ea267c2f07ed262ebb55a51cbac1504c403375d251594544c8a02bc41",
+          "858846f6ce9e827a725734b353a7cbf24d55f0f6548fab015e7e8331057970c2"
+        ],
+        "keptChaos": [
+          574.8,
+          1341.2,
+          1532.8,
+          1724.3999999999999,
+          1916,
+          1916,
+          1916,
+          2299.2,
+          2299.2,
+          2490.7999999999997,
+          2874,
+          2874,
+          2874,
+          2874,
+          3065.6,
+          3832,
+          3832,
+          4790,
+          5173.2,
+          5173.2
+        ],
+        "rejectedIds": []
+      }
+    },
+    {
+      "name": "archived check 70 (20 observations)",
+      "expected": {
+        "status": "ok",
+        "band": {
+          "low": 1877.68,
+          "high": 2874
+        },
+        "mode": {
+          "amount": 15,
+          "currency": "divine",
+          "count": 4,
+          "chaos": 2874
+        },
+        "medianChaos": 2682.3999999999996,
+        "priceFixing": false,
+        "outliersRemoved": 0,
+        "comparables": 20,
+        "freshCount": 20,
+        "stale": false,
+        "keptIds": [
+          "928857115988ab998918a00994b8fb53dd2ac79832d79cebe3f9819ee77f2eef",
+          "681e9bd4ba8c2175d1aec47b98280b333dfdb0c973b2791cd4d276f0020edcf4",
+          "924e51cd63a1bc57ad5a41db892b2da8cd5f7fb2e20078bbe3626544b79e050d",
+          "14290c8c25f0eee87defc1af4133cf0e985ab0d4aeea253f65bf7aed245d4215",
+          "909c62c69cdc507a3c8244671d78e7c48572e57d1849a1341ec55e34e66eddd7",
+          "158f1c07079595eca910fde888aa821abe44b307ce2e3b26b3637981b82eb362",
+          "7fa5c8e1555d277009413851778396b624560b48cb931adac080b33e15063b09",
+          "62631dffd20946b2fa96bd21c36fcc002e1d18c995ca2f90ac10a5def47274aa",
+          "3c471bed32b740490d9f2a475ee385dc4d794dd0ffc020988fd53e25fc801519",
+          "d39c82763ac6fb8313fe734f59b403f07312d6eeefcb5425a781efab1c5947e9",
+          "61de04117c57852c8b3d1f90713336333ea3ab4fd96caa9623604daf3b9f1dea",
+          "07207d96f37d985dc30fd017f8598880c8d4fa7aba10ead21dc3dff283252668",
+          "2e782bb3c0a21ff38ea3b33ab30a98ead7a42154ee93357bef0102844e8bd6ad",
+          "30415fae7b45b3abd178c25b91745b3dacb29000879debb1534f0ec4fdd6b658",
+          "bba1b23629be484b21c24cee12524da5e732a1dcb8c22c83001bfdb7d561226b",
+          "9a0d30f9e16082aa2401671300ca0f0aa37753bc906ef9831ba39d79530d618f",
+          "d71fb0cf998b7b7db0e2202c6c0b97df30061f13d591c148f6d78af67ba72848",
+          "c6eecc0ac0fd0d8d9e82135bde11d53ff9f3227036fa49d8f77e8205f9e884f9",
+          "858846f6ce9e827a725734b353a7cbf24d55f0f6548fab015e7e8331057970c2",
+          "da56b56ea267c2f07ed262ebb55a51cbac1504c403375d251594544c8a02bc41"
+        ],
+        "keptChaos": [
+          574.8,
+          1341.2,
+          1532.8,
+          1724.3999999999999,
+          1916,
+          1916,
+          1916,
+          2299.2,
+          2299.2,
+          2490.7999999999997,
+          2874,
+          2874,
+          2874,
+          2874,
+          3065.6,
+          3832,
+          3832,
+          4790,
+          5173.2,
+          5173.2
+        ],
+        "rejectedIds": []
+      }
+    },
+    {
+      "name": "archived check 79 (20 observations)",
+      "expected": {
+        "status": "ok",
+        "band": {
+          "low": 14.000000000000004,
+          "high": 53.19999999999999
+        },
+        "mode": {
+          "amount": 1,
+          "currency": "divine",
+          "count": 6,
+          "chaos": 191.6
+        },
+        "medianChaos": 35,
+        "priceFixing": true,
+        "outliersRemoved": 2,
+        "comparables": 18,
+        "freshCount": 9,
+        "stale": false,
+        "keptIds": [
+          "6a51aa9bebe79278581666bcab3d56d7a180ed2279519d8581da75e6e130343f",
+          "0539437e75b24ff3b944272fb89c49a83386f6d8d7f8664823e2773959723a94",
+          "72e1b0f3170d9b9f6f69d58d56150d7061523f3b6dcfd80311314de0bcedd16a",
+          "03fd62fd367940b88a8f1696629eade6c82b961565a0c34b0384d4e0167b8498",
+          "668b21fc66891f86cafaa09f22d7098c45c309470cfe444b00a8c87e0cdf4cea",
+          "89171a1bd8ef2b86ccff04ebeea9fff1c20c8453ffcc256b4ef68854da7bef57",
+          "1d85e9a18387af6b9df66a9b98616739ae0f5efcb0f67c9827867b0a90b017d4",
+          "e3e6d39c14fd8b3e3a27d9d081aedf8784baee621fa8af023a7b750e2ead8af7",
+          "ae90dca1b2f770eb1364a51b1492a4ada3f293c50aec36cbb12469a69bfa5d86",
+          "b0f5f487b32e14a60471631f98e3f879acdf08f90ce5aa967da1997c3ebddfc0",
+          "9232cb58e19bcc7ba7bb72da8ccd78f5a07ad2f28e3fe0791f10dfa07c684efc",
+          "862b21c50a9690404de5328e29c95be0460050f3729c15665514d9dcde63510e",
+          "b74ab3f9f60b96f2c74e8fa0a47d53a4081d38158514ce090fac98968c3bbe14",
+          "a9cc68de1e59eafc83822eca70acd9faef68d84997806a58f80f36ebf8bea974",
+          "2417f5081fccebe8ca806c3665e914bdae58ef8c0de8a66a1285be143d1d3555",
+          "5455843f97c787d33222250501bdefe0daf027338b10bd28ab8a5f25d2ee1d3e",
+          "b3b491f4c2dee30879e06778c9dc962ea19757d4832a53a2b23750147fe746e3",
+          "93bc0a567952961578334d11723a7c4baf058ee02637df98766416e995edb0b7"
+        ],
+        "keptChaos": [
+          4,
+          5,
+          10,
+          10,
+          20,
+          20,
+          20,
+          20,
+          20,
+          50,
+          50,
+          66,
+          191.6,
+          191.6,
+          191.6,
+          191.6,
+          191.6,
+          191.6
+        ],
+        "rejectedIds": [
+          "24acded7831d26cd0a2c1c154bfe5b9ecebc451726baacabcb190d340cffeba6",
+          "e1b2ed6a0d5454ce00e9cc8c91d41c0f6b4412924b4e71fa08342969010039f7"
+        ]
+      }
+    },
+    {
+      "name": "archived check 80 (20 observations)",
+      "expected": {
+        "status": "ok",
+        "band": {
+          "low": 5,
+          "high": 10
+        },
+        "mode": {
+          "amount": 10,
+          "currency": "chaos",
+          "count": 6,
+          "chaos": 10
+        },
+        "medianChaos": 10,
+        "priceFixing": false,
+        "outliersRemoved": 0,
+        "comparables": 20,
+        "freshCount": 12,
+        "stale": false,
+        "keptIds": [
+          "69ce844797d8b4436abf372b2bfbd4db6d89d6c9177b450d88cd6c1b2ba6e29f",
+          "653782c6fbf37a5624e00b803aacdafe4b3434e7a6ad395cabc1d1adabf145cf",
+          "27d89789825b7f8164a84e5e0549bc7f8cab24d41be2444f301140580aec5e29",
+          "79285ae7ebba26f774f60add4c7bc02af2c29821bc974359ab3a2a3548a403a1",
+          "e639c8aee4a07ae61839eed95b4c3f73c58cca3c273865efa9c25c8d2c4f24dc",
+          "5194684469d4b98ae812bf96eaeb07834c0433dc324b5bac52e2d38b13afccb3",
+          "a7b75b12a0e5f1c9f1b6ce969210f751a67b94549d09957441040431a6dcc3b2",
+          "36992426e6cbdf9f71d94d751c88a38e6245a564129b5fc2b6af1aab5af4b138",
+          "2df198bd5a5721b0abbfc103e9eacc91e230d48359616d2305607deff41bd9ba",
+          "e4308df44ef85496fb9f38bdf75c80bf99b89cd823b897439b90beab149109ac",
+          "78df11bb664e0fb0d7323f7278ddbb204bc5106552894cd6695d25598ad2511d",
+          "873bccb4ca90828918bb01ba50b8d34cd43a8a3e71b6b3e24b62af5b64213546",
+          "eec6f09289b5310b36de8d790a38b4e1fc59a22fe972ff6a69eb5e62403e0d61",
+          "77ea0768d464a790153c6843a9b06514c545e68aa76ac996cfa2e47e92936cc8",
+          "6d0ba142fe9405c2751b7a2d88fedf8d8a32888e494cfede9b4bb49a027f542a",
+          "b87a18a56c8fa13a5339d9ae5fd115bffa70fc5276aff6555f42f58fb4174371",
+          "9cdee1d17fa471f824e274f18d98847b652a2dc86017e2ae7ae68721fc196b70",
+          "c971345b6bba9386c8c38ac1492f466458c5ce328cf1ec616af730be9b4e01e7",
+          "60abb47aa7ba641c352ce04ade751451e8227ea437596abc56c7f2a6327c1e6f",
+          "230d16f24ce235399a38005fd7d078d74c3542cf87d2a90d129b0281ba83d79c"
+        ],
+        "keptChaos": [
+          1,
+          2,
+          2,
+          5,
+          5,
+          5,
+          8,
+          8,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          11,
+          11,
+          15,
+          15,
+          15,
+          15
+        ],
+        "rejectedIds": []
+      }
+    },
+    {
+      "name": "archived check 81 (20 observations)",
+      "expected": {
+        "status": "ok",
+        "band": {
+          "low": 17.200000000000003,
+          "high": 20
+        },
+        "mode": {
+          "amount": 20,
+          "currency": "chaos",
+          "count": 9,
+          "chaos": 20
+        },
+        "medianChaos": 20,
+        "priceFixing": false,
+        "outliersRemoved": 0,
+        "comparables": 20,
+        "freshCount": 19,
+        "stale": false,
+        "keptIds": [
+          "cc8aa645c8256cbde0a6fcb4c903bf7549f5ce7313163e9d1fbeeba706fd024c",
+          "0561fc7239907f7dd262e64e463bd83d95db28f5b66e3a15bb07675805a3c4fc",
+          "39d9c43e8ea3faba59f0d67c4e61d824c3f0fe50df4507879af12c8104f702df",
+          "03a5c70a33784faa9c0ea62685a62695e5b83a8ec57ef44123e73a3d0288033a",
+          "dfae19e52dc5b739d03289377a66657c619f63baa5f2b0de236e4928bffd0b94",
+          "30886f77281d059540cd49e5abbca181b48a45f5dec4b7b26db8be07670b6f7d",
+          "ec5b860604267f366457d402dd77308f49193ce144772495e52e8631c0bdfb5d",
+          "9288ced56066d2979fa19172c63b64c09b6418f113d9f73be8dca54be737ebf0",
+          "00ea697c1503cd616dfc6311710fa9f01f50d7c267b8bdd9d25833ac59b12d2f",
+          "4d6d9bb4913c4a41daca45f457345ba529ba5652f3f539543f625f295c64c749",
+          "029f7676a40d5eea76acfc350d78a09819e84fea70c94eea7a917afabc2fa244",
+          "db83fe4245613a5e5d6000f2880baeb528679cb48116b70e12c692bd472093ad",
+          "b6b07747528c9572e7f2488a704b39ab3f7d088fe424b77c0ecd4cc13688524e",
+          "d678c02d2bed44b226bf55a2c086d02599f74c9a21f0f31a4612c6c25a77cfc2",
+          "9da90d5a4880cded4718252ca39e093f386bf5aef88d488f1914e00772ae46b6",
+          "676d397d43e3237eeeba7dc00041a5927afe3180c8e1f9b68739bec92c4adc3b",
+          "999694812d1310663c49a011700337920d57c019d3bfa06718a9cec7a6c7088d",
+          "be39f1d16504ce4effb0412f57f5926eb0ab0ecc415916373ea18599c0844cdb",
+          "76155bd6f8aff81cc50705030960146032cb19c0d3c2f8e15154b1c578dbdf2b",
+          "aaea0391ce60768b822919615122882882a88616812d294014a128c46ba5af3c"
+        ],
+        "keptChaos": [
+          5,
+          10,
+          10,
+          10,
+          19,
+          20,
+          20,
+          20,
+          20,
+          20,
+          20,
+          20,
+          20,
+          20,
+          25,
+          25,
+          25,
+          29,
+          30,
+          30
+        ],
+        "rejectedIds": []
+      }
+    },
+    {
+      "name": "archived check 83 (20 observations)",
+      "expected": {
+        "status": "ok",
+        "band": {
+          "low": 1877.68,
+          "high": 2874
+        },
+        "mode": {
+          "amount": 10,
+          "currency": "divine",
+          "count": 4,
+          "chaos": 1916
+        },
+        "medianChaos": 2299.2,
+        "priceFixing": false,
+        "outliersRemoved": 0,
+        "comparables": 20,
+        "freshCount": 20,
+        "stale": false,
+        "keptIds": [
+          "928857115988ab998918a00994b8fb53dd2ac79832d79cebe3f9819ee77f2eef",
+          "681e9bd4ba8c2175d1aec47b98280b333dfdb0c973b2791cd4d276f0020edcf4",
+          "924e51cd63a1bc57ad5a41db892b2da8cd5f7fb2e20078bbe3626544b79e050d",
+          "14290c8c25f0eee87defc1af4133cf0e985ab0d4aeea253f65bf7aed245d4215",
+          "909c62c69cdc507a3c8244671d78e7c48572e57d1849a1341ec55e34e66eddd7",
+          "411c82dcd307cd50c53e28a99ab7cc05d3bb82f6336ac84b4ef35f0ab6495615",
+          "7fa5c8e1555d277009413851778396b624560b48cb931adac080b33e15063b09",
+          "158f1c07079595eca910fde888aa821abe44b307ce2e3b26b3637981b82eb362",
+          "3c471bed32b740490d9f2a475ee385dc4d794dd0ffc020988fd53e25fc801519",
+          "62631dffd20946b2fa96bd21c36fcc002e1d18c995ca2f90ac10a5def47274aa",
+          "d39c82763ac6fb8313fe734f59b403f07312d6eeefcb5425a781efab1c5947e9",
+          "07207d96f37d985dc30fd017f8598880c8d4fa7aba10ead21dc3dff283252668",
+          "61de04117c57852c8b3d1f90713336333ea3ab4fd96caa9623604daf3b9f1dea",
+          "30415fae7b45b3abd178c25b91745b3dacb29000879debb1534f0ec4fdd6b658",
+          "2e782bb3c0a21ff38ea3b33ab30a98ead7a42154ee93357bef0102844e8bd6ad",
+          "bba1b23629be484b21c24cee12524da5e732a1dcb8c22c83001bfdb7d561226b",
+          "d71fb0cf998b7b7db0e2202c6c0b97df30061f13d591c148f6d78af67ba72848",
+          "9a0d30f9e16082aa2401671300ca0f0aa37753bc906ef9831ba39d79530d618f",
+          "c6eecc0ac0fd0d8d9e82135bde11d53ff9f3227036fa49d8f77e8205f9e884f9",
+          "77ee25131058100dd5080b2514a57a70e35d881276f3da2c4b612370fc9ddb7b"
+        ],
+        "keptChaos": [
+          574.8,
+          1341.2,
+          1532.8,
+          1724.3999999999999,
+          1916,
+          1916,
+          1916,
+          1916,
+          2299.2,
+          2299.2,
+          2299.2,
+          2874,
+          2874,
+          2874,
+          2874,
+          3065.6,
+          3832,
+          3832,
+          4790,
+          4790
+        ],
+        "rejectedIds": []
+      }
+    },
+    {
+      "name": "archived check 84 (20 observations)",
+      "expected": {
+        "status": "ok",
+        "band": {
+          "low": 1724.3999999999999,
+          "high": 2452.48
+        },
+        "mode": {
+          "amount": 12,
+          "currency": "divine",
+          "count": 4,
+          "chaos": 2299.2
+        },
+        "medianChaos": 2299.2,
+        "priceFixing": false,
+        "outliersRemoved": 0,
+        "comparables": 20,
+        "freshCount": 20,
+        "stale": false,
+        "keptIds": [
+          "924e51cd63a1bc57ad5a41db892b2da8cd5f7fb2e20078bbe3626544b79e050d",
+          "681e9bd4ba8c2175d1aec47b98280b333dfdb0c973b2791cd4d276f0020edcf4",
+          "1fe8308ed3add4f482997d44b955092cdd2c419b040b122b3893cebed1aebeb5",
+          "14290c8c25f0eee87defc1af4133cf0e985ab0d4aeea253f65bf7aed245d4215",
+          "62631dffd20946b2fa96bd21c36fcc002e1d18c995ca2f90ac10a5def47274aa",
+          "158f1c07079595eca910fde888aa821abe44b307ce2e3b26b3637981b82eb362",
+          "7fa5c8e1555d277009413851778396b624560b48cb931adac080b33e15063b09",
+          "e8850dc1c4ba1bc9614111a591ddbe59bf64086fa3a94193e018dcb113d5409e",
+          "3c471bed32b740490d9f2a475ee385dc4d794dd0ffc020988fd53e25fc801519",
+          "419a9269946da9ce2b9c3b3e9b5363f1251dfceeef80367596bb304bc30d3f0f",
+          "7b4b157a7f82531244a16ef04d92cb655edb9daab1a56c50c473a1a4ab7173bc",
+          "07207d96f37d985dc30fd017f8598880c8d4fa7aba10ead21dc3dff283252668",
+          "410ba007c2e68cda6a01a836f1679aa7c92d3f8cdac22357939984e8b471e308",
+          "30415fae7b45b3abd178c25b91745b3dacb29000879debb1534f0ec4fdd6b658",
+          "7c68d170c909f20eb90771fc79a9afe56c05c4b519acf863495031b0e3beadf1",
+          "bba1b23629be484b21c24cee12524da5e732a1dcb8c22c83001bfdb7d561226b",
+          "c1bab846cc53a15e97cfcc567c65c2cda08d0879560ec98b2f60f9ee0113a559",
+          "f057ee44bc3114809735cb9f6d8d9dee336a1c1e5053d1d4d40bd889f79bfff9",
+          "9a0d30f9e16082aa2401671300ca0f0aa37753bc906ef9831ba39d79530d618f",
+          "c6eecc0ac0fd0d8d9e82135bde11d53ff9f3227036fa49d8f77e8205f9e884f9"
+        ],
+        "keptChaos": [
+          1341.2,
+          1341.2,
+          1532.8,
+          1724.3999999999999,
+          1724.3999999999999,
+          1916,
+          1916,
+          1916,
+          2299.2,
+          2299.2,
+          2299.2,
+          2299.2,
+          2682.4,
+          2874,
+          2874,
+          3065.6,
+          3448.7999999999997,
+          3448.7999999999997,
+          3448.7999999999997,
+          3832
+        ],
+        "rejectedIds": []
+      }
+    },
+    {
+      "name": "archived check 85 (20 observations)",
+      "expected": {
+        "status": "ok",
+        "band": {
+          "low": 35,
+          "high": 111
+        },
+        "mode": {
+          "amount": 1,
+          "currency": "divine",
+          "count": 5,
+          "chaos": 191.6
+        },
+        "medianChaos": 100,
+        "priceFixing": false,
+        "outliersRemoved": 4,
+        "comparables": 16,
+        "freshCount": 13,
+        "stale": false,
+        "keptIds": [
+          "50cd2a06fb5bfb598ede50e8beb3912845c578cae9549f0e6a7049b9b1dcd200",
+          "b0c2f2e35945fbee5ffc6c80fb0b96dcf689fef5a21df98c594a001012aaea47",
+          "5920d5aea22a2651a509c2b5251942769ed816751b66b544e98c4229df2a947f",
+          "ab7e9e24714b13f11a965af60266f622e88d643004c74a0f54121c8d28a4e21e",
+          "0a174f4954eff81670833854a71d0f25c7c93e7b92b8fb3ac96f77c43ed3136b",
+          "7a6c5741257c80d9fbe40fbf4d43c5263d8e7d06e02193dae89f3f99b85ad7ae",
+          "4879a5de2d9304c38a6075e96dff3c856697b2f091a5531d6a4adf030ec0035d",
+          "5e0cd6f852de61c4ca9ff61d203ca2660637929424b044281e68a2ee027f8c7e",
+          "c946cdd06abe2fde429ec033b4a843f9c8a920d2a3c6ced38767538fa771816c",
+          "b1199e21e53a16db4c04c95718068e3f3a6fe58ea1a10db8565fa5a360145c8b",
+          "1a17c9115e44a611c32d5c0388f14d1b48490ad99dcb62cc65dc481b26f169ff",
+          "99431a6bdc69b2a2c3826a810a5d3c843a7038ce45b811c455b0d6193bcc9c2c",
+          "76bdfd8025b63a0129fe52fa648f5189be4a640193a1611ffe8550455966fc8b",
+          "4c85b89d04b8fb9b7f70720159d8d5d99e3bf90827154069c76a644e368bdab9",
+          "5988c8e7962bbb2e93e6a3e321177c4707b9d1b5991d514c9a79f6bcce4bdf6d",
+          "9841464b338f20cd5c2adc91a006fb89799599c38dad9e11a206c26c4cf43f12"
+        ],
+        "keptChaos": [
+          20,
+          20,
+          25,
+          35,
+          55,
+          69,
+          80,
+          100,
+          100,
+          111,
+          160,
+          191.6,
+          191.6,
+          191.6,
+          191.6,
+          191.6
+        ],
+        "rejectedIds": [
+          "c5ea3275d63f7a88d0849a1e68419dcf7568b388ff33659fcd8efb3c5b61b7fd",
+          "825fee45b89a76a94b0a4abe28527268cadfb6e74d1dfa419f4de0d14338bd69",
+          "6cae7c7885e71fd685e91263348132cc6872b88ae5ae5216d8054b3d186fd13d",
+          "6502f96a0582901e3927f7f299e2c3e3ac72ed289d9e18497ca8dfdc00e7562e"
+        ]
+      }
+    },
+    {
+      "name": "archived check 86 (20 observations)",
+      "expected": {
+        "status": "ok",
+        "band": {
+          "low": 3,
+          "high": 5
+        },
+        "mode": {
+          "amount": 5,
+          "currency": "chaos",
+          "count": 13,
+          "chaos": 5
+        },
+        "medianChaos": 5,
+        "priceFixing": false,
+        "outliersRemoved": 0,
+        "comparables": 20,
+        "freshCount": 17,
+        "stale": false,
+        "keptIds": [
+          "f65fea144f700862d1277d103a12d21c1c0443f2f903f3b8c5d58f8d9caa58fd",
+          "c092557a2e6048cc30cd812ba236a1934f19ecd43287eed2b321054f804b2540",
+          "931a8a5ca2c72fc2526e1d44f4b68dd3d1ceca8f4a58d1cbfff1ff430d34251a",
+          "303491d40659817640ed5c6e08d31132f0cb0aa9303fd24de3473066dae8c00f",
+          "b71b09029fbf4582fc4daf3d6181efba47ae9713f33d054817ca8c32bad63930",
+          "3836c39081211a7c54631fcea541cfa69d087dbc6d3d314fc720d5ea9b867abe",
+          "62042a28ebbbfbf61e6b9451e9ee24268585ff20a5d750bd9ddee3e4ef8bb36e",
+          "94baa49688f2d93b6fbf80c34c1c6edcad66772067d6f863d84134446d98c508",
+          "2286c880e35b0ca8792fee02e159d44c0e87ce1c5b71acd5b1dec9f3deefcca6",
+          "bb8ec774080411481dd576b5c5f80aaf04d5a8415ef4464feff2445d95bbe002",
+          "80eabf45d32475dab5004758b12e76d6dbe6adf43ca368864d9cd4972ac39172",
+          "ba84132dbee284f68ea96cfe8c3e0eb3fdbf60801ad99aaf6c4602fc6efbe913",
+          "f676cd811d4b0eace8373b69d2fdb64e65de27c32870534646d345510bcc255a",
+          "03b34cb35223c710bcbb4a3c4166eabe3178521a925e93798e030cfa8083d53d",
+          "03a8c319f7335ed1afbd438f6c5aba1a01410909d4dd290ce3cadc6a964a732c",
+          "109f3ce09e04a72d2df896820521131786fddbb6b398aafaeff48c56829211b1",
+          "327fa9aa5bca0f39bcebc96ad385eb5738c896bd84bfaff7c46495131328ef83",
+          "9965850d38ab70d4c8cc2d2b8e5c6971d3872beb248209afd590986ae684cc6a",
+          "912254dbe43fcdc37bbe2ad34f3f70ecea94ccfd313dab80e899dfd6a6998c4a",
+          "5d0c736fe467df97ee41e2711ff266e7ff0ec70ea8d3695ebc21a2339787e47b"
+        ],
+        "keptChaos": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5
+        ],
+        "rejectedIds": []
+      }
+    },
+    {
+      "name": "archived check 87 (20 observations)",
+      "expected": {
+        "status": "ok",
+        "band": {
+          "low": 19,
+          "high": 82.00000000000001
+        },
+        "mode": {
+          "amount": 100,
+          "currency": "chaos",
+          "count": 3,
+          "chaos": 100
+        },
+        "medianChaos": 45,
+        "priceFixing": true,
+        "outliersRemoved": 0,
+        "comparables": 20,
+        "freshCount": 20,
+        "stale": false,
+        "keptIds": [
+          "a0cd3ec1a7b446f48e429c5fe220a657406e6de7df71792d51bf94a9f1155a34",
+          "d9cf4da8c74d2e8ff044564cf0cb66077a7236e29767b2491aa5cc1e55977685",
+          "5891e45dc741685a7d748bf24dd36b18b9d909bf8fb620220da3ffbfe9c4fb3e",
+          "6c3d99796cfe5e8d8b765ec811104164c47e6692609a8e6f87b2fced1bc19c64",
+          "8732bac2df2ffd69add5fc8f3235c353ed9c05a6175332948740588160a65218",
+          "18476ca309b5f27e54d5e55b74537ae32042720eab7eda6ef932f075c0b74e79",
+          "cce79b0b676a97f16c243ff6d8c099d278daaa9f1ecdf4ec792219f798136b7c",
+          "1bd9549fa2837fb9a202fd7236a1eefeed2bd34e89b2c22265f30beae7f7e4b1",
+          "cd31ba609830cf73cb6f248b851f26df6387fb6fa8fe8f5ff46dca96f1b1d16e",
+          "0a6989b9ce9ff2b199dfda7798e83a2236af1845dc32254120dd5d72660e83b9",
+          "071f950f1bd2038f0162d04bbe4ee92101c8a387a9405a86403475f4b49c1b36",
+          "c943ac94dc0d3d66db1db34ac88a97c0c974d4fa4ef51987e9efb853e570751e",
+          "70ececfdc1fa8768d121536621b50ea4bfa19b56811cf391a003ede4c88c6dad",
+          "c67bf3f1bdd33a27bd01afa7dbef8e66bb8bd1be4fb3786d9b36f5be37c62691",
+          "dc7fcf3fc4ad8a6f77480a9b8b4884d5a373f09d787b888ac928a8dda8572cbc",
+          "94fc5aee0e2d3f3bcf7cad4f671acb9cd0685d06944f169f17a87f74a45e8f2d",
+          "4a90c40512fe6ad8a38012fc09591ae76911632b5178c5261e71c1a69c508e9f",
+          "dfc0b1408c82dd011a9f1f19f71b6b06120ab8db0c180583d24de1867dba9c4a",
+          "8d2be32b419dab596c842144c9be54cd8800e793057cd69376ef80bdaa1b0ca4",
+          "98621111b55f2764f7642def8bca4a88ef48f64d5c893a3069c89e08a9d7afbd"
+        ],
+        "keptChaos": [
+          5,
+          10,
+          10,
+          15,
+          20,
+          20,
+          25,
+          30,
+          39,
+          40,
+          50,
+          70,
+          100,
+          100,
+          100,
+          120,
+          140,
+          150,
+          191.6,
+          191.6
+        ],
+        "rejectedIds": []
+      }
+    },
+    {
+      "name": "archived check 88 (20 observations)",
+      "expected": {
+        "status": "ok",
+        "band": {
+          "low": 1,
+          "high": 2
+        },
+        "mode": {
+          "amount": 2,
+          "currency": "chaos",
+          "count": 11,
+          "chaos": 2
+        },
+        "medianChaos": 2,
+        "priceFixing": false,
+        "outliersRemoved": 0,
+        "comparables": 20,
+        "freshCount": 10,
+        "stale": false,
+        "keptIds": [
+          "84a0c3144f8a7603a3b039c16b30abdcb89e54757b9db9ccb88690d6e211ac85",
+          "c7a1adac046958674a7094dbf43ae2b42f9c34e0c8c6867a5a47272496803fe2",
+          "3861e8a0fac1e1ab0d6222596ff7ce7ae218fdb93bfc8dadfbbe8a03defaff07",
+          "821387777b44e1d1e44100b72d268fbaa626db82fe545bb9d52ba2dfa823e48a",
+          "376eac346ed683636c10bbac5d7e435f2306a8286aea7b633208c45764976d80",
+          "3812dd243ad643b358c459b456d9d46adc4ab48c9d65896d3e5974d2eade5348",
+          "f891835948bf818d3de62539cde41bb89cb8e77fff20b863b3327a30142964a2",
+          "bbff54fc2f59e2d09b774c4ec1e96a6ec7e631ebfcd592a26720be43832b21e4",
+          "67d205a8dc2e7b0e0f1b328121b91cf6af1fe94ad49b8fe3d6ae725820fee96b",
+          "c865ed44c982393161fa4f59eb5997d4b6c5aa51485073416d28357c8be09feb",
+          "4c1efa7e6d1450dd542ed21c0037374ad45978631256954fc78d3c024319f911",
+          "47135b01f0fd486304375d6508211d88de7acf1d17022df13679f65105e53631",
+          "1e58843a017d6ba9332e593662333c1602cf31307b77dad085c61568e7bb6ac7",
+          "b1208cb1615194c9c7db9394da75e6f185aec52e56658798264f1e96182603bb",
+          "3e6b78e5d7851e486b893859525e924bc015d06bb62099f7048dae359e3de2f0",
+          "2f9e7eed44e74d9756ec0ddee2abce983c349ef124be1c60a60762273e161fba",
+          "dc60b9e5333965f244db9a110a0d1dcd8fa918a0b03ce94ddf93350ad101e53a",
+          "f12125486fee3628838bc77c360606d57819bf87b9741f562820e29d40125048",
+          "f1e464d7825772550e02af5cbdf73b226233125bc79c8ddbbb5c84a0b052e8a3",
+          "5387a17d0f37e3887305cd83efb175ffdfe8599ea625b9b9a9bd6e8c2307762d"
+        ],
+        "keptChaos": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "rejectedIds": []
+      }
+    },
+    {
+      "name": "archived check 89 (20 observations)",
+      "expected": {
+        "status": "ok",
+        "band": {
+          "low": 20,
+          "high": 73.99999999999997
+        },
+        "mode": {
+          "amount": 1,
+          "currency": "divine",
+          "count": 7,
+          "chaos": 191.6
+        },
+        "medianChaos": 50,
+        "priceFixing": true,
+        "outliersRemoved": 1,
+        "comparables": 19,
+        "freshCount": 11,
+        "stale": false,
+        "keptIds": [
+          "1babfe4b99b28e0d57d32b188117bc3f64d1d3412dfd4a2db397b5da196478c7",
+          "0fad93d87fc8152fec319dd77273cc00cf7942e760dcbdd9f0126d74387c792f",
+          "81c863556ceb41829407c933f712840ac4dcc3225d1ead172f6f0b5a8cf3efd9",
+          "8cffab565e93815a5b9e72f63adcbe5060c948ab0845177e38b246b6c7d2abe2",
+          "c12e1576a71ec7854fd1169a8d8e4c70de5e36e2a09b2d885294429f8a7ff4c6",
+          "9fdbfe8c681ae24b4de2c3aa7b26c7553dfc090e5cd6ca8cf12c391b2d6068d3",
+          "705723f24349c1d2dd5a186bd95012f29e1760896e798f246f6fabb4040e5ff5",
+          "1bb3e1e009ef7ee86a7fb0fd0dfa651223a5e91a2145ab6fa7e188eb9f2cac0e",
+          "1609b6f7ed168bd14375a088226c29d83190153635d1bab18fe1f564084a9643",
+          "4875a726e42de0c494a3e7f26154ec76e62fea1e8fb28d64aa526cb5bd928db5",
+          "5feaa08c385ce3dc8a1289450c8bd075b183c27823ca829262ce6f8a18e07d1f",
+          "d8378f949ae8a980c7dcd0d4c12725fdf02cbf37ce8c1a917ad10f641352ba22",
+          "8e1911a771f3e20f6d90896b2dad3f7aa87dc804f5b22d8505b7681a2c1f024e",
+          "cab0d2ba6ac2c906f147daa4cb43088be45eefdf9f0b22a3642f875e45d23186",
+          "6c79e0c90b4a98d0aa169a8d6b38c5b6909833cf16e35498900b5a3bd5b6653e",
+          "066d4b3db2b8360b257b30c53bb839edb94188cc42dfc5da26d8b3175ea806c8",
+          "72cb4e202592b5f53a5e322dd66c0a8e43be599f4c74d7327f5c937023f908fe",
+          "8e6566837875a2a121ecec60e44dc5c5b1fada434747a3f57e43669e71216037",
+          "575968adee83aba3be52249e1edbc14e819bc7f746935c7b1c1930335335d8c4"
+        ],
+        "keptChaos": [
+          2,
+          5,
+          8,
+          20,
+          20,
+          20,
+          25,
+          30,
+          30,
+          50,
+          50,
+          80,
+          191.6,
+          191.6,
+          191.6,
+          191.6,
+          191.6,
+          191.6,
+          191.6
+        ],
+        "rejectedIds": [
+          "a5ab6178084b82b1fda3f81cca7c61ee3dd1857a303f2fa8528f850b792551ca"
+        ]
+      }
+    },
+    {
+      "name": "archived check 91 (20 observations)",
+      "expected": {
+        "status": "ok",
+        "band": {
+          "low": 10.8,
+          "high": 20
+        },
+        "mode": {
+          "amount": 20,
+          "currency": "chaos",
+          "count": 5,
+          "chaos": 20
+        },
+        "medianChaos": 20,
+        "priceFixing": false,
+        "outliersRemoved": 0,
+        "comparables": 20,
+        "freshCount": 18,
+        "stale": false,
+        "keptIds": [
+          "4ad6a6014a89c795fa6b020b6348f438209dad4e5264e9d61541e69ce45ce040",
+          "944afe194815133e6be8f2786d774046987d8b6e581456c21aa0df782468e6d3",
+          "5585eaf78fd3311e86ecc09c83af19f9b5d39034765d15c04c7a5167d36437f6",
+          "65347bd87b74f0ceeaaad907c50260997e1be8dcd711616f6c520527783806fd",
+          "0e93b2e007e7ba3d36efb878c4197ad19a997a53136ac24160f855ef1ac69048",
+          "e6dc3280d9658556acc5c5f2158590a5d2b6df13477fb03b0342dbb7849cfa8b",
+          "bdb3fa7d6aa0b07d9d9107a624c91ded5b94d419d405ccfabc0cd02c0e4a3f80",
+          "4726f4b23454ac396136bf2547b4f87468e1695fa90e4407526620d35e07079d",
+          "964f3a69c025e865450e170738d73ee80ad086ef1996450ae11c7e72b55d3ec1",
+          "d03c22dbd1227e19f7e9531849f1c608e1579e4d8eca5a2231424ed90b4e4a47",
+          "dd59b9c45341c985a64f937109a2eb7969e046fa841953414f48f1fdcc64cae6",
+          "8e304d7190363e9219f2d42f4cab76fc519e9bfcb7c0e2b23fece4019397cf59",
+          "aa36644c5fea9f883e67170af71598b2ceb4d3e5a93869c122330ee7aee3c370",
+          "2245991b26ccc5f8284066e70ec62358e9ee3a9e113a894554045c5a19bfde9c",
+          "38ef1e3f657f9c7b530fc483a5769361c4ac67a64a127b88d0cddc83776f4267",
+          "3501e3f224451b18fc4647269385370cc4ba1138462e01eb94bc3790b9590528",
+          "462ccd4b969aebebde25f04080d30ac664e8ffd22796034f9f6894e313e3f197",
+          "b588074fc2eecdff74f3ae8bdf690eb65ffaaf12b98d89e3ec63a5dc483ef26e",
+          "dadac8e937bdf3ac1ab5ec94269b4a382b74c86efc753a99e8e3405777a1ea02",
+          "3cc08c713de2249e151c7c3b163bc3873072ed267dee05eae1e02ec62e4708d1"
+        ],
+        "keptChaos": [
+          1,
+          10,
+          10,
+          10,
+          11,
+          14,
+          15,
+          15,
+          20,
+          20,
+          20,
+          20,
+          20,
+          22,
+          25,
+          25,
+          25,
+          30,
+          30,
+          30
+        ],
+        "rejectedIds": []
+      }
+    },
+    {
+      "name": "archived check 92 (20 observations)",
+      "expected": {
+        "status": "ok",
+        "band": {
+          "low": 1,
+          "high": 5
+        },
+        "mode": {
+          "amount": 1,
+          "currency": "chaos",
+          "count": 5,
+          "chaos": 1
+        },
+        "medianChaos": 5,
+        "priceFixing": true,
+        "outliersRemoved": 3,
+        "comparables": 17,
+        "freshCount": 12,
+        "stale": false,
+        "keptIds": [
+          "e0d7113c608d04ee51ba92901fbdbe9d65f2a443bd6c3211a9859f6334d12621",
+          "be080c725bb4874b84876bd2c5b24a67623aba7239fa3e2723df9eab54407715",
+          "c421dbb91a4b8908cda8259bf223ee9c2ff9b32172dbdf202b4e6a4ff42326a2",
+          "b1e20883542ab18c91b36390e84a963d8cded0290490a76513781efa1bd7d4c7",
+          "9a0c58e6c71587bc7c71b25e51304038263961350abba9eea17c5c49ed539a7e",
+          "147b0944204bd2b8d0205500b9b7c0f6022f147845424d86232a21e82f0fe237",
+          "cf5706da2857e2bc614a41c9aa2b6bd40a15df68c47a34350982a65f3c93e069",
+          "aa094920f5a1730b8f2a7aeb606a2c51b97c65d376a18a5b3869e7bc55ac1668",
+          "a190b9ffbb72fe56f6f7aaaf8ebb342ae0e2d6782c1b754895c6f0befa21d1c4",
+          "15ea6ef7be19e5f9b6815b9d65c9ee06da30c557b95cdfc77505538c07469fb2",
+          "de2e83d09bac123faafe8145e6eabec5f8569289b969fb3d7db6a355ed168139",
+          "7685975df8305c9adde62ab89714898b4c285573764e0ebbbd141a6288684a93",
+          "697185f132a8f1c1b9caefa3043676ad2848e3d4c5b3f09bffd83093cbe3756d",
+          "bd69a12d7a05917fc202b71a769333e2b172d99a98278c7a938697acbc71dbf9",
+          "0d45d428951c8aea7e19647852320f566c968e3949543418d9c359dda7ee9a82",
+          "e920023ab8a1f6199739db6662f2cdc6c64d4252940fe7916c91752832cc52b6",
+          "c1aeaaa0a5fecc33ed5b94df94c00d82bea2f53b24c201988aa369ed344f9746"
+        ],
+        "keptChaos": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          2,
+          3,
+          5,
+          5,
+          5,
+          10,
+          10,
+          11,
+          15,
+          20,
+          25
+        ],
+        "rejectedIds": [
+          "e26bdcecf2ceaeb435798a49849b28f6253f909000e37f563f1e0d4da65b57bb",
+          "a672a1e22eaad4e79523eb146ee1b192d6561b62f4e2e05e11d5d660e17052e4",
+          "18bc7b5575170770ac44388c9f46f01706b7888bc56976c66b55ded2d554c2a1"
+        ]
+      }
+    },
+    {
+      "name": "archived check 95 (20 observations)",
+      "expected": {
+        "status": "ok",
+        "band": {
+          "low": 191.6,
+          "high": 574.8
+        },
+        "mode": {
+          "amount": 3,
+          "currency": "divine",
+          "count": 7,
+          "chaos": 574.8
+        },
+        "medianChaos": 383.2,
+        "priceFixing": false,
+        "outliersRemoved": 0,
+        "comparables": 20,
+        "freshCount": 20,
+        "stale": false,
+        "keptIds": [
+          "7983dc7ed2f492c79c90efce441bfdb066c358d6a9c21d9fedd460cdfb23c795",
+          "e2dbba121a7c610b06d4042ab13fac8f68b331e478af08e9f31a10b92f2d4442",
+          "9e505904e025e660af15838d25d072fcb8b56de29cee3a2d29191329a19c9a4c",
+          "061ec3bdde8852d83c2aac8a0b279d01a4871ea13fc9410f8c81a6322edc08ea",
+          "8eab8665eb7893606da4fda45b1cd63ec72bdf3900e1d58b74aee64a0df2a3bb",
+          "9fc374c6eb414926dfb26a47f86415d574e437a47f7543694eae0f60a83fa8c7",
+          "b9f74b83398bc605b4286e2def9d33e52a6504e999a1b2089d03750072088e59",
+          "587a40e367baed59529c4acc556d36e10b5e130aedfa3703d156cfeebf3894e4",
+          "b167a55c773730d50e8e6b8f39813b614982e40701a728fdccd91cfad36c13c3",
+          "89fb77bd19cfd03a5af1ae78ebe3ea0dc27e88c951515d727298000e44e1ce9e",
+          "7a53656dd8c055dcc29f567c4e6f0a959329ca22a45724e2a63df6ab38bba6db",
+          "55d5f3e00d9cf9af916575b975d41e6c89b73d894aefd8658ec0dae7449ef533",
+          "ff3a16e4f34d6fa21fd635f9d6f7db198dcaae8865102257d64a41317782fb39",
+          "e7251c70c587f8caa81a8b4e224fb5b43c31d420408645fd2914737fc73b0055",
+          "a1b4d5623187a43d01f2ee6dbe075b92e98bd4ed9c7e39ac452e50b361dacefa",
+          "9fd9bb987a1a2bade80af5bc942e55ee5b37cb94c1c020f4e56e5f5285138895",
+          "56a6530c13d1ef448e32ecd33904be7be03a291446822e7ad34d17db48502e51",
+          "125217df11359ad0895c98f432594fb827f8a5ccf69605d14a1d7970c42ec65f",
+          "cb3d818368694cbcbab89844627ee3a8512a24360e0306b556fd586010f79013",
+          "bf69ec0e9ca8aa4e353112be43a7c9678a6c0e5242e48c3a870ee59cdeac3bc0"
+        ],
+        "keptChaos": [
+          100,
+          150,
+          191.6,
+          191.6,
+          191.6,
+          191.6,
+          191.6,
+          383.2,
+          383.2,
+          383.2,
+          383.2,
+          574.8,
+          574.8,
+          574.8,
+          574.8,
+          574.8,
+          574.8,
+          574.8,
+          766.4,
+          766.4
+        ],
+        "rejectedIds": []
+      }
+    },
+    {
+      "name": "archived check 97 (20 observations)",
+      "expected": {
+        "status": "ok",
+        "band": {
+          "low": 9.000000000000002,
+          "high": 59.4
+        },
+        "mode": {
+          "amount": 5,
+          "currency": "chaos",
+          "count": 2,
+          "chaos": 5
+        },
+        "medianChaos": 30,
+        "priceFixing": true,
+        "outliersRemoved": 0,
+        "comparables": 20,
+        "freshCount": 17,
+        "stale": false,
+        "keptIds": [
+          "f624c8c13f541a7dfb74380babce3dbb1ddbb0abb007d58c172115ff410df7a7",
+          "38afa5b9cbfd89dd3e6fe35a737be30cbd15ffb068b610f610f020b35ed3095d",
+          "878312ddbb6318b333eafb3e6ae130302bc3004c1cddd19fcc832fc7edb0f8b7",
+          "2844f49dbf374958a0f1f610c67d1564ca46c7d1cfd2c1e3169398907e2e6295",
+          "d1bec1d2edaf6429bd2a38a269d44d28a1ccdd43960144b20f2b08603a6b6e4a",
+          "1ea658f8a9a468d2c80a3df060752d050bf8cfbb1ec8cabb573f5df5fd8b91f3",
+          "4b899ae412f84c0c2e7e354afd138b144eec9171267d9e935f18810875e6e60a",
+          "4cd3c02b32ab73d5888dd4271ff5276fd39eff54a3451521b5839fc185c28baa",
+          "d41745a6299ea2436485cfb54b2614b2d23e1ab608a1408baa9521572de21159",
+          "4d53f0cb88ca7eba58629822e760f0a40c915c7b12d186a6f999bc260eac163c",
+          "1517a4955ddd5c3e09acd65f80666420e23b245ce46f1c8bc9d0d99880b5b351",
+          "42b3d731a9104f6c88467ae43c278b2264c27cc37b0e2b44201bae931c2d1a38",
+          "c46accd4d30349a9e7a8e33cdab98990891af7ccb2788b52c44641c17ee03038",
+          "e6ee31ae1bee153caf68504f2733cfe654232bf2f7cb3588b4e5e6a5dd34ff01",
+          "f5bbd108e2c74031d8b6fca65bc86a6e514667809292df518222e33246ce7cc3",
+          "5560d0aea3b7267c9e7b166f65271c1bc16b39c985932fbaad3633249669db90",
+          "a6f50121baead548c4ad02d44fa5596d2e64205450755ea9cd8692bf2aa2d25d",
+          "cca6141e6ae38168e1f5fa9fb592301819177e295c948f3e78e14bf10a5b5c9b",
+          "c73069d1d63e1e8dd62e28d04c5e345aa48713e659196dd5c3e5e5de2abeec11",
+          "182ad1e375f85377d6693c62b92e64dd705a7181298b4e8ea082df9cf789e028"
+        ],
+        "keptChaos": [
+          1,
+          4,
+          5,
+          5,
+          10,
+          10,
+          15,
+          20,
+          20,
+          25,
+          35,
+          59,
+          60,
+          75,
+          75,
+          80,
+          94,
+          100,
+          100,
+          150
+        ],
+        "rejectedIds": []
+      }
+    },
+    {
+      "name": "archived check 101 (20 observations)",
+      "expected": {
+        "status": "ok",
+        "band": {
+          "low": 191.6,
+          "high": 191.6
+        },
+        "mode": {
+          "amount": 1,
+          "currency": "divine",
+          "count": 10,
+          "chaos": 191.6
+        },
+        "medianChaos": 191.6,
+        "priceFixing": false,
+        "outliersRemoved": 9,
+        "comparables": 11,
+        "freshCount": 9,
+        "stale": false,
+        "keptIds": [
+          "227001b92a6e6c03d12c2fbbbd7d1b28169d82c0462c50ccd08958d1bdcb6a9b",
+          "8781448f62edb515bfe05d8480fd93727ff03d3cff9ac72fbb29ce209026359c",
+          "fa77f335eaeb8e6826cf039b3837ab0f654803ac2d96a6c92fb363531b8b701a",
+          "62d8b36ea95e15fc685b63d2c5be46841237e890fda65069246912119bb480a1",
+          "197d87e0ce777b2aa03b71215b014d5317ffef4ad1614f42c675998199c1382b",
+          "99c7df63fdc22bb6186bc34c59c77cc4d899830a7838e244f4c0a5a95ce1e0a8",
+          "b36f3149c9195524d7f8c2791da4dceb25ffe6e6aeb70853919918a6ec3a02ce",
+          "11fd1be165a8140431cdad01c98c77b15cf0d5ffd3c736ea8bb3d2d06683bb0a",
+          "4752891376371c8996b76f42f76c2abf2314825f641ee22e499d3f899ce47770",
+          "9e2a27f08858fc88016bbf1b950a04f91c8bac6b0d49e2d6d7682371535bb640",
+          "ddee4eda5a0ec0382c31aec1804fb072fefd685077ab135a13d974bdb21a64ac"
+        ],
+        "keptChaos": [
+          200,
+          191.6,
+          191.6,
+          191.6,
+          191.6,
+          191.6,
+          191.6,
+          191.6,
+          191.6,
+          191.6,
+          191.6
+        ],
+        "rejectedIds": [
+          "fc7a21524c46f35d77de59be9d1302d3395d05e53d6f153ec7412f7dd39de588",
+          "e29d194e494288f481fc34d4d8356ca9904f175b4f64dd109942077dae526065",
+          "74cf53feee18a47c57923667fbda1d93ce518130664797f4b1b5d0b9ecd40689",
+          "f688daabb7b5e28c5e0b835dcf0a745a351e5e964d11ebf182a6afcadbf8ddf7",
+          "ae458600cc99d9b7ab473291cfd780941d1f28bc1c83d0ae53836216a6c9f0f1",
+          "cf46c92c9096cf96b7fe20a9b0e4e06b74a9754bd9f1cb1e4aa74fe4a6802828",
+          "f1453d43cc52b973169b0c8e56bdb417c96a2b79d7c5835b7d2ef3782de2ce91",
+          "9963c38d04ecf35c129cbb07a8736053d30b73a08f7716b12cfa23940a84786c",
+          "bc644dd6a17ca3a1b2124b0444e948d7173d27f4b9c343e687fbea4c13949b97"
+        ]
+      }
+    },
+    {
+      "name": "archived check 102 (20 observations)",
+      "expected": {
+        "status": "ok",
+        "band": {
+          "low": 191.6,
+          "high": 191.6
+        },
+        "mode": {
+          "amount": 1,
+          "currency": "divine",
+          "count": 10,
+          "chaos": 191.6
+        },
+        "medianChaos": 191.6,
+        "priceFixing": false,
+        "outliersRemoved": 9,
+        "comparables": 11,
+        "freshCount": 9,
+        "stale": false,
+        "keptIds": [
+          "227001b92a6e6c03d12c2fbbbd7d1b28169d82c0462c50ccd08958d1bdcb6a9b",
+          "8781448f62edb515bfe05d8480fd93727ff03d3cff9ac72fbb29ce209026359c",
+          "fa77f335eaeb8e6826cf039b3837ab0f654803ac2d96a6c92fb363531b8b701a",
+          "62d8b36ea95e15fc685b63d2c5be46841237e890fda65069246912119bb480a1",
+          "197d87e0ce777b2aa03b71215b014d5317ffef4ad1614f42c675998199c1382b",
+          "99c7df63fdc22bb6186bc34c59c77cc4d899830a7838e244f4c0a5a95ce1e0a8",
+          "b36f3149c9195524d7f8c2791da4dceb25ffe6e6aeb70853919918a6ec3a02ce",
+          "11fd1be165a8140431cdad01c98c77b15cf0d5ffd3c736ea8bb3d2d06683bb0a",
+          "4752891376371c8996b76f42f76c2abf2314825f641ee22e499d3f899ce47770",
+          "9e2a27f08858fc88016bbf1b950a04f91c8bac6b0d49e2d6d7682371535bb640",
+          "ddee4eda5a0ec0382c31aec1804fb072fefd685077ab135a13d974bdb21a64ac"
+        ],
+        "keptChaos": [
+          200,
+          191.6,
+          191.6,
+          191.6,
+          191.6,
+          191.6,
+          191.6,
+          191.6,
+          191.6,
+          191.6,
+          191.6
+        ],
+        "rejectedIds": [
+          "fc7a21524c46f35d77de59be9d1302d3395d05e53d6f153ec7412f7dd39de588",
+          "e29d194e494288f481fc34d4d8356ca9904f175b4f64dd109942077dae526065",
+          "74cf53feee18a47c57923667fbda1d93ce518130664797f4b1b5d0b9ecd40689",
+          "f688daabb7b5e28c5e0b835dcf0a745a351e5e964d11ebf182a6afcadbf8ddf7",
+          "ae458600cc99d9b7ab473291cfd780941d1f28bc1c83d0ae53836216a6c9f0f1",
+          "cf46c92c9096cf96b7fe20a9b0e4e06b74a9754bd9f1cb1e4aa74fe4a6802828",
+          "f1453d43cc52b973169b0c8e56bdb417c96a2b79d7c5835b7d2ef3782de2ce91",
+          "9963c38d04ecf35c129cbb07a8736053d30b73a08f7716b12cfa23940a84786c",
+          "bc644dd6a17ca3a1b2124b0444e948d7173d27f4b9c343e687fbea4c13949b97"
+        ]
+      }
+    },
+    {
+      "name": "archived check 103 (20 observations)",
+      "expected": {
+        "status": "ok",
+        "band": {
+          "low": 1.8000000000000003,
+          "high": 3
+        },
+        "mode": {
+          "amount": 3,
+          "currency": "chaos",
+          "count": 9,
+          "chaos": 3
+        },
+        "medianChaos": 2.5,
+        "priceFixing": false,
+        "outliersRemoved": 0,
+        "comparables": 20,
+        "freshCount": 17,
+        "stale": false,
+        "keptIds": [
+          "dbf27af041956067488e7543dafda415e404092ac0bc5c22f841a7857431b25a",
+          "c07ccadfdb14b6cd4e0a66507b20f02819c08e5efa719f153afc83b6d79f6582",
+          "87ab7c9672aaf8cafa6ec7b3b8abc429f868718d01e9ecf8f1a072218f1d7066",
+          "7f2c8e304e07d62fa9e9201e56a09f9ca23743b6dbbd1743e8219e21d8c69b1d",
+          "fa46e02b3eb1b06eb7807b385b9afb23bbf7a973d5cbf237a782cb162ace02b3",
+          "9536ff1c9722a20590b87d7f15b12d0ee2a86dc62439cd4234f2953115c4b7f4",
+          "8df968637044dd5f83d66011134cd776b469ad9a36d16e66edce96774f8606fe",
+          "b0121500bdc5356234ff01e441a1937570fa63693f47ca29af259b046090b39c",
+          "3d3bfe839e2c00749acc016a4d1be57e0ccebb5cd7b237c471aa6495ee06a631",
+          "27f8088a92651dff2b59065ae81bd92eb2f8114b43511653b1c759b452d88f55",
+          "0228940b940d4f45c9d5215e68ef63e25afc6ccec4911d4bfaef1eab706fdbe9",
+          "141f5078b5c43e7916d8b42ce315904c0f2285b45f3fc1713f9fc253c7dc7f63",
+          "c919e23d71282c9e234fe46005448c5ce469e1a832ba7fac59eccc0d83dc5b5a",
+          "366bec20b2ae43bd402fa17939a7716a2118ed22ebc11d4e1d58744fa0f19f59",
+          "608c414530ebc08de3e0e18c0d610574b03b20777099ae5849b410ef395378f9",
+          "083a8244cf9b590bd20ea213ac8d9e807fbbbcc998433a4946b2dadd42897d6f",
+          "e90fc126ccc4d82f6417cd51bc690974b8521b5f1d03af2d5ba2b34e2c3958f9",
+          "87f5fdc3177a27d784ab5699720b18a2d8a928116b1096d1fa16e27efb942fba",
+          "2f776c4f988197094c98cf163b6d8128f9ba65501cf2e98cf62c2693648e9d11",
+          "980636c7179a145f38fde20625a30bbc751ff9710785f6ac3e6755551d1ac97f"
+        ],
+        "keptChaos": [
+          1,
+          1,
+          1,
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          4
+        ],
+        "rejectedIds": []
+      }
+    },
+    {
+      "name": "archived check 111 (20 observations)",
+      "expected": {
+        "status": "ok",
+        "band": {
+          "low": 191.6,
+          "high": 383.2
+        },
+        "mode": {
+          "amount": 2,
+          "currency": "divine",
+          "count": 10,
+          "chaos": 383.2
+        },
+        "medianChaos": 383.2,
+        "priceFixing": false,
+        "outliersRemoved": 2,
+        "comparables": 18,
+        "freshCount": 18,
+        "stale": false,
+        "keptIds": [
+          "02ea7838dadee21bc5771c9317e8eb8e6f692111aa10a2acb5a46e64f5160070",
+          "d74750ac105d5a0b1e013fb08ddfe54a6fb0b68affbae0437335c16c0aeed824",
+          "a8cf9c34ff9cb2f864c0be90117ffd116d71bf728c564b28ce7079cb47d81654",
+          "2d0ede8560c527e19fb2701e70d6426fb3b427ab40c64a6f0ecadb176c59cacc",
+          "c4b75c48c64745234f5157c9c495350cee3e287e96aead9b3c0f72dda3b1f658",
+          "71771a61fb23e41557e2bea3641091a8df9c5addeb0d31d69bda03c070afbfca",
+          "8a490d5e753163fa050fb8f8720771a3ed24c12c86fbeb8b02cf106e2273c891",
+          "c86d0e55c3e5cda529b96ad591be641d8253ad3816e7858c5625a317e5fa42c5",
+          "ee8093e974192b057ad3ed63049d6e7cf6f60ce55a9034837e1cd20783ccd94c",
+          "f17139c7b572674335f6795a46a5e14fbf5e7e3880225e7aba11df7f3d38a8b3",
+          "f7f98ce96fc523e290c7595da6a29992849ffbb977c857280fb88d858c387c1e",
+          "0f006bcf5ad313dabcda364e23ea0178a9e4dc960adbfbfec9e2ddddc19840ba",
+          "85b37877f4e0edc0b6cf1f7839ba2dc53a65b606c16ce306abf771806812056f",
+          "d0cbb05d3b35c2e8e004c04744416fda22b6cbafda954af87575f732eb87b0f4",
+          "45d93e47f4011e046c127979931d10e50e742bb1d9620278e733aef07195875d",
+          "f4e686da0a0e5eb9db48a64624b5bead91a5f3d36f9c481306775b6fd3ee78f4",
+          "f7bb63b3c3285b2caa1a8b59dbbec8eb89515d08ae5aed466dacb3ca44c6e3ab",
+          "a5168f541a5ae483b6a77d8fe17765f2c96839a5bf1f96b3b538c7fd23a3337c"
+        ],
+        "keptChaos": [
+          130,
+          145,
+          150,
+          191.6,
+          191.6,
+          191.6,
+          191.6,
+          300,
+          383.2,
+          383.2,
+          383.2,
+          383.2,
+          383.2,
+          383.2,
+          383.2,
+          383.2,
+          383.2,
+          383.2
+        ],
+        "rejectedIds": [
+          "1399c8bbc422480de06908e1ac16cbe5fa6d0580efd1ea57dc667ade096b575d",
+          "43f44e2dac7ebf1029061fec70c8b26cdfebe8f2e8c2b731cf59250e82cf6779"
+        ]
+      }
+    },
+    {
+      "name": "archived check 123 (20 observations)",
+      "expected": {
+        "status": "ok",
+        "band": {
+          "low": 2,
+          "high": 5
+        },
+        "mode": {
+          "amount": 5,
+          "currency": "chaos",
+          "count": 6,
+          "chaos": 5
+        },
+        "medianChaos": 4.5,
+        "priceFixing": false,
+        "outliersRemoved": 0,
+        "comparables": 20,
+        "freshCount": 11,
+        "stale": false,
+        "keptIds": [
+          "a080c34fbaf76db4cbc12947dd3bf747a0a2e0d12c9a8b0278fc7ea323940698",
+          "fa01272420c1e2a18467de8f9283aab23d957be5f868f4ee8f7fa16128f14b86",
+          "6c31a0bd62a308aa7fbdfcb065681d55259845d3bf611b6313c79c93d7f8dfa6",
+          "b698f6f6c31f2f3937bfe7dbdf53f274a0390954f7b17542625bf42d08e5f7aa",
+          "8d3f2b5f665c1fef3e5d7100b3fcf6100624ee18150df6ae11a89687e9f0467c",
+          "095ddc572662f3271591e673afba408e791d185ae8654822426a2766805cde36",
+          "0cfff55518a1f44676299fb26561526f74c7b4b69c943cadf38b123070fc2939",
+          "7846905193db54e5c4bc66d249bf27d75120fc14c3884b3ee2d79b20810c7d73",
+          "7892a2e0f9bbc6d3886d2b43ef8c9ef01dca860fd58eca49db59f8b789d74d39",
+          "6fb18d44e22e328fcee27295b8daafa43d9937237426badf83b2110ae27d11ed",
+          "c510885bded47f2682069d880e8b6b402591651f9d67aed43342b834e7a17425",
+          "842a7ba92b1bee601e78ccbee576dbdb2500e39af93da3b646ed87ae4271d64b",
+          "d82e4aed17913b4dcc6aa749154ee06048edce3143a2008f1c667268cb7ca61b",
+          "4f81aa519388fc724404626274abfc5e5275de0d78b8d48c02ad3f97cc7d6f54",
+          "5068d55d358264f913500bc0943aaeae41b8fdd38c0fede17492e663004f4c44",
+          "caf775f354763de5513d713ac1391624cbb268ff7370bc21b130cca4c59938c6",
+          "5438ebb0aa27dc1de808b64a30e6559407006c03776729758949bcb92019279a",
+          "ff95b5882bcf0702995ea374b907b3544e9c3d716c6c264ddd77e2a430ff88a1",
+          "672455e397828cdcaa27ad4e612227c89c745ea7951cde805a4e42f890200b28",
+          "b5c73f0f4c18a86a182eca6b31a79a8ae5009d87178d6e92cdf25377a2865c6f"
+        ],
+        "keptChaos": [
+          1,
+          1,
+          1,
+          2,
+          2,
+          3,
+          3,
+          3,
+          4,
+          4,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          6,
+          6,
+          7,
+          8
+        ],
+        "rejectedIds": []
+      }
+    },
+    {
+      "name": "archived check 132 (20 observations)",
+      "expected": {
+        "status": "ok",
+        "band": {
+          "low": 1,
+          "high": 2
+        },
+        "mode": {
+          "amount": 1,
+          "currency": "chaos",
+          "count": 11,
+          "chaos": 1
+        },
+        "medianChaos": 1,
+        "priceFixing": false,
+        "outliersRemoved": 0,
+        "comparables": 20,
+        "freshCount": 18,
+        "stale": false,
+        "keptIds": [
+          "5b557c831d6d4fd143f79fe13ac2da42f11b0f67f06de5954be4b99ed1f1a075",
+          "0034ef38f078f0e356b893e972af89d81f608b18f9dbffcc61936a73174e1db6",
+          "3018fb8594cab331a545548fd9ea3f91474d4bacd66e00ab9ad74cbde357a114",
+          "435a693eda009e059986190d1aec4bbadd743fcbc1755e03c97c4bca6e221d1f",
+          "438d956ae804e837b677405c72f7194149a15d988ec54fd00edd49c91c89b447",
+          "6109cf1429837986f772e4358fd6d0da511b15997ded81fbf6b002e19bd6a68c",
+          "d5c8e37c822d6e803ac67edb431adb6a43d837df1f944ff1a7d9b68278c43271",
+          "a4175d26600e1c94a1b246044a3200bb904f5458e916d39e6ea49f7f1a1bd23a",
+          "95dab0c6f3ce5f052ebcbd0f365a554062b4282fbec66cbdd16988c5479b58b1",
+          "3114986def221660f838a772ed59d85315ebc8c4297762a38567719379b58cf1",
+          "fcee9fdd03deb727f77e4d2ccb770564d77ee8086be97d43178ce7744be38f5e",
+          "31b6384aa177d008dbd6a1eae74e347800d49ae4a341f543575ad063a91ffb5a",
+          "ea2f6999d2e4dc56843b7fa867eea19f6054352ad1066166f7a4b4ba7516c8fb",
+          "0781c8d5997601db050d884c89f1e9f8993880fadc2f08cde30e095610c715a8",
+          "b8ebee1a24e4257a72d9f03b2499d5038e6bd76886655ff68a28140ade7959e6",
+          "653b4b0864fd17b7334325a286b6351cd5e75e5b52664080045232370ed92e91",
+          "1d88e82595cc223c0124b9d471c1f04c4d77e7e4430b0809a1c5344cdfc379a9",
+          "9625238663427242d36955b2538f17e15527377c9361198602470886c6159a6c",
+          "bf5498133e92fcb92689c4bb37176a633076df3c7577a823e27cd83c5c56f416",
+          "bd0e94882c72552a7616406a9a7c928ad6d298a73ef7d6eca0d880ec8d229ac0"
+        ],
+        "keptChaos": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "rejectedIds": []
+      }
+    },
+    {
+      "name": "archived check 139 (20 observations)",
+      "expected": {
+        "status": "ok",
+        "band": {
+          "low": 2,
+          "high": 3.4000000000000004
+        },
+        "mode": {
+          "amount": 5,
+          "currency": "chaos",
+          "count": 7,
+          "chaos": 5
+        },
+        "medianChaos": 3,
+        "priceFixing": false,
+        "outliersRemoved": 0,
+        "comparables": 20,
+        "freshCount": 17,
+        "stale": false,
+        "keptIds": [
+          "3789880438163ec44e0af2b34f1a9833cf282a22f6fee3efb9fd1dbee986354f",
+          "491ea269c8886b84f132dfa4e29f410015bfcb1edeba802c2a46d508c0da0f71",
+          "b4a869351bd5fc15fbccce28d5af001b45b8e1d0f737fb028ade2265b966999a",
+          "e1e164127eca16ee3637873cdecdb48440921ea2a298bfe66c7aa1eb324e2fcc",
+          "21d17c43ba6fd165ad965f0b7b08d9dbd898c5c1ee80ed879e2abf4663b35955",
+          "fb9a0d478da391b35b79b1a55bac7428376a93ed92a9262b6ddc3cb3575a6f82",
+          "a585c1423ece6d5805ad1dacfe53681de8328f5e829ccec6657b9ce06a2acb1f",
+          "16eb4fa04a73026abe65660d22dba021ac6cf0f5a90a9f9520bcb95f22a5b3cd",
+          "3b0a0c805f25988609dd7fe21fdab961770baa99818ea1fdfc6e30f20932b81d",
+          "f904200f651f81c6ee155db8ac4d165f57fdb4e32df405ec6590ca6c603b4e34",
+          "7d15f4b87cdd3385f83f7fbf79d3dfb6928c839a109a6eb4dbe5eec749883053",
+          "cd7a1dca0c690c244e719d5d0ca1011243cd6ffe140c6a22bf693dab5752e510",
+          "ea00263ecd4bb8e7c53f966a5bc3cabd55d4c3c7f764f7766e907cdcf2d26f1b",
+          "b75291fa13abe0f5bc52c6a66a754a0ea40e9f170e26ebeca554dddc39fde0ca",
+          "2ebbb78d449b5d4834e6537b908ff514b7ab81fb4d4197a900144dd9b0a0b2c2",
+          "4dabf95c82b1fa21d31c5ff224d61f9625b83346614fc5637bc27a952b10afc4",
+          "a78de1bf312c7f0427a1312ed52314fdf15a1bdc27f8a6f1e27b995813b1722d",
+          "040a2287a25928bceef7ca03af2ff29ef28ce9e42a03b68e0ba26e816d75c385",
+          "6079a98234a7956fcadc0eab3807d1535b3a488fab97d87864575edb3ea6ad25",
+          "c519fe451956e2f51e2cd407686ee14e71a2f30f17df4cb32175b831d70ca68f"
+        ],
+        "keptChaos": [
+          1,
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          3,
+          3,
+          3,
+          3,
+          4,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5
+        ],
+        "rejectedIds": []
+      }
+    },
+    {
+      "name": "archived check 147 (20 observations)",
+      "expected": {
+        "status": "ok",
+        "band": {
+          "low": 1,
+          "high": 1
+        },
+        "mode": {
+          "amount": 1,
+          "currency": "chaos",
+          "count": 20,
+          "chaos": 1
+        },
+        "medianChaos": 1,
+        "priceFixing": false,
+        "outliersRemoved": 0,
+        "comparables": 20,
+        "freshCount": 12,
+        "stale": false,
+        "keptIds": [
+          "c3c0b0d745df4ed5218de7a7a988a159b38c9bb26c0b7019ea73424f5c92a473",
+          "58888ae38b1e1f20dd8016d4f29ce808d64829d6a03c695fe5ac41fb76b1540c",
+          "cf775d851c3dc434e5a96e524f7c7f364b6ff27c82ed062794e526f838c8df7a",
+          "c537a60c250dd6f6009cabce2455f16d7b292deb50fdb1413ffa4982856d58b0",
+          "030fc24b861609fdebbbda1dfc8e40a591a4d3b3ef591a63e7358d06974c024f",
+          "2cf256edcd4d2e052ffe95ce106eb2c3efca919015a279e09d70b9614c4ab3f6",
+          "282da767657016300a95a972ed1ec14788038d7cbf180d84b1fcc5cc6c754764",
+          "76358c9d2cbcb23a9554f9568587bf96ad7223f2f8d59676ddaedeea57030d9f",
+          "490896899a9958a6c559f78c600400035df566e364f1fb93d8b378910d641f7e",
+          "23a379acc11e72b6ad355c7780eef74bdb9b81113c92b513e7691bdd43bdc4f6",
+          "cd20a2e07add7fcc60c32ac755874b441897b63917c8bf879846d57220bcd656",
+          "461fc3eba8e059d74f64293ba9badc31efbd74d269e5639a653fdd5c27bf4790",
+          "21665a9e38f1732807606335d26fc5a8ca56f77e5de192a762bae0138ae36b7f",
+          "9c13cb196e8ca71d4e0ccc6e77c17ddf677f8f8541561b9c9cc0b273ff61d7a5",
+          "3e73c125db644a0e12f3acc7d50262a55c5b062fd1e4b96e0fe1d06eaf45a0f5",
+          "46360352a93d24935b6c6f3a45ed898e7c20445759ec5468446afac6ff80bdbd",
+          "8351d335240bb996b90887221524824608a02c6f9b80a9e293f2a0a339eac86b",
+          "cc54e5d109ae3e3e5d4db79fb1ceb9b0859d952faa0fcc310b7df637d21498c6",
+          "09e9a531924186e6a5af1257cebc73d3b5cedbea0717b22aef42225a08e83121",
+          "f5e4ec673aeb6cf388226cec6f98a6f8d07d48703ffc4603a03b7e9bf881d976"
+        ],
+        "keptChaos": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "rejectedIds": []
+      }
+    },
+    {
+      "name": "archived check 156 (20 observations)",
+      "expected": {
+        "status": "ok",
+        "band": {
+          "low": 9,
+          "high": 10
+        },
+        "mode": {
+          "amount": 10,
+          "currency": "chaos",
+          "count": 11,
+          "chaos": 10
+        },
+        "medianChaos": 10,
+        "priceFixing": false,
+        "outliersRemoved": 0,
+        "comparables": 20,
+        "freshCount": 19,
+        "stale": false,
+        "keptIds": [
+          "e8121a9aa13aa1527f2ec9611567bd5486b5c4db53edf1d0f0e9a8a073754bb3",
+          "ea1a533883d5d0dce45cc50dc8a93aaa3ff0b624c7559e3e861d1bd9beddd4f6",
+          "2e21a4dd3599b26268d4b7ffea27155e9d3fa5467e677d85bb9e83a20aec7b3f",
+          "bb37be1a202b8bde1f0106c9524a3e4cac45bde19cecc536906dff15b375b568",
+          "11f5a4c4365bd3abae1de459233ec1ce16bbf917ce641e5220d5447dacf428e1",
+          "740b8da0335c004617e72af1e725097a70b559704f7eaa37375d91d00e658096",
+          "a3df68ec0729d5b075a3fcdc6facf40ba2ff41f01a2ee9ae7e098685ca8b5bab",
+          "93aa42019c47a40f9c125854c464a961965c435faaf172e88fee270ad0dc61b8",
+          "51fac088dcd216d2661ce6b63df1c94c833b98a9841c01abd5970c00cb26b0a5",
+          "40e1e1350325dc5a3119bb2fd72de4bb94bf62e16fb6a7e40eee97c23ff69dfb",
+          "c14596e90b84f83a8b0b73304710dd237592d5fabe1d2154056aeadf6f4dc975",
+          "98dcc39d6f0a172bc5ba3fe07584090259a7d34495b2129dbc6ebe31e2c2b720",
+          "33dcad377ecb4a472c9e62a41b8bdf494ea42aef2d126fd3bb0b555f1a4aec8e",
+          "842ffbdf452e2465f12b068c01c7441490e248d688a52eb4ee6e7c50747c1b6b",
+          "f9fbc38695a1870a4cd394d54bbc7d77c0aea38c6a9630a743b417e37ba8caea",
+          "3c0ee3ae5b803d92a5c63721f26cc9d05779cca3781cd1bb3bc28b142b425ab0",
+          "33faa7f3ef42bb794fc57edf918e7464bd6e39ea3298e3ac6c5bde3f2baca8f9",
+          "aee2f5f48275912e4ff2e6fd50bd21254350029758dd7130ea3859643514f567",
+          "d7e60463ade8df5d92a00ff6f11815490ba923298139e86b020cbd63523d479a",
+          "fe6903b67aa0ba858a474f378f8a89cb971428ce20bf0e09b6497766f02ee56a"
+        ],
+        "keptChaos": [
+          7,
+          8,
+          9,
+          9,
+          9,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          11,
+          12,
+          12,
+          14
+        ],
+        "rejectedIds": []
+      }
+    },
+    {
+      "name": "archived check 163 (20 observations)",
+      "expected": {
+        "status": "ok",
+        "band": {
+          "low": 6.000000000000001,
+          "high": 18
+        },
+        "mode": {
+          "amount": 10,
+          "currency": "chaos",
+          "count": 3,
+          "chaos": 10
+        },
+        "medianChaos": 12.5,
+        "priceFixing": false,
+        "outliersRemoved": 8,
+        "comparables": 12,
+        "freshCount": 7,
+        "stale": false,
+        "keptIds": [
+          "d0d2ce547e1059cc3dd452c516cc2121664c50756f75ac660faaefec222f6634",
+          "b09f9e515c8588013855299dea055bdb1d89e522572773c079f0cda305f03b25",
+          "88c68a650c7d05112dddfa29fe9a865f940066867f7e57ecefdfd01b5889675d",
+          "2f0529db591cb780d6f24c1aecdaf6ed21d069cf609026f145d99cd1c2b23fa7",
+          "58635c39f2212fb41129af43e7a9ec28396f1383bd9f9d54654763c0454a7dba",
+          "1b18f7c13f63488d8baba36c644978be52faa10a31d3083d4f5dbc8758da0dee",
+          "e7c929af5fbdf74ab3f9fe4a758664ea406247e74c50584a4536132a7e8137cb",
+          "518fd74cb489d95f796756df825501c5794dfaeeeb14e69cc8d03d41e681c70d",
+          "7148fa46f2ffd01aecafd1826ceb9e6d123bccda7d546462813a84e36444968f",
+          "b934111a6ca2121acd2f7c05eab7e2e9dc70adcadaf4eee3f0b580abe7e008bc",
+          "1dee72601d227668cf75258aed95801499bb3b58b042a8bdb0c8d9eeadec0c67",
+          "18d70b35856b8d764672cefbe519021928ddd69ac4d7a819b03648c7daeb7a98"
+        ],
+        "keptChaos": [
+          3,
+          5,
+          5,
+          10,
+          10,
+          10,
+          15,
+          20,
+          20,
+          22,
+          24,
+          70
+        ],
+        "rejectedIds": [
+          "a6f3977266dae14ff408b5f5adbe3407fc4751a01a129e5bee450ca0aacee4fe",
+          "cd2c41ba6cb5c7928f683aa99e95fc2129a7c9caa2d38e26523c151893e1a2ee",
+          "ba39fad030b4109131523063342ce9a876626dbc27bf505ea0978fa6ed968f85",
+          "60e2d2aadf6a229b801dbde1a9844ff4b275f7acd5ca59029f07dd0839d14cf4",
+          "484a92f68ad58d51758737692a949b1248e5579fed9030cc8546858ad07386bb",
+          "c6c2ea795020fb03536e50b3661a05fc47da16d9354c53eff7e882bda5158c95",
+          "943d84ee8db5592af703938b1e3a12c38b612650a10bd0703e5615e74559c271",
+          "667900d4b00fe5d0dccf1148fbe3428ed784711c7984ed218dad33ba13ef223d"
+        ]
+      }
+    },
+    {
+      "name": "archived check 173 (20 observations)",
+      "expected": {
+        "status": "ok",
+        "band": {
+          "low": 1,
+          "high": 1
+        },
+        "mode": {
+          "amount": 1,
+          "currency": "chaos",
+          "count": 14,
+          "chaos": 1
+        },
+        "medianChaos": 1,
+        "priceFixing": false,
+        "outliersRemoved": 0,
+        "comparables": 20,
+        "freshCount": 15,
+        "stale": false,
+        "keptIds": [
+          "c0a8305623e883f54ae603e295991fbaf3a400f7509dbfcf233b188f95da0054",
+          "46dad383c52cf9243b608e8483f6abdf2533717f4bf72f1e4a133e935aa25907",
+          "ba713dd173ce8a04271929f2dd28562e4c9b516c1435fe112b01cde4d4a43865",
+          "bee93711fcd09f6237657527da7942dd3a1abbf41a08f92be8c5b7279058a5a2",
+          "9dfa6dd9237b315299f60a94b71d86995d9890e69aec6ebba7574937aeb2bb8c",
+          "7868cf11651ac5887befedd42ee5925f65e581d3ed789f8e3c96b71aa721c2cc",
+          "fc8b0ec87c2fad6d5bbe83a4983f11fe412e5e59ce8a6b9bf876a7dfd2a6b33b",
+          "32741479c18db1faa305cc39f17b4fe49255af41e4a9dc006449c2dbefb6bcae",
+          "dc6c71bce4446f2e3a09c56bec3aa37d49e0b355fe93263c928b69da6c0bbf0b",
+          "8690bb28a4c4eb8597ca5ec16414e6cf6454c30dd50dd26ce891caeee41ff39a",
+          "926ecf95837b8865b7397da959418bbd40251d6e3f1e8c00550bde4f1f58453a",
+          "af770a7d8d95f931f7fba917760e86383281b56e2afb799409a9f2a1dd8b189a",
+          "607febce58247df9a17affdf1b72688639a50b4601d28fdc717ade3993e13950",
+          "86cfcb4d66e43fc580ca9339866d11c79d187cdafd6c4286758827efe1df5597",
+          "a2417a27f4697ca4f74cceeffe27317492688c036e7eb9d71ec41732a588dcac",
+          "af34aab4a96ed578862d8e2dd57c766b14915b879567d0430bc7084abfc55a47",
+          "174ae866105e943066445b618ed554ce265f2d115bf29f6c138254c7d7de0515",
+          "81950d313ddc32d682feb091911579766a4c8b88f459d6993d8bdca6ab8df0ae",
+          "05b58e09d589a8a9d6cc1347184f001c698a070fc4f65a0725a5c0b72104cd30",
+          "2c8bf5f048307e25434682a3c9f4e9d22a87ee44e41b3b27abfab376934380df"
+        ],
+        "keptChaos": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2.21
+        ],
+        "rejectedIds": []
+      }
+    },
+    {
+      "name": "archived check 180 (20 observations)",
+      "expected": {
+        "status": "ok",
+        "band": {
+          "low": 5,
+          "high": 15
+        },
+        "mode": {
+          "amount": 15,
+          "currency": "chaos",
+          "count": 4,
+          "chaos": 15
+        },
+        "medianChaos": 13.5,
+        "priceFixing": false,
+        "outliersRemoved": 0,
+        "comparables": 20,
+        "freshCount": 18,
+        "stale": false,
+        "keptIds": [
+          "e5d02764a9d1746733978b0fdc402fae4e32791e6fa5460edd0da9b64353ca6e",
+          "787034d91dad0fd0c3e3ae5a7b286795d7358ab0cc65c190ed28cb5dbfb7229c",
+          "d3515544040c21194113da004dd715822e5aa89a7c489b97f56b96e9a8d76f83",
+          "9b19d0125ae6ecacbd2673caffe5ae2d6605bf189fb1368d3bbcc0e9ab361fc4",
+          "e1bccf1ad6546997d9eb1a52aee6a22d75ead7ed85c146fdd82a6aa0917be811",
+          "d96383330925fa3e1db492737a24abbae6d6e5f01c837b9b99ac65fd546bfa18",
+          "f87136ea856f4c20611e3fe9d94caf3076d1358c70623be063405173917d806d",
+          "366691bdcf99663c31b4101c85c94589d2878f3df0edc6f033e4d96a43752a0d",
+          "4903f72302fd76a70795435fd2d7211708b83bf18d05a43fe7ceb58e9fe68cc2",
+          "97ad323763ffca5b9f1614ea0106b5b61aefb24748871cac65efe623638b5952",
+          "810120f4202174f95f1015b4fd0591d16efcfd64b93bc144d6d1cf8b96abd83a",
+          "ce63bdb1f72b65ad53cd73b739485752adbaa0829fadf1b005b3a866c18d1294",
+          "e8291fe18bf9117d2e47646b8c0a2133758152750dd655ee6dcf702c292c6133",
+          "923f3ad814dedcec616c401fa72f14c0eae0000387aa6a83b47429c18d5757f2",
+          "dc4dda0975f50ac27534aed9791c8566b50d1bf7fcd92bec224bffe525036354",
+          "33f103d3023c5df1773d694e0705ee0dd78c6102fd41adef93698f6e1f9a9757",
+          "db0efb59b0d81f5c13aa6124efeb58fd4d9b76e8149bbd26d8f573eb65fb4809",
+          "e80bcc9fa920ab4482daf30e079cccca082a241e5fd8df979b1194f2247c5499",
+          "36eadcee3fd5a723cf2afce8496f36e9802be1d80fc54206b0dde145705dbe96",
+          "a9c93b8a73fbe1fce6562bdc29141c790ebcdabfcbbc43aa9de999b0f53ae159"
+        ],
+        "keptChaos": [
+          1,
+          2,
+          3,
+          5,
+          5,
+          5,
+          10,
+          10,
+          10,
+          12,
+          15,
+          15,
+          15,
+          15,
+          19,
+          20,
+          20,
+          25,
+          30,
+          30
+        ],
+        "rejectedIds": []
+      }
+    },
+    {
+      "name": "archived check 187 (20 observations)",
+      "expected": {
+        "status": "ok",
+        "band": {
+          "low": 1,
+          "high": 3
+        },
+        "mode": {
+          "amount": 1,
+          "currency": "chaos",
+          "count": 7,
+          "chaos": 1
+        },
+        "medianChaos": 2,
+        "priceFixing": false,
+        "outliersRemoved": 0,
+        "comparables": 20,
+        "freshCount": 3,
+        "stale": false,
+        "keptIds": [
+          "10a5802666f2607bdb66f9a3a8e047982edda39992f761c4a7c2130a308a86db",
+          "11152b64a1103b427239ad97d2c1d17029b13e24b01e33833a99f8e026bae840",
+          "ce4b15b146a2c73836bcd1bc37142ec0ed8e5bb08e7f10482fe4376804625854",
+          "7301104bbcce41cb3d18fc8a542d7b44353a736a041ace17a58d5828490aa48d",
+          "64d5e242f841226cd535707239ca1a869cbe4f5f14121b8f7452a3abd4b705f9",
+          "1d4cd08c433c770caee4618e0b07e32dc96186025719f7f89c3c0a762aa315a5",
+          "4edb29c2578088b626d697effedb675c803f2e396bb518269c678271993b2439",
+          "ddb5d545f0d0e17a80351fb49da5a5629dee8a8e907f7cf14be8ff559fc89434",
+          "4b2544a527eb8939dbbc827323f6997b0f5c9acca7e6b0284c79f41d2743a0da",
+          "35483673ada294427b86dfa53081a1292eb4c753d094039e0c36c6e598aabfa7",
+          "ab77d25cf94d70d7241d50e168436ec3d8bd50f58f63e9ead1832cbda8b080f9",
+          "c3f250fe62b845715a108e00411d0fcfe0a89f7081303924e9201b2814c435e7",
+          "dc292a53576a7eb27faeba44346e56f6181a2dfda940331cdb161f3069422293",
+          "786a6701a11adfb3ca6f9140f95f3233eddb40712ac884b642f502ed6b1a2a9c",
+          "862d015606552b31832c7b06869d15f8ac52d520ca2f332d59f6f51e7ef5be08",
+          "1f5297b3773399d94dbec72f95889d19e78b666a0987fdd0ffd67fb389888bce",
+          "6cbd8e85e9ce937d2e6a06682601000edeed4586184b62ddff884fa87793d251",
+          "01bab982c708d1f4a6da3589b9f0677cc3240f81b15517edf5a2aa9b42c542d4",
+          "74873940916cf0d038f722a7e5a21d5e263bef2294e08592ccb6c71ad7addc91",
+          "3c7dc5137b97b713410d3bf5a5441b7510cafd140d26e18193bed057727be0b6"
+        ],
+        "keptChaos": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          2,
+          2,
+          2,
+          3,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          5
+        ],
+        "rejectedIds": []
+      }
+    },
+    {
+      "name": "archived check 196 (20 observations)",
+      "expected": {
+        "status": "ok",
+        "band": {
+          "low": 12.000000000000002,
+          "high": 20
+        },
+        "mode": {
+          "amount": 10,
+          "currency": "chaos",
+          "count": 3,
+          "chaos": 10
+        },
+        "medianChaos": 18.5,
+        "priceFixing": false,
+        "outliersRemoved": 2,
+        "comparables": 18,
+        "freshCount": 17,
+        "stale": false,
+        "keptIds": [
+          "1dbb48338d4dbafdb00cad38a47fe443bfd3ec52309fc918ee5ecafbe5cd08e5",
+          "bc97703269ab215c81a07ac6d671f69f78ff5875af6a21c0384dd9bbb19624d2",
+          "7cce826609aaef7069d03f436a9c1ed7e7de7fb9d3598cb42afb0bc2b4746fd9",
+          "373bbdc0b4c2d0ee7b0794bbc0a8144f3884617b5a3d5c536ef6431b677b6b5e",
+          "a05e35457d00cb31f0d2ecb364e0983490fed80443baab84c415c51dd8206e6d",
+          "c5ae2503557e7756d5ec11e9f5371abc867453c55242f286f7b84e3c332ae177",
+          "b9f085a27c48b4904eafc222dfe139cfb2416c1e4c0ad788f12cd1c46cd8f576",
+          "bd38aab92c7c3f31f5e652535facbd36dfe902aba705a36a8ee79d12bd50d6f7",
+          "fe52c7ac405295a4a9de3588000665e8e51a82ee7fb479f38e1a78f105d98033",
+          "db7f4e29ec8feaf7539de6f637b9acae2df03f56e18dd53ab3280ed5729252f8",
+          "234012e54919dfc615c635de4765e3ebd8f31261bcd3f2ab30f9d9f9bf89e52d",
+          "8f290e62c89e091c2f7e4d7936e28bf30b29505fdd45e0fa3e3e1190c08ca9f9",
+          "a03ef9205a4b7ddfb8dee8da831bc3e0639442e2d7f381e629d904fe672b52fa",
+          "cd53962ca377c9a3d8b8d81c31088478e1c4e2d65959acb6fb319416de7ae045",
+          "660677bf3cd678d90a0cd29b2bf6834ecadac6be4ebafb18297ba98b06f55c29",
+          "4d21a02a9736ca614a6048efcd0ebf1a701a1e1b6a58fd08785d0758899a374e",
+          "a73f3ccf47ac53689b3a782ebefa6c39e5f92a00ac50609c65eae58b6f7d025f",
+          "548889eb4681b255fef90248b228ed1987cf29abbf87786df8d3d9fd04a34a4a"
+        ],
+        "keptChaos": [
+          5,
+          10,
+          10,
+          10,
+          15,
+          15,
+          15,
+          17,
+          18,
+          19,
+          20,
+          20,
+          20,
+          25,
+          25,
+          30,
+          30,
+          34
+        ],
+        "rejectedIds": [
+          "80843512f2e39163537db94707ae9cd4fa8dd7d7e555cf700e11597684bc625e",
+          "8d6c0d2243fd5bf89f92388f41c622a8bfe02945d60d42a556d967dfebbdcca8"
+        ]
+      }
+    },
+    {
+      "name": "archived check 217 (20 observations)",
+      "expected": {
+        "status": "ok",
+        "band": {
+          "low": 19,
+          "high": 77
+        },
+        "mode": {
+          "amount": 1,
+          "currency": "divine",
+          "count": 5,
+          "chaos": 191.6
+        },
+        "medianChaos": 72.5,
+        "priceFixing": true,
+        "outliersRemoved": 0,
+        "comparables": 20,
+        "freshCount": 16,
+        "stale": false,
+        "keptIds": [
+          "3c1fc23c5e1fbbb80ec405d2119d88bcce8bf4334ec25edb8d538e85a817b0a7",
+          "73716971b4d96d25fb679b6e160b12dd4578d323e2909055fb54ad4c4df4fa14",
+          "2758f2bfb0d4dcf837a4382499d30fa17a84f1819aaf484fbd88015341465649",
+          "bda7560cbe20a779eda68cbf9a78933498a4290d41012dfe99f51cd1df7abced",
+          "e8f4e93e52255808a66f703089b9add43c297fbaac9eb3a2a4ff5fa3b6c59939",
+          "6321c85bb30c3b20dcb05d6d5a8641e06069db258f3aeb32628787409a33d374",
+          "cc6edc214300e58fa225eceed35927bcb8292e97643a22a3e82866af8378f60e",
+          "e504d4d235aad1c715397461d652e298ac2dfeb17b7cd0786d4959d8f029da68",
+          "23a0b125c32919460bb3eff54da970c75c5ed7da4b74573c5e0767ea99618992",
+          "d9f86df52a6ad08bec7b8bc3b9c2fb23e058f5652d082fe9555c231b93c2720d",
+          "45028f4820cd53189e9a4853df67512415f37c0ed22f993f5bf54a6a9f16ed66",
+          "315396e45994e723917554ba150b3c41b868c99ad2e6deb5d56d6c3377ad45ba",
+          "7fd6427701984fc11deac65d62def8190ca6870aa5ed7681b9cd23910c8bea47",
+          "7363cd887c0e989f1cf5b3b2df2b56a22747b0ecb161faedb3be70608dd7fefd",
+          "2b1db1a5916ea268fef6eec18abeaef930ac4748a0f0a60ff70f426948e389fe",
+          "2c3fe51d047984b3641d5e1e1da1a39a3b955137d6103fe829b6a9269172c979",
+          "3f7caa880f877df486f9fc98a84fc271d99d682fc5635869948b2a97a4f58d52",
+          "7cea7e0ef36a007012d55d49bfa1d282a1e145aeda55e6e936b1c3dc0a22782a",
+          "df6c3954a89a7a3e6c59aba7a0cebe70c3d057126ef98038d35a286855a21d36",
+          "44c15f412aba412b88a9e13ae5d5b64f6b9dd7690bfff409eec1170075e58e2c"
+        ],
+        "keptChaos": [
+          2,
+          10,
+          10,
+          15,
+          20,
+          20,
+          20,
+          40,
+          50,
+          70,
+          75,
+          75,
+          80,
+          100,
+          100,
+          191.6,
+          191.6,
+          191.6,
+          191.6,
+          191.6
+        ],
+        "rejectedIds": []
+      }
+    },
+    {
+      "name": "archived check 224 (20 observations)",
+      "expected": {
+        "status": "ok",
+        "band": {
+          "low": 9.8,
+          "high": 10
+        },
+        "mode": {
+          "amount": 10,
+          "currency": "chaos",
+          "count": 11,
+          "chaos": 10
+        },
+        "medianChaos": 10,
+        "priceFixing": false,
+        "outliersRemoved": 0,
+        "comparables": 20,
+        "freshCount": 17,
+        "stale": false,
+        "keptIds": [
+          "08bb550946a9bcf3acca760cdd41a1d16257b912ef63111922319788139bbf43",
+          "3020d768018e0a9be820579fa59ce37c1fbd5c0349d8fa06cc445391ef16448d",
+          "f57f51248c5b82343f7717ac631d3ac0416ae8956ee8d1900f80927c2ba67a60",
+          "60da76742d0a0ecd396d0aff13a1e2d01c6716976a96e7e4a0319d6b568c65fb",
+          "e9e9b46f80afb60e4b9cfa8cf4e18abcf4f4eb52f42025f64459727c98cf9f69",
+          "be57e18a4c8d1b6c0e5d4beb7e5c703c5496d50be429b0bb98a4c95786e54d52",
+          "d09d11f439753d8a678a2b901fe7823dd4017e010ae49ae4810c55448820c61e",
+          "6b89cf9f5287d7ecd7198a3cfeabc84d7197118cb6952480a9a495a9029e96a7",
+          "2508e534ffc2afb8c55b4b3d17341900d7932f0e1a9b81f528bb9a5992e4bf96",
+          "b03445fe6f2fc2a90127838428631c5d6c2d6c2db8de124542f8be7c6234b90e",
+          "0d0729fe6f2f04823c8e7381120bdce0548ccac97756444eb6d0a2a699b2313f",
+          "d8ffe4fda3469bd506aad323b247703cfb5267d053bf3efa7072d7a58393bb66",
+          "4e30924f8f6906a04a58fe35655c7e0343d88f7560ba847d158ae9039db8f816",
+          "925fcd846fbf88654d3a250f7b44dcdb808cef468146384bede3cd21a0c00707",
+          "626afdefc6a866aff677200f251f0b8835d8fbb551343cee8b53ae643336e43d",
+          "0bb680b0015a9d342fe188497060591c6446cc51228c5aaa6c95e5665e62760d",
+          "8b83b6927081d2f5e6674f8f9d7b78428fac497564e06cfa4939e4405de56451",
+          "8942bb3b30455c177ea9b680942fe461795bb4384e235cf20144227bcfb22aab",
+          "9be5633c883bcb5ca65b6a19bca59902ab8971c42cab3fbeb4de717fad9b416d",
+          "ab0938cc709a9e568ae5d597a41cc236f639b7637e710cf23633b9038e5b2e78"
+        ],
+        "keptChaos": [
+          3,
+          5,
+          5,
+          9,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          12,
+          15,
+          15,
+          15,
+          15
+        ],
+        "rejectedIds": []
+      }
+    },
+    {
+      "name": "archived check 233 (20 observations)",
+      "expected": {
+        "status": "ok",
+        "band": {
+          "low": 3,
+          "high": 5
+        },
+        "mode": {
+          "amount": 5,
+          "currency": "chaos",
+          "count": 9,
+          "chaos": 5
+        },
+        "medianChaos": 5,
+        "priceFixing": false,
+        "outliersRemoved": 0,
+        "comparables": 20,
+        "freshCount": 16,
+        "stale": false,
+        "keptIds": [
+          "1a4b3ccf55c6f00e90896e78a9b45c131094cebc4f8af2882c308e8a82609c52",
+          "414f034385b93d9822b169627e6d4f97c5b4a3c706c213acfc9ed4f1c8e5a5e3",
+          "1ad0ca7aa89065ed41b84d30a4f4e61121669fb12ef7138c5cf7e17db7be5b97",
+          "649bdc4494250520bc019a66e08b60cd3fe620406d573ceb526b75f3ffabe4fb",
+          "2eabf168e9cb2f905617c25747b216032f1fab93b81b85eff99202177dbd7d76",
+          "de0db75fc5bc7f47795e21e1bfda609afcaa7221eab3514d93aa92fe6058f9e2",
+          "93fc4f9212c3b1b627365db9aeb27c55c44084fcd15e483cbf268abc013670c4",
+          "36f8f31e8f6924df7b1bbd766fd7edaffd4de8c009b0d0049fa04af8113bf43c",
+          "29c234b5e6fd65ff19764099903dc9a9bc47a0ad557e8a035179253acd91a820",
+          "ffe47f238b083edfd1f953bd4faadcd20b87bf79699432474eb1559ac77fdd44",
+          "2e4dbcf5608ddec7dd5d316b2e61d5bdd45c1f5290ae20cbe4a6e9990cf13c37",
+          "550c5d2c0ae77918e348eae2cd5091fb2a7b9ab3a8bd71b7bdc2bd4f9f622103",
+          "2d310dca7d652013687da2a858430c0066d2ddcc3e5c3db643a0e7d02cb51b3f",
+          "c7e12ab2faca1dbc78831599718f8e2c6c64a216e8c4d7b0a2a8920337ffdf9d",
+          "e1ba3b3eece04e56143eb9394efed14cd8a69e07733e039ffe36e5250808fead",
+          "a80d90a304d1589a6c58ba0be3abe87ac769dc91363c68e01a97c24c9cf1275b",
+          "5737f31bab6c6276601f9228ed72c5459d5a36aac640e6100e7abe72c03f111d",
+          "c6a8d99704ae3d9a95164169931974a7c4b3b12335b8855340fe12e08376c60a",
+          "24ae66b541669a7a5fe9178b3cbd366239ae9eb240bba49177fa2b7d7107d122",
+          "5e3983ceb0a7ea63b44a8435633246a97f137cd529478b15e207f6e5172cd5a9"
+        ],
+        "keptChaos": [
+          1,
+          2,
+          3,
+          3,
+          3,
+          4,
+          4,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          7,
+          10,
+          10,
+          10
+        ],
+        "rejectedIds": []
+      }
+    },
+    {
+      "name": "archived check 241 (20 observations)",
+      "expected": {
+        "status": "ok",
+        "band": {
+          "low": 80,
+          "high": 88.8
+        },
+        "mode": {
+          "amount": 80,
+          "currency": "chaos",
+          "count": 7,
+          "chaos": 80
+        },
+        "medianChaos": 84,
+        "priceFixing": false,
+        "outliersRemoved": 0,
+        "comparables": 20,
+        "freshCount": 20,
+        "stale": false,
+        "keptIds": [
+          "2efa4d6fe0567a012f70b3708a992bc304ad8d215646aa2de87310a5f9af4681",
+          "9ac09b04a92067c0c719eb0747ffa699777dd7317a1dfc2647c7ff3e182e30e5",
+          "433d5a1fb0014736fc6fce06c971f2246673d776ba5e97a1d57b2c46aa4c4483",
+          "fecfefd2b72d233d83a8a8d328569cdada6963ece0c5306dac3ea0ee15b3e006",
+          "70e4c60e67b5063ed4fcd12fa45b65d79de55d51baf1244e6896fa6faf214bf9",
+          "61a6531ad1c2a9ed06fce05a48e7a0555ddee5515ccfb28fd1ec66b96d6fdd87",
+          "f8b11fddcd8dc5188075bf6f985aee80a1f464b7b2635c4203bf065dcebf9b62",
+          "ce431205ae6790b2bfeabfa4f04b1238b66e175039c26c1376a92f8a7c7b6f83",
+          "7634c7b1f8ca1ab1a79196b9ef0adfeb9d1f9ef7998d278b1c8cf03437b06fa4",
+          "5eba9b09040bdef6c31528a45274619c1402657eb9cd245dd195aadad6fa0570",
+          "4fa55285e53bf079ace30ada4f092a115e301b6a1fdd80a004e4e5c2e67ea4da",
+          "d02bb446ea63daf28675a14c97c1efaf59a236e03359f6fe7100e01cd476cbe2",
+          "142d735a996a18732b38080467257e8404d9586c47ac4dfa549c277c0969d513",
+          "2a36fd5ff6c9f3c119e7d4ac6b34eb3cad4cfd2d82884ddc328a8a983844228a",
+          "6bf9527a789e7c4f02029035a306e26267bfa8db31dce2e678bd102895e32d22",
+          "167dd69cdeeedae567f1cdb11fe28fda6d307618a0e89c39229727fd64b523c2",
+          "ab9a4104297b198f19c0a4a5f1359b9cc93ed8175a83ff51f1bcc1817ede92c3",
+          "d8760baa08216cef3e45e0fd0ca1557734aa3017d14f3878078c8099b4ccfafd",
+          "cdf8f29f4b8e845c65e3f097dcc73ece0cc59d9dcb92d53b7981fa46ee01bb56",
+          "1445d3a956a9371a98047c46c1cb09e4273154c49ec48e28ce48700dd3228289"
+        ],
+        "keptChaos": [
+          70,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          81,
+          83,
+          85,
+          88,
+          90,
+          90,
+          90,
+          90,
+          90,
+          92,
+          100,
+          100
+        ],
+        "rejectedIds": []
+      }
+    },
+    {
+      "name": "archived check 250 (20 observations)",
+      "expected": {
+        "status": "ok",
+        "band": {
+          "low": 1,
+          "high": 3
+        },
+        "mode": {
+          "amount": 1,
+          "currency": "chaos",
+          "count": 6,
+          "chaos": 1
+        },
+        "medianChaos": 2,
+        "priceFixing": false,
+        "outliersRemoved": 0,
+        "comparables": 20,
+        "freshCount": 12,
+        "stale": false,
+        "keptIds": [
+          "a718fe4d340be3f66389ba297a0e6e757f4718364bb353739730cb7dd31c0923",
+          "04afef6ccb85c8c082c93d984ce5d8f5114f3e5d518b5f7461b13eae2f8ee8d5",
+          "0f547090b888fc49be4ad398784fc12f60c13188526774f56f7f920c7604e26a",
+          "fb213c728770e7e8a90fc164b7f0a9e34d3c51b7d999f03d3b24776c3852733a",
+          "968e58bae0be1fe02ffdb0c68a25f4d5764e97d10dceed069752e4e7fd1a9b8a",
+          "a9f3bd593bf685b886189e34678f3bf926ff679d491ed4f28b3ffe8ab5d3e69c",
+          "9158534670c56c47cefd53db5dccf6982dc1a062dd9e499d14fa0c944b283373",
+          "d673e8c7488e31a981e54a0d50bd09f8fdb7bd1b32b426f1f4056510b29b3ca6",
+          "518aa68cf74473096cb47eef8d7b709c3c2eeb171ff721608fc669649066a26f",
+          "f634543110c63909c13ed7c5d41460495f73e9637bb5d01678b9c6d52f39caee",
+          "ad6875c7a1d0ccb130a5c390edb5c17a2fb8ee51ba99108a3e6ff3ebb88ad2ff",
+          "33ecedbce16c1a398894511fb036eac6ca96c1f937e34df91840e8c8f342861a",
+          "e5304b50c9346fce443f2cdb8624b5297c91f78bba7d26c515cfbd9368234eb2",
+          "8a0279628a71851c9ae365d065995cfc3b080d9f04677cdc180b9a3a98fa12b6",
+          "369b20aadcca3d5706513d3f56304f0013613f0141eee6f90afcc851e94e2bad",
+          "c88fab92081f8731f541dd4ab3e4c342bb1fed0124444319156d8a3dae6d538d",
+          "10bbefe5d60ea0d0c4a76715cac2c19e39a813f2c1ba5602b830429e0c33cf70",
+          "9f409d5e02445fa40cfd604d47db0747221da42aa5c3320873572b96da9c8bae",
+          "b86f3dd916a6f3ea6b9312616c980905fa0c2985b51edd59aa5c1b2ae4bf829a",
+          "c700b9c35a146dc47340b03d91b67efea909ab28151f68b4c6f9a52e0c307f16"
+        ],
+        "keptChaos": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          3,
+          3,
+          4,
+          4,
+          4,
+          5,
+          5,
+          5,
+          5
+        ],
+        "rejectedIds": []
+      }
+    },
+    {
+      "name": "archived check 257 (20 observations)",
+      "expected": {
+        "status": "ok",
+        "band": {
+          "low": 1,
+          "high": 1
+        },
+        "mode": {
+          "amount": 1,
+          "currency": "chaos",
+          "count": 20,
+          "chaos": 1
+        },
+        "medianChaos": 1,
+        "priceFixing": false,
+        "outliersRemoved": 0,
+        "comparables": 20,
+        "freshCount": 7,
+        "stale": false,
+        "keptIds": [
+          "10c345e9d934ede90fb7042d5c48e07c1c849fa5b390beb6405e75849435e63d",
+          "462e054fe624d63720055a9dcd98a350926043756cbc15b1f4ee2654975a04cc",
+          "e8c94d035353c20986f57d4f144547312c983356a98f034c837d5243c4642538",
+          "8c2ab51cadda2129b31add63ec4ad794f910ec40e750f0743cfbe17f53ab6b04",
+          "b76452c76ee4687336b44c4bf74644107a609b42f058ab27327678b5b7a701a8",
+          "61cd2b2b201e4ab9bbc8c544b8374cbdc3fe5949bbe4d66005567c47bd85d247",
+          "4b9c0adeb1a6c43807f36135aebafd06a4096a0afe53155315c895c50392ffe7",
+          "c96aa201a1235094f8321180eb14ce9dfdcb881770a2bd7e0a3814a728e6ae94",
+          "b532756ac0a858c28c483b626a3dc6dcebd070541e3224e506a554a9d3f48213",
+          "781c691bb60360913d836b3e7d46c68acbe1ae29ba216ce146f9b3210715fcf7",
+          "b3f41ceb597d01772f8c880eed043dbca720c09ca3dabf4536887978a843a39d",
+          "7f8d88bec96269cd249ffbde70cc9fef2c9c8f7dcc9ba86722f0765ced440395",
+          "09100bd747480e4096ad1da2ae8e5d99ca4fe77a718aa4a5432d86560a816c22",
+          "f29c7c9020c1e17a4991ccab10548a4ddf177e10f76bb37e721e2581fc6be095",
+          "abcfec3ef8fa6fc8bf2cdb0e3e7ca0cb33cb254da5a47917e476960eb41213da",
+          "fd8c8f958d1fedf213329bb927ea23bbcae832ac04b0bb190d0f522ab9a566bf",
+          "caea4cb9277a71088ac3f7d26bbb86daad83be7be652d4fa35c7bf36d61afed3",
+          "60bc4eb717d6e59b6a0667eaba7471c6bf987f0ddb8eda58b3c7be6142e46e57",
+          "2b4d892a629ba93e56b0e3da55f6fbc183c9357d61d6c1a0073e0ea992caab39",
+          "542b2d9ff272d36e4b49b71f72d67f8269797795aef86bd9a0dba156f07c69e9"
+        ],
+        "keptChaos": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "rejectedIds": []
+      }
+    },
+    {
+      "name": "archived check 264 (20 observations)",
+      "expected": {
+        "status": "ok",
+        "band": {
+          "low": 1,
+          "high": 2
+        },
+        "mode": {
+          "amount": 1,
+          "currency": "chaos",
+          "count": 7,
+          "chaos": 1
+        },
+        "medianChaos": 2,
+        "priceFixing": false,
+        "outliersRemoved": 0,
+        "comparables": 20,
+        "freshCount": 16,
+        "stale": false,
+        "keptIds": [
+          "ca783e2e08439613003c9ccdef933ce606f3353324941b81c3e258c92fcf7308",
+          "7be16c59f76ec272b888e394ff6fc60c0cd87e4eff478e409e6ee3f2ccf4da9e",
+          "ea2e9ea8ab415b7c50cd3eed8f5ba3aafbfbb72dcec27e6b432d93131200ca5f",
+          "d92703ed6848c69fd66d33ff18cf4cc87808559d764666aeaafab53eda16f90c",
+          "8e567ebf7e72ca712c745db0aa0aee00744bdee86dcdc1c6b991d68a07e14300",
+          "45f6fb51771559061b57b46c98a7f710ae63d035c0b65107c640f71394f876cb",
+          "95e9e24233e5ad1cedc4622ee9e10e80ab99a4572de0c6f1320c37bfc1b58272",
+          "b31b22019fb95c2adfdbfc882857b65cf3e2a8595e066a1e724db81c0c7f89e5",
+          "463d254bcc99ca3617ff6acd19c5192a9302791cc9f5a3cc72f791a68cc4a324",
+          "456c1dddb47f7019ef96a97e62383649de3555afaf5ae8fc5dbdfc237ddce0b9",
+          "42e553e7c32b730dd0c9e62dc82c99166347edeb6130c35a5bd315f1ea9e1bc0",
+          "4cdd421f6b07f8197974a90ff09bf17a60bdd582365220313c8e60fef01dc4fd",
+          "79f6e4e283d99ebc8984b6c6e37cbda0144631ec6cf5b741605933e85bf34567",
+          "e5ec270dba858c9cc3e550c31ffcb7fafe410dbf352b8a5aa92c68b26b1e39b9",
+          "92d84ce39e93010597552f068ada3a570d8b3e710749d9bb8c8dc4183d4118bc",
+          "ed07debbe938ee3933989c8671f8bd2ba3a07adea3109508bfc51f43d1d7c8bb",
+          "5f069b636980c1c81714a8c502f4c1c92f01f9bee2a834248880bcdd57928d1f",
+          "878a1d3c347c66ad26b4a8f5ee887a9789c54d1cfed88e9e6b17cdbb7a1e8202",
+          "776f823c068a2d231e0a98da3614727ce935af8c491be2f93cd1e25e19d066b7",
+          "8e2a3a30b36cf47bd9a2a1055cda55aa70273ca2297e602b7734cdf62eee3ebd"
+        ],
+        "keptChaos": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1.32,
+          2,
+          2,
+          2,
+          2,
+          2,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "rejectedIds": []
+      }
+    },
+    {
+      "name": "archived check 272 (20 observations)",
+      "expected": {
+        "status": "ok",
+        "band": {
+          "low": 0.06654,
+          "high": 0.06654
+        },
+        "mode": {
+          "amount": 1,
+          "currency": "alch",
+          "count": 19,
+          "chaos": 0.06654
+        },
+        "medianChaos": 0.06654,
+        "priceFixing": false,
+        "outliersRemoved": 0,
+        "comparables": 20,
+        "freshCount": 18,
+        "stale": false,
+        "keptIds": [
+          "d81fd15c123fe9183490dacd295818c2d76642e318808762948a40c4968cbf57",
+          "9a01f7c4635d59813af78b208df5a41f8469700e9dc0db845ca47b815010b0ce",
+          "c3b319a3ff0f0dceea77f08193a0a502c0caf30e5d45c4d439c23a033ac3ffb3",
+          "f42426b3682514b4ec379e1ad1d84cad3cd378bc3ceeb37998862c4a5117ab45",
+          "69429bdb4228039a5826ee52d605003fa1f6b7b16f03c67a27db1383ceb28a10",
+          "248dc99b0044d1689121412731812f8a7d72b3e9450a86d0fa81ef5700c4b676",
+          "536d5b53e7fa923889846e58a95244b435fd1ed110a332370bda1de248b4b888",
+          "0a82ef65340bfe60b876b9d35727b8ab6f1a71432239537ad7dc755ca8c1ab9d",
+          "344df8ae475455ec751b8cee07930caa0ac681914687ebe4087d5ac1a5d71162",
+          "3a3760ba9c35577273ba26460eec515fc126987483018fe5705d441fbdc346be",
+          "5ddd4fc5d3bb61f17f199e77e8928a3948e75f65567df866546165035d7c47c4",
+          "fe7f63790d439d4930fec191873b217c1af627f3f7e75760933f37e8f8279beb",
+          "f82cca29fdf8eac55afca2d0f3a3c87eb32608aa2ea55e7e06b112bc4b78a22b",
+          "bb2918c47e0dc300e7ad4853fca088cf01628371cf73a518c1c8aa47b4d7c960",
+          "aecb718986339280627d64a2705a18ac17548cc786a82c54cc95f96c25635c1c",
+          "cb12dfcc09dc22a0eabe82d748ff84962f22db568ce5d0e1bd206370105824a3",
+          "dc67ccefd8d6bfafd4dd8819c9f283a9831950c1ece518ec0dd4b3f114ce102a",
+          "f617fd54f5824b0b05df2ae25b784a8b3c9b513dbb1c13922696c9f27f654975",
+          "3c86445cf325eabf4ef1b19f57ae3161154ce041c3fd78ac0bf5ab09ab939a29",
+          "ee208cfb8e05581664a990bb2b3763ad3af1d9141f805a9f819682a53e2a9927"
+        ],
+        "keptChaos": [
+          0.008785,
+          0.06654,
+          0.06654,
+          0.06654,
+          0.06654,
+          0.06654,
+          0.06654,
+          0.06654,
+          0.06654,
+          0.06654,
+          0.06654,
+          0.06654,
+          0.06654,
+          0.06654,
+          0.06654,
+          0.06654,
+          0.06654,
+          0.06654,
+          0.06654,
+          0.06654
+        ],
+        "rejectedIds": []
+      }
+    }
+  ],
+  "synthetic": [
+    {
+      "name": "exactly MIN_COMPARABLES survivors — the sufficiency boundary",
+      "expected": {
+        "status": "ok",
+        "band": {
+          "low": 1,
+          "high": 1
+        },
+        "mode": {
+          "amount": 1,
+          "currency": "chaos",
+          "count": 5,
+          "chaos": 1
+        },
+        "medianChaos": 1,
+        "priceFixing": false,
+        "outliersRemoved": 0,
+        "comparables": 5,
+        "freshCount": 5,
+        "stale": false,
+        "keptIds": [
+          "min0",
+          "min1",
+          "min2",
+          "min3",
+          "min4"
+        ],
+        "keptChaos": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "rejectedIds": []
+      }
+    },
+    {
+      "name": "one below MIN_COMPARABLES — insufficient_data",
+      "expected": {
+        "status": "insufficient_data",
+        "band": null,
+        "mode": null,
+        "medianChaos": 1,
+        "priceFixing": false,
+        "outliersRemoved": 0,
+        "comparables": 4,
+        "freshCount": 4,
+        "stale": false,
+        "keptIds": [
+          "few0",
+          "few1",
+          "few2",
+          "few3"
+        ],
+        "keptChaos": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "rejectedIds": []
+      }
+    },
+    {
+      "name": "a mode tie — the CHEAPER ask must win",
+      "expected": {
+        "status": "ok",
+        "band": {
+          "low": 5,
+          "high": 9
+        },
+        "mode": {
+          "amount": 5,
+          "currency": "chaos",
+          "count": 3,
+          "chaos": 5
+        },
+        "medianChaos": 7,
+        "priceFixing": false,
+        "outliersRemoved": 0,
+        "comparables": 6,
+        "freshCount": 6,
+        "stale": false,
+        "keptIds": [
+          "tieA0",
+          "tieA1",
+          "tieA2",
+          "tieB0",
+          "tieB1",
+          "tieB2"
+        ],
+        "keptChaos": [
+          5,
+          5,
+          5,
+          9,
+          9,
+          9
+        ],
+        "rejectedIds": []
+      }
+    },
+    {
+      "name": "a unique ask never becomes the mode",
+      "expected": {
+        "status": "ok",
+        "band": {
+          "low": 3,
+          "high": 11
+        },
+        "mode": {
+          "amount": 3,
+          "currency": "chaos",
+          "count": 2,
+          "chaos": 3
+        },
+        "medianChaos": 9,
+        "priceFixing": true,
+        "outliersRemoved": 0,
+        "comparables": 6,
+        "freshCount": 6,
+        "stale": false,
+        "keptIds": [
+          "pair0",
+          "pair1",
+          "solo0",
+          "solo1",
+          "solo2",
+          "solo3"
+        ],
+        "keptChaos": [
+          3,
+          3,
+          7,
+          11,
+          13,
+          17
+        ],
+        "rejectedIds": []
+      }
+    },
+    {
+      "name": "a zero MAD — half the page shares one exact ask, so nothing can be filtered",
+      "expected": {
+        "status": "ok",
+        "band": {
+          "low": 10,
+          "high": 10
+        },
+        "mode": {
+          "amount": 10,
+          "currency": "chaos",
+          "count": 5,
+          "chaos": 10
+        },
+        "medianChaos": 10,
+        "priceFixing": false,
+        "outliersRemoved": 0,
+        "comparables": 6,
+        "freshCount": 6,
+        "stale": false,
+        "keptIds": [
+          "flat0",
+          "flat1",
+          "flat2",
+          "flat3",
+          "flat4",
+          "outlier"
+        ],
+        "keptChaos": [
+          10,
+          10,
+          10,
+          10,
+          10,
+          9999
+        ],
+        "rejectedIds": []
+      }
+    },
+    {
+      "name": "an outlier the MAD filter removes",
+      "expected": {
+        "status": "ok",
+        "band": {
+          "low": 11,
+          "high": 13
+        },
+        "mode": null,
+        "medianChaos": 12.5,
+        "priceFixing": false,
+        "outliersRemoved": 1,
+        "comparables": 6,
+        "freshCount": 6,
+        "stale": false,
+        "keptIds": [
+          "band0",
+          "band1",
+          "band2",
+          "band3",
+          "band4",
+          "band5"
+        ],
+        "keptChaos": [
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "rejectedIds": [
+          "far"
+        ]
+      }
+    },
+    {
+      "name": "price fixing — the mode diverges from the median by more than 2x",
+      "expected": {
+        "status": "ok",
+        "band": {
+          "low": 1,
+          "high": 116
+        },
+        "mode": {
+          "amount": 1,
+          "currency": "chaos",
+          "count": 7,
+          "chaos": 1
+        },
+        "medianChaos": 50.5,
+        "priceFixing": true,
+        "outliersRemoved": 0,
+        "comparables": 14,
+        "freshCount": 14,
+        "stale": false,
+        "keptIds": [
+          "cheap0",
+          "cheap1",
+          "cheap2",
+          "cheap3",
+          "cheap4",
+          "cheap5",
+          "cheap6",
+          "dear0",
+          "dear1",
+          "dear2",
+          "dear3",
+          "dear4",
+          "dear5",
+          "dear6"
+        ],
+        "keptChaos": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          100,
+          120,
+          140,
+          160,
+          180,
+          200,
+          220
+        ],
+        "rejectedIds": []
+      }
+    },
+    {
+      "name": "a z-score of exactly 3.5 is KEPT — the cutoff is inclusive",
+      "expected": {
+        "status": "ok",
+        "band": {
+          "low": 2,
+          "high": 4
+        },
+        "mode": null,
+        "medianChaos": 3.5,
+        "priceFixing": false,
+        "outliersRemoved": 0,
+        "comparables": 6,
+        "freshCount": 6,
+        "stale": false,
+        "keptIds": [
+          "cut0",
+          "cut1",
+          "cut2",
+          "cut3",
+          "cut4",
+          "cut5"
+        ],
+        "keptChaos": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          11.283543365455893
+        ],
+        "rejectedIds": []
+      }
+    },
+    {
+      "name": "a full mode tie — equal count AND equal chaos, so insertion order decides",
+      "expected": {
+        "status": "ok",
+        "band": {
+          "low": 154.28,
+          "high": 191.6
+        },
+        "mode": {
+          "amount": 1,
+          "currency": "divine",
+          "count": 2,
+          "chaos": 191.6
+        },
+        "medianChaos": 191.6,
+        "priceFixing": false,
+        "outliersRemoved": 0,
+        "comparables": 5,
+        "freshCount": 5,
+        "stale": false,
+        "keptIds": [
+          "tieDivine0",
+          "tieDivine1",
+          "tieChaos0",
+          "tieChaos1",
+          "tieOther"
+        ],
+        "keptChaos": [
+          191.6,
+          191.6,
+          191.6,
+          191.6,
+          5
+        ],
+        "rejectedIds": []
+      }
+    },
+    {
+      "name": "nothing is priceable — every ask is in a currency nothing quotes",
+      "expected": {
+        "status": "insufficient_data",
+        "band": null,
+        "mode": null,
+        "medianChaos": 0,
+        "priceFixing": false,
+        "outliersRemoved": 0,
+        "comparables": 0,
+        "freshCount": 0,
+        "stale": false,
+        "keptIds": [],
+        "keptChaos": [],
+        "rejectedIds": []
+      }
+    },
+    {
+      "name": "an empty page",
+      "expected": {
+        "status": "insufficient_data",
+        "band": null,
+        "mode": null,
+        "medianChaos": 0,
+        "priceFixing": false,
+        "outliersRemoved": 0,
+        "comparables": 0,
+        "freshCount": 0,
+        "stale": false,
+        "keptIds": [],
+        "keptChaos": [],
+        "rejectedIds": []
+      }
+    },
+    {
+      "name": "a non-positive and a non-finite ask are dropped before anything else",
+      "expected": {
+        "status": "ok",
+        "band": {
+          "low": 4,
+          "high": 5.4
+        },
+        "mode": {
+          "amount": 4,
+          "currency": "chaos",
+          "count": 2,
+          "chaos": 4
+        },
+        "medianChaos": 5,
+        "priceFixing": false,
+        "outliersRemoved": 0,
+        "comparables": 5,
+        "freshCount": 5,
+        "stale": false,
+        "keptIds": [
+          "ok0",
+          "ok1",
+          "ok2",
+          "ok3",
+          "ok4"
+        ],
+        "keptChaos": [
+          4,
+          4,
+          5,
+          6,
+          7
+        ],
+        "rejectedIds": []
+      }
+    },
+    {
+      "name": "no fresh ask among enough survivors — the band is kept and demoted to insufficient_data",
+      "expected": {
+        "status": "insufficient_data",
+        "band": {
+          "low": 11,
+          "high": 13
+        },
+        "mode": null,
+        "medianChaos": 12.5,
+        "priceFixing": false,
+        "outliersRemoved": 0,
+        "comparables": 6,
+        "freshCount": 0,
+        "stale": true,
+        "keptIds": [
+          "stale0",
+          "stale1",
+          "stale2",
+          "stale3",
+          "stale4",
+          "stale5"
+        ],
+        "keptChaos": [
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "rejectedIds": []
+      }
+    },
+    {
+      "name": "one ask exactly FRESH_MAX_DAYS old keeps the band ok — the bound is inclusive",
+      "expected": {
+        "status": "ok",
+        "band": {
+          "low": 11,
+          "high": 13
+        },
+        "mode": null,
+        "medianChaos": 12.5,
+        "priceFixing": false,
+        "outliersRemoved": 0,
+        "comparables": 6,
+        "freshCount": 1,
+        "stale": false,
+        "keptIds": [
+          "old0",
+          "old1",
+          "old2",
+          "old3",
+          "old4",
+          "edge"
+        ],
+        "keptChaos": [
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "rejectedIds": []
+      }
+    },
+    {
+      "name": "a fresh ask the MAD filter rejects does not keep a stale band fresh",
+      "expected": {
+        "status": "insufficient_data",
+        "band": {
+          "low": 11,
+          "high": 13
+        },
+        "mode": null,
+        "medianChaos": 12.5,
+        "priceFixing": false,
+        "outliersRemoved": 1,
+        "comparables": 6,
+        "freshCount": 0,
+        "stale": true,
+        "keptIds": [
+          "dusty0",
+          "dusty1",
+          "dusty2",
+          "dusty3",
+          "dusty4",
+          "dusty5"
+        ],
+        "keptChaos": [
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "rejectedIds": [
+          "freshBait"
+        ]
+      }
+    },
+    {
+      "name": "too few survivors and none fresh — insufficient, never stale: no band to demote",
+      "expected": {
+        "status": "insufficient_data",
+        "band": null,
+        "mode": null,
+        "medianChaos": 11.5,
+        "priceFixing": false,
+        "outliersRemoved": 0,
+        "comparables": 4,
+        "freshCount": 0,
+        "stale": false,
+        "keptIds": [
+          "thinOld0",
+          "thinOld1",
+          "thinOld2",
+          "thinOld3"
+        ],
+        "keptChaos": [
+          10,
+          11,
+          12,
+          13
+        ],
+        "rejectedIds": []
+      }
+    }
+  ]
+}

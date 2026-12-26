@@ -1,0 +1,233 @@
+{
+  "oracle": "poe2/renderer/src: parseClipboard -> createPresets (the active preset) -> createTradeRequest over the suggester rung 0 (cloneStats + unimpose); pseudo rules on (#513); the live trade-data lookups stubbed to no-ops",
+  "item": "spec-game-magic-charm.txt",
+  "opts": {
+    "league": "Standard",
+    "currency": null,
+    "listingType": "securable",
+    "collapseListings": "api",
+    "activateStockFilter": false,
+    "searchStatRange": 10,
+    "useEn": true,
+    "defaultAllSelected": false
+  },
+  "active": "filters.preset_pseudo",
+  "parsed": {
+    "rarity": "Magic",
+    "category": "Charm",
+    "name": "Silver Charm",
+    "refName": "Silver Charm",
+    "itemLevel": 80,
+    "quality": 14,
+    "isUnidentified": false,
+    "isCorrupted": false,
+    "isMirrored": false,
+    "isFractured": false,
+    "isSanctified": false,
+    "requires": {
+      "level": 37,
+      "str": 0,
+      "dex": 0,
+      "int": 0
+    },
+    "note": null,
+    "unknownModifiers": [
+      {
+        "text": "51(47-54)% increased Charges",
+        "type": "explicit"
+      }
+    ],
+    "newMods": [
+      {
+        "info": {
+          "type": "implicit",
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "Used when you are affected by a Slow",
+            "trade": {
+              "ids": {
+                "implicit": [
+                  "implicit.stat_2778646494"
+                ]
+              }
+            },
+            "translation": {
+              "string": "Used when you are affected by a Slow"
+            },
+            "roll": null
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Sprouting",
+          "tier": 5,
+          "tags": [
+            "Charm",
+            "Life"
+          ]
+        },
+        "stats": [
+          {
+            "ref": "Recover # Life when Used",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_2365392475"
+                ]
+              }
+            },
+            "translation": {
+              "string": "Recover # Life when Used"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 106,
+              "min": 96,
+              "max": 130
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Bountiful",
+          "tier": 3,
+          "tags": []
+        },
+        "stats": []
+      }
+    ],
+    "statsByType": [
+      {
+        "ref": "Used when you are affected by a Slow",
+        "type": "implicit",
+        "sources": [
+          {}
+        ]
+      },
+      {
+        "ref": "Recover # Life when Used",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 106,
+            "min": 96,
+            "max": 130
+          }
+        ]
+      }
+    ]
+  },
+  "filters": {
+    "searchExact": {
+      "baseType": "Silver Charm",
+      "baseTypeTrade": "Silver Charm"
+    },
+    "trade": {
+      "offline": false,
+      "onlineInLeague": false,
+      "listingType": "securable",
+      "listed": null,
+      "league": "Standard",
+      "collapseListings": "api"
+    },
+    "searchRelaxed": {
+      "category": "Charm",
+      "disabled": true
+    },
+    "quality": {
+      "value": 14,
+      "disabled": false
+    },
+    "itemEditorSelection": {
+      "disabled": true,
+      "editing": false,
+      "value": "None"
+    },
+    "corrupted": {
+      "value": false,
+      "twice": false,
+      "exact": false
+    },
+    "rarity": {
+      "value": "nonunique",
+      "disabled": false
+    },
+    "itemLevel": {
+      "value": 80,
+      "disabled": true
+    }
+  },
+  "stats": [
+    {
+      "tradeId": [
+        "implicit.stat_2778646494"
+      ],
+      "statRef": "Used when you are affected by a Slow",
+      "text": "Used when you are affected by a Slow",
+      "tag": "implicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "implicit",
+          "tags": []
+        }
+      ],
+      "roll": null
+    },
+    {
+      "tradeId": [
+        "explicit.stat_2365392475"
+      ],
+      "statRef": "Recover # Life when Used",
+      "text": "Recover # Life when Used",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Sprouting",
+          "tier": 5,
+          "tags": [
+            "Charm",
+            "Life"
+          ]
+        }
+      ],
+      "roll": {
+        "value": 106,
+        "min": 96,
+        "default": {
+          "min": 96,
+          "max": 117
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.29411764705882354
+      }
+    }
+  ],
+  "rung0": {
+    "stats": [
+      "implicit.stat_2778646494",
+      "explicit.stat_2365392475"
+    ],
+    "body": "{\"query\":{\"status\":{\"option\":\"securable\"},\"stats\":[{\"type\":\"and\",\"filters\":[{\"id\":\"implicit.stat_2778646494\",\"value\":{},\"disabled\":false},{\"id\":\"explicit.stat_2365392475\",\"value\":{\"min\":96},\"disabled\":false},{\"id\":\"explicit.stat_1366840608\",\"value\":{\"min\":47},\"disabled\":false}]}],\"filters\":{\"trade_filters\":{\"filters\":{\"collapse\":{\"option\":\"true\"}}},\"type_filters\":{\"filters\":{\"rarity\":{\"option\":\"nonunique\"},\"quality\":{\"min\":14}}},\"misc_filters\":{\"filters\":{\"identified\":{\"option\":\"true\"},\"corrupted\":{\"option\":\"false\"},\"mirrored\":{\"option\":\"false\"},\"sanctified\":{\"option\":\"false\"}}}},\"type\":\"Silver Charm\"},\"sort\":{\"price\":\"asc\"}}",
+    "bodyError": "refused: unmapped-lines: unmapped lines: explicit line: 51(47-54)% increased Charges"
+  }
+}

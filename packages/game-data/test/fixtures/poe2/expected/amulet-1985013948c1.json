@@ -1,0 +1,591 @@
+{
+  "oracle": "poe2/renderer/src: parseClipboard -> createPresets (the active preset) -> createTradeRequest over the suggester rung 0 (cloneStats + unimpose); pseudo rules on (#513); the live trade-data lookups stubbed to no-ops",
+  "item": "amulet-1985013948c1.txt",
+  "opts": {
+    "league": "Standard",
+    "currency": null,
+    "listingType": "securable",
+    "collapseListings": "api",
+    "activateStockFilter": false,
+    "searchStatRange": 10,
+    "useEn": true,
+    "defaultAllSelected": false
+  },
+  "active": "filters.preset_pseudo",
+  "parsed": {
+    "rarity": "Rare",
+    "category": "Amulet",
+    "name": "Jade Amulet",
+    "refName": "Jade Amulet",
+    "itemLevel": 70,
+    "quality": null,
+    "isUnidentified": false,
+    "isCorrupted": false,
+    "isMirrored": false,
+    "isFractured": false,
+    "isSanctified": false,
+    "requires": {
+      "level": 55,
+      "str": 0,
+      "dex": 0,
+      "int": 0
+    },
+    "note": null,
+    "unknownModifiers": [],
+    "newMods": [
+      {
+        "info": {
+          "type": "implicit",
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "# to Dexterity",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_3261801346"
+                ],
+                "implicit": [
+                  "implicit.stat_3261801346"
+                ],
+                "fractured": [
+                  "fractured.stat_3261801346"
+                ],
+                "enchant": [
+                  "enchant.stat_3261801346"
+                ],
+                "rune": [
+                  "rune.stat_3261801346"
+                ],
+                "desecrated": [
+                  "desecrated.stat_3261801346"
+                ],
+                "crafted": [
+                  "crafted.stat_3261801346"
+                ]
+              }
+            },
+            "translation": {
+              "string": "# to Dexterity"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 11,
+              "min": 10,
+              "max": 15
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Fearless",
+          "tier": 4,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% increased maximum Energy Shield",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_2482852589"
+                ],
+                "fractured": [
+                  "fractured.stat_2482852589"
+                ],
+                "enchant": [
+                  "enchant.stat_2482852589"
+                ],
+                "desecrated": [
+                  "desecrated.stat_2482852589"
+                ],
+                "crafted": [
+                  "crafted.stat_2482852589"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% increased maximum Energy Shield"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 29,
+              "min": 27,
+              "max": 32
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Cerulean",
+          "tier": 9,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "# to maximum Mana",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_1050105434"
+                ],
+                "implicit": [
+                  "implicit.stat_1050105434"
+                ],
+                "fractured": [
+                  "fractured.stat_1050105434"
+                ],
+                "enchant": [
+                  "enchant.stat_1050105434"
+                ],
+                "rune": [
+                  "rune.stat_1050105434"
+                ],
+                "desecrated": [
+                  "desecrated.stat_1050105434"
+                ],
+                "crafted": [
+                  "crafted.stat_1050105434"
+                ]
+              }
+            },
+            "translation": {
+              "string": "# to maximum Mana"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 61,
+              "min": 55,
+              "max": 64
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Thunderhead",
+          "tier": 5,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% to Lightning Resistance",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_1671376347"
+                ],
+                "implicit": [
+                  "implicit.stat_1671376347"
+                ],
+                "fractured": [
+                  "fractured.stat_1671376347"
+                ],
+                "enchant": [
+                  "enchant.stat_1671376347"
+                ],
+                "rune": [
+                  "rune.stat_1671376347"
+                ],
+                "desecrated": [
+                  "desecrated.stat_1671376347"
+                ],
+                "crafted": [
+                  "crafted.stat_1671376347"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% to Lightning Resistance"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 24,
+              "min": 21,
+              "max": 25
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Serenity",
+          "tier": 2,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% of Damage taken Recouped as Mana",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_472520716"
+                ],
+                "fractured": [
+                  "fractured.stat_472520716"
+                ],
+                "enchant": [
+                  "enchant.stat_472520716"
+                ],
+                "desecrated": [
+                  "desecrated.stat_472520716"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% of Damage taken Recouped as Mana"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 20,
+              "min": 19,
+              "max": 21
+            }
+          }
+        ]
+      }
+    ],
+    "statsByType": [
+      {
+        "ref": "# to Dexterity",
+        "type": "implicit",
+        "sources": [
+          {
+            "value": 11,
+            "min": 10,
+            "max": 15
+          }
+        ]
+      },
+      {
+        "ref": "#% increased maximum Energy Shield",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 29,
+            "min": 27,
+            "max": 32
+          }
+        ]
+      },
+      {
+        "ref": "# to maximum Mana",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 61,
+            "min": 55,
+            "max": 64
+          }
+        ]
+      },
+      {
+        "ref": "#% to Lightning Resistance",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 24,
+            "min": 21,
+            "max": 25
+          }
+        ]
+      },
+      {
+        "ref": "#% of Damage taken Recouped as Mana",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 20,
+            "min": 19,
+            "max": 21
+          }
+        ]
+      }
+    ]
+  },
+  "filters": {
+    "searchExact": {
+      "baseType": "Jade Amulet",
+      "baseTypeTrade": "Jade Amulet"
+    },
+    "trade": {
+      "offline": false,
+      "onlineInLeague": false,
+      "listingType": "securable",
+      "listed": null,
+      "league": "Standard",
+      "collapseListings": "api"
+    },
+    "searchRelaxed": {
+      "category": "Amulet",
+      "disabled": false
+    },
+    "itemEditorSelection": {
+      "disabled": true,
+      "editing": false,
+      "value": "None"
+    },
+    "requires": {
+      "level": {
+        "value": 55,
+        "disabled": true
+      }
+    },
+    "corrupted": {
+      "value": false,
+      "twice": false,
+      "exact": false
+    },
+    "rarity": {
+      "value": "nonunique",
+      "disabled": false
+    },
+    "itemLevel": {
+      "value": 70,
+      "disabled": true
+    }
+  },
+  "stats": [
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_elemental_resistance"
+      ],
+      "statRef": "#% total Elemental Resistance",
+      "text": "#% total Elemental Resistance ",
+      "tag": "pseudo",
+      "disabled": false,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Thunderhead",
+          "tier": 5,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 24,
+        "min": 21,
+        "default": {
+          "min": 21,
+          "max": 25
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.75
+      }
+    },
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_lightning_resistance"
+      ],
+      "statRef": "#% total to Lightning Resistance",
+      "text": "#% total to Lightning Resistance ",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": "filters.hide_ele_res",
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Thunderhead",
+          "tier": 5,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 24,
+        "min": 21,
+        "default": {
+          "min": 21,
+          "max": 25
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.75
+      }
+    },
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_dexterity"
+      ],
+      "statRef": "+# total to Dexterity",
+      "text": "+# total to Dexterity ",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "implicit",
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 11,
+        "min": 10,
+        "default": {
+          "min": 10,
+          "max": 13
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.2
+      }
+    },
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_mana"
+      ],
+      "statRef": "+# total maximum Mana",
+      "text": "+# total maximum Mana ",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Cerulean",
+          "tier": 9,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 61,
+        "min": 55,
+        "default": {
+          "min": 55,
+          "max": 64
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.6666666666666666
+      }
+    },
+    {
+      "tradeId": [
+        "pseudo.pseudo_increased_energy_shield"
+      ],
+      "statRef": "#% total increased maximum Energy Shield",
+      "text": "#% total increased maximum Energy Shield ",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Fearless",
+          "tier": 4,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 29,
+        "min": 27,
+        "default": {
+          "min": 27,
+          "max": 32
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.4
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_472520716"
+      ],
+      "statRef": "#% of Damage taken Recouped as Mana",
+      "text": "#% of Damage taken Recouped as Mana",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Serenity",
+          "tier": 2,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 20,
+        "min": 19,
+        "default": {
+          "min": 19,
+          "max": 21
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.5
+      }
+    },
+    {
+      "tradeId": [
+        "item.has_empty_modifier"
+      ],
+      "statRef": "# Empty Modifier",
+      "text": "# Empty Modifier",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": "filters.hide_empty_mod",
+      "option": {
+        "value": 0
+      },
+      "oils": null,
+      "sources": [],
+      "roll": {
+        "value": 2,
+        "min": 2,
+        "default": {
+          "min": 2,
+          "max": 2
+        },
+        "dp": false,
+        "isNegated": false
+      }
+    }
+  ],
+  "rung0": {
+    "stats": [
+      "pseudo.pseudo_total_elemental_resistance",
+      "pseudo.pseudo_total_dexterity",
+      "pseudo.pseudo_total_mana",
+      "pseudo.pseudo_increased_energy_shield",
+      "explicit.stat_472520716"
+    ],
+    "body": "{\"query\":{\"status\":{\"option\":\"securable\"},\"stats\":[{\"type\":\"and\",\"filters\":[{\"id\":\"pseudo.pseudo_total_elemental_resistance\",\"value\":{\"min\":21},\"disabled\":false},{\"id\":\"pseudo.pseudo_total_dexterity\",\"value\":{\"min\":10},\"disabled\":false},{\"id\":\"pseudo.pseudo_total_mana\",\"value\":{\"min\":55},\"disabled\":false},{\"id\":\"pseudo.pseudo_increased_energy_shield\",\"value\":{\"min\":27},\"disabled\":false},{\"id\":\"explicit.stat_472520716\",\"value\":{\"min\":19},\"disabled\":false}]}],\"filters\":{\"trade_filters\":{\"filters\":{\"collapse\":{\"option\":\"true\"}}},\"type_filters\":{\"filters\":{\"category\":{\"option\":\"accessory.amulet\"},\"rarity\":{\"option\":\"nonunique\"}}},\"misc_filters\":{\"filters\":{\"identified\":{\"option\":\"true\"},\"corrupted\":{\"option\":\"false\"},\"mirrored\":{\"option\":\"false\"},\"sanctified\":{\"option\":\"false\"}}}}},\"sort\":{\"price\":\"asc\"}}",
+    "bodyError": null
+  }
+}

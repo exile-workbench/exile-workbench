@@ -1,0 +1,192 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "const": "ok"
+        },
+        "build": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "level": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            },
+            "importedAt": {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+            },
+            "refresh": {
+              "type": "string",
+              "enum": [
+                "running",
+                "another",
+                "login-ended",
+                "login-unread",
+                "press-import",
+                "older-pob"
+              ]
+            },
+            "penaltyEstimate": {
+              "type": "integer",
+              "minimum": -60,
+              "maximum": 0
+            }
+          },
+          "required": ["name", "level", "importedAt"],
+          "additionalProperties": false
+        },
+        "modifiers": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "measured"
+                  },
+                  "line": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "hitsLostPct": {
+                    "type": "number"
+                  },
+                  "damageLostPct": {
+                    "type": "number"
+                  },
+                  "recoveryLostPct": {
+                    "type": "number"
+                  },
+                  "atLeast": {
+                    "type": "boolean",
+                    "const": true
+                  }
+                },
+                "required": ["kind", "line", "hitsLostPct", "damageLostPct", "recoveryLostPct"],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "no-effect"
+                  },
+                  "line": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": ["kind", "line"],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "not-measured"
+                  },
+                  "line": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": ["kind", "line"],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "loot"
+                  },
+                  "line": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": ["kind", "line"],
+                "additionalProperties": false
+              }
+            ]
+          }
+        },
+        "whole": {
+          "type": "object",
+          "properties": {
+            "hitsLostPct": {
+              "type": "number"
+            },
+            "damageLostPct": {
+              "type": "number"
+            },
+            "unmeasured": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "atLeast": {
+              "type": "boolean",
+              "const": true
+            }
+          },
+          "required": ["hitsLostPct", "damageLostPct", "unmeasured"],
+          "additionalProperties": false
+        }
+      },
+      "required": ["status", "build", "modifiers", "whole"],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "const": "no-build"
+        }
+      },
+      "required": ["status"],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "const": "unidentified"
+        }
+      },
+      "required": ["status"],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "const": "failed"
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": ["status", "reason"],
+      "additionalProperties": false
+    }
+  ]
+}

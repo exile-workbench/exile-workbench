@@ -1,0 +1,19 @@
+Item Class: Body Armours
+Rarity: Rare
+Skull Suit
+Stone Cuirass
+--------
+Armour: 759 (augmented)
+--------
+Requires: Level 62, 98 Str
+--------
+Item Level: 75
+--------
+{ Prefix Modifier "Lacquered" (Tier: 11) }
++97(16-27) to Armour
+{ Prefix Modifier "Shelled" (Tier: 2) }
+33(33-38)% increased Armour
+{ Prefix Modifier "Stalwart" (Tier: 10) }
++43(40-59) to maximum Life
+{ Suffix Modifier "of the Whelpling" (Tier: 8) }
++10(6-10)% to Fire Resistance

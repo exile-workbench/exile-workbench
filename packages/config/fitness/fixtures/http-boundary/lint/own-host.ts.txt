@@ -1,0 +1,5 @@
+// Fixture: the own transport's host line as own.ts writes it, with Task 4's one disable.
+// eslint-disable-next-line no-restricted-syntax -- S3 R24 host
+export const TRADE_HOST = 'https://www.pathofexile.com';
+
+export const get = async (path: string): Promise<Response> => fetch(TRADE_HOST + path);

@@ -1,0 +1,22 @@
+Item Class: Body Armours
+Rarity: Rare
+Dusk Guardian
+Warlord Cuirass
+--------
+Armour: 800 (augmented)
+--------
+Requires: Level 80, 121 Str
+--------
+Item Level: 81
+--------
+{ Implicit Modifier }
++18(15-25)% of Armour also applies to Elemental Damage
+--------
+{ Prefix Modifier "Impervious" (Tier: 1) }
++304(278-310) to Armour
+{ Prefix Modifier "Prime" (Tier: 1) }
++206(200-214) to maximum Life
+{ Suffix Modifier "of the Cure" (Tier: 3) }
+49(50-46)% reduced Poison Duration on you
+{ Prefix Modifier "Edged" (Tier: 2) }
+81(64-97) to 125(98-145) Physical Thorns damage

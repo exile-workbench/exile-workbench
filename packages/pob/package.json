@@ -1,0 +1,27 @@
+{
+  "name": "@exile-workbench/pob",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "exports": {
+    ".": "./src/index.ts",
+    "./lua-host": "./src/engine/lua-host.ts",
+    "./engine-child": "./src/engine/child.ts",
+    "./lua-literal": "./src/engine/lua-literal.ts",
+    "./protocol": "./src/engine/protocol.ts",
+    "./testing": "./src/commands/commands.testkit.ts",
+    "./testing-import": "./src/commands/importing.testkit.ts"
+  },
+  "dependencies": {
+    "@exile-workbench/contracts": "workspace:*",
+    "fast-xml-parser": "5.12.1",
+    "koffi": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@exile-workbench/config": "workspace:*",
+    "@types/node": "catalog:",
+    "vitest": "catalog:"
+  }
+}

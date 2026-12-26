@@ -1,0 +1,24 @@
+Item Class: Amulets
+Rarity: Rare
+Morbid Noose
+Solar Amulet
+--------
+Requires: Level 52
+--------
+Item Level: 81
+--------
+{ Implicit Modifier }
++10(10-15) to Spirit
+--------
+{ Prefix Modifier "Wraith's" (Tier: 4) }
+29(27-32)% increased Evasion Rating
+{ Prefix Modifier "Countess'" (Tier: 1) }
++48(47-50) to Spirit
+{ Prefix Modifier "Hoarder's" (Tier: 1) }
+18(16-19)% increased Rarity of Items found
+{ Suffix Modifier "of Calamity" (Tier: 3) }
+28(25-29)% increased Critical Hit Chance
+{ Suffix Modifier "of Prestidigitation" (Tier: 1) }
+28(25-28)% increased Cast Speed
+{ Desecrated Suffix Modifier "of Anger" (Tier: 5) }
+18(15-19)% increased Critical Damage Bonus

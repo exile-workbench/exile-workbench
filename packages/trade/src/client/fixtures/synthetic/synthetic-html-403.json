@@ -1,0 +1,8 @@
+{
+  "copies": "packages/contracts/fixtures/trade2/r1.json",
+  "status": 403,
+  "headers": {
+    "content-type": "text/html"
+  },
+  "body": "<html><head><title>403 Forbidden</title></head><body><h1>403 Forbidden</h1></body></html>"
+}

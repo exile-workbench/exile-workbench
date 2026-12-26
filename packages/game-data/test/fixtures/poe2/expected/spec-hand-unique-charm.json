@@ -1,0 +1,184 @@
+{
+  "oracle": "poe2/renderer/src: parseClipboard -> createPresets (the active preset) -> createTradeRequest over the suggester rung 0 (cloneStats + unimpose); pseudo rules on (#513); the live trade-data lookups stubbed to no-ops",
+  "item": "spec-hand-unique-charm.txt",
+  "opts": {
+    "league": "Standard",
+    "currency": null,
+    "listingType": "securable",
+    "collapseListings": "api",
+    "activateStockFilter": false,
+    "searchStatRange": 10,
+    "useEn": true,
+    "defaultAllSelected": false
+  },
+  "active": "filters.preset_pseudo",
+  "parsed": {
+    "rarity": "Unique",
+    "category": "Charm",
+    "name": "Nascent Hope",
+    "refName": "Nascent Hope",
+    "itemLevel": 79,
+    "quality": 5,
+    "isUnidentified": false,
+    "isCorrupted": true,
+    "isMirrored": false,
+    "isFractured": false,
+    "isSanctified": false,
+    "requires": {
+      "level": 12,
+      "str": 0,
+      "dex": 0,
+      "int": 0
+    },
+    "note": null,
+    "unknownModifiers": [
+      {
+        "text": "25% Chance to gain a Charge when you kill an enemy",
+        "type": "explicit"
+      }
+    ],
+    "newMods": [
+      {
+        "info": {
+          "type": "implicit",
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "Used when you become Frozen",
+            "trade": {
+              "ids": {
+                "implicit": [
+                  "implicit.stat_1691862754"
+                ]
+              }
+            },
+            "translation": {
+              "string": "Used when you become Frozen"
+            },
+            "roll": null
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "tags": []
+        },
+        "stats": []
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "Energy Shield Recharge starts on use",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_1056492907"
+                ]
+              }
+            },
+            "translation": {
+              "string": "Energy Shield Recharge starts on use"
+            },
+            "roll": null
+          }
+        ]
+      }
+    ],
+    "statsByType": [
+      {
+        "ref": "Used when you become Frozen",
+        "type": "implicit",
+        "sources": [
+          {}
+        ]
+      },
+      {
+        "ref": "Energy Shield Recharge starts on use",
+        "type": "explicit",
+        "sources": [
+          {}
+        ]
+      }
+    ]
+  },
+  "filters": {
+    "searchExact": {
+      "name": "Nascent Hope",
+      "nameTrade": "Nascent Hope",
+      "baseTypeTrade": "Thawing Charm"
+    },
+    "trade": {
+      "offline": false,
+      "onlineInLeague": false,
+      "listingType": "securable",
+      "listed": null,
+      "league": "Standard",
+      "collapseListings": "api"
+    },
+    "quality": {
+      "value": 5,
+      "disabled": true
+    },
+    "itemEditorSelection": {
+      "disabled": true,
+      "editing": false,
+      "value": "None"
+    },
+    "corrupted": {
+      "value": true,
+      "twice": false,
+      "exact": false
+    }
+  },
+  "stats": [
+    {
+      "tradeId": [
+        "implicit.stat_1691862754"
+      ],
+      "statRef": "Used when you become Frozen",
+      "text": "Used when you become Frozen",
+      "tag": "implicit",
+      "disabled": true,
+      "hidden": "filters.hide_const_roll",
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "implicit",
+          "tags": []
+        }
+      ],
+      "roll": null
+    },
+    {
+      "tradeId": [
+        "explicit.stat_1056492907"
+      ],
+      "statRef": "Energy Shield Recharge starts on use",
+      "text": "Energy Shield Recharge starts on use",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": "filters.hide_const_roll",
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "tags": []
+        }
+      ],
+      "roll": null
+    }
+  ],
+  "rung0": {
+    "stats": [],
+    "body": "{\"query\":{\"status\":{\"option\":\"securable\"},\"stats\":[{\"type\":\"and\",\"filters\":[]}],\"filters\":{\"trade_filters\":{\"filters\":{\"collapse\":{\"option\":\"true\"}}},\"misc_filters\":{\"filters\":{\"identified\":{\"option\":\"true\"},\"corrupted\":{\"option\":\"true\"},\"twice_corrupted\":{\"option\":\"false\"}}}},\"name\":\"Nascent Hope\",\"type\":\"Thawing Charm\"},\"sort\":{\"price\":\"asc\"}}",
+    "bodyError": null
+  }
+}

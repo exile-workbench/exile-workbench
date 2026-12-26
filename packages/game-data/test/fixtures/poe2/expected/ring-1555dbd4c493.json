@@ -1,0 +1,617 @@
+{
+  "oracle": "poe2/renderer/src: parseClipboard -> createPresets (the active preset) -> createTradeRequest over the suggester rung 0 (cloneStats + unimpose); pseudo rules on (#513); the live trade-data lookups stubbed to no-ops",
+  "item": "ring-1555dbd4c493.txt",
+  "opts": {
+    "league": "Standard",
+    "currency": null,
+    "listingType": "securable",
+    "collapseListings": "api",
+    "activateStockFilter": false,
+    "searchStatRange": 10,
+    "useEn": true,
+    "defaultAllSelected": false
+  },
+  "active": "filters.preset_pseudo",
+  "parsed": {
+    "rarity": "Rare",
+    "category": "Ring",
+    "name": "Lazuli Ring",
+    "refName": "Lazuli Ring",
+    "itemLevel": 80,
+    "quality": null,
+    "isUnidentified": false,
+    "isCorrupted": false,
+    "isMirrored": false,
+    "isFractured": false,
+    "isSanctified": false,
+    "requires": {
+      "level": 46,
+      "str": 0,
+      "dex": 0,
+      "int": 0
+    },
+    "note": null,
+    "unknownModifiers": [],
+    "newMods": [
+      {
+        "info": {
+          "type": "implicit",
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "# to maximum Mana",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_1050105434"
+                ],
+                "implicit": [
+                  "implicit.stat_1050105434"
+                ],
+                "fractured": [
+                  "fractured.stat_1050105434"
+                ],
+                "enchant": [
+                  "enchant.stat_1050105434"
+                ],
+                "rune": [
+                  "rune.stat_1050105434"
+                ],
+                "desecrated": [
+                  "desecrated.stat_1050105434"
+                ],
+                "crafted": [
+                  "crafted.stat_1050105434"
+                ]
+              }
+            },
+            "translation": {
+              "string": "# to maximum Mana"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 21,
+              "min": 20,
+              "max": 30
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Burning",
+          "tier": 6,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "Adds # to # Fire damage to Attacks",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_1573130764"
+                ],
+                "implicit": [
+                  "implicit.stat_1573130764"
+                ],
+                "fractured": [
+                  "fractured.stat_1573130764"
+                ],
+                "rune": [
+                  "rune.stat_1573130764"
+                ],
+                "desecrated": [
+                  "desecrated.stat_1573130764"
+                ]
+              }
+            },
+            "translation": {
+              "string": "Adds # to # Fire damage to Attacks"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 13,
+              "min": 11.5,
+              "max": 14
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Hunter's",
+          "tier": 2,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "# to Accuracy Rating",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_803737631"
+                ],
+                "implicit": [
+                  "implicit.stat_803737631"
+                ],
+                "fractured": [
+                  "fractured.stat_803737631"
+                ],
+                "enchant": [
+                  "enchant.stat_803737631"
+                ],
+                "rune": [
+                  "rune.stat_803737631"
+                ],
+                "desecrated": [
+                  "desecrated.stat_803737631"
+                ],
+                "crafted": [
+                  "crafted.stat_803737631"
+                ]
+              }
+            },
+            "translation": {
+              "string": "# to Accuracy Rating"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 269,
+              "min": 237,
+              "max": 346
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Gentian",
+          "tier": 5,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "# to maximum Mana",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_1050105434"
+                ],
+                "implicit": [
+                  "implicit.stat_1050105434"
+                ],
+                "fractured": [
+                  "fractured.stat_1050105434"
+                ],
+                "enchant": [
+                  "enchant.stat_1050105434"
+                ],
+                "rune": [
+                  "rune.stat_1050105434"
+                ],
+                "desecrated": [
+                  "desecrated.stat_1050105434"
+                ],
+                "crafted": [
+                  "crafted.stat_1050105434"
+                ]
+              }
+            },
+            "translation": {
+              "string": "# to maximum Mana"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 92,
+              "min": 90,
+              "max": 104
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Arid",
+          "tier": 1,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "Leech #% of Physical Attack Damage as Mana",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_707457662"
+                ],
+                "fractured": [
+                  "fractured.stat_707457662"
+                ],
+                "enchant": [
+                  "enchant.stat_707457662"
+                ],
+                "desecrated": [
+                  "desecrated.stat_707457662"
+                ]
+              }
+            },
+            "translation": {
+              "string": "Leech #% of Physical Attack Damage as Mana"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": true,
+              "value": 6.39,
+              "min": 6,
+              "max": 6.9
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Enveloping",
+          "tier": 3,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "Gain # Mana per enemy killed",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_1368271171"
+                ],
+                "implicit": [
+                  "implicit.stat_1368271171"
+                ],
+                "fractured": [
+                  "fractured.stat_1368271171"
+                ],
+                "enchant": [
+                  "enchant.stat_1368271171"
+                ],
+                "rune": [
+                  "rune.stat_1368271171"
+                ],
+                "desecrated": [
+                  "desecrated.stat_1368271171"
+                ]
+              }
+            },
+            "translation": {
+              "string": "Gain # Mana per enemy killed"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 13,
+              "min": 10,
+              "max": 14
+            }
+          }
+        ]
+      }
+    ],
+    "statsByType": [
+      {
+        "ref": "# to maximum Mana",
+        "type": "implicit",
+        "sources": [
+          {
+            "value": 21,
+            "min": 20,
+            "max": 30
+          }
+        ]
+      },
+      {
+        "ref": "Adds # to # Fire damage to Attacks",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 13,
+            "min": 11.5,
+            "max": 14
+          }
+        ]
+      },
+      {
+        "ref": "# to Accuracy Rating",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 269,
+            "min": 237,
+            "max": 346
+          }
+        ]
+      },
+      {
+        "ref": "# to maximum Mana",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 92,
+            "min": 90,
+            "max": 104
+          }
+        ]
+      },
+      {
+        "ref": "Leech #% of Physical Attack Damage as Mana",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 6.39,
+            "min": 6,
+            "max": 6.9
+          }
+        ]
+      },
+      {
+        "ref": "Gain # Mana per enemy killed",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 13,
+            "min": 10,
+            "max": 14
+          }
+        ]
+      }
+    ]
+  },
+  "filters": {
+    "searchExact": {
+      "baseType": "Lazuli Ring",
+      "baseTypeTrade": "Lazuli Ring"
+    },
+    "trade": {
+      "offline": false,
+      "onlineInLeague": false,
+      "listingType": "securable",
+      "listed": null,
+      "league": "Standard",
+      "collapseListings": "api"
+    },
+    "searchRelaxed": {
+      "category": "Ring",
+      "disabled": false
+    },
+    "itemEditorSelection": {
+      "disabled": true,
+      "editing": false,
+      "value": "None"
+    },
+    "corrupted": {
+      "value": false,
+      "twice": false,
+      "exact": false
+    },
+    "rarity": {
+      "value": "nonunique",
+      "disabled": false
+    },
+    "itemLevel": {
+      "value": 80,
+      "disabled": true
+    }
+  },
+  "stats": [
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_mana"
+      ],
+      "statRef": "+# total maximum Mana",
+      "text": "+# total maximum Mana ",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "implicit",
+          "tags": []
+        },
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Gentian",
+          "tier": 5,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 113,
+        "min": 110,
+        "default": {
+          "min": 110,
+          "max": 125
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.125
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_1573130764"
+      ],
+      "statRef": "Adds # to # Fire damage to Attacks",
+      "text": "Adds # to # Fire damage to Attacks",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Burning",
+          "tier": 6,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 13,
+        "min": 11,
+        "default": {
+          "min": 11,
+          "max": 14
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.6
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_803737631"
+      ],
+      "statRef": "# to Accuracy Rating",
+      "text": "# to Accuracy Rating",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Hunter's",
+          "tier": 2,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 269,
+        "min": 242,
+        "default": {
+          "min": 242,
+          "max": 296
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.29357798165137616
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_707457662"
+      ],
+      "statRef": "Leech #% of Physical Attack Damage as Mana",
+      "text": "Leech #% of Physical Attack Damage as Mana",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Arid",
+          "tier": 1,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 6.3,
+        "min": 6,
+        "default": {
+          "min": 6,
+          "max": 6.9
+        },
+        "dp": true,
+        "isNegated": false,
+        "goodness": 0.4333333333333328
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_1368271171"
+      ],
+      "statRef": "Gain # Mana per enemy killed",
+      "text": "Gain # Mana per enemy killed",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Enveloping",
+          "tier": 3,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 13,
+        "min": 11,
+        "default": {
+          "min": 11,
+          "max": 14
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.75
+      }
+    },
+    {
+      "tradeId": [
+        "item.has_empty_modifier"
+      ],
+      "statRef": "# Empty Modifier",
+      "text": "# Empty Modifier",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": "filters.hide_empty_mod",
+      "option": {
+        "value": 2
+      },
+      "oils": null,
+      "sources": [],
+      "roll": {
+        "value": 1,
+        "min": 1,
+        "default": {
+          "min": 1,
+          "max": 1
+        },
+        "dp": false,
+        "isNegated": false
+      }
+    }
+  ],
+  "rung0": {
+    "stats": [
+      "pseudo.pseudo_total_mana",
+      "explicit.stat_1573130764",
+      "explicit.stat_803737631",
+      "explicit.stat_707457662",
+      "explicit.stat_1368271171"
+    ],
+    "body": "{\"query\":{\"status\":{\"option\":\"securable\"},\"stats\":[{\"type\":\"and\",\"filters\":[{\"id\":\"pseudo.pseudo_total_mana\",\"value\":{\"min\":110},\"disabled\":false},{\"id\":\"explicit.stat_1573130764\",\"value\":{\"min\":11},\"disabled\":false},{\"id\":\"explicit.stat_803737631\",\"value\":{\"min\":242},\"disabled\":false},{\"id\":\"explicit.stat_707457662\",\"value\":{\"min\":6},\"disabled\":false},{\"id\":\"explicit.stat_1368271171\",\"value\":{\"min\":11},\"disabled\":false}]}],\"filters\":{\"trade_filters\":{\"filters\":{\"collapse\":{\"option\":\"true\"}}},\"type_filters\":{\"filters\":{\"category\":{\"option\":\"accessory.ring\"},\"rarity\":{\"option\":\"nonunique\"}}},\"misc_filters\":{\"filters\":{\"identified\":{\"option\":\"true\"},\"corrupted\":{\"option\":\"false\"},\"mirrored\":{\"option\":\"false\"},\"sanctified\":{\"option\":\"false\"}}}}},\"sort\":{\"price\":\"asc\"}}",
+    "bodyError": null
+  }
+}

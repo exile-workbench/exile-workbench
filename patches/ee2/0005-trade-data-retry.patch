@@ -1,0 +1,45 @@
+ee2/0005-trade-data-retry: a failed trade-data load retries after 5000 ms, each wait x1.5 capped at
+60000 ms, at most 20 attempts, through loadTradeDataWithRetry of @ew/poe2-panel/trade-data-retry; a
+success installs the lookups as stock EE2 does, the first try stays awaited (S6 R7, AC7). Cut on top
+of 0001 (its alias).
+
+diff --git a/renderer/src/assets/data/index.ts b/renderer/src/assets/data/index.ts
+index 77d0499..425b294 100644
+--- a/renderer/src/assets/data/index.ts
++++ b/renderer/src/assets/data/index.ts
+@@ -15,6 +15,7 @@ import { loadClientStrings } from "../client-string-loader";
+ import { useTradeData } from "@/web/background/TradeData";
+ import { GEM, ItemCategory } from "@/parser/meta";
+ import { ItemRarity } from "@/parser/ParsedItem";
++import { loadTradeDataWithRetry } from "@ew/poe2-panel/trade-data-retry";
+ 
+ export * from "./interfaces";
+ 
+@@ -562,12 +563,22 @@ function groupAugments(augmentList: BaseType[]): AugmentGroup<BaseType> {
+ 
+ async function loadTradeData() {
+   const trade = useTradeData();
+-  await trade.load(true);
+-  if (trade.error.value) {
+-    console.error("Failed to load trade data:", trade.error.value);
+-    return;
+-  }
++  // EW: a failed load retries in the background (S6 R7), the first try stays awaited as stock.
++  await loadTradeDataWithRetry({
++    attempt: async () => {
++      await trade.load(true);
++      if (trade.error.value) {
++        console.error("Failed to load trade data:", trade.error.value);
++        return false;
++      }
++      installTradeLookups(trade);
++      return true;
++    },
++    wait: (ms) => new Promise<void>((resolve) => setTimeout(resolve, ms)),
++  }).first;
++}
+ 
++function installTradeLookups(trade: ReturnType<typeof useTradeData>) {
+   TRADE_ITEM_BY_REF = function (
+     itemQuery: {
+       baseType?: string;

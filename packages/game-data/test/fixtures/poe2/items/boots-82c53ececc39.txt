@@ -1,0 +1,25 @@
+Item Class: Boots
+Rarity: Rare
+Rift Spark
+Bulwark Greaves
+--------
+Armour: 417 (augmented)
+--------
+Requires: Level 65, 86 Str
+--------
+Item Level: 76
+--------
+{ Prefix Modifier "Studded" (Tier: 6) }
++56(28-56) to Armour
+{ Prefix Modifier "Mammoth's" (Tier: 1) }
+39(39-42)% increased Armour
+{ Prefix Modifier "Hale" (Tier: 9) }
++15(10-19) to maximum Life
+{ Suffix Modifier "of the Salamander" (Tier: 7) }
++11(11-15)% to Fire Resistance
+{ Suffix Modifier "of Padding" (Tier: 2) }
++33(32-37)% of Armour also applies to Elemental Damage
+{ Suffix Modifier "of the Flatworm" (Tier: 6) }
+3.3(3.1-4) Life Regeneration per second
+{ Prefix Modifier "Mammoth's" (Tier: 1) }
++102(95-136) to Stun Threshold

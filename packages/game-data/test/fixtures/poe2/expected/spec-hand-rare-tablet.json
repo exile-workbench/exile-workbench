@@ -1,0 +1,461 @@
+{
+  "oracle": "poe2/renderer/src: parseClipboard -> createPresets (the active preset) -> createTradeRequest over the suggester rung 0 (cloneStats + unimpose); pseudo rules on (#513); the live trade-data lookups stubbed to no-ops",
+  "item": "spec-hand-rare-tablet.txt",
+  "opts": {
+    "league": "Standard",
+    "currency": null,
+    "listingType": "securable",
+    "collapseListings": "api",
+    "activateStockFilter": false,
+    "searchStatRange": 10,
+    "useEn": true,
+    "defaultAllSelected": false
+  },
+  "active": "filters.preset_exact",
+  "parsed": {
+    "rarity": "Rare",
+    "category": "TowerAugment",
+    "name": "Delirium Tablet",
+    "refName": "Delirium Tablet",
+    "itemLevel": 84,
+    "quality": null,
+    "isUnidentified": false,
+    "isCorrupted": true,
+    "isMirrored": false,
+    "isFractured": false,
+    "isSanctified": false,
+    "requires": null,
+    "note": "~b/o 1 exalted",
+    "unknownModifiers": [],
+    "newMods": [
+      {
+        "info": {
+          "type": "implicit",
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "Adds a Mirror of Delirium to a Map \n# use remaining",
+            "trade": {
+              "ids": {
+                "implicit": [
+                  "implicit.stat_3879011313"
+                ]
+              }
+            },
+            "translation": {
+              "string": "Adds a Mirror of Delirium to a Map\n# uses remaining"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 17,
+              "min": 17,
+              "max": 17
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Breeding",
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% increased Pack Size in Map",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_2017682521"
+                ],
+                "enchant": [
+                  "enchant.stat_2017682521"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% increased Pack Size in Map"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 7,
+              "min": 4,
+              "max": 10
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Teeming",
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "Map has #% increased Magic Monsters",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_3873704640"
+                ],
+                "fractured": [
+                  "fractured.stat_3873704640"
+                ],
+                "enchant": [
+                  "enchant.stat_3873704640"
+                ],
+                "desecrated": [
+                  "desecrated.stat_3873704640"
+                ]
+              }
+            },
+            "translation": {
+              "string": "Map has #% increased Magic Monsters"
+            },
+            "roll": {
+              "unscalable": false,
+              "legacy": true,
+              "dp": false,
+              "value": 16,
+              "min": 16,
+              "max": 70
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Simulacrum",
+          "tier": 1,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% increased Stack size of Simulacrum Splinters found in Map",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_3836551197"
+                ],
+                "enchant": [
+                  "enchant.stat_3836551197"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% increased Stack size of Simulacrum Splinters found in Map"
+            },
+            "roll": {
+              "unscalable": false,
+              "legacy": true,
+              "dp": false,
+              "value": 6,
+              "min": 6,
+              "max": 30
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Phobia",
+          "tier": 1,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "Delirium Encounters in Map are #% more likely to spawn Unique Bosses",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_3962960008"
+                ]
+              }
+            },
+            "translation": {
+              "string": "Delirium Encounters in Map are #% more likely to spawn Unique Bosses"
+            },
+            "roll": {
+              "unscalable": false,
+              "legacy": true,
+              "dp": false,
+              "value": 5,
+              "min": 5,
+              "max": 30
+            }
+          }
+        ]
+      }
+    ],
+    "statsByType": [
+      {
+        "ref": "Adds a Mirror of Delirium to a Map \n# use remaining",
+        "type": "implicit",
+        "sources": [
+          {
+            "value": 17,
+            "min": 17,
+            "max": 17
+          }
+        ]
+      },
+      {
+        "ref": "#% increased Pack Size in Map",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 7,
+            "min": 4,
+            "max": 10
+          }
+        ]
+      },
+      {
+        "ref": "Map has #% increased Magic Monsters",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 16,
+            "min": 16,
+            "max": 70
+          }
+        ]
+      },
+      {
+        "ref": "#% increased Stack size of Simulacrum Splinters found in Map",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 6,
+            "min": 6,
+            "max": 30
+          }
+        ]
+      },
+      {
+        "ref": "Delirium Encounters in Map are #% more likely to spawn Unique Bosses",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 5,
+            "min": 5,
+            "max": 30
+          }
+        ]
+      }
+    ]
+  },
+  "filters": {
+    "searchExact": {
+      "baseType": "Delirium Tablet",
+      "baseTypeTrade": "Delirium Tablet"
+    },
+    "trade": {
+      "offline": false,
+      "onlineInLeague": false,
+      "listingType": "securable",
+      "listed": null,
+      "league": "Standard",
+      "collapseListings": "api"
+    },
+    "searchRelaxed": {
+      "category": "TowerAugment",
+      "disabled": true
+    },
+    "itemEditorSelection": {
+      "disabled": true,
+      "editing": false,
+      "value": "None"
+    },
+    "corrupted": {
+      "value": true,
+      "twice": false,
+      "exact": false
+    },
+    "rarity": {
+      "value": "nonunique",
+      "disabled": false
+    },
+    "fractured": {
+      "value": false
+    }
+  },
+  "stats": [
+    {
+      "tradeId": [
+        "pseudo.pseudo_number_of_uses_remaining"
+      ],
+      "statRef": "# uses remaining",
+      "text": "# uses remaining (Tablets) ",
+      "tag": "pseudo",
+      "disabled": false,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "implicit",
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 17,
+        "min": 17,
+        "default": {
+          "min": 17,
+          "max": 17
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 1
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_2017682521"
+      ],
+      "statRef": "#% increased Pack Size in Map",
+      "text": "#% increased Pack Size",
+      "tag": "explicit",
+      "disabled": false,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Breeding",
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 7,
+        "min": 7,
+        "default": {
+          "min": 7,
+          "max": 7
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.5
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_3873704640"
+      ],
+      "statRef": "Map has #% increased Magic Monsters",
+      "text": "#% increased Magic Monsters",
+      "tag": "explicit",
+      "disabled": false,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Teeming",
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 16,
+        "min": 16,
+        "default": {
+          "min": 16,
+          "max": 16
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_3836551197"
+      ],
+      "statRef": "#% increased Stack size of Simulacrum Splinters found in Map",
+      "text": "#% increased Stack size of Simulacrum Splinters found in Map",
+      "tag": "explicit",
+      "disabled": false,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Simulacrum",
+          "tier": 1,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 6,
+        "min": 6,
+        "default": {
+          "min": 6,
+          "max": 6
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_3962960008"
+      ],
+      "statRef": "Delirium Encounters in Map are #% more likely to spawn Unique Bosses",
+      "text": "Delirium Encounters in Map are #% more likely to spawn Unique Bosses",
+      "tag": "explicit",
+      "disabled": false,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Phobia",
+          "tier": 1,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 5,
+        "min": 5,
+        "default": {
+          "min": 5,
+          "max": 5
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0
+      }
+    }
+  ],
+  "rung0": {
+    "stats": [
+      "pseudo.pseudo_number_of_uses_remaining",
+      "explicit.stat_2017682521",
+      "explicit.stat_3873704640",
+      "explicit.stat_3836551197",
+      "explicit.stat_3962960008"
+    ],
+    "body": "{\"query\":{\"status\":{\"option\":\"securable\"},\"stats\":[{\"type\":\"and\",\"filters\":[{\"id\":\"pseudo.pseudo_number_of_uses_remaining\",\"value\":{\"min\":17},\"disabled\":false},{\"id\":\"explicit.stat_2017682521\",\"value\":{\"min\":7},\"disabled\":false},{\"id\":\"explicit.stat_3873704640\",\"value\":{\"min\":16},\"disabled\":false},{\"id\":\"explicit.stat_3836551197\",\"value\":{\"min\":6},\"disabled\":false},{\"id\":\"explicit.stat_3962960008\",\"value\":{\"min\":5},\"disabled\":false}]}],\"filters\":{\"trade_filters\":{\"filters\":{\"collapse\":{\"option\":\"true\"}}},\"type_filters\":{\"filters\":{\"rarity\":{\"option\":\"nonunique\"}}},\"misc_filters\":{\"filters\":{\"identified\":{\"option\":\"true\"},\"twice_corrupted\":{\"option\":\"false\"},\"fractured_item\":{\"option\":\"false\"},\"mirrored\":{\"option\":\"false\"}}}},\"type\":\"Delirium Tablet\"},\"sort\":{\"price\":\"asc\"}}",
+    "bodyError": null
+  }
+}

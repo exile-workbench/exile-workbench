@@ -1,0 +1,21 @@
+Item Class: Helmets
+Rarity: Rare
+Rift Corona
+Jade Tiara
+--------
+Energy Shield: 73
+--------
+Requires: Level 50, 49 Int
+--------
+Item Level: 52
+--------
+{ Prefix Modifier "Reliable" (Tier: 8) }
++56(33-60) to Accuracy Rating
+{ Prefix Modifier "Cerulean" (Tier: 6) }
++60(55-64) to maximum Mana
+{ Suffix Modifier "of the Skilled" (Tier: 2) }
+30% reduced Attribute Requirements
+{ Suffix Modifier "of the Drake" (Tier: 6) }
++18(16-20)% to Fire Resistance
+{ Suffix Modifier "of the Tempest" (Tier: 4) }
++27(26-30)% to Lightning Resistance

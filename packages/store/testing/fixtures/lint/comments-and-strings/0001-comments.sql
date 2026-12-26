@@ -1,0 +1,5 @@
+-- DROP TABLE notes; a comment is no finding
+/* ALTER TABLE notes RENAME TO old;
+   UNIQUE CHECK REFERENCES FOREIGN KEY */
+CREATE TABLE notes (id INTEGER PRIMARY KEY, body TEXT DEFAULT 'DROP TABLE x; -- UNIQUE') STRICT;
+INSERT INTO notes (id, body) VALUES (1, 'it''s a CHECK; DROP INDEX y');

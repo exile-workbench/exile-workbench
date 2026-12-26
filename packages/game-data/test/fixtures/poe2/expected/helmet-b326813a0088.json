@@ -1,0 +1,633 @@
+{
+  "oracle": "poe2/renderer/src: parseClipboard -> createPresets (the active preset) -> createTradeRequest over the suggester rung 0 (cloneStats + unimpose); pseudo rules on (#513); the live trade-data lookups stubbed to no-ops",
+  "item": "helmet-b326813a0088.txt",
+  "opts": {
+    "league": "Standard",
+    "currency": null,
+    "listingType": "securable",
+    "collapseListings": "api",
+    "activateStockFilter": false,
+    "searchStatRange": 10,
+    "useEn": true,
+    "defaultAllSelected": false
+  },
+  "active": "filters.preset_pseudo",
+  "parsed": {
+    "rarity": "Rare",
+    "category": "Helmet",
+    "name": "Skycrown Tiara",
+    "refName": "Skycrown Tiara",
+    "itemLevel": 79,
+    "quality": null,
+    "isUnidentified": false,
+    "isCorrupted": false,
+    "isMirrored": false,
+    "isFractured": false,
+    "isSanctified": false,
+    "requires": {
+      "level": 65,
+      "str": 0,
+      "dex": 0,
+      "int": 91
+    },
+    "note": null,
+    "unknownModifiers": [],
+    "newMods": [
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Glittering",
+          "tier": 6,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "# to maximum Energy Shield",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_4052037485"
+                ],
+                "fractured": [
+                  "fractured.stat_4052037485"
+                ],
+                "rune": [
+                  "rune.stat_4052037485"
+                ],
+                "desecrated": [
+                  "desecrated.stat_4052037485"
+                ]
+              }
+            },
+            "translation": {
+              "string": "# to maximum Energy Shield"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 29,
+              "min": 25,
+              "max": 30
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Bishop's",
+          "tier": 3,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% increased Energy Shield",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_4015621042"
+                ],
+                "fractured": [
+                  "fractured.stat_4015621042"
+                ],
+                "enchant": [
+                  "enchant.stat_4015621042"
+                ],
+                "desecrated": [
+                  "desecrated.stat_4015621042"
+                ],
+                "crafted": [
+                  "crafted.stat_4015621042"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% increased Energy Shield"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 30,
+              "min": 27,
+              "max": 32
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Rotund",
+          "tier": 4,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "# to maximum Life",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_3299347043"
+                ],
+                "implicit": [
+                  "implicit.stat_3299347043"
+                ],
+                "fractured": [
+                  "fractured.stat_3299347043"
+                ],
+                "enchant": [
+                  "enchant.stat_3299347043"
+                ],
+                "rune": [
+                  "rune.stat_3299347043"
+                ],
+                "desecrated": [
+                  "desecrated.stat_3299347043"
+                ],
+                "crafted": [
+                  "crafted.stat_3299347043"
+                ]
+              }
+            },
+            "translation": {
+              "string": "# to maximum Life"
+            },
+            "roll": {
+              "unscalable": false,
+              "legacy": true,
+              "dp": false,
+              "value": 126,
+              "min": 85,
+              "max": 126
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Tempest",
+          "tier": 4,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% to Lightning Resistance",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_1671376347"
+                ],
+                "implicit": [
+                  "implicit.stat_1671376347"
+                ],
+                "fractured": [
+                  "fractured.stat_1671376347"
+                ],
+                "enchant": [
+                  "enchant.stat_1671376347"
+                ],
+                "rune": [
+                  "rune.stat_1671376347"
+                ],
+                "desecrated": [
+                  "desecrated.stat_1671376347"
+                ],
+                "crafted": [
+                  "crafted.stat_1671376347"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% to Lightning Resistance"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 29,
+              "min": 26,
+              "max": 30
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Expulsion",
+          "tier": 3,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% to Chaos Resistance",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_2923486259"
+                ],
+                "implicit": [
+                  "implicit.stat_2923486259"
+                ],
+                "fractured": [
+                  "fractured.stat_2923486259"
+                ],
+                "enchant": [
+                  "enchant.stat_2923486259"
+                ],
+                "rune": [
+                  "rune.stat_2923486259"
+                ],
+                "desecrated": [
+                  "desecrated.stat_2923486259"
+                ],
+                "crafted": [
+                  "crafted.stat_2923486259"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% to Chaos Resistance"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 17,
+              "min": 16,
+              "max": 19
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Flatworm",
+          "tier": 6,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "# Life Regeneration per second",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_3325883026"
+                ],
+                "implicit": [
+                  "implicit.stat_3325883026"
+                ],
+                "fractured": [
+                  "fractured.stat_3325883026"
+                ],
+                "rune": [
+                  "rune.stat_3325883026"
+                ],
+                "desecrated": [
+                  "desecrated.stat_3325883026"
+                ]
+              }
+            },
+            "translation": {
+              "string": "# Life Regeneration per second"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": true,
+              "value": 3.2,
+              "min": 3.1,
+              "max": 4
+            }
+          }
+        ]
+      }
+    ],
+    "statsByType": [
+      {
+        "ref": "# to maximum Energy Shield",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 29,
+            "min": 25,
+            "max": 30
+          }
+        ]
+      },
+      {
+        "ref": "#% increased Energy Shield",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 30,
+            "min": 27,
+            "max": 32
+          }
+        ]
+      },
+      {
+        "ref": "# to maximum Life",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 126,
+            "min": 85,
+            "max": 126
+          }
+        ]
+      },
+      {
+        "ref": "#% to Lightning Resistance",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 29,
+            "min": 26,
+            "max": 30
+          }
+        ]
+      },
+      {
+        "ref": "#% to Chaos Resistance",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 17,
+            "min": 16,
+            "max": 19
+          }
+        ]
+      },
+      {
+        "ref": "# Life Regeneration per second",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 3.2,
+            "min": 3.1,
+            "max": 4
+          }
+        ]
+      }
+    ]
+  },
+  "filters": {
+    "searchExact": {
+      "baseType": "Skycrown Tiara",
+      "baseTypeTrade": "Skycrown Tiara"
+    },
+    "trade": {
+      "offline": false,
+      "onlineInLeague": false,
+      "listingType": "securable",
+      "listed": null,
+      "league": "Standard",
+      "collapseListings": "api"
+    },
+    "searchRelaxed": {
+      "category": "Helmet",
+      "disabled": false
+    },
+    "augmentSockets": {
+      "value": 1,
+      "disabled": true
+    },
+    "itemEditorSelection": {
+      "disabled": true,
+      "editing": false,
+      "value": "None"
+    },
+    "corrupted": {
+      "value": false,
+      "twice": false,
+      "exact": false
+    },
+    "rarity": {
+      "value": "nonunique",
+      "disabled": false
+    },
+    "itemLevel": {
+      "value": 79,
+      "disabled": true
+    },
+    "tempAugmentStorage": []
+  },
+  "stats": [
+    {
+      "tradeId": [
+        "item.energy_shield"
+      ],
+      "statRef": "Energy Shield: #",
+      "text": "Energy Shield: #",
+      "tag": "property",
+      "disabled": false,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Glittering",
+          "tier": 6,
+          "tags": []
+        },
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Bishop's",
+          "tier": 3,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 186,
+        "min": 175,
+        "default": {
+          "min": 175,
+          "max": 191
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.7003111387678908
+      }
+    },
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_elemental_resistance"
+      ],
+      "statRef": "#% total Elemental Resistance",
+      "text": "#% total Elemental Resistance ",
+      "tag": "pseudo",
+      "disabled": false,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Tempest",
+          "tier": 4,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 29,
+        "min": 26,
+        "default": {
+          "min": 26,
+          "max": 30
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.75
+      }
+    },
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_lightning_resistance"
+      ],
+      "statRef": "#% total to Lightning Resistance",
+      "text": "#% total to Lightning Resistance ",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": "filters.hide_ele_res",
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Tempest",
+          "tier": 4,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 29,
+        "min": 26,
+        "default": {
+          "min": 26,
+          "max": 30
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.75
+      }
+    },
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_chaos_resistance"
+      ],
+      "statRef": "#% total to Chaos Resistance",
+      "text": "#% total to Chaos Resistance ",
+      "tag": "pseudo",
+      "disabled": false,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Expulsion",
+          "tier": 3,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 17,
+        "min": 16,
+        "default": {
+          "min": 16,
+          "max": 19
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.3333333333333333
+      }
+    },
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_life"
+      ],
+      "statRef": "+# total maximum Life",
+      "text": "+# total maximum Life ",
+      "tag": "pseudo",
+      "disabled": false,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Rotund",
+          "tier": 4,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 126,
+        "min": 113,
+        "default": {
+          "min": 113,
+          "max": 126
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 1
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_3325883026"
+      ],
+      "statRef": "# Life Regeneration per second",
+      "text": "# Life Regeneration per second",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Flatworm",
+          "tier": 6,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 3.2,
+        "min": 3.1,
+        "default": {
+          "min": 3.1,
+          "max": 3.6
+        },
+        "dp": true,
+        "isNegated": false,
+        "goodness": 0.11111111111111122
+      }
+    }
+  ],
+  "rung0": {
+    "stats": [
+      "item.energy_shield",
+      "pseudo.pseudo_total_elemental_resistance",
+      "pseudo.pseudo_total_chaos_resistance",
+      "pseudo.pseudo_total_life",
+      "explicit.stat_3325883026"
+    ],
+    "body": "{\"query\":{\"status\":{\"option\":\"securable\"},\"stats\":[{\"type\":\"and\",\"filters\":[{\"id\":\"pseudo.pseudo_total_elemental_resistance\",\"value\":{\"min\":26},\"disabled\":false},{\"id\":\"pseudo.pseudo_total_chaos_resistance\",\"value\":{\"min\":16},\"disabled\":false},{\"id\":\"pseudo.pseudo_total_life\",\"value\":{\"min\":113},\"disabled\":false},{\"id\":\"explicit.stat_3325883026\",\"value\":{\"min\":3.1},\"disabled\":false}]}],\"filters\":{\"trade_filters\":{\"filters\":{\"collapse\":{\"option\":\"true\"}}},\"type_filters\":{\"filters\":{\"category\":{\"option\":\"armour.helmet\"},\"rarity\":{\"option\":\"nonunique\"}}},\"misc_filters\":{\"filters\":{\"identified\":{\"option\":\"true\"},\"corrupted\":{\"option\":\"false\"},\"mirrored\":{\"option\":\"false\"},\"sanctified\":{\"option\":\"false\"}}},\"equipment_filters\":{\"filters\":{\"es\":{\"min\":175}}}}},\"sort\":{\"price\":\"asc\"}}",
+    "bodyError": null
+  }
+}

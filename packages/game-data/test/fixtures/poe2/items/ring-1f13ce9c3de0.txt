@@ -1,0 +1,24 @@
+Item Class: Rings
+Rarity: Rare
+Armageddon Hold
+Pearl Ring
+--------
+Requires: Level 56
+--------
+Item Level: 81
+--------
+{ Implicit Modifier }
+9(7-10)% increased Cast Speed
+--------
+{ Prefix Modifier "Annealed" (Tier: 4) }
+Adds 6(6-10) to 12(12-17) Physical Damage to Attacks
+{ Prefix Modifier "Heated" (Tier: 9) }
+Adds 2(1-2) to 3 Fire damage to Attacks
+{ Prefix Modifier "Sparking" (Tier: 5) }
+Adds 1 to 28(28-32) Lightning damage to Attacks
+{ Suffix Modifier "of the Falcon" (Tier: 5) }
++17(17-20) to Dexterity
+{ Suffix Modifier "of the Lightning" (Tier: 2) }
++38(36-40)% to Lightning Resistance
+{ Suffix Modifier "of Bliss" (Tier: 3) }
+41(40-49)% increased Mana Regeneration Rate

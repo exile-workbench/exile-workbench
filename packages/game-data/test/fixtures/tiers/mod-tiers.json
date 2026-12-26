@@ -1,0 +1,16 @@
+{"_meta":{"source":"hand-written fixture","commit":"0000000000000000000000000000000000000000","generator":"none"},
+"mods":{
+"ModItem":[
+["Strength1","S","of the Brute","Strength",1,["ring","amulet","default"],[1,1,0],["attribute"],["+(5-8) to Strength"],[["4080418644",["+# to Strength"]]],[],null,1],
+["Strength2","S","of the Wrestler","Strength",11,["ring","default"],[1,0],["attribute"],["+(9-12) to Strength"],[["4080418644",["+# to Strength"]]],[],null,1]
+],
+"ModJewel":[
+["JewelStrength","S","of Strength","Strength",1,["jewel","default"],[1,0],["attribute"],["+(4-6) to Strength"],[["4080418644",["+# to Strength"]],["1234",[]]],[],null,1]
+],
+"ModVeiled":[
+["VeiledStrength","?","","Strength",1,["heart_unique_jewel_prefix","default"],[1,0],[],["+# to Strength"],[["4080418644",["+# to Strength"]],["999",["+# to Spirit"]]],[],null,1]
+]
+},
+"stats":{},
+"untraded":[]
+}

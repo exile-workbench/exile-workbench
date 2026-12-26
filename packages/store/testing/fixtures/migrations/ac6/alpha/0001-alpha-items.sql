@@ -1,0 +1,1 @@
+CREATE TABLE alpha_items (id INTEGER PRIMARY KEY, name TEXT) STRICT;

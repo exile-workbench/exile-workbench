@@ -1,0 +1,571 @@
+{
+  "oracle": "poe2/renderer/src: parseClipboard -> createPresets (the active preset) -> createTradeRequest over the suggester rung 0 (cloneStats + unimpose); pseudo rules on (#513); the live trade-data lookups stubbed to no-ops",
+  "item": "amulet-17f0b0c5ed6e.txt",
+  "opts": {
+    "league": "Standard",
+    "currency": null,
+    "listingType": "securable",
+    "collapseListings": "api",
+    "activateStockFilter": false,
+    "searchStatRange": 10,
+    "useEn": true,
+    "defaultAllSelected": false
+  },
+  "active": "filters.preset_pseudo",
+  "parsed": {
+    "rarity": "Rare",
+    "category": "Amulet",
+    "name": "Jade Amulet",
+    "refName": "Jade Amulet",
+    "itemLevel": 81,
+    "quality": null,
+    "isUnidentified": false,
+    "isCorrupted": false,
+    "isMirrored": false,
+    "isFractured": false,
+    "isSanctified": false,
+    "requires": {
+      "level": 59,
+      "str": 0,
+      "dex": 0,
+      "int": 0
+    },
+    "note": null,
+    "unknownModifiers": [],
+    "newMods": [
+      {
+        "info": {
+          "type": "implicit",
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "# to Dexterity",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_3261801346"
+                ],
+                "implicit": [
+                  "implicit.stat_3261801346"
+                ],
+                "fractured": [
+                  "fractured.stat_3261801346"
+                ],
+                "enchant": [
+                  "enchant.stat_3261801346"
+                ],
+                "rune": [
+                  "rune.stat_3261801346"
+                ],
+                "desecrated": [
+                  "desecrated.stat_3261801346"
+                ],
+                "crafted": [
+                  "crafted.stat_3261801346"
+                ]
+              }
+            },
+            "translation": {
+              "string": "# to Dexterity"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 14,
+              "min": 10,
+              "max": 15
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Perceptive",
+          "tier": 2,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% increased maximum Mana",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_2748665614"
+                ],
+                "implicit": [
+                  "implicit.stat_2748665614"
+                ],
+                "fractured": [
+                  "fractured.stat_2748665614"
+                ],
+                "rune": [
+                  "rune.stat_2748665614"
+                ],
+                "desecrated": [
+                  "desecrated.stat_2748665614"
+                ],
+                "crafted": [
+                  "crafted.stat_2748665614"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% increased maximum Mana"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 6,
+              "min": 5,
+              "max": 6
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Virtuoso",
+          "tier": 1,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "# to Intelligence",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_328541901"
+                ],
+                "implicit": [
+                  "implicit.stat_328541901"
+                ],
+                "fractured": [
+                  "fractured.stat_328541901"
+                ],
+                "enchant": [
+                  "enchant.stat_328541901"
+                ],
+                "rune": [
+                  "rune.stat_328541901"
+                ],
+                "desecrated": [
+                  "desecrated.stat_328541901"
+                ],
+                "crafted": [
+                  "crafted.stat_328541901"
+                ]
+              }
+            },
+            "translation": {
+              "string": "# to Intelligence"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 32,
+              "min": 31,
+              "max": 33
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Kiln",
+          "tier": 5,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% to Fire Resistance",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_3372524247"
+                ],
+                "implicit": [
+                  "implicit.stat_3372524247"
+                ],
+                "fractured": [
+                  "fractured.stat_3372524247"
+                ],
+                "enchant": [
+                  "enchant.stat_3372524247"
+                ],
+                "rune": [
+                  "rune.stat_3372524247"
+                ],
+                "desecrated": [
+                  "desecrated.stat_3372524247"
+                ],
+                "crafted": [
+                  "crafted.stat_3372524247"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% to Fire Resistance"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 24,
+              "min": 21,
+              "max": 25
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Ice",
+          "tier": 2,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% to Cold Resistance",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_4220027924"
+                ],
+                "implicit": [
+                  "implicit.stat_4220027924"
+                ],
+                "fractured": [
+                  "fractured.stat_4220027924"
+                ],
+                "enchant": [
+                  "enchant.stat_4220027924"
+                ],
+                "rune": [
+                  "rune.stat_4220027924"
+                ],
+                "desecrated": [
+                  "desecrated.stat_4220027924"
+                ],
+                "crafted": [
+                  "crafted.stat_4220027924"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% to Cold Resistance"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 40,
+              "min": 36,
+              "max": 40
+            }
+          }
+        ]
+      }
+    ],
+    "statsByType": [
+      {
+        "ref": "# to Dexterity",
+        "type": "implicit",
+        "sources": [
+          {
+            "value": 14,
+            "min": 10,
+            "max": 15
+          }
+        ]
+      },
+      {
+        "ref": "#% increased maximum Mana",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 6,
+            "min": 5,
+            "max": 6
+          }
+        ]
+      },
+      {
+        "ref": "# to Intelligence",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 32,
+            "min": 31,
+            "max": 33
+          }
+        ]
+      },
+      {
+        "ref": "#% to Fire Resistance",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 24,
+            "min": 21,
+            "max": 25
+          }
+        ]
+      },
+      {
+        "ref": "#% to Cold Resistance",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 40,
+            "min": 36,
+            "max": 40
+          }
+        ]
+      }
+    ]
+  },
+  "filters": {
+    "searchExact": {
+      "baseType": "Jade Amulet",
+      "baseTypeTrade": "Jade Amulet"
+    },
+    "trade": {
+      "offline": false,
+      "onlineInLeague": false,
+      "listingType": "securable",
+      "listed": null,
+      "league": "Standard",
+      "collapseListings": "api"
+    },
+    "searchRelaxed": {
+      "category": "Amulet",
+      "disabled": false
+    },
+    "itemEditorSelection": {
+      "disabled": true,
+      "editing": false,
+      "value": "None"
+    },
+    "corrupted": {
+      "value": false,
+      "twice": false,
+      "exact": false
+    },
+    "rarity": {
+      "value": "nonunique",
+      "disabled": false
+    },
+    "itemLevel": {
+      "value": 81,
+      "disabled": true
+    }
+  },
+  "stats": [
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_elemental_resistance"
+      ],
+      "statRef": "#% total Elemental Resistance",
+      "text": "#% total Elemental Resistance ",
+      "tag": "pseudo",
+      "disabled": false,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Kiln",
+          "tier": 5,
+          "tags": []
+        },
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Ice",
+          "tier": 2,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 64,
+        "min": 57,
+        "default": {
+          "min": 57,
+          "max": 65
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.875
+      }
+    },
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_cold_resistance"
+      ],
+      "statRef": "#% total to Cold Resistance",
+      "text": "#% total to Cold Resistance ",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": "filters.hide_ele_res",
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Ice",
+          "tier": 2,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 40,
+        "min": 36,
+        "default": {
+          "min": 36,
+          "max": 40
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 1
+      }
+    },
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_dexterity"
+      ],
+      "statRef": "+# total to Dexterity",
+      "text": "+# total to Dexterity ",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "implicit",
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 14,
+        "min": 12,
+        "default": {
+          "min": 12,
+          "max": 15
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.8
+      }
+    },
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_intelligence"
+      ],
+      "statRef": "+# total to Intelligence",
+      "text": "+# total to Intelligence ",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Virtuoso",
+          "tier": 1,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 32,
+        "min": 31,
+        "default": {
+          "min": 31,
+          "max": 33
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.5
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_2748665614"
+      ],
+      "statRef": "#% increased maximum Mana",
+      "text": "#% increased maximum Mana",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Perceptive",
+          "tier": 2,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 6,
+        "min": 5,
+        "default": {
+          "min": 5,
+          "max": 6
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 1
+      }
+    },
+    {
+      "tradeId": [
+        "item.has_empty_modifier"
+      ],
+      "statRef": "# Empty Modifier",
+      "text": "# Empty Modifier",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": "filters.hide_empty_mod",
+      "option": {
+        "value": 1
+      },
+      "oils": null,
+      "sources": [],
+      "roll": {
+        "value": 2,
+        "min": 2,
+        "default": {
+          "min": 2,
+          "max": 2
+        },
+        "dp": false,
+        "isNegated": false
+      }
+    }
+  ],
+  "rung0": {
+    "stats": [
+      "pseudo.pseudo_total_elemental_resistance",
+      "pseudo.pseudo_total_dexterity",
+      "pseudo.pseudo_total_intelligence",
+      "explicit.stat_2748665614"
+    ],
+    "body": "{\"query\":{\"status\":{\"option\":\"securable\"},\"stats\":[{\"type\":\"and\",\"filters\":[{\"id\":\"pseudo.pseudo_total_elemental_resistance\",\"value\":{\"min\":57},\"disabled\":false},{\"id\":\"pseudo.pseudo_total_dexterity\",\"value\":{\"min\":12},\"disabled\":false},{\"id\":\"pseudo.pseudo_total_intelligence\",\"value\":{\"min\":31},\"disabled\":false},{\"id\":\"explicit.stat_2748665614\",\"value\":{\"min\":5},\"disabled\":false}]}],\"filters\":{\"trade_filters\":{\"filters\":{\"collapse\":{\"option\":\"true\"}}},\"type_filters\":{\"filters\":{\"category\":{\"option\":\"accessory.amulet\"},\"rarity\":{\"option\":\"nonunique\"}}},\"misc_filters\":{\"filters\":{\"identified\":{\"option\":\"true\"},\"corrupted\":{\"option\":\"false\"},\"mirrored\":{\"option\":\"false\"},\"sanctified\":{\"option\":\"false\"}}}}},\"sort\":{\"price\":\"asc\"}}",
+    "bodyError": null
+  }
+}

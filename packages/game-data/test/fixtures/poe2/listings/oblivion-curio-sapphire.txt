@@ -1,0 +1,17 @@
+Item Class: Jewels
+Rarity: Rare
+Oblivion Curio
+Sapphire
+--------
+Item Level: 58
+--------
+{ Prefix Modifier "Jolting" (Tier: 1) — Elemental, Lightning, Ailment }
+11(10-15)% increased Magnitude of Shock you inflict
+{ Prefix Modifier "Overgrown" (Tier: 1) — Damage }
+14(5-15)% increased Damage with Plant Skills
+{ Suffix Modifier "of Infusion" (Tier: 1) — Life }
+3(2-3)% of Damage taken Recouped as Life
+--------
+Place into an allocated Jewel Socket on the Passive Skill Tree. Right click to remove from the Socket.
+--------
+Note: ~b/o 33 exalted

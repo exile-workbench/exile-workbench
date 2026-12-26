@@ -1,0 +1,676 @@
+{
+  "oracle": "poe2/renderer/src: parseClipboard -> createPresets (the active preset) -> createTradeRequest over the suggester rung 0 (cloneStats + unimpose); pseudo rules on (#513); the live trade-data lookups stubbed to no-ops",
+  "item": "ring-494e24d91497.txt",
+  "opts": {
+    "league": "Standard",
+    "currency": null,
+    "listingType": "securable",
+    "collapseListings": "api",
+    "activateStockFilter": false,
+    "searchStatRange": 10,
+    "useEn": true,
+    "defaultAllSelected": false
+  },
+  "active": "filters.preset_pseudo",
+  "parsed": {
+    "rarity": "Rare",
+    "category": "Ring",
+    "name": "Prismatic Ring",
+    "refName": "Prismatic Ring",
+    "itemLevel": 76,
+    "quality": null,
+    "isUnidentified": false,
+    "isCorrupted": false,
+    "isMirrored": false,
+    "isFractured": false,
+    "isSanctified": false,
+    "requires": {
+      "level": 52,
+      "str": 0,
+      "dex": 0,
+      "int": 0
+    },
+    "note": null,
+    "unknownModifiers": [],
+    "newMods": [
+      {
+        "info": {
+          "type": "implicit",
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% to all Elemental Resistances",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_2901986750"
+                ],
+                "implicit": [
+                  "implicit.stat_2901986750"
+                ],
+                "fractured": [
+                  "fractured.stat_2901986750"
+                ],
+                "enchant": [
+                  "enchant.stat_2901986750"
+                ],
+                "rune": [
+                  "rune.stat_2901986750"
+                ],
+                "desecrated": [
+                  "desecrated.stat_2901986750"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% to all Elemental Resistances"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 9,
+              "min": 7,
+              "max": 10
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Elusory",
+          "tier": 2,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "# to Evasion Rating",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_2144192055"
+                ],
+                "fractured": [
+                  "fractured.stat_2144192055"
+                ],
+                "desecrated": [
+                  "desecrated.stat_2144192055"
+                ]
+              }
+            },
+            "translation": {
+              "string": "# to Evasion Rating"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 183,
+              "min": 175,
+              "max": 202
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Rotund",
+          "tier": 2,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "# to maximum Life",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_3299347043"
+                ],
+                "implicit": [
+                  "implicit.stat_3299347043"
+                ],
+                "fractured": [
+                  "fractured.stat_3299347043"
+                ],
+                "enchant": [
+                  "enchant.stat_3299347043"
+                ],
+                "rune": [
+                  "rune.stat_3299347043"
+                ],
+                "desecrated": [
+                  "desecrated.stat_3299347043"
+                ],
+                "crafted": [
+                  "crafted.stat_3299347043"
+                ]
+              }
+            },
+            "translation": {
+              "string": "# to maximum Life"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 95,
+              "min": 85,
+              "max": 99
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Salamander",
+          "tier": 7,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% to Fire Resistance",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_3372524247"
+                ],
+                "implicit": [
+                  "implicit.stat_3372524247"
+                ],
+                "fractured": [
+                  "fractured.stat_3372524247"
+                ],
+                "enchant": [
+                  "enchant.stat_3372524247"
+                ],
+                "rune": [
+                  "rune.stat_3372524247"
+                ],
+                "desecrated": [
+                  "desecrated.stat_3372524247"
+                ],
+                "crafted": [
+                  "crafted.stat_3372524247"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% to Fire Resistance"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 13,
+              "min": 11,
+              "max": 15
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Starfish",
+          "tier": 4,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "# Life Regeneration per second",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_3325883026"
+                ],
+                "implicit": [
+                  "implicit.stat_3325883026"
+                ],
+                "fractured": [
+                  "fractured.stat_3325883026"
+                ],
+                "rune": [
+                  "rune.stat_3325883026"
+                ],
+                "desecrated": [
+                  "desecrated.stat_3325883026"
+                ]
+              }
+            },
+            "translation": {
+              "string": "# Life Regeneration per second"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": true,
+              "value": 5.9,
+              "min": 4.1,
+              "max": 6
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Remora",
+          "tier": 1,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "Leech #% of Physical Attack Damage as Life",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_2557965901"
+                ],
+                "fractured": [
+                  "fractured.stat_2557965901"
+                ],
+                "enchant": [
+                  "enchant.stat_2557965901"
+                ],
+                "desecrated": [
+                  "desecrated.stat_2557965901"
+                ]
+              }
+            },
+            "translation": {
+              "string": "Leech #% of Physical Attack Damage as Life"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": true,
+              "value": 7.31,
+              "min": 7,
+              "max": 7.9
+            }
+          }
+        ]
+      }
+    ],
+    "statsByType": [
+      {
+        "ref": "#% to all Elemental Resistances",
+        "type": "implicit",
+        "sources": [
+          {
+            "value": 9,
+            "min": 7,
+            "max": 10
+          }
+        ]
+      },
+      {
+        "ref": "# to Evasion Rating",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 183,
+            "min": 175,
+            "max": 202
+          }
+        ]
+      },
+      {
+        "ref": "# to maximum Life",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 95,
+            "min": 85,
+            "max": 99
+          }
+        ]
+      },
+      {
+        "ref": "#% to Fire Resistance",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 13,
+            "min": 11,
+            "max": 15
+          }
+        ]
+      },
+      {
+        "ref": "# Life Regeneration per second",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 5.9,
+            "min": 4.1,
+            "max": 6
+          }
+        ]
+      },
+      {
+        "ref": "Leech #% of Physical Attack Damage as Life",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 7.31,
+            "min": 7,
+            "max": 7.9
+          }
+        ]
+      }
+    ]
+  },
+  "filters": {
+    "searchExact": {
+      "baseType": "Prismatic Ring",
+      "baseTypeTrade": "Prismatic Ring"
+    },
+    "trade": {
+      "offline": false,
+      "onlineInLeague": false,
+      "listingType": "securable",
+      "listed": null,
+      "league": "Standard",
+      "collapseListings": "api"
+    },
+    "searchRelaxed": {
+      "category": "Ring",
+      "disabled": false
+    },
+    "itemEditorSelection": {
+      "disabled": true,
+      "editing": false,
+      "value": "None"
+    },
+    "corrupted": {
+      "value": false,
+      "twice": false,
+      "exact": false
+    },
+    "rarity": {
+      "value": "nonunique",
+      "disabled": false
+    },
+    "itemLevel": {
+      "value": 76,
+      "disabled": true
+    }
+  },
+  "stats": [
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_all_elemental_resistances"
+      ],
+      "statRef": "#% total to all Elemental Resistances",
+      "text": "#% total to all Elemental Resistances ",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": "filters.hide_total_all_res",
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "implicit",
+          "tags": []
+        },
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Salamander",
+          "tier": 7,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 9,
+        "min": 8,
+        "default": {
+          "min": 8,
+          "max": 10
+        },
+        "dp": false,
+        "isNegated": false
+      }
+    },
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_elemental_resistance"
+      ],
+      "statRef": "#% total Elemental Resistance",
+      "text": "#% total Elemental Resistance ",
+      "tag": "pseudo",
+      "disabled": false,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "implicit",
+          "tags": []
+        },
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Salamander",
+          "tier": 7,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 40,
+        "min": 36,
+        "default": {
+          "min": 36,
+          "max": 44
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.6153846153846154
+      }
+    },
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_fire_resistance"
+      ],
+      "statRef": "#% total to Fire Resistance",
+      "text": "#% total to Fire Resistance ",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": "filters.hide_ele_res",
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "implicit",
+          "tags": []
+        },
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Salamander",
+          "tier": 7,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 22,
+        "min": 19,
+        "default": {
+          "min": 19,
+          "max": 25
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.5714285714285714
+      }
+    },
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_life"
+      ],
+      "statRef": "+# total maximum Life",
+      "text": "+# total maximum Life ",
+      "tag": "pseudo",
+      "disabled": false,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Rotund",
+          "tier": 2,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 95,
+        "min": 85,
+        "default": {
+          "min": 85,
+          "max": 99
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.7142857142857143
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_2144192055"
+      ],
+      "statRef": "# to Evasion Rating",
+      "text": "# to Evasion Rating",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Elusory",
+          "tier": 2,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 183,
+        "min": 175,
+        "default": {
+          "min": 175,
+          "max": 202
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.2962962962962963
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_3325883026"
+      ],
+      "statRef": "# Life Regeneration per second",
+      "text": "# Life Regeneration per second",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Starfish",
+          "tier": 4,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 5.9,
+        "min": 5.3,
+        "default": {
+          "min": 5.3,
+          "max": 6
+        },
+        "dp": true,
+        "isNegated": false,
+        "goodness": 0.9473684210526317
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_2557965901"
+      ],
+      "statRef": "Leech #% of Physical Attack Damage as Life",
+      "text": "Leech #% of Physical Attack Damage as Life",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Remora",
+          "tier": 1,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 7.3,
+        "min": 7,
+        "default": {
+          "min": 7,
+          "max": 7.9
+        },
+        "dp": true,
+        "isNegated": false,
+        "goodness": 0.3444444444444439
+      }
+    },
+    {
+      "tradeId": [
+        "item.has_empty_modifier"
+      ],
+      "statRef": "# Empty Modifier",
+      "text": "# Empty Modifier",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": "filters.hide_empty_mod",
+      "option": {
+        "value": 1
+      },
+      "oils": null,
+      "sources": [],
+      "roll": {
+        "value": 1,
+        "min": 1,
+        "default": {
+          "min": 1,
+          "max": 1
+        },
+        "dp": false,
+        "isNegated": false
+      }
+    }
+  ],
+  "rung0": {
+    "stats": [
+      "pseudo.pseudo_total_elemental_resistance",
+      "pseudo.pseudo_total_life",
+      "explicit.stat_2144192055",
+      "explicit.stat_3325883026",
+      "explicit.stat_2557965901"
+    ],
+    "body": "{\"query\":{\"status\":{\"option\":\"securable\"},\"stats\":[{\"type\":\"and\",\"filters\":[{\"id\":\"pseudo.pseudo_total_elemental_resistance\",\"value\":{\"min\":36},\"disabled\":false},{\"id\":\"pseudo.pseudo_total_life\",\"value\":{\"min\":85},\"disabled\":false},{\"id\":\"explicit.stat_2144192055\",\"value\":{\"min\":175},\"disabled\":false},{\"id\":\"explicit.stat_3325883026\",\"value\":{\"min\":5.3},\"disabled\":false},{\"id\":\"explicit.stat_2557965901\",\"value\":{\"min\":7},\"disabled\":false}]}],\"filters\":{\"trade_filters\":{\"filters\":{\"collapse\":{\"option\":\"true\"}}},\"type_filters\":{\"filters\":{\"category\":{\"option\":\"accessory.ring\"},\"rarity\":{\"option\":\"nonunique\"}}},\"misc_filters\":{\"filters\":{\"identified\":{\"option\":\"true\"},\"corrupted\":{\"option\":\"false\"},\"mirrored\":{\"option\":\"false\"},\"sanctified\":{\"option\":\"false\"}}}}},\"sort\":{\"price\":\"asc\"}}",
+    "bodyError": null
+  }
+}

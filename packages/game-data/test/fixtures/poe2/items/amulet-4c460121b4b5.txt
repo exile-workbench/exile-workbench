@@ -1,0 +1,22 @@
+Item Class: Amulets
+Rarity: Rare
+Doom Idol
+Azure Amulet
+--------
+Requires: Level 40
+--------
+Item Level: 82
+--------
+{ Implicit Modifier }
+26(20-30)% increased Mana Regeneration Rate
+--------
+{ Prefix Modifier "Lobstered" (Tier: 5) }
+21(21-26)% increased Armour
+{ Prefix Modifier "Healthy" (Tier: 8) }
++21(20-29) to maximum Life
+{ Suffix Modifier "of Sortilege" (Tier: 3) }
+19(19-21)% increased Cast Speed
+{ Suffix Modifier "of the Storm" (Tier: 6) }
++18(16-20)% to Lightning Resistance
+{ Suffix Modifier "of the Hydra" (Tier: 6) }
+7(6.1-9) Life Regeneration per second

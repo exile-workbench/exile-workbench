@@ -1,0 +1,304 @@
+{
+  "tables": {
+    "agent_price_items": {
+      "columns": [
+        { "name": "id", "type": "int8", "dims": 0 },
+        { "name": "created_at", "type": "int8", "dims": 0 },
+        { "name": "league", "type": "text", "dims": 0 },
+        { "name": "purpose", "type": "text", "dims": 0 },
+        { "name": "build", "type": "text", "dims": 0 },
+        { "name": "request", "type": "text", "dims": 0 },
+        { "name": "answer", "type": "text", "dims": 0 },
+        { "name": "status", "type": "int4", "dims": 0 },
+        { "name": "answer_status", "type": "text", "dims": 0 },
+        { "name": "rung0_hash", "type": "text", "dims": 0 },
+        { "name": "searches", "type": "int4", "dims": 0 },
+        { "name": "fetches", "type": "int4", "dims": 0 },
+        { "name": "ladder", "type": "text", "dims": 0 },
+        { "name": "listing_ids", "type": "text", "dims": 0 },
+        { "name": "replay_of", "type": "int8", "dims": 0 }
+      ],
+      "rows": [
+        {
+          "id": 1,
+          "created_at": 1793000000000,
+          "league": "Rise of the Abyssal",
+          "purpose": "panel",
+          "build": null,
+          "request": "{\"itemText\":\"Item Class: Rings\\nRarity: Rare\\nBlood Loop\\nRuby Ring\"}",
+          "answer": "{\"status\":\"ok\",\"price\":{\"amount\":3,\"currency\":\"exalted\"}}",
+          "status": 200,
+          "answer_status": "ok",
+          "rung0_hash": "r0-1",
+          "searches": 2,
+          "fetches": 1,
+          "ladder": null,
+          "listing_ids": "[\"L1\"]",
+          "replay_of": null
+        },
+        {
+          "id": 2,
+          "created_at": 1793000060000,
+          "league": "Rise of the Abyssal",
+          "purpose": "agent",
+          "build": null,
+          "request": "{\"itemText\":\"Item Class: Rings\\nRarity: Rare\\nGale Band\\nGold Ring\"}",
+          "answer": "{\"status\":\"no_market\"}",
+          "status": 200,
+          "answer_status": "no_market",
+          "rung0_hash": "r0-2",
+          "searches": 1,
+          "fetches": 0,
+          "ladder": null,
+          "listing_ids": null,
+          "replay_of": null
+        },
+        {
+          "id": 3,
+          "created_at": 1793000120000,
+          "league": "Rise of the Abyssal",
+          "purpose": "panel",
+          "build": null,
+          "request": "{\"itemText\":\"Item Class: Rings\\nRarity: Rare\\nBlood Loop\\nRuby Ring\"}",
+          "answer": "{\"error\":\"refused\"}",
+          "status": 400,
+          "answer_status": null,
+          "rung0_hash": null,
+          "searches": 0,
+          "fetches": 0,
+          "ladder": null,
+          "listing_ids": null,
+          "replay_of": null
+        },
+        {
+          "id": 4,
+          "created_at": 1793000180000,
+          "league": "Rise of the Abyssal",
+          "purpose": "panel",
+          "build": null,
+          "request": "{\"itemText\":\"Item Class: Rings\\nRarity: Rare\\nGale Band\\nGold Ring\"}",
+          "answer": "{\"status\":\"insufficient_data\"}",
+          "status": 200,
+          "answer_status": "insufficient_data",
+          "rung0_hash": "r0-4",
+          "searches": 3,
+          "fetches": 1,
+          "ladder": null,
+          "listing_ids": null,
+          "replay_of": null
+        },
+        {
+          "id": 5,
+          "created_at": 1793000240000,
+          "league": "Rise of the Abyssal",
+          "purpose": "panel",
+          "build": null,
+          "request": "{\"itemText\":\"Item Class: Rings\\nRarity: Rare\\nBlood Loop\\nRuby Ring\"}",
+          "answer": "{\"status\":\"no-market\"}",
+          "status": 200,
+          "answer_status": "no-market",
+          "rung0_hash": "r0-5",
+          "searches": 1,
+          "fetches": 0,
+          "ladder": null,
+          "listing_ids": null,
+          "replay_of": null
+        },
+        {
+          "id": 6,
+          "created_at": 1793000300000,
+          "league": "Rise of the Abyssal",
+          "purpose": "panel",
+          "build": null,
+          "request": "{\"itemText\":\"Item Class: Rings\\nRarity: Rare\\nGale Band\\nGold Ring\"}",
+          "answer": "{\"status\":\"no-mods\"}",
+          "status": 200,
+          "answer_status": "no-mods",
+          "rung0_hash": "r0-6",
+          "searches": 0,
+          "fetches": 0,
+          "ladder": null,
+          "listing_ids": null,
+          "replay_of": null
+        },
+        {
+          "id": 7,
+          "created_at": 1793000360000,
+          "league": "Rise of the Abyssal",
+          "purpose": "panel",
+          "build": null,
+          "request": "{\"itemText\":\"Item Class: Rings\\nRarity: Rare\\nBlood Loop\\nRuby Ring\"}",
+          "answer": null,
+          "status": 499,
+          "answer_status": null,
+          "rung0_hash": "r0-7",
+          "searches": 1,
+          "fetches": 0,
+          "ladder": null,
+          "listing_ids": null,
+          "replay_of": null
+        },
+        {
+          "id": 8,
+          "created_at": 1793000420000,
+          "league": "Rise of the Abyssal",
+          "purpose": "panel",
+          "build": null,
+          "request": "{\"itemText\":\"Item Class: Rings\\nRarity: Rare\\nBlood Loop\\nRuby Ring\"}",
+          "answer": "{\"status\":\"ok\",\"price\":{\"amount\":3,\"currency\":\"exalted\"}}",
+          "status": 200,
+          "answer_status": "ok",
+          "rung0_hash": "r0-8",
+          "searches": 0,
+          "fetches": 0,
+          "ladder": null,
+          "listing_ids": "[\"L1\"]",
+          "replay_of": 1
+        },
+        {
+          "id": 9,
+          "created_at": 1793000480000,
+          "league": "Rise of the Abyssal",
+          "purpose": "panel",
+          "build": null,
+          "request": "",
+          "answer": null,
+          "status": 200,
+          "answer_status": "ok",
+          "rung0_hash": "r0-9",
+          "searches": 0,
+          "fetches": 0,
+          "ladder": null,
+          "listing_ids": null,
+          "replay_of": null
+        }
+      ]
+    },
+    "my_listings": {
+      "columns": [
+        { "name": "listing_id", "type": "text", "dims": 0 },
+        { "name": "league", "type": "text", "dims": 0 },
+        { "name": "account", "type": "text", "dims": 0 },
+        { "name": "price_amount", "type": "float8", "dims": 0 },
+        { "name": "price_currency", "type": "text", "dims": 0 },
+        { "name": "first_seen", "type": "int8", "dims": 0 },
+        { "name": "last_seen", "type": "int8", "dims": 0 },
+        { "name": "sold_at", "type": "int8", "dims": 0 },
+        { "name": "raw", "type": "text", "dims": 0 },
+        { "name": "delisted_at", "type": "int8", "dims": 0 }
+      ],
+      "rows": [
+        {
+          "listing_id": "L1",
+          "league": "Rise of the Abyssal",
+          "account": "Me#0001",
+          "price_amount": 3,
+          "price_currency": "exalted",
+          "first_seen": 1793000000000,
+          "last_seen": 1793000600000,
+          "sold_at": 1793000500000,
+          "raw": null,
+          "delisted_at": null
+        },
+        {
+          "listing_id": "L2",
+          "league": "Rise of the Abyssal",
+          "account": "Me#0001",
+          "price_amount": 1,
+          "price_currency": "divine",
+          "first_seen": 1793000000000,
+          "last_seen": 1793000600000,
+          "sold_at": null,
+          "raw": null,
+          "delisted_at": null
+        }
+      ]
+    },
+    "merchant_sales": {
+      "columns": [
+        { "name": "id", "type": "int8", "dims": 0 },
+        { "name": "league", "type": "text", "dims": 0 },
+        { "name": "listing_id", "type": "text", "dims": 0 },
+        { "name": "sold_at", "type": "int8", "dims": 0 },
+        { "name": "price_amount", "type": "float8", "dims": 0 },
+        { "name": "price_currency", "type": "text", "dims": 0 },
+        { "name": "chaos_value", "type": "float8", "dims": 0 },
+        { "name": "divine_chaos", "type": "float8", "dims": 0 },
+        { "name": "item", "type": "text", "dims": 0 },
+        { "name": "first_seen", "type": "int8", "dims": 0 }
+      ],
+      "rows": [
+        {
+          "id": 1,
+          "league": "Rise of the Abyssal",
+          "listing_id": "L1",
+          "sold_at": 1793000500000,
+          "price_amount": 3,
+          "price_currency": "exalted",
+          "chaos_value": null,
+          "divine_chaos": 150,
+          "item": "{\"name\":\"Blood Loop\"}",
+          "first_seen": 1793000550000
+        },
+        {
+          "id": 2,
+          "league": "Rise of the Abyssal",
+          "listing_id": "L9",
+          "sold_at": 1793000700000,
+          "price_amount": null,
+          "price_currency": null,
+          "chaos_value": null,
+          "divine_chaos": null,
+          "item": null,
+          "first_seen": 1793000750000
+        }
+      ]
+    },
+    "vision_samples": {
+      "columns": [
+        { "name": "id", "type": "int8", "dims": 0 },
+        { "name": "ts", "type": "int8", "dims": 0 },
+        { "name": "kind", "type": "text", "dims": 0 },
+        { "name": "label", "type": "text", "dims": 0 },
+        { "name": "source", "type": "text", "dims": 0 },
+        { "name": "context", "type": "text", "dims": 0 },
+        { "name": "png", "type": "bytea", "dims": 0 }
+      ],
+      "rows": [
+        {
+          "id": 1,
+          "ts": 1793000000000,
+          "kind": "tooltip",
+          "label": null,
+          "source": "overlay",
+          "context": "{}",
+          "png": "cG5nLW9uZQ=="
+        },
+        {
+          "id": 2,
+          "ts": 1793000060000,
+          "kind": "tooltip",
+          "label": "ring",
+          "source": "overlay",
+          "context": "{}",
+          "png": "cG5nLXR3bw=="
+        }
+      ]
+    },
+    "meta": {
+      "columns": [
+        { "name": "key", "type": "text", "dims": 0 },
+        { "name": "value", "type": "text", "dims": 0 }
+      ],
+      "rows": [{ "key": "schema", "value": "30" }]
+    },
+    "schemaversions": {
+      "columns": [
+        { "name": "schemaversionsid", "type": "int4", "dims": 0 },
+        { "name": "scriptname", "type": "varchar", "dims": 0 },
+        { "name": "applied", "type": "timestamp", "dims": 0 }
+      ],
+      "rows": []
+    }
+  }
+}

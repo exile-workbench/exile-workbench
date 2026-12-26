@@ -1,0 +1,480 @@
+{
+  "oracle": "poe2/renderer/src: parseClipboard -> createPresets (the active preset) -> createTradeRequest over the suggester rung 0 (cloneStats + unimpose); pseudo rules on (#513); the live trade-data lookups stubbed to no-ops",
+  "item": "helmet-046d240b6e27.txt",
+  "opts": {
+    "league": "Standard",
+    "currency": null,
+    "listingType": "securable",
+    "collapseListings": "api",
+    "activateStockFilter": false,
+    "searchStatRange": 10,
+    "useEn": true,
+    "defaultAllSelected": false
+  },
+  "active": "filters.preset_pseudo",
+  "parsed": {
+    "rarity": "Rare",
+    "category": "Helmet",
+    "name": "Jade Tiara",
+    "refName": "Jade Tiara",
+    "itemLevel": 53,
+    "quality": null,
+    "isUnidentified": false,
+    "isCorrupted": false,
+    "isMirrored": false,
+    "isFractured": false,
+    "isSanctified": false,
+    "requires": {
+      "level": 50,
+      "str": 0,
+      "dex": 0,
+      "int": 71
+    },
+    "note": null,
+    "unknownModifiers": [],
+    "newMods": [
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Radiating",
+          "tier": 4,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "# to maximum Energy Shield",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_4052037485"
+                ],
+                "fractured": [
+                  "fractured.stat_4052037485"
+                ],
+                "rune": [
+                  "rune.stat_4052037485"
+                ],
+                "desecrated": [
+                  "desecrated.stat_4052037485"
+                ]
+              }
+            },
+            "translation": {
+              "string": "# to maximum Energy Shield"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 40,
+              "min": 36,
+              "max": 41
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Steady",
+          "tier": 4,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "# to Accuracy Rating",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_803737631"
+                ],
+                "implicit": [
+                  "implicit.stat_803737631"
+                ],
+                "fractured": [
+                  "fractured.stat_803737631"
+                ],
+                "enchant": [
+                  "enchant.stat_803737631"
+                ],
+                "rune": [
+                  "rune.stat_803737631"
+                ],
+                "desecrated": [
+                  "desecrated.stat_803737631"
+                ],
+                "crafted": [
+                  "crafted.stat_803737631"
+                ]
+              }
+            },
+            "translation": {
+              "string": "# to Accuracy Rating"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 227,
+              "min": 168,
+              "max": 236
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Magpie's",
+          "tier": 3,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% increased Rarity of Items found",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_3917489142"
+                ],
+                "implicit": [
+                  "implicit.stat_3917489142"
+                ],
+                "fractured": [
+                  "fractured.stat_3917489142"
+                ],
+                "enchant": [
+                  "enchant.stat_3917489142"
+                ],
+                "rune": [
+                  "rune.stat_3917489142"
+                ],
+                "desecrated": [
+                  "desecrated.stat_3917489142"
+                ],
+                "crafted": [
+                  "crafted.stat_3917489142"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% increased Rarity of Items found"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 11,
+              "min": 8,
+              "max": 11
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Buffering",
+          "tier": 1,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% increased Energy Shield Recharge Rate",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_2339757871"
+                ],
+                "implicit": [
+                  "implicit.stat_2339757871"
+                ],
+                "fractured": [
+                  "fractured.stat_2339757871"
+                ],
+                "rune": [
+                  "rune.stat_2339757871"
+                ],
+                "desecrated": [
+                  "desecrated.stat_2339757871"
+                ],
+                "crafted": [
+                  "crafted.stat_2339757871"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% increased Energy Shield Recharge Rate"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 18,
+              "min": 16,
+              "max": 19
+            }
+          }
+        ]
+      }
+    ],
+    "statsByType": [
+      {
+        "ref": "# to maximum Energy Shield",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 40,
+            "min": 36,
+            "max": 41
+          }
+        ]
+      },
+      {
+        "ref": "# to Accuracy Rating",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 227,
+            "min": 168,
+            "max": 236
+          }
+        ]
+      },
+      {
+        "ref": "#% increased Rarity of Items found",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 11,
+            "min": 8,
+            "max": 11
+          }
+        ]
+      },
+      {
+        "ref": "#% increased Energy Shield Recharge Rate",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 18,
+            "min": 16,
+            "max": 19
+          }
+        ]
+      }
+    ]
+  },
+  "filters": {
+    "searchExact": {
+      "baseType": "Jade Tiara",
+      "baseTypeTrade": "Jade Tiara"
+    },
+    "trade": {
+      "offline": false,
+      "onlineInLeague": false,
+      "listingType": "securable",
+      "listed": null,
+      "league": "Standard",
+      "collapseListings": "api"
+    },
+    "searchRelaxed": {
+      "category": "Helmet",
+      "disabled": false
+    },
+    "augmentSockets": {
+      "value": 1,
+      "disabled": true
+    },
+    "itemEditorSelection": {
+      "disabled": true,
+      "editing": false,
+      "value": "None"
+    },
+    "requires": {
+      "level": {
+        "value": 50,
+        "disabled": true
+      }
+    },
+    "corrupted": {
+      "value": false,
+      "twice": false,
+      "exact": false
+    },
+    "rarity": {
+      "value": "nonunique",
+      "disabled": false
+    },
+    "itemLevel": {
+      "value": 53,
+      "disabled": true
+    },
+    "tempAugmentStorage": []
+  },
+  "stats": [
+    {
+      "tradeId": [
+        "item.energy_shield"
+      ],
+      "statRef": "Energy Shield: #",
+      "text": "Energy Shield: #",
+      "tag": "property",
+      "disabled": false,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Radiating",
+          "tier": 4,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 135,
+        "min": 130,
+        "default": {
+          "min": 130,
+          "max": 137
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.8000000000000019
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_803737631"
+      ],
+      "statRef": "# to Accuracy Rating",
+      "text": "# to Accuracy Rating",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Steady",
+          "tier": 4,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 227,
+        "min": 204,
+        "default": {
+          "min": 204,
+          "max": 236
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.8676470588235294
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_3917489142"
+      ],
+      "statRef": "#% increased Rarity of Items found",
+      "text": "#% increased Rarity of Items found",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Magpie's",
+          "tier": 3,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 11,
+        "min": 9,
+        "default": {
+          "min": 9,
+          "max": 11
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 1
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_2339757871"
+      ],
+      "statRef": "#% increased Energy Shield Recharge Rate",
+      "text": "#% increased Energy Shield Recharge Rate",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Buffering",
+          "tier": 1,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 18,
+        "min": 16,
+        "default": {
+          "min": 16,
+          "max": 19
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.6666666666666666
+      }
+    },
+    {
+      "tradeId": [
+        "item.has_empty_modifier"
+      ],
+      "statRef": "# Empty Modifier",
+      "text": "# Empty Modifier",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": "filters.hide_empty_mod",
+      "option": {
+        "value": 2
+      },
+      "oils": null,
+      "sources": [],
+      "roll": {
+        "value": 2,
+        "min": 2,
+        "default": {
+          "min": 2,
+          "max": 2
+        },
+        "dp": false,
+        "isNegated": false
+      }
+    }
+  ],
+  "rung0": {
+    "stats": [
+      "item.energy_shield",
+      "explicit.stat_803737631",
+      "explicit.stat_3917489142",
+      "explicit.stat_2339757871"
+    ],
+    "body": "{\"query\":{\"status\":{\"option\":\"securable\"},\"stats\":[{\"type\":\"and\",\"filters\":[{\"id\":\"explicit.stat_803737631\",\"value\":{\"min\":204},\"disabled\":false},{\"id\":\"explicit.stat_3917489142\",\"value\":{\"min\":9},\"disabled\":false},{\"id\":\"explicit.stat_2339757871\",\"value\":{\"min\":16},\"disabled\":false}]}],\"filters\":{\"trade_filters\":{\"filters\":{\"collapse\":{\"option\":\"true\"}}},\"type_filters\":{\"filters\":{\"category\":{\"option\":\"armour.helmet\"},\"rarity\":{\"option\":\"nonunique\"}}},\"misc_filters\":{\"filters\":{\"identified\":{\"option\":\"true\"},\"corrupted\":{\"option\":\"false\"},\"mirrored\":{\"option\":\"false\"},\"sanctified\":{\"option\":\"false\"}}},\"equipment_filters\":{\"filters\":{\"es\":{\"min\":130}}}}},\"sort\":{\"price\":\"asc\"}}",
+    "bodyError": null
+  }
+}

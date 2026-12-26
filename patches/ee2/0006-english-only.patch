@@ -1,0 +1,26 @@
+ee2/0006-english-only: a stored config naming any language other than en loads as en with realm
+pc-ggg and the default trade site, through normalizeLanguage of @ew/poe2-panel/english-only (S6 R8, AC8).
+Cut on top of 0001 (its alias).
+
+diff --git a/renderer/src/web/Config.ts b/renderer/src/web/Config.ts
+index cb431ff1..b16e75e5 100644
+--- a/renderer/src/web/Config.ts
++++ b/renderer/src/web/Config.ts
+@@ -10,6 +10,7 @@ import type { ItemCheckWidget } from "./item-check/widget";
+ import type { ItemSearchWidget } from "./item-search/widget";
+ import { registry as widgetRegistry } from "./overlay/widget-registry.js";
+ import { LibraryWidget } from "./library/widget";
++import { normalizeLanguage } from "@ew/poe2-panel/english-only";
+ 
+ const _config = shallowRef<Config | null>(null);
+ let _lastSavedConfig: Config | null = null;
+@@ -718,7 +719,8 @@ function upgradeConfig(_config: Config): Config {
+ 
+   /* eslint-enable */
+ 
+-  return config as unknown as Config;
++  // EW: English only (S6 R8), at any configVersion: another stored language loads as en.
++  return normalizeLanguage(config) as unknown as Config;
+ }
+ 
+ function getConfigForHost(): HostConfig {

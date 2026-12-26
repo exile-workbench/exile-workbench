@@ -1,0 +1,521 @@
+{
+  "oracle": "poe2/renderer/src: parseClipboard -> createPresets (the active preset) -> createTradeRequest over the suggester rung 0 (cloneStats + unimpose); pseudo rules on (#513); the live trade-data lookups stubbed to no-ops",
+  "item": "boots-f86eb1590a23.txt",
+  "opts": {
+    "league": "Standard",
+    "currency": null,
+    "listingType": "securable",
+    "collapseListings": "api",
+    "activateStockFilter": false,
+    "searchStatRange": 10,
+    "useEn": true,
+    "defaultAllSelected": false
+  },
+  "active": "filters.preset_pseudo",
+  "parsed": {
+    "rarity": "Rare",
+    "category": "Boots",
+    "name": "Quickslip Shoes",
+    "refName": "Quickslip Shoes",
+    "itemLevel": 75,
+    "quality": null,
+    "isUnidentified": false,
+    "isCorrupted": false,
+    "isMirrored": false,
+    "isFractured": false,
+    "isSanctified": false,
+    "requires": {
+      "level": 75,
+      "str": 0,
+      "dex": 56,
+      "int": 56
+    },
+    "note": null,
+    "unknownModifiers": [],
+    "newMods": [
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Trickster's",
+          "tier": 1,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% increased Evasion and Energy Shield",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_1999113824"
+                ],
+                "fractured": [
+                  "fractured.stat_1999113824"
+                ],
+                "enchant": [
+                  "enchant.stat_1999113824"
+                ],
+                "desecrated": [
+                  "desecrated.stat_1999113824"
+                ],
+                "crafted": [
+                  "crafted.stat_1999113824"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% increased Evasion and Energy Shield"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 40,
+              "min": 39,
+              "max": 42
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Opalescent",
+          "tier": 3,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "# to maximum Mana",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_1050105434"
+                ],
+                "implicit": [
+                  "implicit.stat_1050105434"
+                ],
+                "fractured": [
+                  "fractured.stat_1050105434"
+                ],
+                "enchant": [
+                  "enchant.stat_1050105434"
+                ],
+                "rune": [
+                  "rune.stat_1050105434"
+                ],
+                "desecrated": [
+                  "desecrated.stat_1050105434"
+                ],
+                "crafted": [
+                  "crafted.stat_1050105434"
+                ]
+              }
+            },
+            "translation": {
+              "string": "# to maximum Mana"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 86,
+              "min": 80,
+              "max": 89
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Virtuoso",
+          "tier": 1,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "# to Intelligence",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_328541901"
+                ],
+                "implicit": [
+                  "implicit.stat_328541901"
+                ],
+                "fractured": [
+                  "fractured.stat_328541901"
+                ],
+                "enchant": [
+                  "enchant.stat_328541901"
+                ],
+                "rune": [
+                  "rune.stat_328541901"
+                ],
+                "desecrated": [
+                  "desecrated.stat_328541901"
+                ],
+                "crafted": [
+                  "crafted.stat_328541901"
+                ]
+              }
+            },
+            "translation": {
+              "string": "# to Intelligence"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 33,
+              "min": 31,
+              "max": 33
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Stone Skin",
+          "tier": 9,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "# to Stun Threshold",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_915769802"
+                ],
+                "fractured": [
+                  "fractured.stat_915769802"
+                ],
+                "rune": [
+                  "rune.stat_915769802"
+                ],
+                "desecrated": [
+                  "desecrated.stat_915769802"
+                ],
+                "crafted": [
+                  "crafted.stat_915769802"
+                ]
+              }
+            },
+            "translation": {
+              "string": "# to Stun Threshold"
+            },
+            "roll": {
+              "unscalable": false,
+              "legacy": true,
+              "dp": false,
+              "value": 178,
+              "min": 30,
+              "max": 178
+            }
+          }
+        ]
+      }
+    ],
+    "statsByType": [
+      {
+        "ref": "#% increased Evasion and Energy Shield",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 40,
+            "min": 39,
+            "max": 42
+          }
+        ]
+      },
+      {
+        "ref": "# to maximum Mana",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 86,
+            "min": 80,
+            "max": 89
+          }
+        ]
+      },
+      {
+        "ref": "# to Intelligence",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 33,
+            "min": 31,
+            "max": 33
+          }
+        ]
+      },
+      {
+        "ref": "# to Stun Threshold",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 178,
+            "min": 30,
+            "max": 178
+          }
+        ]
+      }
+    ]
+  },
+  "filters": {
+    "searchExact": {
+      "baseType": "Quickslip Shoes",
+      "baseTypeTrade": "Quickslip Shoes"
+    },
+    "trade": {
+      "offline": false,
+      "onlineInLeague": false,
+      "listingType": "securable",
+      "listed": null,
+      "league": "Standard",
+      "collapseListings": "api"
+    },
+    "searchRelaxed": {
+      "category": "Boots",
+      "disabled": false
+    },
+    "augmentSockets": {
+      "value": 1,
+      "disabled": true
+    },
+    "itemEditorSelection": {
+      "disabled": true,
+      "editing": false,
+      "value": "None"
+    },
+    "requires": {
+      "level": {
+        "value": 75,
+        "disabled": true
+      }
+    },
+    "corrupted": {
+      "value": false,
+      "twice": false,
+      "exact": false
+    },
+    "rarity": {
+      "value": "nonunique",
+      "disabled": false
+    },
+    "itemLevel": {
+      "value": 75,
+      "disabled": true
+    },
+    "tempAugmentStorage": []
+  },
+  "stats": [
+    {
+      "tradeId": [
+        "item.evasion_rating"
+      ],
+      "statRef": "Evasion Rating: #",
+      "text": "Evasion Rating: #",
+      "tag": "property",
+      "disabled": false,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Trickster's",
+          "tier": 1,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 225,
+        "min": 223,
+        "default": {
+          "min": 223,
+          "max": 229
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.33333333333332943
+      }
+    },
+    {
+      "tradeId": [
+        "item.energy_shield"
+      ],
+      "statRef": "Energy Shield: #",
+      "text": "Energy Shield: #",
+      "tag": "property",
+      "disabled": false,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Trickster's",
+          "tier": 1,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 68,
+        "min": 67,
+        "default": {
+          "min": 67,
+          "max": 70
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.3333333333333301
+      }
+    },
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_intelligence"
+      ],
+      "statRef": "+# total to Intelligence",
+      "text": "+# total to Intelligence ",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Virtuoso",
+          "tier": 1,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 33,
+        "min": 31,
+        "default": {
+          "min": 31,
+          "max": 33
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 1
+      }
+    },
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_mana"
+      ],
+      "statRef": "+# total maximum Mana",
+      "text": "+# total maximum Mana ",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Opalescent",
+          "tier": 3,
+          "tags": []
+        },
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Virtuoso",
+          "tier": 1,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 152,
+        "min": 142,
+        "default": {
+          "min": 142,
+          "max": 155
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.7692307692307693
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_915769802"
+      ],
+      "statRef": "# to Stun Threshold",
+      "text": "# to Stun Threshold",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Stone Skin",
+          "tier": 9,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 178,
+        "min": 160,
+        "default": {
+          "min": 160,
+          "max": 178
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 1
+      }
+    },
+    {
+      "tradeId": [
+        "item.has_empty_modifier"
+      ],
+      "statRef": "# Empty Modifier",
+      "text": "# Empty Modifier",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": "filters.hide_empty_mod",
+      "option": {
+        "value": 0
+      },
+      "oils": null,
+      "sources": [],
+      "roll": {
+        "value": 2,
+        "min": 2,
+        "default": {
+          "min": 2,
+          "max": 2
+        },
+        "dp": false,
+        "isNegated": false
+      }
+    }
+  ],
+  "rung0": {
+    "stats": [
+      "item.evasion_rating",
+      "item.energy_shield",
+      "pseudo.pseudo_total_intelligence",
+      "pseudo.pseudo_total_mana",
+      "explicit.stat_915769802"
+    ],
+    "body": "{\"query\":{\"status\":{\"option\":\"securable\"},\"stats\":[{\"type\":\"and\",\"filters\":[{\"id\":\"pseudo.pseudo_total_intelligence\",\"value\":{\"min\":31},\"disabled\":false},{\"id\":\"pseudo.pseudo_total_mana\",\"value\":{\"min\":142},\"disabled\":false},{\"id\":\"explicit.stat_915769802\",\"value\":{\"min\":160},\"disabled\":false}]}],\"filters\":{\"trade_filters\":{\"filters\":{\"collapse\":{\"option\":\"true\"}}},\"type_filters\":{\"filters\":{\"category\":{\"option\":\"armour.boots\"},\"rarity\":{\"option\":\"nonunique\"}}},\"misc_filters\":{\"filters\":{\"identified\":{\"option\":\"true\"},\"corrupted\":{\"option\":\"false\"},\"mirrored\":{\"option\":\"false\"},\"sanctified\":{\"option\":\"false\"}}},\"equipment_filters\":{\"filters\":{\"ev\":{\"min\":223},\"es\":{\"min\":67}}}}},\"sort\":{\"price\":\"asc\"}}",
+    "bodyError": null
+  }
+}

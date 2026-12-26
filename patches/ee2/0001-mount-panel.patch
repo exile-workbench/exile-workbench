@@ -1,0 +1,77 @@
+ee2/0001-mount-panel: the aliases @ew/poe2-panel and @ew/plugin-panel (Vite and tsconfig) onto apps/overlay/src,
+dedupe vue, and in CheckedItem.vue the imports, the registrations, <ew-price-panel :item="item" /> and
+<ew-plugin-panel game="poe2" /> between the filters and the listings (S6 R3, AC3; S48 R14).
+
+diff --git a/renderer/src/web/price-check/CheckedItem.vue b/renderer/src/web/price-check/CheckedItem.vue
+index 30298d3c..189e966c 100644
+--- a/renderer/src/web/price-check/CheckedItem.vue
++++ b/renderer/src/web/price-check/CheckedItem.vue
+@@ -13,6 +13,8 @@
+       @preset="selectPreset"
+       @submit="doSearch = true"
+     />
++    <ew-price-panel :item="item" />
++    <ew-plugin-panel game="poe2" />
+     <trade-listing
+       v-if="tradeAPI === 'trade' && doSearch"
+       ref="tradeService"
+@@ -87,6 +89,8 @@ import PricePrediction from "./price-prediction/PricePrediction.vue";
+ import StackValue from "./stack-value/StackValue.vue";
++import { PluginPanel as EwPluginPanel } from "@ew/plugin-panel";
+ import FilterName from "./filters/FilterName.vue";
+ import Tip from "../help/Tip.vue";
++import { PricePanel as EwPricePanel } from "@ew/poe2-panel";
+ import {
+   CATEGORY_TO_TRADE_ID,
+   createTradeRequest,
+@@ -115,6 +119,8 @@ export default defineComponent({
+     StackValue,
+     Tip,
+     ItemCheckLinks,
++    EwPricePanel,
++    EwPluginPanel,
+   },
+   props: {
+     item: {
+diff --git a/renderer/tsconfig.json b/renderer/tsconfig.json
+index ba968079..5cb1b974 100644
+--- a/renderer/tsconfig.json
++++ b/renderer/tsconfig.json
+@@ -14,7 +14,10 @@
+     "paths": {
+       "@/*": ["./src/*"],
++      "@ew/plugin-panel": ["../../../../apps/overlay/src/plugin-panel/index.ts"],
+       "@ipc/*": ["../ipc/*"],
+-      "@specs/*": ["./specs/*"]
++      "@specs/*": ["./specs/*"],
++      "@ew/poe2-panel": ["../../../../apps/overlay/src/poe2-panel/index.ts"],
++      "@ew/poe2-panel/*": ["../../../../apps/overlay/src/poe2-panel/*"]
+     },
+     "types": ["vite/client", "vitest/importMeta", "vitest/globals"],
+     "lib": ["esnext", "dom", "dom.iterable"]
+diff --git a/renderer/vite.config.mts b/renderer/vite.config.mts
+index b24771b5..50399055 100644
+--- a/renderer/vite.config.mts
++++ b/renderer/vite.config.mts
+@@ -28,8 +28,21 @@ export default defineConfig({
+       "@": path.resolve(__dirname, "./src"),
++      // EW: the plugin panel host (S48 R14), ours, outside this tree beside the price panel; resolves its index.ts.
++      "@ew/plugin-panel": path.resolve(
++        __dirname,
++        "../../../../apps/overlay/src/plugin-panel",
++      ),
+       "@ipc": path.resolve(__dirname, "./src/../../ipc"),
+       "@specs": path.resolve(__dirname, "./specs"),
++      // EW: the price panel, ours, outside this tree (.build/vendor/ee2/renderer -> apps/overlay/src/poe2-panel).
++      // One folder entry: "@ew/poe2-panel" resolves its index.ts, "@ew/poe2-panel/<path>" a file in it.
++      "@ew/poe2-panel": path.resolve(
++        __dirname,
++        "../../../../apps/overlay/src/poe2-panel",
++      ),
+     },
+     extensions: [".ts", ".js", ".vue", ".json"],
++    // EW: the panel's vue imports resolve to this tree's one copy.
++    dedupe: ["vue"],
+   },
+   define: {
+     "import.meta.vitest": "undefined",

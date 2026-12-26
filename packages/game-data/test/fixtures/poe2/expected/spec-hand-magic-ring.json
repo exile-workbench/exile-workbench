@@ -1,0 +1,431 @@
+{
+  "oracle": "poe2/renderer/src: parseClipboard -> createPresets (the active preset) -> createTradeRequest over the suggester rung 0 (cloneStats + unimpose); pseudo rules on (#513); the live trade-data lookups stubbed to no-ops",
+  "item": "spec-hand-magic-ring.txt",
+  "opts": {
+    "league": "Standard",
+    "currency": null,
+    "listingType": "securable",
+    "collapseListings": "api",
+    "activateStockFilter": false,
+    "searchStatRange": 10,
+    "useEn": true,
+    "defaultAllSelected": false
+  },
+  "active": "filters.preset_pseudo",
+  "parsed": {
+    "rarity": "Magic",
+    "category": "Ring",
+    "name": "Prismatic Ring",
+    "refName": "Prismatic Ring",
+    "itemLevel": 81,
+    "quality": null,
+    "isUnidentified": false,
+    "isCorrupted": false,
+    "isMirrored": false,
+    "isFractured": false,
+    "isSanctified": false,
+    "requires": {
+      "level": 45,
+      "str": 0,
+      "dex": 0,
+      "int": 0
+    },
+    "note": null,
+    "unknownModifiers": [],
+    "newMods": [
+      {
+        "info": {
+          "type": "implicit",
+          "tags": [
+            "Elemental",
+            "Fire",
+            "Cold",
+            "Lightning",
+            "Resistance"
+          ]
+        },
+        "stats": [
+          {
+            "ref": "#% to all Elemental Resistances",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_2901986750"
+                ],
+                "implicit": [
+                  "implicit.stat_2901986750"
+                ],
+                "fractured": [
+                  "fractured.stat_2901986750"
+                ],
+                "enchant": [
+                  "enchant.stat_2901986750"
+                ],
+                "rune": [
+                  "rune.stat_2901986750"
+                ],
+                "desecrated": [
+                  "desecrated.stat_2901986750"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% to all Elemental Resistances"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 8,
+              "min": 7,
+              "max": 10
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Vaporous",
+          "tier": 3,
+          "tags": [
+            "Defences"
+          ]
+        },
+        "stats": [
+          {
+            "ref": "# to Evasion Rating",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_2144192055"
+                ],
+                "fractured": [
+                  "fractured.stat_2144192055"
+                ],
+                "desecrated": [
+                  "desecrated.stat_2144192055"
+                ]
+              }
+            },
+            "translation": {
+              "string": "# to Evasion Rating"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 143,
+              "min": 124,
+              "max": 151
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Penguin",
+          "tier": 7,
+          "tags": [
+            "Elemental",
+            "Cold",
+            "Resistance"
+          ]
+        },
+        "stats": [
+          {
+            "ref": "#% to Cold Resistance",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_4220027924"
+                ],
+                "implicit": [
+                  "implicit.stat_4220027924"
+                ],
+                "fractured": [
+                  "fractured.stat_4220027924"
+                ],
+                "enchant": [
+                  "enchant.stat_4220027924"
+                ],
+                "rune": [
+                  "rune.stat_4220027924"
+                ],
+                "desecrated": [
+                  "desecrated.stat_4220027924"
+                ],
+                "crafted": [
+                  "crafted.stat_4220027924"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% to Cold Resistance"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 15,
+              "min": 11,
+              "max": 15
+            }
+          }
+        ]
+      }
+    ],
+    "statsByType": [
+      {
+        "ref": "#% to all Elemental Resistances",
+        "type": "implicit",
+        "sources": [
+          {
+            "value": 8,
+            "min": 7,
+            "max": 10
+          }
+        ]
+      },
+      {
+        "ref": "# to Evasion Rating",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 143,
+            "min": 124,
+            "max": 151
+          }
+        ]
+      },
+      {
+        "ref": "#% to Cold Resistance",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 15,
+            "min": 11,
+            "max": 15
+          }
+        ]
+      }
+    ]
+  },
+  "filters": {
+    "searchExact": {
+      "baseType": "Prismatic Ring",
+      "baseTypeTrade": "Prismatic Ring"
+    },
+    "trade": {
+      "offline": false,
+      "onlineInLeague": false,
+      "listingType": "securable",
+      "listed": null,
+      "league": "Standard",
+      "collapseListings": "api"
+    },
+    "searchRelaxed": {
+      "category": "Ring",
+      "disabled": false
+    },
+    "itemEditorSelection": {
+      "disabled": true,
+      "editing": false,
+      "value": "None"
+    },
+    "corrupted": {
+      "value": false,
+      "twice": false,
+      "exact": false
+    },
+    "rarity": {
+      "value": "nonunique",
+      "disabled": false
+    },
+    "itemLevel": {
+      "value": 81,
+      "disabled": true
+    }
+  },
+  "stats": [
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_all_elemental_resistances"
+      ],
+      "statRef": "#% total to all Elemental Resistances",
+      "text": "#% total to all Elemental Resistances ",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": "filters.hide_total_all_res",
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "implicit",
+          "tags": [
+            "Elemental",
+            "Fire",
+            "Cold",
+            "Lightning",
+            "Resistance"
+          ]
+        },
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Penguin",
+          "tier": 7,
+          "tags": [
+            "Elemental",
+            "Cold",
+            "Resistance"
+          ]
+        }
+      ],
+      "roll": {
+        "value": 8,
+        "min": 7,
+        "default": {
+          "min": 7,
+          "max": 9
+        },
+        "dp": false,
+        "isNegated": false
+      }
+    },
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_elemental_resistance"
+      ],
+      "statRef": "#% total Elemental Resistance",
+      "text": "#% total Elemental Resistance ",
+      "tag": "pseudo",
+      "disabled": false,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "implicit",
+          "tags": [
+            "Elemental",
+            "Fire",
+            "Cold",
+            "Lightning",
+            "Resistance"
+          ]
+        },
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Penguin",
+          "tier": 7,
+          "tags": [
+            "Elemental",
+            "Cold",
+            "Resistance"
+          ]
+        }
+      ],
+      "roll": {
+        "value": 39,
+        "min": 35,
+        "default": {
+          "min": 35,
+          "max": 43
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.5384615384615384
+      }
+    },
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_cold_resistance"
+      ],
+      "statRef": "#% total to Cold Resistance",
+      "text": "#% total to Cold Resistance ",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": "filters.hide_ele_res",
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "implicit",
+          "tags": [
+            "Elemental",
+            "Fire",
+            "Cold",
+            "Lightning",
+            "Resistance"
+          ]
+        },
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Penguin",
+          "tier": 7,
+          "tags": [
+            "Elemental",
+            "Cold",
+            "Resistance"
+          ]
+        }
+      ],
+      "roll": {
+        "value": 23,
+        "min": 20,
+        "default": {
+          "min": 20,
+          "max": 25
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.7142857142857143
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_2144192055"
+      ],
+      "statRef": "# to Evasion Rating",
+      "text": "# to Evasion Rating",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Vaporous",
+          "tier": 3,
+          "tags": [
+            "Defences"
+          ]
+        }
+      ],
+      "roll": {
+        "value": 143,
+        "min": 128,
+        "default": {
+          "min": 128,
+          "max": 151
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.7037037037037037
+      }
+    }
+  ],
+  "rung0": {
+    "stats": [
+      "pseudo.pseudo_total_elemental_resistance",
+      "explicit.stat_2144192055"
+    ],
+    "body": "{\"query\":{\"status\":{\"option\":\"securable\"},\"stats\":[{\"type\":\"and\",\"filters\":[{\"id\":\"pseudo.pseudo_total_elemental_resistance\",\"value\":{\"min\":35},\"disabled\":false},{\"id\":\"explicit.stat_2144192055\",\"value\":{\"min\":128},\"disabled\":false}]}],\"filters\":{\"trade_filters\":{\"filters\":{\"collapse\":{\"option\":\"true\"}}},\"type_filters\":{\"filters\":{\"category\":{\"option\":\"accessory.ring\"},\"rarity\":{\"option\":\"nonunique\"}}},\"misc_filters\":{\"filters\":{\"identified\":{\"option\":\"true\"},\"corrupted\":{\"option\":\"false\"},\"mirrored\":{\"option\":\"false\"},\"sanctified\":{\"option\":\"false\"}}}}},\"sort\":{\"price\":\"asc\"}}",
+    "bodyError": null
+  }
+}

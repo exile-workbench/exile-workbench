@@ -1,0 +1,559 @@
+{
+  "oracle": "poe2/renderer/src: parseClipboard -> createPresets (the active preset) -> createTradeRequest over the suggester rung 0 (cloneStats + unimpose); pseudo rules on (#513); the live trade-data lookups stubbed to no-ops",
+  "item": "body-armour-b24e23c996c0.txt",
+  "opts": {
+    "league": "Standard",
+    "currency": null,
+    "listingType": "securable",
+    "collapseListings": "api",
+    "activateStockFilter": false,
+    "searchStatRange": 10,
+    "useEn": true,
+    "defaultAllSelected": false
+  },
+  "active": "filters.preset_pseudo",
+  "parsed": {
+    "rarity": "Rare",
+    "category": "Body Armour",
+    "name": "Soldier Cuirass",
+    "refName": "Soldier Cuirass",
+    "itemLevel": 72,
+    "quality": null,
+    "isUnidentified": false,
+    "isCorrupted": false,
+    "isMirrored": false,
+    "isFractured": false,
+    "isSanctified": false,
+    "requires": {
+      "level": 65,
+      "str": 121,
+      "dex": 0,
+      "int": 0
+    },
+    "note": null,
+    "unknownModifiers": [],
+    "newMods": [
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Tortoise's",
+          "tier": 4,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "# to Armour",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_3484657501"
+                ],
+                "fractured": [
+                  "fractured.stat_3484657501"
+                ],
+                "rune": [
+                  "rune.stat_3484657501"
+                ],
+                "desecrated": [
+                  "desecrated.stat_3484657501"
+                ]
+              }
+            },
+            "translation": {
+              "string": "# to Armour"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 36,
+              "min": 30,
+              "max": 41
+            }
+          },
+          {
+            "ref": "#% increased Armour",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_1062208444"
+                ],
+                "fractured": [
+                  "fractured.stat_1062208444"
+                ],
+                "enchant": [
+                  "enchant.stat_1062208444"
+                ],
+                "desecrated": [
+                  "desecrated.stat_1062208444"
+                ],
+                "crafted": [
+                  "crafted.stat_1062208444"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% increased Armour"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 23,
+              "min": 21,
+              "max": 26
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Vigorous",
+          "tier": 3,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "# to maximum Life",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_3299347043"
+                ],
+                "implicit": [
+                  "implicit.stat_3299347043"
+                ],
+                "fractured": [
+                  "fractured.stat_3299347043"
+                ],
+                "enchant": [
+                  "enchant.stat_3299347043"
+                ],
+                "rune": [
+                  "rune.stat_3299347043"
+                ],
+                "desecrated": [
+                  "desecrated.stat_3299347043"
+                ],
+                "crafted": [
+                  "crafted.stat_3299347043"
+                ]
+              }
+            },
+            "translation": {
+              "string": "# to maximum Life"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 187,
+              "min": 175,
+              "max": 189
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Storm",
+          "tier": 6,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% to Lightning Resistance",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_1671376347"
+                ],
+                "implicit": [
+                  "implicit.stat_1671376347"
+                ],
+                "fractured": [
+                  "fractured.stat_1671376347"
+                ],
+                "enchant": [
+                  "enchant.stat_1671376347"
+                ],
+                "rune": [
+                  "rune.stat_1671376347"
+                ],
+                "desecrated": [
+                  "desecrated.stat_1671376347"
+                ],
+                "crafted": [
+                  "crafted.stat_1671376347"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% to Lightning Resistance"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 17,
+              "min": 16,
+              "max": 20
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Corundum Skin",
+          "tier": 2,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "# to Stun Threshold",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_915769802"
+                ],
+                "fractured": [
+                  "fractured.stat_915769802"
+                ],
+                "rune": [
+                  "rune.stat_915769802"
+                ],
+                "desecrated": [
+                  "desecrated.stat_915769802"
+                ],
+                "crafted": [
+                  "crafted.stat_915769802"
+                ]
+              }
+            },
+            "translation": {
+              "string": "# to Stun Threshold"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 251,
+              "min": 207,
+              "max": 253
+            }
+          }
+        ]
+      }
+    ],
+    "statsByType": [
+      {
+        "ref": "# to Armour",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 36,
+            "min": 30,
+            "max": 41
+          }
+        ]
+      },
+      {
+        "ref": "#% increased Armour",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 23,
+            "min": 21,
+            "max": 26
+          }
+        ]
+      },
+      {
+        "ref": "# to maximum Life",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 187,
+            "min": 175,
+            "max": 189
+          }
+        ]
+      },
+      {
+        "ref": "#% to Lightning Resistance",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 17,
+            "min": 16,
+            "max": 20
+          }
+        ]
+      },
+      {
+        "ref": "# to Stun Threshold",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 251,
+            "min": 207,
+            "max": 253
+          }
+        ]
+      }
+    ]
+  },
+  "filters": {
+    "searchExact": {
+      "baseType": "Soldier Cuirass",
+      "baseTypeTrade": "Soldier Cuirass"
+    },
+    "trade": {
+      "offline": false,
+      "onlineInLeague": false,
+      "listingType": "securable",
+      "listed": null,
+      "league": "Standard",
+      "collapseListings": "api"
+    },
+    "searchRelaxed": {
+      "category": "Body Armour",
+      "disabled": false
+    },
+    "augmentSockets": {
+      "value": 2,
+      "disabled": true
+    },
+    "itemEditorSelection": {
+      "disabled": true,
+      "editing": false,
+      "value": "None"
+    },
+    "requires": {
+      "level": {
+        "value": 65,
+        "disabled": true
+      }
+    },
+    "corrupted": {
+      "value": false,
+      "twice": false,
+      "exact": false
+    },
+    "rarity": {
+      "value": "nonunique",
+      "disabled": false
+    },
+    "itemLevel": {
+      "value": 72,
+      "disabled": true
+    },
+    "tempAugmentStorage": []
+  },
+  "stats": [
+    {
+      "tradeId": [
+        "item.armour"
+      ],
+      "statRef": "Armour: #",
+      "text": "Armour: #",
+      "tag": "property",
+      "disabled": false,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Tortoise's",
+          "tier": 4,
+          "tags": []
+        },
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Tortoise's",
+          "tier": 4,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 894,
+        "min": 870,
+        "default": {
+          "min": 870,
+          "max": 924
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.44187521324413
+      }
+    },
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_elemental_resistance"
+      ],
+      "statRef": "#% total Elemental Resistance",
+      "text": "#% total Elemental Resistance ",
+      "tag": "pseudo",
+      "disabled": false,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Storm",
+          "tier": 6,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 17,
+        "min": 16,
+        "default": {
+          "min": 16,
+          "max": 19
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.25
+      }
+    },
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_lightning_resistance"
+      ],
+      "statRef": "#% total to Lightning Resistance",
+      "text": "#% total to Lightning Resistance ",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": "filters.hide_ele_res",
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Storm",
+          "tier": 6,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 17,
+        "min": 16,
+        "default": {
+          "min": 16,
+          "max": 19
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.25
+      }
+    },
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_life"
+      ],
+      "statRef": "+# total maximum Life",
+      "text": "+# total maximum Life ",
+      "tag": "pseudo",
+      "disabled": false,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Vigorous",
+          "tier": 3,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 187,
+        "min": 175,
+        "default": {
+          "min": 175,
+          "max": 189
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.8571428571428571
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_915769802"
+      ],
+      "statRef": "# to Stun Threshold",
+      "text": "# to Stun Threshold",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Corundum Skin",
+          "tier": 2,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 251,
+        "min": 225,
+        "default": {
+          "min": 225,
+          "max": 253
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.9565217391304348
+      }
+    },
+    {
+      "tradeId": [
+        "item.has_empty_modifier"
+      ],
+      "statRef": "# Empty Modifier",
+      "text": "# Empty Modifier",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": "filters.hide_empty_mod",
+      "option": {
+        "value": 0
+      },
+      "oils": null,
+      "sources": [],
+      "roll": {
+        "value": 2,
+        "min": 2,
+        "default": {
+          "min": 2,
+          "max": 2
+        },
+        "dp": false,
+        "isNegated": false
+      }
+    }
+  ],
+  "rung0": {
+    "stats": [
+      "item.armour",
+      "pseudo.pseudo_total_elemental_resistance",
+      "pseudo.pseudo_total_life",
+      "explicit.stat_915769802"
+    ],
+    "body": "{\"query\":{\"status\":{\"option\":\"securable\"},\"stats\":[{\"type\":\"and\",\"filters\":[{\"id\":\"pseudo.pseudo_total_elemental_resistance\",\"value\":{\"min\":16},\"disabled\":false},{\"id\":\"pseudo.pseudo_total_life\",\"value\":{\"min\":175},\"disabled\":false},{\"id\":\"explicit.stat_915769802\",\"value\":{\"min\":225},\"disabled\":false}]}],\"filters\":{\"trade_filters\":{\"filters\":{\"collapse\":{\"option\":\"true\"}}},\"type_filters\":{\"filters\":{\"category\":{\"option\":\"armour.chest\"},\"rarity\":{\"option\":\"nonunique\"}}},\"misc_filters\":{\"filters\":{\"identified\":{\"option\":\"true\"},\"corrupted\":{\"option\":\"false\"},\"mirrored\":{\"option\":\"false\"},\"sanctified\":{\"option\":\"false\"}}},\"equipment_filters\":{\"filters\":{\"ar\":{\"min\":870}}}}},\"sort\":{\"price\":\"asc\"}}",
+    "bodyError": null
+  }
+}

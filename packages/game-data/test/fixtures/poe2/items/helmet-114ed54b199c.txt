@@ -1,0 +1,15 @@
+Item Class: Helmets
+Rarity: Rare
+Agony Halo
+Jade Tiara
+--------
+Energy Shield: 95 (augmented)
+--------
+Requires: Level 50, 71 Int
+--------
+Item Level: 64
+--------
+{ Prefix Modifier "Strong-Willed" (Tier: 6) }
+30(27-42)% increased Energy Shield
+{ Suffix Modifier "of the Maelstrom" (Tier: 3) }
++33(31-35)% to Lightning Resistance

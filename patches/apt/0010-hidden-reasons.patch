@@ -1,0 +1,34 @@
+apt/0010-hidden-reasons: APT's English app_i18n.json gains a text for every hidden filter reason APT's filter code sets
+without one at the pin (the ten of S24 R8, filters.mercenary_primary_no_support and low_tier_reflection), where
+t(props.filter.hidden!) looks each up; the three the old fork wrote keep its wording (S24 R8, AC5).
+
+diff --git a/renderer/public/data/en/app_i18n.json b/renderer/public/data/en/app_i18n.json
+index 1d0b583..405dfb2 100644
+--- a/renderer/public/data/en/app_i18n.json
++++ b/renderer/public/data/en/app_i18n.json
+@@ -166,6 +166,16 @@
+     "viscera_head": "Head Viscera",
+     "viscera_body": "Torso Viscera"
+   },
++  "hide_attr_same_2nd_n_3rd": "The two smaller attributes are equal and far below the largest one",
++  "hide_attr_smallest_total": "The smallest attribute is far below the largest one",
++  "hide_enchant_meta_stat": "Enchantment that changes quality, not a stat buyers search for",
++  "hide_harvest_and_instilling": "Harvest or instilling enchantment, easy to change",
++  "hide_jewellery_quality": "Quality on jewellery, easy to change",
++  "hide_memory_strands": "Memory Strands, not a stat buyers search for",
++  "hide_redundant": "A visible defence filter already covers the base percentile",
++  "hide_unique_base_implicit": "Implicit of the unique's base item, not one of the unique's own stats",
++  "hide_variable_by_base_percentile_only": "Varies only with the base percentile, the stat itself has no roll",
++  "low_tier_reflection": "Reflection without a pricing rule, difficulty 8 or above",
+   "filters": {
+     "selected_some": "{0} of {1}, stats",
+     "selected_none": "Stats ignored",
+@@ -186,6 +196,8 @@
+     "hide_anointment": "Buyer will likely change anointment",
+     "hide_for_crafting": "Select only if price-checking as base item for crafting",
+     "hide_empty_mod": "Select only if item has 6 modifiers (1 of which is crafted) or if it has 5 modifiers",
++    "hide_greedy": "Greedy room: requiring it narrows the search more than it adds to the price",
++    "mercenary_primary_no_support": "Primary skill with no support gems",
+     "option_merc_required": "Req",
+     "option_merc_optional": "N-1",
+     "option_empty_affix": "Any",

@@ -1,0 +1,16 @@
+Item Class: Shields
+Rarity: Magic
+Thorny Hardwood Targe of the Cloud
+--------
+Block chance: 25%
+Armour: 10
+Evasion Rating: 7
+--------
+Item Level: 3
+--------
+Grants Skill: Raise Shield
+--------
+{ Prefix Modifier "Thorny" (Tier: 7) — Damage, Physical }
+2(1-2) to 4(3-4) Physical Thorns damage
+{ Suffix Modifier "of the Cloud" (Tier: 8) — Elemental, Lightning, Resistance }
++10(6-10)% to Lightning Resistance

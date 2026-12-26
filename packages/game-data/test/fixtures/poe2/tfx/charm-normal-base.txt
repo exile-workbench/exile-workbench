@@ -1,0 +1,17 @@
+Item Class: Charms
+Rarity: Normal
+Silver Charm
+--------
+Lasts 3.00 Seconds
+Consumes 20 of 60 Charges on use
+Currently has 0 Charges
+Your speed is unaffected by Slows
+--------
+Requires: Level 37
+--------
+Item Level: 82
+--------
+{ Implicit Modifier }
+Used when you are affected by a Slow — Unscalable Value
+--------
+Used automatically when condition is met. Can only hold charges while in belt. Refill at Wells or by killing monsters.

@@ -1,0 +1,32 @@
+Item Class: Sceptres
+Rarity: Rare
+Blight Smasher
+Rattling Sceptre
+--------
+Spirit: 151 (augmented)
+--------
+Requires: Level 38
+--------
+Sockets: S 
+--------
+Item Level: 56
+--------
++6 to Intelligence (rune)
+--------
+Grants Skill: Level 10 Skeletal Warrior Minion (Max Level 13)
+--------
+{ Desecrated Prefix Modifier "Envoy's" (Tier: 3) }
+27(27-30)% increased Spirit
++34(34-37) to maximum Mana
+{ Desecrated Prefix Modifier "Instigative" (Tier: 6) — Damage }
+Allies in your Presence deal 47(45-54)% increased Damage
+{ Desecrated Prefix Modifier "Lord's" (Tier: 8) }
+24(20-26)% increased Spirit
+{ Desecrated Suffix Modifier "of the Troll" (Tier: 5) — Life }
+Allies in your Presence Regenerate 10.1(9.1-13) Life per second
+{ Desecrated Suffix Modifier "of Ire" (Tier: 6) — Damage, Critical }
+Allies in your Presence have 10(10-14)% increased Critical Damage Bonus
+{ Desecrated Suffix Modifier "of Elation" (Tier: 4) — Mana }
+30(30-39)% increased Mana Regeneration Rate
+--------
+Corrupted

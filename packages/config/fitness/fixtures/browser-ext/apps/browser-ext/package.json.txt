@@ -1,0 +1,10 @@
+{
+  "name": "@exile-workbench/browser-ext",
+  "scripts": {
+    "build": "wxt build",
+    "dev": "wxt",
+    "start": "wxt dev --browser chrome",
+    "prepare": "wxt prepare",
+    "zip": "wxt zip && echo done"
+  }
+}

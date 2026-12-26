@@ -1,0 +1,31 @@
+Item Class: Boots
+Rarity: Rare
+Dread Stride
+Two-Toned Boots
+--------
+Quality: +20% (augmented)
+Armour: 154 (augmented)
+Energy Shield: 32 (augmented)
+--------
+Requirements:
+Level: 70
+Str: 62
+Dex: 62
+--------
+Sockets: R-R-B-B
+--------
+Item Level: 84
+--------
+{ Implicit Modifier — Elemental, Fire, Cold, Resistance }
++12% to Fire and Cold Resistances (implicit)
+--------
+{ Prefix Modifier "Rotund" (Tier: 3) — Life }
++93 to maximum Life
+{ Suffix Modifier "of the Magma" (Tier: 2) — Elemental, Fire, Resistance }
++45% to Fire Resistance
+{ Suffix Modifier "of the Walrus" (Tier: 4) — Elemental, Cold, Resistance }
++31% to Cold Resistance
+{ Suffix Modifier "of Exile" (Tier: 2) — Chaos, Resistance }
++29% to Chaos Resistance
+{ Suffix Modifier "of the Cheetah" (Tier: 2) — Speed }
+30% increased Movement Speed

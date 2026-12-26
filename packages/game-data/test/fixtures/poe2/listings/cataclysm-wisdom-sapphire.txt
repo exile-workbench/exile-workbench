@@ -1,0 +1,19 @@
+Item Class: Jewels
+Rarity: Rare
+Cataclysm Wisdom
+Sapphire
+--------
+Item Level: 56
+--------
+{ Prefix Modifier "Mystic" (Tier: 1) — Damage, Caster }
+7(5-15)% increased Spell Damage
+{ Prefix Modifier "Chilling" (Tier: 1) — Damage, Elemental, Cold }
+9(5-15)% increased Cold Damage
+{ Suffix Modifier "of Shocking" (Tier: 1) — Elemental, Lightning, Ailment }
+15(10-20)% increased chance to Shock
+{ Suffix Modifier "of Annihilation" (Tier: 1) — Critical }
+9(5-15)% increased Critical Hit Chance
+--------
+Place into an allocated Jewel Socket on the Passive Skill Tree. Right click to remove from the Socket.
+--------
+Note: ~b/o 44 exalted

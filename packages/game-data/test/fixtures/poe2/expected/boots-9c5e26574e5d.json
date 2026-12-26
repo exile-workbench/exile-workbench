@@ -1,0 +1,389 @@
+{
+  "oracle": "poe2/renderer/src: parseClipboard -> createPresets (the active preset) -> createTradeRequest over the suggester rung 0 (cloneStats + unimpose); pseudo rules on (#513); the live trade-data lookups stubbed to no-ops",
+  "item": "boots-9c5e26574e5d.txt",
+  "opts": {
+    "league": "Standard",
+    "currency": null,
+    "listingType": "securable",
+    "collapseListings": "api",
+    "activateStockFilter": false,
+    "searchStatRange": 10,
+    "useEn": true,
+    "defaultAllSelected": false
+  },
+  "active": "filters.preset_pseudo",
+  "parsed": {
+    "rarity": "Rare",
+    "category": "Boots",
+    "name": "Flared Boots",
+    "refName": "Flared Boots",
+    "itemLevel": 54,
+    "quality": null,
+    "isUnidentified": false,
+    "isCorrupted": false,
+    "isMirrored": false,
+    "isFractured": false,
+    "isSanctified": false,
+    "requires": {
+      "level": 45,
+      "str": 0,
+      "dex": 60,
+      "int": 0
+    },
+    "note": null,
+    "unknownModifiers": [],
+    "newMods": [
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Ghost's",
+          "tier": 6,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% increased Evasion Rating",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_124859000"
+                ],
+                "fractured": [
+                  "fractured.stat_124859000"
+                ],
+                "enchant": [
+                  "enchant.stat_124859000"
+                ],
+                "desecrated": [
+                  "desecrated.stat_124859000"
+                ],
+                "crafted": [
+                  "crafted.stat_124859000"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% increased Evasion Rating"
+            },
+            "roll": {
+              "unscalable": false,
+              "legacy": true,
+              "dp": false,
+              "value": 62,
+              "min": 27,
+              "max": 62
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Robust",
+          "tier": 4,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "# to maximum Life",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_3299347043"
+                ],
+                "implicit": [
+                  "implicit.stat_3299347043"
+                ],
+                "fractured": [
+                  "fractured.stat_3299347043"
+                ],
+                "enchant": [
+                  "enchant.stat_3299347043"
+                ],
+                "rune": [
+                  "rune.stat_3299347043"
+                ],
+                "desecrated": [
+                  "desecrated.stat_3299347043"
+                ],
+                "crafted": [
+                  "crafted.stat_3299347043"
+                ]
+              }
+            },
+            "translation": {
+              "string": "# to maximum Life"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 80,
+              "min": 70,
+              "max": 84
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Butterfly's",
+          "tier": 4,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "# to Stun Threshold",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_915769802"
+                ],
+                "fractured": [
+                  "fractured.stat_915769802"
+                ],
+                "rune": [
+                  "rune.stat_915769802"
+                ],
+                "desecrated": [
+                  "desecrated.stat_915769802"
+                ],
+                "crafted": [
+                  "crafted.stat_915769802"
+                ]
+              }
+            },
+            "translation": {
+              "string": "# to Stun Threshold"
+            },
+            "roll": {
+              "unscalable": false,
+              "legacy": true,
+              "dp": false,
+              "value": 44,
+              "min": 25,
+              "max": 44
+            }
+          }
+        ]
+      }
+    ],
+    "statsByType": [
+      {
+        "ref": "#% increased Evasion Rating",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 62,
+            "min": 27,
+            "max": 62
+          }
+        ]
+      },
+      {
+        "ref": "# to maximum Life",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 80,
+            "min": 70,
+            "max": 84
+          }
+        ]
+      },
+      {
+        "ref": "# to Stun Threshold",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 44,
+            "min": 25,
+            "max": 44
+          }
+        ]
+      }
+    ]
+  },
+  "filters": {
+    "searchExact": {
+      "baseType": "Flared Boots",
+      "baseTypeTrade": "Flared Boots"
+    },
+    "trade": {
+      "offline": false,
+      "onlineInLeague": false,
+      "listingType": "securable",
+      "listed": null,
+      "league": "Standard",
+      "collapseListings": "api"
+    },
+    "searchRelaxed": {
+      "category": "Boots",
+      "disabled": false
+    },
+    "augmentSockets": {
+      "value": 1,
+      "disabled": true
+    },
+    "itemEditorSelection": {
+      "disabled": true,
+      "editing": false,
+      "value": "None"
+    },
+    "requires": {
+      "level": {
+        "value": 45,
+        "disabled": true
+      }
+    },
+    "corrupted": {
+      "value": false,
+      "twice": false,
+      "exact": false
+    },
+    "rarity": {
+      "value": "nonunique",
+      "disabled": false
+    },
+    "itemLevel": {
+      "value": 54,
+      "disabled": true
+    },
+    "tempAugmentStorage": []
+  },
+  "stats": [
+    {
+      "tradeId": [
+        "item.evasion_rating"
+      ],
+      "statRef": "Evasion Rating: #",
+      "text": "Evasion Rating: #",
+      "tag": "property",
+      "disabled": false,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Ghost's",
+          "tier": 6,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 304,
+        "min": 274,
+        "default": {
+          "min": 274,
+          "max": 305
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 1
+      }
+    },
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_life"
+      ],
+      "statRef": "+# total maximum Life",
+      "text": "+# total maximum Life ",
+      "tag": "pseudo",
+      "disabled": false,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Robust",
+          "tier": 4,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 80,
+        "min": 72,
+        "default": {
+          "min": 72,
+          "max": 84
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.7142857142857143
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_915769802"
+      ],
+      "statRef": "# to Stun Threshold",
+      "text": "# to Stun Threshold",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Butterfly's",
+          "tier": 4,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 44,
+        "min": 39,
+        "default": {
+          "min": 39,
+          "max": 44
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 1
+      }
+    },
+    {
+      "tradeId": [
+        "item.has_empty_modifier"
+      ],
+      "statRef": "# Empty Modifier",
+      "text": "# Empty Modifier",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": "filters.hide_empty_mod",
+      "option": {
+        "value": 2
+      },
+      "oils": null,
+      "sources": [],
+      "roll": {
+        "value": 3,
+        "min": 3,
+        "default": {
+          "min": 3,
+          "max": 3
+        },
+        "dp": false,
+        "isNegated": false
+      }
+    }
+  ],
+  "rung0": {
+    "stats": [
+      "item.evasion_rating",
+      "pseudo.pseudo_total_life",
+      "explicit.stat_915769802"
+    ],
+    "body": "{\"query\":{\"status\":{\"option\":\"securable\"},\"stats\":[{\"type\":\"and\",\"filters\":[{\"id\":\"pseudo.pseudo_total_life\",\"value\":{\"min\":72},\"disabled\":false},{\"id\":\"explicit.stat_915769802\",\"value\":{\"min\":39},\"disabled\":false}]}],\"filters\":{\"trade_filters\":{\"filters\":{\"collapse\":{\"option\":\"true\"}}},\"type_filters\":{\"filters\":{\"category\":{\"option\":\"armour.boots\"},\"rarity\":{\"option\":\"nonunique\"}}},\"misc_filters\":{\"filters\":{\"identified\":{\"option\":\"true\"},\"corrupted\":{\"option\":\"false\"},\"mirrored\":{\"option\":\"false\"},\"sanctified\":{\"option\":\"false\"}}},\"equipment_filters\":{\"filters\":{\"ev\":{\"min\":274}}}}},\"sort\":{\"price\":\"asc\"}}",
+    "bodyError": null
+  }
+}

@@ -1,0 +1,15 @@
+Item Class: Jewels
+Rarity: Rare
+Loath Hope
+Sapphire
+--------
+Item Level: 80
+--------
+{ Prefix Modifier "Chilling" (Tier: 1) }
+11(5-15)% increased Cold Damage
+{ Suffix Modifier "of Annihilation" (Tier: 1) }
+10(5-15)% increased Critical Hit Chance
+{ Prefix Modifier "Burning" (Tier: 1) }
+10(5-15)% increased Ignite Magnitude
+{ Suffix Modifier "of the Wild" (Tier: 1) }
+2(2-4)% increased Skill Speed while Shapeshifted

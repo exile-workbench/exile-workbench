@@ -1,0 +1,1176 @@
+{
+ "decision": "D-S23X-26",
+ "note": "AC6 compares mode, the item filters (stat-written filter groups left out) and the kept stat rows by ref and trade ids; roll bounds are not compared (R11 searchStatRange 10 against the corpus 0). Each line names what differs.",
+ "deviations": [
+  {
+   "case": "boots-fractured.txt",
+   "aspect": "filters",
+   "detail": "-misc_filters.fractured_item",
+   "reason": "the old fork patched createTradeRequest to write fractured_item true on a fractured item; the pin writes only false (-misc_filters.fractured_item)"
+  },
+  {
+   "case": "boots-fractured.txt",
+   "aspect": "stats",
+   "detail": "+pseudo.pseudo_total_life +fractured.stat_N",
+   "reason": "the copy's fractured line keeps its \" (fractured)\" mark, which APT reads as no stat, and the old rung 0 left the line out; aptCopyText cuts the mark, so the line counts in the pin's life total and is searched by its own fractured id too (+pseudo.pseudo_total_life +fractured.stat_N)"
+  },
+  {
+   "case": "kaoms-heart-1000.txt",
+   "aspect": "stats",
+   "detail": "+item.base_percentile",
+   "reason": "APT at the pin keeps or drops this item property row unlike the old rung 0 (presumed pseudo/item-property.ts drift, not traced per case, Q4) (+item.base_percentile)"
+  },
+  {
+   "case": "megalomaniac-notables.txt",
+   "aspect": "filters",
+   "detail": "+misc_filters.twice_corrupted",
+   "reason": "APT at the pin writes twice_corrupted false on a corrupted item (+misc_filters.twice_corrupted)"
+  },
+  {
+   "case": "mod-without-stats.txt",
+   "aspect": "filters",
+   "detail": "not built: APT body is not a trade2 search body: {\"path\":[\"query\",\"type\"],\"message\":\"Invalid input: expected string, received object\"}",
+   "reason": "Trade2SearchBody holds a string name and type; APT discriminated map name is refused not-ported (contract change, S1)"
+  },
+  {
+   "case": "ring-flat-damage.txt",
+   "aspect": "filters",
+   "detail": "+misc_filters.quality",
+   "reason": "APT at the pin writes misc quality max 0 for an uncatalysed item (notCatalysed), the old fork APT did not (+misc_filters.quality)"
+  },
+  {
+   "case": "ring-folded-implicit.txt",
+   "aspect": "filters",
+   "detail": "+misc_filters.quality",
+   "reason": "APT at the pin writes misc quality max 0 for an uncatalysed item (notCatalysed), the old fork APT did not (+misc_filters.quality)"
+  },
+  {
+   "case": "ring-folded-implicit.txt",
+   "aspect": "stats",
+   "detail": "-explicit.stat_N",
+   "reason": "the copy carries the pre-3.30 PoE1 wording \"#% increased Rarity of Items found\"; APT's 3.30 data update (57b313c, 17.11.2026) renamed the stat to \"+#% to Item Rarity\" (same stat_3917489142), so the pin reads no stat from the old line and the price names it among the lines it ignores; a 3.30 copy carries the new wording (vendor/pob1 src/Data/ModCache.lua \"+10% to Item Rarity\") (-explicit.stat_N)"
+  },
+  {
+   "case": "timeless-jewel.txt",
+   "aspect": "stats",
+   "detail": "-explicit.pseudo_timeless_jewel_doryani",
+   "reason": "the old rung 0 kept this row and APT at the pin does not (presumed: the old fork patched stat filters, #165 feeders; not traced per case, Q4) (-explicit.pseudo_timeless_jewel_doryani)"
+  },
+  {
+   "case": "unique-caster-base-attack.txt",
+   "aspect": "stats",
+   "detail": "-explicit.stat_N",
+   "reason": "the old rung 0 kept this row and APT at the pin does not (presumed: the old fork patched stat filters, #165 feeders; not traced per case, Q4) (-explicit.stat_N)"
+  },
+  {
+   "case": "unique-hybrid-defence.txt",
+   "aspect": "stats",
+   "detail": "-explicit.stat_N +item.evasion_rating +item.energy_shield",
+   "reason": "the old rung 0 kept this row and APT at the pin does not (presumed: the old fork patched stat filters, #165 feeders; not traced per case, Q4); APT at the pin keeps or drops this item property row unlike the old rung 0 (presumed pseudo/item-property.ts drift, not traced per case, Q4) (-explicit.stat_N +item.evasion_rating +item.energy_shield)"
+  },
+  {
+   "case": "unique-small-weapon.txt",
+   "aspect": "stats",
+   "detail": "+item.aps",
+   "reason": "APT at the pin keeps or drops this item property row unlike the old rung 0 (presumed pseudo/item-property.ts drift, not traced per case, Q4) (+item.aps)"
+  },
+  {
+   "case": "unique-unidentified-multi.txt",
+   "aspect": "mode",
+   "detail": "refused -> unique-candidates",
+   "reason": "R12: an unresolved unidentified unique answers its candidates where the old corpus generator answered none"
+  },
+  {
+   "case": "unique-unidentified.txt",
+   "aspect": "mode",
+   "detail": "refused -> exact",
+   "reason": "R10 (3): a resolved unidentified unique is an exact search; the old corpus generator answered none"
+  },
+  {
+   "case": "items/amulet-12f97641cb.txt",
+   "aspect": "filters",
+   "detail": "+misc_filters.quality",
+   "reason": "APT at the pin writes misc quality max 0 for an uncatalysed item (notCatalysed), the old fork APT did not (+misc_filters.quality)"
+  },
+  {
+   "case": "items/amulet-23ef276b4c.txt",
+   "aspect": "filters",
+   "detail": "+misc_filters.twice_corrupted +misc_filters.quality",
+   "reason": "APT at the pin writes twice_corrupted false on a corrupted item; APT at the pin writes misc quality max 0 for an uncatalysed item (notCatalysed), the old fork APT did not (+misc_filters.twice_corrupted +misc_filters.quality)"
+  },
+  {
+   "case": "items/amulet-24dc152640.txt",
+   "aspect": "filters",
+   "detail": "+misc_filters.quality",
+   "reason": "APT at the pin writes misc quality max 0 for an uncatalysed item (notCatalysed), the old fork APT did not (+misc_filters.quality)"
+  },
+  {
+   "case": "items/amulet-42fe0d165e.txt",
+   "aspect": "filters",
+   "detail": "+misc_filters.quality",
+   "reason": "APT at the pin writes misc quality max 0 for an uncatalysed item (notCatalysed), the old fork APT did not (+misc_filters.quality)"
+  },
+  {
+   "case": "items/amulet-42fe0d165e.txt",
+   "aspect": "stats",
+   "detail": "-implicit.stat_N -explicit.stat_N",
+   "reason": "the copy carries the pre-3.30 PoE1 wording \"#% increased Rarity of Items found\"; APT's 3.30 data update (57b313c, 17.11.2026) renamed the stat to \"+#% to Item Rarity\" (same stat_3917489142), so the pin reads no stat from the old line and the price names it among the lines it ignores; a 3.30 copy carries the new wording (vendor/pob1 src/Data/ModCache.lua \"+10% to Item Rarity\") (-implicit.stat_N -explicit.stat_N)"
+  },
+  {
+   "case": "items/amulet-5a29229c5f.txt",
+   "aspect": "filters",
+   "detail": "+misc_filters.quality",
+   "reason": "APT at the pin writes misc quality max 0 for an uncatalysed item (notCatalysed), the old fork APT did not (+misc_filters.quality)"
+  },
+  {
+   "case": "items/amulet-73b638bfaf.txt",
+   "aspect": "filters",
+   "detail": "+misc_filters.quality",
+   "reason": "APT at the pin writes misc quality max 0 for an uncatalysed item (notCatalysed), the old fork APT did not (+misc_filters.quality)"
+  },
+  {
+   "case": "items/amulet-d18dc402fb.txt",
+   "aspect": "filters",
+   "detail": "+misc_filters.quality",
+   "reason": "APT at the pin writes misc quality max 0 for an uncatalysed item (notCatalysed), the old fork APT did not (+misc_filters.quality)"
+  },
+  {
+   "case": "items/amulet-e4d4ab7db6.txt",
+   "aspect": "filters",
+   "detail": "+misc_filters.quality",
+   "reason": "APT at the pin writes misc quality max 0 for an uncatalysed item (notCatalysed), the old fork APT did not (+misc_filters.quality)"
+  },
+  {
+   "case": "items/amulet-e4d4ab7db6.txt",
+   "aspect": "stats",
+   "detail": "-explicit.stat_N",
+   "reason": "the copy carries the pre-3.30 PoE1 wording \"#% increased Rarity of Items found\"; APT's 3.30 data update (57b313c, 17.11.2026) renamed the stat to \"+#% to Item Rarity\" (same stat_3917489142), so the pin reads no stat from the old line and the price names it among the lines it ignores; a 3.30 copy carries the new wording (vendor/pob1 src/Data/ModCache.lua \"+10% to Item Rarity\") (-explicit.stat_N)"
+  },
+  {
+   "case": "items/amulet-fae7442a37.txt",
+   "aspect": "filters",
+   "detail": "+misc_filters.quality",
+   "reason": "APT at the pin writes misc quality max 0 for an uncatalysed item (notCatalysed), the old fork APT did not (+misc_filters.quality)"
+  },
+  {
+   "case": "items/amulet-fae7442a37.txt",
+   "aspect": "stats",
+   "detail": "-implicit.stat_N",
+   "reason": "the copy carries the pre-3.30 PoE1 wording \"#% increased Rarity of Items found\"; APT's 3.30 data update (57b313c, 17.11.2026) renamed the stat to \"+#% to Item Rarity\" (same stat_3917489142), so the pin reads no stat from the old line and the price names it among the lines it ignores; a 3.30 copy carries the new wording (vendor/pob1 src/Data/ModCache.lua \"+10% to Item Rarity\") (-implicit.stat_N)"
+  },
+  {
+   "case": "items/belt-0cd3ba9f03.txt",
+   "aspect": "filters",
+   "detail": "+misc_filters.quality",
+   "reason": "APT at the pin writes misc quality max 0 for an uncatalysed item (notCatalysed), the old fork APT did not (+misc_filters.quality)"
+  },
+  {
+   "case": "items/belt-3c1d2adee9.txt",
+   "aspect": "filters",
+   "detail": "+misc_filters.quality",
+   "reason": "APT at the pin writes misc quality max 0 for an uncatalysed item (notCatalysed), the old fork APT did not (+misc_filters.quality)"
+  },
+  {
+   "case": "items/belt-4d0c6796ac.txt",
+   "aspect": "filters",
+   "detail": "+misc_filters.quality",
+   "reason": "APT at the pin writes misc quality max 0 for an uncatalysed item (notCatalysed), the old fork APT did not (+misc_filters.quality)"
+  },
+  {
+   "case": "items/belt-97f6dc2c48.txt",
+   "aspect": "filters",
+   "detail": "+misc_filters.twice_corrupted +misc_filters.quality",
+   "reason": "APT at the pin writes twice_corrupted false on a corrupted item; APT at the pin writes misc quality max 0 for an uncatalysed item (notCatalysed), the old fork APT did not (+misc_filters.twice_corrupted +misc_filters.quality)"
+  },
+  {
+   "case": "items/belt-a9354eabd6.txt",
+   "aspect": "filters",
+   "detail": "+misc_filters.quality",
+   "reason": "APT at the pin writes misc quality max 0 for an uncatalysed item (notCatalysed), the old fork APT did not (+misc_filters.quality)"
+  },
+  {
+   "case": "items/belt-b3db41c514.txt",
+   "aspect": "filters",
+   "detail": "+misc_filters.quality",
+   "reason": "APT at the pin writes misc quality max 0 for an uncatalysed item (notCatalysed), the old fork APT did not (+misc_filters.quality)"
+  },
+  {
+   "case": "items/belt-ba82a11a13.txt",
+   "aspect": "filters",
+   "detail": "-misc_filters.fractured_item +misc_filters.quality",
+   "reason": "the old fork patched createTradeRequest to write fractured_item true on a fractured item; the pin writes only false; APT at the pin writes misc quality max 0 for an uncatalysed item (notCatalysed), the old fork APT did not (-misc_filters.fractured_item +misc_filters.quality)"
+  },
+  {
+   "case": "items/belt-cba8acd24d.txt",
+   "aspect": "filters",
+   "detail": "+misc_filters.quality",
+   "reason": "APT at the pin writes misc quality max 0 for an uncatalysed item (notCatalysed), the old fork APT did not (+misc_filters.quality)"
+  },
+  {
+   "case": "items/belt-d605acf034.txt",
+   "aspect": "filters",
+   "detail": "+misc_filters.quality",
+   "reason": "APT at the pin writes misc quality max 0 for an uncatalysed item (notCatalysed), the old fork APT did not (+misc_filters.quality)"
+  },
+  {
+   "case": "items/body-armour-8bad75165e.txt",
+   "aspect": "stats",
+   "detail": "-explicit.stat_N",
+   "reason": "the old rung 0 kept this row and APT at the pin does not (presumed: the old fork patched stat filters, #165 feeders; not traced per case, Q4) (-explicit.stat_N)"
+  },
+  {
+   "case": "items/body-armour-9f73953760.txt",
+   "aspect": "stats",
+   "detail": "-explicit.stat_N",
+   "reason": "the old rung 0 kept this row and APT at the pin does not (presumed: the old fork patched stat filters, #165 feeders; not traced per case, Q4) (-explicit.stat_N)"
+  },
+  {
+   "case": "items/boots-38106be8f3.txt",
+   "aspect": "filters",
+   "detail": "-misc_filters.fractured_item",
+   "reason": "the old fork patched createTradeRequest to write fractured_item true on a fractured item; the pin writes only false (-misc_filters.fractured_item)"
+  },
+  {
+   "case": "items/boots-38106be8f3.txt",
+   "aspect": "stats",
+   "detail": "-explicit.stat_N",
+   "reason": "the old rung 0 kept this row and APT at the pin does not (presumed: the old fork patched stat filters, #165 feeders; not traced per case, Q4) (-explicit.stat_N)"
+  },
+  {
+   "case": "items/boots-7daf392133.txt",
+   "aspect": "stats",
+   "detail": "-pseudo.pseudo_total_energy_shield -explicit.stat_N",
+   "reason": "the old rung 0 kept this row and APT at the pin does not (presumed: the old fork patched stat filters, #165 feeders; not traced per case, Q4) (-pseudo.pseudo_total_energy_shield -explicit.stat_N)"
+  },
+  {
+   "case": "items/boots-9291755660.txt",
+   "aspect": "stats",
+   "detail": "-explicit.stat_N",
+   "reason": "the old rung 0 kept this row and APT at the pin does not (presumed: the old fork patched stat filters, #165 feeders; not traced per case, Q4) (-explicit.stat_N)"
+  },
+  {
+   "case": "items/boots-e2633a6029.txt",
+   "aspect": "stats",
+   "detail": "-explicit.stat_N",
+   "reason": "the copy carries the pre-3.30 PoE1 wording \"#% increased Rarity of Items found\"; APT's 3.30 data update (57b313c, 17.11.2026) renamed the stat to \"+#% to Item Rarity\" (same stat_3917489142), so the pin reads no stat from the old line and the price names it among the lines it ignores; a 3.30 copy carries the new wording (vendor/pob1 src/Data/ModCache.lua \"+10% to Item Rarity\") (-explicit.stat_N)"
+  },
+  {
+   "case": "items/claw-186c281b9c.txt",
+   "aspect": "filters",
+   "detail": "-misc_filters.fractured_item",
+   "reason": "the old fork patched createTradeRequest to write fractured_item true on a fractured item; the pin writes only false (-misc_filters.fractured_item)"
+  },
+  {
+   "case": "items/claw-186c281b9c.txt",
+   "aspect": "stats",
+   "detail": "-item.physical_dps",
+   "reason": "APT at the pin keeps or drops this item property row unlike the old rung 0 (presumed pseudo/item-property.ts drift, not traced per case, Q4) (-item.physical_dps)"
+  },
+  {
+   "case": "items/claw-3da2649eee.txt",
+   "aspect": "filters",
+   "detail": "-misc_filters.fractured_item",
+   "reason": "the old fork patched createTradeRequest to write fractured_item true on a fractured item; the pin writes only false (-misc_filters.fractured_item)"
+  },
+  {
+   "case": "items/claw-5dd4fa3e34.txt",
+   "aspect": "filters",
+   "detail": "-misc_filters.fractured_item",
+   "reason": "the old fork patched createTradeRequest to write fractured_item true on a fractured item; the pin writes only false (-misc_filters.fractured_item)"
+  },
+  {
+   "case": "items/claw-5dd4fa3e34.txt",
+   "aspect": "stats",
+   "detail": "-item.physical_dps",
+   "reason": "APT at the pin keeps or drops this item property row unlike the old rung 0 (presumed pseudo/item-property.ts drift, not traced per case, Q4) (-item.physical_dps)"
+  },
+  {
+   "case": "items/claw-ae0456ffc7.txt",
+   "aspect": "stats",
+   "detail": "-explicit.stat_N",
+   "reason": "the old rung 0 kept this row and APT at the pin does not (presumed: the old fork patched stat filters, #165 feeders; not traced per case, Q4) (-explicit.stat_N)"
+  },
+  {
+   "case": "items/gloves-825b6b42e9.txt",
+   "aspect": "stats",
+   "detail": "-explicit.stat_N",
+   "reason": "the copy carries the pre-3.30 PoE1 wording \"#% increased Rarity of Items found\"; APT's 3.30 data update (57b313c, 17.11.2026) renamed the stat to \"+#% to Item Rarity\" (same stat_3917489142), so the pin reads no stat from the old line and the price names it among the lines it ignores; a 3.30 copy carries the new wording (vendor/pob1 src/Data/ModCache.lua \"+10% to Item Rarity\") (-explicit.stat_N)"
+  },
+  {
+   "case": "items/gloves-826a50cea2.txt",
+   "aspect": "filters",
+   "detail": "-misc_filters.fractured_item",
+   "reason": "the old fork patched createTradeRequest to write fractured_item true on a fractured item; the pin writes only false (-misc_filters.fractured_item)"
+  },
+  {
+   "case": "items/gloves-ccf68a29d7.txt",
+   "aspect": "stats",
+   "detail": "-pseudo.pseudo_total_energy_shield -explicit.stat_N",
+   "reason": "the old rung 0 kept this row and APT at the pin does not (presumed: the old fork patched stat filters, #165 feeders; not traced per case, Q4) (-pseudo.pseudo_total_energy_shield -explicit.stat_N)"
+  },
+  {
+   "case": "items/gloves-f28822d112.txt",
+   "aspect": "stats",
+   "detail": "-explicit.stat_N",
+   "reason": "the old rung 0 kept this row and APT at the pin does not (presumed: the old fork patched stat filters, #165 feeders; not traced per case, Q4) (-explicit.stat_N)"
+  },
+  {
+   "case": "items/helmet-190e3feb3c.txt",
+   "aspect": "stats",
+   "detail": "-explicit.stat_N",
+   "reason": "the old rung 0 kept this row and APT at the pin does not (presumed: the old fork patched stat filters, #165 feeders; not traced per case, Q4) (-explicit.stat_N)"
+  },
+  {
+   "case": "items/helmet-1b953c8a46.txt",
+   "aspect": "stats",
+   "detail": "-explicit.stat_N +explicit.indexable_support_98 +explicit.indexable_support_68",
+   "reason": "the old rung 0 kept this row and APT at the pin does not (presumed: the old fork patched stat filters, #165 feeders; not traced per case, Q4) (-explicit.stat_N); APT b9a1b9c (update data, 30.11.2026) gives the socketed-gem support line a trade id explicit.indexable_support_N, so rung 0 keeps it (+explicit.indexable_support_98 +explicit.indexable_support_68)"
+  },
+  {
+   "case": "items/helmet-7d981c0e1e.txt",
+   "aspect": "stats",
+   "detail": "-explicit.stat_N",
+   "reason": "the copy carries the pre-3.30 PoE1 wording \"#% increased Rarity of Items found\"; APT's 3.30 data update (57b313c, 17.11.2026) renamed the stat to \"+#% to Item Rarity\" (same stat_3917489142), so the pin reads no stat from the old line and the price names it among the lines it ignores; a 3.30 copy carries the new wording (vendor/pob1 src/Data/ModCache.lua \"+10% to Item Rarity\") (-explicit.stat_N)"
+  },
+  {
+   "case": "items/helmet-a06b00c6f5.txt",
+   "aspect": "filters",
+   "detail": "-misc_filters.fractured_item",
+   "reason": "the old fork patched createTradeRequest to write fractured_item true on a fractured item; the pin writes only false (-misc_filters.fractured_item)"
+  },
+  {
+   "case": "items/helmet-ef0bfae7f2.txt",
+   "aspect": "stats",
+   "detail": "-explicit.stat_N",
+   "reason": "the old rung 0 kept this row and APT at the pin does not (presumed: the old fork patched stat filters, #165 feeders; not traced per case, Q4) (-explicit.stat_N)"
+  },
+  {
+   "case": "items/jewel-3124c74ff9.txt",
+   "aspect": "filters",
+   "detail": "-misc_filters.fractured_item",
+   "reason": "the old fork patched createTradeRequest to write fractured_item true on a fractured item; the pin writes only false (-misc_filters.fractured_item)"
+  },
+  {
+   "case": "items/jewel-31ce3c4af6.txt",
+   "aspect": "filters",
+   "detail": "-misc_filters.fractured_item",
+   "reason": "the old fork patched createTradeRequest to write fractured_item true on a fractured item; the pin writes only false (-misc_filters.fractured_item)"
+  },
+  {
+   "case": "items/jewel-3365f9d43e.txt",
+   "aspect": "filters",
+   "detail": "-misc_filters.fractured_item",
+   "reason": "the old fork patched createTradeRequest to write fractured_item true on a fractured item; the pin writes only false (-misc_filters.fractured_item)"
+  },
+  {
+   "case": "items/jewel-499da25d32.txt",
+   "aspect": "filters",
+   "detail": "+misc_filters.twice_corrupted",
+   "reason": "APT at the pin writes twice_corrupted false on a corrupted item (+misc_filters.twice_corrupted)"
+  },
+  {
+   "case": "items/jewel-6983930999.txt",
+   "aspect": "filters",
+   "detail": "-misc_filters.fractured_item",
+   "reason": "the old fork patched createTradeRequest to write fractured_item true on a fractured item; the pin writes only false (-misc_filters.fractured_item)"
+  },
+  {
+   "case": "items/jewel-bad7d571d1.txt",
+   "aspect": "filters",
+   "detail": "-misc_filters.fractured_item",
+   "reason": "the old fork patched createTradeRequest to write fractured_item true on a fractured item; the pin writes only false (-misc_filters.fractured_item)"
+  },
+  {
+   "case": "items/jewel-fffda3a495.txt",
+   "aspect": "filters",
+   "detail": "-misc_filters.fractured_item",
+   "reason": "the old fork patched createTradeRequest to write fractured_item true on a fractured item; the pin writes only false (-misc_filters.fractured_item)"
+  },
+  {
+   "case": "items/one-handed-axe-234e8f4ca9.txt",
+   "aspect": "filters",
+   "detail": "-misc_filters.fractured_item",
+   "reason": "the old fork patched createTradeRequest to write fractured_item true on a fractured item; the pin writes only false (-misc_filters.fractured_item)"
+  },
+  {
+   "case": "items/one-handed-mace-aee69e3306.txt",
+   "aspect": "filters",
+   "detail": "-misc_filters.fractured_item",
+   "reason": "the old fork patched createTradeRequest to write fractured_item true on a fractured item; the pin writes only false (-misc_filters.fractured_item)"
+  },
+  {
+   "case": "items/one-handed-mace-c9e9caa23f.txt",
+   "aspect": "stats",
+   "detail": "-item.physical_dps",
+   "reason": "APT at the pin keeps or drops this item property row unlike the old rung 0 (presumed pseudo/item-property.ts drift, not traced per case, Q4) (-item.physical_dps)"
+  },
+  {
+   "case": "items/one-handed-mace-d57c5b16e3.txt",
+   "aspect": "filters",
+   "detail": "-misc_filters.fractured_item",
+   "reason": "the old fork patched createTradeRequest to write fractured_item true on a fractured item; the pin writes only false (-misc_filters.fractured_item)"
+  },
+  {
+   "case": "items/one-handed-mace-d57c5b16e3.txt",
+   "aspect": "stats",
+   "detail": "-item.physical_dps",
+   "reason": "APT at the pin keeps or drops this item property row unlike the old rung 0 (presumed pseudo/item-property.ts drift, not traced per case, Q4) (-item.physical_dps)"
+  },
+  {
+   "case": "items/one-handed-sword-319961d9cb.txt",
+   "aspect": "stats",
+   "detail": "-pseudo.pseudo_total_attack_speed +item.physical_dps",
+   "reason": "the old rung 0 kept this row and APT at the pin does not (presumed: the old fork patched stat filters, #165 feeders; not traced per case, Q4); APT at the pin keeps or drops this item property row unlike the old rung 0 (presumed pseudo/item-property.ts drift, not traced per case, Q4) (-pseudo.pseudo_total_attack_speed +item.physical_dps)"
+  },
+  {
+   "case": "items/ring-01ba284e8a.txt",
+   "aspect": "filters",
+   "detail": "+misc_filters.quality",
+   "reason": "APT at the pin writes misc quality max 0 for an uncatalysed item (notCatalysed), the old fork APT did not (+misc_filters.quality)"
+  },
+  {
+   "case": "items/ring-0dbd6c6a5e.txt",
+   "aspect": "filters",
+   "detail": "+misc_filters.quality",
+   "reason": "APT at the pin writes misc quality max 0 for an uncatalysed item (notCatalysed), the old fork APT did not (+misc_filters.quality)"
+  },
+  {
+   "case": "items/ring-106ab7c69e.txt",
+   "aspect": "filters",
+   "detail": "+misc_filters.quality",
+   "reason": "APT at the pin writes misc quality max 0 for an uncatalysed item (notCatalysed), the old fork APT did not (+misc_filters.quality)"
+  },
+  {
+   "case": "items/ring-106ab7c69e.txt",
+   "aspect": "stats",
+   "detail": "-implicit.stat_N",
+   "reason": "the copy carries the pre-3.30 PoE1 wording \"#% increased Rarity of Items found\"; APT's 3.30 data update (57b313c, 17.11.2026) renamed the stat to \"+#% to Item Rarity\" (same stat_3917489142), so the pin reads no stat from the old line and the price names it among the lines it ignores; a 3.30 copy carries the new wording (vendor/pob1 src/Data/ModCache.lua \"+10% to Item Rarity\") (-implicit.stat_N)"
+  },
+  {
+   "case": "items/ring-808994e0e1.txt",
+   "aspect": "filters",
+   "detail": "+misc_filters.quality",
+   "reason": "APT at the pin writes misc quality max 0 for an uncatalysed item (notCatalysed), the old fork APT did not (+misc_filters.quality)"
+  },
+  {
+   "case": "items/ring-b4df6ff310.txt",
+   "aspect": "filters",
+   "detail": "+misc_filters.quality",
+   "reason": "APT at the pin writes misc quality max 0 for an uncatalysed item (notCatalysed), the old fork APT did not (+misc_filters.quality)"
+  },
+  {
+   "case": "items/ring-b4df6ff310.txt",
+   "aspect": "stats",
+   "detail": "-explicit.stat_N",
+   "reason": "the copy carries the pre-3.30 PoE1 wording \"#% increased Rarity of Items found\"; APT's 3.30 data update (57b313c, 17.11.2026) renamed the stat to \"+#% to Item Rarity\" (same stat_3917489142), so the pin reads no stat from the old line and the price names it among the lines it ignores; a 3.30 copy carries the new wording (vendor/pob1 src/Data/ModCache.lua \"+10% to Item Rarity\") (-explicit.stat_N)"
+  },
+  {
+   "case": "items/ring-c1c61d539d.txt",
+   "aspect": "filters",
+   "detail": "+misc_filters.quality",
+   "reason": "APT at the pin writes misc quality max 0 for an uncatalysed item (notCatalysed), the old fork APT did not (+misc_filters.quality)"
+  },
+  {
+   "case": "items/ring-c2a1f7f7a2.txt",
+   "aspect": "filters",
+   "detail": "+misc_filters.quality",
+   "reason": "APT at the pin writes misc quality max 0 for an uncatalysed item (notCatalysed), the old fork APT did not (+misc_filters.quality)"
+  },
+  {
+   "case": "items/ring-c2a1f7f7a2.txt",
+   "aspect": "stats",
+   "detail": "-explicit.stat_N",
+   "reason": "the copy carries the pre-3.30 PoE1 wording \"#% increased Rarity of Items found\"; APT's 3.30 data update (57b313c, 17.11.2026) renamed the stat to \"+#% to Item Rarity\" (same stat_3917489142), so the pin reads no stat from the old line and the price names it among the lines it ignores; a 3.30 copy carries the new wording (vendor/pob1 src/Data/ModCache.lua \"+10% to Item Rarity\") (-explicit.stat_N)"
+  },
+  {
+   "case": "items/ring-d1d1a33e13.txt",
+   "aspect": "filters",
+   "detail": "+misc_filters.quality",
+   "reason": "APT at the pin writes misc quality max 0 for an uncatalysed item (notCatalysed), the old fork APT did not (+misc_filters.quality)"
+  },
+  {
+   "case": "items/rune-dagger-27ce8c3173.txt",
+   "aspect": "stats",
+   "detail": "-item.physical_dps",
+   "reason": "APT at the pin keeps or drops this item property row unlike the old rung 0 (presumed pseudo/item-property.ts drift, not traced per case, Q4) (-item.physical_dps)"
+  },
+  {
+   "case": "items/rune-dagger-e04375d08d.txt",
+   "aspect": "stats",
+   "detail": "-item.physical_dps",
+   "reason": "APT at the pin keeps or drops this item property row unlike the old rung 0 (presumed pseudo/item-property.ts drift, not traced per case, Q4) (-item.physical_dps)"
+  },
+  {
+   "case": "items/rune-dagger-f91fc3f692.txt",
+   "aspect": "stats",
+   "detail": "-item.physical_dps",
+   "reason": "APT at the pin keeps or drops this item property row unlike the old rung 0 (presumed pseudo/item-property.ts drift, not traced per case, Q4) (-item.physical_dps)"
+  },
+  {
+   "case": "items/rune-dagger-ffa9b50b80.txt",
+   "aspect": "stats",
+   "detail": "-item.physical_dps -explicit.stat_N +explicit.indexable_support_97",
+   "reason": "APT at the pin keeps or drops this item property row unlike the old rung 0 (presumed pseudo/item-property.ts drift, not traced per case, Q4); the old rung 0 kept this row and APT at the pin does not (presumed: the old fork patched stat filters, #165 feeders; not traced per case, Q4) (-item.physical_dps -explicit.stat_N); APT b9a1b9c (update data, 30.11.2026) gives the socketed-gem support line a trade id explicit.indexable_support_N, so rung 0 keeps it (+explicit.indexable_support_97)"
+  },
+  {
+   "case": "items/sceptre-8c610a8249.txt",
+   "aspect": "stats",
+   "detail": "-explicit.stat_N +explicit.indexable_support_85",
+   "reason": "the old rung 0 kept this row and APT at the pin does not (presumed: the old fork patched stat filters, #165 feeders; not traced per case, Q4) (-explicit.stat_N); APT b9a1b9c (update data, 30.11.2026) gives the socketed-gem support line a trade id explicit.indexable_support_N, so rung 0 keeps it (+explicit.indexable_support_85)"
+  },
+  {
+   "case": "items/shield-a9b0a92898.txt",
+   "aspect": "filters",
+   "detail": "-misc_filters.fractured_item",
+   "reason": "the old fork patched createTradeRequest to write fractured_item true on a fractured item; the pin writes only false (-misc_filters.fractured_item)"
+  },
+  {
+   "case": "items/two-handed-axe-691ea4caf4.txt",
+   "aspect": "stats",
+   "detail": "-pseudo.pseudo_total_attack_speed -explicit.stat_N +item.physical_dps",
+   "reason": "the old rung 0 kept this row and APT at the pin does not (presumed: the old fork patched stat filters, #165 feeders; not traced per case, Q4); APT at the pin keeps or drops this item property row unlike the old rung 0 (presumed pseudo/item-property.ts drift, not traced per case, Q4) (-pseudo.pseudo_total_attack_speed -explicit.stat_N +item.physical_dps)"
+  },
+  {
+   "case": "items/two-handed-axe-6b756cf536.txt",
+   "aspect": "stats",
+   "detail": "+item.physical_dps +explicit.stat_N",
+   "reason": "APT at the pin keeps or drops this item property row unlike the old rung 0 (presumed pseudo/item-property.ts drift, not traced per case, Q4); APT at the pin keeps a mod row the old rung 0 did not (presumed APT drift, not traced per case, Q4) (+item.physical_dps +explicit.stat_N)"
+  },
+  {
+   "case": "items/two-handed-axe-6efd4d4e9d.txt",
+   "aspect": "filters",
+   "detail": "-misc_filters.fractured_item",
+   "reason": "the old fork patched createTradeRequest to write fractured_item true on a fractured item; the pin writes only false (-misc_filters.fractured_item)"
+  },
+  {
+   "case": "items/two-handed-axe-894c0f8436.txt",
+   "aspect": "stats",
+   "detail": "-explicit.stat_N",
+   "reason": "the copy carries the pre-3.30 PoE1 wording \"Bleeding you inflict deals Damage #% faster\"; APT's 3.30 data update (57b313c, 17.11.2026) renamed the stat to \"Bleeding you inflict deals Damage #% Faster\" (same stat_3828375170), so the pin reads no stat from the old line and the price names it among the lines it ignores; a 3.30 copy carries the new wording (vendor/pob1 src/Data/ModCache.lua \"Bleeding you inflict deals Damage 10% Faster\") (-explicit.stat_N)"
+  },
+  {
+   "case": "items/two-handed-mace-191ebb108d.txt",
+   "aspect": "stats",
+   "detail": "-item.physical_dps",
+   "reason": "APT at the pin keeps or drops this item property row unlike the old rung 0 (presumed pseudo/item-property.ts drift, not traced per case, Q4) (-item.physical_dps)"
+  },
+  {
+   "case": "items/two-handed-mace-951b1dacea.txt",
+   "aspect": "stats",
+   "detail": "-item.physical_dps",
+   "reason": "APT at the pin keeps or drops this item property row unlike the old rung 0 (presumed pseudo/item-property.ts drift, not traced per case, Q4) (-item.physical_dps)"
+  },
+  {
+   "case": "items/two-handed-mace-961c5cc85e.txt",
+   "aspect": "stats",
+   "detail": "-item.physical_dps",
+   "reason": "APT at the pin keeps or drops this item property row unlike the old rung 0 (presumed pseudo/item-property.ts drift, not traced per case, Q4) (-item.physical_dps)"
+  },
+  {
+   "case": "items/two-handed-mace-d869e0693d.txt",
+   "aspect": "stats",
+   "detail": "-item.physical_dps",
+   "reason": "APT at the pin keeps or drops this item property row unlike the old rung 0 (presumed pseudo/item-property.ts drift, not traced per case, Q4) (-item.physical_dps)"
+  },
+  {
+   "case": "items/two-handed-mace-ede3fdaf5a.txt",
+   "aspect": "stats",
+   "detail": "-item.physical_dps",
+   "reason": "APT at the pin keeps or drops this item property row unlike the old rung 0 (presumed pseudo/item-property.ts drift, not traced per case, Q4) (-item.physical_dps)"
+  },
+  {
+   "case": "items/two-handed-sword-1812ce160d.txt",
+   "aspect": "stats",
+   "detail": "-explicit.stat_N +item.physical_dps",
+   "reason": "the old rung 0 kept this row and APT at the pin does not (presumed: the old fork patched stat filters, #165 feeders; not traced per case, Q4); APT at the pin keeps or drops this item property row unlike the old rung 0 (presumed pseudo/item-property.ts drift, not traced per case, Q4) (-explicit.stat_N +item.physical_dps)"
+  },
+  {
+   "case": "items/two-handed-sword-b6feab5898.txt",
+   "aspect": "filters",
+   "detail": "-misc_filters.fractured_item",
+   "reason": "the old fork patched createTradeRequest to write fractured_item true on a fractured item; the pin writes only false (-misc_filters.fractured_item)"
+  },
+  {
+   "case": "items/two-handed-sword-c0c22033d7.txt",
+   "aspect": "stats",
+   "detail": "+explicit.stat_N",
+   "reason": "APT at the pin keeps a mod row the old rung 0 did not (presumed APT drift, not traced per case, Q4) (+explicit.stat_N)"
+  },
+  {
+   "case": "items/wand-735826b1b0.txt",
+   "aspect": "stats",
+   "detail": "-explicit.stat_N +explicit.indexable_support_66 +explicit.indexable_support_17",
+   "reason": "the old rung 0 kept this row and APT at the pin does not (presumed: the old fork patched stat filters, #165 feeders; not traced per case, Q4) (-explicit.stat_N); APT b9a1b9c (update data, 30.11.2026) gives the socketed-gem support line a trade id explicit.indexable_support_N, so rung 0 keeps it (+explicit.indexable_support_66 +explicit.indexable_support_17)"
+  },
+  {
+   "case": "items/wand-7e2e4bab7d.txt",
+   "aspect": "stats",
+   "detail": "-explicit.stat_N +explicit.indexable_support_69",
+   "reason": "the old rung 0 kept this row and APT at the pin does not (presumed: the old fork patched stat filters, #165 feeders; not traced per case, Q4) (-explicit.stat_N); APT b9a1b9c (update data, 30.11.2026) gives the socketed-gem support line a trade id explicit.indexable_support_N, so rung 0 keeps it (+explicit.indexable_support_69)"
+  },
+  {
+   "case": "items/warstaff-aa8dbe104f.txt",
+   "aspect": "filters",
+   "detail": "+misc_filters.twice_corrupted",
+   "reason": "APT at the pin writes twice_corrupted false on a corrupted item (+misc_filters.twice_corrupted)"
+  },
+  {
+   "case": "items/warstaff-edef710118.txt",
+   "aspect": "filters",
+   "detail": "+misc_filters.twice_corrupted",
+   "reason": "APT at the pin writes twice_corrupted false on a corrupted item (+misc_filters.twice_corrupted)"
+  },
+  {
+   "case": "items-unique/amulet-134fbf7945.txt",
+   "aspect": "filters",
+   "detail": "+misc_filters.quality",
+   "reason": "APT at the pin writes misc quality max 0 for an uncatalysed item (notCatalysed), the old fork APT did not (+misc_filters.quality)"
+  },
+  {
+   "case": "items-unique/amulet-258990cc3c.txt",
+   "aspect": "filters",
+   "detail": "+misc_filters.quality",
+   "reason": "APT at the pin writes misc quality max 0 for an uncatalysed item (notCatalysed), the old fork APT did not (+misc_filters.quality)"
+  },
+  {
+   "case": "items-unique/amulet-29f9bb4328.txt",
+   "aspect": "filters",
+   "detail": "+misc_filters.quality",
+   "reason": "APT at the pin writes misc quality max 0 for an uncatalysed item (notCatalysed), the old fork APT did not (+misc_filters.quality)"
+  },
+  {
+   "case": "items-unique/amulet-80cb1a1d1d.txt",
+   "aspect": "filters",
+   "detail": "+misc_filters.quality",
+   "reason": "APT at the pin writes misc quality max 0 for an uncatalysed item (notCatalysed), the old fork APT did not (+misc_filters.quality)"
+  },
+  {
+   "case": "items-unique/amulet-9854a30fc5.txt",
+   "aspect": "filters",
+   "detail": "+misc_filters.quality",
+   "reason": "APT at the pin writes misc quality max 0 for an uncatalysed item (notCatalysed), the old fork APT did not (+misc_filters.quality)"
+  },
+  {
+   "case": "items-unique/belt-8d6f93c25f.txt",
+   "aspect": "filters",
+   "detail": "+misc_filters.quality",
+   "reason": "APT at the pin writes misc quality max 0 for an uncatalysed item (notCatalysed), the old fork APT did not (+misc_filters.quality)"
+  },
+  {
+   "case": "items-unique/belt-a04ddfca20.txt",
+   "aspect": "filters",
+   "detail": "+misc_filters.quality",
+   "reason": "APT at the pin writes misc quality max 0 for an uncatalysed item (notCatalysed), the old fork APT did not (+misc_filters.quality)"
+  },
+  {
+   "case": "items-unique/belt-cb58e9430d.txt",
+   "aspect": "filters",
+   "detail": "+misc_filters.quality",
+   "reason": "APT at the pin writes misc quality max 0 for an uncatalysed item (notCatalysed), the old fork APT did not (+misc_filters.quality)"
+  },
+  {
+   "case": "items-unique/belt-e779a71d62.txt",
+   "aspect": "filters",
+   "detail": "+misc_filters.quality",
+   "reason": "APT at the pin writes misc quality max 0 for an uncatalysed item (notCatalysed), the old fork APT did not (+misc_filters.quality)"
+  },
+  {
+   "case": "items-unique/body-armour-1d008cb04f.txt",
+   "aspect": "stats",
+   "detail": "-explicit.stat_N",
+   "reason": "the old rung 0 kept this row and APT at the pin does not (presumed: the old fork patched stat filters, #165 feeders; not traced per case, Q4) (-explicit.stat_N)"
+  },
+  {
+   "case": "items-unique/body-armour-3c5f2264ff.txt",
+   "aspect": "stats",
+   "detail": "-explicit.stat_N",
+   "reason": "the old rung 0 kept this row and APT at the pin does not (presumed: the old fork patched stat filters, #165 feeders; not traced per case, Q4) (-explicit.stat_N)"
+  },
+  {
+   "case": "items-unique/body-armour-610b517661.txt",
+   "aspect": "stats",
+   "detail": "+item.base_percentile",
+   "reason": "APT at the pin keeps or drops this item property row unlike the old rung 0 (presumed pseudo/item-property.ts drift, not traced per case, Q4) (+item.base_percentile)"
+  },
+  {
+   "case": "items-unique/boots-9ffc745de8.txt",
+   "aspect": "stats",
+   "detail": "-explicit.stat_N +item.evasion_rating +item.energy_shield",
+   "reason": "the old rung 0 kept this row and APT at the pin does not (presumed: the old fork patched stat filters, #165 feeders; not traced per case, Q4); APT at the pin keeps or drops this item property row unlike the old rung 0 (presumed pseudo/item-property.ts drift, not traced per case, Q4) (-explicit.stat_N +item.evasion_rating +item.energy_shield)"
+  },
+  {
+   "case": "items-unique/boots-c16c17394a.txt",
+   "aspect": "filters",
+   "detail": "+misc_filters.twice_corrupted",
+   "reason": "APT at the pin writes twice_corrupted false on a corrupted item (+misc_filters.twice_corrupted)"
+  },
+  {
+   "case": "items-unique/boots-c16c17394a.txt",
+   "aspect": "stats",
+   "detail": "-explicit.stat_N +item.armour +item.evasion_rating",
+   "reason": "the old rung 0 kept this row and APT at the pin does not (presumed: the old fork patched stat filters, #165 feeders; not traced per case, Q4); APT at the pin keeps or drops this item property row unlike the old rung 0 (presumed pseudo/item-property.ts drift, not traced per case, Q4) (-explicit.stat_N +item.armour +item.evasion_rating)"
+  },
+  {
+   "case": "items-unique/boots-e61af0938e.txt",
+   "aspect": "stats",
+   "detail": "-explicit.stat_N +item.armour +item.evasion_rating",
+   "reason": "the old rung 0 kept this row and APT at the pin does not (presumed: the old fork patched stat filters, #165 feeders; not traced per case, Q4); APT at the pin keeps or drops this item property row unlike the old rung 0 (presumed pseudo/item-property.ts drift, not traced per case, Q4) (-explicit.stat_N +item.armour +item.evasion_rating)"
+  },
+  {
+   "case": "items-unique/claw-ea06ee193d.txt",
+   "aspect": "stats",
+   "detail": "+item.aps",
+   "reason": "APT at the pin keeps or drops this item property row unlike the old rung 0 (presumed pseudo/item-property.ts drift, not traced per case, Q4) (+item.aps)"
+  },
+  {
+   "case": "items-unique/cluster-jewel-ad81c6f9e7.txt",
+   "aspect": "filters",
+   "detail": "+misc_filters.twice_corrupted",
+   "reason": "APT at the pin writes twice_corrupted false on a corrupted item (+misc_filters.twice_corrupted)"
+  },
+  {
+   "case": "items-unique/dagger-2cc8653e3d.txt",
+   "aspect": "stats",
+   "detail": "-item.physical_dps",
+   "reason": "APT at the pin keeps or drops this item property row unlike the old rung 0 (presumed pseudo/item-property.ts drift, not traced per case, Q4) (-item.physical_dps)"
+  },
+  {
+   "case": "items-unique/gloves-023e699b0d.txt",
+   "aspect": "stats",
+   "detail": "-explicit.stat_N",
+   "reason": "the old rung 0 kept this row and APT at the pin does not (presumed: the old fork patched stat filters, #165 feeders; not traced per case, Q4) (-explicit.stat_N)"
+  },
+  {
+   "case": "items-unique/gloves-5f1e691a54.txt",
+   "aspect": "stats",
+   "detail": "+item.base_percentile",
+   "reason": "APT at the pin keeps or drops this item property row unlike the old rung 0 (presumed pseudo/item-property.ts drift, not traced per case, Q4) (+item.base_percentile)"
+  },
+  {
+   "case": "items-unique/gloves-8b1b322d1e.txt",
+   "aspect": "stats",
+   "detail": "order",
+   "reason": "the same rows in the pin order (order)"
+  },
+  {
+   "case": "items-unique/helmet-a16285d4fb.txt",
+   "aspect": "stats",
+   "detail": "-explicit.stat_N",
+   "reason": "the old rung 0 kept this row and APT at the pin does not (presumed: the old fork patched stat filters, #165 feeders; not traced per case, Q4) (-explicit.stat_N)"
+  },
+  {
+   "case": "items-unique/helmet-af7aac1805.txt",
+   "aspect": "stats",
+   "detail": "-explicit.stat_N",
+   "reason": "the old rung 0 kept this row and APT at the pin does not (presumed: the old fork patched stat filters, #165 feeders; not traced per case, Q4) (-explicit.stat_N)"
+  },
+  {
+   "case": "items-unique/helmet-ca679a0584.txt",
+   "aspect": "stats",
+   "detail": "-explicit.stat_N",
+   "reason": "the old rung 0 kept this row and APT at the pin does not (presumed: the old fork patched stat filters, #165 feeders; not traced per case, Q4) (-explicit.stat_N)"
+  },
+  {
+   "case": "items-unique/jewel-94eba916bc.txt",
+   "aspect": "filters",
+   "detail": "+misc_filters.twice_corrupted",
+   "reason": "APT at the pin writes twice_corrupted false on a corrupted item (+misc_filters.twice_corrupted)"
+  },
+  {
+   "case": "items-unique/jewel-f6683a6696.txt",
+   "aspect": "stats",
+   "detail": "-explicit.pseudo_timeless_jewel_nasima",
+   "reason": "the old rung 0 kept this row and APT at the pin does not (presumed: the old fork patched stat filters, #165 feeders; not traced per case, Q4) (-explicit.pseudo_timeless_jewel_nasima)"
+  },
+  {
+   "case": "items-unique/one-handed-mace-44077d9f5e.txt",
+   "aspect": "stats",
+   "detail": "-item.physical_dps",
+   "reason": "APT at the pin keeps or drops this item property row unlike the old rung 0 (presumed pseudo/item-property.ts drift, not traced per case, Q4) (-item.physical_dps)"
+  },
+  {
+   "case": "items-unique/one-handed-mace-4cc127a9b0.txt",
+   "aspect": "stats",
+   "detail": "-item.physical_dps",
+   "reason": "APT at the pin keeps or drops this item property row unlike the old rung 0 (presumed pseudo/item-property.ts drift, not traced per case, Q4) (-item.physical_dps)"
+  },
+  {
+   "case": "items-unique/one-handed-sword-14136ab7d3.txt",
+   "aspect": "mode",
+   "detail": "ladder -> line-not-read: line not read: Dread Captain's Cutlass",
+   "reason": "APT items table at the pin has no record of this unique name"
+  },
+  {
+   "case": "items-unique/one-handed-sword-2397159b44.txt",
+   "aspect": "stats",
+   "detail": "+item.aps",
+   "reason": "APT at the pin keeps or drops this item property row unlike the old rung 0 (presumed pseudo/item-property.ts drift, not traced per case, Q4) (+item.aps)"
+  },
+  {
+   "case": "items-unique/quiver-d55e4dc4ff.txt",
+   "aspect": "filters",
+   "detail": "+misc_filters.twice_corrupted",
+   "reason": "APT at the pin writes twice_corrupted false on a corrupted item (+misc_filters.twice_corrupted)"
+  },
+  {
+   "case": "items-unique/ring-524a607600.txt",
+   "aspect": "filters",
+   "detail": "+misc_filters.quality",
+   "reason": "APT at the pin writes misc quality max 0 for an uncatalysed item (notCatalysed), the old fork APT did not (+misc_filters.quality)"
+  },
+  {
+   "case": "items-unique/ring-5299b3b8f1.txt",
+   "aspect": "filters",
+   "detail": "+misc_filters.quality",
+   "reason": "APT at the pin writes misc quality max 0 for an uncatalysed item (notCatalysed), the old fork APT did not (+misc_filters.quality)"
+  },
+  {
+   "case": "items-unique/ring-5299b3b8f1.txt",
+   "aspect": "stats",
+   "detail": "-explicit.stat_N",
+   "reason": "the copy carries the pre-3.30 PoE1 wording \"#% increased Rarity of Items found\"; APT's 3.30 data update (57b313c, 17.11.2026) renamed the stat to \"+#% to Item Rarity\" (same stat_3917489142), so the pin reads no stat from the old line and the price names it among the lines it ignores; a 3.30 copy carries the new wording (vendor/pob1 src/Data/ModCache.lua \"+10% to Item Rarity\") (-explicit.stat_N)"
+  },
+  {
+   "case": "items-unique/ring-d6257c4983.txt",
+   "aspect": "filters",
+   "detail": "+misc_filters.quality",
+   "reason": "APT at the pin writes misc quality max 0 for an uncatalysed item (notCatalysed), the old fork APT did not (+misc_filters.quality)"
+  },
+  {
+   "case": "items-unique/ring-f9459101bc.txt",
+   "aspect": "filters",
+   "detail": "+misc_filters.quality",
+   "reason": "APT at the pin writes misc quality max 0 for an uncatalysed item (notCatalysed), the old fork APT did not (+misc_filters.quality)"
+  },
+  {
+   "case": "items-unique/rune-dagger-d27b621d00.txt",
+   "aspect": "stats",
+   "detail": "+item.crit",
+   "reason": "APT at the pin keeps or drops this item property row unlike the old rung 0 (presumed pseudo/item-property.ts drift, not traced per case, Q4) (+item.crit)"
+  },
+  {
+   "case": "items-unique/rune-dagger-faafc489a4.txt",
+   "aspect": "filters",
+   "detail": "+misc_filters.twice_corrupted",
+   "reason": "APT at the pin writes twice_corrupted false on a corrupted item (+misc_filters.twice_corrupted)"
+  },
+  {
+   "case": "items-unique/rune-dagger-faafc489a4.txt",
+   "aspect": "stats",
+   "detail": "-item.physical_dps +explicit.stat_N",
+   "reason": "APT at the pin keeps or drops this item property row unlike the old rung 0 (presumed pseudo/item-property.ts drift, not traced per case, Q4); APT at the pin keeps a mod row the old rung 0 did not (presumed APT drift, not traced per case, Q4) (-item.physical_dps +explicit.stat_N)"
+  },
+  {
+   "case": "items-unique/sceptre-26a8fa61e2.txt",
+   "aspect": "filters",
+   "detail": "+misc_filters.twice_corrupted",
+   "reason": "APT at the pin writes twice_corrupted false on a corrupted item (+misc_filters.twice_corrupted)"
+  },
+  {
+   "case": "items-unique/sceptre-26a8fa61e2.txt",
+   "aspect": "stats",
+   "detail": "-implicit.stat_N +item.aps",
+   "reason": "the old rung 0 kept this row and APT at the pin does not (presumed: the old fork patched stat filters, #165 feeders; not traced per case, Q4); APT at the pin keeps or drops this item property row unlike the old rung 0 (presumed pseudo/item-property.ts drift, not traced per case, Q4) (-implicit.stat_N +item.aps)"
+  },
+  {
+   "case": "items-unique/sceptre-28677433c8.txt",
+   "aspect": "stats",
+   "detail": "-explicit.stat_N +item.physical_dps +item.crit",
+   "reason": "the old rung 0 kept this row and APT at the pin does not (presumed: the old fork patched stat filters, #165 feeders; not traced per case, Q4); APT at the pin keeps or drops this item property row unlike the old rung 0 (presumed pseudo/item-property.ts drift, not traced per case, Q4) (-explicit.stat_N +item.physical_dps +item.crit)"
+  },
+  {
+   "case": "items-unique/sceptre-a7b9240772.txt",
+   "aspect": "stats",
+   "detail": "-explicit.stat_N",
+   "reason": "the old rung 0 kept this row and APT at the pin does not (presumed: the old fork patched stat filters, #165 feeders; not traced per case, Q4) (-explicit.stat_N)"
+  },
+  {
+   "case": "items-unique/sceptre-cb4a357eb2.txt",
+   "aspect": "stats",
+   "detail": "-explicit.stat_N +item.physical_dps +item.aps +item.crit",
+   "reason": "the old rung 0 kept this row and APT at the pin does not (presumed: the old fork patched stat filters, #165 feeders; not traced per case, Q4); APT at the pin keeps or drops this item property row unlike the old rung 0 (presumed pseudo/item-property.ts drift, not traced per case, Q4) (-explicit.stat_N +item.physical_dps +item.aps +item.crit)"
+  },
+  {
+   "case": "items-unique/shield-3d35022ecb.txt",
+   "aspect": "stats",
+   "detail": "-explicit.stat_N +item.armour +item.energy_shield",
+   "reason": "the old rung 0 kept this row and APT at the pin does not (presumed: the old fork patched stat filters, #165 feeders; not traced per case, Q4); APT at the pin keeps or drops this item property row unlike the old rung 0 (presumed pseudo/item-property.ts drift, not traced per case, Q4) (-explicit.stat_N +item.armour +item.energy_shield)"
+  },
+  {
+   "case": "items-unique/two-handed-axe-53fe96821b.txt",
+   "aspect": "stats",
+   "detail": "-explicit.stat_N",
+   "reason": "the copy carries the pre-3.30 PoE1 wording \"#% increased Rarity of Items found\"; APT's 3.30 data update (57b313c, 17.11.2026) renamed the stat to \"+#% to Item Rarity\" (same stat_3917489142), so the pin reads no stat from the old line and the price names it among the lines it ignores; a 3.30 copy carries the new wording (vendor/pob1 src/Data/ModCache.lua \"+10% to Item Rarity\") (-explicit.stat_N)"
+  },
+  {
+   "case": "items-unique/two-handed-sword-39b915ba99.txt",
+   "aspect": "stats",
+   "detail": "+item.aps",
+   "reason": "APT at the pin keeps or drops this item property row unlike the old rung 0 (presumed pseudo/item-property.ts drift, not traced per case, Q4) (+item.aps)"
+  },
+  {
+   "case": "items-unique/two-handed-sword-536b959b31.txt",
+   "aspect": "stats",
+   "detail": "+item.aps",
+   "reason": "APT at the pin keeps or drops this item property row unlike the old rung 0 (presumed pseudo/item-property.ts drift, not traced per case, Q4) (+item.aps)"
+  },
+  {
+   "case": "items-unique/two-handed-sword-ba315b6b40.txt",
+   "aspect": "stats",
+   "detail": "-explicit.stat_N +item.physical_dps",
+   "reason": "the old rung 0 kept this row and APT at the pin does not (presumed: the old fork patched stat filters, #165 feeders; not traced per case, Q4); APT at the pin keeps or drops this item property row unlike the old rung 0 (presumed pseudo/item-property.ts drift, not traced per case, Q4) (-explicit.stat_N +item.physical_dps)"
+  },
+  {
+   "case": "items-unique/two-handed-sword-c296925d74.txt",
+   "aspect": "stats",
+   "detail": "+item.aps",
+   "reason": "APT at the pin keeps or drops this item property row unlike the old rung 0 (presumed pseudo/item-property.ts drift, not traced per case, Q4) (+item.aps)"
+  },
+  {
+   "case": "edges/parser:roll-increased",
+   "aspect": "stats",
+   "detail": "-explicit.stat_N",
+   "reason": "the old rung 0 kept this row and APT at the pin does not (presumed: the old fork patched stat filters, #165 feeders; not traced per case, Q4) (-explicit.stat_N)"
+  },
+  {
+   "case": "edges/parser:roll-increased-in-range",
+   "aspect": "stats",
+   "detail": "-explicit.stat_N",
+   "reason": "the old rung 0 kept this row and APT at the pin does not (presumed: the old fork patched stat filters, #165 feeders; not traced per case, Q4) (-explicit.stat_N)"
+  },
+  {
+   "case": "edges/parser:vestigial-unique",
+   "aspect": "filters",
+   "detail": "+misc_filters.twice_corrupted",
+   "reason": "APT at the pin writes twice_corrupted false on a corrupted item (+misc_filters.twice_corrupted)"
+  },
+  {
+   "case": "edges/parser:vestigial-unique",
+   "aspect": "stats",
+   "detail": "-item.physical_dps +explicit.stat_N",
+   "reason": "APT at the pin keeps or drops this item property row unlike the old rung 0 (presumed pseudo/item-property.ts drift, not traced per case, Q4); APT at the pin keeps a mod row the old rung 0 did not (presumed APT drift, not traced per case, Q4) (-item.physical_dps +explicit.stat_N)"
+  },
+  {
+   "case": "edges/stat:magic-jewel",
+   "aspect": "filters",
+   "detail": "-misc_filters.fractured_item",
+   "reason": "the old fork patched createTradeRequest to write fractured_item true on a fractured item; the pin writes only false (-misc_filters.fractured_item)"
+  },
+  {
+   "case": "edges/stat:magic-corrupted",
+   "aspect": "filters",
+   "detail": "+misc_filters.twice_corrupted",
+   "reason": "APT at the pin writes twice_corrupted false on a corrupted item (+misc_filters.twice_corrupted)"
+  },
+  {
+   "case": "edges/stat:anoint-golden",
+   "aspect": "filters",
+   "detail": "+misc_filters.quality",
+   "reason": "APT at the pin writes misc quality max 0 for an uncatalysed item (notCatalysed), the old fork APT did not (+misc_filters.quality)"
+  },
+  {
+   "case": "edges/stat:anoint-plain",
+   "aspect": "filters",
+   "detail": "+misc_filters.quality",
+   "reason": "APT at the pin writes misc quality max 0 for an uncatalysed item (notCatalysed), the old fork APT did not (+misc_filters.quality)"
+  },
+  {
+   "case": "edges/stat:spell-crit",
+   "aspect": "filters",
+   "detail": "+misc_filters.quality",
+   "reason": "APT at the pin writes misc quality max 0 for an uncatalysed item (notCatalysed), the old fork APT did not (+misc_filters.quality)"
+  },
+  {
+   "case": "edges/stat:burning",
+   "aspect": "filters",
+   "detail": "+misc_filters.quality",
+   "reason": "APT at the pin writes misc quality max 0 for an uncatalysed item (notCatalysed), the old fork APT did not (+misc_filters.quality)"
+  },
+  {
+   "case": "edges/stat:weapon-chaos",
+   "aspect": "stats",
+   "detail": "+explicit.stat_N",
+   "reason": "APT at the pin keeps a mod row the old rung 0 did not (presumed APT drift, not traced per case, Q4) (+explicit.stat_N)"
+  },
+  {
+   "case": "edges/stat:hybrid-armour",
+   "aspect": "stats",
+   "detail": "-explicit.stat_N",
+   "reason": "the old rung 0 kept this row and APT at the pin does not (presumed: the old fork patched stat filters, #165 feeders; not traced per case, Q4) (-explicit.stat_N)"
+  },
+  {
+   "case": "edges/stat:block",
+   "aspect": "stats",
+   "detail": "-explicit.stat_N",
+   "reason": "the old rung 0 kept this row and APT at the pin does not (presumed: the old fork patched stat filters, #165 feeders; not traced per case, Q4) (-explicit.stat_N)"
+  },
+  {
+   "case": "edges/stat:synth-pseudo",
+   "aspect": "filters",
+   "detail": "+misc_filters.quality",
+   "reason": "APT at the pin writes misc quality max 0 for an uncatalysed item (notCatalysed), the old fork APT did not (+misc_filters.quality)"
+  },
+  {
+   "case": "edges/stat:fractured-t1",
+   "aspect": "filters",
+   "detail": "-misc_filters.fractured_item",
+   "reason": "the old fork patched createTradeRequest to write fractured_item true on a fractured item; the pin writes only false (-misc_filters.fractured_item)"
+  },
+  {
+   "case": "edges/stat:tag-warlord",
+   "aspect": "stats",
+   "detail": "-explicit.stat_N",
+   "reason": "the copy carries the pre-3.30 PoE1 wording \"Bleeding you inflict deals Damage #% faster\"; APT's 3.30 data update (57b313c, 17.11.2026) renamed the stat to \"Bleeding you inflict deals Damage #% Faster\" (same stat_3828375170), so the pin reads no stat from the old line and the price names it among the lines it ignores; a 3.30 copy carries the new wording (vendor/pob1 src/Data/ModCache.lua \"Bleeding you inflict deals Damage 10% Faster\") (-explicit.stat_N)"
+  },
+  {
+   "case": "edges/stat:tag-redeemer",
+   "aspect": "stats",
+   "detail": "-explicit.stat_N",
+   "reason": "the copy carries the pre-3.30 PoE1 wording \"Bleeding you inflict deals Damage #% faster\"; APT's 3.30 data update (57b313c, 17.11.2026) renamed the stat to \"Bleeding you inflict deals Damage #% Faster\" (same stat_3828375170), so the pin reads no stat from the old line and the price names it among the lines it ignores; a 3.30 copy carries the new wording (vendor/pob1 src/Data/ModCache.lua \"Bleeding you inflict deals Damage 10% Faster\") (-explicit.stat_N)"
+  },
+  {
+   "case": "edges/stat:tag-delve",
+   "aspect": "stats",
+   "detail": "-explicit.stat_N",
+   "reason": "the copy carries the pre-3.30 PoE1 wording \"Bleeding you inflict deals Damage #% faster\"; APT's 3.30 data update (57b313c, 17.11.2026) renamed the stat to \"Bleeding you inflict deals Damage #% Faster\" (same stat_3828375170), so the pin reads no stat from the old line and the price names it among the lines it ignores; a 3.30 copy carries the new wording (vendor/pob1 src/Data/ModCache.lua \"Bleeding you inflict deals Damage 10% Faster\") (-explicit.stat_N)"
+  },
+  {
+   "case": "edges/stat:tag-essence",
+   "aspect": "stats",
+   "detail": "-explicit.stat_N",
+   "reason": "the copy carries the pre-3.30 PoE1 wording \"Bleeding you inflict deals Damage #% faster\"; APT's 3.30 data update (57b313c, 17.11.2026) renamed the stat to \"Bleeding you inflict deals Damage #% Faster\" (same stat_3828375170), so the pin reads no stat from the old line and the price names it among the lines it ignores; a 3.30 copy carries the new wording (vendor/pob1 src/Data/ModCache.lua \"Bleeding you inflict deals Damage 10% Faster\") (-explicit.stat_N)"
+  },
+  {
+   "case": "edges/stat:corrupted-fractured",
+   "aspect": "filters",
+   "detail": "-misc_filters.fractured_item +misc_filters.twice_corrupted",
+   "reason": "the old fork patched createTradeRequest to write fractured_item true on a fractured item; the pin writes only false; APT at the pin writes twice_corrupted false on a corrupted item (-misc_filters.fractured_item +misc_filters.twice_corrupted)"
+  },
+  {
+   "case": "edges/stat:unique-negated-bounds",
+   "aspect": "stats",
+   "detail": "+item.aps",
+   "reason": "APT at the pin keeps or drops this item property row unlike the old rung 0 (presumed pseudo/item-property.ts drift, not traced per case, Q4) (+item.aps)"
+  },
+  {
+   "case": "edges/stat:foulborn",
+   "aspect": "stats",
+   "detail": "+item.aps",
+   "reason": "APT at the pin keeps or drops this item property row unlike the old rung 0 (presumed pseudo/item-property.ts drift, not traced per case, Q4) (+item.aps)"
+  },
+  {
+   "case": "edges/stat:anoint-talisman",
+   "aspect": "filters",
+   "detail": "+misc_filters.quality",
+   "reason": "APT at the pin writes misc quality max 0 for an uncatalysed item (notCatalysed), the old fork APT did not (+misc_filters.quality)"
+  },
+  {
+   "case": "edges/stat:anoint-corrupted",
+   "aspect": "filters",
+   "detail": "+misc_filters.twice_corrupted +misc_filters.quality",
+   "reason": "APT at the pin writes twice_corrupted false on a corrupted item; APT at the pin writes misc quality max 0 for an uncatalysed item (notCatalysed), the old fork APT did not (+misc_filters.twice_corrupted +misc_filters.quality)"
+  },
+  {
+   "case": "edges/stat:emperors-vigilance",
+   "aspect": "stats",
+   "detail": "-explicit.stat_N +item.armour +item.energy_shield",
+   "reason": "the old rung 0 kept this row and APT at the pin does not (presumed: the old fork patched stat filters, #165 feeders; not traced per case, Q4); APT at the pin keeps or drops this item property row unlike the old rung 0 (presumed pseudo/item-property.ts drift, not traced per case, Q4) (-explicit.stat_N +item.armour +item.energy_shield)"
+  },
+  {
+   "case": "edges/stat:not-comparable-roll",
+   "aspect": "stats",
+   "detail": "-explicit.pseudo_timeless_jewel_doryani",
+   "reason": "the old rung 0 kept this row and APT at the pin does not (presumed: the old fork patched stat filters, #165 feeders; not traced per case, Q4) (-explicit.pseudo_timeless_jewel_doryani)"
+  },
+  {
+   "case": "edges/stat:unique-jewel-implicit",
+   "aspect": "stats",
+   "detail": "-explicit.pseudo_timeless_jewel_doryani",
+   "reason": "the old rung 0 kept this row and APT at the pin does not (presumed: the old fork patched stat filters, #165 feeders; not traced per case, Q4) (-explicit.pseudo_timeless_jewel_doryani)"
+  },
+  {
+   "case": "edges/stat:bug-stat-id",
+   "aspect": "mode",
+   "detail": "ladder -> not-ported: apt preset: createPresets threw: never",
+   "reason": "APT createPresets at the pin throws on this stat line (no translation); refused not-ported"
+  },
+  {
+   "case": "edges/stat:quality-no-defences",
+   "aspect": "stats",
+   "detail": "-explicit.stat_N",
+   "reason": "the old rung 0 kept this row and APT at the pin does not (presumed: the old fork patched stat filters, #165 feeders; not traced per case, Q4) (-explicit.stat_N)"
+  },
+  {
+   "case": "edges/stat:elevated-shaper",
+   "aspect": "filters",
+   "detail": "+misc_filters.quality",
+   "reason": "APT at the pin writes misc quality max 0 for an uncatalysed item (notCatalysed), the old fork APT did not (+misc_filters.quality)"
+  },
+  {
+   "case": "edges/rung0:div-by-100",
+   "aspect": "filters",
+   "detail": "+misc_filters.quality",
+   "reason": "APT at the pin writes misc quality max 0 for an uncatalysed item (notCatalysed), the old fork APT did not (+misc_filters.quality)"
+  },
+  {
+   "case": "edges/rung0:empty-if-100",
+   "aspect": "filters",
+   "detail": "+misc_filters.quality",
+   "reason": "APT at the pin writes misc quality max 0 for an uncatalysed item (notCatalysed), the old fork APT did not (+misc_filters.quality)"
+  },
+  {
+   "case": "edges/rung0:foil-unique",
+   "aspect": "stats",
+   "detail": "+item.base_percentile",
+   "reason": "APT at the pin keeps or drops this item property row unlike the old rung 0 (presumed pseudo/item-property.ts drift, not traced per case, Q4) (+item.base_percentile)"
+  },
+  {
+   "case": "edges/rung0:abyss-jewel-magic-corrupted",
+   "aspect": "filters",
+   "detail": "+misc_filters.twice_corrupted",
+   "reason": "APT at the pin writes twice_corrupted false on a corrupted item (+misc_filters.twice_corrupted)"
+  },
+  {
+   "case": "edges/rung0:fractured-shaper",
+   "aspect": "filters",
+   "detail": "-misc_filters.fractured_item",
+   "reason": "the old fork patched createTradeRequest to write fractured_item true on a fractured item; the pin writes only false (-misc_filters.fractured_item)"
+  },
+  {
+   "case": "edges/rung0:fractured-shaper",
+   "aspect": "stats",
+   "detail": "+pseudo.pseudo_total_life +fractured.stat_N",
+   "reason": "the copy's fractured line keeps its \" (fractured)\" mark, which APT reads as no stat, and the old rung 0 left the line out; aptCopyText cuts the mark, so the line counts in the pin's life total and is searched by its own fractured id too (+pseudo.pseudo_total_life +fractured.stat_N)"
+  },
+  {
+   "case": "edges/rung0:mirrored-corrupted",
+   "aspect": "filters",
+   "detail": "+misc_filters.twice_corrupted",
+   "reason": "APT at the pin writes twice_corrupted false on a corrupted item (+misc_filters.twice_corrupted)"
+  },
+  {
+   "case": "edges/rung0:replica-unique",
+   "aspect": "stats",
+   "detail": "+item.base_percentile",
+   "reason": "APT at the pin keeps or drops this item property row unlike the old rung 0 (presumed pseudo/item-property.ts drift, not traced per case, Q4) (+item.base_percentile)"
+  },
+  {
+   "case": "edges/rung0:unique-corrupted-implicit",
+   "aspect": "filters",
+   "detail": "+misc_filters.twice_corrupted",
+   "reason": "APT at the pin writes twice_corrupted false on a corrupted item (+misc_filters.twice_corrupted)"
+  },
+  {
+   "case": "edges/rung0:unique-corrupted-implicit",
+   "aspect": "stats",
+   "detail": "+item.base_percentile",
+   "reason": "APT at the pin keeps or drops this item property row unlike the old rung 0 (presumed pseudo/item-property.ts drift, not traced per case, Q4) (+item.base_percentile)"
+  },
+  {
+   "case": "edges/rung0:unique-unidentified",
+   "aspect": "mode",
+   "detail": "refused -> unique-candidates",
+   "reason": "R12: an unresolved unidentified unique answers its candidates where the old corpus generator answered none"
+  }
+ ]
+}

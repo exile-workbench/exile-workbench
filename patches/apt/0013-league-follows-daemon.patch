@@ -1,0 +1,35 @@
+apt/0013-league-follows-daemon: APT reads the trade league list again every minute (it read it once per start), so
+after a league switch its kept league moves to the daemon's: main answers the list filtered to the daemon's configured
+league (S16 R43, A7); a Switch done in the panel re-reads it at once (the panel's ew-league-switched event), and APT's own rule for a league no longer listed (apt/0011, S24 R9) selects it.
+A league that arrives while the Settings window is open goes into the copy its Save writes back, unless one was picked there (S6 R52).
+
+diff --git a/renderer/src/web/overlay/OverlayWindow.vue b/renderer/src/web/overlay/OverlayWindow.vue
+index 6afe858..1a7e680 100644
+--- a/renderer/src/web/overlay/OverlayWindow.vue
++++ b/renderer/src/web/overlay/OverlayWindow.vue
+@@ -52,6 +52,9 @@ export default defineComponent({
+   setup () {
+     usePoeninja()
+     useLeagues().load()
++    // EW: main answers the list filtered to the daemon's league; read again each minute so a switch lands (S16 R43)
++    window.setInterval(() => useLeagues().load(), 60_000)
++    window.addEventListener('ew-league-switched', () => useLeagues().load())
+ 
+     const active = shallowRef(!Host.isElectron)
+     const gameFocused = shallowRef(false)
+diff --git a/renderer/src/web/settings/SettingsWindow.vue b/renderer/src/web/settings/SettingsWindow.vue
+index a2d3995..b66c25e 100644
+--- a/renderer/src/web/settings/SettingsWindow.vue
++++ b/renderer/src/web/settings/SettingsWindow.vue
+@@ -123,6 +123,11 @@ export default defineComponent({
+       }
+     })
+ 
++    // EW: a league that arrives while the window is open goes into its copy, or Save would undo it (S6 R52); one picked here stays
++    watch(() => AppConfig().leagueId, (id, was) => {
++      if (id && configClone.value && configClone.value.leagueId === was) configClone.value.leagueId = id
++    })
++
+     const selectedWmId = shallowRef<number | null>(null)
+     const configWidget = computed(() => configClone.value?.widgets.find(w => w.wmId === selectedWmId.value))
+ 

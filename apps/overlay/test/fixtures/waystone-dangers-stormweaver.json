@@ -1,0 +1,109 @@
+{
+  "status": "ok",
+  "build": {
+    "name": "Stormweaver, Ember Fusillade",
+    "level": 65,
+    "importedAt": "2026-12-23T16:34:49.613Z"
+  },
+  "modifiers": [
+    {
+      "line": "Monsters deal 24% of Damage as Extra Chaos",
+      "search": "Damage as Extra Chaos",
+      "hitsLostPct": 32.4
+    },
+    {
+      "line": "Monsters deal 24% of Damage as Extra Cold",
+      "search": "Damage as Extra Cold",
+      "hitsLostPct": 11.8
+    },
+    {
+      "line": "Monsters deal 24% of Damage as Extra Fire",
+      "search": "Damage as Extra Fire",
+      "hitsLostPct": 11.8
+    },
+    {
+      "line": "Monsters deal 24% of Damage as Extra Lightning",
+      "search": "Damage as Extra Lightning",
+      "hitsLostPct": 11.8
+    },
+    {
+      "line": "24% increased Monster Damage",
+      "search": "increased Monster Damage",
+      "hitsLostPct": 21.4
+    },
+    {
+      "line": "Monster Damage Penetrates 16% Elemental Resistances",
+      "search": "Damage Penetrates",
+      "hitsLostPct": 19.6
+    },
+    {
+      "line": "Monsters have 300% increased Critical Hit Chance\n+30% to Monster Critical Damage Bonus",
+      "search": "increased Critical Hit",
+      "hitsLostPct": 10.3
+    },
+    {
+      "line": "Monsters have 50% increased Accuracy Rating",
+      "search": "increased Accuracy",
+      "hitsLostPct": 1
+    },
+    {
+      "line": "-10% maximum Player Resistances",
+      "search": "maximum Player Resistances",
+      "hitsLostPct": 13.2
+    },
+    {
+      "line": "Players have 40% less Recovery Rate of Life and Energy Shield",
+      "search": "less Recovery Rate of Life",
+      "hitsLostPct": 0
+    },
+    {
+      "line": "Players are periodically Cursed with Elemental Weakness",
+      "search": "with Elemental Weakness",
+      "hitsLostPct": 20.5,
+      "atLeast": true
+    },
+    {
+      "line": "Players are periodically Cursed with Enfeeble",
+      "search": "with Enfeeble",
+      "hitsLostPct": 0,
+      "atLeast": true
+    },
+    {
+      "line": "Players are periodically Cursed with Temporal Chains",
+      "search": "with Temporal Chains",
+      "hitsLostPct": 0,
+      "atLeast": true
+    },
+    {
+      "line": "Area has patches of Chilled Ground",
+      "search": "Chilled Ground",
+      "hitsLostPct": 0
+    },
+    {
+      "line": "Area has patches of Shocked Ground",
+      "search": "Shocked Ground",
+      "hitsLostPct": 17.8
+    },
+    {
+      "line": "Players and their Minions deal no damage for 3 out of every 10 seconds",
+      "search": "deal no damage",
+      "hitsLostPct": 0
+    },
+    {
+      "line": "+40% Monster Elemental Resistances",
+      "search": "Monster Elemental Resistances",
+      "hitsLostPct": 0
+    },
+    {
+      "line": "Monsters take 30% reduced Extra Damage from Critical Hits",
+      "search": "reduced Extra Damage",
+      "hitsLostPct": 0
+    },
+    {
+      "line": "50% less effect of Curses on Monsters",
+      "search": "less effect of Curses",
+      "hitsLostPct": 0
+    }
+  ],
+  "unmeasured": 25
+}

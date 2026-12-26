@@ -1,0 +1,220 @@
+{
+  "oracle": "poe2/renderer/src: parseClipboard -> createPresets (the active preset) -> createTradeRequest over the suggester rung 0 (cloneStats + unimpose); pseudo rules on (#513); the live trade-data lookups stubbed to no-ops",
+  "item": "spec-hand-unique-relic.txt",
+  "opts": {
+    "league": "Standard",
+    "currency": null,
+    "listingType": "securable",
+    "collapseListings": "api",
+    "activateStockFilter": false,
+    "searchStatRange": 10,
+    "useEn": true,
+    "defaultAllSelected": false
+  },
+  "active": "filters.preset_pseudo",
+  "parsed": {
+    "rarity": "Unique",
+    "category": "Relic",
+    "name": "The Burden of Leadership",
+    "refName": "The Burden of Leadership",
+    "itemLevel": 70,
+    "quality": null,
+    "isUnidentified": false,
+    "isCorrupted": false,
+    "isMirrored": false,
+    "isFractured": false,
+    "isSanctified": false,
+    "requires": {
+      "level": 64,
+      "str": 0,
+      "dex": 0,
+      "int": 0
+    },
+    "note": null,
+    "unknownModifiers": [],
+    "newMods": [
+      {
+        "info": {
+          "type": "sanctum",
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "Zarokh, the Temporal drops Sekhema's Resolve",
+            "trade": {
+              "ids": {
+                "sanctum": [
+                  "sanctum.stat_2821715641"
+                ]
+              }
+            },
+            "translation": {
+              "string": "Zarokh, the Temporal drops Sekhema's Resolve"
+            },
+            "roll": null
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "sanctum",
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "Rooms are unknown on the Trial Map",
+            "trade": {
+              "ids": {
+                "sanctum": [
+                  "sanctum.stat_3237367570"
+                ]
+              }
+            },
+            "translation": {
+              "string": "Rooms are unknown on the Trial Map"
+            },
+            "roll": null
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "sanctum",
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "This item is destroyed when applied to a Trial",
+            "trade": {
+              "ids": {
+                "sanctum": [
+                  "sanctum.stat_3182333322"
+                ]
+              }
+            },
+            "translation": {
+              "string": "This item is destroyed when applied to a Trial"
+            },
+            "roll": null
+          }
+        ]
+      }
+    ],
+    "statsByType": [
+      {
+        "ref": "Zarokh, the Temporal drops Sekhema's Resolve",
+        "type": "sanctum",
+        "sources": [
+          {}
+        ]
+      },
+      {
+        "ref": "Rooms are unknown on the Trial Map",
+        "type": "sanctum",
+        "sources": [
+          {}
+        ]
+      },
+      {
+        "ref": "This item is destroyed when applied to a Trial",
+        "type": "sanctum",
+        "sources": [
+          {}
+        ]
+      }
+    ]
+  },
+  "filters": {
+    "searchExact": {
+      "name": "The Burden of Leadership",
+      "nameTrade": "The Burden of Leadership",
+      "baseTypeTrade": "Tapestry Relic"
+    },
+    "trade": {
+      "offline": false,
+      "onlineInLeague": false,
+      "listingType": "securable",
+      "listed": null,
+      "league": "Standard",
+      "collapseListings": "api"
+    },
+    "itemEditorSelection": {
+      "disabled": true,
+      "editing": false,
+      "value": "None"
+    },
+    "corrupted": {
+      "value": false,
+      "twice": false,
+      "exact": false
+    }
+  },
+  "stats": [
+    {
+      "tradeId": [
+        "sanctum.stat_2821715641"
+      ],
+      "statRef": "Zarokh, the Temporal drops Sekhema's Resolve",
+      "text": "Zarokh, the Temporal drops Sekhema's Resolve",
+      "tag": "sanctum",
+      "disabled": false,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "sanctum",
+          "tags": []
+        }
+      ],
+      "roll": null
+    },
+    {
+      "tradeId": [
+        "sanctum.stat_3237367570"
+      ],
+      "statRef": "Rooms are unknown on the Trial Map",
+      "text": "Rooms are unknown on the Trial Map",
+      "tag": "sanctum",
+      "disabled": false,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "sanctum",
+          "tags": []
+        }
+      ],
+      "roll": null
+    },
+    {
+      "tradeId": [
+        "sanctum.stat_3182333322"
+      ],
+      "statRef": "This item is destroyed when applied to a Trial",
+      "text": "This item is destroyed when applied to a Trial",
+      "tag": "sanctum",
+      "disabled": false,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "sanctum",
+          "tags": []
+        }
+      ],
+      "roll": null
+    }
+  ],
+  "rung0": {
+    "stats": [
+      "sanctum.stat_2821715641",
+      "sanctum.stat_3237367570",
+      "sanctum.stat_3182333322"
+    ],
+    "body": "{\"query\":{\"status\":{\"option\":\"securable\"},\"stats\":[{\"type\":\"and\",\"filters\":[{\"id\":\"sanctum.stat_2821715641\",\"value\":{},\"disabled\":false},{\"id\":\"sanctum.stat_3237367570\",\"value\":{},\"disabled\":false},{\"id\":\"sanctum.stat_3182333322\",\"value\":{},\"disabled\":false}]}],\"filters\":{\"trade_filters\":{\"filters\":{\"collapse\":{\"option\":\"true\"}}},\"misc_filters\":{\"filters\":{\"identified\":{\"option\":\"true\"},\"corrupted\":{\"option\":\"false\"}}}},\"name\":\"The Burden of Leadership\",\"type\":\"Tapestry Relic\"},\"sort\":{\"price\":\"asc\"}}",
+    "bodyError": null
+  }
+}

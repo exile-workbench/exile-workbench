@@ -1,0 +1,24 @@
+Item Class: Amulets
+Rarity: Rare
+Morbid Scarab
+Crimson Amulet
+--------
+Requires: Level 60
+--------
+Item Level: 81
+--------
+{ Implicit Modifier }
+2.4(2-4) Life Regeneration per second
+--------
+{ Prefix Modifier "Stout" (Tier: 5) }
++67(60-69) to maximum Life
+{ Prefix Modifier "Blue" (Tier: 3) }
++162(150-164) to maximum Mana
+{ Prefix Modifier "Cognizant" (Tier: 3) }
+4(3-4)% increased maximum Mana
+{ Suffix Modifier "of the Enchanter" (Tier: 2) }
++2 to Level of all Spell Skills
+{ Suffix Modifier "of Legerdemain" (Tier: 2) }
+23(22-24)% increased Cast Speed
+{ Suffix Modifier "of Immortality" (Tier: 1) }
+32.6(29.1-33) Life Regeneration per second

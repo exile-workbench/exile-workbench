@@ -1,0 +1,20 @@
+Item Class: Rings
+Rarity: Rare
+Sorrow Grasp
+Pearl Ring
+--------
+Requires: Level 56
+--------
+Item Level: 74
+--------
+{ Implicit Modifier }
+7(7-10)% increased Cast Speed
+--------
+{ Prefix Modifier "Alpine" (Tier: 4) }
+14(13-17)% increased Cold Damage
+{ Prefix Modifier "Elusory" (Tier: 2) }
++196(175-202) to Evasion Rating
+{ Prefix Modifier "Blue" (Tier: 2) }
++164(150-164) to maximum Mana
+{ Suffix Modifier "of Euphoria" (Tier: 2) }
+53(50-59)% increased Mana Regeneration Rate

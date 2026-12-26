@@ -1,0 +1,5 @@
+Item Class: Stackable Currency
+Rarity: Currency
+Blazing Flux
+--------
+Stack Size: 1/20

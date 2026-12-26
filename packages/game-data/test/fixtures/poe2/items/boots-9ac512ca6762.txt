@@ -1,0 +1,19 @@
+Item Class: Boots
+Rarity: Rare
+Sol Tread
+Serpentscale Boots
+--------
+Evasion Rating: 322 (augmented)
+--------
+Requires: Level 59, 78 Dex
+--------
+Item Level: 77
+--------
+{ Prefix Modifier "Acrobat's" (Tier: 5) }
++65(47-66) to Evasion Rating
+{ Prefix Modifier "Shade's" (Tier: 7) }
+20(15-26)% increased Evasion Rating
+{ Prefix Modifier "Cerulean" (Tier: 5) }
++61(55-64) to maximum Mana
+{ Suffix Modifier "of Corundum Skin" (Tier: 3) }
++227(207-253) to Stun Threshold

@@ -1,0 +1,24 @@
+Item Class: Rings
+Rarity: Rare
+Storm Turn
+Unset Ring
+--------
+Requires: Level 60
+--------
+Item Level: 82
+--------
+{ Implicit Modifier }
+Grants 1 additional Skill Slot
+--------
+{ Prefix Modifier "Frigid" (Tier: 6) }
+Adds 7(7-8) to 14(12-14) Cold damage to Attacks
+{ Prefix Modifier "Crystalline" (Tier: 1) }
+28(27-30)% increased Cold Damage
+{ Prefix Modifier "Blue" (Tier: 2) }
++163(150-164) to maximum Mana
+{ Suffix Modifier "of the Lion" (Tier: 5) }
++18(17-20) to Strength
+{ Suffix Modifier "of the Savant" (Tier: 2) }
++28(28-30) to Intelligence
+{ Suffix Modifier "of Variegation" (Tier: 2) }
++14(12-14)% to all Elemental Resistances

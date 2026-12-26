@@ -1,0 +1,22 @@
+Item Class: Body Armours
+Rarity: Rare
+Hate Salvation
+Ornate Plate
+--------
+Armour: 496
+--------
+Requires: Level 70, 78 Str
+--------
+Item Level: 76
+--------
+{ Implicit Modifier }
+Regenerate 1.52(1.5-2.5)% of maximum Life per second
+--------
+{ Prefix Modifier "Vigorous" (Tier: 3) }
++176(175-189) to maximum Life
+{ Suffix Modifier "of the Proficient" (Tier: 1) }
+35% reduced Attribute Requirements
+{ Suffix Modifier "of the Goliath" (Tier: 3) }
++27(25-27) to Strength
+{ Suffix Modifier "of Magma" (Tier: 2) }
++36(36-40)% to Fire Resistance

@@ -1,0 +1,20 @@
+Item Class: Body Armours
+Rarity: Unique
+Kaom's Heart
+Glorious Plate
+--------
+Armour: 791
+--------
+Requirements:
+Level: 68
+Str: 191
+--------
+Item Level: 84
+--------
+{ Unique Modifier — Life }
++1000 to maximum Life
+{ Unique Modifier }
+Has no Sockets — Unscalable Value
+--------
+The warrior who
+fears will fall.

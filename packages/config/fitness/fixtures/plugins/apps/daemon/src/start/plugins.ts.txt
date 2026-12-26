@@ -1,0 +1,3 @@
+const PLUGINS_FOLDER = 'plugins';
+export const load = async (url: string): Promise<unknown> => import(url);
+export const safeStartOf = (doc: Record<string, unknown>) => doc['plugins'];

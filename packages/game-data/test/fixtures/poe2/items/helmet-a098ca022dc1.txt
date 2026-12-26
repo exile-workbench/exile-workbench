@@ -1,0 +1,19 @@
+Item Class: Helmets
+Rarity: Rare
+Apocalypse Glance
+Noble Greathelm
+--------
+Armour: 297
+--------
+Requires: Level 59, 83 Str
+--------
+Item Level: 68
+--------
+{ Prefix Modifier "Steady" (Tier: 4) }
++227(168-236) to Accuracy Rating
+{ Prefix Modifier "Virile" (Tier: 3) }
++110(100-119) to maximum Life
+{ Suffix Modifier "of Padding" (Tier: 2) }
++36(32-37)% of Armour also applies to Elemental Damage
+{ Suffix Modifier "of the Hydra" (Tier: 4) }
+6.5(6.1-9) Life Regeneration per second

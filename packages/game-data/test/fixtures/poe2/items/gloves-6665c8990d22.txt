@@ -1,0 +1,23 @@
+Item Class: Gloves
+Rarity: Rare
+Dread Grip
+Ancient Mitts
+--------
+Armour: 148 (augmented)
+--------
+Requires: Level 54, 67 Str
+--------
+Item Level: 65
+--------
+{ Prefix Modifier "Oyster's" (Tier: 6) }
+8(6-13)% increased Armour
+{ Prefix Modifier "Burning" (Tier: 6) }
+Adds 10(9-11) to 14(14-17) Fire damage to Attacks
+{ Prefix Modifier "Rotund" (Tier: 3) }
++97(85-99) to maximum Life
+{ Suffix Modifier "of Raiding" (Tier: 2) }
+12(11-14)% increased Rarity of Items found
+{ Suffix Modifier "of the Yeti" (Tier: 5) }
++25(21-25)% to Cold Resistance
+{ Suffix Modifier "of Enveloping" (Tier: 5) }
+Gain 12(10-14) Mana per enemy killed

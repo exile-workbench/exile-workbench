@@ -1,0 +1,661 @@
+{
+  "oracle": "poe2/renderer/src: parseClipboard -> createPresets (the active preset) -> createTradeRequest over the suggester rung 0 (cloneStats + unimpose); pseudo rules on (#513); the live trade-data lookups stubbed to no-ops",
+  "item": "spec-bow-rare-item.txt",
+  "opts": {
+    "league": "Standard",
+    "currency": null,
+    "listingType": "securable",
+    "collapseListings": "api",
+    "activateStockFilter": false,
+    "searchStatRange": 10,
+    "useEn": true,
+    "defaultAllSelected": false
+  },
+  "active": "filters.preset_pseudo",
+  "parsed": {
+    "rarity": "Rare",
+    "category": "Bow",
+    "name": "Rider Bow",
+    "refName": "Rider Bow",
+    "itemLevel": 80,
+    "quality": null,
+    "isUnidentified": false,
+    "isCorrupted": false,
+    "isMirrored": false,
+    "isFractured": false,
+    "isSanctified": false,
+    "requires": {
+      "level": 51,
+      "str": 0,
+      "dex": 103,
+      "int": 0
+    },
+    "note": null,
+    "unknownModifiers": [],
+    "newMods": [
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Shocking",
+          "tier": 4,
+          "tags": [
+            "Damage",
+            "Elemental",
+            "Lightning",
+            "Attack"
+          ]
+        },
+        "stats": [
+          {
+            "ref": "Adds # to # Lightning Damage",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_3336890334"
+                ],
+                "fractured": [
+                  "fractured.stat_3336890334"
+                ],
+                "enchant": [
+                  "enchant.stat_3336890334"
+                ],
+                "rune": [
+                  "rune.stat_3336890334"
+                ],
+                "desecrated": [
+                  "desecrated.stat_3336890334"
+                ],
+                "crafted": [
+                  "crafted.stat_3336890334"
+                ]
+              }
+            },
+            "translation": {
+              "string": "Adds # to # Lightning Damage"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 43.5,
+              "min": 31.5,
+              "max": 47
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Scorching",
+          "tier": 5,
+          "tags": [
+            "Damage",
+            "Elemental",
+            "Fire",
+            "Attack"
+          ]
+        },
+        "stats": [
+          {
+            "ref": "Adds # to # Fire Damage",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_709508406"
+                ],
+                "fractured": [
+                  "fractured.stat_709508406"
+                ],
+                "enchant": [
+                  "enchant.stat_709508406"
+                ],
+                "rune": [
+                  "rune.stat_709508406"
+                ],
+                "desecrated": [
+                  "desecrated.stat_709508406"
+                ],
+                "crafted": [
+                  "crafted.stat_709508406"
+                ]
+              }
+            },
+            "translation": {
+              "string": "Adds # to # Fire Damage"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 31.5,
+              "min": 25.5,
+              "max": 38
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Icy",
+          "tier": 8,
+          "tags": [
+            "Damage",
+            "Elemental",
+            "Cold",
+            "Attack"
+          ]
+        },
+        "stats": [
+          {
+            "ref": "Adds # to # Cold Damage",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_1037193709"
+                ],
+                "fractured": [
+                  "fractured.stat_1037193709"
+                ],
+                "enchant": [
+                  "enchant.stat_1037193709"
+                ],
+                "rune": [
+                  "rune.stat_1037193709"
+                ],
+                "desecrated": [
+                  "desecrated.stat_1037193709"
+                ],
+                "crafted": [
+                  "crafted.stat_1037193709"
+                ]
+              }
+            },
+            "translation": {
+              "string": "Adds # to # Cold Damage"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 11,
+              "min": 8,
+              "max": 12
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Radiance",
+          "tier": 1,
+          "tags": [
+            "Attack"
+          ]
+        },
+        "stats": [
+          {
+            "ref": "# to Accuracy Rating",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_691932474"
+                ],
+                "fractured": [
+                  "fractured.stat_691932474"
+                ],
+                "rune": [
+                  "rune.stat_691932474"
+                ],
+                "desecrated": [
+                  "desecrated.stat_691932474"
+                ],
+                "crafted": [
+                  "crafted.stat_691932474"
+                ]
+              }
+            },
+            "translation": {
+              "string": "# to Accuracy Rating"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 57,
+              "min": 41,
+              "max": 60
+            }
+          },
+          {
+            "ref": "#% increased Light Radius",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_1263695895"
+                ],
+                "fractured": [
+                  "fractured.stat_1263695895"
+                ],
+                "desecrated": [
+                  "desecrated.stat_1263695895"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% increased Light Radius"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 15,
+              "min": 15,
+              "max": 15
+            }
+          }
+        ]
+      }
+    ],
+    "statsByType": [
+      {
+        "ref": "Adds # to # Lightning Damage",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 43.5,
+            "min": 31.5,
+            "max": 47
+          }
+        ]
+      },
+      {
+        "ref": "Adds # to # Fire Damage",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 31.5,
+            "min": 25.5,
+            "max": 38
+          }
+        ]
+      },
+      {
+        "ref": "Adds # to # Cold Damage",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 11,
+            "min": 8,
+            "max": 12
+          }
+        ]
+      },
+      {
+        "ref": "# to Accuracy Rating",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 57,
+            "min": 41,
+            "max": 60
+          }
+        ]
+      },
+      {
+        "ref": "#% increased Light Radius",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 15,
+            "min": 15,
+            "max": 15
+          }
+        ]
+      }
+    ]
+  },
+  "filters": {
+    "searchExact": {
+      "baseType": "Rider Bow",
+      "baseTypeTrade": "Rider Bow"
+    },
+    "trade": {
+      "offline": false,
+      "onlineInLeague": false,
+      "listingType": "securable",
+      "listed": null,
+      "league": "Standard",
+      "collapseListings": "api"
+    },
+    "searchRelaxed": {
+      "category": "Bow",
+      "disabled": false
+    },
+    "augmentSockets": {
+      "value": 2,
+      "disabled": true
+    },
+    "itemEditorSelection": {
+      "disabled": true,
+      "editing": false,
+      "value": "None"
+    },
+    "corrupted": {
+      "value": false,
+      "twice": false,
+      "exact": false
+    },
+    "rarity": {
+      "value": "nonunique",
+      "disabled": false
+    },
+    "itemLevel": {
+      "value": 80,
+      "disabled": true
+    },
+    "tempAugmentStorage": []
+  },
+  "stats": [
+    {
+      "tradeId": [
+        "item.total_dps"
+      ],
+      "statRef": "Total DPS: #",
+      "text": "Total DPS: #",
+      "tag": "property",
+      "disabled": false,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Shocking",
+          "tier": 4,
+          "tags": [
+            "Damage",
+            "Elemental",
+            "Lightning",
+            "Attack"
+          ]
+        },
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Scorching",
+          "tier": 5,
+          "tags": [
+            "Damage",
+            "Elemental",
+            "Fire",
+            "Attack"
+          ]
+        },
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Icy",
+          "tier": 8,
+          "tags": [
+            "Damage",
+            "Elemental",
+            "Cold",
+            "Attack"
+          ]
+        }
+      ],
+      "roll": {
+        "value": 173,
+        "min": 155,
+        "default": {
+          "min": 155,
+          "max": 187
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.6562500000000003
+      }
+    },
+    {
+      "tradeId": [
+        "item.elemental_dps"
+      ],
+      "statRef": "Elemental DPS: #",
+      "text": "Elemental DPS: #",
+      "tag": "property",
+      "disabled": false,
+      "hidden": null,
+      "option": {
+        "value": 0
+      },
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Shocking",
+          "tier": 4,
+          "tags": [
+            "Damage",
+            "Elemental",
+            "Lightning",
+            "Attack"
+          ]
+        },
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Scorching",
+          "tier": 5,
+          "tags": [
+            "Damage",
+            "Elemental",
+            "Fire",
+            "Attack"
+          ]
+        },
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Icy",
+          "tier": 8,
+          "tags": [
+            "Damage",
+            "Elemental",
+            "Cold",
+            "Attack"
+          ]
+        }
+      ],
+      "roll": {
+        "value": 103,
+        "min": 92,
+        "default": {
+          "min": 92,
+          "max": 114
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.6562500000000002
+      }
+    },
+    {
+      "tradeId": [
+        "item.physical_dps"
+      ],
+      "statRef": "Physical DPS: #",
+      "text": "Physical DPS: #",
+      "tag": "property",
+      "disabled": true,
+      "hidden": "filters.hide_phys_dps",
+      "option": null,
+      "oils": null,
+      "sources": [],
+      "roll": {
+        "value": 69,
+        "min": 68,
+        "default": {
+          "min": 68,
+          "max": 70
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 1
+      }
+    },
+    {
+      "tradeId": [
+        "item.aps"
+      ],
+      "statRef": "Attacks per Second: #",
+      "text": "Attacks per Second: #",
+      "tag": "property",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [],
+      "roll": {
+        "value": 1.2,
+        "min": 1.2,
+        "default": {
+          "min": 1.2,
+          "max": 1.21
+        },
+        "dp": true,
+        "isNegated": false,
+        "goodness": 1
+      }
+    },
+    {
+      "tradeId": [
+        "item.crit"
+      ],
+      "statRef": "Critical Hit Chance: #%",
+      "text": "Critical Hit Chance: #%",
+      "tag": "property",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [],
+      "roll": {
+        "value": 5,
+        "min": 5,
+        "default": {
+          "min": 5,
+          "max": 5
+        },
+        "dp": 2,
+        "isNegated": false,
+        "goodness": 1
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_691932474"
+      ],
+      "statRef": "# to Accuracy Rating",
+      "text": "# to Accuracy Rating",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Radiance",
+          "tier": 1,
+          "tags": [
+            "Attack"
+          ]
+        }
+      ],
+      "roll": {
+        "value": 57,
+        "min": 51,
+        "default": {
+          "min": 51,
+          "max": 60
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.8421052631578947
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_1263695895"
+      ],
+      "statRef": "#% increased Light Radius",
+      "text": "#% increased Light Radius",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Radiance",
+          "tier": 1,
+          "tags": [
+            "Attack"
+          ]
+        }
+      ],
+      "roll": {
+        "value": 15,
+        "min": 15,
+        "default": {
+          "min": 15,
+          "max": 15
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 1
+      }
+    },
+    {
+      "tradeId": [
+        "item.has_empty_modifier"
+      ],
+      "statRef": "# Empty Modifier",
+      "text": "# Empty Modifier",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": "filters.hide_empty_mod",
+      "option": {
+        "value": 2
+      },
+      "oils": null,
+      "sources": [],
+      "roll": {
+        "value": 2,
+        "min": 2,
+        "default": {
+          "min": 2,
+          "max": 2
+        },
+        "dp": false,
+        "isNegated": false
+      }
+    }
+  ],
+  "rung0": {
+    "stats": [
+      "item.total_dps",
+      "item.elemental_dps",
+      "explicit.stat_691932474",
+      "explicit.stat_1263695895"
+    ],
+    "body": "{\"query\":{\"status\":{\"option\":\"securable\"},\"stats\":[{\"type\":\"and\",\"filters\":[{\"id\":\"explicit.stat_691932474\",\"value\":{\"min\":51},\"disabled\":false},{\"id\":\"explicit.stat_1263695895\",\"value\":{\"min\":15},\"disabled\":false}]}],\"filters\":{\"trade_filters\":{\"filters\":{\"collapse\":{\"option\":\"true\"}}},\"type_filters\":{\"filters\":{\"category\":{\"option\":\"weapon.bow\"},\"rarity\":{\"option\":\"nonunique\"}}},\"misc_filters\":{\"filters\":{\"identified\":{\"option\":\"true\"},\"corrupted\":{\"option\":\"false\"},\"mirrored\":{\"option\":\"false\"},\"sanctified\":{\"option\":\"false\"}}},\"equipment_filters\":{\"filters\":{\"dps\":{\"min\":155},\"edps\":{\"min\":92}}}}},\"sort\":{\"price\":\"asc\"}}",
+    "bodyError": null
+  }
+}

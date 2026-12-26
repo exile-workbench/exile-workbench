@@ -1,0 +1,23 @@
+Item Class: Helmets
+Rarity: Rare
+Brimstone Salvation
+Noble Greathelm
+--------
+Armour: 505 (augmented)
+--------
+Requires: Level 59, 83 Str
+--------
+Item Level: 68
+--------
+{ Prefix Modifier "Thickened" (Tier: 3) }
+70(68-79)% increased Armour
+{ Prefix Modifier "Healthy" (Tier: 9) }
++21(20-29) to maximum Life
+{ Prefix Modifier "Hoarder's" (Tier: 1) }
+19(16-19)% increased Rarity of Items found
+{ Suffix Modifier "of the Student" (Tier: 8) }
++11(9-12) to Intelligence
+{ Suffix Modifier "of the Drake" (Tier: 6) }
++20(16-20)% to Fire Resistance
+{ Suffix Modifier "of the Squall" (Tier: 7) }
++15(11-15)% to Lightning Resistance

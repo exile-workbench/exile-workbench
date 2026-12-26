@@ -1,0 +1,19 @@
+Item Class: Gloves
+Rarity: Rare
+Cataclysm Mitts
+Spiked Bracers
+--------
+Evasion Rating: 135
+--------
+Requires: Level 59, 73 Dex
+--------
+Item Level: 76
+--------
+{ Prefix Modifier "Deliberate" (Tier: 6) }
++104(85-123) to Accuracy Rating
+{ Prefix Modifier "Stout" (Tier: 5) }
++60(60-69) to maximum Life
+{ Prefix Modifier "Teal" (Tier: 6) }
++46(35-54) to maximum Mana
+{ Suffix Modifier "of the Locust" (Tier: 4) }
+Leech 6.22(6-6.9)% of Physical Attack Damage as Life

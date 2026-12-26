@@ -1,0 +1,9 @@
+Item Class: Viscera
+Greater Brute's Arm
+--------
+Upper Limb
+--------
+{ Implicit Modifier — Attribute }
+5(4-6)% increased Strength
+--------
+Take this to the Wickerman in a town or hideout to attach it.

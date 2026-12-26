@@ -1,0 +1,471 @@
+{
+  "oracle": "poe2/renderer/src: parseClipboard -> createPresets (the active preset) -> createTradeRequest over the suggester rung 0 (cloneStats + unimpose); pseudo rules on (#513); the live trade-data lookups stubbed to no-ops",
+  "item": "gloves-3bd5307f9815.txt",
+  "opts": {
+    "league": "Standard",
+    "currency": null,
+    "listingType": "securable",
+    "collapseListings": "api",
+    "activateStockFilter": false,
+    "searchStatRange": 10,
+    "useEn": true,
+    "defaultAllSelected": false
+  },
+  "active": "filters.preset_pseudo",
+  "parsed": {
+    "rarity": "Rare",
+    "category": "Gloves",
+    "name": "Spined Bracers",
+    "refName": "Spined Bracers",
+    "itemLevel": 38,
+    "quality": null,
+    "isUnidentified": false,
+    "isCorrupted": false,
+    "isMirrored": false,
+    "isFractured": false,
+    "isSanctified": false,
+    "requires": {
+      "level": 33,
+      "str": 0,
+      "dex": 42,
+      "int": 0
+    },
+    "note": null,
+    "unknownModifiers": [],
+    "newMods": [
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Shade's",
+          "tier": 7,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% increased Evasion Rating",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_124859000"
+                ],
+                "fractured": [
+                  "fractured.stat_124859000"
+                ],
+                "enchant": [
+                  "enchant.stat_124859000"
+                ],
+                "desecrated": [
+                  "desecrated.stat_124859000"
+                ],
+                "crafted": [
+                  "crafted.stat_124859000"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% increased Evasion Rating"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 19,
+              "min": 15,
+              "max": 26
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Humming",
+          "tier": 9,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "Adds # to # Lightning damage to Attacks",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_1754445556"
+                ],
+                "implicit": [
+                  "implicit.stat_1754445556"
+                ],
+                "fractured": [
+                  "fractured.stat_1754445556"
+                ],
+                "desecrated": [
+                  "desecrated.stat_1754445556"
+                ]
+              }
+            },
+            "translation": {
+              "string": "Adds # to # Lightning damage to Attacks"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 3.5,
+              "min": 2.5,
+              "max": 3.5
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Beryl",
+          "tier": 9,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "# to maximum Mana",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_1050105434"
+                ],
+                "implicit": [
+                  "implicit.stat_1050105434"
+                ],
+                "fractured": [
+                  "fractured.stat_1050105434"
+                ],
+                "enchant": [
+                  "enchant.stat_1050105434"
+                ],
+                "rune": [
+                  "rune.stat_1050105434"
+                ],
+                "desecrated": [
+                  "desecrated.stat_1050105434"
+                ],
+                "crafted": [
+                  "crafted.stat_1050105434"
+                ]
+              }
+            },
+            "translation": {
+              "string": "# to maximum Mana"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 10,
+              "min": 10,
+              "max": 14
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Curvation",
+          "tier": 3,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "Gain Deflection Rating equal to #% of Evasion Rating",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_3033371881"
+                ],
+                "implicit": [
+                  "implicit.stat_3033371881"
+                ],
+                "fractured": [
+                  "fractured.stat_3033371881"
+                ],
+                "rune": [
+                  "rune.stat_3033371881"
+                ],
+                "desecrated": [
+                  "desecrated.stat_3033371881"
+                ]
+              }
+            },
+            "translation": {
+              "string": "Gain Deflection Rating equal to #% of Evasion Rating"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 17,
+              "min": 15,
+              "max": 17
+            }
+          }
+        ]
+      }
+    ],
+    "statsByType": [
+      {
+        "ref": "#% increased Evasion Rating",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 19,
+            "min": 15,
+            "max": 26
+          }
+        ]
+      },
+      {
+        "ref": "Adds # to # Lightning damage to Attacks",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 3.5,
+            "min": 2.5,
+            "max": 3.5
+          }
+        ]
+      },
+      {
+        "ref": "# to maximum Mana",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 10,
+            "min": 10,
+            "max": 14
+          }
+        ]
+      },
+      {
+        "ref": "Gain Deflection Rating equal to #% of Evasion Rating",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 17,
+            "min": 15,
+            "max": 17
+          }
+        ]
+      }
+    ]
+  },
+  "filters": {
+    "searchExact": {
+      "baseType": "Spined Bracers",
+      "baseTypeTrade": "Spined Bracers"
+    },
+    "trade": {
+      "offline": false,
+      "onlineInLeague": false,
+      "listingType": "securable",
+      "listed": null,
+      "league": "Standard",
+      "collapseListings": "api"
+    },
+    "searchRelaxed": {
+      "category": "Gloves",
+      "disabled": false
+    },
+    "augmentSockets": {
+      "value": 1,
+      "disabled": true
+    },
+    "itemEditorSelection": {
+      "disabled": true,
+      "editing": false,
+      "value": "None"
+    },
+    "requires": {
+      "level": {
+        "value": 33,
+        "disabled": true
+      }
+    },
+    "corrupted": {
+      "value": false,
+      "twice": false,
+      "exact": false
+    },
+    "rarity": {
+      "value": "nonunique",
+      "disabled": false
+    },
+    "itemLevel": {
+      "value": 38,
+      "disabled": true
+    },
+    "tempAugmentStorage": []
+  },
+  "stats": [
+    {
+      "tradeId": [
+        "item.evasion_rating"
+      ],
+      "statRef": "Evasion Rating: #",
+      "text": "Evasion Rating: #",
+      "tag": "property",
+      "disabled": false,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Shade's",
+          "tier": 7,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 112,
+        "min": 109,
+        "default": {
+          "min": 109,
+          "max": 120
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.36363636363636354
+      }
+    },
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_mana"
+      ],
+      "statRef": "+# total maximum Mana",
+      "text": "+# total maximum Mana ",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Beryl",
+          "tier": 9,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 10,
+        "min": 10,
+        "default": {
+          "min": 10,
+          "max": 11
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_1754445556"
+      ],
+      "statRef": "Adds # to # Lightning damage to Attacks",
+      "text": "Adds # to # Lightning damage to Attacks",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Humming",
+          "tier": 9,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 3,
+        "min": 3,
+        "default": {
+          "min": 3,
+          "max": 4
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 1
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_3033371881"
+      ],
+      "statRef": "Gain Deflection Rating equal to #% of Evasion Rating",
+      "text": "Gain Deflection Rating equal to #% of Evasion Rating",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Curvation",
+          "tier": 3,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 17,
+        "min": 15,
+        "default": {
+          "min": 15,
+          "max": 17
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 1
+      }
+    },
+    {
+      "tradeId": [
+        "item.has_empty_modifier"
+      ],
+      "statRef": "# Empty Modifier",
+      "text": "# Empty Modifier",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": "filters.hide_empty_mod",
+      "option": {
+        "value": 2
+      },
+      "oils": null,
+      "sources": [],
+      "roll": {
+        "value": 2,
+        "min": 2,
+        "default": {
+          "min": 2,
+          "max": 2
+        },
+        "dp": false,
+        "isNegated": false
+      }
+    }
+  ],
+  "rung0": {
+    "stats": [
+      "item.evasion_rating",
+      "pseudo.pseudo_total_mana",
+      "explicit.stat_1754445556",
+      "explicit.stat_3033371881"
+    ],
+    "body": "{\"query\":{\"status\":{\"option\":\"securable\"},\"stats\":[{\"type\":\"and\",\"filters\":[{\"id\":\"pseudo.pseudo_total_mana\",\"value\":{\"min\":10},\"disabled\":false},{\"id\":\"explicit.stat_1754445556\",\"value\":{\"min\":3},\"disabled\":false},{\"id\":\"explicit.stat_3033371881\",\"value\":{\"min\":15},\"disabled\":false}]}],\"filters\":{\"trade_filters\":{\"filters\":{\"collapse\":{\"option\":\"true\"}}},\"type_filters\":{\"filters\":{\"category\":{\"option\":\"armour.gloves\"},\"rarity\":{\"option\":\"nonunique\"}}},\"misc_filters\":{\"filters\":{\"identified\":{\"option\":\"true\"},\"corrupted\":{\"option\":\"false\"},\"mirrored\":{\"option\":\"false\"},\"sanctified\":{\"option\":\"false\"}}},\"equipment_filters\":{\"filters\":{\"ev\":{\"min\":109}}}}},\"sort\":{\"price\":\"asc\"}}",
+    "bodyError": null
+  }
+}

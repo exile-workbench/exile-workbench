@@ -1,0 +1,7 @@
+// Planted for the browser-ext fitness test (S32 AC18): webExt is not disabled.
+import { defineConfig } from 'wxt';
+
+export default defineConfig({
+  srcDir: 'src',
+  webExt: { startUrls: ['https://example.test'] },
+});

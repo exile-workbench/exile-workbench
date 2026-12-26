@@ -1,0 +1,20 @@
+Item Class: Helmets
+Rarity: Rare
+Agony Veil
+Saintly Crown
+--------
+Armour: 188
+Energy Shield: 52
+--------
+Requires: Level 70, 43 Str, 43 Int
+--------
+Item Level: 76
+--------
+{ Prefix Modifier "Gentian" (Tier: 3) }
++98(90-104) to maximum Mana
+{ Prefix Modifier "Collector's" (Tier: 2) }
+15(12-15)% increased Rarity of Items found
+{ Suffix Modifier "of the Apt" (Tier: 4) }
+20% reduced Attribute Requirements
+{ Suffix Modifier "of the Seal" (Tier: 8) }
++8(6-10)% to Cold Resistance

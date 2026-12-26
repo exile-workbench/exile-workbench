@@ -1,0 +1,19 @@
+Item Class: Gloves
+Rarity: Rare
+Agony Hand
+Ornate Mitts
+--------
+Armour: 228 (augmented)
+--------
+Requires: Level 70, 87 Str
+--------
+Item Level: 75
+--------
+{ Prefix Modifier "Ribbed" (Tier: 5) }
++57(57-77) to Armour
+{ Suffix Modifier "of the Jaguar" (Tier: 3) }
++29(28-30) to Dexterity
+{ Suffix Modifier "of the Salamander" (Tier: 7) }
++12(11-15)% to Fire Resistance
+{ Suffix Modifier "of the Desperate" (Tier: 1) }
+Leech 8.48(8-8.9)% of Physical Attack Damage as Mana

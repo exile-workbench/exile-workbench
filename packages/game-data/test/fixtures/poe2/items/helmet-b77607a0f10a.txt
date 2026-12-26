@@ -1,0 +1,21 @@
+Item Class: Helmets
+Rarity: Rare
+Kraken Shelter
+Jade Tiara
+--------
+Energy Shield: 95 (augmented)
+--------
+Requires: Level 50, 71 Int
+--------
+Item Level: 50
+--------
+{ Prefix Modifier "Celestial" (Tier: 3) }
+30(27-32)% increased Energy Shield
+{ Prefix Modifier "Healthy" (Tier: 9) }
++27(20-29) to maximum Life
+{ Prefix Modifier "Celestial" (Tier: 3) }
++21(21-26) to maximum Mana
+{ Prefix Modifier "Collector's" (Tier: 2) }
+15(12-15)% increased Rarity of Items found
+{ Suffix Modifier "of the Lizard" (Tier: 7) }
+2.8(2.1-3) Life Regeneration per second

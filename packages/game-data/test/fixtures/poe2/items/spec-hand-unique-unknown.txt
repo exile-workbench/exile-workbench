@@ -1,0 +1,14 @@
+Item Class: Rings
+Rarity: Unique
+Nobody's Ring Of Nothing
+Prismatic Ring
+--------
+Requires: Level 45
+--------
+Item Level: 79
+--------
+{ Implicit Modifier — Elemental, Fire, Cold, Lightning, Resistance }
++8(7-10)% to all Elemental Resistances
+--------
+{ Unique Modifier — Attribute }
++12(9-12) to Strength

@@ -1,0 +1,89 @@
+{
+  "oracle": "poe2/renderer/src: parseClipboard -> createPresets (the active preset) -> createTradeRequest over the suggester rung 0 (cloneStats + unimpose); pseudo rules on (#513); the live trade-data lookups stubbed to no-ops",
+  "item": "spec-hand-normal-bow.txt",
+  "opts": {
+    "league": "Standard",
+    "currency": null,
+    "listingType": "securable",
+    "collapseListings": "api",
+    "activateStockFilter": false,
+    "searchStatRange": 10,
+    "useEn": true,
+    "defaultAllSelected": false
+  },
+  "active": "filters.preset_exact",
+  "parsed": {
+    "rarity": "Normal",
+    "category": "Bow",
+    "name": "Warmonger Bow",
+    "refName": "Warmonger Bow",
+    "itemLevel": 81,
+    "quality": null,
+    "isUnidentified": false,
+    "isCorrupted": false,
+    "isMirrored": false,
+    "isFractured": false,
+    "isSanctified": false,
+    "requires": {
+      "level": 77,
+      "str": 0,
+      "dex": 163,
+      "int": 0
+    },
+    "note": null,
+    "unknownModifiers": [],
+    "newMods": [],
+    "statsByType": []
+  },
+  "filters": {
+    "searchExact": {
+      "baseType": "Warmonger Bow",
+      "baseTypeTrade": "Warmonger Bow"
+    },
+    "trade": {
+      "offline": false,
+      "onlineInLeague": false,
+      "listingType": "securable",
+      "listed": null,
+      "league": "Standard",
+      "collapseListings": "api"
+    },
+    "searchRelaxed": {
+      "category": "Bow",
+      "disabled": true
+    },
+    "augmentSockets": {
+      "value": 2,
+      "disabled": true
+    },
+    "itemEditorSelection": {
+      "disabled": true,
+      "editing": false,
+      "value": "None"
+    },
+    "corrupted": {
+      "value": false,
+      "twice": false,
+      "exact": false
+    },
+    "rarity": {
+      "value": "normal",
+      "disabled": false
+    },
+    "fractured": {
+      "value": false
+    },
+    "itemLevel": {
+      "value": 81,
+      "disabled": false
+    },
+    "tempAugmentStorage": []
+  },
+  "stats": [],
+  "rung0": {
+    "stats": [],
+    "body": "{\"query\":{\"status\":{\"option\":\"securable\"},\"stats\":[{\"type\":\"and\",\"filters\":[]}],\"filters\":{\"trade_filters\":{\"filters\":{\"collapse\":{\"option\":\"true\"}}},\"type_filters\":{\"filters\":{\"rarity\":{\"option\":\"normal\"},\"ilvl\":{\"min\":81}}},\"misc_filters\":{\"filters\":{\"identified\":{\"option\":\"true\"},\"corrupted\":{\"option\":\"false\"},\"fractured_item\":{\"option\":\"false\"},\"mirrored\":{\"option\":\"false\"},\"sanctified\":{\"option\":\"false\"}}}},\"type\":\"Warmonger Bow\"},\"sort\":{\"price\":\"asc\"}}",
+    "bodyError": null,
+    "deviation": "D564: no stat row, EE2 selects the implicit"
+  }
+}

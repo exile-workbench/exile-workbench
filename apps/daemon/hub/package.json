@@ -1,0 +1,28 @@
+{
+  "name": "@exile-workbench/hub",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@exile-workbench/contracts": "workspace:*",
+    "@exile-workbench/ui": "workspace:*",
+    "vue": "catalog:hub",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "catalog:hub",
+    "@types/node": "catalog:",
+    "@vitejs/plugin-vue": "catalog:",
+    "@vue/test-utils": "catalog:",
+    "happy-dom": "catalog:",
+    "tailwindcss": "catalog:hub",
+    "typescript": "catalog:hub",
+    "vite": "catalog:",
+    "vitest": "catalog:",
+    "vue-tsc": "catalog:hub"
+  }
+}

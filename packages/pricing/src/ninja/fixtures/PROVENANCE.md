@@ -1,0 +1,28 @@
+# Provenance of the ninja fixtures
+
+Byte copies from the old repo `old-pricer/` (paths below are relative to its root). `provenance.test.ts` checks every row. `exchange-records.json` is transcribed by hand, not copied, and is not listed. `poe2-exchange-currency-exalted.json` is written by hand and not listed: no poe.ninja answer quoted in exalted was ever recorded. Its shape is `poe2-exchange-currency.json`'s with `primary` `exalted`, each line's `primaryValue` in exalted (the divine row 400 = exalted per divine) and `core.rates` per exalted (`chaos` 0.025, `divine` 0.0025), the reading of the recorded divine-quoted answer (its `exalted` line 0.001314 = 1 / its `rates.exalted` 761.1). Assumptions until a real exalted-quoted answer is recorded (S37 Live checks owed): the divine row is exalted per divine, `core.rates` are per exalted, and `volumePrimaryValue` is in the primary unit (exalted) like the price, so the re-base divides it too. The two `poe2-stash-unique-*.json` rows (S17) are copies at the old repo's commit `bb5c2099` (18.10.2026).
+
+| Fixture                                   | Source                                                                        | sha256                                                             |
+| ----------------------------------------- | ----------------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| `items/exchange-abyss-bone.txt`           | `service-dotnet/tests/fixtures/poe2/exchange-abyss-bone.txt`                  | `127e47562f89365f54d973aae320f1a767b3a74f5e6e60ddd6f19794748bdbe1` |
+| `items/exchange-breachstone.txt`          | `service-dotnet/tests/fixtures/poe2/exchange-breachstone.txt`                 | `c0b03beb2c65954b8aed12240e4d099c0827075a654a1d35adf53571273fe228` |
+| `items/exchange-catalyst.txt`             | `service-dotnet/tests/fixtures/poe2/exchange-catalyst.txt`                    | `184a7d307060352eb08d487705579efada58c0891fb31ff6e94f06ff9697994f` |
+| `items/exchange-currency-alchemy.txt`     | `service-dotnet/tests/fixtures/poe2/exchange-currency-alchemy.txt`            | `15eb339bdebb99d5c379186b5d595413f97575fd17e16d6ea7278536b9efa111` |
+| `items/exchange-essence.txt`              | `service-dotnet/tests/fixtures/poe2/exchange-essence.txt`                     | `d435b17a94d693c13b3df407bd68787ee8b4a502f45609aa14623540f073d8c1` |
+| `items/exchange-flux.txt`                 | `service-dotnet/tests/fixtures/poe2/exchange-flux.txt`                        | `6c97e24fc3d0be776a3a9e1b7f18b3ca6af2cf6528ce72df0a14185a16240e5b` |
+| `items/exchange-idol.txt`                 | `service-dotnet/tests/fixtures/poe2/exchange-idol.txt`                        | `b448775e75992371913b1bb0f585998076fbb39a532c9311ba246af2eb29969a` |
+| `items/exchange-lineage-gem.txt`          | `service-dotnet/tests/fixtures/poe2/exchange-lineage-gem.txt`                 | `95d3541fc8c7a9f355dfad9f61d0e0fa4eefd134c5cc1b97302401b5020dff27` |
+| `items/exchange-liquid-emotion.txt`       | `service-dotnet/tests/fixtures/poe2/exchange-liquid-emotion.txt`              | `820dfab9c8fd64afc454e11d05c37ebdbabf8d1f1dd2c0acfd9474e5240c20e2` |
+| `items/exchange-omen.txt`                 | `service-dotnet/tests/fixtures/poe2/exchange-omen.txt`                        | `8312ab7c836fabd310171b45bfdb69e57b15df06b9c28496eeb1dbfc64f1e702` |
+| `items/exchange-pinnacle-fragment.txt`    | `service-dotnet/tests/fixtures/poe2/exchange-pinnacle-fragment.txt`           | `df6db63df0d04ec48f5c9899882e1fb6daad726bbb8d19ac804e7a10264d1904` |
+| `items/exchange-rune.txt`                 | `service-dotnet/tests/fixtures/poe2/exchange-rune.txt`                        | `442a4efb2f95e20329eaff61e62eef0645066722dddace035e5afcadf8bc3e01` |
+| `items/exchange-soul-core.txt`            | `service-dotnet/tests/fixtures/poe2/exchange-soul-core.txt`                   | `0be0cedba48f57402c8005b30ad7e681f70d386c98075b003a32a2d6e244447e` |
+| `items/exchange-splinter.txt`             | `service-dotnet/tests/fixtures/poe2/exchange-splinter.txt`                    | `a0d7709e3ee32ec3411c48da038af1c7fd60a7a47f015f20bd1b5ff124bef216` |
+| `items/exchange-vault-key.txt`            | `service-dotnet/tests/fixtures/poe2/exchange-vault-key.txt`                   | `a55d4df86dcf509abdd4dbdca09a71baff4ba94ad8f67aee738e82f24895c1e9` |
+| `items/uncut-skill-gem.txt`               | `service-dotnet/tests/fixtures/poe2/uncut-skill-gem.txt`                      | `b71b7e9dfe005011cf88b914748fb499adfe7af63b7f0f0c466e3eb6db91a6bd` |
+| `poe2-exchange-currency.json`             | `service-dotnet/tests/fixtures/ninja/poe2-exchange-currency.json`             | `e36aedc27fe80e8dd151923d12b4422ad8a89b23d4938d9cf3e097f64f2c02e1` |
+| `poe2-exchange-kinds.json`                | `service-dotnet/tests/fixtures/ninja/poe2-exchange-kinds.json`                | `69fc918cab59122f28ecedf1a4630532c78918a19fd75d2a85800a5dda7c0a3b` |
+| `poe2-exchange-lineage-support-gems.json` | `service-dotnet/tests/fixtures/ninja/poe2-exchange-lineage-support-gems.json` | `656b43a735dc49333dffcb4cd8efa3ab552e8995616ca0703c849c6e409b6fb3` |
+| `poe2-exchange-uncut-gems.json`           | `service-dotnet/tests/fixtures/ninja/poe2-exchange-uncut-gems.json`           | `623be9df0e63c736f62202047de7d6d0fb9d2e5d93bb098220b495d5ed9d1e44` |
+| `poe2-stash-unique-flasks.json`           | `service-dotnet/tests/fixtures/ninja/poe2-stash-unique-flasks.json`           | `569be5569c24caf9195258422a9ae3cdb4fa6c8a3d5f46058236c9da88a901ab` |
+| `poe2-stash-unique-weapons.json`          | `service-dotnet/tests/fixtures/ninja/poe2-stash-unique-weapons.json`          | `fdac79d6814cc606c82169961ddc18cc8d3a83820eac92fc23acce1cec19a31c` |

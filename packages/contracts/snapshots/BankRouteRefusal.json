@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "ok": {
+      "type": "boolean",
+      "const": false
+    },
+    "error": {
+      "type": "string",
+      "enum": [
+        "unknown family",
+        "unknown priority",
+        "headers must be an object",
+        "body too large",
+        "reserved origin"
+      ]
+    }
+  },
+  "required": ["ok", "error"],
+  "additionalProperties": false
+}

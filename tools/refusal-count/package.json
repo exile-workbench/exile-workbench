@@ -1,0 +1,16 @@
+{
+  "name": "@exile-workbench/refusal-count",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "dependencies": {
+    "@exile-workbench/store": "workspace:*"
+  },
+  "devDependencies": {
+    "@exile-workbench/contracts": "workspace:*",
+    "@exile-workbench/game-data": "workspace:*",
+    "@types/node": "catalog:",
+    "vitest": "catalog:"
+  }
+}

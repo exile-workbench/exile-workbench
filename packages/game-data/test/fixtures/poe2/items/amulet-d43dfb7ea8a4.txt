@@ -1,0 +1,20 @@
+Item Class: Amulets
+Rarity: Rare
+Morbid Charm
+Bloodstone Amulet
+--------
+Requires: Level 44
+--------
+Item Level: 82
+--------
+{ Implicit Modifier }
++38(30-40) to maximum Life
+--------
+{ Prefix Modifier "Aqua" (Tier: 8) }
++65(65-79) to maximum Mana
+{ Suffix Modifier "of Sortilege" (Tier: 3) }
+20(19-21)% increased Cast Speed
+{ Suffix Modifier "of the Sage" (Tier: 3) }
++25(25-27) to Intelligence
+{ Suffix Modifier "of Elation" (Tier: 4) }
+30(30-39)% increased Mana Regeneration Rate

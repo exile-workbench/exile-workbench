@@ -1,0 +1,5 @@
+Item Class: Socketable
+Rarity: Currency
+Bear Idol
+--------
+Stack Size: 1/10

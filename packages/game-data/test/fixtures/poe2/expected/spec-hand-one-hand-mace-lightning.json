@@ -1,0 +1,423 @@
+{
+  "oracle": "poe2/renderer/src: parseClipboard -> createPresets (the active preset) -> createTradeRequest over the suggester rung 0 (cloneStats + unimpose); pseudo rules on (#513); the live trade-data lookups stubbed to no-ops",
+  "item": "spec-hand-one-hand-mace-lightning.txt",
+  "opts": {
+    "league": "Standard",
+    "currency": null,
+    "listingType": "securable",
+    "collapseListings": "api",
+    "activateStockFilter": false,
+    "searchStatRange": 10,
+    "useEn": true,
+    "defaultAllSelected": false
+  },
+  "active": "filters.preset_pseudo",
+  "parsed": {
+    "rarity": "Rare",
+    "category": "One Hand Mace",
+    "name": "Warpick",
+    "refName": "Warpick",
+    "itemLevel": 75,
+    "quality": null,
+    "isUnidentified": false,
+    "isCorrupted": false,
+    "isMirrored": false,
+    "isFractured": false,
+    "isSanctified": false,
+    "requires": {
+      "level": 60,
+      "str": 108,
+      "dex": 0,
+      "int": 0
+    },
+    "note": null,
+    "unknownModifiers": [],
+    "newMods": [
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Shocking",
+          "tier": 4,
+          "tags": [
+            "Damage",
+            "Elemental",
+            "Lightning",
+            "Attack"
+          ]
+        },
+        "stats": [
+          {
+            "ref": "Adds # to # Lightning Damage",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_3336890334"
+                ],
+                "fractured": [
+                  "fractured.stat_3336890334"
+                ],
+                "enchant": [
+                  "enchant.stat_3336890334"
+                ],
+                "rune": [
+                  "rune.stat_3336890334"
+                ],
+                "desecrated": [
+                  "desecrated.stat_3336890334"
+                ],
+                "crafted": [
+                  "crafted.stat_3336890334"
+                ]
+              }
+            },
+            "translation": {
+              "string": "Adds # to # Lightning Damage"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 50,
+              "min": 31.5,
+              "max": 52
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Radiance",
+          "tier": 1,
+          "tags": [
+            "Attack"
+          ]
+        },
+        "stats": [
+          {
+            "ref": "# to Accuracy Rating",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_691932474"
+                ],
+                "fractured": [
+                  "fractured.stat_691932474"
+                ],
+                "rune": [
+                  "rune.stat_691932474"
+                ],
+                "desecrated": [
+                  "desecrated.stat_691932474"
+                ],
+                "crafted": [
+                  "crafted.stat_691932474"
+                ]
+              }
+            },
+            "translation": {
+              "string": "# to Accuracy Rating"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 57,
+              "min": 41,
+              "max": 60
+            }
+          }
+        ]
+      }
+    ],
+    "statsByType": [
+      {
+        "ref": "Adds # to # Lightning Damage",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 50,
+            "min": 31.5,
+            "max": 52
+          }
+        ]
+      },
+      {
+        "ref": "# to Accuracy Rating",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 57,
+            "min": 41,
+            "max": 60
+          }
+        ]
+      }
+    ]
+  },
+  "filters": {
+    "searchExact": {
+      "baseType": "Warpick",
+      "baseTypeTrade": "Warpick"
+    },
+    "trade": {
+      "offline": false,
+      "onlineInLeague": false,
+      "listingType": "securable",
+      "listed": null,
+      "league": "Standard",
+      "collapseListings": "api"
+    },
+    "searchRelaxed": {
+      "category": "One Hand Mace",
+      "disabled": false
+    },
+    "augmentSockets": {
+      "value": 1,
+      "disabled": true
+    },
+    "itemEditorSelection": {
+      "disabled": true,
+      "editing": false,
+      "value": "None"
+    },
+    "requires": {
+      "level": {
+        "value": 60,
+        "disabled": true
+      }
+    },
+    "corrupted": {
+      "value": false,
+      "twice": false,
+      "exact": false
+    },
+    "rarity": {
+      "value": "nonunique",
+      "disabled": false
+    },
+    "itemLevel": {
+      "value": 75,
+      "disabled": true
+    },
+    "tempAugmentStorage": []
+  },
+  "stats": [
+    {
+      "tradeId": [
+        "item.total_dps"
+      ],
+      "statRef": "Total DPS: #",
+      "text": "Total DPS: #",
+      "tag": "property",
+      "disabled": false,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Shocking",
+          "tier": 4,
+          "tags": [
+            "Damage",
+            "Elemental",
+            "Lightning",
+            "Attack"
+          ]
+        }
+      ],
+      "roll": {
+        "value": 159,
+        "min": 143,
+        "default": {
+          "min": 143,
+          "max": 163
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.9024390243902446
+      }
+    },
+    {
+      "tradeId": [
+        "item.elemental_dps"
+      ],
+      "statRef": "Elemental DPS: #",
+      "text": "Elemental DPS: #",
+      "tag": "property",
+      "disabled": false,
+      "hidden": null,
+      "option": {
+        "value": 0
+      },
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Shocking",
+          "tier": 4,
+          "tags": [
+            "Damage",
+            "Elemental",
+            "Lightning",
+            "Attack"
+          ]
+        }
+      ],
+      "roll": {
+        "value": 72,
+        "min": 65,
+        "default": {
+          "min": 65,
+          "max": 76
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.9024390243902441
+      }
+    },
+    {
+      "tradeId": [
+        "item.physical_dps"
+      ],
+      "statRef": "Physical DPS: #",
+      "text": "Physical DPS: #",
+      "tag": "property",
+      "disabled": true,
+      "hidden": "filters.hide_phys_dps",
+      "option": null,
+      "oils": null,
+      "sources": [],
+      "roll": {
+        "value": 87,
+        "min": 85,
+        "default": {
+          "min": 85,
+          "max": 87
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 1
+      }
+    },
+    {
+      "tradeId": [
+        "item.aps"
+      ],
+      "statRef": "Attacks per Second: #",
+      "text": "Attacks per Second: #",
+      "tag": "property",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [],
+      "roll": {
+        "value": 1.45,
+        "min": 1.45,
+        "default": {
+          "min": 1.45,
+          "max": 1.46
+        },
+        "dp": true,
+        "isNegated": false,
+        "goodness": 1
+      }
+    },
+    {
+      "tradeId": [
+        "item.crit"
+      ],
+      "statRef": "Critical Hit Chance: #%",
+      "text": "Critical Hit Chance: #%",
+      "tag": "property",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [],
+      "roll": {
+        "value": 7,
+        "min": 7,
+        "default": {
+          "min": 7,
+          "max": 7
+        },
+        "dp": 2,
+        "isNegated": false,
+        "goodness": 1
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_691932474"
+      ],
+      "statRef": "# to Accuracy Rating",
+      "text": "# to Accuracy Rating",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Radiance",
+          "tier": 1,
+          "tags": [
+            "Attack"
+          ]
+        }
+      ],
+      "roll": {
+        "value": 57,
+        "min": 51,
+        "default": {
+          "min": 51,
+          "max": 60
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.8421052631578947
+      }
+    },
+    {
+      "tradeId": [
+        "item.has_empty_modifier"
+      ],
+      "statRef": "# Empty Modifier",
+      "text": "# Empty Modifier",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": "filters.hide_empty_mod",
+      "option": {
+        "value": 0
+      },
+      "oils": null,
+      "sources": [],
+      "roll": {
+        "value": 4,
+        "min": 4,
+        "default": {
+          "min": 4,
+          "max": 4
+        },
+        "dp": false,
+        "isNegated": false
+      }
+    }
+  ],
+  "rung0": {
+    "stats": [
+      "item.total_dps",
+      "item.elemental_dps",
+      "explicit.stat_691932474"
+    ],
+    "body": "{\"query\":{\"status\":{\"option\":\"securable\"},\"stats\":[{\"type\":\"and\",\"filters\":[{\"id\":\"explicit.stat_691932474\",\"value\":{\"min\":51},\"disabled\":false}]}],\"filters\":{\"trade_filters\":{\"filters\":{\"collapse\":{\"option\":\"true\"}}},\"type_filters\":{\"filters\":{\"category\":{\"option\":\"weapon.onemace\"},\"rarity\":{\"option\":\"nonunique\"}}},\"misc_filters\":{\"filters\":{\"identified\":{\"option\":\"true\"},\"corrupted\":{\"option\":\"false\"},\"mirrored\":{\"option\":\"false\"},\"sanctified\":{\"option\":\"false\"}}},\"equipment_filters\":{\"filters\":{\"dps\":{\"min\":143},\"edps\":{\"min\":65}}}}},\"sort\":{\"price\":\"asc\"}}",
+    "bodyError": null
+  }
+}

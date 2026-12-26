@@ -1,0 +1,280 @@
+{
+  "oracle": "poe2/renderer/src: parseClipboard -> createPresets (the active preset) -> createTradeRequest over the suggester rung 0 (cloneStats + unimpose); pseudo rules on (#513); the live trade-data lookups stubbed to no-ops",
+  "item": "jewel-800559d21386.txt",
+  "opts": {
+    "league": "Standard",
+    "currency": null,
+    "listingType": "securable",
+    "collapseListings": "api",
+    "activateStockFilter": false,
+    "searchStatRange": 10,
+    "useEn": true,
+    "defaultAllSelected": false
+  },
+  "active": "filters.preset_pseudo",
+  "parsed": {
+    "rarity": "Rare",
+    "category": "Jewel",
+    "name": "Emerald",
+    "refName": "Emerald",
+    "itemLevel": 76,
+    "quality": null,
+    "isUnidentified": false,
+    "isCorrupted": false,
+    "isMirrored": false,
+    "isFractured": false,
+    "isSanctified": false,
+    "requires": null,
+    "note": null,
+    "unknownModifiers": [
+      {
+        "text": "13(10-15)% increased Crossbow Reload Speed",
+        "type": "explicit"
+      }
+    ],
+    "newMods": [
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Nocking",
+          "tier": 1,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% increased Attack Speed with Bows",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_3759735052"
+                ],
+                "fractured": [
+                  "fractured.stat_3759735052"
+                ],
+                "desecrated": [
+                  "desecrated.stat_3759735052"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% increased Attack Speed with Bows"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 4,
+              "min": 2,
+              "max": 4
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Kindred",
+          "tier": 1,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "Companions have #% increased maximum Life",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_1805182458"
+                ],
+                "fractured": [
+                  "fractured.stat_1805182458"
+                ],
+                "rune": [
+                  "rune.stat_1805182458"
+                ],
+                "desecrated": [
+                  "desecrated.stat_1805182458"
+                ]
+              }
+            },
+            "translation": {
+              "string": "Companions have #% increased maximum Life"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 10,
+              "min": 10,
+              "max": 20
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Reloading",
+          "tier": 1,
+          "tags": []
+        },
+        "stats": []
+      }
+    ],
+    "statsByType": [
+      {
+        "ref": "#% increased Attack Speed with Bows",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 4,
+            "min": 2,
+            "max": 4
+          }
+        ]
+      },
+      {
+        "ref": "Companions have #% increased maximum Life",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 10,
+            "min": 10,
+            "max": 20
+          }
+        ]
+      }
+    ]
+  },
+  "filters": {
+    "searchExact": {
+      "baseType": "Emerald",
+      "baseTypeTrade": "Emerald"
+    },
+    "trade": {
+      "offline": false,
+      "onlineInLeague": false,
+      "listingType": "securable",
+      "listed": null,
+      "league": "Standard",
+      "collapseListings": "api"
+    },
+    "searchRelaxed": {
+      "category": "Jewel",
+      "disabled": false
+    },
+    "itemEditorSelection": {
+      "disabled": true,
+      "editing": false,
+      "value": "None"
+    },
+    "corrupted": {
+      "value": false,
+      "twice": false,
+      "exact": false
+    },
+    "rarity": {
+      "value": "nonunique",
+      "disabled": false
+    }
+  },
+  "stats": [
+    {
+      "tradeId": [
+        "explicit.stat_3759735052"
+      ],
+      "statRef": "#% increased Attack Speed with Bows",
+      "text": "#% increased Attack Speed with Bows",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Nocking",
+          "tier": 1,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 4,
+        "min": 3,
+        "default": {
+          "min": 3,
+          "max": 4
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 1
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_1805182458"
+      ],
+      "statRef": "Companions have #% increased maximum Life",
+      "text": "Companions have #% increased maximum Life",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Kindred",
+          "tier": 1,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 10,
+        "min": 10,
+        "default": {
+          "min": 10,
+          "max": 11
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0
+      }
+    },
+    {
+      "tradeId": [
+        "item.has_empty_modifier"
+      ],
+      "statRef": "# Empty Modifier",
+      "text": "# Empty Modifier",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": "filters.hide_empty_mod",
+      "option": {
+        "value": 1
+      },
+      "oils": null,
+      "sources": [],
+      "roll": {
+        "value": 1,
+        "min": 1,
+        "default": {
+          "min": 1,
+          "max": 1
+        },
+        "dp": false,
+        "isNegated": false
+      }
+    }
+  ],
+  "rung0": {
+    "stats": [
+      "explicit.stat_3759735052",
+      "explicit.stat_1805182458"
+    ],
+    "body": "{\"query\":{\"status\":{\"option\":\"securable\"},\"stats\":[{\"type\":\"and\",\"filters\":[{\"id\":\"explicit.stat_3759735052\",\"value\":{\"min\":3},\"disabled\":false},{\"id\":\"explicit.stat_1805182458\",\"value\":{\"min\":10},\"disabled\":false},{\"id\":\"explicit.stat_3192728503\",\"value\":{\"min\":11},\"disabled\":false}]}],\"filters\":{\"trade_filters\":{\"filters\":{\"collapse\":{\"option\":\"true\"}}},\"type_filters\":{\"filters\":{\"category\":{\"option\":\"jewel\"},\"rarity\":{\"option\":\"nonunique\"}}},\"misc_filters\":{\"filters\":{\"identified\":{\"option\":\"true\"},\"corrupted\":{\"option\":\"false\"},\"mirrored\":{\"option\":\"false\"},\"sanctified\":{\"option\":\"false\"}}}}},\"sort\":{\"price\":\"asc\"}}",
+    "bodyError": "refused: unmapped-lines: unmapped lines: explicit line: 13(10-15)% increased Crossbow Reload Speed"
+  }
+}

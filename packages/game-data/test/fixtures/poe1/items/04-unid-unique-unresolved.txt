@@ -1,0 +1,16 @@
+Item Class: Shields
+Rarity: Unique
+Colossal Tower Shield
+--------
+Chance to Block: 23%
+Armour: 522
+--------
+Requirements:
+Level: 68
+Str: 159
+--------
+Sockets: R-R
+--------
+Item Level: 68
+--------
+Unidentified

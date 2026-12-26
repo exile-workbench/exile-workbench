@@ -1,0 +1,17 @@
+{
+  "name": "@exile-workbench/vision-grade",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "dependencies": {
+    "@exile-workbench/contracts": "workspace:*",
+    "@exile-workbench/game-data": "workspace:*",
+    "@exile-workbench/vision": "workspace:*",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "vitest": "catalog:"
+  }
+}

@@ -1,0 +1,24 @@
+Item Class: Amulets
+Rarity: Rare
+Rift Locket
+Amber Amulet
+--------
+Requires: Level 60
+--------
+Item Level: 81
+--------
+{ Implicit Modifier }
++15(10-15) to Strength
+--------
+{ Prefix Modifier "Dauntless" (Tier: 3) }
+37(33-38)% increased maximum Energy Shield
+{ Prefix Modifier "Confident" (Tier: 1) }
+8(7-8)% increased maximum Life
+{ Prefix Modifier "Gentian" (Tier: 6) }
++91(90-104) to maximum Mana
+{ Suffix Modifier "of the Enchanter" (Tier: 2) }
++2 to Level of all Spell Skills
+{ Suffix Modifier "of Rage" (Tier: 4) }
+22(20-24)% increased Critical Damage Bonus
+{ Suffix Modifier "of the Tempest" (Tier: 4) }
++27(26-30)% to Lightning Resistance

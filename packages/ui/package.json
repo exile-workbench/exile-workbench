@@ -1,0 +1,31 @@
+{
+  "name": "@exile-workbench/ui",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "exports": {
+    "./components/*": "./src/components/*/index.ts",
+    "./lib/*": "./src/lib/*.ts",
+    "./recipes": "./src/recipes.ts",
+    "./theme.css": "./src/theme.css"
+  },
+  "peerDependencies": {
+    "vue": "catalog:hub"
+  },
+  "dependencies": {
+    "class-variance-authority": "catalog:hub",
+    "clsx": "catalog:hub",
+    "reka-ui": "catalog:hub",
+    "tailwind-merge": "catalog:hub"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "@vue/test-utils": "catalog:",
+    "happy-dom": "catalog:",
+    "typescript": "catalog:hub",
+    "vitest": "catalog:",
+    "vue": "catalog:hub",
+    "vue-tsc": "catalog:hub"
+  }
+}

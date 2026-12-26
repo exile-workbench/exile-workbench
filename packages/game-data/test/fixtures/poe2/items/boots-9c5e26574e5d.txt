@@ -1,0 +1,17 @@
+Item Class: Boots
+Rarity: Rare
+Gloom Spur
+Flared Boots
+--------
+Evasion Rating: 254 (augmented)
+--------
+Requires: Level 45, 60 Dex
+--------
+Item Level: 54
+--------
+{ Prefix Modifier "Ghost's" (Tier: 6) }
+62(27-42)% increased Evasion Rating
+{ Prefix Modifier "Robust" (Tier: 4) }
++80(70-84) to maximum Life
+{ Prefix Modifier "Butterfly's" (Tier: 4) }
++44(25-40) to Stun Threshold

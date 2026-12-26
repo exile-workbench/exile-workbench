@@ -1,0 +1,24 @@
+Item Class: Gloves
+Rarity: Rare
+Doom Hold
+Cultist Gauntlets
+--------
+Armour: 98
+Evasion Rating: 90
+--------
+Requires: Level 75, 52 Str, 52 Dex
+--------
+Item Level: 80
+--------
+{ Prefix Modifier "Scorching" (Tier: 4) }
+Adds 15(11-16) to 25(21-26) Fire damage to Attacks
+{ Prefix Modifier "Entombing" (Tier: 1) }
+Adds 21(21-24) to 32(32-37) Cold damage to Attacks
+{ Suffix Modifier "of Renown" (Tier: 1) }
+16(14-16)% increased Attack Speed
+{ Suffix Modifier "of the Leopard" (Tier: 4) }
++27(25-27) to Dexterity
+{ Suffix Modifier "of Vanquishing" (Tier: 4) }
+Gain 39(29-40) Life per enemy killed
+{ Desecrated Prefix Modifier "Rotund" (Tier: 3) }
++85(85-99) to maximum Life

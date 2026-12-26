@@ -1,0 +1,19 @@
+Item Class: Body Armours
+Rarity: Rare
+Foe Shelter
+Ceremonial Robe
+--------
+Energy Shield: 132
+--------
+Requires: Level 62, 98 Int
+--------
+Item Level: 75
+--------
+{ Prefix Modifier "Virile" (Tier: 6) }
++104(100-119) to maximum Life
+{ Suffix Modifier "of the Walrus" (Tier: 4) }
++27(26-30)% to Cold Resistance
+{ Suffix Modifier "of Adamantite Skin" (Tier: 3) }
++177(164-206) to Stun Threshold
+{ Prefix Modifier "Pointed" (Tier: 4) }
+28(24-35) to 41(36-53) Physical Thorns damage

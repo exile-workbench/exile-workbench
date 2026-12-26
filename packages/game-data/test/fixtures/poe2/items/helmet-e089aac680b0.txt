@@ -1,0 +1,23 @@
+Item Class: Helmets
+Rarity: Rare
+Skull Horn
+Jade Tiara
+--------
+Energy Shield: 137 (augmented)
+--------
+Requires: Level 50, 71 Int
+--------
+Item Level: 53
+--------
+{ Prefix Modifier "Pulsing" (Tier: 3) }
++44(42-47) to maximum Energy Shield
+{ Prefix Modifier "Protective" (Tier: 7) }
+17(15-26)% increased Energy Shield
+{ Suffix Modifier "of Light" (Tier: 2) }
++22(21-40) to Accuracy Rating
+{ Suffix Modifier "of Disaster" (Tier: 3) }
+21(20-24)% increased Critical Hit Chance
+{ Suffix Modifier "of the Salamander" (Tier: 7) }
++15(11-15)% to Fire Resistance
+{ Suffix Modifier "of Light" (Tier: 2) }
+10% increased Light Radius

@@ -1,0 +1,20 @@
+Item Class: Gloves
+Rarity: Rare
+Cataclysm Knuckle
+War Wraps
+--------
+Evasion Rating: 94
+Energy Shield: 29
+--------
+Requires: Level 65, 44 Dex, 44 Int
+--------
+Item Level: 66
+--------
+{ Prefix Modifier "Cerulean" (Tier: 5) }
++62(55-64) to maximum Mana
+{ Suffix Modifier "of the Philosopher" (Tier: 4) }
++23(21-24) to Intelligence
+{ Suffix Modifier "of the Tempest" (Tier: 4) }
++26(26-30)% to Lightning Resistance
+{ Suffix Modifier "of Diversion" (Tier: 2) }
+Gain Deflection Rating equal to 20(18-20)% of Evasion Rating

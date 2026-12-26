@@ -1,0 +1,11 @@
+Item Class: Stackable Currency
+Rarity: Rare
+Black Mórrigan
+--------
+Genus: Ravens
+Group: Avians
+Family: The Wilds
+--------
+Item Level: 70
+--------
+Right-click to add this to your bestiary.

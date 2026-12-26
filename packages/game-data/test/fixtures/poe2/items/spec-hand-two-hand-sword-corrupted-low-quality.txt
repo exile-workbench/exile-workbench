@@ -1,0 +1,20 @@
+Item Class: Two Hand Swords
+Rarity: Rare
+Woe Edge
+Ultra Greatsword
+--------
+Quality: +12% (augmented)
+Physical Damage: 90-150 (augmented)
+Critical Hit Chance: 5.00%
+Attacks per Second: 1.20
+--------
+Requires: Level 77, 150 Str, 60 Dex
+--------
+Item Level: 80
+--------
+{ Prefix Modifier "Cruel" (Tier: 3) — Damage, Physical, Attack }
+140(135-154)% increased Physical Damage
+{ Suffix Modifier "of the Goliath" (Tier: 3) — Attribute }
++27(25-27) to Strength
+--------
+Corrupted

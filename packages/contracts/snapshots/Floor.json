@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "low": {
+      "type": "number",
+      "minimum": 0
+    },
+    "high": {
+      "type": "number",
+      "minimum": 0
+    },
+    "droppedIdentity": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "presenceOnly": {
+      "type": "boolean"
+    },
+    "subsets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "dropped": {
+            "type": "string"
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "comparables": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "low": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "failed": {
+            "type": "boolean"
+          }
+        },
+        "required": ["dropped", "total", "comparables", "low"],
+        "additionalProperties": false
+      }
+    },
+    "asks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "chaos": {
+            "type": "number",
+            "minimum": 0
+          },
+          "amount": {
+            "type": "number",
+            "minimum": 0
+          },
+          "currency": {
+            "type": "string",
+            "pattern": "^[[\\p{Ll}&&\\p{Script=Latin}]0-9\\-]{1,64}$"
+          },
+          "indexed": {
+            "type": "string"
+          }
+        },
+        "required": ["chaos", "amount", "currency", "indexed"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["low", "high", "droppedIdentity", "asks"],
+  "additionalProperties": false
+}

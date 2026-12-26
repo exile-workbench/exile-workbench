@@ -1,0 +1,26 @@
+Item Class: Amulets
+Rarity: Rare
+Phoenix Braid
+Gold Amulet
+--------
+Requires: Level 60
+--------
+Item Level: 82
+--------
+{ Implicit Modifier }
+12(12-20)% increased Rarity of Items found
+--------
+{ Fractured Prefix Modifier "Scintillating" (Tier: 2) }
++79(71-79) to maximum Energy Shield
+{ Prefix Modifier "Girded" (Tier: 2) }
+44(39-44)% increased Armour
+{ Prefix Modifier "Mazarine" (Tier: 4) }
++125(125-149) to maximum Mana
+{ Suffix Modifier "of the Sorcerer" (Tier: 1) }
++3 to Level of all Spell Skills
+{ Suffix Modifier "of the Lightning" (Tier: 2) }
++37(36-40)% to Lightning Resistance
+{ Desecrated Suffix Modifier "of Ulaman" (Tier: 1) }
++16(13-17)% to Lightning and Chaos Resistances
+--------
+Fractured Item

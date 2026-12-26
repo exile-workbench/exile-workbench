@@ -1,0 +1,168 @@
+{
+  "oracle": "poe2/renderer/src: parseClipboard -> createPresets (the active preset) -> createTradeRequest over the suggester rung 0 (cloneStats + unimpose); pseudo rules on (#513); the live trade-data lookups stubbed to no-ops",
+  "item": "spec-game-magic-relic.txt",
+  "opts": {
+    "league": "Standard",
+    "currency": null,
+    "listingType": "securable",
+    "collapseListings": "api",
+    "activateStockFilter": false,
+    "searchStatRange": 10,
+    "useEn": true,
+    "defaultAllSelected": false
+  },
+  "active": "filters.preset_exact",
+  "parsed": {
+    "rarity": "Magic",
+    "category": "Relic",
+    "name": "Seal Relic",
+    "refName": "Seal Relic",
+    "itemLevel": 81,
+    "quality": null,
+    "isUnidentified": false,
+    "isCorrupted": false,
+    "isMirrored": false,
+    "isFractured": false,
+    "isSanctified": false,
+    "requires": null,
+    "note": null,
+    "unknownModifiers": [
+      {
+        "text": "6(5-6)% increased Movement Speed",
+        "type": "sanctum"
+      }
+    ],
+    "newMods": [
+      {
+        "info": {
+          "type": "sanctum",
+          "generation": "prefix",
+          "name": "Swift",
+          "tier": 2,
+          "tags": []
+        },
+        "stats": []
+      },
+      {
+        "info": {
+          "type": "sanctum",
+          "generation": "suffix",
+          "name": "of Overflowing",
+          "tier": 2,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "Fountains have #% chance to grant double Sacred Water",
+            "trade": {
+              "ids": {
+                "sanctum": [
+                  "sanctum.stat_2363402715"
+                ]
+              }
+            },
+            "translation": {
+              "string": "Fountains have #% chance to grant double Sacred Water"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 10,
+              "min": 9,
+              "max": 10
+            }
+          }
+        ]
+      }
+    ],
+    "statsByType": [
+      {
+        "ref": "Fountains have #% chance to grant double Sacred Water",
+        "type": "sanctum",
+        "sources": [
+          {
+            "value": 10,
+            "min": 9,
+            "max": 10
+          }
+        ]
+      }
+    ]
+  },
+  "filters": {
+    "searchExact": {
+      "baseType": "Seal Relic",
+      "baseTypeTrade": "Seal Relic"
+    },
+    "trade": {
+      "offline": false,
+      "onlineInLeague": false,
+      "listingType": "securable",
+      "listed": null,
+      "league": "Standard",
+      "collapseListings": "api"
+    },
+    "itemEditorSelection": {
+      "disabled": true,
+      "editing": false,
+      "value": "None"
+    },
+    "corrupted": {
+      "value": false,
+      "twice": false,
+      "exact": false
+    },
+    "rarity": {
+      "value": "magic",
+      "disabled": false
+    },
+    "fractured": {
+      "value": false
+    },
+    "itemLevel": {
+      "value": 80,
+      "disabled": false
+    }
+  },
+  "stats": [
+    {
+      "tradeId": [
+        "sanctum.stat_2363402715"
+      ],
+      "statRef": "Fountains have #% chance to grant double Sacred Water",
+      "text": "Fountains have #% chance to grant double Sacred Water",
+      "tag": "sanctum",
+      "disabled": false,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "sanctum",
+          "generation": "suffix",
+          "name": "of Overflowing",
+          "tier": 2,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 10,
+        "min": 10,
+        "default": {
+          "min": 10,
+          "max": 10
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 1
+      }
+    }
+  ],
+  "rung0": {
+    "stats": [
+      "sanctum.stat_2363402715"
+    ],
+    "body": "{\"query\":{\"status\":{\"option\":\"securable\"},\"stats\":[{\"type\":\"and\",\"filters\":[{\"id\":\"sanctum.stat_1416455556\",\"value\":{\"min\":6},\"disabled\":false},{\"id\":\"sanctum.stat_2363402715\",\"value\":{\"min\":10},\"disabled\":false}]}],\"filters\":{\"trade_filters\":{\"filters\":{\"collapse\":{\"option\":\"true\"}}},\"type_filters\":{\"filters\":{\"rarity\":{\"option\":\"magic\"},\"ilvl\":{\"min\":80}}},\"misc_filters\":{\"filters\":{\"identified\":{\"option\":\"true\"},\"corrupted\":{\"option\":\"false\"},\"fractured_item\":{\"option\":\"false\"},\"mirrored\":{\"option\":\"false\"},\"sanctified\":{\"option\":\"false\"}}}},\"type\":\"Seal Relic\"},\"sort\":{\"price\":\"asc\"}}",
+    "bodyError": "refused: unmapped-lines: unmapped lines: sanctum line: 6(5-6)% increased Movement Speed"
+  }
+}

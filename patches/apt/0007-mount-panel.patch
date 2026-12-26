@@ -1,0 +1,552 @@
+apt/0007-mount-panel: the aliases @ew/price-panel (S21's package) and @ew/poe1-adapter (apps/overlay/src/poe1-adapter) in
+Vite and tsconfig, dedupe vue, and in CheckedItem.vue the import, the registration and <poe1-price-panel :item="item" />
+between the filters and the listings, in view over the filters while the item scrolls in a low viewport (S24 R5; the PoE2 twins
+ee2/0001 and ee2/0014). The patch budget is full, so ee2/0014's small faults of the same window are mended here too: one
+tab on a double click (S6 R35), a sentence for an empty search answer (S6 R36), our settings title and no donor strip
+(S6 R37), and the window in use, ee2/0015's twins (S6 R39-R46).
+font.css takes the Cyrillic letters from Philosopher (SIL OFL) in place of the commercial Friz Quadrata (S6 R56).
+
+diff --git a/renderer/src/assets/font.css b/renderer/src/assets/font.css
+index f2b4395..fc68d76 100644
+--- a/renderer/src/assets/font.css
++++ b/renderer/src/assets/font.css
+@@ -17,16 +17,17 @@
+   src:url('./font/Fontin-Bold-Hinted.ttf') format("truetype");
+ }
+ @font-face {
+-  font-family: 'FrizQuadrataC';
++  font-family: 'PhilosopherCyrillic';
+   unicode-range: U+400-4FF; /* Cyrillic */
+-  src:url('./font/FrizQuadrataITC-Hinted.ttf') format("truetype");
++  size-adjust: 103%;
++  src:url('@fontsource/philosopher/files/philosopher-cyrillic-400-normal.woff2') format("woff2");
+ }
+ 
+ .font-poe {
+-  font-family: Fontin, FrizQuadrataC;
++  font-family: Fontin, PhilosopherCyrillic;
+ }
+ .font-poe-sc {
+-  font-family: FontinSmallCaps, FrizQuadrataC;
++  font-family: FontinSmallCaps, PhilosopherCyrillic;
+ }
+ 
+ @font-face {
+diff --git a/renderer/src/web/App.vue b/renderer/src/web/App.vue
+index d307297..3c74eda 100644
+--- a/renderer/src/web/App.vue
++++ b/renderer/src/web/App.vue
+@@ -31,6 +31,11 @@ import OverlayWindow from './overlay/OverlayWindow.vue'
+   :focus {
+     outline: 0;
+   }
++
++  /* EW: the keyboard's place is seen; a field shows its own (S6 R42). */
++  :focus-visible:not(input) {
++    outline: 2px solid #63b3ed;
++  }
+ }
+ 
+ .layout-column {
+diff --git a/renderer/src/web/background/Leagues.ts b/renderer/src/web/background/Leagues.ts
+index 0badb68..3d27088 100644
+--- a/renderer/src/web/background/Leagues.ts
++++ b/renderer/src/web/background/Leagues.ts
+@@ -21,6 +21,7 @@ interface League {
+ export const useLeagues = createGlobalState(() => {
+   const isLoading = shallowRef(false)
+   const error = shallowRef<string | null>(null)
++  let again: ReturnType<typeof setTimeout> | undefined
+   const tradeLeagues = shallowRef<League[]>([])
+ 
+   const selectedId = computed<string | undefined>({
+@@ -46,13 +47,15 @@ export const useLeagues = createGlobalState(() => {
+   })
+ 
+   async function load () {
+-    isLoading.value = true
+-    error.value = null
++    // EW: a failed list is read again every 5 s and the box stands until one succeeds (S6 R43)
++    clearTimeout(again)
++    isLoading.value = error.value === null
+ 
+     try {
+       const response = await Host.proxy(`${poeWebApi()}/api/leagues?type=main&realm=pc`)
+       if (!response.ok) throw new Error(JSON.stringify(Object.fromEntries(response.headers)))
+       const leagues: ApiLeague[] = await response.json()
++      error.value = null
+ 
+       tradeLeagues.value = leagues
+         .filter(league =>
+@@ -75,6 +78,7 @@ export const useLeagues = createGlobalState(() => {
+       }
+     } catch (e) {
+       error.value = (e as Error).message
++      again = setTimeout(load, 5_000)
+     } finally {
+       isLoading.value = false
+     }
+diff --git a/renderer/src/web/price-check/CheckedItem.vue b/renderer/src/web/price-check/CheckedItem.vue
+index 34abaa0..dec48cd 100644
+--- a/renderer/src/web/price-check/CheckedItem.vue
++++ b/renderer/src/web/price-check/CheckedItem.vue
+@@ -1,5 +1,6 @@
+ <template>
+-  <div v-if="show" class="p-4 layout-column min-h-0">
++  <div v-if="show" class="p-4 layout-column min-h-0 overflow-y-auto overflow-x-hidden" @beforeinput="decimalComma">
++    <!-- EW: in a low window the item scrolls and the price card stays in view over the filters (S24 R5). -->
+     <filter-name
+       :filters="itemFilters"
+       :item="item" />
+@@ -16,9 +17,11 @@
+       :presets="presets"
+       @preset="selectPreset"
+       @submit="doSearch = true" />
++    <div class="flex flex-col sticky -bottom-4 z-10 shrink-0 -mx-1 px-1 -mt-3 pt-3 pb-4 bg-gray-800" style="max-height: 70vh"><div class="min-h-0 overflow-y-auto"><poe1-price-panel :item="item" /></div></div>
+     <trade-listing
+       v-if="tradeAPI === 'trade' && doSearch"
+       ref="tradeService"
++      style="min-height: 12rem"
+       :filters="itemFilters"
+       :stats="itemStats"
+       :item="item"
+@@ -26,6 +29,7 @@
+     <trade-bulk
+       v-if="tradeAPI === 'bulk' && doSearch"
+       ref="tradeService"
++      style="min-height: 12rem"
+       :filters="itemFilters"
+       :item="item"
+       @reset="resetTradeResults" />
+@@ -72,6 +76,8 @@ import { AppConfig } from '@/web/Config'
+ import { FilterPreset } from './filters/interfaces'
+ import { PriceCheckWidget } from '../overlay/interfaces'
+ import { useLeagues } from '@/web/background/Leagues'
++import Poe1PricePanel from '@ew/poe1-adapter/Poe1PricePanel.vue'
++import { createDecimalComma } from '@ew/poe1-adapter/index'
+ 
+ let _showSupportLinksCounter = 0
+ 
+@@ -86,7 +92,8 @@ export default defineComponent({
+     FiltersBlock,
+     FilterName,
+     StackValue,
+-    DustValue
++    DustValue,
++    Poe1PricePanel
+   },
+   props: {
+     item: {
+@@ -109,7 +116,7 @@ export default defineComponent({
+     const tradeAPI = ref<'trade' | 'bulk'>('bulk')
+ 
+     // TradeListing.vue OR TradeBulk.vue
+-    const tradeService = ref<{ execSearch(): void } | null>(null)
++    const tradeService = ref<{ execSearch(): void, $el: HTMLElement } | null>(null)
+     // FiltersBlock.vue
+     const filtersComponent = ref<ComponentPublicInstance>(null!)
+ 
+@@ -162,6 +169,11 @@ export default defineComponent({
+       nextTick(() => {
+         if (tradeService.value) {
+           tradeService.value.execSearch()
++          // EW: the pressed Search button is gone, the keyboard goes on from the listing (S6 R42).
++          if (document.activeElement === document.body) {
++            tradeService.value.$el.tabIndex = -1
++            tradeService.value.$el.focus({ preventScroll: true })
++          }
+         }
+       })
+     }, { deep: false, immediate: true })
+@@ -238,6 +250,7 @@ export default defineComponent({
+ 
+     return {
+       t,
++      decimalComma: createDecimalComma((text) => document.execCommand('insertText', false, text)),
+       itemFilters,
+       itemStats,
+       doSearch,
+diff --git a/renderer/src/web/price-check/filters/FilterBtnNumeric.vue b/renderer/src/web/price-check/filters/FilterBtnNumeric.vue
+index e445682..f539614 100644
+--- a/renderer/src/web/price-check/filters/FilterBtnNumeric.vue
++++ b/renderer/src/web/price-check/filters/FilterBtnNumeric.vue
+@@ -4,6 +4,7 @@
+     <input :class="$style.input" step="any" type="number"
+       v-model.number="inputMin"
+       @focus="inputFocus"
++      @click="filter.disabled = false"
+       @blur="inputMinBlur"
+       @mousewheel.stop
+       :style="{ width: `${1.2 + Math.max(String(inputMin).length, 2)}ch` }"
+@@ -13,6 +14,7 @@
+       <input :class="$style.input" step="any" type="number"
+         v-model.number="inputMax"
+         @focus="inputFocus"
++        @click="filter.disabled = false"
+         @mousewheel.stop
+         :style="{ width: `${1.2 + Math.max(String(inputMax).length, 2)}ch` }"
+         placeholder="…"
+@@ -53,6 +55,7 @@ export default defineComponent({
+         get () { return _inputMin.value },
+         set (value) {
+           _inputMin.value = value
++          props.filter.disabled = false
+           if (typeof value === 'number') {
+             props.filter.value = value
+           } else {
+@@ -64,6 +67,7 @@ export default defineComponent({
+         get () { return _inputMax.value },
+         set (value) {
+           _inputMax.value = value
++          props.filter.disabled = false
+           if (typeof value === 'number') {
+             props.filter.max = value
+           } else {
+@@ -71,10 +75,10 @@ export default defineComponent({
+           }
+         }
+       }),
++      // EW: Tab only moves, a click or a typed number turns the filter on (S6 R41).
+       inputFocus (e: FocusEvent) {
+         const target = e.target as HTMLInputElement
+         target.select()
+-        props.filter.disabled = false
+       },
+       inputMinBlur () {
+         if (typeof _inputMin.value !== 'number') {
+diff --git a/renderer/src/web/price-check/filters/FilterModifier.vue b/renderer/src/web/price-check/filters/FilterModifier.vue
+index c3e2143..824d242 100644
+--- a/renderer/src/web/price-check/filters/FilterModifier.vue
++++ b/renderer/src/web/price-check/filters/FilterModifier.vue
+@@ -40,10 +40,10 @@
+             <div class="flex gap-x-px">
+               <input :class="$style['rollInput']" :placeholder="t('min')" :min="roll?.bounds?.min" :max="roll?.bounds?.max" :step="changeStep" type="number"
+                 ref="inputMinEl"
+-                v-model.number="inputMin" @focus="inputFocus($event, 'min')" @mousewheel.stop>
++                v-model.number="inputMin" @focus="inputFocus" @click="filter.disabled = false" @mousewheel.stop>
+               <input :class="$style['rollInput']" :placeholder="t('max')" :min="roll?.bounds?.min" :max="roll?.bounds?.max" :step="changeStep" type="number"
+                 ref="inputMaxEl"
+-                v-model.number="inputMax" @focus="inputFocus($event, 'max')" @mousewheel.stop>
++                v-model.number="inputMax" @focus="inputFocus" @click="filter.disabled = false" @mousewheel.stop>
+             </div>
+           </div>
+           <filter-modifier-options v-else-if="miniFilter && rollOptions"
+@@ -203,21 +203,9 @@ export default defineComponent({
+       }
+     })
+ 
+-    function inputFocus (e: FocusEvent, type: 'min' | 'max') {
+-      const target = e.target as HTMLInputElement
+-      if (target.value === '') {
+-        if (type === 'max') {
+-          props.filter.roll!.max = props.filter.roll!.default.max
+-        } else if (type === 'min') {
+-          props.filter.roll!.min = props.filter.roll!.default.min
+-        }
+-        nextTick(() => {
+-          target.select()
+-        })
+-      } else {
+-        target.select()
+-      }
+-      props.filter.disabled = false
++    // EW: Tab only moves, a click or a typed number turns the filter on (S6 R41).
++    function inputFocus (e: FocusEvent) {
++      (e.target as HTMLInputElement).select()
+     }
+ 
+     function toggleFilter (e: MouseEvent) {
+@@ -258,11 +246,11 @@ export default defineComponent({
+       sliderValue,
+       inputMin: computed({
+         get () { return props.filter.roll!.min },
+-        set (value: '' | number | undefined) { props.filter.roll!.min = value }
++        set (value: '' | number | undefined) { props.filter.roll!.min = value; props.filter.disabled = false }
+       }),
+       inputMax: computed({
+         get () { return props.filter.roll!.max },
+-        set (value: '' | number | undefined) { props.filter.roll!.max = value }
++        set (value: '' | number | undefined) { props.filter.roll!.max = value; props.filter.disabled = false }
+       }),
+       tag: computed(() => props.filter.tag),
+       miniFilter: computed(() => !props.filter.hidden && (
+diff --git a/renderer/src/web/price-check/filters/FiltersBlock.vue b/renderer/src/web/price-check/filters/FiltersBlock.vue
+index dbe96a4..3d49475 100644
+--- a/renderer/src/web/price-check/filters/FiltersBlock.vue
++++ b/renderer/src/web/price-check/filters/FiltersBlock.vue
+@@ -61,7 +61,7 @@
+         </div>
+         <div class="flex-1 border-b border-gray-700" />
+       </div>
+-      <form @submit.prevent="handleStatsSubmit">
++      <form novalidate @submit.prevent="handleStatsSubmit">
+         <template v-for="filter of filteredStats">
+           <filter-group v-if="filter.group" :key="`group_${filter.meta.tag}_${filter.meta.text}`"
+             :group="filter"
+diff --git a/renderer/src/web/price-check/trade/TradeBulk.vue b/renderer/src/web/price-check/trade/TradeBulk.vue
+index a4a06d3..3e020cb 100644
+--- a/renderer/src/web/price-check/trade/TradeBulk.vue
++++ b/renderer/src/web/price-check/trade/TradeBulk.vue
+@@ -25,7 +25,9 @@
+       <trade-links v-if="result"
+         :get-link="makeTradeLink" />
+     </div>
+-    <div class="layout-column overflow-y-auto overflow-x-hidden">
++    <!-- EW: an empty answer is a sentence, not an empty table (S6 R36). -->
++    <p v-if="result?.[selectedCurr].listed.value?.total === 0 && !selectedResults.some(row => row)" class="ew-nothing-listed pl-2">Nobody offers this for the chosen currency right now: search again later.</p>
++    <div v-else class="layout-column overflow-y-auto overflow-x-hidden">
+       <table class="table-stripped w-full">
+         <thead>
+           <tr class="text-left">
+@@ -87,7 +89,7 @@
+   <ui-error-box class="mb-2" v-else>
+     <template #name>{{ t(':error') }}</template>
+     <p v-if="error.includes('JSON')">{{ t('app.leagues_failed_help') }}</p>
+-    <p v-else>Error: {{ error }}</p>
++    <p v-else>{{ error }}</p>
+     <template #actions>
+       <button class="btn" @click="execSearch">{{ t('Retry') }}</button>
+       <button class="btn" @click="openTradeLink">{{ t('Browser') }}</button>
+@@ -96,6 +98,7 @@
+ </template>
+ 
+ <script lang="ts">
++import { tradeErrorText } from '@ew/poe1-adapter/index'
+ import { defineComponent, PropType, computed, watch, ComputedRef, Ref, shallowRef, shallowReactive, inject, readonly } from 'vue'
+ import { useI18nNs } from '@/web/i18n'
+ import UiErrorBox from '@/web/ui/UiErrorBox.vue'
+@@ -148,7 +151,7 @@ function useBulkApi () {
+         }
+       }
+     } catch (err) {
+-      error.value = (err as Error).message
++      error.value = tradeErrorText(err)
+     }
+   }
+ 
+@@ -180,7 +183,7 @@ function useBulkApi () {
+             // fix best guess we did while making optimistic search
+             otherHave.total -= _result.value.total
+           } catch (err) {
+-            error.value = (err as Error).message
++            error.value = tradeErrorText(err)
+           }
+         })()
+       }
+diff --git a/renderer/src/web/price-check/trade/TradeLinks.vue b/renderer/src/web/price-check/trade/TradeLinks.vue
+index 94d6b80..4d473bc 100644
+--- a/renderer/src/web/price-check/trade/TradeLinks.vue
++++ b/renderer/src/web/price-check/trade/TradeLinks.vue
+@@ -14,6 +14,7 @@ import { defineComponent, PropType, inject, computed } from 'vue'
+ import { useI18n } from 'vue-i18n'
+ import { Host } from '@/web/background/IPC'
+ import { AppConfig } from '@/web/Config'
++import { createOpenOnce } from '@ew/poe1-adapter/index'
+ import { PriceCheckWidget } from '@/web/overlay/widgets'
+ 
+ export default defineComponent({
+@@ -26,6 +27,8 @@ export default defineComponent({
+   setup (props) {
+     const showBrowser = inject<(url: string) => void>('builtin-browser')!
+     const { t } = useI18n()
++    // EW: a double click opens one tab (S6 R35).
++    const openTab = createOpenOnce({ open: (link) => window.open(link), nowMs: () => Date.now() })
+ 
+     return {
+       t,
+@@ -37,7 +40,7 @@ export default defineComponent({
+       open (isExternal: boolean) {
+         const link = props.getLink()
+         if (isExternal) {
+-          window.open(link)
++          openTab(link)
+         } else {
+           showBrowser(link)
+         }
+diff --git a/renderer/src/web/price-check/trade/TradeListing.vue b/renderer/src/web/price-check/trade/TradeListing.vue
+index 69414e2..3949f67 100644
+--- a/renderer/src/web/price-check/trade/TradeListing.vue
++++ b/renderer/src/web/price-check/trade/TradeListing.vue
+@@ -14,7 +14,9 @@
+       <trade-links v-if="list"
+         :get-link="makeTradeLink" />
+     </div>
+-    <div class="layout-column overflow-y-auto overflow-x-hidden">
++    <!-- EW: an empty answer is a sentence, not an empty table (S6 R36). -->
++    <p v-if="list && !list.total" class="ew-nothing-listed pl-2">{{ stats.some(stat => !stat.disabled) ? 'Nothing is listed with these filters: untick one and search again.' : 'Nothing like this is listed right now: search again later.' }}</p>
++    <div v-else class="layout-column overflow-y-auto overflow-x-hidden">
+       <table class="table-stripped w-full">
+         <thead>
+           <tr class="text-left">
+@@ -85,7 +87,7 @@
+   <ui-error-box v-else>
+     <template #name>{{ t(':error') }}</template>
+     <p v-if="error.includes('JSON')">{{ t('app.leagues_failed_help') }}</p>
+-    <p v-else>Error: {{ error }}</p>
++    <p v-else>{{ error }}</p>
+     <template #actions>
+       <button class="btn" @click="execSearch">{{ t('Retry') }}</button>
+       <button class="btn" @click="openTradeLink">{{ t('Browser') }}</button>
+@@ -94,7 +96,8 @@
+ </template>
+ 
+ <script lang="ts">
+-import { defineComponent, computed, watch, PropType, inject, shallowReactive, shallowRef } from 'vue'
++import { tradeErrorText, usePriceWindowOpen } from '@ew/poe1-adapter/index'
++import { defineComponent, computed, watch, PropType, inject, shallowReactive, shallowRef, onScopeDispose } from 'vue'
+ import { useI18nNs } from '@/web/i18n'
+ import UiErrorBox from '@/web/ui/UiErrorBox.vue'
+ import { requestTradeResultList, requestResults, createTradeRequest, PricingResult, SearchResult } from './pathofexile-trade'
+@@ -121,6 +124,17 @@ function useTradeApi () {
+   const searchResult = shallowRef<SearchResult | null>(null)
+   const fetchResults = shallowRef<PricingResult[]>([])
+ 
++  // EW: a closed window or the next item ends a search still out, so it reads no listing (S6 R45).
++  let running = false
++  const cancel = () => {
++    searchId += 1
++    if (!running) return
++    running = false
++    error.value = 'The search was stopped: search again.'
++  }
++  watch(usePriceWindowOpen(), (open) => open || cancel())
++  onScopeDispose(cancel)
++
+   const groupedResults = computed(() => {
+     const out: Array<PricingResult & { listedTimes: number }> = []
+     for (const result of fetchResults.value) {
+@@ -154,19 +168,20 @@ function useTradeApi () {
+   })
+ 
+   async function search (filters: ItemFilters, stats: FilterOrGroup[]) {
++    const _searchId = ++searchId
+     try {
+-      searchId += 1
+       error.value = null
+       searchResult.value = null
+       const _fetchResults: PricingResult[] = shallowReactive([])
+       fetchResults.value = _fetchResults
+ 
+-      const _searchId = searchId
++      running = true
+       const request = createTradeRequest(filters, stats)
+       const _searchResult = await requestTradeResultList(request, filters.trade.league)
+       if (_searchId !== searchId) {
+         return
+       }
++      running = false
+       searchResult.value = _searchResult
+       collapseMerchant = filters.trade.collapseMerchant
+ 
+@@ -203,7 +218,9 @@ function useTradeApi () {
+       }
+       return fetchMore()
+     } catch (err) {
+-      error.value = (err as Error).message
++      if (_searchId !== searchId) return
++      running = false
++      error.value = tradeErrorText(err)
+     }
+   }
+ 
+diff --git a/renderer/src/web/price-check/trade/pathofexile-bulk.ts b/renderer/src/web/price-check/trade/pathofexile-bulk.ts
+index 5829e9a..64321ab 100644
+--- a/renderer/src/web/price-check/trade/pathofexile-bulk.ts
++++ b/renderer/src/web/price-check/trade/pathofexile-bulk.ts
+@@ -77,6 +77,8 @@ async function requestTradeResultList (body: TradeRequest, leagueId: string): Pr
+     adjustRateLimits(RATE_LIMIT_RULES.EXCHANGE, response.headers)
+ 
+     const _data = await response.json() as TradeResponse<SearchResult>
++    // EW: an answer with no listings is broken and never cached (S6 R44)
++    if (!_data?.error && !_data?.result) throw new SyntaxError('no result')
+     if (_data.error) {
+       throw new Error(_data.error.message)
+     } else {
+diff --git a/renderer/src/web/price-check/trade/pathofexile-trade.ts b/renderer/src/web/price-check/trade/pathofexile-trade.ts
+index 7d53652..8407fec 100644
+--- a/renderer/src/web/price-check/trade/pathofexile-trade.ts
++++ b/renderer/src/web/price-check/trade/pathofexile-trade.ts
+@@ -804,6 +804,8 @@ export async function requestTradeResultList (body: TradeRequest, leagueId: stri
+     adjustRateLimits(RATE_LIMIT_RULES.SEARCH, response.headers)
+ 
+     const _data = await response.json() as TradeResponse<SearchResult>
++    // EW: an answer with no listings is broken and never cached (S6 R44)
++    if (!_data?.error && !_data?.result) throw new SyntaxError('no result')
+     if (_data.error) {
+       throw new Error(_data.error.message)
+     } else {
+@@ -830,6 +832,8 @@ export async function requestResults (
+     adjustRateLimits(RATE_LIMIT_RULES.FETCH, response.headers)
+ 
+     const _data = await response.json() as TradeResponse<{ result: Array<FetchResult | null> }>
++    // EW: an answer with no listings is broken and never cached (S6 R44)
++    if (!_data?.error && !_data?.result) throw new SyntaxError('no result')
+     if (_data.error) {
+       throw new Error(_data.error.message)
+     } else {
+diff --git a/renderer/src/web/settings/SettingsWindow.vue b/renderer/src/web/settings/SettingsWindow.vue
+index a61ae29..a2d3995 100644
+--- a/renderer/src/web/settings/SettingsWindow.vue
++++ b/renderer/src/web/settings/SettingsWindow.vue
+@@ -1,23 +1,8 @@
+ <template>
+ <div>
+-  <div :class="$style.podium" v-if="podiumVisible">
+-    <div v-for="i in [2, 4, 5, 3, 1]">
+-      <div v-for="patron in patrons[i - 1]" :key="patron.from"
+-        :class="[$style.rating, $style[`rating-${patron.style}`]]"
+-        >{{ patron.from }}{{ (patron.months > 1) ? ` x${patron.months}` : null }}</div>
+-    </div>
+-  </div>
+-  <div :class="[$style.patronsHorizontal, { 'invisible': podiumVisible }]" :onMouseenter="showPodium">
+-    <div class="bg-gray-800 rounded p-1 justify-center text-center w-44 shrink-0 flex items-center">
+-      {{ t('settings.thank_you') }}
+-    </div>
+-    <div class="overflow-x-hidden whitespace-nowrap p-1 text-base">
+-      <span :class="$style.patronsLine">{{ patronsString[0] }}</span><br>
+-      <span :class="$style.patronsLine">{{ patronsString[1] }}</span>
+-    </div>
+-  </div>
+-  <div :class="$style.window" class="grow layout-column" :onMouseenter="hidePodium">
+-    <AppTitleBar @close="cancel" :title="t('settings.title')" />
++  <!-- EW: our own title, no donor strip; APT's licence, its About page and its support link stay (S6 R37). -->
++  <div :class="$style.window" class="grow layout-column">
++    <AppTitleBar @close="cancel" title="Exile Workbench settings" />
+     <div class="flex grow min-h-0">
+       <div class="pl-2 pt-2 bg-gray-900 flex flex-col gap-1" style="min-width: 10rem;">
+         <template v-for="item of menuItems">
+diff --git a/renderer/tsconfig.json b/renderer/tsconfig.json
+index 1b8ab87..99a7b6a 100644
+--- a/renderer/tsconfig.json
++++ b/renderer/tsconfig.json
+@@ -13,7 +13,9 @@
+     "sourceMap": true,
+     "paths": {
+       "@/*": ["./src/*"],
+-      "@ipc/*": ["../ipc/*"]
++      "@ipc/*": ["../ipc/*"],
++      "@ew/price-panel/*": ["../../../../packages/price-panel/src/*"],
++      "@ew/poe1-adapter/*": ["../../../../apps/overlay/src/poe1-adapter/*"]
+     },
+     "types": ["vite/client"],
+     "lib": ["esnext", "dom", "dom.iterable"]
+diff --git a/renderer/vite.config.mts b/renderer/vite.config.mts
+index 7dfdaae..445ed58 100644
+--- a/renderer/vite.config.mts
++++ b/renderer/vite.config.mts
+@@ -25,8 +25,13 @@ export default defineConfig({
+   resolve: {
+     alias: {
+       '@': path.resolve(__dirname, './src'),
+-      '@ipc': path.resolve(__dirname, './src/../../ipc')
+-    }
++      '@ipc': path.resolve(__dirname, './src/../../ipc'),
++      // EW: the price panel and the PoE1 mount, ours, outside this tree (.build/vendor/apt/renderer -> the repo).
++      '@ew/price-panel': path.resolve(__dirname, '../../../../packages/price-panel/src'),
++      '@ew/poe1-adapter': path.resolve(__dirname, '../../../../apps/overlay/src/poe1-adapter')
++    },
++    // EW: the panel's vue imports resolve to this tree's one copy.
++    dedupe: ['vue']
+   },
+   server: {
+     proxy: {

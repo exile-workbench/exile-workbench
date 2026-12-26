@@ -1,0 +1,17 @@
+Item Class: Body Armours
+Rarity: Unique
+Blood Raiment
+--------
+Armour: 251
+Evasion Rating: 251
+--------
+Requirements:
+Level: 47
+Str: 68
+Dex: 68
+--------
+Sockets: R-R-G-B-R-R
+--------
+Item Level: 68
+--------
+Unidentified

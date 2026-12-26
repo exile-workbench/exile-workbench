@@ -1,0 +1,20 @@
+Item Class: Body Armours
+Rarity: Rare
+Rune Wrap
+Soldier Cuirass
+--------
+Armour: 745 (augmented)
+--------
+Requires: Level 65, 121 Str
+--------
+Item Level: 72
+--------
+{ Prefix Modifier "Tortoise's" (Tier: 4) }
++36(30-41) to Armour
+23(21-26)% increased Armour
+{ Prefix Modifier "Vigorous" (Tier: 3) }
++187(175-189) to maximum Life
+{ Suffix Modifier "of the Storm" (Tier: 6) }
++17(16-20)% to Lightning Resistance
+{ Suffix Modifier "of Corundum Skin" (Tier: 2) }
++251(207-253) to Stun Threshold

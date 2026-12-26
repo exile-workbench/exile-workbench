@@ -1,0 +1,552 @@
+{
+  "oracle": "poe2/renderer/src: parseClipboard -> createPresets (the active preset) -> createTradeRequest over the suggester rung 0 (cloneStats + unimpose); pseudo rules on (#513); the live trade-data lookups stubbed to no-ops",
+  "item": "gloves-628c6026e93c.txt",
+  "opts": {
+    "league": "Standard",
+    "currency": null,
+    "listingType": "securable",
+    "collapseListings": "api",
+    "activateStockFilter": false,
+    "searchStatRange": 10,
+    "useEn": true,
+    "defaultAllSelected": false
+  },
+  "active": "filters.preset_pseudo",
+  "parsed": {
+    "rarity": "Rare",
+    "category": "Gloves",
+    "name": "Spiked Bracers",
+    "refName": "Spiked Bracers",
+    "itemLevel": 75,
+    "quality": null,
+    "isUnidentified": false,
+    "isCorrupted": false,
+    "isMirrored": false,
+    "isFractured": false,
+    "isSanctified": false,
+    "requires": {
+      "level": 59,
+      "str": 0,
+      "dex": 73,
+      "int": 0
+    },
+    "note": null,
+    "unknownModifiers": [],
+    "newMods": [
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Agile",
+          "tier": 7,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "# to Evasion Rating",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_53045048"
+                ],
+                "fractured": [
+                  "fractured.stat_53045048"
+                ],
+                "rune": [
+                  "rune.stat_53045048"
+                ],
+                "desecrated": [
+                  "desecrated.stat_53045048"
+                ]
+              }
+            },
+            "translation": {
+              "string": "# to Evasion Rating"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 14,
+              "min": 11,
+              "max": 18
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Burnished",
+          "tier": 8,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "Adds # to # Physical Damage to Attacks",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_3032590688"
+                ],
+                "implicit": [
+                  "implicit.stat_3032590688"
+                ],
+                "fractured": [
+                  "fractured.stat_3032590688"
+                ],
+                "rune": [
+                  "rune.stat_3032590688"
+                ],
+                "desecrated": [
+                  "desecrated.stat_3032590688"
+                ]
+              }
+            },
+            "translation": {
+              "string": "Adds # to # Physical Damage to Attacks"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 3.5,
+              "min": 3,
+              "max": 4.5
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Arcing",
+          "tier": 4,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "Adds # to # Lightning damage to Attacks",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_1754445556"
+                ],
+                "implicit": [
+                  "implicit.stat_1754445556"
+                ],
+                "fractured": [
+                  "fractured.stat_1754445556"
+                ],
+                "desecrated": [
+                  "desecrated.stat_1754445556"
+                ]
+              }
+            },
+            "translation": {
+              "string": "Adds # to # Lightning damage to Attacks"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 17,
+              "min": 17,
+              "max": 21
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Archaeology",
+          "tier": 1,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% increased Rarity of Items found",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_3917489142"
+                ],
+                "implicit": [
+                  "implicit.stat_3917489142"
+                ],
+                "fractured": [
+                  "fractured.stat_3917489142"
+                ],
+                "enchant": [
+                  "enchant.stat_3917489142"
+                ],
+                "rune": [
+                  "rune.stat_3917489142"
+                ],
+                "desecrated": [
+                  "desecrated.stat_3917489142"
+                ],
+                "crafted": [
+                  "crafted.stat_3917489142"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% increased Rarity of Items found"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 18,
+              "min": 15,
+              "max": 18
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Remora",
+          "tier": 3,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "Leech #% of Physical Attack Damage as Life",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_2557965901"
+                ],
+                "fractured": [
+                  "fractured.stat_2557965901"
+                ],
+                "enchant": [
+                  "enchant.stat_2557965901"
+                ],
+                "desecrated": [
+                  "desecrated.stat_2557965901"
+                ]
+              }
+            },
+            "translation": {
+              "string": "Leech #% of Physical Attack Damage as Life"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": true,
+              "value": 7.56,
+              "min": 7,
+              "max": 7.9
+            }
+          }
+        ]
+      }
+    ],
+    "statsByType": [
+      {
+        "ref": "# to Evasion Rating",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 14,
+            "min": 11,
+            "max": 18
+          }
+        ]
+      },
+      {
+        "ref": "Adds # to # Physical Damage to Attacks",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 3.5,
+            "min": 3,
+            "max": 4.5
+          }
+        ]
+      },
+      {
+        "ref": "Adds # to # Lightning damage to Attacks",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 17,
+            "min": 17,
+            "max": 21
+          }
+        ]
+      },
+      {
+        "ref": "#% increased Rarity of Items found",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 18,
+            "min": 15,
+            "max": 18
+          }
+        ]
+      },
+      {
+        "ref": "Leech #% of Physical Attack Damage as Life",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 7.56,
+            "min": 7,
+            "max": 7.9
+          }
+        ]
+      }
+    ]
+  },
+  "filters": {
+    "searchExact": {
+      "baseType": "Spiked Bracers",
+      "baseTypeTrade": "Spiked Bracers"
+    },
+    "trade": {
+      "offline": false,
+      "onlineInLeague": false,
+      "listingType": "securable",
+      "listed": null,
+      "league": "Standard",
+      "collapseListings": "api"
+    },
+    "searchRelaxed": {
+      "category": "Gloves",
+      "disabled": false
+    },
+    "augmentSockets": {
+      "value": 1,
+      "disabled": true
+    },
+    "itemEditorSelection": {
+      "disabled": true,
+      "editing": false,
+      "value": "None"
+    },
+    "requires": {
+      "level": {
+        "value": 59,
+        "disabled": true
+      }
+    },
+    "corrupted": {
+      "value": false,
+      "twice": false,
+      "exact": false
+    },
+    "rarity": {
+      "value": "nonunique",
+      "disabled": false
+    },
+    "itemLevel": {
+      "value": 75,
+      "disabled": true
+    },
+    "tempAugmentStorage": []
+  },
+  "stats": [
+    {
+      "tradeId": [
+        "item.evasion_rating"
+      ],
+      "statRef": "Evasion Rating: #",
+      "text": "Evasion Rating: #",
+      "tag": "property",
+      "disabled": false,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Agile",
+          "tier": 7,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 178,
+        "min": 175,
+        "default": {
+          "min": 175,
+          "max": 184
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.4285714285714276
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_3032590688"
+      ],
+      "statRef": "Adds # to # Physical Damage to Attacks",
+      "text": "Adds # to # Physical Damage to Attacks",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Burnished",
+          "tier": 8,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 3,
+        "min": 3,
+        "default": {
+          "min": 3,
+          "max": 4
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.3333333333333333
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_1754445556"
+      ],
+      "statRef": "Adds # to # Lightning damage to Attacks",
+      "text": "Adds # to # Lightning damage to Attacks",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Arcing",
+          "tier": 4,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 17,
+        "min": 17,
+        "default": {
+          "min": 17,
+          "max": 19
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_3917489142"
+      ],
+      "statRef": "#% increased Rarity of Items found",
+      "text": "#% increased Rarity of Items found",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Archaeology",
+          "tier": 1,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 18,
+        "min": 16,
+        "default": {
+          "min": 16,
+          "max": 18
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 1
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_2557965901"
+      ],
+      "statRef": "Leech #% of Physical Attack Damage as Life",
+      "text": "Leech #% of Physical Attack Damage as Life",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Remora",
+          "tier": 3,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 7.5,
+        "min": 7,
+        "default": {
+          "min": 7,
+          "max": 7.9
+        },
+        "dp": true,
+        "isNegated": false,
+        "goodness": 0.6222222222222216
+      }
+    },
+    {
+      "tradeId": [
+        "item.has_empty_modifier"
+      ],
+      "statRef": "# Empty Modifier",
+      "text": "# Empty Modifier",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": "filters.hide_empty_mod",
+      "option": {
+        "value": 2
+      },
+      "oils": null,
+      "sources": [],
+      "roll": {
+        "value": 1,
+        "min": 1,
+        "default": {
+          "min": 1,
+          "max": 1
+        },
+        "dp": false,
+        "isNegated": false
+      }
+    }
+  ],
+  "rung0": {
+    "stats": [
+      "item.evasion_rating",
+      "explicit.stat_3032590688",
+      "explicit.stat_1754445556",
+      "explicit.stat_3917489142",
+      "explicit.stat_2557965901"
+    ],
+    "body": "{\"query\":{\"status\":{\"option\":\"securable\"},\"stats\":[{\"type\":\"and\",\"filters\":[{\"id\":\"explicit.stat_3032590688\",\"value\":{\"min\":3},\"disabled\":false},{\"id\":\"explicit.stat_1754445556\",\"value\":{\"min\":17},\"disabled\":false},{\"id\":\"explicit.stat_3917489142\",\"value\":{\"min\":16},\"disabled\":false},{\"id\":\"explicit.stat_2557965901\",\"value\":{\"min\":7},\"disabled\":false}]}],\"filters\":{\"trade_filters\":{\"filters\":{\"collapse\":{\"option\":\"true\"}}},\"type_filters\":{\"filters\":{\"category\":{\"option\":\"armour.gloves\"},\"rarity\":{\"option\":\"nonunique\"}}},\"misc_filters\":{\"filters\":{\"identified\":{\"option\":\"true\"},\"corrupted\":{\"option\":\"false\"},\"mirrored\":{\"option\":\"false\"},\"sanctified\":{\"option\":\"false\"}}},\"equipment_filters\":{\"filters\":{\"ev\":{\"min\":175}}}}},\"sort\":{\"price\":\"asc\"}}",
+    "bodyError": null
+  }
+}

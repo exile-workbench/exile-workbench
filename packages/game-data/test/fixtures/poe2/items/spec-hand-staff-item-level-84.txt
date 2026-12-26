@@ -1,0 +1,13 @@
+Item Class: Staves
+Rarity: Rare
+Grim Song
+Voltaic Staff
+--------
+Requires: Level 75, 168 Int
+--------
+Item Level: 84
+--------
+Grants Skill: Level 19 Lightning Bolt
+--------
+{ Suffix Modifier "of the Sage" (Tier: 3) — Attribute }
++27(25-27) to Intelligence

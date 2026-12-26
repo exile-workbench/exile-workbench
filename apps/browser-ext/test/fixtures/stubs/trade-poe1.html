@@ -1,0 +1,24 @@
+<!doctype html>
+<!-- provenance: hand-written stub of the PoE1 trade page for the e2e harness (S32 R18), 09.12.2026; no GGG markup, asset or script. On load it sends the search and then the fetch the real page sends, and writes both statuses into its title. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>loading</title>
+  </head>
+  <body>
+    <p>PoE1 trade stub</p>
+    <script>
+      (async () => {
+        const search = await fetch('/api/trade/search/Standard', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ query: { status: { option: 'online' } }, sort: { price: 'asc' } }),
+        });
+        const fetched = await fetch('/api/trade/fetch/stub1,stub2?query=stubquery');
+        document.title = 'done ' + search.status + ' ' + fetched.status;
+      })().catch((error) => {
+        document.title = 'failed ' + String(error);
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,5 @@
+Item Class: Stackable Currency
+Rarity: Currency
+Ancient Concentrated Liquid Fear
+--------
+Stack Size: 1/10

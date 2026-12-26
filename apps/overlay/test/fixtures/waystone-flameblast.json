@@ -1,0 +1,90 @@
+{
+  "status": "ok",
+  "build": {
+    "name": "Infernalist, Flameblast",
+    "level": 97,
+    "importedAt": "2027-01-15T08:00:00.000Z",
+    "penaltyEstimate": -60
+  },
+  "modifiers": [
+    {
+      "kind": "not-measured",
+      "line": "Monster Effectiveness: +26% (augmented)"
+    },
+    {
+      "kind": "not-measured",
+      "line": "Players in Area are 20% Delirious (enchant)"
+    },
+    {
+      "kind": "measured",
+      "line": "24(20-26)% increased Monster Damage",
+      "hitsLostPct": 19.8,
+      "damageLostPct": 0,
+      "recoveryLostPct": 0
+    },
+    {
+      "kind": "measured",
+      "line": "Monsters deal 24(20-26)% of Damage as Extra Cold",
+      "hitsLostPct": 13.5,
+      "damageLostPct": 0,
+      "recoveryLostPct": 0
+    },
+    {
+      "kind": "measured",
+      "line": "Area has patches of Shocked Ground — Unscalable Value",
+      "hitsLostPct": 16.7,
+      "damageLostPct": 0,
+      "recoveryLostPct": 0
+    },
+    {
+      "kind": "loot",
+      "line": "20(18-20)% increased Pack Size"
+    },
+    {
+      "kind": "measured",
+      "line": "-10(-12--9)% maximum Player Resistances",
+      "hitsLostPct": 9.6,
+      "damageLostPct": 0,
+      "recoveryLostPct": 0
+    },
+    {
+      "kind": "measured",
+      "line": "+40% Monster Elemental Resistances",
+      "hitsLostPct": 0,
+      "damageLostPct": 20.1,
+      "recoveryLostPct": 0
+    },
+    {
+      "kind": "not-measured",
+      "line": "Monsters fire 2 additional Projectiles"
+    },
+    {
+      "kind": "measured",
+      "line": "Monsters have 293(260-300)% increased Critical Hit Chance",
+      "hitsLostPct": 4,
+      "damageLostPct": 0,
+      "recoveryLostPct": 0
+    },
+    {
+      "kind": "measured",
+      "line": "+26(26-30)% to Monster Critical Damage Bonus",
+      "hitsLostPct": 0.9,
+      "damageLostPct": 0,
+      "recoveryLostPct": 0
+    },
+    {
+      "kind": "measured",
+      "line": "Players are periodically Cursed with Elemental Weakness — Unscalable Value",
+      "hitsLostPct": 27.3,
+      "damageLostPct": 0,
+      "recoveryLostPct": 0,
+      "atLeast": true
+    }
+  ],
+  "whole": {
+    "hitsLostPct": 62.6,
+    "damageLostPct": 20.1,
+    "unmeasured": 3,
+    "atLeast": true
+  }
+}

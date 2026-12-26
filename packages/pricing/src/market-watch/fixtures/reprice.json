@@ -1,0 +1,705 @@
+{
+  "topic": "reprice",
+  "source": "ipc/reprice.ts",
+  "generator": "scripts/gen-contract-fixtures.mjs",
+  "trashMaxChaos": 2,
+  "anchorThinMaxAsks": 2,
+  "unsoldMinHours": 48,
+  "cases": [
+    {
+      "name": "a population swap silences everything else, even a perfectly good band",
+      "input": {
+        "askChaos": 50,
+        "band": {
+          "low": 10,
+          "high": 20
+        },
+        "status": "ok",
+        "populationSwap": {
+          "droppedText": "+31 to maximum Life",
+          "ratio": 61.5
+        }
+      },
+      "expected": {
+        "action": "silent",
+        "reason": "the estimate ignored \"+31 to maximum Life\", which grew the market ×62 — it prices a plainer item"
+      }
+    },
+    {
+      "name": "the swap ratio is ROUNDED in the reason",
+      "input": {
+        "askChaos": 50,
+        "band": {
+          "low": 10,
+          "high": 20
+        },
+        "status": "ok",
+        "populationSwap": {
+          "droppedText": "x",
+          "ratio": 61.5
+        }
+      },
+      "expected": {
+        "action": "silent",
+        "reason": "the estimate ignored \"x\", which grew the market ×62 — it prices a plainer item"
+      }
+    },
+    {
+      "name": "a ratio at a banker's-rounding midpoint rounds AWAY from zero, like JS",
+      "input": {
+        "askChaos": 50,
+        "band": {
+          "low": 10,
+          "high": 20
+        },
+        "status": "ok",
+        "populationSwap": {
+          "droppedText": "x",
+          "ratio": 62.5
+        }
+      },
+      "expected": {
+        "action": "silent",
+        "reason": "the estimate ignored \"x\", which grew the market ×63 — it prices a plainer item"
+      }
+    },
+    {
+      "name": "insufficient data is silent",
+      "input": {
+        "askChaos": 50,
+        "band": null,
+        "status": "insufficient_data",
+        "populationSwap": null
+      },
+      "expected": {
+        "action": "silent",
+        "reason": "too few comparables for a band"
+      }
+    },
+    {
+      "name": "a stale band — insufficient_data WITH a band — is silent: no fresh asks",
+      "input": {
+        "askChaos": 5,
+        "band": {
+          "low": 10,
+          "high": 20
+        },
+        "status": "insufficient_data",
+        "populationSwap": null
+      },
+      "expected": {
+        "action": "silent",
+        "reason": "no fresh asks — the band describes stale listings, not a price"
+      }
+    },
+    {
+      "name": "a missing band is silent even when the status says ok",
+      "input": {
+        "askChaos": 50,
+        "band": null,
+        "status": "ok",
+        "populationSwap": null
+      },
+      "expected": {
+        "action": "silent",
+        "reason": "too few comparables for a band"
+      }
+    },
+    {
+      "name": "a trash band is silent",
+      "input": {
+        "askChaos": 50,
+        "band": {
+          "low": 1,
+          "high": 5
+        },
+        "status": "ok",
+        "populationSwap": null
+      },
+      "expected": {
+        "action": "silent",
+        "reason": "the market clears this at a chaos — not worth relisting"
+      }
+    },
+    {
+      "name": "a band low EXACTLY at the trash ceiling is still trash",
+      "input": {
+        "askChaos": 50,
+        "band": {
+          "low": 2,
+          "high": 5
+        },
+        "status": "ok",
+        "populationSwap": null
+      },
+      "expected": {
+        "action": "silent",
+        "reason": "the market clears this at a chaos — not worth relisting"
+      }
+    },
+    {
+      "name": "a band low just above the trash ceiling is not",
+      "input": {
+        "askChaos": 50,
+        "band": {
+          "low": 2.01,
+          "high": 5
+        },
+        "status": "ok",
+        "populationSwap": null
+      },
+      "expected": {
+        "action": "overpriced",
+        "target": 2.01
+      }
+    },
+    {
+      "name": "an unreadable ask is silent",
+      "input": {
+        "askChaos": null,
+        "band": {
+          "low": 10,
+          "high": 20
+        },
+        "status": "ok",
+        "populationSwap": null
+      },
+      "expected": {
+        "action": "silent",
+        "reason": "no readable ask on this listing"
+      }
+    },
+    {
+      "name": "a non-finite ask is silent",
+      "input": {
+        "askChaos": "Infinity",
+        "band": {
+          "low": 10,
+          "high": 20
+        },
+        "status": "ok",
+        "populationSwap": null
+      },
+      "expected": {
+        "action": "silent",
+        "reason": "no readable ask on this listing"
+      }
+    },
+    {
+      "name": "above the band high is overpriced, and the target is the LOW anchor",
+      "input": {
+        "askChaos": 30,
+        "band": {
+          "low": 10,
+          "high": 20
+        },
+        "status": "ok",
+        "populationSwap": null
+      },
+      "expected": {
+        "action": "overpriced",
+        "target": 10
+      }
+    },
+    {
+      "name": "below the band low is underpriced, and the target is the low anchor too",
+      "input": {
+        "askChaos": 5,
+        "band": {
+          "low": 10,
+          "high": 20
+        },
+        "status": "ok",
+        "populationSwap": null
+      },
+      "expected": {
+        "action": "underpriced",
+        "target": 10
+      }
+    },
+    {
+      "name": "inside the band is ok",
+      "input": {
+        "askChaos": 15,
+        "band": {
+          "low": 10,
+          "high": 20
+        },
+        "status": "ok",
+        "populationSwap": null
+      },
+      "expected": {
+        "action": "ok"
+      }
+    },
+    {
+      "name": "an ask EXACTLY at the band low is ok, not underpriced",
+      "input": {
+        "askChaos": 10,
+        "band": {
+          "low": 10,
+          "high": 20
+        },
+        "status": "ok",
+        "populationSwap": null
+      },
+      "expected": {
+        "action": "ok"
+      }
+    },
+    {
+      "name": "an ask EXACTLY at the band high is ok, not overpriced",
+      "input": {
+        "askChaos": 20,
+        "band": {
+          "low": 10,
+          "high": 20
+        },
+        "status": "ok",
+        "populationSwap": null
+      },
+      "expected": {
+        "action": "ok"
+      }
+    },
+    {
+      "name": "an OLD row that priced THROUGH the swap is silent",
+      "input": {
+        "askChaos": 30,
+        "band": {
+          "low": 10,
+          "high": 20
+        },
+        "status": "ok",
+        "populationSwap": {
+          "droppedText": "+31 to maximum Life",
+          "ratio": 61.5
+        },
+        "droppedMods": [
+          "#% increased Evasion Rating",
+          "+31 to maximum Life"
+        ]
+      },
+      "expected": {
+        "action": "silent",
+        "reason": "the estimate ignored \"+31 to maximum Life\", which grew the market ×62 — it prices a plainer item"
+      }
+    },
+    {
+      "name": "a NEW row whose swap rung was REFUSED is priced normally",
+      "input": {
+        "askChaos": 30,
+        "band": {
+          "low": 10,
+          "high": 20
+        },
+        "status": "ok",
+        "populationSwap": {
+          "droppedText": "+31 to maximum Life",
+          "ratio": 61.5
+        },
+        "droppedMods": [
+          "#% increased Evasion Rating"
+        ]
+      },
+      "expected": {
+        "action": "overpriced",
+        "target": 10
+      }
+    },
+    {
+      "name": "an anchor on ONE stranger ask is thin, not a raise",
+      "input": {
+        "askChaos": 200,
+        "band": {
+          "low": 1665,
+          "high": 2000
+        },
+        "status": "ok",
+        "populationSwap": null,
+        "strictAnchor": {
+          "applied": true,
+          "asks": [
+            1665
+          ]
+        }
+      },
+      "expected": {
+        "action": "thin",
+        "reason": "the band stands on 1 stranger ask (1665c) — too few to price against"
+      }
+    },
+    {
+      "name": "an anchor on two stranger asks names both",
+      "input": {
+        "askChaos": 100,
+        "band": {
+          "low": 424,
+          "high": 500
+        },
+        "status": "ok",
+        "populationSwap": null,
+        "strictAnchor": {
+          "applied": true,
+          "asks": [
+            424,
+            424
+          ]
+        }
+      },
+      "expected": {
+        "action": "thin",
+        "reason": "the band stands on 2 stranger asks (424c, 424c) — too few to price against"
+      }
+    },
+    {
+      "name": "an anchor on three stranger asks keeps the ordinary verdict",
+      "input": {
+        "askChaos": 200,
+        "band": {
+          "low": 1272,
+          "high": 2000
+        },
+        "status": "ok",
+        "populationSwap": null,
+        "strictAnchor": {
+          "applied": true,
+          "asks": [
+            1272,
+            4240,
+            6360
+          ]
+        }
+      },
+      "expected": {
+        "action": "underpriced",
+        "target": 1272
+      }
+    },
+    {
+      "name": "an anchor the ladder did NOT apply changes nothing",
+      "input": {
+        "askChaos": 200,
+        "band": {
+          "low": 1665,
+          "high": 2000
+        },
+        "status": "ok",
+        "populationSwap": null,
+        "strictAnchor": {
+          "applied": false,
+          "asks": [
+            1665
+          ]
+        }
+      },
+      "expected": {
+        "action": "underpriced",
+        "target": 1665
+      }
+    },
+    {
+      "name": "a thin anchor is thin inside the band too, not ok",
+      "input": {
+        "askChaos": 1800,
+        "band": {
+          "low": 1665,
+          "high": 2000
+        },
+        "status": "ok",
+        "populationSwap": null,
+        "strictAnchor": {
+          "applied": true,
+          "asks": [
+            1665
+          ]
+        }
+      },
+      "expected": {
+        "action": "thin",
+        "reason": "the band stands on 1 stranger ask (1665c) — too few to price against"
+      }
+    },
+    {
+      "name": "a check the thin anchor demoted (insufficient_data WITH its band) is still thin",
+      "input": {
+        "askChaos": 200,
+        "band": {
+          "low": 1665,
+          "high": 2000
+        },
+        "status": "insufficient_data",
+        "populationSwap": null,
+        "strictAnchor": {
+          "applied": true,
+          "asks": [
+            1665
+          ]
+        }
+      },
+      "expected": {
+        "action": "thin",
+        "reason": "the band stands on 1 stranger ask (1665c) — too few to price against"
+      }
+    },
+    {
+      "name": "a check both stale and thin-anchored is thin, not the stale silence",
+      "input": {
+        "askChaos": 100,
+        "band": {
+          "low": 424,
+          "high": 500
+        },
+        "status": "insufficient_data",
+        "populationSwap": null,
+        "strictAnchor": {
+          "applied": true,
+          "asks": [
+            424,
+            424
+          ]
+        },
+        "unsoldHours": 500
+      },
+      "expected": {
+        "action": "thin",
+        "reason": "the band stands on 2 stranger asks (424c, 424c) — too few to price against"
+      }
+    },
+    {
+      "name": "a 3-ask anchor beside insufficient_data WITH a band is the stale silence",
+      "input": {
+        "askChaos": 200,
+        "band": {
+          "low": 1272,
+          "high": 2000
+        },
+        "status": "insufficient_data",
+        "populationSwap": null,
+        "strictAnchor": {
+          "applied": true,
+          "asks": [
+            1272,
+            4240,
+            6360
+          ]
+        }
+      },
+      "expected": {
+        "action": "silent",
+        "reason": "no fresh asks — the band describes stale listings, not a price"
+      }
+    },
+    {
+      "name": "a swap still outranks a thin anchor",
+      "input": {
+        "askChaos": 200,
+        "band": {
+          "low": 1665,
+          "high": 2000
+        },
+        "status": "ok",
+        "populationSwap": {
+          "droppedText": "+31 to maximum Life",
+          "ratio": 61.5
+        },
+        "strictAnchor": {
+          "applied": true,
+          "asks": [
+            1665
+          ]
+        }
+      },
+      "expected": {
+        "action": "silent",
+        "reason": "the estimate ignored \"+31 to maximum Life\", which grew the market ×62 — it prices a plainer item"
+      }
+    },
+    {
+      "name": "a fractional ask rounds AWAY from zero in the reason, like JS",
+      "input": {
+        "askChaos": 200,
+        "band": {
+          "low": 1664.5,
+          "high": 2000
+        },
+        "status": "ok",
+        "populationSwap": null,
+        "strictAnchor": {
+          "applied": true,
+          "asks": [
+            1664.5
+          ]
+        }
+      },
+      "expected": {
+        "action": "thin",
+        "reason": "the band stands on 1 stranger ask (1665c) — too few to price against"
+      }
+    },
+    {
+      "name": "an hour short of the unsold threshold is still an ordinary raise",
+      "input": {
+        "askChaos": 50,
+        "band": {
+          "low": 100,
+          "high": 200
+        },
+        "status": "ok",
+        "populationSwap": null,
+        "unsoldHours": 47.9
+      },
+      "expected": {
+        "action": "underpriced",
+        "target": 100
+      }
+    },
+    {
+      "name": "at the unsold threshold the raise becomes information, and 0h is written",
+      "input": {
+        "askChaos": 50,
+        "band": {
+          "low": 100,
+          "high": 200
+        },
+        "status": "ok",
+        "populationSwap": null,
+        "unsoldHours": 48
+      },
+      "expected": {
+        "action": "unsold",
+        "reason": "unsold for 2d 0h at or under the band's low (100c) — the market did not take it there; no raise advised"
+      }
+    },
+    {
+      "name": "an EXPLICIT null unsoldHours keeps the old underpriced verdict",
+      "input": {
+        "askChaos": 50,
+        "band": {
+          "low": 100,
+          "high": 200
+        },
+        "status": "ok",
+        "populationSwap": null,
+        "unsoldHours": null
+      },
+      "expected": {
+        "action": "underpriced",
+        "target": 100
+      }
+    },
+    {
+      "name": "the unsold reason states how long, and under what",
+      "input": {
+        "askChaos": 40,
+        "band": {
+          "low": 81.6,
+          "high": 120
+        },
+        "status": "ok",
+        "populationSwap": null,
+        "unsoldHours": 140.7
+      },
+      "expected": {
+        "action": "unsold",
+        "reason": "unsold for 5d 20h at or under the band's low (82c) — the market did not take it there; no raise advised"
+      }
+    },
+    {
+      "name": "a day and an odd hour under the band",
+      "input": {
+        "askChaos": 50,
+        "band": {
+          "low": 100,
+          "high": 200
+        },
+        "status": "ok",
+        "populationSwap": null,
+        "unsoldHours": 49
+      },
+      "expected": {
+        "action": "unsold",
+        "reason": "unsold for 2d 1h at or under the band's low (100c) — the market did not take it there; no raise advised"
+      }
+    },
+    {
+      "name": "an overpriced ask stays overpriced however long it sat",
+      "input": {
+        "askChaos": 500,
+        "band": {
+          "low": 100,
+          "high": 200
+        },
+        "status": "ok",
+        "populationSwap": null,
+        "unsoldHours": 500
+      },
+      "expected": {
+        "action": "overpriced",
+        "target": 100
+      }
+    },
+    {
+      "name": "an ask inside the band stays ok however long it sat",
+      "input": {
+        "askChaos": 150,
+        "band": {
+          "low": 100,
+          "high": 200
+        },
+        "status": "ok",
+        "populationSwap": null,
+        "unsoldHours": 500
+      },
+      "expected": {
+        "action": "ok"
+      }
+    },
+    {
+      "name": "a thin anchor outranks the unsold rule",
+      "input": {
+        "askChaos": 200,
+        "band": {
+          "low": 1665,
+          "high": 2000
+        },
+        "status": "ok",
+        "populationSwap": null,
+        "strictAnchor": {
+          "applied": true,
+          "asks": [
+            1665
+          ]
+        },
+        "unsoldHours": 500
+      },
+      "expected": {
+        "action": "thin",
+        "reason": "the band stands on 1 stranger ask (1665c) — too few to price against"
+      }
+    },
+    {
+      "name": "a swap outranks the unsold rule",
+      "input": {
+        "askChaos": 5,
+        "band": {
+          "low": 100,
+          "high": 200
+        },
+        "status": "ok",
+        "populationSwap": {
+          "droppedText": "+31 to maximum Life",
+          "ratio": 61.5
+        },
+        "droppedMods": [
+          "+31 to maximum Life"
+        ],
+        "unsoldHours": 500
+      },
+      "expected": {
+        "action": "silent",
+        "reason": "the estimate ignored \"+31 to maximum Life\", which grew the market ×62 — it prices a plainer item"
+      }
+    }
+  ]
+}

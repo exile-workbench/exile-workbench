@@ -1,0 +1,524 @@
+{
+  "oracle": "poe2/renderer/src: parseClipboard -> createPresets (the active preset) -> createTradeRequest over the suggester rung 0 (cloneStats + unimpose); pseudo rules on (#513); the live trade-data lookups stubbed to no-ops",
+  "item": "gloves-6991c9e9f235.txt",
+  "opts": {
+    "league": "Standard",
+    "currency": null,
+    "listingType": "securable",
+    "collapseListings": "api",
+    "activateStockFilter": false,
+    "searchStatRange": 10,
+    "useEn": true,
+    "defaultAllSelected": false
+  },
+  "active": "filters.preset_pseudo",
+  "parsed": {
+    "rarity": "Rare",
+    "category": "Gloves",
+    "name": "Bound Cuffs",
+    "refName": "Bound Cuffs",
+    "itemLevel": 76,
+    "quality": null,
+    "isUnidentified": false,
+    "isCorrupted": false,
+    "isMirrored": false,
+    "isFractured": false,
+    "isSanctified": false,
+    "requires": {
+      "level": 65,
+      "str": 44,
+      "dex": 0,
+      "int": 44
+    },
+    "note": null,
+    "unknownModifiers": [],
+    "newMods": [
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Virile",
+          "tier": 2,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "# to maximum Life",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_3299347043"
+                ],
+                "implicit": [
+                  "implicit.stat_3299347043"
+                ],
+                "fractured": [
+                  "fractured.stat_3299347043"
+                ],
+                "enchant": [
+                  "enchant.stat_3299347043"
+                ],
+                "rune": [
+                  "rune.stat_3299347043"
+                ],
+                "desecrated": [
+                  "desecrated.stat_3299347043"
+                ],
+                "crafted": [
+                  "crafted.stat_3299347043"
+                ]
+              }
+            },
+            "translation": {
+              "string": "# to maximum Life"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 118,
+              "min": 100,
+              "max": 119
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Gentian",
+          "tier": 2,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "# to maximum Mana",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_1050105434"
+                ],
+                "implicit": [
+                  "implicit.stat_1050105434"
+                ],
+                "fractured": [
+                  "fractured.stat_1050105434"
+                ],
+                "enchant": [
+                  "enchant.stat_1050105434"
+                ],
+                "rune": [
+                  "rune.stat_1050105434"
+                ],
+                "desecrated": [
+                  "desecrated.stat_1050105434"
+                ],
+                "crafted": [
+                  "crafted.stat_1050105434"
+                ]
+              }
+            },
+            "translation": {
+              "string": "# to maximum Mana"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 92,
+              "min": 90,
+              "max": 104
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Remora",
+          "tier": 3,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "Leech #% of Physical Attack Damage as Life",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_2557965901"
+                ],
+                "fractured": [
+                  "fractured.stat_2557965901"
+                ],
+                "enchant": [
+                  "enchant.stat_2557965901"
+                ],
+                "desecrated": [
+                  "desecrated.stat_2557965901"
+                ]
+              }
+            },
+            "translation": {
+              "string": "Leech #% of Physical Attack Damage as Life"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": true,
+              "value": 7.31,
+              "min": 7,
+              "max": 7.9
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Conquest",
+          "tier": 5,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "Gain # Life per enemy killed",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_3695891184"
+                ],
+                "implicit": [
+                  "implicit.stat_3695891184"
+                ],
+                "fractured": [
+                  "fractured.stat_3695891184"
+                ],
+                "enchant": [
+                  "enchant.stat_3695891184"
+                ],
+                "rune": [
+                  "rune.stat_3695891184"
+                ],
+                "desecrated": [
+                  "desecrated.stat_3695891184"
+                ]
+              }
+            },
+            "translation": {
+              "string": "Gain # Life per enemy killed"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 24,
+              "min": 19,
+              "max": 28
+            }
+          }
+        ]
+      }
+    ],
+    "statsByType": [
+      {
+        "ref": "# to maximum Life",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 118,
+            "min": 100,
+            "max": 119
+          }
+        ]
+      },
+      {
+        "ref": "# to maximum Mana",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 92,
+            "min": 90,
+            "max": 104
+          }
+        ]
+      },
+      {
+        "ref": "Leech #% of Physical Attack Damage as Life",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 7.31,
+            "min": 7,
+            "max": 7.9
+          }
+        ]
+      },
+      {
+        "ref": "Gain # Life per enemy killed",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 24,
+            "min": 19,
+            "max": 28
+          }
+        ]
+      }
+    ]
+  },
+  "filters": {
+    "searchExact": {
+      "baseType": "Bound Cuffs",
+      "baseTypeTrade": "Bound Cuffs"
+    },
+    "trade": {
+      "offline": false,
+      "onlineInLeague": false,
+      "listingType": "securable",
+      "listed": null,
+      "league": "Standard",
+      "collapseListings": "api"
+    },
+    "searchRelaxed": {
+      "category": "Gloves",
+      "disabled": false
+    },
+    "augmentSockets": {
+      "value": 1,
+      "disabled": true
+    },
+    "itemEditorSelection": {
+      "disabled": true,
+      "editing": false,
+      "value": "None"
+    },
+    "corrupted": {
+      "value": false,
+      "twice": false,
+      "exact": false
+    },
+    "rarity": {
+      "value": "nonunique",
+      "disabled": false
+    },
+    "itemLevel": {
+      "value": 76,
+      "disabled": true
+    },
+    "tempAugmentStorage": []
+  },
+  "stats": [
+    {
+      "tradeId": [
+        "item.armour"
+      ],
+      "statRef": "Armour: #",
+      "text": "Armour: #",
+      "tag": "property",
+      "disabled": false,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [],
+      "roll": {
+        "value": 106,
+        "min": 106,
+        "default": {
+          "min": 106,
+          "max": 107
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 1
+      }
+    },
+    {
+      "tradeId": [
+        "item.energy_shield"
+      ],
+      "statRef": "Energy Shield: #",
+      "text": "Energy Shield: #",
+      "tag": "property",
+      "disabled": false,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [],
+      "roll": {
+        "value": 30,
+        "min": 29,
+        "default": {
+          "min": 29,
+          "max": 30
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 1
+      }
+    },
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_life"
+      ],
+      "statRef": "+# total maximum Life",
+      "text": "+# total maximum Life ",
+      "tag": "pseudo",
+      "disabled": false,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Virile",
+          "tier": 2,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 118,
+        "min": 106,
+        "default": {
+          "min": 106,
+          "max": 119
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.9473684210526315
+      }
+    },
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_mana"
+      ],
+      "statRef": "+# total maximum Mana",
+      "text": "+# total maximum Mana ",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Gentian",
+          "tier": 2,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 92,
+        "min": 90,
+        "default": {
+          "min": 90,
+          "max": 102
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.14285714285714285
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_2557965901"
+      ],
+      "statRef": "Leech #% of Physical Attack Damage as Life",
+      "text": "Leech #% of Physical Attack Damage as Life",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Remora",
+          "tier": 3,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 7.3,
+        "min": 7,
+        "default": {
+          "min": 7,
+          "max": 7.9
+        },
+        "dp": true,
+        "isNegated": false,
+        "goodness": 0.3444444444444439
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_3695891184"
+      ],
+      "statRef": "Gain # Life per enemy killed",
+      "text": "Gain # Life per enemy killed",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Conquest",
+          "tier": 5,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 24,
+        "min": 21,
+        "default": {
+          "min": 21,
+          "max": 27
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.5555555555555556
+      }
+    },
+    {
+      "tradeId": [
+        "item.has_empty_modifier"
+      ],
+      "statRef": "# Empty Modifier",
+      "text": "# Empty Modifier",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": "filters.hide_empty_mod",
+      "option": {
+        "value": 0
+      },
+      "oils": null,
+      "sources": [],
+      "roll": {
+        "value": 2,
+        "min": 2,
+        "default": {
+          "min": 2,
+          "max": 2
+        },
+        "dp": false,
+        "isNegated": false
+      }
+    }
+  ],
+  "rung0": {
+    "stats": [
+      "item.armour",
+      "item.energy_shield",
+      "pseudo.pseudo_total_life",
+      "pseudo.pseudo_total_mana",
+      "explicit.stat_2557965901",
+      "explicit.stat_3695891184"
+    ],
+    "body": "{\"query\":{\"status\":{\"option\":\"securable\"},\"stats\":[{\"type\":\"and\",\"filters\":[{\"id\":\"pseudo.pseudo_total_life\",\"value\":{\"min\":106},\"disabled\":false},{\"id\":\"pseudo.pseudo_total_mana\",\"value\":{\"min\":90},\"disabled\":false},{\"id\":\"explicit.stat_2557965901\",\"value\":{\"min\":7},\"disabled\":false},{\"id\":\"explicit.stat_3695891184\",\"value\":{\"min\":21},\"disabled\":false}]}],\"filters\":{\"trade_filters\":{\"filters\":{\"collapse\":{\"option\":\"true\"}}},\"type_filters\":{\"filters\":{\"category\":{\"option\":\"armour.gloves\"},\"rarity\":{\"option\":\"nonunique\"}}},\"misc_filters\":{\"filters\":{\"identified\":{\"option\":\"true\"},\"corrupted\":{\"option\":\"false\"},\"mirrored\":{\"option\":\"false\"},\"sanctified\":{\"option\":\"false\"}}},\"equipment_filters\":{\"filters\":{\"ar\":{\"min\":106},\"es\":{\"min\":29}}}}},\"sort\":{\"price\":\"asc\"}}",
+    "bodyError": null
+  }
+}

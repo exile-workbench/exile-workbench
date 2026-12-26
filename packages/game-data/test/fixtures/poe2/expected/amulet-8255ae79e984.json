@@ -1,0 +1,557 @@
+{
+  "oracle": "poe2/renderer/src: parseClipboard -> createPresets (the active preset) -> createTradeRequest over the suggester rung 0 (cloneStats + unimpose); pseudo rules on (#513); the live trade-data lookups stubbed to no-ops",
+  "item": "amulet-8255ae79e984.txt",
+  "opts": {
+    "league": "Standard",
+    "currency": null,
+    "listingType": "securable",
+    "collapseListings": "api",
+    "activateStockFilter": false,
+    "searchStatRange": 10,
+    "useEn": true,
+    "defaultAllSelected": false
+  },
+  "active": "filters.preset_pseudo",
+  "parsed": {
+    "rarity": "Rare",
+    "category": "Amulet",
+    "name": "Lunar Amulet",
+    "refName": "Lunar Amulet",
+    "itemLevel": 82,
+    "quality": null,
+    "isUnidentified": false,
+    "isCorrupted": false,
+    "isMirrored": false,
+    "isFractured": false,
+    "isSanctified": false,
+    "requires": {
+      "level": 46,
+      "str": 0,
+      "dex": 0,
+      "int": 0
+    },
+    "note": null,
+    "unknownModifiers": [],
+    "newMods": [
+      {
+        "info": {
+          "type": "implicit",
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "# to maximum Energy Shield",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_3489782002"
+                ],
+                "implicit": [
+                  "implicit.stat_3489782002"
+                ],
+                "fractured": [
+                  "fractured.stat_3489782002"
+                ],
+                "rune": [
+                  "rune.stat_3489782002"
+                ],
+                "desecrated": [
+                  "desecrated.stat_3489782002"
+                ]
+              }
+            },
+            "translation": {
+              "string": "# to maximum Energy Shield"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 30,
+              "min": 20,
+              "max": 30
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Steady",
+          "tier": 3,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "# to Accuracy Rating",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_803737631"
+                ],
+                "implicit": [
+                  "implicit.stat_803737631"
+                ],
+                "fractured": [
+                  "fractured.stat_803737631"
+                ],
+                "enchant": [
+                  "enchant.stat_803737631"
+                ],
+                "rune": [
+                  "rune.stat_803737631"
+                ],
+                "desecrated": [
+                  "desecrated.stat_803737631"
+                ],
+                "crafted": [
+                  "crafted.stat_803737631"
+                ]
+              }
+            },
+            "translation": {
+              "string": "# to Accuracy Rating"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 194,
+              "min": 168,
+              "max": 236
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Raiding",
+          "tier": 2,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% increased Rarity of Items found",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_3917489142"
+                ],
+                "implicit": [
+                  "implicit.stat_3917489142"
+                ],
+                "fractured": [
+                  "fractured.stat_3917489142"
+                ],
+                "enchant": [
+                  "enchant.stat_3917489142"
+                ],
+                "rune": [
+                  "rune.stat_3917489142"
+                ],
+                "desecrated": [
+                  "desecrated.stat_3917489142"
+                ],
+                "crafted": [
+                  "crafted.stat_3917489142"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% increased Rarity of Items found"
+            },
+            "roll": {
+              "unscalable": false,
+              "legacy": true,
+              "dp": false,
+              "value": 23,
+              "min": 11,
+              "max": 23
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Sortilege",
+          "tier": 3,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% increased Cast Speed",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_2891184298"
+                ],
+                "implicit": [
+                  "implicit.stat_2891184298"
+                ],
+                "fractured": [
+                  "fractured.stat_2891184298"
+                ],
+                "enchant": [
+                  "enchant.stat_2891184298"
+                ],
+                "rune": [
+                  "rune.stat_2891184298"
+                ],
+                "desecrated": [
+                  "desecrated.stat_2891184298"
+                ],
+                "crafted": [
+                  "crafted.stat_2891184298"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% increased Cast Speed"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 21,
+              "min": 19,
+              "max": 21
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Recuperation",
+          "tier": 3,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "# Life Regeneration per second",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_3325883026"
+                ],
+                "implicit": [
+                  "implicit.stat_3325883026"
+                ],
+                "fractured": [
+                  "fractured.stat_3325883026"
+                ],
+                "rune": [
+                  "rune.stat_3325883026"
+                ],
+                "desecrated": [
+                  "desecrated.stat_3325883026"
+                ]
+              }
+            },
+            "translation": {
+              "string": "# Life Regeneration per second"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": true,
+              "value": 20.6,
+              "min": 18.1,
+              "max": 23
+            }
+          }
+        ]
+      }
+    ],
+    "statsByType": [
+      {
+        "ref": "# to maximum Energy Shield",
+        "type": "implicit",
+        "sources": [
+          {
+            "value": 30,
+            "min": 20,
+            "max": 30
+          }
+        ]
+      },
+      {
+        "ref": "# to Accuracy Rating",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 194,
+            "min": 168,
+            "max": 236
+          }
+        ]
+      },
+      {
+        "ref": "#% increased Rarity of Items found",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 23,
+            "min": 11,
+            "max": 23
+          }
+        ]
+      },
+      {
+        "ref": "#% increased Cast Speed",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 21,
+            "min": 19,
+            "max": 21
+          }
+        ]
+      },
+      {
+        "ref": "# Life Regeneration per second",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 20.6,
+            "min": 18.1,
+            "max": 23
+          }
+        ]
+      }
+    ]
+  },
+  "filters": {
+    "searchExact": {
+      "baseType": "Lunar Amulet",
+      "baseTypeTrade": "Lunar Amulet"
+    },
+    "trade": {
+      "offline": false,
+      "onlineInLeague": false,
+      "listingType": "securable",
+      "listed": null,
+      "league": "Standard",
+      "collapseListings": "api"
+    },
+    "searchRelaxed": {
+      "category": "Amulet",
+      "disabled": false
+    },
+    "itemEditorSelection": {
+      "disabled": true,
+      "editing": false,
+      "value": "None"
+    },
+    "corrupted": {
+      "value": false,
+      "twice": false,
+      "exact": false
+    },
+    "rarity": {
+      "value": "nonunique",
+      "disabled": false
+    },
+    "itemLevel": {
+      "value": 82,
+      "disabled": true
+    }
+  },
+  "stats": [
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_energy_shield"
+      ],
+      "statRef": "+# total maximum Energy Shield",
+      "text": "+# total maximum Energy Shield ",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "implicit",
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 30,
+        "min": 27,
+        "default": {
+          "min": 27,
+          "max": 30
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 1
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_803737631"
+      ],
+      "statRef": "# to Accuracy Rating",
+      "text": "# to Accuracy Rating",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Steady",
+          "tier": 3,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 194,
+        "min": 174,
+        "default": {
+          "min": 174,
+          "max": 214
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.38235294117647056
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_3917489142"
+      ],
+      "statRef": "#% increased Rarity of Items found",
+      "text": "#% increased Rarity of Items found",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Raiding",
+          "tier": 2,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 23,
+        "min": 20,
+        "default": {
+          "min": 20,
+          "max": 23
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 1
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_2891184298"
+      ],
+      "statRef": "#% increased Cast Speed",
+      "text": "#% increased Cast Speed",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Sortilege",
+          "tier": 3,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 21,
+        "min": 19,
+        "default": {
+          "min": 19,
+          "max": 21
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 1
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_3325883026"
+      ],
+      "statRef": "# Life Regeneration per second",
+      "text": "# Life Regeneration per second",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Recuperation",
+          "tier": 3,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 20,
+        "min": 18,
+        "default": {
+          "min": 18,
+          "max": 23
+        },
+        "dp": true,
+        "isNegated": false,
+        "goodness": 0.5102040816326532
+      }
+    },
+    {
+      "tradeId": [
+        "item.has_empty_modifier"
+      ],
+      "statRef": "# Empty Modifier",
+      "text": "# Empty Modifier",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": "filters.hide_empty_mod",
+      "option": {
+        "value": 1
+      },
+      "oils": null,
+      "sources": [],
+      "roll": {
+        "value": 2,
+        "min": 2,
+        "default": {
+          "min": 2,
+          "max": 2
+        },
+        "dp": false,
+        "isNegated": false
+      }
+    }
+  ],
+  "rung0": {
+    "stats": [
+      "pseudo.pseudo_total_energy_shield",
+      "explicit.stat_803737631",
+      "explicit.stat_3917489142",
+      "explicit.stat_2891184298",
+      "explicit.stat_3325883026"
+    ],
+    "body": "{\"query\":{\"status\":{\"option\":\"securable\"},\"stats\":[{\"type\":\"and\",\"filters\":[{\"id\":\"pseudo.pseudo_total_energy_shield\",\"value\":{\"min\":27},\"disabled\":false},{\"id\":\"explicit.stat_803737631\",\"value\":{\"min\":174},\"disabled\":false},{\"id\":\"explicit.stat_3917489142\",\"value\":{\"min\":20},\"disabled\":false},{\"id\":\"explicit.stat_2891184298\",\"value\":{\"min\":19},\"disabled\":false},{\"id\":\"explicit.stat_3325883026\",\"value\":{\"min\":18},\"disabled\":false}]}],\"filters\":{\"trade_filters\":{\"filters\":{\"collapse\":{\"option\":\"true\"}}},\"type_filters\":{\"filters\":{\"category\":{\"option\":\"accessory.amulet\"},\"rarity\":{\"option\":\"nonunique\"}}},\"misc_filters\":{\"filters\":{\"identified\":{\"option\":\"true\"},\"corrupted\":{\"option\":\"false\"},\"mirrored\":{\"option\":\"false\"},\"sanctified\":{\"option\":\"false\"}}}}},\"sort\":{\"price\":\"asc\"}}",
+    "bodyError": null
+  }
+}

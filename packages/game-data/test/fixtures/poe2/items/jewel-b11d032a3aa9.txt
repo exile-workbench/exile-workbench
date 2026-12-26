@@ -1,0 +1,15 @@
+Item Class: Jewels
+Rarity: Rare
+Vivid Heart
+Emerald
+--------
+Item Level: 79
+--------
+{ Prefix Modifier "Evasive" (Tier: 1) }
+17(10-20)% increased Evasion Rating
+{ Suffix Modifier "of the Woodland" (Tier: 1) }
+8(5-15)% increased Charm Effect Duration
+{ Prefix Modifier "Archer's" (Tier: 1) }
+13(5-15)% increased Projectile Damage
+{ Suffix Modifier "of Thirsting" (Tier: 1) }
+14(5-15)% increased amount of Mana Leeched

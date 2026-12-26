@@ -1,0 +1,47 @@
+{
+  "topic": "S12a R5, R8: the own-shop search bodies ownShopBody builds, written by hand from R5, placeholder accounts only",
+  "cases": [
+    {
+      "name": "first",
+      "account": "Placeholder#0001",
+      "page": { "kind": "first" },
+      "body": "{\"query\":{\"status\":{\"option\":\"any\"},\"stats\":[{\"type\":\"and\",\"filters\":[]}],\"filters\":{\"trade_filters\":{\"filters\":{\"account\":{\"input\":\"Placeholder#0001\"}}}}},\"sort\":{\"price\":\"asc\"}}"
+    },
+    {
+      "name": "first with escapes",
+      "account": "a\"b\\c/dé",
+      "page": { "kind": "first" },
+      "body": "{\"query\":{\"status\":{\"option\":\"any\"},\"stats\":[{\"type\":\"and\",\"filters\":[]}],\"filters\":{\"trade_filters\":{\"filters\":{\"account\":{\"input\":\"a\\\"b\\\\c/dé\"}}}}},\"sort\":{\"price\":\"asc\"}}"
+    },
+    {
+      "name": "after an integer amount",
+      "account": "Placeholder#0001",
+      "page": { "kind": "after", "currency": "exalted", "amount": 12 },
+      "body": "{\"query\":{\"status\":{\"option\":\"any\"},\"stats\":[{\"type\":\"and\",\"filters\":[]}],\"filters\":{\"trade_filters\":{\"filters\":{\"account\":{\"input\":\"Placeholder#0001\"},\"price\":{\"option\":\"exalted\",\"min\":12}}}}},\"sort\":{\"price\":\"asc\"}}"
+    },
+    {
+      "name": "after a decimal amount",
+      "account": "Placeholder#0001",
+      "page": { "kind": "after", "currency": "exalted", "amount": 0.25 },
+      "body": "{\"query\":{\"status\":{\"option\":\"any\"},\"stats\":[{\"type\":\"and\",\"filters\":[]}],\"filters\":{\"trade_filters\":{\"filters\":{\"account\":{\"input\":\"Placeholder#0001\"},\"price\":{\"option\":\"exalted\",\"min\":0.25}}}}},\"sort\":{\"price\":\"asc\"}}"
+    },
+    {
+      "name": "after a divine amount",
+      "account": "Placeholder#0001",
+      "page": { "kind": "after", "currency": "divine", "amount": 1.5 },
+      "body": "{\"query\":{\"status\":{\"option\":\"any\"},\"stats\":[{\"type\":\"and\",\"filters\":[]}],\"filters\":{\"trade_filters\":{\"filters\":{\"account\":{\"input\":\"Placeholder#0001\"},\"price\":{\"option\":\"divine\",\"min\":1.5}}}}},\"sort\":{\"price\":\"asc\"}}"
+    },
+    {
+      "name": "tail",
+      "account": "Placeholder#0001",
+      "page": { "kind": "tail" },
+      "body": "{\"query\":{\"status\":{\"option\":\"any\"},\"stats\":[{\"type\":\"and\",\"filters\":[]}],\"filters\":{\"trade_filters\":{\"filters\":{\"account\":{\"input\":\"Placeholder#0001\"}}}}},\"sort\":{\"price\":\"desc\"}}"
+    },
+    {
+      "name": "tail with escapes",
+      "account": "a\"b\\c/dé",
+      "page": { "kind": "tail" },
+      "body": "{\"query\":{\"status\":{\"option\":\"any\"},\"stats\":[{\"type\":\"and\",\"filters\":[]}],\"filters\":{\"trade_filters\":{\"filters\":{\"account\":{\"input\":\"a\\\"b\\\\c/dé\"}}}}},\"sort\":{\"price\":\"desc\"}}"
+    }
+  ]
+}

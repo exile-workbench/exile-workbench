@@ -1,0 +1,8 @@
+Item Class: Expedition Logbooks
+Rarity: Normal
+Expedition Logbook
+--------
+Item Level: 75
+--------
+{ Implicit Modifier }
+Area contains an Expedition Encounter

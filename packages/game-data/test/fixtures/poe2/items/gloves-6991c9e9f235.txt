@@ -1,0 +1,20 @@
+Item Class: Gloves
+Rarity: Rare
+Phoenix Grasp
+Bound Cuffs
+--------
+Armour: 89
+Energy Shield: 25
+--------
+Requires: Level 65, 44 Str, 44 Int
+--------
+Item Level: 76
+--------
+{ Prefix Modifier "Virile" (Tier: 2) }
++118(100-119) to maximum Life
+{ Prefix Modifier "Gentian" (Tier: 2) }
++92(90-104) to maximum Mana
+{ Suffix Modifier "of the Remora" (Tier: 3) }
+Leech 7.31(7-7.9)% of Physical Attack Damage as Life
+{ Suffix Modifier "of Conquest" (Tier: 5) }
+Gain 24(19-28) Life per enemy killed

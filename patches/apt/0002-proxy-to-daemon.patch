@@ -1,0 +1,123 @@
+apt/0002-proxy-to-daemon: main's /proxy/ goes through our routeProxy: www.pathofexile.com/api/trade2/* to the daemon client
+(token added), EE2's price reads to the daemon's stored poe.ninja pass, every other host 403 (S6 R11, X73).
+Its price data path ends quietly: a superseded download is silent, a failed one warns once and keeps the prices (S24 R30).
+
+diff --git a/main/src/main.ts b/main/src/main.ts
+index 31bf52c..8fa3cfb 100644
+--- a/main/src/main.ts
++++ b/main/src/main.ts
+@@ -38,7 +38,7 @@ app.on('ready', async () => {
+   const gameConfig = new GameConfig(eventPipe, logger)
+   const poeWindow = new GameWindow()
+   const appUpdater = new AppUpdater(eventPipe)
+-  const _httpProxy = new HttpProxy(server, logger)
++  const _httpProxy = new HttpProxy(server, logger, ew.daemon)
+ 
+   setTimeout(
+     async () => {
+diff --git a/main/src/proxy.ts b/main/src/proxy.ts
+index cb209c0..89d3d86 100644
+--- a/main/src/proxy.ts
++++ b/main/src/proxy.ts
+@@ -1,56 +1,23 @@
+ import type { Server } from 'http'
+-import { app, net, session } from 'electron'
++import { session } from 'electron'
+ import type { Logger } from './RemoteLogger'
+-
+-const PROXY_HOSTS = [
+-  { host: 'www.pathofexile.com', official: true },
+-  { host: 'ru.pathofexile.com', official: true },
+-  { host: 'pathofexile.tw', official: true },
+-  { host: 'poe.kakaogames.com', official: true },
+-  { host: 'poe.ninja', official: false },
+-  { host: 'www.poeprices.info', official: false },
+-]
++import { routeProxy } from '../../../../../apps/overlay/src/main/proxy-routes'
+ 
+ export class HttpProxy {
+   constructor (
+     server: Server,
+-    logger: Logger
++    logger: Logger,
++    daemon: Parameters<typeof routeProxy>[2]['daemon']
+   ) {
+     server.addListener('request', (req, res) => {
+       if (!req.url?.startsWith('/proxy/')) return
+-      const host = req.url.split('/', 3)[2]
+-
+-      const official = PROXY_HOSTS.find(entry => entry.host === host)?.official
+-      if (official === undefined) return req.destroy()
+-
+-      for (const key in req.headers) {
+-        if (key.startsWith('sec-') || key === 'host' || key === 'origin' || key === 'content-length') {
+-          delete req.headers[key]
+-        }
+-      }
+-
+-      const proxyReq = net.request({
+-        url: 'https://' + req.url.slice('/proxy/'.length),
+-        method: req.method,
+-        headers: {
+-          ...req.headers,
+-          'user-agent': app.userAgentFallback
+-        },
+-        useSessionCookies: true,
+-        referrerPolicy: 'no-referrer-when-downgrade'
+-      })
+-      proxyReq.addListener('response', (proxyRes) => {
+-        const resHeaders = { ...proxyRes.headers }
+-        // `net.request` returns an already decoded body
+-        delete resHeaders['content-encoding']
+-        res.writeHead(proxyRes.statusCode, proxyRes.statusMessage, resHeaders)
+-        ;(proxyRes as unknown as NodeJS.ReadableStream).pipe(res)
+-      })
+-      proxyReq.addListener('error', (err) => {
+-        logger.write(`error [cors-proxy] ${err.message} (${host})`)
++      routeProxy(req.url, req, { daemon }).then((answer) => {
++        res.writeHead(answer.status, answer.headers)
++        res.end(answer.body)
++      }, (err: Error) => {
++        logger.write(`error [ew-proxy] ${err.message}`)
+         res.destroy(err)
+       })
+-      req.pipe(proxyReq as unknown as NodeJS.WritableStream)
+     })
+ 
+     session.defaultSession.webRequest.onHeadersReceived((details, next) => {
+diff --git a/renderer/src/web/background/Prices.ts b/renderer/src/web/background/Prices.ts
+index db4dd25..1c3c3c3 100644
+--- a/renderer/src/web/background/Prices.ts
++++ b/renderer/src/web/background/Prices.ts
+@@ -47,13 +47,17 @@ export const usePoeninja = createGlobalState(() => {
+       (Date.now() - lastInterestTime) > INTEREST_SPAN_MS
+     )) return
+     if (downloadController) downloadController.abort()
++    // a newer call replaces downloadController: this run's own one tells whether it was superseded
++    const controller = new AbortController()
++    downloadController = controller
+ 
+     try {
+       isLoading.value = true
+-      downloadController = new AbortController()
+       const response = await Host.proxy(`poe.ninja/poe1/api/economy/current/dense/overviews?league=${league.id}&language=en`, {
+-        signal: downloadController.signal
++        signal: controller.signal
+       })
++      // an error body would read as an empty price list and replace the last prices
++      if (!response.ok) throw new Error(`poe.ninja prices: HTTP ${response.status}`)
+       const jsonBlob = await response.text()
+ 
+       PRICES_DB = splitJsonBlob(jsonBlob)
+@@ -62,8 +66,10 @@ export const usePoeninja = createGlobalState(() => {
+         xchgRate.value = divine.chaos
+       }
+       lastUpdateTime = Date.now()
++    } catch (e) {
++      if (!controller.signal.aborted) console.warn(e)
+     } finally {
+-      isLoading.value = false
++      if (downloadController === controller) isLoading.value = false
+     }
+   }
+ 

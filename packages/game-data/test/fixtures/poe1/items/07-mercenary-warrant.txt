@@ -1,0 +1,39 @@
+Item Class: Map Fragments
+Rarity: Normal
+Mercenary Warrant
+--------
+Dagon, the Azadin Explorer
+--------
+Build: Mysterious Diver
+Mercenary Level: 83
+--------
+Elemental Hit of Ice
+Critical Damage (Tier: 2)
+Added Cold (Tier: 2)
+Increased Area of Effect (Tier: 2)
+Multistrike (Tier: 2)
+--------
+Frost Bomb
+Increased Area of Effect (Tier: 2)
+Lesser Spell Cascade (Tier: 1)
+--------
+Wild Strike
+Chain (Tier: 2)
+Hypothermia (Tier: 2)
+Greater Multiple Projectiles (Tier: 3)
+Faster Attacks (Tier: 2)
+--------
+Frost Blades
+Greater Elemental Damage with Attacks (Tier: 3)
+Return (Tier: 3)
+Chain (Tier: 2)
+Multistrike (Tier: 2)
+--------
+Purity of Ice
+--------
+Frostblink
+Freeze Chance (Tier: 2)
+Greater Cooldown Recovery (Tier: 3)
+--------
+Right click this item to view Mercenary details.
+Can be used in a personal Map Device alongside a Map to have this previously fought Mercenary reappear in the area for a rematch.

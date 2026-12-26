@@ -1,0 +1,305 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9]{1,128}$"
+    },
+    "listing": {
+      "type": "object",
+      "properties": {
+        "indexed": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+        },
+        "price": {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string"
+            },
+            "amount": {
+              "type": "number",
+              "minimum": 0
+            },
+            "currency": {
+              "type": "string",
+              "pattern": "^[[\\p{Ll}&&\\p{Script=Latin}]0-9\\-]{1,64}$"
+            }
+          },
+          "required": ["type", "amount", "currency"],
+          "additionalProperties": {}
+        },
+        "fee": {
+          "type": "number",
+          "minimum": 0
+        },
+        "account": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "online": {}
+          },
+          "required": ["name"],
+          "additionalProperties": {}
+        }
+      },
+      "additionalProperties": {}
+    },
+    "item": {
+      "type": "object",
+      "properties": {
+        "identified": {
+          "type": "boolean"
+        },
+        "rarity": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "typeLine": {
+          "type": "string"
+        },
+        "baseType": {
+          "type": "string"
+        },
+        "league": {
+          "type": "string"
+        },
+        "realm": {
+          "type": "string"
+        },
+        "ilvl": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        },
+        "implicitMods": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "description": {
+                    "type": "string"
+                  },
+                  "hash": {
+                    "type": "string"
+                  },
+                  "mods": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {},
+                      "additionalProperties": {}
+                    }
+                  }
+                },
+                "required": ["description"],
+                "additionalProperties": {}
+              }
+            ]
+          }
+        },
+        "explicitMods": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "description": {
+                    "type": "string"
+                  },
+                  "hash": {
+                    "type": "string"
+                  },
+                  "mods": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {},
+                      "additionalProperties": {}
+                    }
+                  }
+                },
+                "required": ["description"],
+                "additionalProperties": {}
+              }
+            ]
+          }
+        },
+        "runeMods": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "description": {
+                    "type": "string"
+                  },
+                  "hash": {
+                    "type": "string"
+                  },
+                  "mods": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {},
+                      "additionalProperties": {}
+                    }
+                  }
+                },
+                "required": ["description"],
+                "additionalProperties": {}
+              }
+            ]
+          }
+        },
+        "craftedMods": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "description": {
+                    "type": "string"
+                  },
+                  "hash": {
+                    "type": "string"
+                  },
+                  "mods": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {},
+                      "additionalProperties": {}
+                    }
+                  }
+                },
+                "required": ["description"],
+                "additionalProperties": {}
+              }
+            ]
+          }
+        },
+        "enchantMods": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "description": {
+                    "type": "string"
+                  },
+                  "hash": {
+                    "type": "string"
+                  },
+                  "mods": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {},
+                      "additionalProperties": {}
+                    }
+                  }
+                },
+                "required": ["description"],
+                "additionalProperties": {}
+              }
+            ]
+          }
+        },
+        "fracturedMods": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "description": {
+                    "type": "string"
+                  },
+                  "hash": {
+                    "type": "string"
+                  },
+                  "mods": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {},
+                      "additionalProperties": {}
+                    }
+                  }
+                },
+                "required": ["description"],
+                "additionalProperties": {}
+              }
+            ]
+          }
+        },
+        "desecratedMods": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "description": {
+                    "type": "string"
+                  },
+                  "hash": {
+                    "type": "string"
+                  },
+                  "mods": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {},
+                      "additionalProperties": {}
+                    }
+                  }
+                },
+                "required": ["description"],
+                "additionalProperties": {}
+              }
+            ]
+          }
+        }
+      },
+      "additionalProperties": {}
+    }
+  },
+  "required": ["id", "listing", "item"],
+  "additionalProperties": {}
+}

@@ -1,0 +1,13 @@
+Item Class: Body Armours
+Rarity: Rare
+Doom Shroud
+Altar Robe
+--------
+Energy Shield: 95
+--------
+Requires: Level 40, 70 Int
+--------
+Item Level: 45
+--------
+{ Prefix Modifier "Hale" (Tier: 8) — Life }
++35(30-39) to maximum Life

@@ -1,0 +1,9 @@
+Item Class: Waystones
+Rarity: Magic
+Waystone (Tier 3)
+--------
+Item Level: 68
+--------
+Unidentified
+--------
+Can be used in a Map Device, allowing you to enter a Map. Waystones can only be used once.

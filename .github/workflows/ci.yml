@@ -1,0 +1,136 @@
+# What runs without the game and without a desktop. Left out: the tests that start a real program (a browser, Electron, Path of
+# Building) and the module tests, which partly need one.
+# On its own it runs in a public repository only: a private one pays for each minute, so there it is started by hand.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: pwsh
+
+jobs:
+  types:
+    name: Types
+    if: &free ${{ !github.event.repository.private || github.event_name == 'workflow_dispatch' }}
+    runs-on: windows-2025
+    timeout-minutes: 30
+    steps:
+      - &checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - &overlays
+        name: Fetch the submodules of the overlay
+        run: git submodule update --init --depth 1 vendor/apt vendor/ee2
+      - &pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - &node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24.22.1
+          cache: pnpm
+      - &install
+        name: Install the packages
+        run: pnpm install --frozen-lockfile
+      - name: Check each tsconfig, those of Vue code with vue-tsc
+        run: |
+          $red = @()
+          foreach ($config in git ls-files 'tsconfig.json' '**/tsconfig.json' ':!**/fixtures/**') {
+            if (Select-String -Path $config -SimpleMatch 'tsconfig/vue.json' -Quiet) {
+              pnpm -C (Split-Path $config) exec vue-tsc --noEmit
+            } else {
+              node node_modules/typescript/bin/tsc --noEmit -p $config
+            }
+            if ($LASTEXITCODE -ne 0) { $red += $config }
+          }
+          if ($red) { throw "red: $($red -join ', ')" }
+
+  # The tools of `scripts/gate.mjs --static` one by one: side by side they want more memory and cores than a runner has.
+  lint:
+    name: Lint and format
+    if: *free
+    runs-on: windows-2025
+    timeout-minutes: 60
+    steps:
+      - *checkout
+      - *overlays
+      - *pnpm
+      - *node
+      - *install
+      - name: Prettier
+        run: node node_modules/prettier/bin/prettier.cjs --check --ignore-unknown .
+      - name: Import rules
+        run: pnpm depcruise
+      - name: Dead code
+        run: node node_modules/knip/bin/knip.js --config packages/config/knip.json --no-progress
+      - name: Duplicates
+        run: pnpm test:duplication-scan
+      - name: ESLint
+        run: pnpm lint
+
+  build:
+    name: Build and unit tests
+    if: *free
+    runs-on: windows-2025
+    timeout-minutes: 60
+    steps:
+      - *checkout
+      # All four: some unit tests read Path of Building's tables. None starts Path of Building itself.
+      - name: Fetch the submodules
+        run: git submodule update --init --depth 1
+      - *pnpm
+      - *node
+      - *install
+      - name: Fetch the pinned Node runtime
+        run: node scripts/fetch-node.mjs
+      - name: Build the daemon
+        run: pnpm -C apps/daemon run build
+      # It installs Electron too, which tests of the overlay import.
+      - name: Build the overlay
+        run: node apps/overlay/build/build-overlay.mjs
+      - name: Build the browser extension
+        run: pnpm -C apps/browser-ext run build
+      - name: Unit tests
+        run: pnpm test:unit
+
+  rust:
+    name: Rust programs
+    if: *free
+    runs-on: windows-2025
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: native
+    steps:
+      - *checkout
+      - name: Format
+        run: cargo fmt --check
+      - name: Lint
+        run: cargo clippy --all-targets --locked -- -D warnings
+      # Three tests of the screen reader need Windows' English text recognition, which a runner may lack. Only then they are left
+      # out, with a warning on the run's page. Any other answer of the check is red.
+      - name: Test
+        run: |
+          $answer = cargo run --quiet --locked --package ew-vision -- --check
+          $skip = @()
+          if ($LASTEXITCODE -ne 0) {
+            if ("$answer" -notlike '*no-english-ocr*') { throw "ew-vision --check: $answer" }
+            $skip = @(
+              'check_finds_the_english_recogniser'
+              'every_fixture_picture_gives_its_recorded_lines'
+              'a_kept_picture_reads_the_same_again_and_without_the_flag_no_file_is_written'
+            )
+            Write-Output "::warning title=Not tested::No English text recognition on this runner. Left out: $($skip -join ', ')"
+          }
+          $left = @($skip | ForEach-Object { '--skip'; $_ })
+          cargo test --locked -- @left

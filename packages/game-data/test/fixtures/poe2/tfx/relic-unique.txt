@@ -1,0 +1,17 @@
+Item Class: Relics
+Rarity: Unique
+The Burden of Leadership
+Tapestry Relic
+--------
+Requires: Level 64
+--------
+Item Level: 70
+--------
+{ Unique Modifier }
+Zarokh, the Temporal drops Sekhema's Resolve
+{ Unique Modifier }
+Rooms are unknown on the Trial Map
+{ Unique Modifier }
+This item is destroyed when applied to a Trial
+--------
+Place this item on the Relic Altar at the start of the Trial of the Sekhemas

@@ -1,0 +1,24 @@
+Item Class: Amulets
+Rarity: Rare
+Entropy Charm
+Stellar Amulet
+--------
+Requires: Level 64
+--------
+Item Level: 81
+--------
+{ Implicit Modifier }
++6(5-7) to all Attributes
+--------
+{ Prefix Modifier "Incanter's" (Tier: 1) }
+29(27-30)% increased Spell Damage
+{ Prefix Modifier "Athlete's" (Tier: 1) }
++143(120-149) to maximum Life
+{ Prefix Modifier "Optimistic" (Tier: 2) }
+5(5-6)% increased maximum Life
+{ Suffix Modifier "of the Taskmaster" (Tier: 3) }
++1 to Level of all Minion Skills
+{ Suffix Modifier "of the Galaxy" (Tier: 4) }
++17(17-18) to all Attributes
+{ Suffix Modifier "of the Span" (Tier: 1) }
++17(17-18)% to all Elemental Resistances

@@ -1,0 +1,19 @@
+Item Class: Mana Flasks
+Rarity: Magic
+Compact Transcendent Mana Flask of the Sylvan
+--------
+Quality: +20% (augmented)
+Recovers 513 (augmented) Mana over 3.50 Seconds
+Consumes 10 of 75 Charges on use
+Currently has 75 Charges
+--------
+Requires: Level 50
+--------
+Item Level: 54
+--------
+{ Prefix Modifier "Compact" (Tier: 7) — Flask }
+50(46-50)% increased Amount Recovered
+{ Suffix Modifier "of the Sylvan" (Tier: 1) }
+Gains 0.25 Charges per Second
+--------
+Right click to drink. Can only hold charges while in belt. Refill at Wells or by killing monsters.

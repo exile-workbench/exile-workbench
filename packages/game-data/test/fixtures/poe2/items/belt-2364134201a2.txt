@@ -1,0 +1,22 @@
+Item Class: Belts
+Rarity: Rare
+Foe Snare
+Heavy Belt
+--------
+Requires: Level 56
+--------
+Item Level: 72
+--------
+{ Implicit Modifier }
+28(20-30)% increased Stun Threshold
+{ Implicit Modifier }
+Has 1(1-3) Charm Slot
+--------
+{ Prefix Modifier "Abating" (Tier: 2) }
++283(268-311) to Armour
+{ Suffix Modifier "of the Squall" (Tier: 7) }
++15(11-15)% to Lightning Resistance
+{ Suffix Modifier "of Granite Skin" (Tier: 5) }
++121(98-124) to Stun Threshold
+{ Suffix Modifier "of Austerity" (Tier: 6) }
+8(10-8)% reduced Charm Charges used

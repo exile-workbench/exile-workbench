@@ -1,0 +1,22 @@
+Item Class: Rings
+Rarity: Rare
+Golem Turn
+Prismatic Ring
+--------
+Requires: Level 52
+--------
+Item Level: 76
+--------
+{ Implicit Modifier }
++9(7-10)% to all Elemental Resistances
+--------
+{ Prefix Modifier "Elusory" (Tier: 2) }
++183(175-202) to Evasion Rating
+{ Prefix Modifier "Rotund" (Tier: 2) }
++95(85-99) to maximum Life
+{ Suffix Modifier "of the Salamander" (Tier: 7) }
++13(11-15)% to Fire Resistance
+{ Suffix Modifier "of the Starfish" (Tier: 4) }
+5.9(4.1-6) Life Regeneration per second
+{ Suffix Modifier "of the Remora" (Tier: 1) }
+Leech 7.31(7-7.9)% of Physical Attack Damage as Life

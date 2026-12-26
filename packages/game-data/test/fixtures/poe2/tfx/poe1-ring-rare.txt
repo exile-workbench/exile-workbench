@@ -1,0 +1,21 @@
+Item Class: Rings
+Rarity: Rare
+Rage Coil
+Two-Stone Ring
+--------
+Requirements:
+Level: 20
+--------
+Item Level: 71
+--------
+{ Implicit Modifier — Elemental, Fire, Lightning, Resistance }
++13% to Fire and Lightning Resistances (implicit)
+--------
+{ Prefix Modifier "Freezing" (Tier: 3) — Damage, Elemental, Cold, Attack }
+Adds 15 to 32 Cold Damage to Attacks
+{ Prefix Modifier "Sanguine" (Tier: 3) — Life }
++64 to maximum Life
+{ Suffix Modifier "of the Walrus" (Tier: 4) — Elemental, Cold, Resistance }
++31% to Cold Resistance
+{ Suffix Modifier "of Exile" (Tier: 2) — Chaos, Resistance }
++29% to Chaos Resistance

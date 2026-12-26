@@ -1,0 +1,21 @@
+Item Class: Helmets
+Rarity: Rare
+Damnation Ward
+Jade Tiara
+--------
+Energy Shield: 133 (augmented)
+--------
+Requires: Level 50, 71 Int
+--------
+Item Level: 71
+--------
+{ Prefix Modifier "Monk's" (Tier: 6) }
+82(6-13)% increased Energy Shield
+{ Prefix Modifier "Virile" (Tier: 3) }
++114(100-119) to maximum Life
+{ Suffix Modifier "of Archaeology" (Tier: 1) }
+17(15-18)% increased Rarity of Items found
+{ Suffix Modifier "of the Penguin" (Tier: 7) }
++12(11-15)% to Cold Resistance
+{ Suffix Modifier "of the Cloud" (Tier: 8) }
++8(6-10)% to Lightning Resistance

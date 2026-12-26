@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "game": {
+      "anyOf": [
+        {
+          "type": "string",
+          "enum": ["poe1", "poe2"]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "enabled": {
+      "type": "boolean"
+    },
+    "lastTick": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "nextTick": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "lastOutcome": {
+      "anyOf": [
+        {
+          "type": "string",
+          "enum": ["changed", "unchanged", "yielded", "failed"]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "consecutiveFailures": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+    },
+    "standDownUntilMs": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "degraded": {
+      "type": "boolean"
+    },
+    "kind": {
+      "type": "string",
+      "enum": ["in-process", "child"]
+    },
+    "progress": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "n": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "m": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": ["n", "m"],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "warning": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "name",
+    "game",
+    "enabled",
+    "lastTick",
+    "nextTick",
+    "lastOutcome",
+    "consecutiveFailures",
+    "standDownUntilMs",
+    "degraded",
+    "kind",
+    "progress"
+  ],
+  "additionalProperties": false
+}

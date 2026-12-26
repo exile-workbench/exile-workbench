@@ -1,0 +1,44 @@
+apt/0011-english-first-league: a stored config naming any language other than en loads as en with realm pc-ggg and the
+GGG trade site (useIntlSite off), and a fresh profile or a league no longer listed selects the first challenge league
+GGG lists, Standard and private leagues skipped (S24 R9, AC6; the EE2 twins ee2/0006 and ee2/0007).
+
+diff --git a/renderer/src/web/Config.ts b/renderer/src/web/Config.ts
+index c0f2292..bd356de 100644
+--- a/renderer/src/web/Config.ts
++++ b/renderer/src/web/Config.ts
+@@ -437,6 +437,13 @@ function upgradeConfig (_config: Config): Config {
+   }
+   /* eslint-enable */
+ 
++  // EW: English only (S24 R9), at any configVersion: another stored language loads as en.
++  if (config.language !== 'en') {
++    config.language = 'en'
++    config.realm = 'pc-ggg'
++    config.useIntlSite = false
++  }
++
+   return config as unknown as Config
+ }
+ 
+diff --git a/renderer/src/web/background/Leagues.ts b/renderer/src/web/background/Leagues.ts
+index 0badb68..bcc10ed 100644
+--- a/renderer/src/web/background/Leagues.ts
++++ b/renderer/src/web/background/Leagues.ts
+@@ -65,13 +65,10 @@ export const useLeagues = createGlobalState(() => {
+ 
+       const leagueIsAlive = tradeLeagues.value.some(league => league.id === selectedId.value)
+       if (!leagueIsAlive && !isPrivateLeague(selectedId.value ?? '')) {
+-        if (tradeLeagues.value.length > 1) {
+-          const TMP_CHALLENGE = 1
+-          selectedId.value = tradeLeagues.value[TMP_CHALLENGE].id
+-        } else {
+-          const STANDARD = 0
+-          selectedId.value = tradeLeagues.value[STANDARD].id
+-        }
++        // EW: the first challenge league GGG lists, whatever its place (S24 R9)
++        const challenge = tradeLeagues.value.find(league =>
++          !PERMANENT_SC.includes(league.id) && !isPrivateLeague(league.id))
++        selectedId.value = (challenge ?? tradeLeagues.value[0]).id
+       }
+     } catch (e) {
+       error.value = (e as Error).message

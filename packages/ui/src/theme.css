@@ -1,0 +1,114 @@
+/* The kit's theme (S14 HS6, R28): the Hub's --w-* tokens with their old values, shadcn-vue's variables
+   mapped onto them, and one @theme inline block that names the ew-* utilities (bg-ew-panel, text-ew-2,
+   text-ew-pos, ...). It imports nothing and holds no base layer and no reset: the Hub's styles.css and
+   S20 import Tailwind themselves. The only file of the package that holds a colour value. Dark only. */
+:root {
+  --w-bg: #111113;
+  --w-panel: #18191b;
+  --w-control: #212225;
+  --w-hover: #272a2d;
+  /* the fill of a picked chip on a control: 1.6:1 on it, text-2 reads on it at 4.9:1 */
+  --w-selected: #3d4248;
+  --w-border: #363a3f;
+  --w-border-strong: #43484e;
+  /* the border a control raises to when it takes input: 3.43:1 on the panel */
+  --w-border-int: #696e77;
+  --w-text: #edeef0;
+  --w-text-2: #b0b4ba;
+  /* the weakest text (hints, placeholders, disabled): at least 4.5:1 up to the hover fill */
+  --w-text-3: #8d939c;
+  --w-pos: #3dd68c;
+  --w-neg: #ec5d5e;
+  --w-warn: #ffc53d;
+  --w-accent: #3b9eff;
+  /* the categorical set: cool hues only, each >= 5:1 on bg, panel and control */
+  --w-cat-cyan: #07bac8;
+  --w-cat-blue: #87b1fd;
+  --w-cat-slate: #849ab7;
+
+  --w-fs-1: 12px;
+  --w-lh-1: 16px;
+  --w-fs-2: 14px;
+  --w-lh-2: 20px;
+  --w-fs-3: 18px;
+  --w-lh-3: 24px;
+  --w-fs-4: 24px;
+  --w-lh-4: 32px;
+
+  --w-t-micro: 120ms;
+  --w-t-std: 180ms;
+  --w-t-panel: 240ms;
+
+  /* shadcn-vue's variables, each a --w-* token */
+  --radius: 0.5rem;
+  --background: var(--w-bg);
+  --foreground: var(--w-text);
+  --card: var(--w-panel);
+  --card-foreground: var(--w-text);
+  --popover: var(--w-panel);
+  --popover-foreground: var(--w-text);
+  --primary: var(--w-accent);
+  --primary-foreground: var(--w-bg);
+  --secondary: var(--w-control);
+  --secondary-foreground: var(--w-text);
+  --muted: var(--w-control);
+  --muted-foreground: var(--w-text-2);
+  --accent: var(--w-hover);
+  --accent-foreground: var(--w-text);
+  --destructive: var(--w-neg);
+  --border: var(--w-border);
+  --input: var(--w-border-int);
+  --ring: var(--w-accent);
+}
+
+@theme inline {
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+
+  --color-ew-bg: var(--w-bg);
+  --color-ew-panel: var(--w-panel);
+  --color-ew-control: var(--w-control);
+  --color-ew-hover: var(--w-hover);
+  --color-ew-selected: var(--w-selected);
+  --color-ew-border: var(--w-border);
+  --color-ew-border-strong: var(--w-border-strong);
+  --color-ew-border-int: var(--w-border-int);
+  --color-ew-text: var(--w-text);
+  --color-ew-2: var(--w-text-2);
+  --color-ew-3: var(--w-text-3);
+  --color-ew-pos: var(--w-pos);
+  --color-ew-neg: var(--w-neg);
+  --color-ew-warn: var(--w-warn);
+  --color-ew-accent: var(--w-accent);
+  --color-ew-cat-cyan: var(--w-cat-cyan);
+  --color-ew-cat-blue: var(--w-cat-blue);
+  --color-ew-cat-slate: var(--w-cat-slate);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --text-ew-fs-1: var(--w-fs-1);
+  --text-ew-fs-1--line-height: var(--w-lh-1);
+  --text-ew-fs-2: var(--w-fs-2);
+  --text-ew-fs-2--line-height: var(--w-lh-2);
+  --text-ew-fs-3: var(--w-fs-3);
+  --text-ew-fs-3--line-height: var(--w-lh-3);
+  --text-ew-fs-4: var(--w-fs-4);
+  --text-ew-fs-4--line-height: var(--w-lh-4);
+}

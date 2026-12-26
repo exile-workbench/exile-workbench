@@ -1,0 +1,646 @@
+{
+  "oracle": "poe2/renderer/src: parseClipboard -> createPresets (the active preset) -> createTradeRequest over the suggester rung 0 (cloneStats + unimpose); pseudo rules on (#513); the live trade-data lookups stubbed to no-ops",
+  "item": "gloves-f24c7151e414.txt",
+  "opts": {
+    "league": "Standard",
+    "currency": null,
+    "listingType": "securable",
+    "collapseListings": "api",
+    "activateStockFilter": false,
+    "searchStatRange": 10,
+    "useEn": true,
+    "defaultAllSelected": false
+  },
+  "active": "filters.preset_pseudo",
+  "parsed": {
+    "rarity": "Rare",
+    "category": "Gloves",
+    "name": "Commander Gauntlets",
+    "refName": "Commander Gauntlets",
+    "itemLevel": 76,
+    "quality": null,
+    "isUnidentified": false,
+    "isCorrupted": false,
+    "isMirrored": false,
+    "isFractured": false,
+    "isSanctified": false,
+    "requires": {
+      "level": 70,
+      "str": 48,
+      "dex": 48,
+      "int": 0
+    },
+    "note": null,
+    "unknownModifiers": [],
+    "newMods": [
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Arcing",
+          "tier": 4,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "Adds # to # Lightning damage to Attacks",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_1754445556"
+                ],
+                "implicit": [
+                  "implicit.stat_1754445556"
+                ],
+                "fractured": [
+                  "fractured.stat_1754445556"
+                ],
+                "desecrated": [
+                  "desecrated.stat_1754445556"
+                ]
+              }
+            },
+            "translation": {
+              "string": "Adds # to # Lightning damage to Attacks"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 19,
+              "min": 17,
+              "max": 21
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Teal",
+          "tier": 6,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "# to maximum Mana",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_1050105434"
+                ],
+                "implicit": [
+                  "implicit.stat_1050105434"
+                ],
+                "fractured": [
+                  "fractured.stat_1050105434"
+                ],
+                "enchant": [
+                  "enchant.stat_1050105434"
+                ],
+                "rune": [
+                  "rune.stat_1050105434"
+                ],
+                "desecrated": [
+                  "desecrated.stat_1050105434"
+                ],
+                "crafted": [
+                  "crafted.stat_1050105434"
+                ]
+              }
+            },
+            "translation": {
+              "string": "# to maximum Mana"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 42,
+              "min": 35,
+              "max": 54
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Anger",
+          "tier": 4,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% increased Critical Damage Bonus",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_3556824919"
+                ],
+                "fractured": [
+                  "fractured.stat_3556824919"
+                ],
+                "enchant": [
+                  "enchant.stat_3556824919"
+                ],
+                "desecrated": [
+                  "desecrated.stat_3556824919"
+                ],
+                "crafted": [
+                  "crafted.stat_3556824919"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% increased Critical Damage Bonus"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 17,
+              "min": 15,
+              "max": 19
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Jaguar",
+          "tier": 3,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "# to Dexterity",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_3261801346"
+                ],
+                "implicit": [
+                  "implicit.stat_3261801346"
+                ],
+                "fractured": [
+                  "fractured.stat_3261801346"
+                ],
+                "enchant": [
+                  "enchant.stat_3261801346"
+                ],
+                "rune": [
+                  "rune.stat_3261801346"
+                ],
+                "desecrated": [
+                  "desecrated.stat_3261801346"
+                ],
+                "crafted": [
+                  "crafted.stat_3261801346"
+                ]
+              }
+            },
+            "translation": {
+              "string": "# to Dexterity"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 30,
+              "min": 28,
+              "max": 30
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Tempest",
+          "tier": 4,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% to Lightning Resistance",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_1671376347"
+                ],
+                "implicit": [
+                  "implicit.stat_1671376347"
+                ],
+                "fractured": [
+                  "fractured.stat_1671376347"
+                ],
+                "enchant": [
+                  "enchant.stat_1671376347"
+                ],
+                "rune": [
+                  "rune.stat_1671376347"
+                ],
+                "desecrated": [
+                  "desecrated.stat_1671376347"
+                ],
+                "crafted": [
+                  "crafted.stat_1671376347"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% to Lightning Resistance"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 28,
+              "min": 26,
+              "max": 30
+            }
+          }
+        ]
+      }
+    ],
+    "statsByType": [
+      {
+        "ref": "Adds # to # Lightning damage to Attacks",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 19,
+            "min": 17,
+            "max": 21
+          }
+        ]
+      },
+      {
+        "ref": "# to maximum Mana",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 42,
+            "min": 35,
+            "max": 54
+          }
+        ]
+      },
+      {
+        "ref": "#% increased Critical Damage Bonus",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 17,
+            "min": 15,
+            "max": 19
+          }
+        ]
+      },
+      {
+        "ref": "# to Dexterity",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 30,
+            "min": 28,
+            "max": 30
+          }
+        ]
+      },
+      {
+        "ref": "#% to Lightning Resistance",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 28,
+            "min": 26,
+            "max": 30
+          }
+        ]
+      }
+    ]
+  },
+  "filters": {
+    "searchExact": {
+      "baseType": "Commander Gauntlets",
+      "baseTypeTrade": "Commander Gauntlets"
+    },
+    "trade": {
+      "offline": false,
+      "onlineInLeague": false,
+      "listingType": "securable",
+      "listed": null,
+      "league": "Standard",
+      "collapseListings": "api"
+    },
+    "searchRelaxed": {
+      "category": "Gloves",
+      "disabled": false
+    },
+    "augmentSockets": {
+      "value": 1,
+      "disabled": true
+    },
+    "itemEditorSelection": {
+      "disabled": true,
+      "editing": false,
+      "value": "None"
+    },
+    "corrupted": {
+      "value": false,
+      "twice": false,
+      "exact": false
+    },
+    "rarity": {
+      "value": "nonunique",
+      "disabled": false
+    },
+    "itemLevel": {
+      "value": 76,
+      "disabled": true
+    },
+    "tempAugmentStorage": []
+  },
+  "stats": [
+    {
+      "tradeId": [
+        "item.armour"
+      ],
+      "statRef": "Armour: #",
+      "text": "Armour: #",
+      "tag": "property",
+      "disabled": false,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [],
+      "roll": {
+        "value": 112,
+        "min": 112,
+        "default": {
+          "min": 112,
+          "max": 113
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 1
+      }
+    },
+    {
+      "tradeId": [
+        "item.evasion_rating"
+      ],
+      "statRef": "Evasion Rating: #",
+      "text": "Evasion Rating: #",
+      "tag": "property",
+      "disabled": false,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [],
+      "roll": {
+        "value": 102,
+        "min": 101,
+        "default": {
+          "min": 101,
+          "max": 102
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 1
+      }
+    },
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_elemental_resistance"
+      ],
+      "statRef": "#% total Elemental Resistance",
+      "text": "#% total Elemental Resistance ",
+      "tag": "pseudo",
+      "disabled": false,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Tempest",
+          "tier": 4,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 28,
+        "min": 26,
+        "default": {
+          "min": 26,
+          "max": 30
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.5
+      }
+    },
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_lightning_resistance"
+      ],
+      "statRef": "#% total to Lightning Resistance",
+      "text": "#% total to Lightning Resistance ",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": "filters.hide_ele_res",
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Tempest",
+          "tier": 4,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 28,
+        "min": 26,
+        "default": {
+          "min": 26,
+          "max": 30
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.5
+      }
+    },
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_dexterity"
+      ],
+      "statRef": "+# total to Dexterity",
+      "text": "+# total to Dexterity ",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Jaguar",
+          "tier": 3,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 30,
+        "min": 28,
+        "default": {
+          "min": 28,
+          "max": 30
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 1
+      }
+    },
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_mana"
+      ],
+      "statRef": "+# total maximum Mana",
+      "text": "+# total maximum Mana ",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Teal",
+          "tier": 6,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 42,
+        "min": 37,
+        "default": {
+          "min": 37,
+          "max": 47
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.3684210526315789
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_1754445556"
+      ],
+      "statRef": "Adds # to # Lightning damage to Attacks",
+      "text": "Adds # to # Lightning damage to Attacks",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Arcing",
+          "tier": 4,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 19,
+        "min": 17,
+        "default": {
+          "min": 17,
+          "max": 21
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.5
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_3556824919"
+      ],
+      "statRef": "#% increased Critical Damage Bonus",
+      "text": "#% increased Critical Damage Bonus",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Anger",
+          "tier": 4,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 17,
+        "min": 15,
+        "default": {
+          "min": 15,
+          "max": 19
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.5
+      }
+    },
+    {
+      "tradeId": [
+        "item.has_empty_modifier"
+      ],
+      "statRef": "# Empty Modifier",
+      "text": "# Empty Modifier",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": "filters.hide_empty_mod",
+      "option": {
+        "value": 1
+      },
+      "oils": null,
+      "sources": [],
+      "roll": {
+        "value": 1,
+        "min": 1,
+        "default": {
+          "min": 1,
+          "max": 1
+        },
+        "dp": false,
+        "isNegated": false
+      }
+    }
+  ],
+  "rung0": {
+    "stats": [
+      "item.armour",
+      "item.evasion_rating",
+      "pseudo.pseudo_total_elemental_resistance",
+      "pseudo.pseudo_total_dexterity",
+      "pseudo.pseudo_total_mana",
+      "explicit.stat_1754445556",
+      "explicit.stat_3556824919"
+    ],
+    "body": "{\"query\":{\"status\":{\"option\":\"securable\"},\"stats\":[{\"type\":\"and\",\"filters\":[{\"id\":\"pseudo.pseudo_total_elemental_resistance\",\"value\":{\"min\":26},\"disabled\":false},{\"id\":\"pseudo.pseudo_total_dexterity\",\"value\":{\"min\":28},\"disabled\":false},{\"id\":\"pseudo.pseudo_total_mana\",\"value\":{\"min\":37},\"disabled\":false},{\"id\":\"explicit.stat_1754445556\",\"value\":{\"min\":17},\"disabled\":false},{\"id\":\"explicit.stat_3556824919\",\"value\":{\"min\":15},\"disabled\":false}]}],\"filters\":{\"trade_filters\":{\"filters\":{\"collapse\":{\"option\":\"true\"}}},\"type_filters\":{\"filters\":{\"category\":{\"option\":\"armour.gloves\"},\"rarity\":{\"option\":\"nonunique\"}}},\"misc_filters\":{\"filters\":{\"identified\":{\"option\":\"true\"},\"corrupted\":{\"option\":\"false\"},\"mirrored\":{\"option\":\"false\"},\"sanctified\":{\"option\":\"false\"}}},\"equipment_filters\":{\"filters\":{\"ar\":{\"min\":112},\"ev\":{\"min\":101}}}}},\"sort\":{\"price\":\"asc\"}}",
+    "bodyError": null
+  }
+}

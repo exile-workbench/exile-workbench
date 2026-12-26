@@ -1,0 +1,1 @@
+CREATE TABLE fixture_notes (id INTEGER PRIMARY KEY) STRICT;

@@ -1,0 +1,18 @@
+Item Class: Rings
+Rarity: Rare
+Hypnotic Gyre
+Prismatic Ring
+--------
+Requires: Level 35
+--------
+Item Level: 57
+--------
+{ Implicit Modifier }
++10(7-10)% to all Elemental Resistances
+--------
+{ Prefix Modifier "Glinting" (Tier: 9) }
+Adds 2(1-2) to 3 Physical Damage to Attacks
+{ Prefix Modifier "Cerulean" (Tier: 8) }
++59(55-64) to maximum Mana
+{ Suffix Modifier "of the Drake" (Tier: 6) }
++17(16-20)% to Fire Resistance

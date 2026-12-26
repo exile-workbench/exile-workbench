@@ -1,0 +1,85 @@
+{
+  "generator": "scripts/gen-poe2-supplement.mjs",
+  "sources": {
+    "file": "scripts/data/poe2-supplement-sources.json",
+    "sha256": "ada7c85cc2dccd5d86d35b56119e3ac0b5573114ca89920099b897b822cf537a",
+    "origins": {
+      "ggg-items.json": "the trade2 site, data/items (Grinding Gear Games), saved 24.12.2026",
+      "ggg-stats.json": "the trade2 site, data/stats (Grinding Gear Games), saved 24.12.2026",
+      "repoe-base-items.json": "RePoE fork, PoE2 export 1.0.1.2.2 (exporter: MIT, Copyright (c) 2016 brather1ng)",
+      "repoe-item-classes.json": "RePoE fork, PoE2 export 1.0.1.2.2 (exporter: MIT, Copyright (c) 2016 brather1ng)",
+      "pob2-stat-descriptions.lua": "Path of Building PoE2 01b8050f8 (MIT, Copyright (c) 2016 David Gowor)"
+    }
+  },
+  "missing": {
+    "uniques": 52,
+    "bases": 33,
+    "statIds": 213
+  },
+  "added": {
+    "uniques": 52,
+    "bases": 33,
+    "statIds": 159,
+    "statLines": 58
+  },
+  "skipped": {
+    "an option stat with no known line on an item": [
+      "explicit.forgemarked|1 Forgemark (Weapons)",
+      "explicit.forgemarked|10 Forgemark (Jewel)",
+      "explicit.forgemarked|11 Bloodmarked by Komaki",
+      "explicit.forgemarked|12 Bloodmarked by Eldra",
+      "explicit.forgemarked|13 Bloodmarked by Rithva",
+      "explicit.forgemarked|14 Bloodmarked by Sevira (Jewellery)",
+      "explicit.forgemarked|16 Upgrading Forgemark",
+      "explicit.forgemarked|17 Upgrading Forgemark (Weapons)",
+      "explicit.forgemarked|18 Upgrading Forgemark (Armour)",
+      "explicit.forgemarked|19 Upgrading Forgemark (Jewellery)",
+      "explicit.forgemarked|2 Greater Forgemark (Weapons)",
+      "explicit.forgemarked|3 Perfect Forgemark (Weapons)",
+      "explicit.forgemarked|4 Forgemark (Armour)",
+      "explicit.forgemarked|5 Greater Forgemark (Armour)",
+      "explicit.forgemarked|6 Perfect Forgemark (Armour)",
+      "explicit.forgemarked|7 Forgemark (Jewellery)",
+      "explicit.forgemarked|8 Greater Forgemark (Jewellery)",
+      "explicit.forgemarked|9 Perfect Forgemark (Jewellery)",
+      "explicit.stat_3076483222|136 Sacrifice up to 20 Glassblower's Baubles to receive double on Trial completion",
+      "explicit.stat_3076483222|19846 Sacrifice up to 20 Artificer's Orbs to receive double on Trial completion",
+      "explicit.stat_3076483222|19854 Sacrifice up to 3 Orb of Annulments to receive double on Trial completion",
+      "explicit.stat_3076483222|20358 Sacrifice up to 10 Orbs of Alchemy to receive double on Trial completion",
+      "explicit.stat_3076483222|30874 Sacrifice up to 10 Greater Regal Orbs to receive double on Trial completion",
+      "explicit.stat_3076483222|32821 Sacrifice up to 20 Blacksmith's Whetstones to receive double on Trial completion",
+      "explicit.stat_3076483222|38303 Sacrifice up to 20 Arcanist's Etchers to receive double on Trial completion",
+      "explicit.stat_3076483222|42106 Sacrifice up to 5 Greater Chaos Orbs to receive double on Trial completion",
+      "explicit.stat_3076483222|45026 Sacrifice up to 3 Orbs of Chance to receive double on Trial completion",
+      "explicit.stat_3076483222|4897 Sacrifice up to 20 Armourer's Scraps to receive double on Trial completion",
+      "explicit.stat_3076483222|49977 Sacrifice up to 10 Chaos Orbs to receive double on Trial completion",
+      "explicit.stat_3076483222|51981 Sacrifice up to 3 Perfect Regal Orbs to receive double on Trial completion",
+      "explicit.stat_3076483222|53954 Sacrifice up to 10 Gemcutter's Prisms to receive double on Trial completion",
+      "explicit.stat_3076483222|54496 Sacrifice up to 20 Regal Orbs to receive double on Trial completion",
+      "explicit.stat_3076483222|56025 Sacrifice up to 3 Perfect Chaos Orbs to receive double on Trial completion",
+      "explicit.stat_3076483222|61382 Sacrifice up to 2 Divine Orbs to receive double on Trial completion",
+      "explicit.stat_3076483222|62634 Sacrifice up to 20 Exalted Orbs to receive double on Trial completion",
+      "explicit.stat_3076483222|64921 Sacrifice up to 10 Vaal Orbs to receive double on Trial completion",
+      "explicit.stat_3076483222|6774 Sacrifice up to 3 Perfect Exalted Orbs to receive double on Trial completion",
+      "explicit.stat_3076483222|8084 Sacrifice up to 10 Greater Exalted Orbs to receive double on Trial completion",
+      "fractured.forgemarked|1 Forgemark (Weapons)",
+      "fractured.forgemarked|10 Forgemark (Jewel)",
+      "fractured.forgemarked|11 Bloodmarked by Komaki",
+      "fractured.forgemarked|12 Bloodmarked by Eldra",
+      "fractured.forgemarked|13 Bloodmarked by Rithva",
+      "fractured.forgemarked|14 Bloodmarked by Sevira (Jewellery)",
+      "fractured.forgemarked|18 Upgrading Forgemark (Armour)",
+      "fractured.forgemarked|2 Greater Forgemark (Weapons)",
+      "fractured.forgemarked|3 Perfect Forgemark (Weapons)",
+      "fractured.forgemarked|4 Forgemark (Armour)",
+      "fractured.forgemarked|5 Greater Forgemark (Armour)",
+      "fractured.forgemarked|6 Perfect Forgemark (Armour)",
+      "fractured.forgemarked|7 Forgemark (Jewellery)",
+      "fractured.forgemarked|8 Greater Forgemark (Jewellery)",
+      "fractured.forgemarked|9 Perfect Forgemark (Jewellery)"
+    ],
+    "a text EE2 holds under another value": [
+      "enchant.stat_2954116742|9609 Allocates Prospero's Pact"
+    ]
+  }
+}

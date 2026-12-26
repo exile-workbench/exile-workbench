@@ -1,0 +1,25 @@
+Item Class: Shields
+Rarity: Rare
+Kraken Guard
+Venerable Defender
+--------
+Block chance: 26%
+Armour: 312 (augmented)
+Evasion Rating: 285 (augmented)
+--------
+Requires: Level 65, 49 Str, 49 Dex
+--------
+Sockets: S 
+--------
+Item Level: 79
+--------
+Grants Skill: Raise Shield
+--------
+{ Prefix Modifier "Fortified" (Tier: 2) — Defences }
+48(43-50)% increased Armour and Evasion
+{ Prefix Modifier "Vigorous" (Tier: 3) — Life }
++176(175-189) to maximum Life
+{ Suffix Modifier "of Magma" (Tier: 2) — Elemental, Fire, Resistance }
++36(36-40)% to Fire Resistance
+{ Suffix Modifier "of the Goliath" (Tier: 3) — Attribute }
++27(25-27) to Strength

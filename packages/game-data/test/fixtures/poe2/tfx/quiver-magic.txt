@@ -1,0 +1,15 @@
+Item Class: Quivers
+Rarity: Magic
+Rapid Primed Quiver of Renown
+--------
+Requires: Level 55
+--------
+Item Level: 70
+--------
+{ Implicit Modifier — Attack, Speed }
+9(7-10)% increased Attack Speed
+--------
+{ Prefix Modifier "Rapid" (Tier: 2) — Speed }
+38(34-41)% increased Projectile Speed
+{ Suffix Modifier "of Renown" (Tier: 1) — Attack, Speed }
+14(14-16)% increased Attack Speed

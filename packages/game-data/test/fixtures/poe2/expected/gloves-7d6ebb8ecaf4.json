@@ -1,0 +1,521 @@
+{
+  "oracle": "poe2/renderer/src: parseClipboard -> createPresets (the active preset) -> createTradeRequest over the suggester rung 0 (cloneStats + unimpose); pseudo rules on (#513); the live trade-data lookups stubbed to no-ops",
+  "item": "gloves-7d6ebb8ecaf4.txt",
+  "opts": {
+    "league": "Standard",
+    "currency": null,
+    "listingType": "securable",
+    "collapseListings": "api",
+    "activateStockFilter": false,
+    "searchStatRange": 10,
+    "useEn": true,
+    "defaultAllSelected": false
+  },
+  "active": "filters.preset_pseudo",
+  "parsed": {
+    "rarity": "Rare",
+    "category": "Gloves",
+    "name": "Cultist Gauntlets",
+    "refName": "Cultist Gauntlets",
+    "itemLevel": 77,
+    "quality": null,
+    "isUnidentified": false,
+    "isCorrupted": false,
+    "isMirrored": false,
+    "isFractured": false,
+    "isSanctified": false,
+    "requires": {
+      "level": 75,
+      "str": 52,
+      "dex": 52,
+      "int": 0
+    },
+    "note": null,
+    "unknownModifiers": [],
+    "newMods": [
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Burning",
+          "tier": 6,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "Adds # to # Fire damage to Attacks",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_1573130764"
+                ],
+                "implicit": [
+                  "implicit.stat_1573130764"
+                ],
+                "fractured": [
+                  "fractured.stat_1573130764"
+                ],
+                "rune": [
+                  "rune.stat_1573130764"
+                ],
+                "desecrated": [
+                  "desecrated.stat_1573130764"
+                ]
+              }
+            },
+            "translation": {
+              "string": "Adds # to # Fire damage to Attacks"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 11.5,
+              "min": 11.5,
+              "max": 14
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Stalwart",
+          "tier": 6,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "# to maximum Life",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_3299347043"
+                ],
+                "implicit": [
+                  "implicit.stat_3299347043"
+                ],
+                "fractured": [
+                  "fractured.stat_3299347043"
+                ],
+                "enchant": [
+                  "enchant.stat_3299347043"
+                ],
+                "rune": [
+                  "rune.stat_3299347043"
+                ],
+                "desecrated": [
+                  "desecrated.stat_3299347043"
+                ],
+                "crafted": [
+                  "crafted.stat_3299347043"
+                ]
+              }
+            },
+            "translation": {
+              "string": "# to maximum Life"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 49,
+              "min": 40,
+              "max": 59
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Rejuvenation",
+          "tier": 4,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "Gain # Life per Enemy Hit with Attacks",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_2797971005"
+                ],
+                "implicit": [
+                  "implicit.stat_2797971005"
+                ],
+                "fractured": [
+                  "fractured.stat_2797971005"
+                ],
+                "rune": [
+                  "rune.stat_2797971005"
+                ],
+                "desecrated": [
+                  "desecrated.stat_2797971005"
+                ]
+              }
+            },
+            "translation": {
+              "string": "Gain # Life per Enemy Hit with Attacks"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 2,
+              "min": 2,
+              "max": 2
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Vanquishing",
+          "tier": 4,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "Gain # Life per enemy killed",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_3695891184"
+                ],
+                "implicit": [
+                  "implicit.stat_3695891184"
+                ],
+                "fractured": [
+                  "fractured.stat_3695891184"
+                ],
+                "enchant": [
+                  "enchant.stat_3695891184"
+                ],
+                "rune": [
+                  "rune.stat_3695891184"
+                ],
+                "desecrated": [
+                  "desecrated.stat_3695891184"
+                ]
+              }
+            },
+            "translation": {
+              "string": "Gain # Life per enemy killed"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 36,
+              "min": 29,
+              "max": 40
+            }
+          }
+        ]
+      }
+    ],
+    "statsByType": [
+      {
+        "ref": "Adds # to # Fire damage to Attacks",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 11.5,
+            "min": 11.5,
+            "max": 14
+          }
+        ]
+      },
+      {
+        "ref": "# to maximum Life",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 49,
+            "min": 40,
+            "max": 59
+          }
+        ]
+      },
+      {
+        "ref": "Gain # Life per Enemy Hit with Attacks",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 2,
+            "min": 2,
+            "max": 2
+          }
+        ]
+      },
+      {
+        "ref": "Gain # Life per enemy killed",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 36,
+            "min": 29,
+            "max": 40
+          }
+        ]
+      }
+    ]
+  },
+  "filters": {
+    "searchExact": {
+      "baseType": "Cultist Gauntlets",
+      "baseTypeTrade": "Cultist Gauntlets"
+    },
+    "trade": {
+      "offline": false,
+      "onlineInLeague": false,
+      "listingType": "securable",
+      "listed": null,
+      "league": "Standard",
+      "collapseListings": "api"
+    },
+    "searchRelaxed": {
+      "category": "Gloves",
+      "disabled": false
+    },
+    "augmentSockets": {
+      "value": 1,
+      "disabled": true
+    },
+    "itemEditorSelection": {
+      "disabled": true,
+      "editing": false,
+      "value": "None"
+    },
+    "corrupted": {
+      "value": false,
+      "twice": false,
+      "exact": false
+    },
+    "rarity": {
+      "value": "nonunique",
+      "disabled": false
+    },
+    "itemLevel": {
+      "value": 77,
+      "disabled": true
+    },
+    "tempAugmentStorage": []
+  },
+  "stats": [
+    {
+      "tradeId": [
+        "item.armour"
+      ],
+      "statRef": "Armour: #",
+      "text": "Armour: #",
+      "tag": "property",
+      "disabled": false,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [],
+      "roll": {
+        "value": 117,
+        "min": 117,
+        "default": {
+          "min": 117,
+          "max": 118
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 1
+      }
+    },
+    {
+      "tradeId": [
+        "item.evasion_rating"
+      ],
+      "statRef": "Evasion Rating: #",
+      "text": "Evasion Rating: #",
+      "tag": "property",
+      "disabled": false,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [],
+      "roll": {
+        "value": 108,
+        "min": 107,
+        "default": {
+          "min": 107,
+          "max": 108
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 1
+      }
+    },
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_life"
+      ],
+      "statRef": "+# total maximum Life",
+      "text": "+# total maximum Life ",
+      "tag": "pseudo",
+      "disabled": false,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Stalwart",
+          "tier": 6,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 49,
+        "min": 44,
+        "default": {
+          "min": 44,
+          "max": 54
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.47368421052631576
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_1573130764"
+      ],
+      "statRef": "Adds # to # Fire damage to Attacks",
+      "text": "Adds # to # Fire damage to Attacks",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Burning",
+          "tier": 6,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 11,
+        "min": 11,
+        "default": {
+          "min": 11,
+          "max": 13
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_2797971005"
+      ],
+      "statRef": "Gain # Life per Enemy Hit with Attacks",
+      "text": "Gain # Life per Enemy Hit with Attacks",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Rejuvenation",
+          "tier": 4,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 2,
+        "min": 2,
+        "default": {
+          "min": 2,
+          "max": 2
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 1
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_3695891184"
+      ],
+      "statRef": "Gain # Life per enemy killed",
+      "text": "Gain # Life per enemy killed",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Vanquishing",
+          "tier": 4,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 36,
+        "min": 32,
+        "default": {
+          "min": 32,
+          "max": 40
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.6363636363636364
+      }
+    },
+    {
+      "tradeId": [
+        "item.has_empty_modifier"
+      ],
+      "statRef": "# Empty Modifier",
+      "text": "# Empty Modifier",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": "filters.hide_empty_mod",
+      "option": {
+        "value": 0
+      },
+      "oils": null,
+      "sources": [],
+      "roll": {
+        "value": 2,
+        "min": 2,
+        "default": {
+          "min": 2,
+          "max": 2
+        },
+        "dp": false,
+        "isNegated": false
+      }
+    }
+  ],
+  "rung0": {
+    "stats": [
+      "item.armour",
+      "item.evasion_rating",
+      "pseudo.pseudo_total_life",
+      "explicit.stat_1573130764",
+      "explicit.stat_2797971005",
+      "explicit.stat_3695891184"
+    ],
+    "body": "{\"query\":{\"status\":{\"option\":\"securable\"},\"stats\":[{\"type\":\"and\",\"filters\":[{\"id\":\"pseudo.pseudo_total_life\",\"value\":{\"min\":44},\"disabled\":false},{\"id\":\"explicit.stat_1573130764\",\"value\":{\"min\":11},\"disabled\":false},{\"id\":\"explicit.stat_2797971005\",\"value\":{\"min\":2},\"disabled\":false},{\"id\":\"explicit.stat_3695891184\",\"value\":{\"min\":32},\"disabled\":false}]}],\"filters\":{\"trade_filters\":{\"filters\":{\"collapse\":{\"option\":\"true\"}}},\"type_filters\":{\"filters\":{\"category\":{\"option\":\"armour.gloves\"},\"rarity\":{\"option\":\"nonunique\"}}},\"misc_filters\":{\"filters\":{\"identified\":{\"option\":\"true\"},\"corrupted\":{\"option\":\"false\"},\"mirrored\":{\"option\":\"false\"},\"sanctified\":{\"option\":\"false\"}}},\"equipment_filters\":{\"filters\":{\"ar\":{\"min\":117},\"ev\":{\"min\":107}}}}},\"sort\":{\"price\":\"asc\"}}",
+    "bodyError": null
+  }
+}

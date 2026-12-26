@@ -1,0 +1,19 @@
+Item Class: Gloves
+Rarity: Rare
+Bramble Grip
+Grim Gloves
+--------
+Energy Shield: 45
+--------
+Requires: Level 65, 80 Int
+--------
+Item Level: 75
+--------
+{ Prefix Modifier "Gleaming" (Tier: 5) }
+Adds 6(5-7) to 9(9-13) Physical Damage to Attacks
+{ Suffix Modifier "of the Leopard" (Tier: 4) }
++27(25-27) to Dexterity
+{ Suffix Modifier "of the Drake" (Tier: 6) }
++17(16-20)% to Fire Resistance
+{ Suffix Modifier "of Buffering" (Tier: 1) }
+16(16-19)% increased Energy Shield Recharge Rate

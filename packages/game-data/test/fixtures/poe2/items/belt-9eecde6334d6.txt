@@ -1,0 +1,22 @@
+Item Class: Belts
+Rarity: Rare
+Pandemonium Bond
+Wide Belt
+--------
+Requires: Level 43
+--------
+Item Level: 75
+--------
+{ Implicit Modifier }
+Has 1(1-3) Charm Slot
+{ Implicit Modifier }
+28(20-30)% increased Flask Charges gained
+--------
+{ Prefix Modifier "Virile" (Tier: 3) }
++110(100-119) to maximum Life
+{ Prefix Modifier "Cerulean" (Tier: 5) }
++56(55-64) to maximum Mana
+{ Suffix Modifier "of the Gorilla" (Tier: 5) }
++24(21-24) to Strength
+{ Suffix Modifier "of Pouring" (Tier: 3) }
+26(23-28)% increased Flask Charges gained

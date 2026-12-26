@@ -1,0 +1,477 @@
+{
+  "oracle": "poe2/renderer/src: parseClipboard -> createPresets (the active preset) -> createTradeRequest over the suggester rung 0 (cloneStats + unimpose); pseudo rules on (#513); the live trade-data lookups stubbed to no-ops",
+  "item": "spec-rare-map.txt",
+  "opts": {
+    "league": "Standard",
+    "currency": null,
+    "listingType": "securable",
+    "collapseListings": "api",
+    "activateStockFilter": false,
+    "searchStatRange": 10,
+    "useEn": true,
+    "defaultAllSelected": false
+  },
+  "active": "filters.preset_pseudo",
+  "parsed": {
+    "rarity": "Rare",
+    "category": "Map",
+    "name": "Waystone (Tier 14)",
+    "refName": "Waystone (Tier 14)",
+    "itemLevel": 80,
+    "quality": null,
+    "isUnidentified": false,
+    "isCorrupted": false,
+    "isMirrored": false,
+    "isFractured": false,
+    "isSanctified": false,
+    "requires": null,
+    "note": null,
+    "unknownModifiers": [
+      {
+        "text": "+26(26-30)% to Monster Critical Damage Bonus",
+        "type": "explicit"
+      }
+    ],
+    "newMods": [
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Shocking",
+          "tier": 1,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "Area has patches of Shocked Ground",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_3477720557"
+                ],
+                "fractured": [
+                  "fractured.stat_3477720557"
+                ],
+                "desecrated": [
+                  "desecrated.stat_3477720557"
+                ]
+              }
+            },
+            "translation": {
+              "string": "Area has patches of Shocked Ground"
+            },
+            "roll": null
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Painful",
+          "tier": 1,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% increased Monster Damage",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_1890519597"
+                ],
+                "fractured": [
+                  "fractured.stat_1890519597"
+                ],
+                "desecrated": [
+                  "desecrated.stat_1890519597"
+                ],
+                "sanctum": [
+                  "sanctum.stat_1890519597"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% increased Monster Damage"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 28,
+              "min": 26,
+              "max": 30
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Splitting",
+          "tier": 2,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "Monsters fire # additional Projectiles",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_1309819744"
+                ],
+                "desecrated": [
+                  "desecrated.stat_1309819744"
+                ]
+              }
+            },
+            "translation": {
+              "string": "Monsters fire # additional Projectiles"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 2,
+              "min": 2,
+              "max": 2
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Destruction",
+          "tier": 1,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "Monsters have #% increased Critical Hit Chance",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_2753083623"
+                ],
+                "fractured": [
+                  "fractured.stat_2753083623"
+                ],
+                "desecrated": [
+                  "desecrated.stat_2753083623"
+                ]
+              }
+            },
+            "translation": {
+              "string": "Monsters have #% increased Critical Hit Chance"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 293,
+              "min": 260,
+              "max": 300
+            }
+          }
+        ]
+      }
+    ],
+    "statsByType": [
+      {
+        "ref": "Area has patches of Shocked Ground",
+        "type": "explicit",
+        "sources": [
+          {}
+        ]
+      },
+      {
+        "ref": "#% increased Monster Damage",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 28,
+            "min": 26,
+            "max": 30
+          }
+        ]
+      },
+      {
+        "ref": "Monsters fire # additional Projectiles",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 2,
+            "min": 2,
+            "max": 2
+          }
+        ]
+      },
+      {
+        "ref": "Monsters have #% increased Critical Hit Chance",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 293,
+            "min": 260,
+            "max": 300
+          }
+        ]
+      }
+    ]
+  },
+  "filters": {
+    "searchExact": {
+      "baseType": "Waystone (Tier 14)",
+      "baseTypeTrade": "Waystone (Tier 14)"
+    },
+    "trade": {
+      "offline": false,
+      "onlineInLeague": false,
+      "listingType": "securable",
+      "listed": null,
+      "league": "Standard",
+      "collapseListings": "api"
+    },
+    "searchRelaxed": {
+      "category": "Map",
+      "disabled": false
+    },
+    "mapTier": {
+      "value": 14,
+      "disabled": false
+    },
+    "itemEditorSelection": {
+      "disabled": true,
+      "editing": false,
+      "value": "None"
+    },
+    "rarity": {
+      "value": "nonunique",
+      "disabled": false
+    },
+    "fractured": {
+      "value": false
+    }
+  },
+  "stats": [
+    {
+      "tradeId": [
+        "item.map_revives"
+      ],
+      "statRef": "Revives Available: #",
+      "text": "Revives Available: #",
+      "tag": "property",
+      "disabled": true,
+      "hidden": "filters.hide_revives",
+      "option": null,
+      "oils": null,
+      "sources": [],
+      "roll": {
+        "value": 2,
+        "min": 2,
+        "default": {
+          "min": 2,
+          "max": 2
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 1
+      }
+    },
+    {
+      "tradeId": [
+        "item.map_pack_size"
+      ],
+      "statRef": "Monster Pack Size: #",
+      "text": "Monster Pack Size: #",
+      "tag": "property",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [],
+      "roll": {
+        "value": 34,
+        "min": 34,
+        "default": {
+          "min": 34,
+          "max": 34
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 1
+      }
+    },
+    {
+      "tradeId": [
+        "item.map_rare_monsters"
+      ],
+      "statRef": "Rare Monsters: #",
+      "text": "Rare Monsters: #",
+      "tag": "property",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [],
+      "roll": {
+        "value": 28,
+        "min": 28,
+        "default": {
+          "min": 28,
+          "max": 28
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 1
+      }
+    },
+    {
+      "tradeId": [
+        "item.map_drop_chance"
+      ],
+      "statRef": "Waystone Drop Chance: #%",
+      "text": "Waystone Drop Chance: #%",
+      "tag": "property",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [],
+      "roll": {
+        "value": 75,
+        "min": 75,
+        "default": {
+          "min": 75,
+          "max": 75
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 1
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_3477720557"
+      ],
+      "statRef": "Area has patches of Shocked Ground",
+      "text": "Area has patches of Shocked Ground",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": "filters.hide_for_map",
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Shocking",
+          "tier": 1,
+          "tags": []
+        }
+      ],
+      "roll": null
+    },
+    {
+      "tradeId": [
+        "explicit.stat_1890519597"
+      ],
+      "statRef": "#% increased Monster Damage",
+      "text": "#% increased Monster Damage",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": "filters.hide_for_map",
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Painful",
+          "tier": 1,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 28,
+        "min": 26,
+        "default": {
+          "min": 26,
+          "max": 30
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.5
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_1309819744"
+      ],
+      "statRef": "Monsters fire # additional Projectiles",
+      "text": "Monsters fire # additional Projectiles",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": "filters.hide_for_map",
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Splitting",
+          "tier": 2,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 2,
+        "min": 2,
+        "default": {
+          "min": 2,
+          "max": 2
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 1
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_2753083623"
+      ],
+      "statRef": "Monsters have #% increased Critical Hit Chance",
+      "text": "Monsters have #% increased Critical Hit Chance",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": "filters.hide_for_map",
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Destruction",
+          "tier": 1,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 293,
+        "min": 263,
+        "default": {
+          "min": 263,
+          "max": 300
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.825
+      }
+    }
+  ],
+  "rung0": {
+    "stats": [],
+    "body": "{\"query\":{\"status\":{\"option\":\"securable\"},\"stats\":[{\"type\":\"and\",\"filters\":[]}],\"filters\":{\"trade_filters\":{\"filters\":{\"collapse\":{\"option\":\"true\"}}},\"type_filters\":{\"filters\":{\"rarity\":{\"option\":\"rare\"}}},\"map_filters\":{\"filters\":{\"map_tier\":{\"min\":14,\"max\":14},\"map_revives\":{\"min\":2},\"map_packsize\":{\"min\":34},\"map_bonus\":{\"min\":75}}},\"misc_filters\":{\"filters\":{\"identified\":{\"option\":\"true\"},\"fractured_item\":{\"option\":\"false\"}}}},\"type\":\"Waystone (Tier 14)\"},\"sort\":{\"price\":\"asc\"}}",
+    "bodyError": null
+  }
+}

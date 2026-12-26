@@ -1,0 +1,5 @@
+// provenance: hand-written for the browser-ext fitness test (S32 AC20), 09.12.2026.
+export const answer = {
+  'x-rate-limit-ip': '5:10:60',
+  'set-cookie': 'planted=1; Path=/',
+};

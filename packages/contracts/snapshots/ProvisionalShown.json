@@ -1,0 +1,161 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "unit": {
+      "type": "string",
+      "enum": ["exalted", "chaos", "divine"]
+    },
+    "price": {
+      "anyOf": [
+        {
+          "type": "number",
+          "minimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "priceUnder": {
+      "type": "boolean",
+      "const": true
+    },
+    "band": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "low": {
+              "type": "number",
+              "minimum": 0
+            },
+            "high": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "required": ["low", "high"],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "info": {
+      "type": "null"
+    },
+    "stack": {
+      "type": "object",
+      "properties": {
+        "size": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "total": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "required": ["size", "total"],
+      "additionalProperties": false
+    },
+    "alt": {
+      "type": "object",
+      "properties": {
+        "amount": {
+          "type": "number",
+          "minimum": 0
+        },
+        "unit": {
+          "type": "string",
+          "enum": ["exalted", "chaos", "divine"]
+        }
+      },
+      "required": ["amount", "unit"],
+      "additionalProperties": false
+    },
+    "market": {
+      "type": "object",
+      "properties": {
+        "asks": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "comparables": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "outliers": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "own": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": ["asks", "comparables", "outliers", "own"],
+      "additionalProperties": false
+    },
+    "chaos": {
+      "type": "object",
+      "properties": {
+        "price": {
+          "type": "number",
+          "minimum": 0
+        },
+        "band": {
+          "type": "object",
+          "properties": {
+            "low": {
+              "type": "number",
+              "minimum": 0
+            },
+            "high": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "required": ["low", "high"],
+          "additionalProperties": false
+        },
+        "rates": {
+          "type": "object",
+          "properties": {
+            "divine": {
+              "type": "number",
+              "minimum": 0
+            },
+            "exalted": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "required": ["divine"],
+          "additionalProperties": false
+        },
+        "marketAsks": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "required": ["price", "band", "rates"],
+      "additionalProperties": false
+    }
+  },
+  "required": ["unit", "price", "band", "info"],
+  "additionalProperties": false
+}

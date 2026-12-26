@@ -1,0 +1,20 @@
+Item Class: Helmets
+Rarity: Rare
+Spirit Horn
+Hallowed Crown
+--------
+Armour: 207 (augmented)
+Energy Shield: 59 (augmented)
+--------
+Requires: Level 54, 42 Str, 42 Int
+--------
+Item Level: 76
+--------
+{ Prefix Modifier "Ingrained" (Tier: 6) }
+37(27-42)% increased Armour and Energy Shield
+{ Prefix Modifier "Cerulean" (Tier: 6) }
++60(55-64) to maximum Mana
+{ Suffix Modifier "of the Walrus" (Tier: 4) }
++30(26-30)% to Cold Resistance
+{ Suffix Modifier "of Covering" (Tier: 5) }
++14(14-19)% of Armour also applies to Elemental Damage

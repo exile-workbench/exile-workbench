@@ -1,0 +1,89 @@
+{
+  "oracle": "poe2/renderer/src: parseClipboard -> createPresets (the active preset) -> createTradeRequest over the suggester rung 0 (cloneStats + unimpose); pseudo rules on (#513); the live trade-data lookups stubbed to no-ops",
+  "item": "spec-hand-normal-body-armour.txt",
+  "opts": {
+    "league": "Standard",
+    "currency": null,
+    "listingType": "securable",
+    "collapseListings": "api",
+    "activateStockFilter": false,
+    "searchStatRange": 10,
+    "useEn": true,
+    "defaultAllSelected": false
+  },
+  "active": "filters.preset_exact",
+  "parsed": {
+    "rarity": "Normal",
+    "category": "Body Armour",
+    "name": "Vaal Cuirass",
+    "refName": "Vaal Cuirass",
+    "itemLevel": 82,
+    "quality": 20,
+    "isUnidentified": false,
+    "isCorrupted": false,
+    "isMirrored": false,
+    "isFractured": false,
+    "isSanctified": false,
+    "requires": {
+      "level": 37,
+      "str": 60,
+      "dex": 0,
+      "int": 0
+    },
+    "note": null,
+    "unknownModifiers": [],
+    "newMods": [],
+    "statsByType": []
+  },
+  "filters": {
+    "searchExact": {
+      "baseType": "Vaal Cuirass",
+      "baseTypeTrade": "Vaal Cuirass"
+    },
+    "trade": {
+      "offline": false,
+      "onlineInLeague": false,
+      "listingType": "securable",
+      "listed": null,
+      "league": "Standard",
+      "collapseListings": "api"
+    },
+    "searchRelaxed": {
+      "category": "Body Armour",
+      "disabled": true
+    },
+    "augmentSockets": {
+      "value": 2,
+      "disabled": true
+    },
+    "itemEditorSelection": {
+      "disabled": true,
+      "editing": false,
+      "value": "None"
+    },
+    "corrupted": {
+      "value": false,
+      "twice": false,
+      "exact": false
+    },
+    "rarity": {
+      "value": "normal",
+      "disabled": false
+    },
+    "fractured": {
+      "value": false
+    },
+    "itemLevel": {
+      "value": 82,
+      "disabled": false
+    },
+    "tempAugmentStorage": []
+  },
+  "stats": [],
+  "rung0": {
+    "stats": [],
+    "body": "{\"query\":{\"status\":{\"option\":\"securable\"},\"stats\":[{\"type\":\"and\",\"filters\":[]}],\"filters\":{\"trade_filters\":{\"filters\":{\"collapse\":{\"option\":\"true\"}}},\"type_filters\":{\"filters\":{\"rarity\":{\"option\":\"normal\"},\"ilvl\":{\"min\":82}}},\"misc_filters\":{\"filters\":{\"identified\":{\"option\":\"true\"},\"corrupted\":{\"option\":\"false\"},\"fractured_item\":{\"option\":\"false\"},\"mirrored\":{\"option\":\"false\"},\"sanctified\":{\"option\":\"false\"}}}},\"type\":\"Vaal Cuirass\"},\"sort\":{\"price\":\"asc\"}}",
+    "bodyError": null,
+    "deviation": "D564: no stat row, EE2 selects the implicit"
+  }
+}

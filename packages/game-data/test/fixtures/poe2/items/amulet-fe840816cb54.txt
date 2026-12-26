@@ -1,0 +1,20 @@
+Item Class: Amulets
+Rarity: Rare
+Gale Braid
+Lapis Amulet
+--------
+Requires: Level 37
+--------
+Item Level: 81
+--------
+{ Implicit Modifier }
++13(10-15) to Intelligence
+--------
+{ Prefix Modifier "Hale" (Tier: 9) }
++11(10-19) to maximum Life
+{ Prefix Modifier "Hoarder's" (Tier: 1) }
+17(16-19)% increased Rarity of Items found
+{ Suffix Modifier "of Havoc" (Tier: 5) }
+16(15-19)% increased Critical Hit Chance
+{ Suffix Modifier "of the Student" (Tier: 7) }
++9(9-12) to Intelligence

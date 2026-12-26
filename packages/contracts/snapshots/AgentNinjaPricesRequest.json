@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "items": {
+      "minItems": 1,
+      "maxItems": 200,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "maxLength": 500
+          },
+          "kind": {
+            "type": "string",
+            "enum": ["unique", "relic", "gem", "cluster"]
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 500
+          },
+          "baseType": {
+            "type": "string",
+            "maxLength": 500
+          },
+          "links": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 6
+          },
+          "level": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "quality": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "corrupted": {
+            "type": "boolean"
+          },
+          "passives": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "itemLevel": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "enchant": {
+            "type": "string",
+            "maxLength": 500
+          },
+          "text": {
+            "type": "string"
+          },
+          "mutated": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 500
+            }
+          }
+        },
+        "required": ["key", "kind"],
+        "additionalProperties": false
+      }
+    },
+    "purpose": {
+      "type": "string",
+      "maxLength": 500
+    },
+    "build": {
+      "anyOf": [
+        {
+          "type": "string",
+          "maxLength": 500
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "game": {
+      "type": "string",
+      "enum": ["poe1", "poe2"]
+    }
+  },
+  "required": ["items", "purpose"],
+  "additionalProperties": false
+}

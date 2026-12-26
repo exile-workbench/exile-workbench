@@ -1,0 +1,20 @@
+Item Class: Helmets
+Rarity: Rare
+Havoc Salvation
+Jade Tiara
+--------
+Energy Shield: 82 (augmented)
+--------
+Requires: Level 50, 71 Int
+--------
+Item Level: 50
+--------
+{ Prefix Modifier "Imbued" (Tier: 6) }
+13(6-13)% increased Energy Shield
++6(6-8) to maximum Mana
+{ Prefix Modifier "Collector's" (Tier: 2) }
+14(12-15)% increased Rarity of Items found
+{ Suffix Modifier "of the Taskmaster" (Tier: 2) }
++1 to Level of all Minion Skills
+{ Suffix Modifier "of Convalescence" (Tier: 2) }
+15.3(13.1-18) Life Regeneration per second

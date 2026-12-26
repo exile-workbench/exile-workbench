@@ -1,0 +1,16 @@
+{
+  "copies": "synthetic",
+  "method": "GET",
+  "path": "/character-window/get-stash-items?accountName=Seller1%230001&realm=pc&league=Mercenaries&tabs=1&tabIndex=0",
+  "status": 200,
+  "headers": {
+    "content-type": "application/json",
+    "x-rate-limit-policy": "backend-item-request-limit",
+    "x-rate-limit-rules": "Account,Ip",
+    "x-rate-limit-account": "30:60:60,100:1800:600",
+    "x-rate-limit-account-state": "1:60:0,1:1800:0",
+    "x-rate-limit-ip": "45:60:120,180:1800:600",
+    "x-rate-limit-ip-state": "1:60:0,1:1800:0"
+  },
+  "body": "{\"numTabs\":4,\"tabs\":[{\"n\":\"Currency\",\"i\":0,\"id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"type\":\"CurrencyStash\",\"hidden\":false,\"selected\":true,\"colour\":{\"r\":255,\"g\":128,\"b\":0}},{\"n\":\"Maps\",\"i\":1,\"id\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"type\":\"PremiumStash\",\"hidden\":false,\"selected\":false,\"colour\":{\"r\":99,\"g\":128,\"b\":0}},{\"n\":\"Junk\",\"i\":2,\"id\":\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\",\"type\":\"NormalStash\",\"hidden\":false,\"selected\":false,\"colour\":{\"r\":124,\"g\":84,\"b\":54}},{\"n\":\"Dump\",\"i\":3,\"id\":\"dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\",\"type\":\"QuadStash\",\"hidden\":false,\"selected\":false,\"colour\":{\"r\":0,\"g\":0,\"b\":255}}],\"items\":[{\"verified\":false,\"w\":1,\"h\":1,\"league\":\"Mercenaries\",\"id\":\"0101010101010101010101010101010101010101010101010101010101010101\",\"name\":\"\",\"typeLine\":\"Chaos Orb\",\"baseType\":\"Chaos Orb\",\"identified\":true,\"ilvl\":0,\"frameType\":5,\"x\":1,\"y\":0,\"inventoryId\":\"Stash1\",\"stackSize\":40,\"maxStackSize\":20}]}"
+}

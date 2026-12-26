@@ -1,0 +1,2 @@
+CREATE TABLE fixture_half (id INTEGER PRIMARY KEY) STRICT;
+INSERT INTO missing_table VALUES (1);

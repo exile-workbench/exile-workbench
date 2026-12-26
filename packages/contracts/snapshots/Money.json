@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "amount": {
+      "type": "number"
+    },
+    "currency": {
+      "type": "string",
+      "pattern": "^[[\\p{Ll}&&\\p{Script=Latin}]0-9\\-]{1,64}$"
+    }
+  },
+  "required": ["amount", "currency"],
+  "additionalProperties": false
+}

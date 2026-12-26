@@ -1,0 +1,754 @@
+[
+  {
+    "id": "f0fc83d540217fbe39e48871b5a11adfda4e98fe5b2516c97b1f42375be0b694",
+    "listing": {
+      "method": "psapi",
+      "indexed": "2026-09-26T21:56:30Z",
+      "stash": {
+        "name": "1",
+        "x": 7,
+        "y": 3
+      },
+      "price": {
+        "type": "~b/o",
+        "amount": 5,
+        "currency": "divine"
+      },
+      "fee": 21857,
+      "account": {
+        "name": "stranger-1",
+        "online": null
+      }
+    },
+    "item": {
+      "realm": "poe2",
+      "verified": true,
+      "w": 1,
+      "h": 1,
+      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvUmluZ3MvQmFzZXR5cGVzL0dvbGRSaW5nIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/a138f2df65/GoldRing.png",
+      "league": "Forbidden Rites",
+      "id": "f0fc83d540217fbe39e48871b5a11adfda4e98fe5b2516c97b1f42375be0b694",
+      "name": "Cataclysm Twirl",
+      "typeLine": "Gold Ring",
+      "baseType": "Gold Ring",
+      "rarity": "Rare",
+      "ilvl": 81,
+      "identified": true,
+      "note": "~b/o 5 divine",
+      "properties": [
+        {
+          "name": "Ring",
+          "values": [],
+          "displayMode": 0,
+          "type": 109
+        }
+      ],
+      "requirements": [
+        {
+          "name": "Level",
+          "values": [
+            [
+              "60",
+              0
+            ]
+          ],
+          "displayMode": 0,
+          "type": 62
+        }
+      ],
+      "implicitMods": [
+        {
+          "description": "15% increased [ItemRarity|Rarity of Items] found",
+          "domain": "implicit",
+          "hash": "stat.implicit.stat_3917489142",
+          "mods": [
+            {
+              "level": 50,
+              "magnitudes": [
+                {
+                  "min": "6",
+                  "max": "15"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "explicitMods": [
+        {
+          "description": "Adds 19 to 27 [Physical|Physical] Damage to [Attack|Attacks]",
+          "domain": "explicit",
+          "hash": "stat.explicit.stat_3032590688",
+          "mods": [
+            {
+              "name": "Flaring",
+              "tier": "P1",
+              "level": 75,
+              "magnitudes": [
+                {
+                  "min": "12",
+                  "max": "19"
+                },
+                {
+                  "min": "22",
+                  "max": "32"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "description": "+91 to maximum Life",
+          "domain": "explicit",
+          "hash": "stat.explicit.stat_3299347043",
+          "mods": [
+            {
+              "name": "Rotund",
+              "tier": "P2",
+              "level": 46,
+              "magnitudes": [
+                {
+                  "min": "85",
+                  "max": "99"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "description": "+88 to maximum Mana",
+          "domain": "explicit",
+          "hash": "stat.explicit.stat_1050105434",
+          "mods": [
+            {
+              "name": "Opalescent",
+              "tier": "P6",
+              "level": 46,
+              "magnitudes": [
+                {
+                  "min": "80",
+                  "max": "89"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "description": "18% increased [ItemRarity|Rarity of Items] found",
+          "domain": "explicit",
+          "hash": "stat.explicit.stat_3917489142",
+          "mods": [
+            {
+              "name": "of Archaeology",
+              "tier": "S1",
+              "level": 40,
+              "magnitudes": [
+                {
+                  "min": "15",
+                  "max": "18"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "description": "+26% to [Resistances|Lightning Resistance]",
+          "domain": "explicit",
+          "hash": "stat.explicit.stat_1671376347",
+          "mods": [
+            {
+              "name": "of the Tempest",
+              "tier": "S4",
+              "level": 49,
+              "magnitudes": [
+                {
+                  "min": "26",
+                  "max": "30"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "description": "+13% to Fire and Chaos Resistances",
+          "flags": {
+            "desecrated": true
+          },
+          "domain": "desecrated",
+          "hash": "stat.desecrated.stat_378817135",
+          "mods": [
+            {
+              "name": "of Amanamu",
+              "tier": "S1",
+              "level": 65,
+              "magnitudes": [
+                {
+                  "min": "13",
+                  "max": "17"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "desecrated": true,
+      "frameType": 2,
+      "frameTypeId": "Rare",
+      "extended": {
+        "hashes": {
+          "explicit": [
+            [
+              "explicit.stat_3032590688",
+              [
+                1
+              ]
+            ],
+            [
+              "explicit.stat_3299347043",
+              [
+                2
+              ]
+            ],
+            [
+              "explicit.stat_1050105434",
+              [
+                3
+              ]
+            ],
+            [
+              "explicit.stat_3917489142",
+              [
+                0
+              ]
+            ],
+            [
+              "explicit.stat_1671376347",
+              [
+                4
+              ]
+            ]
+          ],
+          "implicit": [
+            [
+              "implicit.stat_3917489142",
+              [
+                0
+              ]
+            ]
+          ],
+          "desecrated": [
+            [
+              "desecrated.stat_378817135",
+              [
+                0
+              ]
+            ]
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "643ea47d67e713b308736b8c18bd83dd932415509e2e7a8c95068b1c16d88aba",
+    "listing": {
+      "method": "psapi",
+      "indexed": "2026-10-04T05:40:14Z",
+      "stash": {
+        "name": "14",
+        "x": 9,
+        "y": 8
+      },
+      "price": {
+        "type": "~b/o",
+        "amount": 1,
+        "currency": "divine"
+      },
+      "fee": 21182,
+      "account": {
+        "name": "stranger-2",
+        "online": null
+      }
+    },
+    "item": {
+      "realm": "poe2",
+      "verified": true,
+      "w": 1,
+      "h": 1,
+      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvUmluZ3MvQmFzZXR5cGVzL0dvbGRSaW5nIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/a138f2df65/GoldRing.png",
+      "league": "Forbidden Rites",
+      "id": "643ea47d67e713b308736b8c18bd83dd932415509e2e7a8c95068b1c16d88aba",
+      "name": "Gloom Loop",
+      "typeLine": "Gold Ring",
+      "baseType": "Gold Ring",
+      "rarity": "Rare",
+      "ilvl": 83,
+      "identified": true,
+      "note": "~b/o 1 divine",
+      "properties": [
+        {
+          "name": "Ring",
+          "values": [],
+          "displayMode": 0,
+          "type": 109
+        }
+      ],
+      "requirements": [
+        {
+          "name": "Level",
+          "values": [
+            [
+              "56",
+              0
+            ]
+          ],
+          "displayMode": 0,
+          "type": 62
+        }
+      ],
+      "implicitMods": [
+        {
+          "description": "9% increased [ItemRarity|Rarity of Items] found",
+          "domain": "implicit",
+          "hash": "stat.implicit.stat_3917489142",
+          "mods": [
+            {
+              "level": 50,
+              "magnitudes": [
+                {
+                  "min": "6",
+                  "max": "15"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "explicitMods": [
+        {
+          "description": "Adds 8 to 16 [Physical|Physical] Damage to [Attack|Attacks]",
+          "domain": "explicit",
+          "hash": "stat.explicit.stat_3032590688",
+          "mods": [
+            {
+              "name": "Razor-sharp",
+              "tier": "P3",
+              "level": 60,
+              "magnitudes": [
+                {
+                  "min": "7",
+                  "max": "11"
+                },
+                {
+                  "min": "14",
+                  "max": "20"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "description": "+73 to maximum Life",
+          "domain": "explicit",
+          "hash": "stat.explicit.stat_3299347043",
+          "mods": [
+            {
+              "name": "Robust",
+              "tier": "P3",
+              "level": 38,
+              "magnitudes": [
+                {
+                  "min": "70",
+                  "max": "84"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "description": "18% increased [ItemRarity|Rarity of Items] found",
+          "domain": "explicit",
+          "hash": "stat.explicit.stat_3917489142",
+          "mods": [
+            {
+              "name": "Hoarder's",
+              "tier": "P1",
+              "level": 47,
+              "magnitudes": [
+                {
+                  "min": "16",
+                  "max": "19"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "description": "+39% to [Resistances|Fire Resistance]",
+          "domain": "explicit",
+          "hash": "stat.explicit.stat_3372524247",
+          "mods": [
+            {
+              "name": "of Magma",
+              "tier": "S2",
+              "level": 71,
+              "magnitudes": [
+                {
+                  "min": "36",
+                  "max": "40"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "description": "10.9 Life Regeneration per second",
+          "domain": "explicit",
+          "hash": "stat.explicit.stat_3325883026",
+          "mods": [
+            {
+              "name": "of the Troll",
+              "tier": "S2",
+              "level": 35,
+              "magnitudes": [
+                {
+                  "min": "9.1",
+                  "max": "13"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "description": "+16% to Fire and Chaos Resistances",
+          "flags": {
+            "desecrated": true
+          },
+          "domain": "desecrated",
+          "hash": "stat.desecrated.stat_378817135",
+          "mods": [
+            {
+              "name": "of Amanamu",
+              "tier": "S1",
+              "level": 65,
+              "magnitudes": [
+                {
+                  "min": "13",
+                  "max": "17"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "desecrated": true,
+      "frameType": 2,
+      "frameTypeId": "Rare",
+      "extended": {
+        "hashes": {
+          "explicit": [
+            [
+              "explicit.stat_3032590688",
+              [
+                0
+              ]
+            ],
+            [
+              "explicit.stat_3299347043",
+              [
+                4
+              ]
+            ],
+            [
+              "explicit.stat_3917489142",
+              [
+                2
+              ]
+            ],
+            [
+              "explicit.stat_3372524247",
+              [
+                3
+              ]
+            ],
+            [
+              "explicit.stat_3325883026",
+              [
+                1
+              ]
+            ]
+          ],
+          "implicit": [
+            [
+              "implicit.stat_3917489142",
+              [
+                0
+              ]
+            ]
+          ],
+          "desecrated": [
+            [
+              "desecrated.stat_378817135",
+              [
+                0
+              ]
+            ]
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "66942a2ed38851887b2dd4602fc7abb8b0b9b4f3cc37e6300a7ac4ce66af71d9",
+    "listing": {
+      "method": "psapi",
+      "indexed": "2026-09-19T19:50:15Z",
+      "stash": {
+        "name": "TIENDA DIVS",
+        "x": 1,
+        "y": 4
+      },
+      "price": {
+        "type": "~b/o",
+        "amount": 5,
+        "currency": "divine"
+      },
+      "fee": 19482,
+      "account": {
+        "name": "stranger-3",
+        "online": null
+      }
+    },
+    "item": {
+      "realm": "poe2",
+      "verified": true,
+      "w": 1,
+      "h": 1,
+      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvUmluZ3MvQmFzZXR5cGVzL0dvbGRSaW5nIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/a138f2df65/GoldRing.png",
+      "league": "Forbidden Rites",
+      "id": "66942a2ed38851887b2dd4602fc7abb8b0b9b4f3cc37e6300a7ac4ce66af71d9",
+      "name": "Plague Nail",
+      "typeLine": "Gold Ring",
+      "baseType": "Gold Ring",
+      "rarity": "Rare",
+      "ilvl": 79,
+      "identified": true,
+      "note": "~b/o 5 divine",
+      "properties": [
+        {
+          "name": "Ring",
+          "values": [],
+          "displayMode": 0,
+          "type": 109
+        }
+      ],
+      "requirements": [
+        {
+          "name": "Level",
+          "values": [
+            [
+              "52",
+              0
+            ]
+          ],
+          "displayMode": 0,
+          "type": 62
+        }
+      ],
+      "implicitMods": [
+        {
+          "description": "7% increased [ItemRarity|Rarity of Items] found",
+          "domain": "implicit",
+          "hash": "stat.implicit.stat_3917489142",
+          "mods": [
+            {
+              "level": 50,
+              "magnitudes": [
+                {
+                  "min": "6",
+                  "max": "15"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "explicitMods": [
+        {
+          "description": "Adds 10 to 14 [Physical|Physical] Damage to [Attack|Attacks]",
+          "domain": "explicit",
+          "hash": "stat.explicit.stat_3032590688",
+          "mods": [
+            {
+              "name": "Razor-sharp",
+              "tier": "P3",
+              "level": 60,
+              "magnitudes": [
+                {
+                  "min": "7",
+                  "max": "11"
+                },
+                {
+                  "min": "14",
+                  "max": "20"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "description": "+194 to [Accuracy|Accuracy] Rating",
+          "domain": "explicit",
+          "hash": "stat.explicit.stat_803737631",
+          "mods": [
+            {
+              "name": "Steady",
+              "tier": "P3",
+              "level": 48,
+              "magnitudes": [
+                {
+                  "min": "168",
+                  "max": "236"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "description": "+111 to maximum Life",
+          "domain": "explicit",
+          "hash": "stat.explicit.stat_3299347043",
+          "mods": [
+            {
+              "name": "Virile",
+              "tier": "P1",
+              "level": 54,
+              "magnitudes": [
+                {
+                  "min": "100",
+                  "max": "119"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "description": "+33% to [Resistances|Cold Resistance]",
+          "domain": "explicit",
+          "hash": "stat.explicit.stat_4220027924",
+          "mods": [
+            {
+              "name": "of the Polar Bear",
+              "tier": "S3",
+              "level": 60,
+              "magnitudes": [
+                {
+                  "min": "31",
+                  "max": "35"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "description": "17% increased [ItemRarity|Rarity of Items] found",
+          "flags": {
+            "crafted": true
+          },
+          "domain": "crafted",
+          "hash": "stat.crafted.stat_3917489142",
+          "mods": [
+            {
+              "name": "of Archaeology",
+              "tier": "S1",
+              "level": 40,
+              "magnitudes": [
+                {
+                  "min": "15",
+                  "max": "18"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "description": "+15% to Fire and Chaos Resistances",
+          "flags": {
+            "desecrated": true
+          },
+          "domain": "desecrated",
+          "hash": "stat.desecrated.stat_378817135",
+          "mods": [
+            {
+              "name": "of Amanamu",
+              "tier": "S1",
+              "level": 65,
+              "magnitudes": [
+                {
+                  "min": "13",
+                  "max": "17"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "desecrated": true,
+      "frameType": 2,
+      "frameTypeId": "Rare",
+      "extended": {
+        "hashes": {
+          "explicit": [
+            [
+              "explicit.stat_3032590688",
+              [
+                3
+              ]
+            ],
+            [
+              "explicit.stat_803737631",
+              [
+                2
+              ]
+            ],
+            [
+              "explicit.stat_3299347043",
+              [
+                1
+              ]
+            ],
+            [
+              "explicit.stat_4220027924",
+              [
+                0
+              ]
+            ]
+          ],
+          "implicit": [
+            [
+              "implicit.stat_3917489142",
+              [
+                0
+              ]
+            ]
+          ],
+          "crafted": [
+            [
+              "crafted.stat_3917489142",
+              [
+                0
+              ]
+            ]
+          ],
+          "desecrated": [
+            [
+              "desecrated.stat_378817135",
+              [
+                0
+              ]
+            ]
+          ]
+        }
+      }
+    }
+  }
+]

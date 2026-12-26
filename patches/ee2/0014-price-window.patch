@@ -1,0 +1,323 @@
+ee2/0014-price-window: the price window in a low viewport and its small faults. CheckedItem.vue scrolls and keeps the
+price card in view over the filters, and hands the plugin panels the item (S6 R34, S48 R14); TradeLinks.vue opens one tab on a
+double click (S6 R35); an empty search answer is a sentence (S6 R36); the settings carry our title, no donor strip and no
+price prediction switch, which EE2 reads nowhere (S6 R37). ipc/types.ts and widget-registry.ts add main's
+ew-daemon-ready event to the panel's host (S48 R14).
+PriceTrend.vue and ItemQuickPrice.vue: the poe.ninja price of a unique whose lines differ from copy to copy reads "about", with
+the reason as its title (S6 R54).
+font.css takes the Cyrillic letters from Philosopher (SIL OFL) in place of the commercial Friz Quadrata (S6 R56).
+
+diff --git a/ipc/types.ts b/ipc/types.ts
+index 4a4ca90..1294312 100644
+--- a/ipc/types.ts
++++ b/ipc/types.ts
+@@ -98,6 +98,8 @@ export type IpcEvent =
+   | IpcReparseLog
+   // EW: main's price progress relay, one frame per event (S21 R17).
+   | IpcEwPriceProgress
++  // EW: the daemon reports in, its plugins may be others (S48 R14).
++  | IpcEwDaemonReady
+   // EW: the screen price's labels and the page's word that they are off the screen (S39 R2).
+   | IpcEwScreenPrice
+   | IpcEwScreenCleared;
+@@ -191,6 +193,11 @@ type IpcEwPriceProgress = Event<
+   { seq: number; progress: unknown }
+ >;
+ 
++type IpcEwDaemonReady = Event<
++  "MAIN->CLIENT::ew-daemon-ready",
++  Record<string, never>
++>;
++
+ // EW: the payload is parsed by the labels' mount (S39 R2, R13).
+ type IpcEwScreenPrice = Event<"MAIN->CLIENT::ew-screen-price", unknown>;
+ type IpcEwScreenCleared = Event<
+diff --git a/renderer/src/assets/font.css b/renderer/src/assets/font.css
+index e9a89ff..25e52d4 100644
+--- a/renderer/src/assets/font.css
++++ b/renderer/src/assets/font.css
+@@ -17,16 +17,17 @@
+   src: url("./font/Fontin-Bold-Hinted.ttf") format("truetype");
+ }
+ @font-face {
+-  font-family: "FrizQuadrataC";
++  font-family: "PhilosopherCyrillic";
+   unicode-range: U+400-4FF; /* Cyrillic */
+-  src: url("./font/FrizQuadrataITC-Hinted.ttf") format("truetype");
++  size-adjust: 103%;
++  src: url("@fontsource/philosopher/files/philosopher-cyrillic-400-normal.woff2") format("woff2");
+ }
+ 
+ .font-poe {
+-  font-family: Fontin, FrizQuadrataC;
++  font-family: Fontin, PhilosopherCyrillic;
+ }
+ .font-poe-sc {
+-  font-family: FontinSmallCaps, FrizQuadrataC;
++  font-family: FontinSmallCaps, PhilosopherCyrillic;
+ }
+ 
+ @font-face {
+diff --git a/renderer/src/web/overlay/widget-registry.ts b/renderer/src/web/overlay/widget-registry.ts
+index ca3731d..5d8036a 100644
+--- a/renderer/src/web/overlay/widget-registry.ts
++++ b/renderer/src/web/overlay/widget-registry.ts
+@@ -75,7 +75,14 @@ const ewHost: QuickHost = {
+     return () => subscription.abort();
+   },
+ };
+-setPanelHost(ewHost);
++setPanelHost({
++  ...ewHost,
++  // EW: the plugin panel host reads its list again on it (S48 R14).
++  onDaemonReady: (listener) => {
++    const subscription = MainProcess.onEvent("MAIN->CLIENT::ew-daemon-ready", listener);
++    return () => subscription.abort();
++  },
++});
+ registry.widgets.push(quickWidget(QuickPriceWidget, ewHost) as unknown as WidgetComponent);
+ // EW: the screen price's labels, a layer of their own over every widget (S39 R13-R19).
+ mountScreenLabels(MainProcess, () => ewHost.settings().unit, () => AppConfig("price-check"));
+diff --git a/renderer/src/web/price-check/CheckedItem.vue b/renderer/src/web/price-check/CheckedItem.vue
+index 6111e13..3629dfa 100644
+--- a/renderer/src/web/price-check/CheckedItem.vue
++++ b/renderer/src/web/price-check/CheckedItem.vue
+@@ -1,5 +1,9 @@
+ <template>
+-  <div v-if="noUniqueSelection" class="layout-column min-h-0 p-4">
++  <div
++    v-if="noUniqueSelection"
++    class="layout-column min-h-0 overflow-y-auto overflow-x-hidden p-4"
++  >
++    <!-- EW: in a low window the item scrolls and the price card stays in view over the filters (S6 R34). -->
+     <filter-name :filters="itemFilters" :item="item" />
+     <!-- <price-prediction v-if="showPredictedPrice" class="mb-4" :item="item" /> -->
+     <!-- <price-trend v-else :item="item" :filters="itemFilters" /> -->
+@@ -13,11 +17,19 @@
+       @preset="selectPreset"
+       @submit="doSearch = true"
+     />
+-    <ew-price-panel :item="item" />
+-    <ew-plugin-panel game="poe2" />
++    <div
++      class="sticky -bottom-4 z-10 -mx-1 -mt-3 flex shrink-0 flex-col bg-gray-800 px-1 pb-4 pt-3"
++      style="max-height: 70vh"
++    >
++      <div class="min-h-0 overflow-y-auto">
++        <ew-price-panel :item="item" />
++      </div>
++    </div>
++    <ew-plugin-panel game="poe2" :item="item" class="mb-4 shrink-0" />
+     <trade-listing
+       v-if="tradeAPI === 'trade' && doSearch"
+       ref="tradeService"
++      style="min-height: 12rem"
+       :filters="itemFilters"
+       :stats="itemStats"
+       :item="item"
+@@ -25,6 +37,7 @@
+     <trade-bulk
+       v-if="tradeAPI === 'bulk' && doSearch"
+       ref="tradeService"
++      style="min-height: 12rem"
+       :filters="itemFilters"
+       :item="item"
+     />
+diff --git a/renderer/src/web/price-check/settings-price-check.vue b/renderer/src/web/price-check/settings-price-check.vue
+index e120fde..480895d 100644
+--- a/renderer/src/web/price-check/settings-price-check.vue
++++ b/renderer/src/web/price-check/settings-price-check.vue
+@@ -128,12 +128,6 @@
+         }}</ui-radio>
+       </div>
+     </div>
+-    <ui-checkbox class="mb-4" v-model="requestPricePrediction"
+-      >{{ t(":show_prediction") }}
+-      <span class="rounded bg-gray-700 px-1"
+-        >www.poeprices.info</span
+-      ></ui-checkbox
+-    >
+     <ui-checkbox class="mb-4" v-model="showCursor">{{
+       t(":cursor_pos")
+     }}</ui-checkbox>
+diff --git a/renderer/src/web/price-check/trade/TradeBulk.vue b/renderer/src/web/price-check/trade/TradeBulk.vue
+index 6e1eebf..970c877 100644
+--- a/renderer/src/web/price-check/trade/TradeBulk.vue
++++ b/renderer/src/web/price-check/trade/TradeBulk.vue
+@@ -61,7 +61,17 @@
+       </div>
+       <trade-links v-if="result" :get-link="makeTradeLink" />
+     </div>
+-    <div class="layout-column overflow-y-auto overflow-x-hidden">
++    <!-- EW: an empty answer is a sentence, not an empty table (S6 R36). -->
++    <p
++      v-if="
++        result?.[selectedCurr].listed.value?.total === 0 &&
++        !selectedResults.some((row) => row)
++      "
++      class="ew-nothing-listed pl-2"
++    >
++      Nobody offers this for the chosen currency right now: search again later.
++    </p>
++    <div v-else class="layout-column overflow-y-auto overflow-x-hidden">
+       <table class="table-stripped w-full">
+         <thead>
+           <tr class="text-left">
+diff --git a/renderer/src/web/price-check/trade/TradeLinks.vue b/renderer/src/web/price-check/trade/TradeLinks.vue
+index 8f43090..614c9ef 100644
+--- a/renderer/src/web/price-check/trade/TradeLinks.vue
++++ b/renderer/src/web/price-check/trade/TradeLinks.vue
+@@ -29,6 +29,7 @@ import { defineComponent, PropType, inject, computed } from "vue";
+ import { useI18n } from "vue-i18n";
+ import { Host } from "@/web/background/IPC";
+ import { AppConfig } from "@/web/Config";
++import { createOpenOnce } from "@ew/poe2-panel/open-once";
+ import { PriceCheckWidget } from "@/web/overlay/widgets";
+ 
+ export default defineComponent({
+@@ -45,6 +46,11 @@ export default defineComponent({
+   setup(props) {
+     const showBrowser = inject<(url: string) => void>("builtin-browser")!;
+     const { t } = useI18n();
++    // EW: a double click opens one tab (S6 R35).
++    const openTab = createOpenOnce({
++      open: (link) => window.open(link),
++      nowMs: () => Date.now(),
++    });
+ 
+     return {
+       t,
+@@ -56,7 +62,7 @@ export default defineComponent({
+       open(isExternal: boolean) {
+         const link = props.getLink();
+         if (isExternal) {
+-          window.open(link);
++          openTab(link);
+         } else {
+           showBrowser(link);
+         }
+diff --git a/renderer/src/web/price-check/trade/TradeListing.vue b/renderer/src/web/price-check/trade/TradeListing.vue
+index 13ed91b..80d7e28 100644
+--- a/renderer/src/web/price-check/trade/TradeListing.vue
++++ b/renderer/src/web/price-check/trade/TradeListing.vue
+@@ -11,7 +11,15 @@
+       <trade-links v-if="list" :get-link="makeTradeLink" />
+     </div>
+ 
+-    <div class="layout-column overflow-y-auto overflow-x-hidden">
++    <!-- EW: an empty answer is a sentence, not an empty table (S6 R36). -->
++    <p v-if="list && !list.total" class="ew-nothing-listed pl-2">
++      {{
++        stats.some((stat) => !stat.disabled)
++          ? "Nothing is listed with these filters: untick one and search again."
++          : "Nothing like this is listed right now: search again later."
++      }}
++    </p>
++    <div v-else class="layout-column overflow-y-auto overflow-x-hidden">
+       <table class="table-stripped w-full">
+         <thead>
+           <tr class="text-left">
+diff --git a/renderer/src/web/price-check/trends/PriceTrend.vue b/renderer/src/web/price-check/trends/PriceTrend.vue
+index f2c1602..5087472 100644
+--- a/renderer/src/web/price-check/trends/PriceTrend.vue
++++ b/renderer/src/web/price-check/trends/PriceTrend.vue
+@@ -41,6 +41,7 @@
+       <item-quick-price
+         class="flex-1 justify-center text-base"
+         :price="priceData.price"
++        :about="linesVaryTip(item.info)"
+         :fraction="filters.stackSize != null"
+         :item-img="item.info.icon"
+         :item-base="item.info"
+@@ -153,6 +154,7 @@ import { AppConfig } from "@/web/Config";
+ import { PriceCheckWidget } from "@/web/overlay/interfaces";
+ import UiItemImg from "@/web/ui/UiItemImg.vue";
+ import CoreCurrencyImg from "@/web/ui/CoreCurrencyImg.vue";
++import { linesVaryTip } from "@ew/poe2-panel/lines-vary";
+ 
+ const slowdown = artificialSlowdown(800);
+ 
+@@ -240,6 +242,7 @@ export default defineComponent({
+ 
+     return {
+       t,
++      linesVaryTip,
+       priceData,
+       openNinja() {
+         window.open(priceData.value!.url);
+diff --git a/renderer/src/web/settings/SettingsWindow.vue b/renderer/src/web/settings/SettingsWindow.vue
+index c2ed75b..ae8cc46 100644
+--- a/renderer/src/web/settings/SettingsWindow.vue
++++ b/renderer/src/web/settings/SettingsWindow.vue
+@@ -1,42 +1,8 @@
+ <template>
+   <div>
+-    <div :class="$style.podium" v-if="podiumVisible">
+-      <div v-for="i in [2, 4, 5, 3, 1]">
+-        <div
+-          v-for="patron in patrons[i - 1]"
+-          :key="patron.from"
+-          :class="[$style.rating, $style[`rating-${patron.style}`]]"
+-        >
+-          {{ patron.from
+-          }}{{
+-            patron.months > 1
+-              ? `
+-          x${patron.months}`
+-              : null
+-          }}
+-        </div>
+-      </div>
+-    </div>
+-    <div
+-      :class="[$style.patronsHorizontal, { invisible: podiumVisible }]"
+-      :onMouseenter="showPodium"
+-    >
+-      <div
+-        class="flex w-44 shrink-0 items-center justify-center rounded bg-gray-800 p-1 text-center"
+-      >
+-        {{ t("settings.thank_you") }}
+-      </div>
+-      <div class="overflow-x-hidden whitespace-nowrap p-1 text-base">
+-        <span :class="$style.patronsLine">{{ patronsString[0] }}</span><br />
+-        <span :class="$style.patronsLine">{{ patronsString[1] }}</span>
+-      </div>
+-    </div>
+-    <div
+-      :class="$style.window"
+-      class="layout-column grow"
+-      :onMouseenter="hidePodium"
+-    >
+-      <AppTitleBar @close="cancel" :title="t('settings.title')" />
++    <!-- EW: our own title, no donor strip; EE2's licence and its About page stay (S6 R37). -->
++    <div :class="$style.window" class="layout-column grow">
++      <AppTitleBar @close="cancel" title="Exile Workbench settings" />
+       <div class="flex min-h-0 grow">
+         <div
+           class="flex flex-col gap-1 bg-gray-900 pl-2 pt-2"
+diff --git a/renderer/src/web/ui/ItemQuickPrice.vue b/renderer/src/web/ui/ItemQuickPrice.vue
+index 6e40b35..485d3a4 100644
+--- a/renderer/src/web/ui/ItemQuickPrice.vue
++++ b/renderer/src/web/ui/ItemQuickPrice.vue
+@@ -13,7 +13,9 @@
+       v-if="showArrow"
+       class="fas fa-arrow-right px-1 text-sm text-gray-600"
+     ></i>
+-    <div class="overflow-hidden whitespace-nowrap">
++    <!-- EW: one price for copies whose lines differ reads "about", its title says why (S6 R54). -->
++    <div class="overflow-hidden whitespace-nowrap" :title="about">
++      <span v-if="about" class="text-gray-500">about </span>
+       <span v-if="approx && !isRange" class="font-sans text-gray-600">~ </span>
+       <span :class="{ [$style.golden]: isValuable, 'px-1': minText === '?' }">{{
+         minText
+@@ -85,6 +87,10 @@ export default defineComponent({
+       }>,
+       default: undefined,
+     },
++    about: {
++      type: String,
++      default: undefined,
++    },
+     approx: {
+       type: Boolean,
+       default: false,

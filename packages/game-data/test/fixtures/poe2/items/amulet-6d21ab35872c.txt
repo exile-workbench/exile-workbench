@@ -1,0 +1,24 @@
+Item Class: Amulets
+Rarity: Rare
+Spirit Noose
+Gold Amulet
+--------
+Requires: Level 61
+--------
+Item Level: 82
+--------
+{ Implicit Modifier }
+19(12-20)% increased Rarity of Items found
+--------
+{ Prefix Modifier "Occultist's" (Tier: 2) }
+23(23-26)% increased Spell Damage
+{ Prefix Modifier "Mirage's" (Tier: 1) }
+50(45-50)% increased Evasion Rating
+{ Prefix Modifier "Blazing" (Tier: 4) }
++52(52-61) to maximum Energy Shield
+{ Suffix Modifier "of Archaeology" (Tier: 1) }
+16(15-18)% increased Rarity of Items found
+{ Suffix Modifier "of the Phantom" (Tier: 1) }
++31(31-33) to Dexterity
+{ Suffix Modifier "of Elation" (Tier: 4) }
+33(30-39)% increased Mana Regeneration Rate

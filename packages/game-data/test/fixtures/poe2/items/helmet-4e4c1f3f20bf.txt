@@ -1,0 +1,19 @@
+Item Class: Helmets
+Rarity: Rare
+Victory Corona
+Elegant Greathelm
+--------
+Armour: 440 (augmented)
+--------
+Requires: Level 54, 77 Str
+--------
+Item Level: 69
+--------
+{ Prefix Modifier "Encased" (Tier: 2) }
++166(160-190) to Armour
+{ Prefix Modifier "Fecund" (Tier: 1) }
++170(150-174) to maximum Life
+{ Suffix Modifier "of the Drake" (Tier: 6) }
++19(16-20)% to Fire Resistance
+{ Suffix Modifier "of the Yeti" (Tier: 5) }
++24(21-25)% to Cold Resistance

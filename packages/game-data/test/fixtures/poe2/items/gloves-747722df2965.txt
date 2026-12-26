@@ -1,0 +1,19 @@
+Item Class: Gloves
+Rarity: Rare
+Cataclysm Grasp
+Grim Gloves
+--------
+Energy Shield: 55 (augmented)
+--------
+Requires: Level 65, 80 Int
+--------
+Item Level: 75
+--------
+{ Prefix Modifier "Protective" (Tier: 7) }
+23(15-26)% increased Energy Shield
+{ Suffix Modifier "of the Augur" (Tier: 5) }
++17(17-20) to Intelligence
+{ Suffix Modifier "of the Yeti" (Tier: 5) }
++23(21-25)% to Cold Resistance
+{ Suffix Modifier "of Victory" (Tier: 7) }
+Gain 7(7-9) Life per enemy killed

@@ -1,0 +1,553 @@
+{
+  "oracle": "poe2/renderer/src: parseClipboard -> createPresets (the active preset) -> createTradeRequest over the suggester rung 0 (cloneStats + unimpose); pseudo rules on (#513); the live trade-data lookups stubbed to no-ops",
+  "item": "ring-12101201b44d.txt",
+  "opts": {
+    "league": "Standard",
+    "currency": null,
+    "listingType": "securable",
+    "collapseListings": "api",
+    "activateStockFilter": false,
+    "searchStatRange": 10,
+    "useEn": true,
+    "defaultAllSelected": false
+  },
+  "active": "filters.preset_pseudo",
+  "parsed": {
+    "rarity": "Rare",
+    "category": "Ring",
+    "name": "Pearl Ring",
+    "refName": "Pearl Ring",
+    "itemLevel": 74,
+    "quality": null,
+    "isUnidentified": false,
+    "isCorrupted": false,
+    "isMirrored": false,
+    "isFractured": false,
+    "isSanctified": false,
+    "requires": {
+      "level": 56,
+      "str": 0,
+      "dex": 0,
+      "int": 0
+    },
+    "note": null,
+    "unknownModifiers": [],
+    "newMods": [
+      {
+        "info": {
+          "type": "implicit",
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% increased Cast Speed",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_2891184298"
+                ],
+                "implicit": [
+                  "implicit.stat_2891184298"
+                ],
+                "fractured": [
+                  "fractured.stat_2891184298"
+                ],
+                "enchant": [
+                  "enchant.stat_2891184298"
+                ],
+                "rune": [
+                  "rune.stat_2891184298"
+                ],
+                "desecrated": [
+                  "desecrated.stat_2891184298"
+                ],
+                "crafted": [
+                  "crafted.stat_2891184298"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% increased Cast Speed"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 7,
+              "min": 7,
+              "max": 10
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Alpine",
+          "tier": 4,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% increased Cold Damage",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_3291658075"
+                ],
+                "fractured": [
+                  "fractured.stat_3291658075"
+                ],
+                "desecrated": [
+                  "desecrated.stat_3291658075"
+                ],
+                "crafted": [
+                  "crafted.stat_3291658075"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% increased Cold Damage"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 14,
+              "min": 13,
+              "max": 17
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Elusory",
+          "tier": 2,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "# to Evasion Rating",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_2144192055"
+                ],
+                "fractured": [
+                  "fractured.stat_2144192055"
+                ],
+                "desecrated": [
+                  "desecrated.stat_2144192055"
+                ]
+              }
+            },
+            "translation": {
+              "string": "# to Evasion Rating"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 196,
+              "min": 175,
+              "max": 202
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Blue",
+          "tier": 2,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "# to maximum Mana",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_1050105434"
+                ],
+                "implicit": [
+                  "implicit.stat_1050105434"
+                ],
+                "fractured": [
+                  "fractured.stat_1050105434"
+                ],
+                "enchant": [
+                  "enchant.stat_1050105434"
+                ],
+                "rune": [
+                  "rune.stat_1050105434"
+                ],
+                "desecrated": [
+                  "desecrated.stat_1050105434"
+                ],
+                "crafted": [
+                  "crafted.stat_1050105434"
+                ]
+              }
+            },
+            "translation": {
+              "string": "# to maximum Mana"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 164,
+              "min": 150,
+              "max": 164
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Euphoria",
+          "tier": 2,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% increased Mana Regeneration Rate",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_789117908"
+                ],
+                "implicit": [
+                  "implicit.stat_789117908"
+                ],
+                "fractured": [
+                  "fractured.stat_789117908"
+                ],
+                "enchant": [
+                  "enchant.stat_789117908"
+                ],
+                "rune": [
+                  "rune.stat_789117908"
+                ],
+                "desecrated": [
+                  "desecrated.stat_789117908"
+                ],
+                "crafted": [
+                  "crafted.stat_789117908"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% increased Mana Regeneration Rate"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 53,
+              "min": 50,
+              "max": 59
+            }
+          }
+        ]
+      }
+    ],
+    "statsByType": [
+      {
+        "ref": "#% increased Cast Speed",
+        "type": "implicit",
+        "sources": [
+          {
+            "value": 7,
+            "min": 7,
+            "max": 10
+          }
+        ]
+      },
+      {
+        "ref": "#% increased Cold Damage",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 14,
+            "min": 13,
+            "max": 17
+          }
+        ]
+      },
+      {
+        "ref": "# to Evasion Rating",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 196,
+            "min": 175,
+            "max": 202
+          }
+        ]
+      },
+      {
+        "ref": "# to maximum Mana",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 164,
+            "min": 150,
+            "max": 164
+          }
+        ]
+      },
+      {
+        "ref": "#% increased Mana Regeneration Rate",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 53,
+            "min": 50,
+            "max": 59
+          }
+        ]
+      }
+    ]
+  },
+  "filters": {
+    "searchExact": {
+      "baseType": "Pearl Ring",
+      "baseTypeTrade": "Pearl Ring"
+    },
+    "trade": {
+      "offline": false,
+      "onlineInLeague": false,
+      "listingType": "securable",
+      "listed": null,
+      "league": "Standard",
+      "collapseListings": "api"
+    },
+    "searchRelaxed": {
+      "category": "Ring",
+      "disabled": false
+    },
+    "itemEditorSelection": {
+      "disabled": true,
+      "editing": false,
+      "value": "None"
+    },
+    "requires": {
+      "level": {
+        "value": 56,
+        "disabled": true
+      }
+    },
+    "corrupted": {
+      "value": false,
+      "twice": false,
+      "exact": false
+    },
+    "rarity": {
+      "value": "nonunique",
+      "disabled": false
+    },
+    "itemLevel": {
+      "value": 74,
+      "disabled": true
+    }
+  },
+  "stats": [
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_mana"
+      ],
+      "statRef": "+# total maximum Mana",
+      "text": "+# total maximum Mana ",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Blue",
+          "tier": 2,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 164,
+        "min": 150,
+        "default": {
+          "min": 150,
+          "max": 164
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 1
+      }
+    },
+    {
+      "tradeId": [
+        "implicit.stat_2891184298"
+      ],
+      "statRef": "#% increased Cast Speed",
+      "text": "#% increased Cast Speed",
+      "tag": "implicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "implicit",
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 7,
+        "min": 7,
+        "default": {
+          "min": 7,
+          "max": 8
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_3291658075"
+      ],
+      "statRef": "#% increased Cold Damage",
+      "text": "#% increased Cold Damage",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Alpine",
+          "tier": 4,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 14,
+        "min": 13,
+        "default": {
+          "min": 13,
+          "max": 16
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.25
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_2144192055"
+      ],
+      "statRef": "# to Evasion Rating",
+      "text": "# to Evasion Rating",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Elusory",
+          "tier": 2,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 196,
+        "min": 176,
+        "default": {
+          "min": 176,
+          "max": 202
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.7777777777777778
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_789117908"
+      ],
+      "statRef": "#% increased Mana Regeneration Rate",
+      "text": "#% increased Mana Regeneration Rate",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Euphoria",
+          "tier": 2,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 53,
+        "min": 50,
+        "default": {
+          "min": 50,
+          "max": 59
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.3333333333333333
+      }
+    },
+    {
+      "tradeId": [
+        "item.has_empty_modifier"
+      ],
+      "statRef": "# Empty Modifier",
+      "text": "# Empty Modifier",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": "filters.hide_empty_mod",
+      "option": {
+        "value": 2
+      },
+      "oils": null,
+      "sources": [],
+      "roll": {
+        "value": 2,
+        "min": 2,
+        "default": {
+          "min": 2,
+          "max": 2
+        },
+        "dp": false,
+        "isNegated": false
+      }
+    }
+  ],
+  "rung0": {
+    "stats": [
+      "pseudo.pseudo_total_mana",
+      "implicit.stat_2891184298",
+      "explicit.stat_3291658075",
+      "explicit.stat_2144192055",
+      "explicit.stat_789117908"
+    ],
+    "body": "{\"query\":{\"status\":{\"option\":\"securable\"},\"stats\":[{\"type\":\"and\",\"filters\":[{\"id\":\"pseudo.pseudo_total_mana\",\"value\":{\"min\":150},\"disabled\":false},{\"id\":\"implicit.stat_2891184298\",\"value\":{\"min\":7},\"disabled\":false},{\"id\":\"explicit.stat_3291658075\",\"value\":{\"min\":13},\"disabled\":false},{\"id\":\"explicit.stat_2144192055\",\"value\":{\"min\":176},\"disabled\":false},{\"id\":\"explicit.stat_789117908\",\"value\":{\"min\":50},\"disabled\":false}]}],\"filters\":{\"trade_filters\":{\"filters\":{\"collapse\":{\"option\":\"true\"}}},\"type_filters\":{\"filters\":{\"category\":{\"option\":\"accessory.ring\"},\"rarity\":{\"option\":\"nonunique\"}}},\"misc_filters\":{\"filters\":{\"identified\":{\"option\":\"true\"},\"corrupted\":{\"option\":\"false\"},\"mirrored\":{\"option\":\"false\"},\"sanctified\":{\"option\":\"false\"}}}}},\"sort\":{\"price\":\"asc\"}}",
+    "bodyError": null
+  }
+}

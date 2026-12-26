@@ -1,0 +1,86 @@
+ee2/0008-search-on-click: a new item never starts EE2's trade search on its own, for any category: the
+listing waits for the Search click (or a filter submit), as rares already do, so an item flicked past spends
+no trade2 search or fetch of the IP's budget (S6 R33, D-172b). EE2's two initial-search toggles, which no
+longer do anything, are removed from its price-check settings, and the imports only that condition used go.
+Our price panel and the quick widget are untouched.
+diff --git a/renderer/src/web/price-check/CheckedItem.vue b/renderer/src/web/price-check/CheckedItem.vue
+index 0b65912d..4593aa91 100644
+--- a/renderer/src/web/price-check/CheckedItem.vue
++++ b/renderer/src/web/price-check/CheckedItem.vue
+@@ -72,7 +72,7 @@ import {
+   ComponentPublicInstance,
+ } from "vue";
+ import { useI18n } from "vue-i18n";
+-import { ItemRarity, ItemCategory, ParsedItem } from "@/parser";
++import { ItemRarity, ParsedItem } from "@/parser";
+ import TradeListing from "./trade/TradeListing.vue";
+ import TradeBulk from "./trade/TradeBulk.vue";
+ import TradeLinks from "./trade/TradeLinks.vue";
+@@ -85,10 +85,7 @@ import StackValue from "./stack-value/StackValue.vue";
+ import FilterName from "./filters/FilterName.vue";
+ import Tip from "../help/Tip.vue";
+ import { PricePanel as EwPricePanel } from "@ew/poe2-panel";
+-import {
+-  CATEGORY_TO_TRADE_ID,
+-  createTradeRequest,
+-} from "./trade/pathofexile-trade";
++import { createTradeRequest } from "./trade/pathofexile-trade";
+ import { AppConfig, TipsFrequency } from "@/web/Config";
+ import { FilterPreset } from "./filters/interfaces";
+ import { PriceCheckWidget } from "../overlay/interfaces";
+@@ -174,22 +171,8 @@ export default defineComponent({
+           defaultAllSelected: widget.value.defaultAllSelected,
+         });
+ 
+-        if (
+-          (!props.advancedCheck && !widget.value.smartInitialSearch) ||
+-          (props.advancedCheck && !widget.value.lockedInitialSearch)
+-        ) {
+-          doSearch.value = false;
+-        } else {
+-          doSearch.value = Boolean(
+-            item.rarity === ItemRarity.Unique ||
+-            item.category === ItemCategory.HeistBlueprint ||
+-            item.category === ItemCategory.SanctumRelic ||
+-            item.category === ItemCategory.Charm ||
+-            !CATEGORY_TO_TRADE_ID.has(item.category!) ||
+-            item.isUnidentified ||
+-            item.isVeiled,
+-          );
+-        }
++        // EW: the listing only on the Search click, for every item (S6 R33, D-172b)
++        doSearch.value = false;
+ 
+         tradeAPI.value = apiToSatisfySearch(
+           props.item,
+diff --git a/renderer/src/web/price-check/settings-price-check.vue b/renderer/src/web/price-check/settings-price-check.vue
+index abe0ae3f..138f45da 100644
+--- a/renderer/src/web/price-check/settings-price-check.vue
++++ b/renderer/src/web/price-check/settings-price-check.vue
+@@ -186,25 +186,7 @@
+         v-model="collapseListings"
+         >{{ t(":accurate_collapsed") }}</ui-checkbox
+       >
+-      <div class="mx-2 mb-2">
+-        <div class="mb-1 flex-1">{{ t(":auto_search") }}</div>
+-        <div class="mb-4 flex">
+-          <ui-toggle
+-            v-if="hotkeyQuick"
+-            v-model="smartInitialSearch"
+-            class="mr-6"
+-          >
+-            <span class="rounded bg-gray-900 px-2 text-gray-500">{{
+-              hotkeyQuick
+-            }}</span>
+-          </ui-toggle>
+-          <ui-toggle v-if="hotkeyLocked" v-model="lockedInitialSearch">
+-            <span class="rounded bg-gray-900 px-2 text-gray-500">{{
+-              hotkeyLocked
+-            }}</span>
+-          </ui-toggle>
+-        </div>
+-      </div>
++      <!-- EW: no initial-search toggles, EE2 searches only on the click (S6 R33, D-172b) -->
+       <div class="mx-2 mb-2">
+         <div class="mb-1 flex-1">{{ t(":extra_delay") }}</div>
+         <div class="flex">

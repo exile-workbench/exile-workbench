@@ -1,0 +1,808 @@
+{
+  "oracle": "poe2/renderer/src: parseClipboard -> createPresets (the active preset) -> createTradeRequest over the suggester rung 0 (cloneStats + unimpose); pseudo rules on (#513); the live trade-data lookups stubbed to no-ops",
+  "item": "belt-50544a0e00d3.txt",
+  "opts": {
+    "league": "Standard",
+    "currency": null,
+    "listingType": "securable",
+    "collapseListings": "api",
+    "activateStockFilter": false,
+    "searchStatRange": 10,
+    "useEn": true,
+    "defaultAllSelected": false
+  },
+  "active": "filters.preset_pseudo",
+  "parsed": {
+    "rarity": "Rare",
+    "category": "Belt",
+    "name": "Mail Belt",
+    "refName": "Mail Belt",
+    "itemLevel": 60,
+    "quality": null,
+    "isUnidentified": false,
+    "isCorrupted": false,
+    "isMirrored": false,
+    "isFractured": false,
+    "isSanctified": false,
+    "requires": {
+      "level": 48,
+      "str": 0,
+      "dex": 0,
+      "int": 0
+    },
+    "note": null,
+    "unknownModifiers": [],
+    "newMods": [
+      {
+        "info": {
+          "type": "implicit",
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% reduced Flask Charges used",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_644456512"
+                ],
+                "implicit": [
+                  "implicit.stat_644456512"
+                ],
+                "fractured": [
+                  "fractured.stat_644456512"
+                ],
+                "desecrated": [
+                  "desecrated.stat_644456512"
+                ]
+              },
+              "inverted": true
+            },
+            "translation": {
+              "string": "#% reduced Flask Charges used"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": -15,
+              "min": -15,
+              "max": -10
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "implicit",
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "Has # Charm Slot",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_1416292992"
+                ],
+                "implicit": [
+                  "implicit.stat_1416292992"
+                ]
+              }
+            },
+            "translation": {
+              "string": "Has # Charm Slots"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 2,
+              "min": 1,
+              "max": 3
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Rotund",
+          "tier": 4,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "# to maximum Life",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_3299347043"
+                ],
+                "implicit": [
+                  "implicit.stat_3299347043"
+                ],
+                "fractured": [
+                  "fractured.stat_3299347043"
+                ],
+                "enchant": [
+                  "enchant.stat_3299347043"
+                ],
+                "rune": [
+                  "rune.stat_3299347043"
+                ],
+                "desecrated": [
+                  "desecrated.stat_3299347043"
+                ],
+                "crafted": [
+                  "crafted.stat_3299347043"
+                ]
+              }
+            },
+            "translation": {
+              "string": "# to maximum Life"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 89,
+              "min": 85,
+              "max": 99
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Aqua",
+          "tier": 4,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "# to maximum Mana",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_1050105434"
+                ],
+                "implicit": [
+                  "implicit.stat_1050105434"
+                ],
+                "fractured": [
+                  "fractured.stat_1050105434"
+                ],
+                "enchant": [
+                  "enchant.stat_1050105434"
+                ],
+                "rune": [
+                  "rune.stat_1050105434"
+                ],
+                "desecrated": [
+                  "desecrated.stat_1050105434"
+                ],
+                "crafted": [
+                  "crafted.stat_1050105434"
+                ]
+              }
+            },
+            "translation": {
+              "string": "# to maximum Mana"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 71,
+              "min": 65,
+              "max": 79
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Innovative",
+          "tier": 2,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% increased Charm Effect Duration",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_1389754388"
+                ],
+                "implicit": [
+                  "implicit.stat_1389754388"
+                ],
+                "fractured": [
+                  "fractured.stat_1389754388"
+                ],
+                "desecrated": [
+                  "desecrated.stat_1389754388"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% increased Charm Effect Duration"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 22,
+              "min": 22,
+              "max": 27
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Polar Bear",
+          "tier": 3,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% to Cold Resistance",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_4220027924"
+                ],
+                "implicit": [
+                  "implicit.stat_4220027924"
+                ],
+                "fractured": [
+                  "fractured.stat_4220027924"
+                ],
+                "enchant": [
+                  "enchant.stat_4220027924"
+                ],
+                "rune": [
+                  "rune.stat_4220027924"
+                ],
+                "desecrated": [
+                  "desecrated.stat_4220027924"
+                ],
+                "crafted": [
+                  "crafted.stat_4220027924"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% to Cold Resistance"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 32,
+              "min": 31,
+              "max": 35
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Fertility",
+          "tier": 4,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% increased Charm Charges gained",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_3585532255"
+                ],
+                "implicit": [
+                  "implicit.stat_3585532255"
+                ],
+                "fractured": [
+                  "fractured.stat_3585532255"
+                ],
+                "rune": [
+                  "rune.stat_3585532255"
+                ],
+                "desecrated": [
+                  "desecrated.stat_3585532255"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% increased Charm Charges gained"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 18,
+              "min": 17,
+              "max": 22
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Refilling",
+          "tier": 6,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% increased Flask Charges gained",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_1836676211"
+                ],
+                "implicit": [
+                  "implicit.stat_1836676211"
+                ],
+                "fractured": [
+                  "fractured.stat_1836676211"
+                ],
+                "desecrated": [
+                  "desecrated.stat_1836676211"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% increased Flask Charges gained"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 7,
+              "min": 5,
+              "max": 10
+            }
+          }
+        ]
+      }
+    ],
+    "statsByType": [
+      {
+        "ref": "#% reduced Flask Charges used",
+        "type": "implicit",
+        "sources": [
+          {
+            "value": -15,
+            "min": -15,
+            "max": -10
+          }
+        ]
+      },
+      {
+        "ref": "Has # Charm Slot",
+        "type": "implicit",
+        "sources": [
+          {
+            "value": 2,
+            "min": 1,
+            "max": 3
+          }
+        ]
+      },
+      {
+        "ref": "# to maximum Life",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 89,
+            "min": 85,
+            "max": 99
+          }
+        ]
+      },
+      {
+        "ref": "# to maximum Mana",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 71,
+            "min": 65,
+            "max": 79
+          }
+        ]
+      },
+      {
+        "ref": "#% increased Charm Effect Duration",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 22,
+            "min": 22,
+            "max": 27
+          }
+        ]
+      },
+      {
+        "ref": "#% to Cold Resistance",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 32,
+            "min": 31,
+            "max": 35
+          }
+        ]
+      },
+      {
+        "ref": "#% increased Charm Charges gained",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 18,
+            "min": 17,
+            "max": 22
+          }
+        ]
+      },
+      {
+        "ref": "#% increased Flask Charges gained",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 7,
+            "min": 5,
+            "max": 10
+          }
+        ]
+      }
+    ]
+  },
+  "filters": {
+    "searchExact": {
+      "baseType": "Mail Belt",
+      "baseTypeTrade": "Mail Belt"
+    },
+    "trade": {
+      "offline": false,
+      "onlineInLeague": false,
+      "listingType": "securable",
+      "listed": null,
+      "league": "Standard",
+      "collapseListings": "api"
+    },
+    "searchRelaxed": {
+      "category": "Belt",
+      "disabled": false
+    },
+    "itemEditorSelection": {
+      "disabled": true,
+      "editing": false,
+      "value": "None"
+    },
+    "requires": {
+      "level": {
+        "value": 48,
+        "disabled": true
+      }
+    },
+    "corrupted": {
+      "value": false,
+      "twice": false,
+      "exact": false
+    },
+    "rarity": {
+      "value": "nonunique",
+      "disabled": false
+    },
+    "itemLevel": {
+      "value": 60,
+      "disabled": true
+    }
+  },
+  "stats": [
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_elemental_resistance"
+      ],
+      "statRef": "#% total Elemental Resistance",
+      "text": "#% total Elemental Resistance ",
+      "tag": "pseudo",
+      "disabled": false,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Polar Bear",
+          "tier": 3,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 32,
+        "min": 31,
+        "default": {
+          "min": 31,
+          "max": 35
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.25
+      }
+    },
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_cold_resistance"
+      ],
+      "statRef": "#% total to Cold Resistance",
+      "text": "#% total to Cold Resistance ",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": "filters.hide_ele_res",
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Polar Bear",
+          "tier": 3,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 32,
+        "min": 31,
+        "default": {
+          "min": 31,
+          "max": 35
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.25
+      }
+    },
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_life"
+      ],
+      "statRef": "+# total maximum Life",
+      "text": "+# total maximum Life ",
+      "tag": "pseudo",
+      "disabled": false,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Rotund",
+          "tier": 4,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 89,
+        "min": 85,
+        "default": {
+          "min": 85,
+          "max": 98
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.2857142857142857
+      }
+    },
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_mana"
+      ],
+      "statRef": "+# total maximum Mana",
+      "text": "+# total maximum Mana ",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Aqua",
+          "tier": 4,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 71,
+        "min": 65,
+        "default": {
+          "min": 65,
+          "max": 79
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.42857142857142855
+      }
+    },
+    {
+      "tradeId": [
+        "implicit.stat_644456512"
+      ],
+      "statRef": "#% reduced Flask Charges used",
+      "text": "#% reduced Flask Charges used",
+      "tag": "implicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "implicit",
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 15,
+        "min": 13,
+        "default": {
+          "min": 13,
+          "max": 15
+        },
+        "dp": false,
+        "isNegated": true,
+        "tradeInvert": false,
+        "goodness": 1
+      }
+    },
+    {
+      "tradeId": [
+        "implicit.stat_1416292992"
+      ],
+      "statRef": "Has # Charm Slot",
+      "text": "Has # Charm Slots",
+      "tag": "implicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "implicit",
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 2,
+        "min": 2,
+        "default": {
+          "min": 2,
+          "max": 2
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.5
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_1389754388"
+      ],
+      "statRef": "#% increased Charm Effect Duration",
+      "text": "#% increased Charm Effect Duration",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Innovative",
+          "tier": 2,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 22,
+        "min": 22,
+        "default": {
+          "min": 22,
+          "max": 25
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_3585532255"
+      ],
+      "statRef": "#% increased Charm Charges gained",
+      "text": "#% increased Charm Charges gained",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Fertility",
+          "tier": 4,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 18,
+        "min": 17,
+        "default": {
+          "min": 17,
+          "max": 20
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.2
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_1836676211"
+      ],
+      "statRef": "#% increased Flask Charges gained",
+      "text": "#% increased Flask Charges gained",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Refilling",
+          "tier": 6,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 7,
+        "min": 6,
+        "default": {
+          "min": 6,
+          "max": 8
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.4
+      }
+    }
+  ],
+  "rung0": {
+    "stats": [
+      "pseudo.pseudo_total_elemental_resistance",
+      "pseudo.pseudo_total_life",
+      "pseudo.pseudo_total_mana",
+      "implicit.stat_644456512",
+      "implicit.stat_1416292992",
+      "explicit.stat_1389754388",
+      "explicit.stat_3585532255",
+      "explicit.stat_1836676211"
+    ],
+    "body": "{\"query\":{\"status\":{\"option\":\"securable\"},\"stats\":[{\"type\":\"and\",\"filters\":[{\"id\":\"pseudo.pseudo_total_elemental_resistance\",\"value\":{\"min\":31},\"disabled\":false},{\"id\":\"pseudo.pseudo_total_life\",\"value\":{\"min\":85},\"disabled\":false},{\"id\":\"pseudo.pseudo_total_mana\",\"value\":{\"min\":65},\"disabled\":false},{\"id\":\"implicit.stat_644456512\",\"value\":{\"min\":13},\"disabled\":false},{\"id\":\"implicit.stat_1416292992\",\"value\":{\"min\":2},\"disabled\":false},{\"id\":\"explicit.stat_1389754388\",\"value\":{\"min\":22},\"disabled\":false},{\"id\":\"explicit.stat_3585532255\",\"value\":{\"min\":17},\"disabled\":false},{\"id\":\"explicit.stat_1836676211\",\"value\":{\"min\":6},\"disabled\":false}]}],\"filters\":{\"trade_filters\":{\"filters\":{\"collapse\":{\"option\":\"true\"}}},\"type_filters\":{\"filters\":{\"category\":{\"option\":\"accessory.belt\"},\"rarity\":{\"option\":\"nonunique\"}}},\"misc_filters\":{\"filters\":{\"identified\":{\"option\":\"true\"},\"corrupted\":{\"option\":\"false\"},\"mirrored\":{\"option\":\"false\"},\"sanctified\":{\"option\":\"false\"}}}}},\"sort\":{\"price\":\"asc\"}}",
+    "bodyError": null
+  }
+}

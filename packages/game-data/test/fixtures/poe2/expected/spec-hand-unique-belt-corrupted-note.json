@@ -1,0 +1,573 @@
+{
+  "oracle": "poe2/renderer/src: parseClipboard -> createPresets (the active preset) -> createTradeRequest over the suggester rung 0 (cloneStats + unimpose); pseudo rules on (#513); the live trade-data lookups stubbed to no-ops",
+  "item": "spec-hand-unique-belt-corrupted-note.txt",
+  "opts": {
+    "league": "Standard",
+    "currency": null,
+    "listingType": "securable",
+    "collapseListings": "api",
+    "activateStockFilter": false,
+    "searchStatRange": 10,
+    "useEn": true,
+    "defaultAllSelected": false
+  },
+  "active": "filters.preset_pseudo",
+  "parsed": {
+    "rarity": "Unique",
+    "category": "Belt",
+    "name": "Headhunter",
+    "refName": "Headhunter",
+    "itemLevel": 79,
+    "quality": null,
+    "isUnidentified": false,
+    "isCorrupted": true,
+    "isMirrored": false,
+    "isFractured": false,
+    "isSanctified": false,
+    "requires": {
+      "level": 50,
+      "str": 0,
+      "dex": 0,
+      "int": 0
+    },
+    "note": "~price 5 divine",
+    "unknownModifiers": [],
+    "newMods": [
+      {
+        "info": {
+          "type": "implicit",
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% increased Stun Threshold",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_680068163"
+                ],
+                "implicit": [
+                  "implicit.stat_680068163"
+                ],
+                "fractured": [
+                  "fractured.stat_680068163"
+                ],
+                "enchant": [
+                  "enchant.stat_680068163"
+                ],
+                "desecrated": [
+                  "desecrated.stat_680068163"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% increased Stun Threshold"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 24,
+              "min": 20,
+              "max": 30
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "implicit",
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "Has # Charm Slot",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_1416292992"
+                ],
+                "implicit": [
+                  "implicit.stat_1416292992"
+                ]
+              }
+            },
+            "translation": {
+              "string": "Has # Charm Slots"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 2,
+              "min": 1,
+              "max": 3
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "tags": [
+            "Life"
+          ]
+        },
+        "stats": [
+          {
+            "ref": "# to maximum Life",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_3299347043"
+                ],
+                "implicit": [
+                  "implicit.stat_3299347043"
+                ],
+                "fractured": [
+                  "fractured.stat_3299347043"
+                ],
+                "enchant": [
+                  "enchant.stat_3299347043"
+                ],
+                "rune": [
+                  "rune.stat_3299347043"
+                ],
+                "desecrated": [
+                  "desecrated.stat_3299347043"
+                ],
+                "crafted": [
+                  "crafted.stat_3299347043"
+                ]
+              }
+            },
+            "translation": {
+              "string": "# to maximum Life"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 59,
+              "min": 40,
+              "max": 60
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "tags": [
+            "Attribute"
+          ]
+        },
+        "stats": [
+          {
+            "ref": "# to Strength",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_4080418644"
+                ],
+                "implicit": [
+                  "implicit.stat_4080418644"
+                ],
+                "fractured": [
+                  "fractured.stat_4080418644"
+                ],
+                "enchant": [
+                  "enchant.stat_4080418644"
+                ],
+                "rune": [
+                  "rune.stat_4080418644"
+                ],
+                "desecrated": [
+                  "desecrated.stat_4080418644"
+                ],
+                "crafted": [
+                  "crafted.stat_4080418644"
+                ]
+              }
+            },
+            "translation": {
+              "string": "# to Strength"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 39,
+              "min": 20,
+              "max": 40
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "tags": [
+            "Attribute"
+          ]
+        },
+        "stats": [
+          {
+            "ref": "# to Dexterity",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_3261801346"
+                ],
+                "implicit": [
+                  "implicit.stat_3261801346"
+                ],
+                "fractured": [
+                  "fractured.stat_3261801346"
+                ],
+                "enchant": [
+                  "enchant.stat_3261801346"
+                ],
+                "rune": [
+                  "rune.stat_3261801346"
+                ],
+                "desecrated": [
+                  "desecrated.stat_3261801346"
+                ],
+                "crafted": [
+                  "crafted.stat_3261801346"
+                ]
+              }
+            },
+            "translation": {
+              "string": "# to Dexterity"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 37,
+              "min": 20,
+              "max": 40
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "When you kill a Rare monster, you gain its Modifiers for 60 seconds",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_2913235441"
+                ]
+              }
+            },
+            "translation": {
+              "string": "When you kill a Rare monster, you gain its Modifiers for 60 seconds"
+            },
+            "roll": null
+          }
+        ]
+      }
+    ],
+    "statsByType": [
+      {
+        "ref": "#% increased Stun Threshold",
+        "type": "implicit",
+        "sources": [
+          {
+            "value": 24,
+            "min": 20,
+            "max": 30
+          }
+        ]
+      },
+      {
+        "ref": "Has # Charm Slot",
+        "type": "implicit",
+        "sources": [
+          {
+            "value": 2,
+            "min": 1,
+            "max": 3
+          }
+        ]
+      },
+      {
+        "ref": "# to maximum Life",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 59,
+            "min": 40,
+            "max": 60
+          }
+        ]
+      },
+      {
+        "ref": "# to Strength",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 39,
+            "min": 20,
+            "max": 40
+          }
+        ]
+      },
+      {
+        "ref": "# to Dexterity",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 37,
+            "min": 20,
+            "max": 40
+          }
+        ]
+      },
+      {
+        "ref": "When you kill a Rare monster, you gain its Modifiers for 60 seconds",
+        "type": "explicit",
+        "sources": [
+          {}
+        ]
+      }
+    ]
+  },
+  "filters": {
+    "searchExact": {
+      "name": "Headhunter",
+      "nameTrade": "Headhunter",
+      "baseTypeTrade": "Heavy Belt"
+    },
+    "trade": {
+      "offline": false,
+      "onlineInLeague": false,
+      "listingType": "securable",
+      "listed": null,
+      "league": "Standard",
+      "collapseListings": "api"
+    },
+    "itemEditorSelection": {
+      "disabled": true,
+      "editing": false,
+      "value": "None"
+    },
+    "corrupted": {
+      "value": true,
+      "twice": false,
+      "exact": false
+    }
+  },
+  "stats": [
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_strength"
+      ],
+      "statRef": "+# total to Strength",
+      "text": "+# total to Strength ",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "tags": [
+            "Attribute"
+          ]
+        }
+      ],
+      "roll": {
+        "value": 39,
+        "min": 37,
+        "default": {
+          "min": 37,
+          "max": 40
+        },
+        "bounds": {
+          "min": 20,
+          "max": 40
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.95
+      }
+    },
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_dexterity"
+      ],
+      "statRef": "+# total to Dexterity",
+      "text": "+# total to Dexterity ",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "tags": [
+            "Attribute"
+          ]
+        }
+      ],
+      "roll": {
+        "value": 37,
+        "min": 35,
+        "default": {
+          "min": 35,
+          "max": 39
+        },
+        "bounds": {
+          "min": 20,
+          "max": 40
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.85
+      }
+    },
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_life"
+      ],
+      "statRef": "+# total maximum Life",
+      "text": "+# total maximum Life ",
+      "tag": "pseudo",
+      "disabled": false,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "tags": [
+            "Life"
+          ]
+        },
+        {
+          "type": "explicit",
+          "tags": [
+            "Attribute"
+          ]
+        }
+      ],
+      "roll": {
+        "value": 137,
+        "min": 131,
+        "default": {
+          "min": 131,
+          "max": 140
+        },
+        "bounds": {
+          "min": 80,
+          "max": 140
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.95
+      }
+    },
+    {
+      "tradeId": [
+        "implicit.stat_680068163"
+      ],
+      "statRef": "#% increased Stun Threshold",
+      "text": "#% increased Stun Threshold",
+      "tag": "implicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "implicit",
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 24,
+        "min": 23,
+        "default": {
+          "min": 23,
+          "max": 25
+        },
+        "bounds": {
+          "min": 20,
+          "max": 30
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.4
+      }
+    },
+    {
+      "tradeId": [
+        "implicit.stat_1416292992"
+      ],
+      "statRef": "Has # Charm Slot",
+      "text": "Has # Charm Slots",
+      "tag": "implicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "implicit",
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 2,
+        "min": 2,
+        "default": {
+          "min": 2,
+          "max": 2
+        },
+        "bounds": {
+          "min": 1,
+          "max": 3
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.5
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_2913235441"
+      ],
+      "statRef": "When you kill a Rare monster, you gain its Modifiers for 60 seconds",
+      "text": "When you kill a Rare monster, you gain its Modifiers for 60 seconds",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": "filters.hide_const_roll",
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "tags": []
+        }
+      ],
+      "roll": null
+    }
+  ],
+  "rung0": {
+    "stats": [
+      "pseudo.pseudo_total_strength",
+      "pseudo.pseudo_total_dexterity",
+      "pseudo.pseudo_total_life",
+      "implicit.stat_680068163",
+      "implicit.stat_1416292992"
+    ],
+    "body": "{\"query\":{\"status\":{\"option\":\"securable\"},\"stats\":[{\"type\":\"and\",\"filters\":[{\"id\":\"pseudo.pseudo_total_strength\",\"value\":{\"min\":37},\"disabled\":false},{\"id\":\"pseudo.pseudo_total_dexterity\",\"value\":{\"min\":35},\"disabled\":false},{\"id\":\"pseudo.pseudo_total_life\",\"value\":{\"min\":131},\"disabled\":false},{\"id\":\"implicit.stat_680068163\",\"value\":{\"min\":23},\"disabled\":false},{\"id\":\"implicit.stat_1416292992\",\"value\":{\"min\":2},\"disabled\":false}]}],\"filters\":{\"trade_filters\":{\"filters\":{\"collapse\":{\"option\":\"true\"}}},\"misc_filters\":{\"filters\":{\"identified\":{\"option\":\"true\"},\"twice_corrupted\":{\"option\":\"false\"}}}},\"name\":\"Headhunter\",\"type\":\"Heavy Belt\"},\"sort\":{\"price\":\"asc\"}}",
+    "bodyError": null
+  }
+}

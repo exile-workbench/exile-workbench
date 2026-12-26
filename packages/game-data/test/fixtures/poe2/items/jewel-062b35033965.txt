@@ -1,0 +1,15 @@
+Item Class: Jewels
+Rarity: Rare
+Luminous Wisdom
+Sapphire
+--------
+Item Level: 79
+--------
+{ Suffix Modifier "of Shocking" (Tier: 1) }
+13(10-20)% increased chance to Shock
+{ Suffix Modifier "of Paralyzing" (Tier: 1) }
+22(15-25)% increased Shock Duration
+{ Prefix Modifier "Necromantic" (Tier: 1) }
+18(10-20)% increased Damage if you have Consumed a Corpse Recently
+{ Prefix Modifier "Bestial" (Tier: 1) }
+11(5-15)% increased Damage while Shapeshifted

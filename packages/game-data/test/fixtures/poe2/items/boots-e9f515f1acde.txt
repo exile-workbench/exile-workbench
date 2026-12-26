@@ -1,0 +1,22 @@
+Item Class: Boots
+Rarity: Rare
+Sorrow Pace
+Apostle Leggings
+--------
+Armour: 202 (augmented)
+Energy Shield: 56 (augmented)
+--------
+Requires: Level 70, 51 Str, 51 Int
+--------
+Item Level: 76
+--------
+{ Prefix Modifier "Gazelle's" (Tier: 3) }
+25% increased Movement Speed
+{ Prefix Modifier "Instilled" (Tier: 5) }
+51(43-55)% increased Armour and Energy Shield
+{ Prefix Modifier "Stalwart" (Tier: 6) }
++50(40-59) to maximum Life
+{ Suffix Modifier "of the Furnace" (Tier: 4) }
++29(26-30)% to Fire Resistance
+{ Suffix Modifier "of Convalescence" (Tier: 2) }
+15(13.1-18) Life Regeneration per second

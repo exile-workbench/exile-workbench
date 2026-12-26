@@ -1,0 +1,16 @@
+Item Class: One Hand Maces
+Rarity: Rare
+Structured Hammer
+--------
+Physical Damage: 49-60
+Critical Hit Chance: 5.00%
+Attacks per Second: 1.40
+--------
+Requires: 105 (augmented) Strength
+--------
+Item Level: 68
+--------
+{ Implicit Modifier }
+40% chance to Daze on Hit
+--------
+Unidentified

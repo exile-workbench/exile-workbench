@@ -1,0 +1,16 @@
+{
+  "copies": "synthetic",
+  "method": "GET",
+  "path": "/character-window/get-stash-items?accountName=Seller1%230001&realm=pc&league=Mercenaries&tabIndex=1",
+  "status": 200,
+  "headers": {
+    "content-type": "application/json",
+    "x-rate-limit-policy": "backend-item-request-limit",
+    "x-rate-limit-rules": "Account,Ip",
+    "x-rate-limit-account": "30:60:60,100:1800:600",
+    "x-rate-limit-account-state": "1:60:0,1:1800:0",
+    "x-rate-limit-ip": "45:60:120,180:1800:600",
+    "x-rate-limit-ip-state": "1:60:0,1:1800:0"
+  },
+  "body": "{\"numTabs\":4,\"items\":[{\"verified\":false,\"w\":1,\"h\":1,\"league\":\"Mercenaries\",\"id\":\"0202020202020202020202020202020202020202020202020202020202020202\",\"name\":\"\",\"typeLine\":\"Crimson Temple Map\",\"baseType\":\"Crimson Temple Map\",\"identified\":true,\"ilvl\":83,\"frameType\":0,\"x\":2,\"y\":0,\"inventoryId\":\"Stash2\"}]}"
+}

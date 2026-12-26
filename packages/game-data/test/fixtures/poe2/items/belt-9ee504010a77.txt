@@ -1,0 +1,22 @@
+Item Class: Belts
+Rarity: Rare
+Rune Lock
+Plate Belt
+--------
+Requires: Level 46
+--------
+Item Level: 68
+--------
+{ Implicit Modifier }
++171(140-180) to Armour
+{ Implicit Modifier }
+Has 1(1-3) Charm Slot
+--------
+{ Prefix Modifier "Affecting" (Tier: 6) }
+8(5-10)% increased Flask Mana Recovery rate
+{ Suffix Modifier "of the Bear" (Tier: 7) }
++13(13-16) to Strength
+{ Suffix Modifier "of the Salamander" (Tier: 7) }
++13(11-15)% to Fire Resistance
+{ Suffix Modifier "of Recuperation" (Tier: 2) }
+19.3(18.1-23) Life Regeneration per second

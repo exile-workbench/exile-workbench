@@ -1,0 +1,585 @@
+{
+  "oracle": "poe2/renderer/src: parseClipboard -> createPresets (the active preset) -> createTradeRequest over the suggester rung 0 (cloneStats + unimpose); pseudo rules on (#513); the live trade-data lookups stubbed to no-ops",
+  "item": "ring-85cb865c1024.txt",
+  "opts": {
+    "league": "Standard",
+    "currency": null,
+    "listingType": "securable",
+    "collapseListings": "api",
+    "activateStockFilter": false,
+    "searchStatRange": 10,
+    "useEn": true,
+    "defaultAllSelected": false
+  },
+  "active": "filters.preset_pseudo",
+  "parsed": {
+    "rarity": "Rare",
+    "category": "Ring",
+    "name": "Topaz Ring",
+    "refName": "Topaz Ring",
+    "itemLevel": 67,
+    "quality": null,
+    "isUnidentified": false,
+    "isCorrupted": false,
+    "isMirrored": false,
+    "isFractured": false,
+    "isSanctified": false,
+    "requires": {
+      "level": 44,
+      "str": 0,
+      "dex": 0,
+      "int": 0
+    },
+    "note": null,
+    "unknownModifiers": [],
+    "newMods": [
+      {
+        "info": {
+          "type": "implicit",
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% to Lightning Resistance",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_1671376347"
+                ],
+                "implicit": [
+                  "implicit.stat_1671376347"
+                ],
+                "fractured": [
+                  "fractured.stat_1671376347"
+                ],
+                "enchant": [
+                  "enchant.stat_1671376347"
+                ],
+                "rune": [
+                  "rune.stat_1671376347"
+                ],
+                "desecrated": [
+                  "desecrated.stat_1671376347"
+                ],
+                "crafted": [
+                  "crafted.stat_1671376347"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% to Lightning Resistance"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 22,
+              "min": 20,
+              "max": 30
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Fleet",
+          "tier": 6,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "# to Evasion Rating",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_2144192055"
+                ],
+                "fractured": [
+                  "fractured.stat_2144192055"
+                ],
+                "desecrated": [
+                  "desecrated.stat_2144192055"
+                ]
+              }
+            },
+            "translation": {
+              "string": "# to Evasion Rating"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 74,
+              "min": 52,
+              "max": 79
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Plunder",
+          "tier": 3,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% increased Rarity of Items found",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_3917489142"
+                ],
+                "implicit": [
+                  "implicit.stat_3917489142"
+                ],
+                "fractured": [
+                  "fractured.stat_3917489142"
+                ],
+                "enchant": [
+                  "enchant.stat_3917489142"
+                ],
+                "rune": [
+                  "rune.stat_3917489142"
+                ],
+                "desecrated": [
+                  "desecrated.stat_3917489142"
+                ],
+                "crafted": [
+                  "crafted.stat_3917489142"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% increased Rarity of Items found"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 7,
+              "min": 6,
+              "max": 10
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Valour",
+          "tier": 1,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "Gain # Life per enemy killed",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_3695891184"
+                ],
+                "implicit": [
+                  "implicit.stat_3695891184"
+                ],
+                "fractured": [
+                  "fractured.stat_3695891184"
+                ],
+                "enchant": [
+                  "enchant.stat_3695891184"
+                ],
+                "rune": [
+                  "rune.stat_3695891184"
+                ],
+                "desecrated": [
+                  "desecrated.stat_3695891184"
+                ]
+              }
+            },
+            "translation": {
+              "string": "Gain # Life per enemy killed"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 48,
+              "min": 41,
+              "max": 53
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Infusion",
+          "tier": 4,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "Gain # Mana per enemy killed",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_1368271171"
+                ],
+                "implicit": [
+                  "implicit.stat_1368271171"
+                ],
+                "fractured": [
+                  "fractured.stat_1368271171"
+                ],
+                "enchant": [
+                  "enchant.stat_1368271171"
+                ],
+                "rune": [
+                  "rune.stat_1368271171"
+                ],
+                "desecrated": [
+                  "desecrated.stat_1368271171"
+                ]
+              }
+            },
+            "translation": {
+              "string": "Gain # Mana per enemy killed"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 9,
+              "min": 6,
+              "max": 9
+            }
+          }
+        ]
+      }
+    ],
+    "statsByType": [
+      {
+        "ref": "#% to Lightning Resistance",
+        "type": "implicit",
+        "sources": [
+          {
+            "value": 22,
+            "min": 20,
+            "max": 30
+          }
+        ]
+      },
+      {
+        "ref": "# to Evasion Rating",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 74,
+            "min": 52,
+            "max": 79
+          }
+        ]
+      },
+      {
+        "ref": "#% increased Rarity of Items found",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 7,
+            "min": 6,
+            "max": 10
+          }
+        ]
+      },
+      {
+        "ref": "Gain # Life per enemy killed",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 48,
+            "min": 41,
+            "max": 53
+          }
+        ]
+      },
+      {
+        "ref": "Gain # Mana per enemy killed",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 9,
+            "min": 6,
+            "max": 9
+          }
+        ]
+      }
+    ]
+  },
+  "filters": {
+    "searchExact": {
+      "baseType": "Topaz Ring",
+      "baseTypeTrade": "Topaz Ring"
+    },
+    "trade": {
+      "offline": false,
+      "onlineInLeague": false,
+      "listingType": "securable",
+      "listed": null,
+      "league": "Standard",
+      "collapseListings": "api"
+    },
+    "searchRelaxed": {
+      "category": "Ring",
+      "disabled": false
+    },
+    "itemEditorSelection": {
+      "disabled": true,
+      "editing": false,
+      "value": "None"
+    },
+    "requires": {
+      "level": {
+        "value": 44,
+        "disabled": true
+      }
+    },
+    "corrupted": {
+      "value": false,
+      "twice": false,
+      "exact": false
+    },
+    "rarity": {
+      "value": "nonunique",
+      "disabled": false
+    },
+    "itemLevel": {
+      "value": 67,
+      "disabled": true
+    }
+  },
+  "stats": [
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_elemental_resistance"
+      ],
+      "statRef": "#% total Elemental Resistance",
+      "text": "#% total Elemental Resistance ",
+      "tag": "pseudo",
+      "disabled": false,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "implicit",
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 22,
+        "min": 20,
+        "default": {
+          "min": 20,
+          "max": 25
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.2
+      }
+    },
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_lightning_resistance"
+      ],
+      "statRef": "#% total to Lightning Resistance",
+      "text": "#% total to Lightning Resistance ",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": "filters.hide_ele_res",
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "implicit",
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 22,
+        "min": 20,
+        "default": {
+          "min": 20,
+          "max": 25
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.2
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_2144192055"
+      ],
+      "statRef": "# to Evasion Rating",
+      "text": "# to Evasion Rating",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Fleet",
+          "tier": 6,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 74,
+        "min": 66,
+        "default": {
+          "min": 66,
+          "max": 79
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.8148148148148148
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_3917489142"
+      ],
+      "statRef": "#% increased Rarity of Items found",
+      "text": "#% increased Rarity of Items found",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Plunder",
+          "tier": 3,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 7,
+        "min": 6,
+        "default": {
+          "min": 6,
+          "max": 8
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.25
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_3695891184"
+      ],
+      "statRef": "Gain # Life per enemy killed",
+      "text": "Gain # Life per enemy killed",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Valour",
+          "tier": 1,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 48,
+        "min": 43,
+        "default": {
+          "min": 43,
+          "max": 53
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.5833333333333334
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_1368271171"
+      ],
+      "statRef": "Gain # Mana per enemy killed",
+      "text": "Gain # Mana per enemy killed",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Infusion",
+          "tier": 4,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 9,
+        "min": 8,
+        "default": {
+          "min": 8,
+          "max": 9
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 1
+      }
+    },
+    {
+      "tradeId": [
+        "item.has_empty_modifier"
+      ],
+      "statRef": "# Empty Modifier",
+      "text": "# Empty Modifier",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": "filters.hide_empty_mod",
+      "option": {
+        "value": 1
+      },
+      "oils": null,
+      "sources": [],
+      "roll": {
+        "value": 2,
+        "min": 2,
+        "default": {
+          "min": 2,
+          "max": 2
+        },
+        "dp": false,
+        "isNegated": false
+      }
+    }
+  ],
+  "rung0": {
+    "stats": [
+      "pseudo.pseudo_total_elemental_resistance",
+      "explicit.stat_2144192055",
+      "explicit.stat_3917489142",
+      "explicit.stat_3695891184",
+      "explicit.stat_1368271171"
+    ],
+    "body": "{\"query\":{\"status\":{\"option\":\"securable\"},\"stats\":[{\"type\":\"and\",\"filters\":[{\"id\":\"pseudo.pseudo_total_elemental_resistance\",\"value\":{\"min\":20},\"disabled\":false},{\"id\":\"explicit.stat_2144192055\",\"value\":{\"min\":66},\"disabled\":false},{\"id\":\"explicit.stat_3917489142\",\"value\":{\"min\":6},\"disabled\":false},{\"id\":\"explicit.stat_3695891184\",\"value\":{\"min\":43},\"disabled\":false},{\"id\":\"explicit.stat_1368271171\",\"value\":{\"min\":8},\"disabled\":false}]}],\"filters\":{\"trade_filters\":{\"filters\":{\"collapse\":{\"option\":\"true\"}}},\"type_filters\":{\"filters\":{\"category\":{\"option\":\"accessory.ring\"},\"rarity\":{\"option\":\"nonunique\"}}},\"misc_filters\":{\"filters\":{\"identified\":{\"option\":\"true\"},\"corrupted\":{\"option\":\"false\"},\"mirrored\":{\"option\":\"false\"},\"sanctified\":{\"option\":\"false\"}}}}},\"sort\":{\"price\":\"asc\"}}",
+    "bodyError": null
+  }
+}

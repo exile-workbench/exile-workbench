@@ -1,0 +1,7 @@
+// Planted for the local-module fitness test (S27 AC12).
+export const options = {
+  'local-modules': {
+    type: 'string',
+  },
+};
+export const usage = 'daemon --local-modules <file>';

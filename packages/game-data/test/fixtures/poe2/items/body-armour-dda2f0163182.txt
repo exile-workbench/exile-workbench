@@ -1,0 +1,22 @@
+Item Class: Body Armours
+Rarity: Rare
+Dusk Suit
+Golden Mail
+--------
+Armour: 303 (augmented)
+Evasion Rating: 275 (augmented)
+--------
+Requires: Level 62, 54 Str, 54 Dex
+--------
+Item Level: 76
+--------
+{ Prefix Modifier "Scrapper's" (Tier: 8) }
+16(15-26)% increased Armour and Evasion
+{ Prefix Modifier "Vigorous" (Tier: 3) }
++187(175-189) to maximum Life
+{ Suffix Modifier "of the Kiln" (Tier: 5) }
++23(21-25)% to Fire Resistance
+{ Suffix Modifier "of the Newt" (Tier: 11) }
+1.4(1-2) Life Regeneration per second
+{ Suffix Modifier "of Adamantite Skin" (Tier: 3) }
++177(164-206) to Stun Threshold

@@ -1,0 +1,15 @@
+Item Class: Jewels
+Rarity: Rare
+Ghoul Vessel
+Sapphire
+--------
+Item Level: 79
+--------
+{ Prefix Modifier "Chilling" (Tier: 1) }
+11(5-15)% increased Cold Damage
+{ Suffix Modifier "of Annihilating" (Tier: 1) }
+14(5-15)% increased Critical Hit Chance for Spells
+{ Prefix Modifier "Hexing" (Tier: 1) }
+3(2-4)% increased Curse Magnitudes
+{ Suffix Modifier "of Marshalling" (Tier: 1) }
+Minions have 10(10-20)% increased Critical Hit Chance

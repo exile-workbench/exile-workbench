@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "string",
+  "enum": [
+    "bad-request",
+    "not-advanced",
+    "not-ported",
+    "not-tradeable",
+    "line-not-read",
+    "unmapped-lines",
+    "no-trade-id",
+    "unidentified-rare",
+    "no-searchable-stat",
+    "budget",
+    "rate-limited",
+    "trade-error",
+    "upstream",
+    "no-league",
+    "no-rates",
+    "no-exchange-prices",
+    "session-refused",
+    "store-unavailable",
+    "no-game-data",
+    "stopping",
+    "one-sender"
+  ]
+}

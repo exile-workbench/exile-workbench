@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "query": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {}
+        }
+      },
+      "required": ["query"],
+      "additionalProperties": {}
+    },
+    "top": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10
+    },
+    "offset": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 99
+    },
+    "maxAgeMinutes": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "purpose": {
+      "type": "string",
+      "maxLength": 500
+    },
+    "build": {
+      "anyOf": [
+        {
+          "type": "string",
+          "maxLength": 500
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "game": {
+      "type": "string",
+      "enum": ["poe1", "poe2"]
+    }
+  },
+  "required": ["query", "purpose"],
+  "additionalProperties": false
+}

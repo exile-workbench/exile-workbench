@@ -1,0 +1,21 @@
+Item Class: Boots
+Rarity: Rare
+Miracle Track
+Dunerunner Sandals
+--------
+Energy Shield: 63
+--------
+Requires: Level 59, 78 Int
+--------
+Item Level: 76
+--------
+{ Prefix Modifier "Sprinter's" (Tier: 5) }
+15% increased Movement Speed
+{ Prefix Modifier "Azure" (Tier: 7) }
++25(25-34) to maximum Mana
+{ Suffix Modifier "of the Seal" (Tier: 8) }
++9(6-10)% to Cold Resistance
+{ Suffix Modifier "of the Lizard" (Tier: 7) }
+2.7(2.1-3) Life Regeneration per second
+{ Suffix Modifier "of Iron Skin" (Tier: 8) }
++52(50-72) to Stun Threshold

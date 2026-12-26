@@ -1,0 +1,23 @@
+Item Class: Gloves
+Rarity: Rare
+Dire Knuckle
+Vaal Mitts
+--------
+Armour: 342 (augmented)
+--------
+Requires: Level 75, 94 Str
+--------
+Item Level: 82
+--------
+{ Prefix Modifier "Girded" (Tier: 2) }
+91(80-91)% increased Armour
+{ Prefix Modifier "Incinerating" (Tier: 3) }
+Adds 16(13-19) to 29(27-32) Fire damage to Attacks
+{ Prefix Modifier "Arcing" (Tier: 4) }
+Adds 2(1-2) to 39(33-40) Lightning damage to Attacks
+{ Suffix Modifier "of Tzteosh" (Tier: 1) }
++43(41-45)% to Fire Resistance
+{ Suffix Modifier "of Ephij" (Tier: 1) }
++43(41-45)% to Lightning Resistance
+{ Suffix Modifier "of Expulsion" (Tier: 3) }
++17(16-19)% to Chaos Resistance

@@ -1,0 +1,424 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "type": "number",
+          "const": 1
+        },
+        "source": {
+          "type": "string",
+          "const": "poe.ninja/poe2/api/economy/exchange/current/overview"
+        },
+        "league": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "firstDownloadMs": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        },
+        "overviews": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "Currency",
+                  "Fragments",
+                  "Abyss",
+                  "UncutGems",
+                  "LineageSupportGems",
+                  "Essences",
+                  "SoulCores",
+                  "Idols",
+                  "Runes",
+                  "Ritual",
+                  "Expedition",
+                  "Delirium",
+                  "Breach",
+                  "Verisium",
+                  "Forgemarks"
+                ]
+              },
+              "overview": {
+                "type": "object",
+                "properties": {
+                  "core": {
+                    "type": "object",
+                    "properties": {
+                      "primary": {
+                        "type": "string"
+                      },
+                      "secondary": {
+                        "type": "string"
+                      },
+                      "rates": {
+                        "type": "object",
+                        "propertyNames": {
+                          "type": "string"
+                        },
+                        "additionalProperties": {
+                          "type": "number"
+                        }
+                      },
+                      "items": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {},
+                          "additionalProperties": {}
+                        }
+                      }
+                    },
+                    "additionalProperties": {}
+                  },
+                  "lines": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "primaryValue": {
+                          "type": "number"
+                        },
+                        "volumePrimaryValue": {
+                          "type": "number"
+                        },
+                        "sparkline": {
+                          "type": "object",
+                          "properties": {},
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": ["id"],
+                      "additionalProperties": {}
+                    }
+                  },
+                  "items": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "detailsId": {
+                          "type": "string"
+                        },
+                        "category": {
+                          "type": "string"
+                        }
+                      },
+                      "required": ["id", "name"],
+                      "additionalProperties": {}
+                    }
+                  }
+                },
+                "required": ["lines"],
+                "additionalProperties": {}
+              }
+            },
+            "required": ["type", "overview"],
+            "additionalProperties": false
+          }
+        },
+        "missing": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "Currency",
+              "Fragments",
+              "Abyss",
+              "UncutGems",
+              "LineageSupportGems",
+              "Essences",
+              "SoulCores",
+              "Idols",
+              "Runes",
+              "Ritual",
+              "Expedition",
+              "Delirium",
+              "Breach",
+              "Verisium",
+              "Forgemarks"
+            ]
+          }
+        }
+      },
+      "required": ["v", "source", "league", "firstDownloadMs", "overviews"],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "type": "number",
+          "const": 2
+        },
+        "source": {
+          "type": "string",
+          "const": "poe.ninja/poe2/api/economy"
+        },
+        "league": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "firstDownloadMs": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        },
+        "overviews": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "Currency",
+                      "Fragments",
+                      "Abyss",
+                      "UncutGems",
+                      "LineageSupportGems",
+                      "Essences",
+                      "SoulCores",
+                      "Idols",
+                      "Runes",
+                      "Ritual",
+                      "Expedition",
+                      "Delirium",
+                      "Breach",
+                      "Verisium",
+                      "Forgemarks"
+                    ]
+                  },
+                  "overview": {
+                    "type": "object",
+                    "properties": {
+                      "core": {
+                        "type": "object",
+                        "properties": {
+                          "primary": {
+                            "type": "string"
+                          },
+                          "secondary": {
+                            "type": "string"
+                          },
+                          "rates": {
+                            "type": "object",
+                            "propertyNames": {
+                              "type": "string"
+                            },
+                            "additionalProperties": {
+                              "type": "number"
+                            }
+                          },
+                          "items": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {},
+                              "additionalProperties": {}
+                            }
+                          }
+                        },
+                        "additionalProperties": {}
+                      },
+                      "lines": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            },
+                            "primaryValue": {
+                              "type": "number"
+                            },
+                            "volumePrimaryValue": {
+                              "type": "number"
+                            },
+                            "sparkline": {
+                              "type": "object",
+                              "properties": {},
+                              "additionalProperties": {}
+                            }
+                          },
+                          "required": ["id"],
+                          "additionalProperties": {}
+                        }
+                      },
+                      "items": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            },
+                            "name": {
+                              "type": "string"
+                            },
+                            "detailsId": {
+                              "type": "string"
+                            },
+                            "category": {
+                              "type": "string"
+                            }
+                          },
+                          "required": ["id", "name"],
+                          "additionalProperties": {}
+                        }
+                      }
+                    },
+                    "required": ["lines"],
+                    "additionalProperties": {}
+                  }
+                },
+                "required": ["type", "overview"],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "UniqueWeapons",
+                      "UniqueArmours",
+                      "UniqueAccessories",
+                      "UniqueFlasks",
+                      "UniqueCharms",
+                      "UniqueJewels",
+                      "UniqueSanctumRelics",
+                      "UniqueTablets"
+                    ]
+                  },
+                  "overview": {
+                    "type": "object",
+                    "properties": {
+                      "core": {
+                        "type": "object",
+                        "properties": {
+                          "primary": {
+                            "type": "string"
+                          },
+                          "secondary": {
+                            "type": "string"
+                          },
+                          "rates": {
+                            "type": "object",
+                            "propertyNames": {
+                              "type": "string"
+                            },
+                            "additionalProperties": {
+                              "type": "number"
+                            }
+                          },
+                          "items": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {},
+                              "additionalProperties": {}
+                            }
+                          }
+                        },
+                        "additionalProperties": {}
+                      },
+                      "lines": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "name": {
+                              "type": "string"
+                            },
+                            "baseType": {
+                              "type": "string"
+                            },
+                            "primaryValue": {
+                              "type": "number"
+                            },
+                            "listingCount": {
+                              "type": "number"
+                            },
+                            "detailsId": {
+                              "type": "string"
+                            },
+                            "sparkLine": {
+                              "type": "object",
+                              "properties": {},
+                              "additionalProperties": {}
+                            }
+                          },
+                          "additionalProperties": {}
+                        }
+                      }
+                    },
+                    "required": ["lines"],
+                    "additionalProperties": {}
+                  }
+                },
+                "required": ["type", "overview"],
+                "additionalProperties": false
+              }
+            ]
+          }
+        },
+        "missing": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "Currency",
+              "Fragments",
+              "Abyss",
+              "UncutGems",
+              "LineageSupportGems",
+              "Essences",
+              "SoulCores",
+              "Idols",
+              "Runes",
+              "Ritual",
+              "Expedition",
+              "Delirium",
+              "Breach",
+              "Verisium",
+              "Forgemarks",
+              "UniqueWeapons",
+              "UniqueArmours",
+              "UniqueAccessories",
+              "UniqueFlasks",
+              "UniqueCharms",
+              "UniqueJewels",
+              "UniqueSanctumRelics",
+              "UniqueTablets"
+            ]
+          }
+        }
+      },
+      "required": ["v", "source", "league", "firstDownloadMs", "overviews"],
+      "additionalProperties": false
+    }
+  ]
+}

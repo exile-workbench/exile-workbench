@@ -1,0 +1,3 @@
+// A literal import passes.
+export const page = async () => import('./page.ts');
+export const third = async (name: string) => import(`./${name}.ts`);

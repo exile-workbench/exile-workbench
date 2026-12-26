@@ -1,0 +1,22 @@
+Item Class: Amulets
+Rarity: Rare
+Havoc Idol
+Bloodstone Amulet
+--------
+Requires: Level 48
+--------
+Item Level: 81
+--------
+{ Implicit Modifier }
++40(30-40) to maximum Life
+--------
+{ Prefix Modifier "Wraith's" (Tier: 4) }
+31(27-32)% increased Evasion Rating
+{ Prefix Modifier "Glowing" (Tier: 7) }
++25(25-33) to maximum Energy Shield
+{ Suffix Modifier "of Disaster" (Tier: 4) }
+23(20-24)% increased Critical Hit Chance
+{ Suffix Modifier "of Legerdemain" (Tier: 2) }
+23(22-24)% increased Cast Speed
+{ Suffix Modifier "of the Troll" (Tier: 5) }
+10.4(9.1-13) Life Regeneration per second

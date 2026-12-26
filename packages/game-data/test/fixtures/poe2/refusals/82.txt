@@ -1,0 +1,24 @@
+Item Class: Gloves
+Rarity: Unique
+Jarngreipr
+Ringmail Gauntlets
+--------
+Armour: 21 (augmented)
+Evasion Rating: 17 (augmented)
+--------
+Requires: Level 6
+--------
+Item Level: 8
+--------
+{ Unique Modifier — Life }
++42(30-50) to maximum Life
+{ Unique Modifier — Damage, Physical, Attack }
+Adds 3(2-3) to 5(5-6) Physical Damage to Attacks
+{ Unique Modifier — Attack, Speed }
+5(4-8)% increased Attack Speed
+{ Unique Modifier }
+Strength can satisfy other Attribute Requirements of Melee Weapons and Melee Skills — Unscalable Value
+{ Unique Modifier — Armour, Evasion }
+50% increased Armour and Evasion
+--------
+The whispers of the old gods hum through the iron. They demand a hero.

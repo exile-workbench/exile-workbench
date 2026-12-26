@@ -1,0 +1,23 @@
+Item Class: Helmets
+Rarity: Rare
+Eagle Veil
+Skycrown Tiara
+--------
+Energy Shield: 155 (augmented)
+--------
+Requires: Level 65, 91 Int
+--------
+Item Level: 79
+--------
+{ Prefix Modifier "Glittering" (Tier: 6) }
++29(25-30) to maximum Energy Shield
+{ Prefix Modifier "Bishop's" (Tier: 3) }
+30(27-32)% increased Energy Shield
+{ Prefix Modifier "Rotund" (Tier: 4) }
++126(85-99) to maximum Life
+{ Suffix Modifier "of the Tempest" (Tier: 4) }
++29(26-30)% to Lightning Resistance
+{ Suffix Modifier "of Expulsion" (Tier: 3) }
++17(16-19)% to Chaos Resistance
+{ Suffix Modifier "of the Flatworm" (Tier: 6) }
+3.2(3.1-4) Life Regeneration per second

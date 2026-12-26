@@ -1,0 +1,214 @@
+{
+  "oracle": "poe2/renderer/src: parseClipboard -> createPresets (the active preset) -> createTradeRequest over the suggester rung 0 (cloneStats + unimpose); pseudo rules on (#513); the live trade-data lookups stubbed to no-ops",
+  "item": "spec-hand-unique-jewel-help.txt",
+  "opts": {
+    "league": "Standard",
+    "currency": null,
+    "listingType": "securable",
+    "collapseListings": "api",
+    "activateStockFilter": false,
+    "searchStatRange": 10,
+    "useEn": true,
+    "defaultAllSelected": false
+  },
+  "active": "filters.preset_pseudo",
+  "parsed": {
+    "rarity": "Unique",
+    "category": "Jewel",
+    "name": "Against the Darkness",
+    "refName": "Against the Darkness",
+    "itemLevel": 82,
+    "quality": null,
+    "isUnidentified": false,
+    "isCorrupted": false,
+    "isMirrored": false,
+    "isFractured": false,
+    "isSanctified": false,
+    "requires": null,
+    "note": null,
+    "unknownModifiers": [],
+    "newMods": [
+      {
+        "info": {
+          "type": "explicit",
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "Notable Passive Skills in Radius also grant Gain #% of Damage as Extra Cold Damage",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_833138896"
+                ]
+              }
+            },
+            "translation": {
+              "string": "Notable Passive Skills in Radius also grant Gain #% of Damage as Extra Cold Damage"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 4,
+              "min": 3,
+              "max": 5
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "Notable Passive Skills in Radius also grant Gain #% of Damage as Extra Chaos Damage",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_2603051299"
+                ]
+              }
+            },
+            "translation": {
+              "string": "Notable Passive Skills in Radius also grant Gain #% of Damage as Extra Chaos Damage"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 4,
+              "min": 3,
+              "max": 5
+            }
+          }
+        ]
+      }
+    ],
+    "statsByType": [
+      {
+        "ref": "Notable Passive Skills in Radius also grant Gain #% of Damage as Extra Cold Damage",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 4,
+            "min": 3,
+            "max": 5
+          }
+        ]
+      },
+      {
+        "ref": "Notable Passive Skills in Radius also grant Gain #% of Damage as Extra Chaos Damage",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 4,
+            "min": 3,
+            "max": 5
+          }
+        ]
+      }
+    ]
+  },
+  "filters": {
+    "searchExact": {
+      "name": "Against the Darkness",
+      "nameTrade": "Against the Darkness",
+      "baseTypeTrade": "Time-Lost Diamond"
+    },
+    "trade": {
+      "offline": false,
+      "onlineInLeague": false,
+      "listingType": "securable",
+      "listed": null,
+      "league": "Standard",
+      "collapseListings": "api"
+    },
+    "itemEditorSelection": {
+      "disabled": true,
+      "editing": false,
+      "value": "None"
+    },
+    "corrupted": {
+      "value": false,
+      "twice": false,
+      "exact": false
+    }
+  },
+  "stats": [
+    {
+      "tradeId": [
+        "explicit.stat_833138896"
+      ],
+      "statRef": "Notable Passive Skills in Radius also grant Gain #% of Damage as Extra Cold Damage",
+      "text": "Notable Passive Skills in Radius also grant Gain #% of Damage as Extra Cold Damage",
+      "tag": "variant",
+      "disabled": false,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 4,
+        "min": 3,
+        "default": {
+          "min": 3,
+          "max": 5
+        },
+        "bounds": {
+          "min": 3,
+          "max": 5
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.5
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_2603051299"
+      ],
+      "statRef": "Notable Passive Skills in Radius also grant Gain #% of Damage as Extra Chaos Damage",
+      "text": "Notable Passive Skills in Radius also grant Gain #% of Damage as Extra Chaos Damage",
+      "tag": "variant",
+      "disabled": false,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 4,
+        "min": 3,
+        "default": {
+          "min": 3,
+          "max": 5
+        },
+        "bounds": {
+          "min": 3,
+          "max": 5
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.5
+      }
+    }
+  ],
+  "rung0": {
+    "stats": [
+      "explicit.stat_833138896",
+      "explicit.stat_2603051299"
+    ],
+    "body": "{\"query\":{\"status\":{\"option\":\"securable\"},\"stats\":[{\"type\":\"and\",\"filters\":[{\"id\":\"explicit.stat_833138896\",\"value\":{\"min\":4},\"disabled\":false},{\"id\":\"explicit.stat_2603051299\",\"value\":{\"min\":4},\"disabled\":false}]}],\"filters\":{\"trade_filters\":{\"filters\":{\"collapse\":{\"option\":\"true\"}}},\"misc_filters\":{\"filters\":{\"identified\":{\"option\":\"true\"},\"corrupted\":{\"option\":\"false\"}}}},\"name\":\"Against the Darkness\",\"type\":\"Time-Lost Diamond\"},\"sort\":{\"price\":\"asc\"}}",
+    "bodyError": null
+  }
+}

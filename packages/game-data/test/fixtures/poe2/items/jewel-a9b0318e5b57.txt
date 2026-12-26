@@ -1,0 +1,15 @@
+Item Class: Jewels
+Rarity: Rare
+Apocalypse Desire
+Ruby
+--------
+Item Level: 81
+--------
+{ Prefix Modifier "Flaming" (Tier: 1) }
+11(5-15)% increased Fire Damage
+{ Prefix Modifier "Clashing" (Tier: 1) }
+15(5-15)% increased Melee Damage
+{ Suffix Modifier "of Raging" (Tier: 1) }
+Gain 1 Rage on Melee Hit
+{ Suffix Modifier "of the Wild" (Tier: 1) }
+3(2-4)% increased Skill Speed while Shapeshifted

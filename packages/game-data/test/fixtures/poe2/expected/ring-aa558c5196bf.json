@@ -1,0 +1,726 @@
+{
+  "oracle": "poe2/renderer/src: parseClipboard -> createPresets (the active preset) -> createTradeRequest over the suggester rung 0 (cloneStats + unimpose); pseudo rules on (#513); the live trade-data lookups stubbed to no-ops",
+  "item": "ring-aa558c5196bf.txt",
+  "opts": {
+    "league": "Standard",
+    "currency": null,
+    "listingType": "securable",
+    "collapseListings": "api",
+    "activateStockFilter": false,
+    "searchStatRange": 10,
+    "useEn": true,
+    "defaultAllSelected": false
+  },
+  "active": "filters.preset_pseudo",
+  "parsed": {
+    "rarity": "Rare",
+    "category": "Ring",
+    "name": "Unset Ring",
+    "refName": "Unset Ring",
+    "itemLevel": 82,
+    "quality": null,
+    "isUnidentified": false,
+    "isCorrupted": false,
+    "isMirrored": false,
+    "isFractured": false,
+    "isSanctified": false,
+    "requires": {
+      "level": 60,
+      "str": 0,
+      "dex": 0,
+      "int": 0
+    },
+    "note": null,
+    "unknownModifiers": [],
+    "newMods": [
+      {
+        "info": {
+          "type": "implicit",
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "Grants 1 additional Skill Slot",
+            "trade": {
+              "ids": {
+                "implicit": [
+                  "implicit.stat_958696139"
+                ]
+              }
+            },
+            "translation": {
+              "string": "Grants 1 additional Skill Slot"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 1,
+              "min": 1,
+              "max": 1,
+              "option": 1
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Frigid",
+          "tier": 6,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "Adds # to # Cold damage to Attacks",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_4067062424"
+                ],
+                "fractured": [
+                  "fractured.stat_4067062424"
+                ],
+                "desecrated": [
+                  "desecrated.stat_4067062424"
+                ]
+              }
+            },
+            "translation": {
+              "string": "Adds # to # Cold damage to Attacks"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 10.5,
+              "min": 9.5,
+              "max": 11
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Crystalline",
+          "tier": 1,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% increased Cold Damage",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_3291658075"
+                ],
+                "fractured": [
+                  "fractured.stat_3291658075"
+                ],
+                "desecrated": [
+                  "desecrated.stat_3291658075"
+                ],
+                "crafted": [
+                  "crafted.stat_3291658075"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% increased Cold Damage"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 28,
+              "min": 27,
+              "max": 30
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Blue",
+          "tier": 2,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "# to maximum Mana",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_1050105434"
+                ],
+                "implicit": [
+                  "implicit.stat_1050105434"
+                ],
+                "fractured": [
+                  "fractured.stat_1050105434"
+                ],
+                "enchant": [
+                  "enchant.stat_1050105434"
+                ],
+                "rune": [
+                  "rune.stat_1050105434"
+                ],
+                "desecrated": [
+                  "desecrated.stat_1050105434"
+                ],
+                "crafted": [
+                  "crafted.stat_1050105434"
+                ]
+              }
+            },
+            "translation": {
+              "string": "# to maximum Mana"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 163,
+              "min": 150,
+              "max": 164
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Lion",
+          "tier": 5,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "# to Strength",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_4080418644"
+                ],
+                "implicit": [
+                  "implicit.stat_4080418644"
+                ],
+                "fractured": [
+                  "fractured.stat_4080418644"
+                ],
+                "enchant": [
+                  "enchant.stat_4080418644"
+                ],
+                "rune": [
+                  "rune.stat_4080418644"
+                ],
+                "desecrated": [
+                  "desecrated.stat_4080418644"
+                ],
+                "crafted": [
+                  "crafted.stat_4080418644"
+                ]
+              }
+            },
+            "translation": {
+              "string": "# to Strength"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 18,
+              "min": 17,
+              "max": 20
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Savant",
+          "tier": 2,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "# to Intelligence",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_328541901"
+                ],
+                "implicit": [
+                  "implicit.stat_328541901"
+                ],
+                "fractured": [
+                  "fractured.stat_328541901"
+                ],
+                "enchant": [
+                  "enchant.stat_328541901"
+                ],
+                "rune": [
+                  "rune.stat_328541901"
+                ],
+                "desecrated": [
+                  "desecrated.stat_328541901"
+                ],
+                "crafted": [
+                  "crafted.stat_328541901"
+                ]
+              }
+            },
+            "translation": {
+              "string": "# to Intelligence"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 28,
+              "min": 28,
+              "max": 30
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Variegation",
+          "tier": 2,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% to all Elemental Resistances",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_2901986750"
+                ],
+                "implicit": [
+                  "implicit.stat_2901986750"
+                ],
+                "fractured": [
+                  "fractured.stat_2901986750"
+                ],
+                "enchant": [
+                  "enchant.stat_2901986750"
+                ],
+                "rune": [
+                  "rune.stat_2901986750"
+                ],
+                "desecrated": [
+                  "desecrated.stat_2901986750"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% to all Elemental Resistances"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 14,
+              "min": 12,
+              "max": 14
+            }
+          }
+        ]
+      }
+    ],
+    "statsByType": [
+      {
+        "ref": "Grants 1 additional Skill Slot",
+        "type": "implicit",
+        "sources": [
+          {
+            "value": 1,
+            "min": 1,
+            "max": 1
+          }
+        ]
+      },
+      {
+        "ref": "Adds # to # Cold damage to Attacks",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 10.5,
+            "min": 9.5,
+            "max": 11
+          }
+        ]
+      },
+      {
+        "ref": "#% increased Cold Damage",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 28,
+            "min": 27,
+            "max": 30
+          }
+        ]
+      },
+      {
+        "ref": "# to maximum Mana",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 163,
+            "min": 150,
+            "max": 164
+          }
+        ]
+      },
+      {
+        "ref": "# to Strength",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 18,
+            "min": 17,
+            "max": 20
+          }
+        ]
+      },
+      {
+        "ref": "# to Intelligence",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 28,
+            "min": 28,
+            "max": 30
+          }
+        ]
+      },
+      {
+        "ref": "#% to all Elemental Resistances",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 14,
+            "min": 12,
+            "max": 14
+          }
+        ]
+      }
+    ]
+  },
+  "filters": {
+    "searchExact": {
+      "baseType": "Unset Ring",
+      "baseTypeTrade": "Unset Ring"
+    },
+    "trade": {
+      "offline": false,
+      "onlineInLeague": false,
+      "listingType": "securable",
+      "listed": null,
+      "league": "Standard",
+      "collapseListings": "api"
+    },
+    "searchRelaxed": {
+      "category": "Ring",
+      "disabled": false
+    },
+    "itemEditorSelection": {
+      "disabled": true,
+      "editing": false,
+      "value": "None"
+    },
+    "corrupted": {
+      "value": false,
+      "twice": false,
+      "exact": false
+    },
+    "rarity": {
+      "value": "nonunique",
+      "disabled": false
+    },
+    "itemLevel": {
+      "value": 82,
+      "disabled": true
+    }
+  },
+  "stats": [
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_all_elemental_resistances"
+      ],
+      "statRef": "#% total to all Elemental Resistances",
+      "text": "#% total to all Elemental Resistances ",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": "filters.hide_total_all_res",
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Variegation",
+          "tier": 2,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 14,
+        "min": 12,
+        "default": {
+          "min": 12,
+          "max": 14
+        },
+        "dp": false,
+        "isNegated": false
+      }
+    },
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_elemental_resistance"
+      ],
+      "statRef": "#% total Elemental Resistance",
+      "text": "#% total Elemental Resistance ",
+      "tag": "pseudo",
+      "disabled": false,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Variegation",
+          "tier": 2,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 42,
+        "min": 37,
+        "default": {
+          "min": 37,
+          "max": 42
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 1
+      }
+    },
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_strength"
+      ],
+      "statRef": "+# total to Strength",
+      "text": "+# total to Strength ",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Lion",
+          "tier": 5,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 18,
+        "min": 17,
+        "default": {
+          "min": 17,
+          "max": 20
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.3333333333333333
+      }
+    },
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_intelligence"
+      ],
+      "statRef": "+# total to Intelligence",
+      "text": "+# total to Intelligence ",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Savant",
+          "tier": 2,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 28,
+        "min": 28,
+        "default": {
+          "min": 28,
+          "max": 30
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0
+      }
+    },
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_mana"
+      ],
+      "statRef": "+# total maximum Mana",
+      "text": "+# total maximum Mana ",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Blue",
+          "tier": 2,
+          "tags": []
+        },
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Savant",
+          "tier": 2,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 219,
+        "min": 206,
+        "default": {
+          "min": 206,
+          "max": 224
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.7222222222222222
+      }
+    },
+    {
+      "tradeId": [
+        "implicit.stat_958696139"
+      ],
+      "statRef": "Grants 1 additional Skill Slot",
+      "text": "Grants 1 additional Skill Slot",
+      "tag": "implicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "implicit",
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 1,
+        "min": 1,
+        "default": {
+          "min": 1,
+          "max": 2
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 1
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_4067062424"
+      ],
+      "statRef": "Adds # to # Cold damage to Attacks",
+      "text": "Adds # to # Cold damage to Attacks",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Frigid",
+          "tier": 6,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 10,
+        "min": 9,
+        "default": {
+          "min": 9,
+          "max": 11
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.6666666666666666
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_3291658075"
+      ],
+      "statRef": "#% increased Cold Damage",
+      "text": "#% increased Cold Damage",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Crystalline",
+          "tier": 1,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 28,
+        "min": 27,
+        "default": {
+          "min": 27,
+          "max": 30
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.3333333333333333
+      }
+    }
+  ],
+  "rung0": {
+    "stats": [
+      "pseudo.pseudo_total_elemental_resistance",
+      "pseudo.pseudo_total_strength",
+      "pseudo.pseudo_total_intelligence",
+      "pseudo.pseudo_total_mana",
+      "implicit.stat_958696139",
+      "explicit.stat_4067062424",
+      "explicit.stat_3291658075"
+    ],
+    "body": "{\"query\":{\"status\":{\"option\":\"securable\"},\"stats\":[{\"type\":\"and\",\"filters\":[{\"id\":\"pseudo.pseudo_total_elemental_resistance\",\"value\":{\"min\":37},\"disabled\":false},{\"id\":\"pseudo.pseudo_total_strength\",\"value\":{\"min\":17},\"disabled\":false},{\"id\":\"pseudo.pseudo_total_intelligence\",\"value\":{\"min\":28},\"disabled\":false},{\"id\":\"pseudo.pseudo_total_mana\",\"value\":{\"min\":206},\"disabled\":false},{\"id\":\"implicit.stat_958696139\",\"value\":{\"min\":1},\"disabled\":false},{\"id\":\"explicit.stat_4067062424\",\"value\":{\"min\":9},\"disabled\":false},{\"id\":\"explicit.stat_3291658075\",\"value\":{\"min\":27},\"disabled\":false}]}],\"filters\":{\"trade_filters\":{\"filters\":{\"collapse\":{\"option\":\"true\"}}},\"type_filters\":{\"filters\":{\"category\":{\"option\":\"accessory.ring\"},\"rarity\":{\"option\":\"nonunique\"}}},\"misc_filters\":{\"filters\":{\"identified\":{\"option\":\"true\"},\"corrupted\":{\"option\":\"false\"},\"mirrored\":{\"option\":\"false\"},\"sanctified\":{\"option\":\"false\"}}}}},\"sort\":{\"price\":\"asc\"}}",
+    "bodyError": null
+  }
+}

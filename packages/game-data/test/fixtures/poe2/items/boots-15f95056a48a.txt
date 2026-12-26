@@ -1,0 +1,19 @@
+Item Class: Boots
+Rarity: Rare
+Blood Span
+Cavalry Boots
+--------
+Evasion Rating: 233
+--------
+Requires: Level 70, 93 Dex
+--------
+Item Level: 73
+--------
+{ Prefix Modifier "Gentian" (Tier: 2) }
++99(90-104) to maximum Mana
+{ Suffix Modifier "of the Volcano" (Tier: 3) }
++34(31-35)% to Fire Resistance
+{ Suffix Modifier "of the Seal" (Tier: 8) }
++9(6-10)% to Cold Resistance
+{ Suffix Modifier "of the Hydra" (Tier: 4) }
+6.6(6.1-9) Life Regeneration per second

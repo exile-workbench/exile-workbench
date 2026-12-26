@@ -1,0 +1,2 @@
+// Fixture: fetch through globalThis.
+export const get = async (url: string): Promise<Response> => globalThis.fetch(url);

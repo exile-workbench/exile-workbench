@@ -1,0 +1,19 @@
+Item Class: Helmets
+Rarity: Rare
+Beast Halo
+Desert Cap
+--------
+Evasion Rating: 489 (augmented)
+--------
+Requires: Level 70, 99 Dex
+--------
+Item Level: 75
+--------
+{ Prefix Modifier "Elusory" (Tier: 1) }
++178(177-207) to Evasion Rating
+{ Prefix Modifier "Opalescent" (Tier: 4) }
++89(80-89) to maximum Mana
+{ Suffix Modifier "of the Philosopher" (Tier: 5) }
++22(21-24) to Intelligence
+{ Suffix Modifier "of the Whelpling" (Tier: 8) }
++8(6-10)% to Fire Resistance

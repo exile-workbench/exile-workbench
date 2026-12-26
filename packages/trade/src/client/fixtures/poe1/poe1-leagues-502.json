@@ -1,0 +1,9 @@
+{
+  "copies": "synthetic",
+  "twin": "packages/trade/src/client/fixtures/synthetic/synthetic-empty-502.json",
+  "method": "GET",
+  "path": "/api/leagues?type=main&realm=pc",
+  "status": 502,
+  "headers": {},
+  "body": ""
+}

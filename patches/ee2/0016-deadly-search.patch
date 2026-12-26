@@ -1,0 +1,101 @@
+ee2/0016-deadly-search: the stash-search widget shows and sends the two ready deadly searches as his build has them (S6 R53),
+through useDeadlySearch of @ew/poe2-panel/stash-searches: asked for while the widget is on the screen, and for a hotkey at load
+and at each focus of the overlay; the facts stand under the name. A hotkey of the entry sends the same text: Config.ts reads it
+while it builds the host's hotkeys. It stands on the host widget-registry.ts registers, and nothing of it is stored in his config.
+
+diff --git a/renderer/src/web/Config.ts b/renderer/src/web/Config.ts
+index 0c60b6a..1fafe26 100644
+--- a/renderer/src/web/Config.ts
++++ b/renderer/src/web/Config.ts
+@@ -5,6 +5,7 @@ import { HostConfig, ShortcutAction } from "@ipc/types";
+ import { upgradeMyMarket } from "@ew/poe2-panel/my-market/my-market-config";
+ import { quickAction, upgradeQuick } from "@ew/poe2-panel/quick/quick-config";
+ import { screenAction } from "@ew/poe2-panel/quick/screen-key";
++import { shownSearch } from "@ew/poe2-panel/stash-searches/use-deadly-search";
+ import type * as widget from "./overlay/widgets";
+ import type { StashSearchWidget } from "./stash-search/widget";
+ import type { ItemCheckWidget } from "./item-check/widget";
+@@ -835,7 +836,8 @@ function getConfigForHost(): HostConfig {
+         if (entry.hotkey) {
+           actions.push({
+             shortcut: entry.hotkey,
+-            action: { type: "stash-search", text: entry.text },
++            // EW: the same text as the widget's button (S6 R53).
++            action: { type: "stash-search", text: shownSearch(entry).text },
+           });
+         }
+       }
+diff --git a/renderer/src/web/overlay/widget-registry.ts b/renderer/src/web/overlay/widget-registry.ts
+index 6590707..cf2aa56 100644
+--- a/renderer/src/web/overlay/widget-registry.ts
++++ b/renderer/src/web/overlay/widget-registry.ts
+@@ -25,6 +25,7 @@ import {
+   type QuickHost,
+ } from "@ew/poe2-panel/quick/quick-config";
+ import { mountScreenLabels } from "@ew/poe2-panel/quick/screen-labels";
++import { deadlySlot } from "@ew/poe2-panel/stash-searches/use-deadly-search";
+ 
+ type WidgetComponent = Component & { widget: WidgetSpec };
+ 
+@@ -79,6 +80,8 @@ const ewHost: QuickHost = {
+ };
+ setPanelHost({
+   ...ewHost,
++  // EW: the stash searches that follow his build, as it has them by now (S6 R53).
++  deadly: deadlySlot(),
+   // EW: the plugin panel host reads its list again on it (S48 R14).
+   onDaemonReady: (listener) => {
+     const subscription = MainProcess.onEvent("MAIN->CLIENT::ew-daemon-ready", listener);
+diff --git a/renderer/src/web/stash-search/WidgetStashSearch.vue b/renderer/src/web/stash-search/WidgetStashSearch.vue
+index c851a0c..0a35062 100644
+--- a/renderer/src/web/stash-search/WidgetStashSearch.vue
++++ b/renderer/src/web/stash-search/WidgetStashSearch.vue
+@@ -14,15 +14,22 @@
+         <button
+           v-for="entry in config.entries"
+           :key="entry.id"
+-          @click="stashSearch(entry.text)"
++          @click="stashSearch(shownSearch(entry).text)"
+           :class="$style.searchBtn"
+         >
+-          <span>{{ entry.name || entry.text }}</span>
++          <span>{{ shownSearch(entry).name }}</span>
+           <span
+             v-if="entry.hotkey && config.enableHotkeys"
+             :class="$style.hotkey"
+             >{{ entry.hotkey }}</span
+           >
++          <!-- EW: what a search that follows his build is made of, one fact a line (S6 R53). -->
++          <span
++            v-for="note of shownSearch(entry).notes"
++            :key="note"
++            class="block whitespace-normal text-xs text-gray-400"
++            >{{ note }}</span
++          >
+         </button>
+       </div>
+     </div>
+@@ -99,6 +106,7 @@ import { useI18n } from "vue-i18n";
+ import { MainProcess } from "@/web/background/IPC";
+ import { pushHostConfig } from "@/web/Config";
+ import type { WidgetManager } from "../overlay/interfaces.js";
++import { useDeadlySearch } from "@ew/poe2-panel/stash-searches/use-deadly-search";
+ 
+ import Widget from "../overlay/Widget.vue";
+ import UiToggle from "@/web/ui/UiToggle.vue";
+@@ -135,6 +143,15 @@ function stashSearch(text: string) {
+   });
+ }
+ 
++// EW: the two ready deadly searches follow his build, for a hotkey while hidden too (S6 R53).
++const shownSearch = useDeadlySearch({
++  isShown: () => wm.active.value && props.config.wmWants === "show",
++  isFocused: () => wm.active.value,
++  hasHotkeys: () => props.config.enableHotkeys,
++  entries: () => props.config.entries,
++  onHotkeyText: pushHostConfig,
++});
++
+ const hasHotkeys = computed(() =>
+   props.config.entries.some((entry) => entry.hotkey != null),
+ );

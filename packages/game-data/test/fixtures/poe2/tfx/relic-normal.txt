@@ -1,0 +1,7 @@
+Item Class: Relics
+Rarity: Normal
+Seal Relic
+--------
+Item Level: 81
+--------
+Place this item on the Relic Altar at the start of the Trial of the Sekhemas

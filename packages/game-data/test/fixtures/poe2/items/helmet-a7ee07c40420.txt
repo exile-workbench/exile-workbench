@@ -1,0 +1,21 @@
+Item Class: Helmets
+Rarity: Rare
+Empyrean Brow
+Desert Cap
+--------
+Evasion Rating: 629 (augmented)
+--------
+Requires: Level 70, 99 Dex
+--------
+Item Level: 79
+--------
+{ Prefix Modifier "Vaporous" (Tier: 2) }
++162(147-176) to Evasion Rating
+{ Prefix Modifier "Wayfarer's" (Tier: 2) }
+33(33-38)% increased Evasion Rating
+{ Prefix Modifier "Virile" (Tier: 3) }
++115(100-119) to maximum Life
+{ Prefix Modifier "Wayfarer's" (Tier: 2) }
++27(27-32) to maximum Mana
+{ Suffix Modifier "of the Lightning" (Tier: 2) }
++39(36-40)% to Lightning Resistance

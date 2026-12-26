@@ -1,0 +1,402 @@
+[
+  {
+    "name": "rare with a note and a low",
+    "row": {
+      "id": 1,
+      "created_at": 1000,
+      "league": "Dawn",
+      "status": 200,
+      "answer_status": "ok",
+      "replay_of": null,
+      "request": "{\"itemText\":\"Item Class: Rings\\r\\nRarity: Rare\\r\\nDoom Loop\\r\\nRuby Ring\\r\\n--------\\r\\nItem Level: 80\\r\\n--------\\r\\n+30% to Fire Resistance\\r\\n--------\\r\\nNote: ~b/o 20 exalted\",\"purpose\":\"panel\"}",
+      "answer": "{\"ok\":true,\"status\":\"ok\",\"price\":{\"amount\":30,\"currency\":\"chaos\"},\"rates\":{\"divine\":400,\"exalted\":2}}"
+    },
+    "expect": {
+      "id": 1,
+      "ts": 1000,
+      "league": "Dawn",
+      "category": "Rings",
+      "key": "Rare\u0000Doom Loop\u0000Ruby Ring\u000080",
+      "item": "Doom Loop Ruby Ring",
+      "purpose": "panel",
+      "listingId": null,
+      "note": "~b/o 20 exalted",
+      "status": "ok",
+      "replay": false,
+      "low": 30,
+      "rates": {
+        "divine": 400,
+        "exalted": 2
+      }
+    }
+  },
+  {
+    "name": "normal names its base on the line after the rarity",
+    "row": {
+      "id": 1,
+      "created_at": 1000,
+      "league": "Dawn",
+      "status": 200,
+      "answer_status": "ok",
+      "replay_of": null,
+      "request": "{\"itemText\":\"Item Class: Rings\\r\\nRarity: Normal\\r\\nRuby Ring\\r\\n--------\\r\\nItem Level: 80\\r\\n--------\\r\\n+30% to Fire Resistance\",\"purpose\":\"panel\"}",
+      "answer": "{\"ok\":true,\"status\":\"ok\",\"price\":{\"amount\":40,\"currency\":\"chaos\"},\"rates\":{\"divine\":400,\"exalted\":2}}"
+    },
+    "expect": {
+      "id": 1,
+      "ts": 1000,
+      "league": "Dawn",
+      "category": "Rings",
+      "key": "Normal\u0000\u0000Ruby Ring\u000080",
+      "item": "Ruby Ring",
+      "purpose": "panel",
+      "listingId": null,
+      "note": null,
+      "status": "ok",
+      "replay": false,
+      "low": 40,
+      "rates": {
+        "divine": 400,
+        "exalted": 2
+      }
+    }
+  },
+  {
+    "name": "unidentified rare keys with no name",
+    "row": {
+      "id": 1,
+      "created_at": 1000,
+      "league": "Dawn",
+      "status": 200,
+      "answer_status": "ok",
+      "replay_of": null,
+      "request": "{\"itemText\":\"Item Class: Rings\\r\\nRarity: Rare\\r\\nRuby Ring\\r\\n--------\\r\\nItem Level: 80\\r\\n--------\\r\\n+30% to Fire Resistance\",\"purpose\":\"panel\"}",
+      "answer": "{\"ok\":true,\"status\":\"ok\",\"price\":{\"amount\":40,\"currency\":\"chaos\"},\"rates\":{\"divine\":400,\"exalted\":2}}"
+    },
+    "expect": {
+      "id": 1,
+      "ts": 1000,
+      "league": "Dawn",
+      "category": "Rings",
+      "key": "Rare\u0000\u0000Ruby Ring\u000080",
+      "item": "Ruby Ring",
+      "purpose": "panel",
+      "listingId": null,
+      "note": null,
+      "status": "ok",
+      "replay": false,
+      "low": 40,
+      "rates": {
+        "divine": 400,
+        "exalted": 2
+      }
+    }
+  },
+  {
+    "name": "magic has no key",
+    "row": {
+      "id": 1,
+      "created_at": 1000,
+      "league": "Dawn",
+      "status": 200,
+      "answer_status": "ok",
+      "replay_of": null,
+      "request": "{\"itemText\":\"Item Class: Rings\\r\\nRarity: Magic\\r\\nShocking Ruby Ring of the Fox\\r\\n--------\\r\\nItem Level: 80\\r\\n--------\\r\\n+30% to Fire Resistance\",\"purpose\":\"panel\"}",
+      "answer": "{\"ok\":true,\"status\":\"ok\",\"price\":{\"amount\":40,\"currency\":\"chaos\"},\"rates\":{\"divine\":400,\"exalted\":2}}"
+    },
+    "expect": {
+      "id": 1,
+      "ts": 1000,
+      "league": "Dawn",
+      "category": "Rings",
+      "key": null,
+      "item": "Shocking Ruby Ring of the Fox",
+      "purpose": "panel",
+      "listingId": null,
+      "note": null,
+      "status": "ok",
+      "replay": false,
+      "low": 40,
+      "rates": {
+        "divine": 400,
+        "exalted": 2
+      }
+    }
+  },
+  {
+    "name": "no rarity line has no key",
+    "row": {
+      "id": 1,
+      "created_at": 1000,
+      "league": "Dawn",
+      "status": 200,
+      "answer_status": "ok",
+      "replay_of": null,
+      "request": "{\"itemText\":\"Item Class: Rings\\r\\nDoom Loop\\r\\nRuby Ring\\r\\n--------\\r\\nItem Level: 80\\r\\n--------\\r\\n+30% to Fire Resistance\",\"purpose\":\"panel\"}",
+      "answer": "{\"ok\":true,\"status\":\"ok\",\"price\":{\"amount\":40,\"currency\":\"chaos\"},\"rates\":{\"divine\":400,\"exalted\":2}}"
+    },
+    "expect": {
+      "id": 1,
+      "ts": 1000,
+      "league": "Dawn",
+      "category": "Rings",
+      "key": null,
+      "item": "",
+      "purpose": "panel",
+      "listingId": null,
+      "note": null,
+      "status": "ok",
+      "replay": false,
+      "low": 40,
+      "rates": {
+        "divine": 400,
+        "exalted": 2
+      }
+    }
+  },
+  {
+    "name": "insufficient_data has no low",
+    "row": {
+      "id": 1,
+      "created_at": 1000,
+      "league": "Dawn",
+      "status": 200,
+      "answer_status": "insufficient_data",
+      "replay_of": null,
+      "request": "{\"itemText\":\"Item Class: Rings\\r\\nRarity: Rare\\r\\nDoom Loop\\r\\nRuby Ring\\r\\n--------\\r\\nItem Level: 80\\r\\n--------\\r\\n+30% to Fire Resistance\",\"purpose\":\"panel\"}",
+      "answer": "{\"ok\":true,\"status\":\"insufficient_data\",\"price\":null,\"rates\":{\"divine\":400,\"exalted\":2}}"
+    },
+    "expect": {
+      "id": 1,
+      "ts": 1000,
+      "league": "Dawn",
+      "category": "Rings",
+      "key": "Rare\u0000Doom Loop\u0000Ruby Ring\u000080",
+      "item": "Doom Loop Ruby Ring",
+      "purpose": "panel",
+      "listingId": null,
+      "note": null,
+      "status": "insufficient_data",
+      "replay": false,
+      "low": null,
+      "rates": {
+        "divine": 400,
+        "exalted": 2
+      }
+    }
+  },
+  {
+    "name": "unreadable request",
+    "row": {
+      "id": 1,
+      "created_at": 1000,
+      "league": "Dawn",
+      "status": 200,
+      "answer_status": "ok",
+      "replay_of": null,
+      "request": "not json",
+      "answer": "{\"ok\":true,\"status\":\"ok\",\"price\":{\"amount\":40,\"currency\":\"chaos\"},\"rates\":{\"divine\":400,\"exalted\":2}}"
+    },
+    "expect": {
+      "id": 1,
+      "ts": 1000,
+      "league": "Dawn",
+      "category": "(no item class)",
+      "key": null,
+      "item": "",
+      "purpose": null,
+      "listingId": null,
+      "note": null,
+      "status": "ok",
+      "replay": false,
+      "low": 40,
+      "rates": {
+        "divine": 400,
+        "exalted": 2
+      }
+    }
+  },
+  {
+    "name": "null answer",
+    "row": {
+      "id": 1,
+      "created_at": 1000,
+      "league": "Dawn",
+      "status": 200,
+      "answer_status": "ok",
+      "replay_of": null,
+      "request": "{\"itemText\":\"Item Class: Rings\\r\\nRarity: Rare\\r\\nDoom Loop\\r\\nRuby Ring\\r\\n--------\\r\\nItem Level: 80\\r\\n--------\\r\\n+30% to Fire Resistance\",\"purpose\":\"panel\"}",
+      "answer": null
+    },
+    "expect": {
+      "id": 1,
+      "ts": 1000,
+      "league": "Dawn",
+      "category": "Rings",
+      "key": "Rare\u0000Doom Loop\u0000Ruby Ring\u000080",
+      "item": "Doom Loop Ruby Ring",
+      "purpose": "panel",
+      "listingId": null,
+      "note": null,
+      "status": "ok",
+      "replay": false,
+      "low": null,
+      "rates": null
+    }
+  },
+  {
+    "name": "another league",
+    "row": {
+      "id": 4,
+      "created_at": 150,
+      "league": "Standard",
+      "status": 200,
+      "answer_status": "ok",
+      "replay_of": null,
+      "request": "{\"itemText\":\"Item Class: Rings\\r\\nRarity: Rare\\r\\nDoom Loop\\r\\nRuby Ring\\r\\n--------\\r\\nItem Level: 80\\r\\n--------\\r\\n+30% to Fire Resistance\",\"purpose\":\"panel\"}",
+      "answer": "{\"ok\":true,\"status\":\"ok\",\"price\":{\"amount\":40,\"currency\":\"chaos\"},\"rates\":{\"divine\":400,\"exalted\":2}}"
+    },
+    "expect": {
+      "id": 4,
+      "ts": 150,
+      "league": "Standard",
+      "category": "Rings",
+      "key": "Rare\u0000Doom Loop\u0000Ruby Ring\u000080",
+      "item": "Doom Loop Ruby Ring",
+      "purpose": "panel",
+      "listingId": null,
+      "note": null,
+      "status": "ok",
+      "replay": false,
+      "low": 40,
+      "rates": {
+        "divine": 400,
+        "exalted": 2
+      }
+    }
+  },
+  {
+    "name": "another name",
+    "row": {
+      "id": 5,
+      "created_at": 150,
+      "league": "Dawn",
+      "status": 200,
+      "answer_status": "ok",
+      "replay_of": null,
+      "request": "{\"itemText\":\"Item Class: Rings\\r\\nRarity: Rare\\r\\nOther Name\\r\\nRuby Ring\\r\\n--------\\r\\nItem Level: 80\\r\\n--------\\r\\n+30% to Fire Resistance\",\"purpose\":\"panel\"}",
+      "answer": "{\"ok\":true,\"status\":\"ok\",\"price\":{\"amount\":40,\"currency\":\"chaos\"},\"rates\":{\"divine\":400,\"exalted\":2}}"
+    },
+    "expect": {
+      "id": 5,
+      "ts": 150,
+      "league": "Dawn",
+      "category": "Rings",
+      "key": "Rare\u0000Other Name\u0000Ruby Ring\u000080",
+      "item": "Other Name Ruby Ring",
+      "purpose": "panel",
+      "listingId": null,
+      "note": null,
+      "status": "ok",
+      "replay": false,
+      "low": 40,
+      "rates": {
+        "divine": 400,
+        "exalted": 2
+      }
+    }
+  },
+  {
+    "name": "normal ring ilvl 82",
+    "row": {
+      "id": 1,
+      "created_at": 100,
+      "league": "Dawn",
+      "status": 200,
+      "answer_status": "ok",
+      "replay_of": null,
+      "request": "{\"itemText\":\"Item Class: Rings\\r\\nRarity: Normal\\r\\nSapphire Ring\\r\\n--------\\r\\nItem Level: 82\\r\\n--------\\r\\n+30% to Fire Resistance\",\"purpose\":\"panel\"}",
+      "answer": "{\"ok\":true,\"status\":\"ok\",\"price\":{\"amount\":40,\"currency\":\"chaos\"},\"rates\":{\"divine\":400,\"exalted\":2}}"
+    },
+    "expect": {
+      "id": 1,
+      "ts": 100,
+      "league": "Dawn",
+      "category": "Rings",
+      "key": "Normal\u0000\u0000Sapphire Ring\u000082",
+      "item": "Sapphire Ring",
+      "purpose": "panel",
+      "listingId": null,
+      "note": null,
+      "status": "ok",
+      "replay": false,
+      "low": 40,
+      "rates": {
+        "divine": 400,
+        "exalted": 2
+      }
+    }
+  },
+  {
+    "name": "unique body armour",
+    "row": {
+      "id": 2,
+      "created_at": 0,
+      "league": "Dawn",
+      "status": 200,
+      "answer_status": "ok",
+      "replay_of": null,
+      "request": "{\"itemText\":\"Item Class: Body Armours\\r\\nRarity: Unique\\r\\nHate Pelt\\r\\nSoldier Cuirass\\r\\n--------\\r\\nItem Level: 70\\r\\n--------\\r\\n+30% to Fire Resistance\",\"purpose\":\"panel\"}",
+      "answer": "{\"ok\":true,\"status\":\"ok\",\"price\":{\"amount\":40,\"currency\":\"chaos\"},\"rates\":{\"divine\":400,\"exalted\":2}}"
+    },
+    "expect": {
+      "id": 2,
+      "ts": 0,
+      "league": "Dawn",
+      "category": "Body Armours",
+      "key": "Unique\u0000Hate Pelt\u0000Soldier Cuirass\u000070",
+      "item": "Hate Pelt Soldier Cuirass",
+      "purpose": "panel",
+      "listingId": null,
+      "note": null,
+      "status": "ok",
+      "replay": false,
+      "low": 40,
+      "rates": {
+        "divine": 400,
+        "exalted": 2
+      }
+    }
+  },
+  {
+    "name": "replay row",
+    "row": {
+      "id": 6,
+      "created_at": 1000,
+      "league": "Dawn",
+      "status": 200,
+      "answer_status": "ok",
+      "replay_of": 1,
+      "request": "{\"itemText\":\"Item Class: Rings\\r\\nRarity: Rare\\r\\nDoom Loop\\r\\nRuby Ring\\r\\n--------\\r\\nItem Level: 80\\r\\n--------\\r\\n+30% to Fire Resistance\",\"purpose\":\"panel\"}",
+      "answer": "{\"ok\":true,\"status\":\"ok\",\"price\":{\"amount\":40,\"currency\":\"chaos\"},\"rates\":{\"divine\":400,\"exalted\":2}}"
+    },
+    "expect": {
+      "id": 6,
+      "ts": 1000,
+      "league": "Dawn",
+      "category": "Rings",
+      "key": "Rare\u0000Doom Loop\u0000Ruby Ring\u000080",
+      "item": "Doom Loop Ruby Ring",
+      "purpose": "panel",
+      "listingId": null,
+      "note": null,
+      "status": "ok",
+      "replay": true,
+      "low": 40,
+      "rates": {
+        "divine": 400,
+        "exalted": 2
+      }
+    }
+  }
+]

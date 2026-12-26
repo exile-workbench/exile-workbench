@@ -1,0 +1,501 @@
+{
+  "oracle": "poe2/renderer/src: parseClipboard -> createPresets (the active preset) -> createTradeRequest over the suggester rung 0 (cloneStats + unimpose); pseudo rules on (#513); the live trade-data lookups stubbed to no-ops",
+  "item": "boots-78b46d7801d4.txt",
+  "opts": {
+    "league": "Standard",
+    "currency": null,
+    "listingType": "securable",
+    "collapseListings": "api",
+    "activateStockFilter": false,
+    "searchStatRange": 10,
+    "useEn": true,
+    "defaultAllSelected": false
+  },
+  "active": "filters.preset_pseudo",
+  "parsed": {
+    "rarity": "Rare",
+    "category": "Boots",
+    "name": "Bastion Sabatons",
+    "refName": "Bastion Sabatons",
+    "itemLevel": 77,
+    "quality": null,
+    "isUnidentified": false,
+    "isCorrupted": false,
+    "isMirrored": false,
+    "isFractured": false,
+    "isSanctified": false,
+    "requires": {
+      "level": 59,
+      "str": 44,
+      "dex": 44,
+      "int": 0
+    },
+    "note": null,
+    "unknownModifiers": [],
+    "newMods": [
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Legend's",
+          "tier": 1,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% increased Armour and Evasion",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_2451402625"
+                ],
+                "fractured": [
+                  "fractured.stat_2451402625"
+                ],
+                "enchant": [
+                  "enchant.stat_2451402625"
+                ],
+                "desecrated": [
+                  "desecrated.stat_2451402625"
+                ],
+                "crafted": [
+                  "crafted.stat_2451402625"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% increased Armour and Evasion"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 93,
+              "min": 92,
+              "max": 100
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Brute",
+          "tier": 8,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "# to Strength",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_4080418644"
+                ],
+                "implicit": [
+                  "implicit.stat_4080418644"
+                ],
+                "fractured": [
+                  "fractured.stat_4080418644"
+                ],
+                "enchant": [
+                  "enchant.stat_4080418644"
+                ],
+                "rune": [
+                  "rune.stat_4080418644"
+                ],
+                "desecrated": [
+                  "desecrated.stat_4080418644"
+                ],
+                "crafted": [
+                  "crafted.stat_4080418644"
+                ]
+              }
+            },
+            "translation": {
+              "string": "# to Strength"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 8,
+              "min": 5,
+              "max": 8
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Flexure",
+          "tier": 1,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "Gain Deflection Rating equal to #% of Evasion Rating",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_3033371881"
+                ],
+                "implicit": [
+                  "implicit.stat_3033371881"
+                ],
+                "fractured": [
+                  "fractured.stat_3033371881"
+                ],
+                "rune": [
+                  "rune.stat_3033371881"
+                ],
+                "desecrated": [
+                  "desecrated.stat_3033371881"
+                ]
+              }
+            },
+            "translation": {
+              "string": "Gain Deflection Rating equal to #% of Evasion Rating"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 21,
+              "min": 21,
+              "max": 23
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Granite Skin",
+          "tier": 6,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "# to Stun Threshold",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_915769802"
+                ],
+                "fractured": [
+                  "fractured.stat_915769802"
+                ],
+                "rune": [
+                  "rune.stat_915769802"
+                ],
+                "desecrated": [
+                  "desecrated.stat_915769802"
+                ],
+                "crafted": [
+                  "crafted.stat_915769802"
+                ]
+              }
+            },
+            "translation": {
+              "string": "# to Stun Threshold"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 122,
+              "min": 98,
+              "max": 124
+            }
+          }
+        ]
+      }
+    ],
+    "statsByType": [
+      {
+        "ref": "#% increased Armour and Evasion",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 93,
+            "min": 92,
+            "max": 100
+          }
+        ]
+      },
+      {
+        "ref": "# to Strength",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 8,
+            "min": 5,
+            "max": 8
+          }
+        ]
+      },
+      {
+        "ref": "Gain Deflection Rating equal to #% of Evasion Rating",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 21,
+            "min": 21,
+            "max": 23
+          }
+        ]
+      },
+      {
+        "ref": "# to Stun Threshold",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 122,
+            "min": 98,
+            "max": 124
+          }
+        ]
+      }
+    ]
+  },
+  "filters": {
+    "searchExact": {
+      "baseType": "Bastion Sabatons",
+      "baseTypeTrade": "Bastion Sabatons"
+    },
+    "trade": {
+      "offline": false,
+      "onlineInLeague": false,
+      "listingType": "securable",
+      "listed": null,
+      "league": "Standard",
+      "collapseListings": "api"
+    },
+    "searchRelaxed": {
+      "category": "Boots",
+      "disabled": false
+    },
+    "augmentSockets": {
+      "value": 1,
+      "disabled": true
+    },
+    "itemEditorSelection": {
+      "disabled": true,
+      "editing": false,
+      "value": "None"
+    },
+    "corrupted": {
+      "value": false,
+      "twice": false,
+      "exact": false
+    },
+    "rarity": {
+      "value": "nonunique",
+      "disabled": false
+    },
+    "itemLevel": {
+      "value": 77,
+      "disabled": true
+    },
+    "tempAugmentStorage": []
+  },
+  "stats": [
+    {
+      "tradeId": [
+        "item.armour"
+      ],
+      "statRef": "Armour: #",
+      "text": "Armour: #",
+      "tag": "property",
+      "disabled": false,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Legend's",
+          "tier": 1,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 284,
+        "min": 282,
+        "default": {
+          "min": 282,
+          "max": 295
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.1250000000000006
+      }
+    },
+    {
+      "tradeId": [
+        "item.evasion_rating"
+      ],
+      "statRef": "Evasion Rating: #",
+      "text": "Evasion Rating: #",
+      "tag": "property",
+      "disabled": false,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Legend's",
+          "tier": 1,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 256,
+        "min": 255,
+        "default": {
+          "min": 255,
+          "max": 267
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.12500000000000333
+      }
+    },
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_strength"
+      ],
+      "statRef": "+# total to Strength",
+      "text": "+# total to Strength ",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Brute",
+          "tier": 8,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 8,
+        "min": 7,
+        "default": {
+          "min": 7,
+          "max": 8
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 1
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_3033371881"
+      ],
+      "statRef": "Gain Deflection Rating equal to #% of Evasion Rating",
+      "text": "Gain Deflection Rating equal to #% of Evasion Rating",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Flexure",
+          "tier": 1,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 21,
+        "min": 21,
+        "default": {
+          "min": 21,
+          "max": 23
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_915769802"
+      ],
+      "statRef": "# to Stun Threshold",
+      "text": "# to Stun Threshold",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Granite Skin",
+          "tier": 6,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 122,
+        "min": 109,
+        "default": {
+          "min": 109,
+          "max": 124
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.9230769230769231
+      }
+    },
+    {
+      "tradeId": [
+        "item.has_empty_modifier"
+      ],
+      "statRef": "# Empty Modifier",
+      "text": "# Empty Modifier",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": "filters.hide_empty_mod",
+      "option": {
+        "value": 1
+      },
+      "oils": null,
+      "sources": [],
+      "roll": {
+        "value": 2,
+        "min": 2,
+        "default": {
+          "min": 2,
+          "max": 2
+        },
+        "dp": false,
+        "isNegated": false
+      }
+    }
+  ],
+  "rung0": {
+    "stats": [
+      "item.armour",
+      "item.evasion_rating",
+      "pseudo.pseudo_total_strength",
+      "explicit.stat_3033371881",
+      "explicit.stat_915769802"
+    ],
+    "body": "{\"query\":{\"status\":{\"option\":\"securable\"},\"stats\":[{\"type\":\"and\",\"filters\":[{\"id\":\"pseudo.pseudo_total_strength\",\"value\":{\"min\":7},\"disabled\":false},{\"id\":\"explicit.stat_3033371881\",\"value\":{\"min\":21},\"disabled\":false},{\"id\":\"explicit.stat_915769802\",\"value\":{\"min\":109},\"disabled\":false}]}],\"filters\":{\"trade_filters\":{\"filters\":{\"collapse\":{\"option\":\"true\"}}},\"type_filters\":{\"filters\":{\"category\":{\"option\":\"armour.boots\"},\"rarity\":{\"option\":\"nonunique\"}}},\"misc_filters\":{\"filters\":{\"identified\":{\"option\":\"true\"},\"corrupted\":{\"option\":\"false\"},\"mirrored\":{\"option\":\"false\"},\"sanctified\":{\"option\":\"false\"}}},\"equipment_filters\":{\"filters\":{\"ar\":{\"min\":282},\"ev\":{\"min\":255}}}}},\"sort\":{\"price\":\"asc\"}}",
+    "bodyError": null
+  }
+}

@@ -1,0 +1,19 @@
+Item Class: Gloves
+Rarity: Rare
+Miracle Palm
+Ancient Mitts
+--------
+Armour: 174 (augmented)
+--------
+Requires: Level 54, 67 Str
+--------
+Item Level: 75
+--------
+{ Prefix Modifier "Studded" (Tier: 6) }
++37(28-56) to Armour
+{ Prefix Modifier "Steady" (Tier: 4) }
++219(168-236) to Accuracy Rating
+{ Suffix Modifier "of the Salamander" (Tier: 7) }
++13(11-15)% to Fire Resistance
+{ Suffix Modifier "of the Squall" (Tier: 7) }
++14(11-15)% to Lightning Resistance

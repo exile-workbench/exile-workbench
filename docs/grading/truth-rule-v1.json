@@ -1,0 +1,9 @@
+{
+  "id": "truth-rule-v1",
+  "game": "poe2",
+  "bar": 20,
+  "worst": 40,
+  "harvestMaxAgeMs": 172800000,
+  "sources": ["vanish", "ledger", "note", "old-note", "harvest"],
+  "text": "A new-arm check is graded when it is a run or reprice of the league with answer_v 1, status ok, a band low above 0 and both rates above 0, and every other row of the league counts in the window by status. Truth comes only from a stranger's vanished ask on the same mod vector (the median per check), the owner's sale after the newest run at or before it, a seller note in the check's own item text, and for the old pricer its exported checks' notes and the harvested listing's latest ask at most 48 hours before the check, never from any answer of ours. Every amount converts through the graded check's own rates: chaos as is, divine and exalted times their rate, anything else no pair. Per arm (rules version, or the old pricer) and source a grade prints only from 20 pairs, as the median of low over truth, the shares within, under and over 2x, the five ln 2 buckets and the 40 worst pairs, and two arms are never pooled."
+}

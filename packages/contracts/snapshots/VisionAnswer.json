@@ -1,0 +1,323 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "const": "item"
+        },
+        "game": {
+          "type": "string",
+          "enum": ["poe1", "poe2"]
+        },
+        "read": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "score": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "price": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "chaos": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "divine": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "exalted": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "stack": {
+                  "type": "object",
+                  "properties": {
+                    "size": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 9007199254740991
+                    },
+                    "total": {
+                      "type": "number",
+                      "minimum": 0
+                    }
+                  },
+                  "required": ["size", "total"],
+                  "additionalProperties": false
+                }
+              },
+              "required": ["chaos", "divine"],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "why": {
+          "type": ["string", "null"]
+        },
+        "warnings": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "ask": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16384
+        },
+        "floor": {
+          "type": "boolean",
+          "const": true
+        }
+      },
+      "required": ["kind", "game", "read", "name", "score", "price", "why", "warnings"],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "const": "list"
+        },
+        "game": {
+          "type": "string",
+          "enum": ["poe1", "poe2"]
+        },
+        "rows": {
+          "minItems": 1,
+          "maxItems": 40,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "type": "string"
+              },
+              "box": {
+                "type": "object",
+                "properties": {
+                  "x": {
+                    "type": "number"
+                  },
+                  "y": {
+                    "type": "number"
+                  },
+                  "w": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "h": {
+                    "type": "number",
+                    "minimum": 0
+                  }
+                },
+                "required": ["x", "y", "w", "h"],
+                "additionalProperties": false
+              },
+              "count": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "level": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "item": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "score": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "price": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "chaos": {
+                                "type": "number",
+                                "minimum": 0
+                              },
+                              "divine": {
+                                "type": "number",
+                                "minimum": 0
+                              },
+                              "exalted": {
+                                "type": "number",
+                                "minimum": 0
+                              },
+                              "stack": {
+                                "type": "object",
+                                "properties": {
+                                  "size": {
+                                    "type": "integer",
+                                    "minimum": 1,
+                                    "maximum": 9007199254740991
+                                  },
+                                  "total": {
+                                    "type": "number",
+                                    "minimum": 0
+                                  }
+                                },
+                                "required": ["size", "total"],
+                                "additionalProperties": false
+                              }
+                            },
+                            "required": ["chaos", "divine"],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "why": {
+                        "type": ["string", "null"]
+                      },
+                      "warnings": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "ask": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 16384
+                      },
+                      "floor": {
+                        "type": "boolean",
+                        "const": true
+                      }
+                    },
+                    "required": ["name", "score", "price", "why", "warnings"],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": ["text", "box", "count", "level", "item"],
+            "additionalProperties": false
+          }
+        },
+        "isWhole": {
+          "type": "boolean"
+        },
+        "best": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "row": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "mark": {
+                  "type": "string",
+                  "enum": ["best", "best of the rows read"]
+                }
+              },
+              "required": ["row", "mark"],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "unpriced": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": ["kind", "game", "rows", "best", "unpriced"],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "const": "not-sure"
+        },
+        "game": {
+          "type": "string",
+          "enum": ["poe1", "poe2"]
+        },
+        "reason": {
+          "type": "string",
+          "enum": [
+            "no-card",
+            "two-cards",
+            "name-hidden",
+            "name-cut",
+            "base-differs",
+            "rare-or-magic",
+            "not-known",
+            "no-list",
+            "not-in-front",
+            "bad-picture",
+            "no-english-ocr",
+            "reader-failed",
+            "timed-out",
+            "replaced",
+            "off"
+          ]
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "read": {
+          "type": ["string", "null"]
+        }
+      },
+      "required": ["kind", "game", "reason", "text", "read"],
+      "additionalProperties": false
+    }
+  ]
+}

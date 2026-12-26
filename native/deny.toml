@@ -1,0 +1,23 @@
+# cargo-deny over the native workspace (S9 R47): licences, bans and sources, run --offline.
+[graph]
+targets = ["x86_64-pc-windows-msvc"]
+
+[licenses]
+# Only what the graph declares. A licence a new crate needs is added here on purpose. Zlib is
+# foldhash's (rusqlite -> hashlink -> hashbrown -> foldhash). libsqlite3-sys declares MIT, and the
+# SQLite amalgamation's public-domain notice is no crate licence.
+allow = ["MIT", "Apache-2.0", "Zlib"]
+# unicode-ident is `(MIT OR Apache-2.0) AND Unicode-3.0` (windows-core's derive macros -> syn): a permissive licence,
+# and the crate runs at build time only. For this crate alone.
+exceptions = [{ allow = ["Unicode-3.0"], crate = "unicode-ident" }]
+confidence-threshold = 0.9
+
+[bans]
+multiple-versions = "warn"
+wildcards = "deny"
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]
+allow-git = []

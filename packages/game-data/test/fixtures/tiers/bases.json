@@ -1,0 +1,8 @@
+{"_meta":{"source":"hand-written fixture","commit":"0000000000000000000000000000000000000000","generator":"none"},
+"bases":[
+{"name":"Two-Stone Ring","file":"ring","tags":["ring","default"],"shadowed":false,"category":"Ring"},
+{"name":"Two-Stone Ring","file":"ring","tags":["ring","old_variant"],"shadowed":true,"category":"Ring"},
+{"name":"Iron Ring","file":"ring","tags":["ring","default"],"shadowed":false,"category":"Ring"}
+],
+"eeOnly":[]
+}

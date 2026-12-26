@@ -1,0 +1,37 @@
+{
+  "name": "@exile-workbench/game-data",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "exports": {
+    ".": "./src/index.ts",
+    "./build": "./build/ensure-bundle.ts",
+    "./build-apt": "./build/ensure-apt-bundle.ts",
+    "./build-files": "./build/bundle-files.ts",
+    "./build-supplement": "./build/supplement.ts",
+    "./refusals-source": "./src/refusals-source.ts"
+  },
+  "dependencies": {
+    "@exile-workbench/contracts": "workspace:*",
+    "@exile-workbench/pricing": "workspace:*",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@exile-workbench/config": "workspace:*",
+    "@sindresorhus/fnv1a": "catalog:",
+    "@types/node": "catalog:",
+    "@vueuse/core": "catalog:",
+    "dot-prop": "catalog:",
+    "esbuild": "catalog:",
+    "fast-deep-equal": "catalog:",
+    "fastest-levenshtein": "catalog:",
+    "luxon": "catalog:",
+    "neverthrow": "catalog:",
+    "object-hash": "catalog:",
+    "sockette": "catalog:",
+    "vitest": "catalog:",
+    "vue": "catalog:",
+    "vue-i18n": "catalog:"
+  }
+}

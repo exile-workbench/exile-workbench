@@ -1,0 +1,3 @@
+-- DROP in a comment is fine
+CREATE TABLE a (id INTEGER PRIMARY KEY, note TEXT NOT NULL DEFAULT 'drop rename') STRICT;
+ALTER TABLE a ADD COLUMN extra TEXT;

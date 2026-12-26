@@ -1,0 +1,22 @@
+Item Class: Amulets
+Rarity: Rare
+Victory Scarab
+Jade Amulet
+--------
+Requires: Level 52
+--------
+Item Level: 82
+--------
+{ Implicit Modifier }
++14(10-15) to Dexterity
+--------
+{ Prefix Modifier "Thickened" (Tier: 3) }
+35(33-38)% increased Armour
+{ Prefix Modifier "Radiating" (Tier: 6) }
++41(34-41) to maximum Energy Shield
+{ Suffix Modifier "of Ferocity" (Tier: 2) }
+31(30-34)% increased Critical Damage Bonus
+{ Suffix Modifier "of Prestidigitation" (Tier: 1) }
+26(25-28)% increased Cast Speed
+{ Suffix Modifier "of Tranquility" (Tier: 3) }
+16(16-18)% of Damage taken Recouped as Mana

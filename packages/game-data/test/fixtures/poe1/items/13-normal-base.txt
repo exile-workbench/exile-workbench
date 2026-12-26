@@ -1,0 +1,11 @@
+Item Class: Rings
+Rarity: Normal
+Two-Stone Ring
+--------
+Requirements:
+Level: 20
+--------
+Item Level: 84
+--------
+{ Implicit Modifier — Elemental, Fire, Cold, Resistance }
++14(12-16)% to Fire and Cold Resistances

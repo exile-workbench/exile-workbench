@@ -1,0 +1,19 @@
+// Planted for the browser-ext fitness test (S32 AC18): the allowed forms, which must pass.
+import { defineConfig } from 'wxt';
+import { fakeBrowser } from 'wxt/testing';
+
+const WXT_BIN = import.meta.resolve('wxt/bin/wxt.mjs');
+
+export const build = () => spawnTracked(process.execPath, [WXT_BIN, 'build']);
+export const zip = () => spawnTracked('wxt', ['zip']);
+export const shell = 'pnpm exec wxt prepare && node_modules/.bin/wxt build';
+export const open = async (dir: string) =>
+  chromium.launchPersistentContext(dir, {
+    channel: 'chromium',
+    headless: true,
+    ignoreHTTPSErrors: true,
+    args: [`--load-extension=${dir}/.output/chrome-mv3`, '--headless=new'],
+  });
+export const viaHelper = async () => launchExtension({ extensionDir: '.output' });
+export const spy = () => vi.spyOn(chromium, 'launchPersistentContext');
+export { defineConfig, fakeBrowser };

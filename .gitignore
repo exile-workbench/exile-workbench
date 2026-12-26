@@ -1,0 +1,17 @@
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+.vitest/
+# IDE state (JetBrains).
+.idea/
+# The pinned runtime is fetched by scripts/fetch-node.mjs, never committed.
+tools/node/node.exe
+tools/node/LICENSE
+tools/node/*.zip
+tools/node/*.zip.part
+# The patched vendor trees (apps/overlay/build/build-vendor.mjs) and the EE2 core bundle, rebuilt from the pins.
+.build/
+packages/game-data/generated/
+# The cargo build output (native/, ADR-0012).
+native/target/

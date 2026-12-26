@@ -1,0 +1,420 @@
+{
+  "oracle": "poe2/renderer/src: parseClipboard -> createPresets (the active preset) -> createTradeRequest over the suggester rung 0 (cloneStats + unimpose); pseudo rules on (#513); the live trade-data lookups stubbed to no-ops",
+  "item": "jewel-2f749f6505cb.txt",
+  "opts": {
+    "league": "Standard",
+    "currency": null,
+    "listingType": "securable",
+    "collapseListings": "api",
+    "activateStockFilter": false,
+    "searchStatRange": 10,
+    "useEn": true,
+    "defaultAllSelected": false
+  },
+  "active": "filters.preset_pseudo",
+  "parsed": {
+    "rarity": "Rare",
+    "category": "Jewel",
+    "name": "Sapphire",
+    "refName": "Sapphire",
+    "itemLevel": 73,
+    "quality": null,
+    "isUnidentified": false,
+    "isCorrupted": false,
+    "isMirrored": false,
+    "isFractured": false,
+    "isSanctified": false,
+    "requires": null,
+    "note": null,
+    "unknownModifiers": [],
+    "newMods": [
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Chilling",
+          "tier": 1,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% increased Cold Damage",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_3291658075"
+                ],
+                "fractured": [
+                  "fractured.stat_3291658075"
+                ],
+                "desecrated": [
+                  "desecrated.stat_3291658075"
+                ],
+                "crafted": [
+                  "crafted.stat_3291658075"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% increased Cold Damage"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 10,
+              "min": 5,
+              "max": 15
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Chaotic",
+          "tier": 1,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% increased Chaos Damage",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_736967255"
+                ],
+                "implicit": [
+                  "implicit.stat_736967255"
+                ],
+                "fractured": [
+                  "fractured.stat_736967255"
+                ],
+                "desecrated": [
+                  "desecrated.stat_736967255"
+                ],
+                "crafted": [
+                  "crafted.stat_736967255"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% increased Chaos Damage"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 8,
+              "min": 7,
+              "max": 13
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Energy",
+          "tier": 1,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% increased Mana Regeneration Rate",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_789117908"
+                ],
+                "implicit": [
+                  "implicit.stat_789117908"
+                ],
+                "fractured": [
+                  "fractured.stat_789117908"
+                ],
+                "enchant": [
+                  "enchant.stat_789117908"
+                ],
+                "rune": [
+                  "rune.stat_789117908"
+                ],
+                "desecrated": [
+                  "desecrated.stat_789117908"
+                ],
+                "crafted": [
+                  "crafted.stat_789117908"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% increased Mana Regeneration Rate"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 14,
+              "min": 5,
+              "max": 15
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Acclimatisation",
+          "tier": 1,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "Minions have #% to all Elemental Resistances",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_1423639565"
+                ],
+                "fractured": [
+                  "fractured.stat_1423639565"
+                ],
+                "desecrated": [
+                  "desecrated.stat_1423639565"
+                ]
+              }
+            },
+            "translation": {
+              "string": "Minions have #% to all Elemental Resistances"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 7,
+              "min": 5,
+              "max": 10
+            }
+          }
+        ]
+      }
+    ],
+    "statsByType": [
+      {
+        "ref": "#% increased Cold Damage",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 10,
+            "min": 5,
+            "max": 15
+          }
+        ]
+      },
+      {
+        "ref": "#% increased Chaos Damage",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 8,
+            "min": 7,
+            "max": 13
+          }
+        ]
+      },
+      {
+        "ref": "#% increased Mana Regeneration Rate",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 14,
+            "min": 5,
+            "max": 15
+          }
+        ]
+      },
+      {
+        "ref": "Minions have #% to all Elemental Resistances",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 7,
+            "min": 5,
+            "max": 10
+          }
+        ]
+      }
+    ]
+  },
+  "filters": {
+    "searchExact": {
+      "baseType": "Sapphire",
+      "baseTypeTrade": "Sapphire"
+    },
+    "trade": {
+      "offline": false,
+      "onlineInLeague": false,
+      "listingType": "securable",
+      "listed": null,
+      "league": "Standard",
+      "collapseListings": "api"
+    },
+    "searchRelaxed": {
+      "category": "Jewel",
+      "disabled": false
+    },
+    "itemEditorSelection": {
+      "disabled": true,
+      "editing": false,
+      "value": "None"
+    },
+    "corrupted": {
+      "value": false,
+      "twice": false,
+      "exact": false
+    },
+    "rarity": {
+      "value": "nonunique",
+      "disabled": false
+    }
+  },
+  "stats": [
+    {
+      "tradeId": [
+        "explicit.stat_3291658075"
+      ],
+      "statRef": "#% increased Cold Damage",
+      "text": "#% increased Cold Damage",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Chilling",
+          "tier": 1,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 10,
+        "min": 9,
+        "default": {
+          "min": 9,
+          "max": 11
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.5
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_736967255"
+      ],
+      "statRef": "#% increased Chaos Damage",
+      "text": "#% increased Chaos Damage",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Chaotic",
+          "tier": 1,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 8,
+        "min": 7,
+        "default": {
+          "min": 7,
+          "max": 9
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.16666666666666666
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_789117908"
+      ],
+      "statRef": "#% increased Mana Regeneration Rate",
+      "text": "#% increased Mana Regeneration Rate",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Energy",
+          "tier": 1,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 14,
+        "min": 12,
+        "default": {
+          "min": 12,
+          "max": 15
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.9
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_1423639565"
+      ],
+      "statRef": "Minions have #% to all Elemental Resistances",
+      "text": "Minions have #% to all Elemental Resistances",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Acclimatisation",
+          "tier": 1,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 7,
+        "min": 6,
+        "default": {
+          "min": 6,
+          "max": 8
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.4
+      }
+    }
+  ],
+  "rung0": {
+    "stats": [
+      "explicit.stat_3291658075",
+      "explicit.stat_736967255",
+      "explicit.stat_789117908",
+      "explicit.stat_1423639565"
+    ],
+    "body": "{\"query\":{\"status\":{\"option\":\"securable\"},\"stats\":[{\"type\":\"and\",\"filters\":[{\"id\":\"explicit.stat_3291658075\",\"value\":{\"min\":9},\"disabled\":false},{\"id\":\"explicit.stat_736967255\",\"value\":{\"min\":7},\"disabled\":false},{\"id\":\"explicit.stat_789117908\",\"value\":{\"min\":12},\"disabled\":false},{\"id\":\"explicit.stat_1423639565\",\"value\":{\"min\":6},\"disabled\":false}]}],\"filters\":{\"trade_filters\":{\"filters\":{\"collapse\":{\"option\":\"true\"}}},\"type_filters\":{\"filters\":{\"category\":{\"option\":\"jewel\"},\"rarity\":{\"option\":\"nonunique\"}}},\"misc_filters\":{\"filters\":{\"identified\":{\"option\":\"true\"},\"corrupted\":{\"option\":\"false\"},\"mirrored\":{\"option\":\"false\"},\"sanctified\":{\"option\":\"false\"}}}}},\"sort\":{\"price\":\"asc\"}}",
+    "bodyError": null
+  }
+}

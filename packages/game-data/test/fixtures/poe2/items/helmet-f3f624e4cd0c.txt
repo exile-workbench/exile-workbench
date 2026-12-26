@@ -1,0 +1,22 @@
+Item Class: Helmets
+Rarity: Rare
+Gale Glance
+Jade Tiara
+--------
+Energy Shield: 94 (augmented)
+--------
+Requires: Level 50, 60 Int
+--------
+Item Level: 53
+--------
+{ Prefix Modifier "Celestial" (Tier: 3) }
+29(27-32)% increased Energy Shield
++26(21-26) to maximum Mana
+{ Prefix Modifier "Hoarder's" (Tier: 1) }
+16(16-19)% increased Rarity of Items found
+{ Suffix Modifier "of the Worthy" (Tier: 5) }
+15% reduced Attribute Requirements
+{ Suffix Modifier "of the Narwhal" (Tier: 6) }
++16(16-20)% to Cold Resistance
+{ Suffix Modifier "of the Cloud" (Tier: 8) }
++10(6-10)% to Lightning Resistance

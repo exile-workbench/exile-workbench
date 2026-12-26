@@ -1,0 +1,265 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "ok": {
+      "type": "boolean",
+      "const": true
+    },
+    "league": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "game": {
+      "type": "string",
+      "enum": ["poe1", "poe2"]
+    },
+    "status": {
+      "type": "string",
+      "enum": ["ok", "insufficient_data", "no-market", "no-mods"]
+    },
+    "price": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "amount": {
+              "type": "number",
+              "minimum": 0
+            },
+            "currency": {
+              "type": "string",
+              "const": "chaos"
+            }
+          },
+          "required": ["amount", "currency"],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "divine": {
+      "anyOf": [
+        {
+          "type": "number",
+          "minimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "rates": {
+      "type": "object",
+      "properties": {
+        "divine": {
+          "type": "number",
+          "minimum": 0
+        },
+        "exalted": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "required": ["divine"],
+      "additionalProperties": false
+    },
+    "ratesFrom": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "type": "string",
+          "enum": ["archived", "held", "cx-digest", "trade-exchange"]
+        },
+        "downloadedMs": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "bodySha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "overviewId": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": ["source", "downloadedMs", "bodySha256"],
+      "additionalProperties": false
+    },
+    "basis": {
+      "anyOf": [
+        {
+          "type": "string",
+          "enum": ["band", "anchor", "exchange"]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "band": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "low": {
+              "type": "number",
+              "minimum": 0
+            },
+            "high": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "required": ["low", "high"],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "floor": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "low": {
+              "type": "number",
+              "minimum": 0
+            },
+            "high": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "required": ["low", "high"],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "comparables": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "queryId": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "rung": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "spend": {
+      "type": "object",
+      "properties": {
+        "searches": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 14
+        },
+        "fetches": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": ["searches", "fetches"],
+      "additionalProperties": false
+    },
+    "cached": {
+      "type": "boolean"
+    },
+    "ageMinutes": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "form": {
+      "type": "string",
+      "enum": ["itemText", "json"]
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "stack": {
+      "type": "object",
+      "properties": {
+        "size": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "total": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "required": ["size", "total"],
+      "additionalProperties": false
+    },
+    "thin": {
+      "type": "boolean",
+      "const": true
+    },
+    "unidentified": {
+      "type": "boolean",
+      "const": true
+    },
+    "uniqueCandidates": {
+      "minItems": 1,
+      "maxItems": 20,
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "lowerRolls": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string"
+          },
+          "min": {
+            "type": ["number", "null"]
+          }
+        },
+        "required": ["text", "min"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

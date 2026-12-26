@@ -1,0 +1,777 @@
+{
+  "oracle": "poe2/renderer/src: parseClipboard -> createPresets (the active preset) -> createTradeRequest over the suggester rung 0 (cloneStats + unimpose); pseudo rules on (#513); the live trade-data lookups stubbed to no-ops",
+  "item": "belt-b607149d0b95.txt",
+  "opts": {
+    "league": "Standard",
+    "currency": null,
+    "listingType": "securable",
+    "collapseListings": "api",
+    "activateStockFilter": false,
+    "searchStatRange": 10,
+    "useEn": true,
+    "defaultAllSelected": false
+  },
+  "active": "filters.preset_pseudo",
+  "parsed": {
+    "rarity": "Rare",
+    "category": "Belt",
+    "name": "Wide Belt",
+    "refName": "Wide Belt",
+    "itemLevel": 53,
+    "quality": null,
+    "isUnidentified": false,
+    "isCorrupted": true,
+    "isMirrored": false,
+    "isFractured": false,
+    "isSanctified": false,
+    "requires": {
+      "level": 40,
+      "str": 0,
+      "dex": 0,
+      "int": 0
+    },
+    "note": null,
+    "unknownModifiers": [],
+    "newMods": [
+      {
+        "info": {
+          "type": "implicit",
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "Has # Charm Slot",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_1416292992"
+                ],
+                "implicit": [
+                  "implicit.stat_1416292992"
+                ]
+              }
+            },
+            "translation": {
+              "string": "Has # Charm Slots"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 2,
+              "min": 1,
+              "max": 2
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "implicit",
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% increased Flask Charges gained",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_1836676211"
+                ],
+                "implicit": [
+                  "implicit.stat_1836676211"
+                ],
+                "fractured": [
+                  "fractured.stat_1836676211"
+                ],
+                "desecrated": [
+                  "desecrated.stat_1836676211"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% increased Flask Charges gained"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 28,
+              "min": 20,
+              "max": 30
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Studded",
+          "tier": 9,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "# to Armour",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_809229260"
+                ],
+                "implicit": [
+                  "implicit.stat_809229260"
+                ],
+                "fractured": [
+                  "fractured.stat_809229260"
+                ],
+                "desecrated": [
+                  "desecrated.stat_809229260"
+                ]
+              }
+            },
+            "translation": {
+              "string": "# to Armour"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 29,
+              "min": 23,
+              "max": 51
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Teal",
+          "tier": 6,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "# to maximum Mana",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_1050105434"
+                ],
+                "implicit": [
+                  "implicit.stat_1050105434"
+                ],
+                "fractured": [
+                  "fractured.stat_1050105434"
+                ],
+                "enchant": [
+                  "enchant.stat_1050105434"
+                ],
+                "rune": [
+                  "rune.stat_1050105434"
+                ],
+                "desecrated": [
+                  "desecrated.stat_1050105434"
+                ],
+                "crafted": [
+                  "crafted.stat_1050105434"
+                ]
+              }
+            },
+            "translation": {
+              "string": "# to maximum Mana"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 41,
+              "min": 35,
+              "max": 54
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Renewing",
+          "tier": 4,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% increased Flask Life Recovery rate",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_51994685"
+                ],
+                "fractured": [
+                  "fractured.stat_51994685"
+                ],
+                "desecrated": [
+                  "desecrated.stat_51994685"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% increased Flask Life Recovery rate"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 21,
+              "min": 17,
+              "max": 22
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Walrus",
+          "tier": 4,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% to Cold Resistance",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_4220027924"
+                ],
+                "implicit": [
+                  "implicit.stat_4220027924"
+                ],
+                "fractured": [
+                  "fractured.stat_4220027924"
+                ],
+                "enchant": [
+                  "enchant.stat_4220027924"
+                ],
+                "rune": [
+                  "rune.stat_4220027924"
+                ],
+                "desecrated": [
+                  "desecrated.stat_4220027924"
+                ],
+                "crafted": [
+                  "crafted.stat_4220027924"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% to Cold Resistance"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 29,
+              "min": 26,
+              "max": 30
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Storm",
+          "tier": 6,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% to Lightning Resistance",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_1671376347"
+                ],
+                "implicit": [
+                  "implicit.stat_1671376347"
+                ],
+                "fractured": [
+                  "fractured.stat_1671376347"
+                ],
+                "enchant": [
+                  "enchant.stat_1671376347"
+                ],
+                "rune": [
+                  "rune.stat_1671376347"
+                ],
+                "desecrated": [
+                  "desecrated.stat_1671376347"
+                ],
+                "crafted": [
+                  "crafted.stat_1671376347"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% to Lightning Resistance"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 17,
+              "min": 16,
+              "max": 20
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Thick Skin",
+          "tier": 10,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "# to Stun Threshold",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_915769802"
+                ],
+                "fractured": [
+                  "fractured.stat_915769802"
+                ],
+                "rune": [
+                  "rune.stat_915769802"
+                ],
+                "desecrated": [
+                  "desecrated.stat_915769802"
+                ],
+                "crafted": [
+                  "crafted.stat_915769802"
+                ]
+              }
+            },
+            "translation": {
+              "string": "# to Stun Threshold"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 10,
+              "min": 6,
+              "max": 11
+            }
+          }
+        ]
+      }
+    ],
+    "statsByType": [
+      {
+        "ref": "Has # Charm Slot",
+        "type": "implicit",
+        "sources": [
+          {
+            "value": 2,
+            "min": 1,
+            "max": 2
+          }
+        ]
+      },
+      {
+        "ref": "#% increased Flask Charges gained",
+        "type": "implicit",
+        "sources": [
+          {
+            "value": 28,
+            "min": 20,
+            "max": 30
+          }
+        ]
+      },
+      {
+        "ref": "# to Armour",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 29,
+            "min": 23,
+            "max": 51
+          }
+        ]
+      },
+      {
+        "ref": "# to maximum Mana",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 41,
+            "min": 35,
+            "max": 54
+          }
+        ]
+      },
+      {
+        "ref": "#% increased Flask Life Recovery rate",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 21,
+            "min": 17,
+            "max": 22
+          }
+        ]
+      },
+      {
+        "ref": "#% to Cold Resistance",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 29,
+            "min": 26,
+            "max": 30
+          }
+        ]
+      },
+      {
+        "ref": "#% to Lightning Resistance",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 17,
+            "min": 16,
+            "max": 20
+          }
+        ]
+      },
+      {
+        "ref": "# to Stun Threshold",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 10,
+            "min": 6,
+            "max": 11
+          }
+        ]
+      }
+    ]
+  },
+  "filters": {
+    "searchExact": {
+      "baseType": "Wide Belt",
+      "baseTypeTrade": "Wide Belt"
+    },
+    "trade": {
+      "offline": false,
+      "onlineInLeague": false,
+      "listingType": "securable",
+      "listed": null,
+      "league": "Standard",
+      "collapseListings": "api"
+    },
+    "searchRelaxed": {
+      "category": "Belt",
+      "disabled": false
+    },
+    "itemEditorSelection": {
+      "disabled": true,
+      "editing": false,
+      "value": "None"
+    },
+    "requires": {
+      "level": {
+        "value": 40,
+        "disabled": true
+      }
+    },
+    "corrupted": {
+      "value": true,
+      "twice": false,
+      "exact": false
+    },
+    "rarity": {
+      "value": "nonunique",
+      "disabled": false
+    },
+    "itemLevel": {
+      "value": 53,
+      "disabled": true
+    }
+  },
+  "stats": [
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_elemental_resistance"
+      ],
+      "statRef": "#% total Elemental Resistance",
+      "text": "#% total Elemental Resistance ",
+      "tag": "pseudo",
+      "disabled": false,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Walrus",
+          "tier": 4,
+          "tags": []
+        },
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Storm",
+          "tier": 6,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 46,
+        "min": 42,
+        "default": {
+          "min": 42,
+          "max": 50
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.5
+      }
+    },
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_cold_resistance"
+      ],
+      "statRef": "#% total to Cold Resistance",
+      "text": "#% total to Cold Resistance ",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": "filters.hide_ele_res",
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Walrus",
+          "tier": 4,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 29,
+        "min": 26,
+        "default": {
+          "min": 26,
+          "max": 30
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.75
+      }
+    },
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_mana"
+      ],
+      "statRef": "+# total maximum Mana",
+      "text": "+# total maximum Mana ",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Teal",
+          "tier": 6,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 41,
+        "min": 36,
+        "default": {
+          "min": 36,
+          "max": 46
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.3157894736842105
+      }
+    },
+    {
+      "tradeId": [
+        "implicit.stat_1416292992"
+      ],
+      "statRef": "Has # Charm Slot",
+      "text": "Has # Charm Slots",
+      "tag": "implicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "implicit",
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 2,
+        "min": 2,
+        "default": {
+          "min": 2,
+          "max": 2
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 1
+      }
+    },
+    {
+      "tradeId": [
+        "implicit.stat_1836676211"
+      ],
+      "statRef": "#% increased Flask Charges gained",
+      "text": "#% increased Flask Charges gained",
+      "tag": "implicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "implicit",
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 28,
+        "min": 25,
+        "default": {
+          "min": 25,
+          "max": 30
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.8
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_809229260"
+      ],
+      "statRef": "# to Armour",
+      "text": "# to Armour",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Studded",
+          "tier": 9,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 29,
+        "min": 26,
+        "default": {
+          "min": 26,
+          "max": 32
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.21428571428571427
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_51994685"
+      ],
+      "statRef": "#% increased Flask Life Recovery rate",
+      "text": "#% increased Flask Life Recovery rate",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Renewing",
+          "tier": 4,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 21,
+        "min": 18,
+        "default": {
+          "min": 18,
+          "max": 22
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.8
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_915769802"
+      ],
+      "statRef": "# to Stun Threshold",
+      "text": "# to Stun Threshold",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Thick Skin",
+          "tier": 10,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 10,
+        "min": 9,
+        "default": {
+          "min": 9,
+          "max": 11
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.8
+      }
+    }
+  ],
+  "rung0": {
+    "stats": [
+      "pseudo.pseudo_total_elemental_resistance",
+      "pseudo.pseudo_total_mana",
+      "implicit.stat_1416292992",
+      "implicit.stat_1836676211",
+      "explicit.stat_809229260",
+      "explicit.stat_51994685",
+      "explicit.stat_915769802"
+    ],
+    "body": "{\"query\":{\"status\":{\"option\":\"securable\"},\"stats\":[{\"type\":\"and\",\"filters\":[{\"id\":\"pseudo.pseudo_total_elemental_resistance\",\"value\":{\"min\":42},\"disabled\":false},{\"id\":\"pseudo.pseudo_total_mana\",\"value\":{\"min\":36},\"disabled\":false},{\"id\":\"implicit.stat_1416292992\",\"value\":{\"min\":2},\"disabled\":false},{\"id\":\"implicit.stat_1836676211\",\"value\":{\"min\":25},\"disabled\":false},{\"id\":\"explicit.stat_809229260\",\"value\":{\"min\":26},\"disabled\":false},{\"id\":\"explicit.stat_51994685\",\"value\":{\"min\":18},\"disabled\":false},{\"id\":\"explicit.stat_915769802\",\"value\":{\"min\":9},\"disabled\":false}]}],\"filters\":{\"trade_filters\":{\"filters\":{\"collapse\":{\"option\":\"true\"}}},\"type_filters\":{\"filters\":{\"category\":{\"option\":\"accessory.belt\"},\"rarity\":{\"option\":\"nonunique\"}}},\"misc_filters\":{\"filters\":{\"identified\":{\"option\":\"true\"},\"twice_corrupted\":{\"option\":\"false\"},\"mirrored\":{\"option\":\"false\"}}}}},\"sort\":{\"price\":\"asc\"}}",
+    "bodyError": null
+  }
+}

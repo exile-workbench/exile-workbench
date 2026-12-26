@@ -1,0 +1,10 @@
+{
+  "extends": "../tsconfig/app.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    // selectors.js, the config's no-restricted-syntax blocks, typed by inference.
+    "allowJs": true
+  },
+  "include": ["*.ts"]
+}

@@ -1,0 +1,22 @@
+Item Class: Rings
+Rarity: Rare
+Kraken Loop
+Pearl Ring
+--------
+Requires: Level 60
+--------
+Item Level: 82
+--------
+{ Implicit Modifier — Caster, Speed }
+9(7-10)% increased Cast Speed
+--------
+{ Prefix Modifier "Smiting" (Tier: 1) — Damage, Elemental, Lightning }
+27(27-30)% increased Lightning Damage
+{ Prefix Modifier "Elusory" (Tier: 2) — Evasion }
++183(175-202) to Evasion Rating
+{ Suffix Modifier "of the Leviathan" (Tier: 2) — Attribute }
++29(28-30) to Strength
+{ Suffix Modifier "of Legerdemain" (Tier: 1) — Caster, Speed }
+22(22-24)% increased Cast Speed
+--------
+Note: ~b/o 11 exalted

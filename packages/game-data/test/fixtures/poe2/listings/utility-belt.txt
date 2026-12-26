@@ -1,0 +1,14 @@
+Item Class: Belts
+Rarity: Normal
+Utility Belt
+--------
+Requires: Level 55
+--------
+Item Level: 58
+--------
+{ Implicit Modifier }
+20% of Flask Recovery applied Instantly
+{ Implicit Modifier — Charm }
+Has 1(1-2) Charm Slot
+--------
+Note: ~b/o 39 exalted

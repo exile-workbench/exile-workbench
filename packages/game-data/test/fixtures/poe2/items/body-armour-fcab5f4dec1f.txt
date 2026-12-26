@@ -1,0 +1,23 @@
+Item Class: Body Armours
+Rarity: Rare
+Storm Suit
+Shrouded Mail
+--------
+Armour: 273
+Evasion Rating: 248
+--------
+Requires: Level 70, 67 Str, 67 Dex
+--------
+Item Level: 76
+--------
+{ Implicit Modifier }
++24(20-25)% to Fire Resistance
+--------
+{ Prefix Modifier "Fecund" (Tier: 4) }
++174(150-174) to maximum Life
+{ Suffix Modifier "of Stone Skin" (Tier: 8) }
++44(30-49) to Stun Threshold
+{ Suffix Modifier "of Dousing" (Tier: 1) }
+56(56-60)% reduced Ignite Duration on you
+{ Prefix Modifier "Spiked" (Tier: 3) }
+48(40-60) to 92(61-92) Physical Thorns damage

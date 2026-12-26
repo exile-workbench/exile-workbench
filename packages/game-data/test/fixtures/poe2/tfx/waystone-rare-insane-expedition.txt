@@ -1,0 +1,23 @@
+Item Class: Waystones
+Rarity: Rare
+Insane Expedition
+Waystone (Tier 1)
+--------
+Revives Available: 2 (augmented)
+Item Rarity: +15% (augmented)
+Pack Size: +10% (augmented)
+Monster Effectiveness: +26% (augmented)
+Waystone Drop Chance: +70% (augmented)
+--------
+Item Level: 61
+--------
+{ Prefix Modifier "Puncturing" (Tier: 1) }
+Monsters have 7(5-10)% chance to inflict Bleeding on Hit
+{ Prefix Modifier "Impacting" (Tier: 1) }
+Monsters have 59(50-60)% increased Stun Buildup
+{ Suffix Modifier "of Exposure" (Tier: 1) }
+-4(-4--3)% maximum Player Resistances
+{ Suffix Modifier "of Smothering" (Tier: 1) }
+Players have 29(29-20)% less Recovery Rate of Life and Energy Shield
+--------
+Can be used in a Map Device, allowing you to enter a Map. Waystones can only be used once.

@@ -1,0 +1,28 @@
+Item Class: Quarterstaves
+Rarity: Rare
+Golem Post
+Bladed Quarterstaff
+--------
+Physical Damage: 45-94
+Lightning Damage: 4-56 (lightning)
+Critical Hit Chance: 10.00%
+Attacks per Second: 1.63 (augmented)
+--------
+Requires: Level 59, 48 (augmented) Dex, 19 (augmented) Int
+--------
+Sockets: S S 
+--------
+Item Level: 61
+--------
+{ Prefix Modifier "Crackling" (Tier: 7) — Damage, Elemental, Lightning, Attack }
+Adds 4(1-4) to 56(53-76) Lightning Damage
+{ Prefix Modifier "Deliberate" (Tier: 6) — Attack }
++115(85-123) to Accuracy Rating
+{ Suffix Modifier "of the Proficient" (Tier: 1) }
+35% reduced Attribute Requirements
+{ Suffix Modifier "of the Gladiator" (Tier: 2) }
+Causes 70(61-70)% increased Stun Buildup
+{ Suffix Modifier "of Renown" (Tier: 5) — Attack, Speed }
+16(14-16)% increased Attack Speed
+--------
+Note: ~b/o 33 exalted

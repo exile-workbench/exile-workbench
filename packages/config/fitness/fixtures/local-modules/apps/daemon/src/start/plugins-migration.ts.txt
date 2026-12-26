@@ -1,0 +1,2 @@
+// Planted for the local-module fitness test (S27 AC12).
+export const FILE = 'local-modules.json';

@@ -1,0 +1,97 @@
+apt/0005-events-origin: main's /events WebSocket upgrade takes only the overlay's own page (fromOwnPage of apps/overlay/src/main/ew-routes.ts:
+its host and Origin, no cross-site fetch), so a page that finds the port cannot send set-clipboard (S6 R13) or update-host-config.
+The page server never keeps a port Chromium refuses to open (listenForPage of apps/overlay/src/main/page-port.ts, S6 R46).
+A page's save-config is broadcast to the other pages only: its own echo undid what the page had set since, the league first of all (S6 R51).
+
+diff --git a/main/src/host-files/ConfigStore.ts b/main/src/host-files/ConfigStore.ts
+index d30de79..15ea721 100644
+--- a/main/src/host-files/ConfigStore.ts
++++ b/main/src/host-files/ConfigStore.ts
+@@ -8,12 +8,13 @@ export class ConfigStore {
+   private cfgPath = path.join(app.getPath('userData'), 'apt-data', 'config.json')
+ 
+   constructor (server: ServerEvents) {
+-    server.onEventAnyClient('CLIENT->MAIN::save-config', (cfg) => {
++    server.onEventAnyClient('CLIENT->MAIN::save-config', (cfg, from) => {
+       this.save(cfg.contents, cfg.isTemporary)
++      // EW: not to the page that saved: it holds this already, and its echo would undo what the page set since (S6 R51).
+       server.sendEventTo('broadcast', {
+         name: 'MAIN->CLIENT::config-changed',
+         payload: { contents: cfg.contents }
+-      })
++      }, from)
+     })
+   }
+ 
+diff --git a/main/src/server.ts b/main/src/server.ts
+index 6813a66..7a94bde 100644
+--- a/main/src/server.ts
++++ b/main/src/server.ts
+@@ -1,7 +1,8 @@
+ import { WebSocketServer, type WebSocket } from 'ws'
+-import { type AddressInfo } from 'net'
+ import { createServer } from 'http'
+ import { staticRoot } from '../../../../../apps/overlay/src/main/host-config'
++import { fromOwnPage } from '../../../../../apps/overlay/src/main/ew-routes'
++import { listenForPage } from '../../../../../apps/overlay/src/main/page-port'
+ import { EventEmitter } from 'events'
+ import * as fs from 'fs'
+ import * as path from 'path'
+@@ -39,19 +40,21 @@ const evBus = new EventEmitter()
+ 
+ export function onEventAnyClient<Name extends IpcEvent['name']> (
+   name: Name,
+-  cb: (payload: IpcEventPayload<Name>) => void
++  // EW: `from` is the page the event came from (S6 R51).
++  cb: (payload: IpcEventPayload<Name>, from: WebSocket) => void
+ ) {
+   evBus.on(name, cb)
+ }
+ 
+ export function sendEventTo (
+   target: 'last-active' | 'any' | 'broadcast',
+-  event: IpcEvent
++  event: IpcEvent,
++  except?: WebSocket
+ ) {
+   const msg = JSON.stringify(event)
+   if (target === 'broadcast') {
+     for (const client of websocketServer.clients) {
+-      client.send(msg)
++      if (client !== except) client.send(msg)
+     }
+   } else {
+     lastActiveClient.send(msg)
+@@ -68,7 +71,8 @@ export const eventPipe = {
+ }
+ 
+ server.on('upgrade', (req, socket, head) => {
+-  if (req.url !== '/events') {
++  // R13: only the overlay's own page opens /events, a page elsewhere could send set-clipboard or update-host-config.
++  if (req.url !== '/events' || !fromOwnPage(req)) {
+     return req.destroy()
+   }
+   websocketServer.handleUpgrade(req, socket, head, (ws) => {
+@@ -89,7 +93,7 @@ export async function startServer (
+       if (event.name === 'CLIENT->MAIN::used-recently') {
+         lastActiveClient = socket
+       }
+-      evBus.emit(event.name, event.payload)
++      evBus.emit(event.name, event.payload, socket)
+     })
+     socket.on('close', () => {
+       const clients = websocketServer.clients
+@@ -126,11 +130,6 @@ export async function startServer (
+     if (portArg) port = parseInt(portArg, 10)
+   }
+ 
+-  return new Promise((resolve, reject) => {
+-    server.listen({ port, host })
+-      .once('error', reject)
+-      .once('listening', () => {
+-        resolve((server.address() as AddressInfo).port)
+-      })
+-  })
++  // EW: never on a port Chromium refuses to open a page on (S6 R46).
++  return listenForPage(server, { port, host }, (e) => { logger.write(`error [Server] ${e.message}`) })
+ }

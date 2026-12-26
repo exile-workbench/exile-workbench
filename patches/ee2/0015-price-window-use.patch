@@ -1,0 +1,399 @@
+ee2/0015-price-window-use: the price window in use, the faults of the bug hunt of 20.12.2026 (S6 R39-R46; APT's twins are
+in apt/0007, its patch budget is full).
+
+diff --git a/renderer/src/web/App.vue b/renderer/src/web/App.vue
+index cf87ed8..a0db65b 100644
+--- a/renderer/src/web/App.vue
++++ b/renderer/src/web/App.vue
+@@ -31,6 +31,11 @@ import OverlayWindow from "./overlay/OverlayWindow.vue";
+   :focus {
+     outline: 0;
+   }
++
++  /* EW: the keyboard's place is seen; a field shows its own (S6 R42). */
++  :focus-visible:not(input) {
++    outline: 2px solid #63b3ed;
++  }
+ }
+ 
+ .layout-column {
+diff --git a/renderer/src/web/background/Leagues.ts b/renderer/src/web/background/Leagues.ts
+index 6b71e51..0413e29 100644
+--- a/renderer/src/web/background/Leagues.ts
++++ b/renderer/src/web/background/Leagues.ts
+@@ -21,6 +21,7 @@ interface League {
+ export const useLeagues = createGlobalState(() => {
+   const isLoading = shallowRef(false);
+   const error = shallowRef<string | null>(null);
++  let again: ReturnType<typeof setTimeout> | undefined;
+   const tradeLeagues = shallowRef<League[]>([]);
+ 
+   const selectedId = computed<string | undefined>({
+@@ -44,8 +45,9 @@ export const useLeagues = createGlobalState(() => {
+   });
+ 
+   async function load() {
+-    isLoading.value = true;
+-    error.value = null;
++    // EW: a failed list is read again every 5 s and the box stands until one succeeds (S6 R43)
++    clearTimeout(again);
++    isLoading.value = error.value === null;
+ 
+     try {
+       // TODO: swap back to /api/leagues?realm=poe2 when available (allows detection of Hardcore leagues)
+@@ -55,6 +57,7 @@ export const useLeagues = createGlobalState(() => {
+       if (!response.ok)
+         throw new Error(JSON.stringify(Object.fromEntries(response.headers)));
+       const leagues: { result: TradeLeague[] } = await response.json();
++      error.value = null;
+       tradeLeagues.value = leagues.result.map((league) => {
+         return { id: league.id, isPopular: true, text: league.text };
+       });
+@@ -73,6 +76,7 @@ export const useLeagues = createGlobalState(() => {
+       }
+     } catch (e) {
+       error.value = (e as Error).message;
++      again = setTimeout(load, 5_000);
+     } finally {
+       isLoading.value = false;
+     }
+diff --git a/renderer/src/web/price-check/CheckedItem.vue b/renderer/src/web/price-check/CheckedItem.vue
+index b24842e..26cf62d 100644
+--- a/renderer/src/web/price-check/CheckedItem.vue
++++ b/renderer/src/web/price-check/CheckedItem.vue
+@@ -2,6 +2,7 @@
+   <div
+     v-if="noUniqueSelection"
+     class="layout-column min-h-0 overflow-y-auto overflow-x-hidden p-4"
++    @beforeinput="decimalComma"
+   >
+     <!-- EW: in a low window the item scrolls and the price card stays in view over the filters (S6 R34). -->
+     <filter-name :filters="itemFilters" :item="item" />
+@@ -104,6 +105,7 @@ import { PluginPanel as EwPluginPanel } from "@ew/plugin-panel";
+ import FilterName from "./filters/FilterName.vue";
+ import Tip from "../help/Tip.vue";
+ import { PricePanel as EwPricePanel } from "@ew/poe2-panel";
++import { createDecimalComma } from "@ew/poe2-panel/decimal-comma";
+ import { createTradeRequest } from "./trade/pathofexile-trade";
+ import { AppConfig, TipsFrequency } from "@/web/Config";
+ import { FilterPreset } from "./filters/interfaces";
+@@ -163,7 +165,7 @@ export default defineComponent({
+     const tradeAPI = ref<"trade" | "bulk">("bulk");
+ 
+     // TradeListing.vue OR TradeBulk.vue
+-    const tradeService = ref<{ execSearch(): void } | null>(null);
++    const tradeService = ref<{ execSearch(): void; $el: HTMLElement } | null>(null);
+     // FiltersBlock.vue
+     const filtersComponent = ref<ComponentPublicInstance>(null!);
+ 
+@@ -225,6 +227,11 @@ export default defineComponent({
+         nextTick(() => {
+           if (tradeService.value) {
+             tradeService.value.execSearch();
++            // EW: the pressed Search button is gone, the keyboard goes on from the listing (S6 R42).
++            if (document.activeElement === document.body) {
++              tradeService.value.$el.tabIndex = -1;
++              tradeService.value.$el.focus({ preventScroll: true });
++            }
+           }
+         });
+       },
+@@ -334,6 +341,9 @@ export default defineComponent({
+ 
+     return {
+       t,
++      decimalComma: createDecimalComma((text) =>
++        document.execCommand("insertText", false, text),
++      ),
+       itemFilters,
+       itemStats,
+       doSearch,
+diff --git a/renderer/src/web/price-check/filters/FilterBtnNumeric.vue b/renderer/src/web/price-check/filters/FilterBtnNumeric.vue
+index 9811fd8..5009306 100644
+--- a/renderer/src/web/price-check/filters/FilterBtnNumeric.vue
++++ b/renderer/src/web/price-check/filters/FilterBtnNumeric.vue
+@@ -9,6 +9,7 @@
+       type="number"
+       v-model.number="inputMin"
+       @focus="inputFocus"
++      @click="filter.disabled = false"
+       @mousedown.right.prevent="clearInput($event, 'min')"
+       @blur="inputMinBlur"
+       @mousewheel.stop
+@@ -22,6 +23,7 @@
+         type="number"
+         v-model.number="inputMax"
+         @focus="inputFocus"
++        @click="filter.disabled = false"
+         @mousedown.right.prevent="clearInput($event, 'max')"
+         @mousewheel.stop
+         :style="{ width: `${1.2 + Math.max(String(inputMax).length, 2)}ch` }"
+@@ -72,6 +74,7 @@ export default defineComponent({
+       },
+       set(value) {
+         _inputMin.value = value;
++        props.filter.disabled = false;
+         if (typeof value === "number") {
+           props.filter.value = value;
+         } else {
+@@ -86,6 +89,7 @@ export default defineComponent({
+       },
+       set(value) {
+         _inputMax.value = value;
++        props.filter.disabled = false;
+         if (typeof value === "number") {
+           props.filter.max = value;
+         } else {
+@@ -97,10 +101,10 @@ export default defineComponent({
+     return {
+       inputMin,
+       inputMax,
++      // EW: Tab only moves, a click or a typed number turns the filter on (S6 R41).
+       inputFocus(e: FocusEvent) {
+         const target = e.target as HTMLInputElement;
+         target.select();
+-        props.filter.disabled = false;
+       },
+       inputMinBlur() {
+         if (typeof _inputMin.value !== "number") {
+diff --git a/renderer/src/web/price-check/filters/FilterModifier.vue b/renderer/src/web/price-check/filters/FilterModifier.vue
+index f8e1969..a549d78 100644
+--- a/renderer/src/web/price-check/filters/FilterModifier.vue
++++ b/renderer/src/web/price-check/filters/FilterModifier.vue
+@@ -62,7 +62,8 @@
+               v-if="showInputs"
+               ref="inputMinEl"
+               v-model.number="inputMin"
+-              @focus="inputFocus($event, 'min')"
++              @focus="inputFocus"
++              @click="filter.disabled = false"
+               @mousedown.right.prevent="clearInput($event, 'min')"
+               @mousewheel.stop
+             />
+@@ -76,7 +77,8 @@
+               v-if="showInputs"
+               ref="inputMaxEl"
+               v-model.number="inputMax"
+-              @focus="inputFocus($event, 'max')"
++              @focus="inputFocus"
++              @click="filter.disabled = false"
+               @mousedown.right.prevent="clearInput($event, 'max')"
+               @mousewheel.stop
+             />
+@@ -251,21 +253,9 @@ export default defineComponent({
+       },
+     });
+ 
+-    function inputFocus(e: FocusEvent, type: "min" | "max") {
+-      const target = e.target as HTMLInputElement;
+-      if (target.value === "") {
+-        if (type === "max") {
+-          props.filter.roll!.max = props.filter.roll!.default.max;
+-        } else if (type === "min") {
+-          props.filter.roll!.min = props.filter.roll!.default.min;
+-        }
+-        nextTick(() => {
+-          target.select();
+-        });
+-      } else {
+-        target.select();
+-      }
+-      props.filter.disabled = false;
++    // EW: Tab only moves, a click or a typed number turns the filter on (S6 R41).
++    function inputFocus(e: FocusEvent) {
++      (e.target as HTMLInputElement).select();
+     }
+ 
+     function clearInput(e: MouseEvent, which: "min" | "max") {
+@@ -307,6 +297,7 @@ export default defineComponent({
+       },
+       set(value: "" | number) {
+         props.filter.roll!.min = value;
++        props.filter.disabled = false;
+       },
+     });
+     const inputMax = computed({
+@@ -316,6 +307,7 @@ export default defineComponent({
+       },
+       set(value: "" | number) {
+         props.filter.roll!.max = value;
++        props.filter.disabled = false;
+       },
+     });
+ 
+diff --git a/renderer/src/web/price-check/filters/FiltersBlock.vue b/renderer/src/web/price-check/filters/FiltersBlock.vue
+index 88d2d16..f137707 100644
+--- a/renderer/src/web/price-check/filters/FiltersBlock.vue
++++ b/renderer/src/web/price-check/filters/FiltersBlock.vue
+@@ -210,7 +210,7 @@
+         </div>
+         <div class="flex-1 border-b border-gray-700" />
+       </div>
+-      <form @submit.prevent="handleStatsSubmit">
++      <form novalidate @submit.prevent="handleStatsSubmit">
+         <filter-modifier
+           v-for="filter of filteredStats"
+           :key="filter.tag + '/' + filter.text"
+diff --git a/renderer/src/web/price-check/trade/TradeBulk.vue b/renderer/src/web/price-check/trade/TradeBulk.vue
+index 970c877..ff8c4cb 100644
+--- a/renderer/src/web/price-check/trade/TradeBulk.vue
++++ b/renderer/src/web/price-check/trade/TradeBulk.vue
+@@ -170,7 +170,7 @@
+   </div>
+   <ui-error-box class="mb-4" v-else>
+     <template #name>{{ t(":error") }}</template>
+-    <p>Error: {{ error }}</p>
++    <p>{{ error }}</p>
+     <template #actions>
+       <button class="btn" @click="execSearch">{{ t("Retry") }}</button>
+       <button class="btn" @click="openTradeLink">{{ t("Browser") }}</button>
+diff --git a/renderer/src/web/price-check/trade/TradeListing.vue b/renderer/src/web/price-check/trade/TradeListing.vue
+index 80d7e28..6ec3ca5 100644
+--- a/renderer/src/web/price-check/trade/TradeListing.vue
++++ b/renderer/src/web/price-check/trade/TradeListing.vue
+@@ -118,7 +118,7 @@
+   </div>
+   <ui-error-box v-else>
+     <template #name>{{ t(":error") }}</template>
+-    <p>Error: {{ error }}</p>
++    <p>{{ error }}</p>
+     <div v-if="error && errorFix" class="rounded border p-1">
+       {{ errorFix }}
+     </div>
+diff --git a/renderer/src/web/price-check/trade/bulk-api.ts b/renderer/src/web/price-check/trade/bulk-api.ts
+index c7a8562..be70149 100644
+--- a/renderer/src/web/price-check/trade/bulk-api.ts
++++ b/renderer/src/web/price-check/trade/bulk-api.ts
+@@ -1,4 +1,5 @@
+ import { ParsedItem } from "@/parser";
++import { tradeErrorText } from "@ew/poe2-panel/trade-answer";
+ import { AppConfig } from "@/web/Config";
+ import { Ref, ComputedRef, shallowRef, shallowReactive, computed } from "vue";
+ import { ItemFilters } from "../filters/interfaces";
+@@ -63,7 +64,7 @@ export function useBulkApi() {
+         };
+       }
+     } catch (err) {
+-      error.value = (err as Error).message;
++      error.value = tradeErrorText(err);
+     }
+   }
+ 
+@@ -101,7 +102,7 @@ export function useBulkApi() {
+             // fix best guess we did while making optimistic search
+             otherHave!.total -= _result.value.total;
+           } catch (err) {
+-            error.value = (err as Error).message;
++            error.value = tradeErrorText(err);
+           }
+         })();
+       }
+diff --git a/renderer/src/web/price-check/trade/pathofexile-bulk.ts b/renderer/src/web/price-check/trade/pathofexile-bulk.ts
+index ad88c08..2fdcf4f 100644
+--- a/renderer/src/web/price-check/trade/pathofexile-bulk.ts
++++ b/renderer/src/web/price-check/trade/pathofexile-bulk.ts
+@@ -89,6 +89,8 @@ async function requestTradeResultList(
+     adjustRateLimits(RATE_LIMIT_RULES.EXCHANGE, response.headers);
+ 
+     const _data = (await response.json()) as TradeResponse<SearchResult>;
++    // EW: an answer with no listings is broken and never cached (S6 R44)
++    if (!_data?.error && !_data?.result) throw new SyntaxError("no result");
+     if (_data.error) {
+       throw new Error(_data.error.message);
+     } else {
+diff --git a/renderer/src/web/price-check/trade/pathofexile-trade.ts b/renderer/src/web/price-check/trade/pathofexile-trade.ts
+index d9d13e1..2a62010 100644
+--- a/renderer/src/web/price-check/trade/pathofexile-trade.ts
++++ b/renderer/src/web/price-check/trade/pathofexile-trade.ts
+@@ -1314,6 +1314,8 @@ export async function requestTradeResultList(
+     adjustRateLimits(RATE_LIMIT_RULES.SEARCH, response.headers);
+ 
+     const _data = (await response.json()) as TradeResponse<SearchResult>;
++    // EW: an answer with no listings is broken and never cached (S6 R44)
++    if (!_data?.error && !_data?.result) throw new SyntaxError("no result");
+     if (_data.error) {
+       throw new Error(_data.error.message);
+     } else {
+@@ -1352,6 +1354,8 @@ export async function requestResults(
+     const _data = (await response.json()) as TradeResponse<{
+       result: Array<FetchResult | null>;
+     }>;
++    // EW: an answer with no listings is broken and never cached (S6 R44)
++    if (!_data?.error && !_data?.result) throw new SyntaxError("no result");
+     if (_data.error) {
+       throw new Error(_data.error.message);
+     } else {
+diff --git a/renderer/src/web/price-check/trade/trade-api.ts b/renderer/src/web/price-check/trade/trade-api.ts
+index fb2fbf1..6d4fcde 100644
+--- a/renderer/src/web/price-check/trade/trade-api.ts
++++ b/renderer/src/web/price-check/trade/trade-api.ts
+@@ -1,6 +1,14 @@
+ import { ParsedItem } from "@/parser";
++import { tradeErrorText } from "@ew/poe2-panel/trade-answer";
+ import { AppConfig } from "@/web/Config";
+-import { shallowRef, computed, shallowReactive } from "vue";
++import {
++  shallowRef,
++  computed,
++  shallowReactive,
++  watch,
++  onScopeDispose,
++} from "vue";
++import { usePriceWindowOpen } from "@ew/poe2-panel/price-window";
+ import { ItemFilters, StatFilter } from "../filters/interfaces";
+ import {
+   SearchResult,
+@@ -20,6 +28,17 @@ export function useTradeApi() {
+   const searchResult = shallowRef<SearchResult | null>(null);
+   const fetchResults = shallowRef<PricingResult[]>([]);
+ 
++  // EW: a closed window or the next item ends a search still out, so it reads no listing (S6 R45).
++  let running = false;
++  const cancel = () => {
++    searchId += 1;
++    if (!running) return;
++    running = false;
++    error.value = "The search was stopped: search again.";
++  };
++  watch(usePriceWindowOpen(), (open) => open || cancel());
++  onScopeDispose(cancel);
++
+   const groupedResults = computed(() => {
+     const out: Array<PricingResult & { listedTimes: number }> = [];
+     for (const result of fetchResults.value) {
+@@ -53,14 +72,14 @@ export function useTradeApi() {
+     stats: StatFilter[],
+     item: ParsedItem,
+   ) {
++    const _searchId = ++searchId;
+     try {
+-      searchId += 1;
+       error.value = null;
+       searchResult.value = null;
+       const _fetchResults: PricingResult[] = shallowReactive([]);
+       fetchResults.value = _fetchResults;
+ 
+-      const _searchId = searchId;
++      running = true;
+       const request = createTradeRequest(filters, stats, item);
+       const _searchResult = await requestTradeResultList(
+         request,
+@@ -69,6 +88,7 @@ export function useTradeApi() {
+       if (_searchId !== searchId) {
+         return;
+       }
++      running = false;
+       searchResult.value = _searchResult;
+ 
+       // first two req are parallel, then sequential on demand
+@@ -124,7 +144,9 @@ export function useTradeApi() {
+       }
+       await fetchMore();
+     } catch (err) {
+-      error.value = (err as Error).message;
++      if (_searchId !== searchId) return;
++      running = false;
++      error.value = tradeErrorText(err);
+     }
+   }
+ 

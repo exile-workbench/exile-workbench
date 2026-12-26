@@ -1,0 +1,414 @@
+{
+  "oracle": "poe2/renderer/src: parseClipboard -> createPresets (the active preset) -> createTradeRequest over the suggester rung 0 (cloneStats + unimpose); pseudo rules on (#513); the live trade-data lookups stubbed to no-ops",
+  "item": "jewel-1b8ddb171bc2.txt",
+  "opts": {
+    "league": "Standard",
+    "currency": null,
+    "listingType": "securable",
+    "collapseListings": "api",
+    "activateStockFilter": false,
+    "searchStatRange": 10,
+    "useEn": true,
+    "defaultAllSelected": false
+  },
+  "active": "filters.preset_pseudo",
+  "parsed": {
+    "rarity": "Rare",
+    "category": "Jewel",
+    "name": "Ruby",
+    "refName": "Ruby",
+    "itemLevel": 82,
+    "quality": null,
+    "isUnidentified": false,
+    "isCorrupted": false,
+    "isMirrored": false,
+    "isFractured": false,
+    "isSanctified": false,
+    "requires": null,
+    "note": null,
+    "unknownModifiers": [],
+    "newMods": [
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Lungs",
+          "tier": 1,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% increased Warcry Speed",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_1316278494"
+                ],
+                "fractured": [
+                  "fractured.stat_1316278494"
+                ],
+                "enchant": [
+                  "enchant.stat_1316278494"
+                ],
+                "desecrated": [
+                  "desecrated.stat_1316278494"
+                ],
+                "crafted": [
+                  "crafted.stat_1316278494"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% increased Warcry Speed"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 20,
+              "min": 10,
+              "max": 20
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Empowering",
+          "tier": 1,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "Empowered Attacks deal #% increased Damage",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_1569101201"
+                ],
+                "fractured": [
+                  "fractured.stat_1569101201"
+                ],
+                "desecrated": [
+                  "desecrated.stat_1569101201"
+                ]
+              }
+            },
+            "translation": {
+              "string": "Empowered Attacks deal #% increased Damage"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 12,
+              "min": 10,
+              "max": 20
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Raging",
+          "tier": 1,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "Gain # Rage on Melee Hit",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_2709367754"
+                ],
+                "fractured": [
+                  "fractured.stat_2709367754"
+                ],
+                "rune": [
+                  "rune.stat_2709367754"
+                ],
+                "desecrated": [
+                  "desecrated.stat_2709367754"
+                ],
+                "crafted": [
+                  "crafted.stat_2709367754"
+                ]
+              }
+            },
+            "translation": {
+              "string": "Gain # Rage on Melee Hit"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 1,
+              "min": 1,
+              "max": 1
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Retaliating",
+          "tier": 1,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% increased Thorns damage",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_1315743832"
+                ],
+                "fractured": [
+                  "fractured.stat_1315743832"
+                ],
+                "enchant": [
+                  "enchant.stat_1315743832"
+                ],
+                "desecrated": [
+                  "desecrated.stat_1315743832"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% increased Thorns damage"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 15,
+              "min": 10,
+              "max": 20
+            }
+          }
+        ]
+      }
+    ],
+    "statsByType": [
+      {
+        "ref": "#% increased Warcry Speed",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 20,
+            "min": 10,
+            "max": 20
+          }
+        ]
+      },
+      {
+        "ref": "Empowered Attacks deal #% increased Damage",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 12,
+            "min": 10,
+            "max": 20
+          }
+        ]
+      },
+      {
+        "ref": "Gain # Rage on Melee Hit",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 1,
+            "min": 1,
+            "max": 1
+          }
+        ]
+      },
+      {
+        "ref": "#% increased Thorns damage",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 15,
+            "min": 10,
+            "max": 20
+          }
+        ]
+      }
+    ]
+  },
+  "filters": {
+    "searchExact": {
+      "baseType": "Ruby",
+      "baseTypeTrade": "Ruby"
+    },
+    "trade": {
+      "offline": false,
+      "onlineInLeague": false,
+      "listingType": "securable",
+      "listed": null,
+      "league": "Standard",
+      "collapseListings": "api"
+    },
+    "searchRelaxed": {
+      "category": "Jewel",
+      "disabled": false
+    },
+    "itemEditorSelection": {
+      "disabled": true,
+      "editing": false,
+      "value": "None"
+    },
+    "corrupted": {
+      "value": false,
+      "twice": false,
+      "exact": false
+    },
+    "rarity": {
+      "value": "nonunique",
+      "disabled": false
+    }
+  },
+  "stats": [
+    {
+      "tradeId": [
+        "explicit.stat_1316278494"
+      ],
+      "statRef": "#% increased Warcry Speed",
+      "text": "#% increased Warcry Speed",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Lungs",
+          "tier": 1,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 20,
+        "min": 18,
+        "default": {
+          "min": 18,
+          "max": 20
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 1
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_1569101201"
+      ],
+      "statRef": "Empowered Attacks deal #% increased Damage",
+      "text": "Empowered Attacks deal #% increased Damage",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Empowering",
+          "tier": 1,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 12,
+        "min": 10,
+        "default": {
+          "min": 10,
+          "max": 14
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.2
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_2709367754"
+      ],
+      "statRef": "Gain # Rage on Melee Hit",
+      "text": "Gain # Rage on Melee Hit",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Raging",
+          "tier": 1,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 1,
+        "min": 1,
+        "default": {
+          "min": 1,
+          "max": 2
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 1
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_1315743832"
+      ],
+      "statRef": "#% increased Thorns damage",
+      "text": "#% increased Thorns damage",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Retaliating",
+          "tier": 1,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 15,
+        "min": 13,
+        "default": {
+          "min": 13,
+          "max": 17
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.5
+      }
+    }
+  ],
+  "rung0": {
+    "stats": [
+      "explicit.stat_1316278494",
+      "explicit.stat_1569101201",
+      "explicit.stat_2709367754",
+      "explicit.stat_1315743832"
+    ],
+    "body": "{\"query\":{\"status\":{\"option\":\"securable\"},\"stats\":[{\"type\":\"and\",\"filters\":[{\"id\":\"explicit.stat_1316278494\",\"value\":{\"min\":18},\"disabled\":false},{\"id\":\"explicit.stat_1569101201\",\"value\":{\"min\":10},\"disabled\":false},{\"id\":\"explicit.stat_2709367754\",\"value\":{\"min\":1},\"disabled\":false},{\"id\":\"explicit.stat_1315743832\",\"value\":{\"min\":13},\"disabled\":false}]}],\"filters\":{\"trade_filters\":{\"filters\":{\"collapse\":{\"option\":\"true\"}}},\"type_filters\":{\"filters\":{\"category\":{\"option\":\"jewel\"},\"rarity\":{\"option\":\"nonunique\"}}},\"misc_filters\":{\"filters\":{\"identified\":{\"option\":\"true\"},\"corrupted\":{\"option\":\"false\"},\"mirrored\":{\"option\":\"false\"},\"sanctified\":{\"option\":\"false\"}}}}},\"sort\":{\"price\":\"asc\"}}",
+    "bodyError": null
+  }
+}

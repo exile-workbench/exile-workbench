@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "writable": {
+      "type": "boolean"
+    },
+    "lastWriteError": {
+      "type": ["string", "null"]
+    },
+    "queued": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+    },
+    "rejected": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+    },
+    "refusedOps": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+    },
+    "tornTails": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+    },
+    "unreadableLines": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+    },
+    "longReads": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+    },
+    "meta": {
+      "type": "object",
+      "properties": {
+        "stored": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        },
+        "failed": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        },
+        "lastError": {
+          "type": ["string", "null"]
+        }
+      },
+      "required": ["stored", "failed", "lastError"],
+      "additionalProperties": false
+    },
+    "cleanStart": {
+      "type": "boolean"
+    },
+    "quickCheck": {
+      "type": "string",
+      "enum": ["pending", "ok", "failed", "skipped"]
+    },
+    "path": {
+      "type": "string"
+    },
+    "bytes": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+    },
+    "reachable": {
+      "type": "boolean"
+    },
+    "checkedAtMs": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+    },
+    "error": {
+      "type": ["string", "null"]
+    }
+  },
+  "required": [
+    "writable",
+    "lastWriteError",
+    "queued",
+    "rejected",
+    "refusedOps",
+    "tornTails",
+    "unreadableLines",
+    "longReads",
+    "meta",
+    "cleanStart",
+    "quickCheck",
+    "path",
+    "bytes",
+    "reachable",
+    "checkedAtMs",
+    "error"
+  ],
+  "additionalProperties": false
+}

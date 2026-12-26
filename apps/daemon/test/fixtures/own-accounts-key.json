@@ -1,0 +1,29 @@
+{
+  "source": "apps/daemon/src/modules/price/cache-key.ts ownAccountsKey",
+  "cases": [
+    {
+      "names": [],
+      "key": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "names": [""],
+      "key": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "names": ["A#1"],
+      "key": "e2dc1230a53cfc743850a91d69f2aebb532bbde0aeb05d9096d3aa8a9222d772"
+    },
+    {
+      "names": ["B#2", "A#1"],
+      "key": "6a6eba9255950288f59d38653329a46285f0ebbda9d5c5999a9790cb0cff38e6"
+    },
+    {
+      "names": ["A#1", "B#2", "A#1", ""],
+      "key": "6a6eba9255950288f59d38653329a46285f0ebbda9d5c5999a9790cb0cff38e6"
+    },
+    {
+      "names": ["é#1", "Z#9", "a#3"],
+      "key": "1ae64820987c780b449c387419a5f0ea99f157033bdc3c2d877fa30507234372"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+Item Class: Helmets
+Rarity: Rare
+Soul Keep
+Jade Tiara
+--------
+Energy Shield: 131 (augmented)
+--------
+Requires: Level 50, 71 Int
+--------
+Item Level: 53
+--------
+{ Prefix Modifier "Radiating" (Tier: 4) }
++38(36-41) to maximum Energy Shield
+{ Prefix Modifier "Serene" (Tier: 5) }
+18(14-20)% increased Energy Shield
+{ Prefix Modifier "Reliable" (Tier: 8) }
++48(33-60) to Accuracy Rating
+{ Prefix Modifier "Serene" (Tier: 5) }
++13(9-16) to maximum Mana
+{ Suffix Modifier "of Havoc" (Tier: 4) }
+15(15-19)% increased Critical Hit Chance
+{ Suffix Modifier "of the Storm" (Tier: 6) }
++17(16-20)% to Lightning Resistance
+{ Suffix Modifier "of the Newt" (Tier: 8) }
+1.7(1-2) Life Regeneration per second

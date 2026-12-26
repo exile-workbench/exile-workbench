@@ -1,0 +1,24 @@
+Item Class: Rings
+Rarity: Rare
+Demon Whorl
+Amethyst Ring
+--------
+Requires: Level 60
+--------
+Item Level: 82
+--------
+{ Implicit Modifier }
++13(7-13)% to Chaos Resistance
+--------
+{ Prefix Modifier "Polished" (Tier: 7) }
+Adds 3(2-4) to 5(5-8) Physical Damage to Attacks
+{ Prefix Modifier "Entombing" (Tier: 1) }
+Adds 23(21-24) to 37(32-37) Cold damage to Attacks
+{ Prefix Modifier "Cobalt" (Tier: 11) }
++16(15-24) to maximum Mana
+{ Suffix Modifier "of the Mongoose" (Tier: 8) }
++7(5-8) to Dexterity
+{ Suffix Modifier "of the Ice" (Tier: 2) }
++37(36-40)% to Cold Resistance
+{ Suffix Modifier "of the Arid" (Tier: 1) }
+Leech 6.25(6-6.9)% of Physical Attack Damage as Mana

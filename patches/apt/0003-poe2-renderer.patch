@@ -1,0 +1,119 @@
+apt/0003-poe2-renderer: APT main serves EE2's renderer build (main/dist/poe2/) and reads the HostConfig our adapter builds, with PoE2's game config and Client.txt paths. Under PoE2 the copy action holds the configured advanced-copy key, and the clipboard check accepts an uncut gem's copy (S6 R12, AC32). Shortcuts tells main's screen price of every copy key's press, sends no key and copies nothing for the screen key's own, and leaves that key to the game while its switch is off (S39 R1-R4).
+
+diff --git a/main/src/main.ts b/main/src/main.ts
+index 1f16cc0..1f9aa5a 100644
+--- a/main/src/main.ts
++++ b/main/src/main.ts
+@@ -14,6 +14,7 @@ import { AppTray } from './AppTray'
+ import { OverlayVisibility } from './windowing/OverlayVisibility'
+ import { GameLogWatcher } from './host-files/GameLogWatcher'
+ import { HttpProxy } from './proxy'
++import { buildHostConfig } from '../../../../../apps/overlay/src/main/host-config'
+ import { OverlayController } from 'electron-overlay-window'
+ import { mountEw } from '../../../../../apps/overlay/src/main/mount'
+ 
+@@ -46,11 +47,17 @@ app.on('ready', async () => {
+       const overlay = new OverlayWindow(eventPipe, logger, poeWindow)
+       new OverlayVisibility(eventPipe, overlay, gameConfig)
+       const shortcuts = await Shortcuts.create(logger, overlay, poeWindow, gameConfig, eventPipe)
+-      eventPipe.onEventAnyClient('CLIENT->MAIN::update-host-config', (cfg) => {
++      shortcuts.ewScreen = ew.screenPrice({ window: poeWindow, input: uIOhook })
++      eventPipe.onEventAnyClient('CLIENT->MAIN::update-host-config', async (aptCfg) => {
++        // R28: while the old APT Plus overlay runs, or its check failed, Shortcuts gets no shortcut and no stash scroll.
++        const check = await ew.hotkeyCheck()
++        if (!check.ok) logger.write(`error [ew] old-overlay check failed, no hotkey registered: ${check.error}`)
++        const hostCfg = check.ok && check.value === 'hotkeys' ? aptCfg : { ...aptCfg, shortcuts: [], stashScroll: false }
++        const cfg = ew.hostConfig(hostCfg, { documents: app.getPath('documents') })
+         overlay.updateOpts(cfg.overlayKey, cfg.windowTitle)
+         shortcuts.updateActions(cfg.shortcuts, cfg.stashScroll, cfg.logKeys, cfg.restoreClipboard, cfg.language)
+-        gameLogWatcher.restart(cfg.clientLog ?? '')
+-        gameConfig.readConfig(cfg.gameConfig ?? '')
++        gameLogWatcher.restart(cfg.clientLog)
++        gameConfig.readConfig(cfg.gameConfig)
+         appUpdater.checkAtStartup()
+         tray.overlayKey = cfg.overlayKey
+       })
+diff --git a/main/src/server.ts b/main/src/server.ts
+index 7134312..6813a66 100644
+--- a/main/src/server.ts
++++ b/main/src/server.ts
+@@ -1,6 +1,7 @@
+ import { WebSocketServer, type WebSocket } from 'ws'
+ import { type AddressInfo } from 'net'
+ import { createServer } from 'http'
++import { staticRoot } from '../../../../../apps/overlay/src/main/host-config'
+ import { EventEmitter } from 'events'
+ import * as fs from 'fs'
+ import * as path from 'path'
+@@ -29,7 +30,7 @@ if (!process.env.VITE_DEV_SERVER_URL) {
+       case '.svg': res.setHeader('content-type', 'image/svg+xml'); break;
+     }
+ 
+-    fs.createReadStream(path.join(__dirname, filePath))
++    fs.createReadStream(path.join(staticRoot(__dirname), filePath))
+       .pipe(res)
+   })
+ }
+diff --git a/main/src/shortcuts/HostClipboard.ts b/main/src/shortcuts/HostClipboard.ts
+index 552754e..05a2092 100644
+--- a/main/src/shortcuts/HostClipboard.ts
++++ b/main/src/shortcuts/HostClipboard.ts
+@@ -103,7 +103,8 @@ export class HostClipboard {
+ }
+ 
+ function isPoeItem (text: string) {
+-  return LANGUAGE_DETECTOR.find(({ firstLine }) => text.startsWith(firstLine))
++  // EE2 HostClipboard: an uncut gem's copy starts with its rarity line.
++  return text.startsWith('Rarity: ') || LANGUAGE_DETECTOR.find(({ firstLine }) => text.startsWith(firstLine))
+ }
+ 
+ const LANGUAGE_DETECTOR = [{
+diff --git a/main/src/shortcuts/Shortcuts.ts b/main/src/shortcuts/Shortcuts.ts
+index 66bdaa6..90e3deb 100644
+--- a/main/src/shortcuts/Shortcuts.ts
++++ b/main/src/shortcuts/Shortcuts.ts
+@@ -11,6 +11,8 @@ import type { OverlayWindow } from '../windowing/OverlayWindow'
+ import type { GameWindow } from '../windowing/GameWindow'
+ import type { GameConfig } from '../host-files/GameConfig'
+ import type { ServerEvents } from '../server'
++import { copyModsKey, EW_PROFILE } from '../../../../../../apps/overlay/src/main/host-config'
++import type { ScreenPrice } from '../../../../../../apps/overlay/src/main/screen-price'
+ 
+ type UiohookKeyT = keyof typeof UiohookKey
+ const UiohookToName = Object.fromEntries(Object.entries(UiohookKey).map(([k, v]) => ([v, k])))
+@@ -21,6 +23,8 @@ export class Shortcuts {
+   private logKeys = false
+   private areaTracker: WidgetAreaTracker
+   private clipboard: HostClipboard
++  // EW: the screen price, told of every copy key's press (S39 R1-R4).
++  ewScreen?: ScreenPrice
+ 
+   static async create (
+     logger: Logger,
+@@ -129,11 +133,17 @@ export class Shortcuts {
+ 
+   private register () {
+     for (const entry of this.actions) {
++      if (this.ewScreen?.isOff(entry.action)) continue
+       const isOk = globalShortcut.register(shortcutToElectron(entry.shortcut), () => {
+         if (this.logKeys) {
+           this.logger.write(`debug [Shortcuts] Action type: ${entry.action.type}`)
+         }
+ 
++        // EW: the screen price key is one picture of the window: no key sent or let go, no clipboard (S39 R2).
++        if (entry.action.type === 'copy-item' && this.ewScreen?.press(entry.action)) {
++          return
++        }
++
+         if (entry.keepModKeys) {
+           const nonModKey = entry.shortcut.split(' + ').filter(key => !isModKey(key))[0]
+           uIOhook.keyToggle(UiohookKey[nonModKey as UiohookKeyT], 'up')
+@@ -215,7 +225,7 @@ export class Shortcuts {
+ 
+ function pressKeysToCopyItemText (pressedModKeys: string[] = [], showModsKey: string) {
+   // 3.29: Copying an item's text now always copies the advanced description format.
+-  showModsKey = 'Ctrl'
++  showModsKey = copyModsKey({ configured: showModsKey, profile: EW_PROFILE })
+ 
+   let keys = mergeTwoHotkeys('Ctrl + C', showModsKey).split(' + ')
+   keys = keys.filter(key => key !== 'C')

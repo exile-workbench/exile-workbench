@@ -1,0 +1,462 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "type": "number",
+          "const": 1
+        },
+        "divineChaos": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "exaltedPerDivine": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "exaltedChaos": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "byTradeId": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^[[\\p{Ll}&&\\p{Script=Latin}]0-9\\-]{1,64}$"
+          },
+          "additionalProperties": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          }
+        },
+        "lines": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "Currency",
+                  "Fragments",
+                  "Abyss",
+                  "UncutGems",
+                  "LineageSupportGems",
+                  "Essences",
+                  "SoulCores",
+                  "Idols",
+                  "Runes",
+                  "Ritual",
+                  "Expedition",
+                  "Delirium",
+                  "Breach",
+                  "Verisium",
+                  "Forgemarks"
+                ]
+              },
+              "divines": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "chaos": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "thin": {
+                "type": "boolean"
+              },
+              "spike": {
+                "type": "object",
+                "properties": {
+                  "raw": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "dearest": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  }
+                },
+                "required": ["raw", "dearest"],
+                "additionalProperties": false
+              }
+            },
+            "required": ["type", "divines", "chaos", "thin"],
+            "additionalProperties": false
+          }
+        },
+        "readTypes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "Currency",
+              "Fragments",
+              "Abyss",
+              "UncutGems",
+              "LineageSupportGems",
+              "Essences",
+              "SoulCores",
+              "Idols",
+              "Runes",
+              "Ritual",
+              "Expedition",
+              "Delirium",
+              "Breach",
+              "Verisium",
+              "Forgemarks"
+            ]
+          }
+        },
+        "currencySha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "v",
+        "divineChaos",
+        "exaltedPerDivine",
+        "exaltedChaos",
+        "byTradeId",
+        "lines",
+        "readTypes",
+        "currencySha256"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "type": "number",
+          "const": 2
+        },
+        "divineChaos": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "exaltedPerDivine": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "exaltedChaos": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "byTradeId": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^[[\\p{Ll}&&\\p{Script=Latin}]0-9\\-]{1,64}$"
+          },
+          "additionalProperties": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          }
+        },
+        "lines": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "Currency",
+                  "Fragments",
+                  "Abyss",
+                  "UncutGems",
+                  "LineageSupportGems",
+                  "Essences",
+                  "SoulCores",
+                  "Idols",
+                  "Runes",
+                  "Ritual",
+                  "Expedition",
+                  "Delirium",
+                  "Breach",
+                  "Verisium",
+                  "Forgemarks"
+                ]
+              },
+              "divines": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "chaos": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "thin": {
+                "type": "boolean"
+              },
+              "spike": {
+                "type": "object",
+                "properties": {
+                  "raw": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "dearest": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  }
+                },
+                "required": ["raw", "dearest"],
+                "additionalProperties": false
+              }
+            },
+            "required": ["type", "divines", "chaos", "thin"],
+            "additionalProperties": false
+          }
+        },
+        "readTypes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "Currency",
+              "Fragments",
+              "Abyss",
+              "UncutGems",
+              "LineageSupportGems",
+              "Essences",
+              "SoulCores",
+              "Idols",
+              "Runes",
+              "Ritual",
+              "Expedition",
+              "Delirium",
+              "Breach",
+              "Verisium",
+              "Forgemarks",
+              "UniqueWeapons",
+              "UniqueArmours",
+              "UniqueAccessories",
+              "UniqueFlasks",
+              "UniqueCharms",
+              "UniqueJewels",
+              "UniqueSanctumRelics",
+              "UniqueTablets"
+            ]
+          }
+        },
+        "currencySha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "uniques": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "UniqueWeapons",
+                    "UniqueArmours",
+                    "UniqueAccessories",
+                    "UniqueFlasks",
+                    "UniqueCharms",
+                    "UniqueJewels",
+                    "UniqueSanctumRelics",
+                    "UniqueTablets"
+                  ]
+                },
+                "variant": {
+                  "type": ["string", "null"]
+                },
+                "divines": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "chaos": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "listingCount": {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "thin": {
+                  "type": "boolean"
+                }
+              },
+              "required": ["type", "variant", "divines", "chaos", "listingCount", "thin"],
+              "additionalProperties": false
+            }
+          }
+        },
+        "core": {
+          "type": "object",
+          "properties": {
+            "chaos": {
+              "type": "object",
+              "properties": {
+                "raw": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "bound": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                }
+              },
+              "required": ["raw", "bound"],
+              "additionalProperties": false
+            },
+            "exalted": {
+              "type": "object",
+              "properties": {
+                "raw": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "bound": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                }
+              },
+              "required": ["raw", "bound"],
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        },
+        "rebased": {
+          "type": "object",
+          "properties": {
+            "exaltedPerDivine": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "types": {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "Currency",
+                  "Fragments",
+                  "Abyss",
+                  "UncutGems",
+                  "LineageSupportGems",
+                  "Essences",
+                  "SoulCores",
+                  "Idols",
+                  "Runes",
+                  "Ritual",
+                  "Expedition",
+                  "Delirium",
+                  "Breach",
+                  "Verisium",
+                  "Forgemarks",
+                  "UniqueWeapons",
+                  "UniqueArmours",
+                  "UniqueAccessories",
+                  "UniqueFlasks",
+                  "UniqueCharms",
+                  "UniqueJewels",
+                  "UniqueSanctumRelics",
+                  "UniqueTablets"
+                ]
+              }
+            }
+          },
+          "required": ["exaltedPerDivine", "types"],
+          "additionalProperties": false
+        },
+        "rebaseRefused": {
+          "type": "object",
+          "properties": {
+            "exaltedPerDivine": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "types": {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "Currency",
+                  "Fragments",
+                  "Abyss",
+                  "UncutGems",
+                  "LineageSupportGems",
+                  "Essences",
+                  "SoulCores",
+                  "Idols",
+                  "Runes",
+                  "Ritual",
+                  "Expedition",
+                  "Delirium",
+                  "Breach",
+                  "Verisium",
+                  "Forgemarks",
+                  "UniqueWeapons",
+                  "UniqueArmours",
+                  "UniqueAccessories",
+                  "UniqueFlasks",
+                  "UniqueCharms",
+                  "UniqueJewels",
+                  "UniqueSanctumRelics",
+                  "UniqueTablets"
+                ]
+              }
+            }
+          },
+          "required": ["exaltedPerDivine", "types"],
+          "additionalProperties": false
+        },
+        "unconfirmed": {
+          "type": "object",
+          "properties": {
+            "earlierPasses": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2
+            }
+          },
+          "required": ["earlierPasses"],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "v",
+        "divineChaos",
+        "exaltedPerDivine",
+        "exaltedChaos",
+        "byTradeId",
+        "lines",
+        "readTypes",
+        "currencySha256",
+        "uniques"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

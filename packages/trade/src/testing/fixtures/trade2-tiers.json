@@ -1,0 +1,59 @@
+{
+  "note": "Recorded trade2 rate-limit tiers (S2 spec Evidence, Recorded headers). Header sets with every state 0; no live probe.",
+  "tiers": [
+    {
+      "name": "search",
+      "policy": "trade-search-request-limit",
+      "source": "old-pricer the trade2 notes",
+      "recorded": "10.10.2026",
+      "headers": {
+        "X-Rate-Limit-Policy": "trade-search-request-limit",
+        "X-Rate-Limit-Rules": "Account,Ip",
+        "X-Rate-Limit-Account": "3:5:60",
+        "X-Rate-Limit-Account-State": "0:5:0",
+        "X-Rate-Limit-Ip": "8:10:60,15:60:120,60:300:1800,600:10800:3600",
+        "X-Rate-Limit-Ip-State": "0:10:0,0:60:0,0:300:0,0:10800:0"
+      }
+    },
+    {
+      "name": "fetch",
+      "policy": "trade-fetch-request-limit",
+      "source": "old-pricer the trade2 notes",
+      "recorded": "10.10.2026",
+      "headers": {
+        "X-Rate-Limit-Policy": "trade-fetch-request-limit",
+        "X-Rate-Limit-Rules": "Account,Ip",
+        "X-Rate-Limit-Account": "6:4:10",
+        "X-Rate-Limit-Account-State": "0:4:0",
+        "X-Rate-Limit-Ip": "12:4:60,16:12:60,100:300:300,1000:10800:1800",
+        "X-Rate-Limit-Ip-State": "0:4:0,0:12:0,0:300:0,0:10800:0"
+      }
+    },
+    {
+      "name": "exchange",
+      "policy": "trade-exchange-request-limit",
+      "source": "old-pricer the trade2 notes",
+      "recorded": "16.10.2026",
+      "headers": {
+        "X-Rate-Limit-Policy": "trade-exchange-request-limit",
+        "X-Rate-Limit-Rules": "Account,Ip",
+        "X-Rate-Limit-Account": "3:5:60",
+        "X-Rate-Limit-Account-State": "0:5:0",
+        "X-Rate-Limit-Ip": "7:15:60,15:90:120,45:300:1800",
+        "X-Rate-Limit-Ip-State": "0:15:0,0:90:0,0:300:0"
+      }
+    },
+    {
+      "name": "history",
+      "policy": "trade-history-request-limit",
+      "source": "old-pricer the trade2 notes, rate-limits.md:30-35",
+      "recorded": "01.09.2026, 17.10.2026",
+      "headers": {
+        "X-Rate-Limit-Policy": "trade-history-request-limit",
+        "X-Rate-Limit-Rules": "Account",
+        "X-Rate-Limit-Account": "5:60:60,10:600:120,15:10800:3600",
+        "X-Rate-Limit-Account-State": "0:60:0,0:600:0,0:10800:0"
+      }
+    }
+  ]
+}

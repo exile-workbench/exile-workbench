@@ -1,0 +1,15 @@
+Item Class: Jewels
+Rarity: Rare
+Ghoul Bliss
+Emerald
+--------
+Item Level: 69
+--------
+{ Prefix Modifier "Soaring" (Tier: 1) }
+6(4-8)% increased Projectile Speed
+{ Suffix Modifier "of the Woodland" (Tier: 1) }
+6(5-15)% increased Charm Effect Duration
+{ Suffix Modifier "of Nocking" (Tier: 1) }
+4(2-4)% increased Attack Speed with Bows
+{ Prefix Modifier "Verdant" (Tier: 1) }
+15(10-20)% increased Damage while you have an active Charm

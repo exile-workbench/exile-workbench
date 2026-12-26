@@ -1,0 +1,11 @@
+Item Class: Waystones
+Rarity: Rare
+Waystone (Tier 14)
+--------
+Revives Available: 6
+--------
+Item Level: 80
+--------
+Unidentified
+--------
+Can be used in a Map Device, allowing you to enter a Map. Waystones can only be used once.

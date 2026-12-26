@@ -1,0 +1,414 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "modules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string",
+            "enum": ["ready", "failed", "off"]
+          },
+          "error": {
+            "type": ["string", "null"]
+          },
+          "identities": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": ["name", "state", "error", "identities"],
+        "additionalProperties": false
+      }
+    },
+    "identities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "exit": {
+            "type": "string",
+            "enum": ["direct", "proxied"]
+          },
+          "module": {
+            "type": ["string", "null"]
+          },
+          "verdict": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": ["allow", "refuse", "unreadable"]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "bank": {
+            "type": "object",
+            "properties": {
+              "identity": {
+                "type": "string"
+              },
+              "families": {
+                "type": "object",
+                "propertyNames": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "enum": [
+                        "search",
+                        "fetch",
+                        "exchange",
+                        "history",
+                        "trade-data",
+                        "ninja",
+                        "cdn",
+                        "stash-items",
+                        "character",
+                        "ninja-builds",
+                        "character-poe2"
+                      ]
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^plugin\\.[\\s\\S]{0,}\\.[\\s\\S]{0,}$"
+                    }
+                  ]
+                },
+                "additionalProperties": {
+                  "type": "object",
+                  "properties": {
+                    "windows": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "max": {
+                            "type": "integer",
+                            "minimum": -9007199254740991,
+                            "maximum": 9007199254740991
+                          },
+                          "periodSec": {
+                            "type": "integer",
+                            "minimum": -9007199254740991,
+                            "maximum": 9007199254740991
+                          },
+                          "used": {
+                            "type": "integer",
+                            "minimum": -9007199254740991,
+                            "maximum": 9007199254740991
+                          },
+                          "rule": {
+                            "type": "string"
+                          },
+                          "backgroundMax": {
+                            "type": "integer",
+                            "minimum": -9007199254740991,
+                            "maximum": 9007199254740991
+                          }
+                        },
+                        "required": ["max", "periodSec", "used", "rule", "backgroundMax"],
+                        "additionalProperties": false
+                      }
+                    },
+                    "queued": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
+                    "gatedMs": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
+                    "spend": {
+                      "type": "object",
+                      "propertyNames": {
+                        "type": "string"
+                      },
+                      "additionalProperties": {
+                        "type": "integer",
+                        "minimum": -9007199254740991,
+                        "maximum": 9007199254740991
+                      }
+                    },
+                    "tooManyRequests": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
+                    "foreignSpend": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
+                    "nextSlotMs": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    }
+                  },
+                  "required": [
+                    "windows",
+                    "queued",
+                    "gatedMs",
+                    "spend",
+                    "tooManyRequests",
+                    "foreignSpend",
+                    "nextSlotMs"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "backgroundSearches": {
+                "type": "object",
+                "properties": {
+                  "max": {
+                    "type": "number",
+                    "const": 8
+                  },
+                  "periodSec": {
+                    "type": "number",
+                    "const": 3600
+                  },
+                  "used": {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991
+                  },
+                  "reserved": {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991
+                  },
+                  "resetMs": {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991
+                  }
+                },
+                "required": ["max", "periodSec", "used", "reserved", "resetMs"],
+                "additionalProperties": false
+              },
+              "incidents": {
+                "maxItems": 50,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "tsMs": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
+                    "kind": {
+                      "type": "string",
+                      "enum": ["429", "restricted"]
+                    },
+                    "family": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "enum": [
+                            "search",
+                            "fetch",
+                            "exchange",
+                            "history",
+                            "trade-data",
+                            "ninja",
+                            "cdn",
+                            "stash-items",
+                            "character",
+                            "ninja-builds",
+                            "character-poe2"
+                          ]
+                        },
+                        {
+                          "type": "string",
+                          "pattern": "^plugin\\.[\\s\\S]{0,}\\.[\\s\\S]{0,}$"
+                        }
+                      ]
+                    },
+                    "origin": {
+                      "type": "string"
+                    },
+                    "gateSec": {
+                      "type": "number"
+                    },
+                    "strikes": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
+                    "traceId": {
+                      "type": "string"
+                    }
+                  },
+                  "required": ["tsMs", "kind", "family", "origin", "gateSec", "strikes", "traceId"],
+                  "additionalProperties": false
+                }
+              },
+              "persisted": {
+                "type": "object",
+                "properties": {
+                  "lastStoredMs": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": -9007199254740991,
+                        "maximum": 9007199254740991
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "consecutiveFailures": {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991
+                  }
+                },
+                "required": ["lastStoredMs", "consecutiveFailures"],
+                "additionalProperties": false
+              },
+              "guard": {
+                "type": "object",
+                "properties": {
+                  "verdict": {
+                    "type": "string",
+                    "enum": ["allow", "refuse", "unreadable", "not-running"]
+                  },
+                  "atMs": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": -9007199254740991,
+                        "maximum": 9007199254740991
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": ["verdict", "atMs"],
+                "additionalProperties": false
+              },
+              "stops": {
+                "type": "object",
+                "properties": {
+                  "refused": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "family": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "enum": [
+                                "search",
+                                "fetch",
+                                "exchange",
+                                "history",
+                                "trade-data",
+                                "ninja",
+                                "cdn",
+                                "stash-items",
+                                "character",
+                                "ninja-builds",
+                                "character-poe2"
+                              ]
+                            },
+                            {
+                              "type": "string",
+                              "pattern": "^plugin\\.[\\s\\S]{0,}\\.[\\s\\S]{0,}$"
+                            }
+                          ]
+                        },
+                        "origin": {
+                          "type": "string"
+                        }
+                      },
+                      "required": ["family", "origin"],
+                      "additionalProperties": false
+                    }
+                  },
+                  "paused": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "family": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "enum": [
+                                "search",
+                                "fetch",
+                                "exchange",
+                                "history",
+                                "trade-data",
+                                "ninja",
+                                "cdn",
+                                "stash-items",
+                                "character",
+                                "ninja-builds",
+                                "character-poe2"
+                              ]
+                            },
+                            {
+                              "type": "string",
+                              "pattern": "^plugin\\.[\\s\\S]{0,}\\.[\\s\\S]{0,}$"
+                            }
+                          ]
+                        },
+                        "priority": {
+                          "type": "string",
+                          "enum": ["click", "agent", "background"]
+                        },
+                        "leftMs": {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991
+                        }
+                      },
+                      "required": ["family", "priority", "leftMs"],
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "required": ["refused", "paused"],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "identity",
+              "families",
+              "backgroundSearches",
+              "incidents",
+              "persisted",
+              "guard"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": ["id", "exit", "module", "verdict", "bank"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["modules", "identities"],
+  "additionalProperties": false
+}

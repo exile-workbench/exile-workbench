@@ -1,0 +1,8 @@
+{
+  "name": "a",
+  "dependencies": {
+    "shared-lib": "catalog:",
+    "b": "workspace:*",
+    "alias": "npm:@x/y@6.0.2"
+  }
+}

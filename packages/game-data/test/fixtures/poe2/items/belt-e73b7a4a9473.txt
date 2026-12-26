@@ -1,0 +1,22 @@
+Item Class: Belts
+Rarity: Rare
+Behemoth Snare
+Double Belt
+--------
+Requires: Level 65
+--------
+Item Level: 84
+--------
+{ Implicit Modifier }
+Has 3(1-3) Charm Slots
+{ Implicit Modifier }
+22(20-30)% increased Charm Charges gained
+--------
+{ Suffix Modifier "of the Gods" (Tier: 1) }
++34(34-36) to Strength
+{ Suffix Modifier "of the Volcano" (Tier: 3) }
++33(31-35)% to Fire Resistance
+{ Suffix Modifier "of Haast" (Tier: 1) }
++43(41-45)% to Cold Resistance
+{ Prefix Modifier "Spiked" (Tier: 3) }
+56(40-60) to 83(61-92) Physical Thorns damage

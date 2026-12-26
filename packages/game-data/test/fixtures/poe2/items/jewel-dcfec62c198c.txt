@@ -1,0 +1,13 @@
+Item Class: Jewels
+Rarity: Rare
+Empyrean Pause
+Emerald
+--------
+Item Level: 68
+--------
+{ Suffix Modifier "of Nocking" (Tier: 1) }
+3(2-4)% increased Attack Speed with Bows
+{ Prefix Modifier "Slaying" (Tier: 1) }
+13(10-20)% increased Damage with Hits against Rare and Unique Enemies
+{ Suffix Modifier "of Enduring" (Tier: 1) }
+16(10-20)% increased Elemental Ailment Threshold

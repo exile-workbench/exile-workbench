@@ -1,0 +1,20 @@
+Item Class: Gloves
+Rarity: Rare
+Sorrow Clutches
+Elegant Wraps
+--------
+Evasion Rating: 85
+Energy Shield: 26
+--------
+Requires: Level 70, 48 Dex, 48 Int
+--------
+Item Level: 73
+--------
+{ Prefix Modifier "Frosted" (Tier: 9) }
+Adds 1 to 3(2-3) Cold damage to Attacks
+{ Prefix Modifier "Buzzing" (Tier: 8) }
+Adds 1 to 13(10-15) Lightning damage to Attacks
+{ Suffix Modifier "of the Seal" (Tier: 8) }
++9(6-10)% to Cold Resistance
+{ Suffix Modifier "of the Lightning" (Tier: 2) }
++38(36-40)% to Lightning Resistance

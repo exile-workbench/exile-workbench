@@ -1,0 +1,20 @@
+Item Class: Rings
+Rarity: Rare
+Blight Band
+Emerald Ring
+--------
+Requires: Level 56
+--------
+Item Level: 80
+--------
+{ Implicit Modifier }
++142(120-160) to Accuracy Rating
+--------
+{ Prefix Modifier "Burnished" (Tier: 8) }
+Adds 3(2-3) to 6(4-6) Physical Damage to Attacks
+{ Prefix Modifier "Rotund" (Tier: 2) }
++97(85-99) to maximum Life
+{ Prefix Modifier "Blue" (Tier: 2) }
++150(150-164) to maximum Mana
+{ Suffix Modifier "of Success" (Tier: 6) }
+Gain 6(4-6) Life per enemy killed

@@ -1,0 +1,20 @@
+Item Class: Body Armours
+Rarity: Rare
+Doom Ward
+Ancestral Mail
+--------
+Armour: 214
+Evasion Rating: 194
+--------
+Requires: Level 50, 30 Str, 30 Dex
+--------
+Item Level: 75
+--------
+{ Prefix Modifier "Stalwart" (Tier: 10) }
++58(40-59) to maximum Life
+{ Suffix Modifier "of the Skilled" (Tier: 2) }
+30% reduced Attribute Requirements
+{ Suffix Modifier "of the Fox" (Tier: 6) }
++13(13-16) to Dexterity
+{ Suffix Modifier "of Reinforced Skin" (Tier: 9) }
++21(12-29) to Stun Threshold

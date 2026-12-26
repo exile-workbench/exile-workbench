@@ -1,0 +1,27 @@
+Item Class: Skill Gems
+Rarity: Gem
+Frost Bomb
+--------
+Spell, AoE, Cold, Duration, Orb, Remnant
+Level: 2
+Cost: 11 Mana
+Cooldown Time: 6.00s
+Cast Time: 0.80s
+Critical Hit Chance: 13.00%
+--------
+Requires: Level 3, 9 Int
+--------
+Sockets: G G G
+--------
+Create a pulsing Orb of frost. Each pulse inflicts Elemental Exposure on nearby enemies. When the Orb's duration ends, it Detonates, dealing Cold damage to surrounding enemies and leaving behind a Cold Infusion.
+--------
+Deals 10 to 15 Cold Damage
+Detonation Time is 4 seconds
+Chills Enemies as though dealing 300% more damage
+Initially applies 20% Elemental Exposure and 2% Exposure per pulse, up to a maximum of 50%
+Pulse and explosion radius are 2.4 metres
+Limit 1 Frost Bomb
+Exposure duration is 8 seconds
+Cannot apply Exposure to enemies of level higher than 23
+--------
+Skills can be managed in the Skills Panel.

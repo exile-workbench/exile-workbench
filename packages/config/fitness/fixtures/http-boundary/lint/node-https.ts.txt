@@ -1,0 +1,4 @@
+// Fixture: node:https.
+import { request } from 'node:https';
+
+export const send = request;

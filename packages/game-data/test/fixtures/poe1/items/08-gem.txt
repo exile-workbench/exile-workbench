@@ -1,0 +1,20 @@
+Item Class: Skill Gems
+Rarity: Gem
+Cleave
+--------
+Attack, AoE, Melee, Strike
+Level: 20 (Max)
+Cost: 6 Mana
+Attack Speed: 80% of base
+Quality: +20% (augmented)
+--------
+Requirements:
+Level: 70
+Str: 155
+Dex: 107
+--------
+The character swings their weapon (or both weapons if dual wielding) in an arc towards a target.
+--------
+Experience: 1/1
+--------
+Place into an item socket of the right colour to gain this skill. Right click to remove from a socket.

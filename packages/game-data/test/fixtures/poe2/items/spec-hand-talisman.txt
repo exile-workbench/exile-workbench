@@ -1,0 +1,17 @@
+Item Class: Talismans
+Rarity: Rare
+Beast Fang
+Voltfang Talisman
+--------
+Physical Damage: 60-110
+Critical Hit Chance: 5.00%
+Attacks per Second: 1.30
+--------
+Requires: Level 70, 90 Str, 90 Int
+--------
+Item Level: 80
+--------
+{ Prefix Modifier "Cruel" (Tier: 3) — Damage, Physical, Attack }
+140(135-154)% increased Physical Damage
+{ Suffix Modifier "of the Sage" (Tier: 3) — Attribute }
++27(25-27) to Intelligence

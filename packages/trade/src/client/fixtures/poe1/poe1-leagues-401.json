@@ -1,0 +1,17 @@
+{
+  "copies": "synthetic",
+  "twin": "packages/trade/src/client/fixtures/synthetic/synthetic-401.json",
+  "method": "GET",
+  "path": "/api/leagues?type=main&realm=pc",
+  "status": 401,
+  "headers": {
+    "content-type": "application/json",
+    "x-rate-limit-account": "3:5:60",
+    "x-rate-limit-account-state": "2:5:0",
+    "x-rate-limit-ip": "8:10:60,15:60:120,60:300:1800,600:10800:3600",
+    "x-rate-limit-ip-state": "3:10:0,5:60:0,5:300:0,52:10800:0",
+    "x-rate-limit-policy": "trade-search-request-limit",
+    "x-rate-limit-rules": "Account,Ip"
+  },
+  "body": "{\"error\":{\"code\":8,\"message\":\"Unauthorized\"}}"
+}

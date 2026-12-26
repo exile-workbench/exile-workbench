@@ -1,0 +1,413 @@
+{
+  "oracle": "poe2/renderer/src: parseClipboard -> createPresets (the active preset) -> createTradeRequest over the suggester rung 0 (cloneStats + unimpose); pseudo rules on (#513); the live trade-data lookups stubbed to no-ops",
+  "item": "spec-magic-item.txt",
+  "opts": {
+    "league": "Standard",
+    "currency": null,
+    "listingType": "securable",
+    "collapseListings": "api",
+    "activateStockFilter": false,
+    "searchStatRange": 10,
+    "useEn": true,
+    "defaultAllSelected": false
+  },
+  "active": "filters.preset_pseudo",
+  "parsed": {
+    "rarity": "Magic",
+    "category": "Two Hand Mace",
+    "name": "Temple Maul",
+    "refName": "Temple Maul",
+    "itemLevel": 32,
+    "quality": null,
+    "isUnidentified": false,
+    "isCorrupted": false,
+    "isMirrored": false,
+    "isFractured": false,
+    "isSanctified": false,
+    "requires": {
+      "level": 28,
+      "str": 57,
+      "dex": 0,
+      "int": 0
+    },
+    "note": null,
+    "unknownModifiers": [],
+    "newMods": [
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Crackling",
+          "tier": 7,
+          "tags": [
+            "Damage",
+            "Elemental",
+            "Lightning",
+            "Attack"
+          ]
+        },
+        "stats": [
+          {
+            "ref": "Adds # to # Lightning Damage",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_3336890334"
+                ],
+                "fractured": [
+                  "fractured.stat_3336890334"
+                ],
+                "enchant": [
+                  "enchant.stat_3336890334"
+                ],
+                "rune": [
+                  "rune.stat_3336890334"
+                ],
+                "desecrated": [
+                  "desecrated.stat_3336890334"
+                ],
+                "crafted": [
+                  "crafted.stat_3336890334"
+                ]
+              }
+            },
+            "translation": {
+              "string": "Adds # to # Lightning Damage"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 25.5,
+              "min": 23.5,
+              "max": 35
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Brute",
+          "tier": 8,
+          "tags": [
+            "Attribute"
+          ]
+        },
+        "stats": [
+          {
+            "ref": "# to Strength",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_4080418644"
+                ],
+                "implicit": [
+                  "implicit.stat_4080418644"
+                ],
+                "fractured": [
+                  "fractured.stat_4080418644"
+                ],
+                "enchant": [
+                  "enchant.stat_4080418644"
+                ],
+                "rune": [
+                  "rune.stat_4080418644"
+                ],
+                "desecrated": [
+                  "desecrated.stat_4080418644"
+                ],
+                "crafted": [
+                  "crafted.stat_4080418644"
+                ]
+              }
+            },
+            "translation": {
+              "string": "# to Strength"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 8,
+              "min": 5,
+              "max": 8
+            }
+          }
+        ]
+      }
+    ],
+    "statsByType": [
+      {
+        "ref": "Adds # to # Lightning Damage",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 25.5,
+            "min": 23.5,
+            "max": 35
+          }
+        ]
+      },
+      {
+        "ref": "# to Strength",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 8,
+            "min": 5,
+            "max": 8
+          }
+        ]
+      }
+    ]
+  },
+  "filters": {
+    "searchExact": {
+      "baseType": "Temple Maul",
+      "baseTypeTrade": "Temple Maul"
+    },
+    "trade": {
+      "offline": false,
+      "onlineInLeague": false,
+      "listingType": "securable",
+      "listed": null,
+      "league": "Standard",
+      "collapseListings": "api"
+    },
+    "searchRelaxed": {
+      "category": "Two Hand Mace",
+      "disabled": false
+    },
+    "augmentSockets": {
+      "value": 2,
+      "disabled": true
+    },
+    "itemEditorSelection": {
+      "disabled": true,
+      "editing": false,
+      "value": "None"
+    },
+    "corrupted": {
+      "value": false,
+      "twice": false,
+      "exact": false
+    },
+    "rarity": {
+      "value": "nonunique",
+      "disabled": false
+    },
+    "itemLevel": {
+      "value": 32,
+      "disabled": true
+    },
+    "tempAugmentStorage": []
+  },
+  "stats": [
+    {
+      "tradeId": [
+        "item.total_dps"
+      ],
+      "statRef": "Total DPS: #",
+      "text": "Total DPS: #",
+      "tag": "property",
+      "disabled": false,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Crackling",
+          "tier": 7,
+          "tags": [
+            "Damage",
+            "Elemental",
+            "Lightning",
+            "Attack"
+          ]
+        }
+      ],
+      "roll": {
+        "value": 107,
+        "min": 105,
+        "default": {
+          "min": 105,
+          "max": 119
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.17391304347826028
+      }
+    },
+    {
+      "tradeId": [
+        "item.elemental_dps"
+      ],
+      "statRef": "Elemental DPS: #",
+      "text": "Elemental DPS: #",
+      "tag": "property",
+      "disabled": false,
+      "hidden": null,
+      "option": {
+        "value": 0
+      },
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Crackling",
+          "tier": 7,
+          "tags": [
+            "Damage",
+            "Elemental",
+            "Lightning",
+            "Attack"
+          ]
+        }
+      ],
+      "roll": {
+        "value": 30,
+        "min": 28,
+        "default": {
+          "min": 28,
+          "max": 34
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.17391304347826075
+      }
+    },
+    {
+      "tradeId": [
+        "item.physical_dps"
+      ],
+      "statRef": "Physical DPS: #",
+      "text": "Physical DPS: #",
+      "tag": "property",
+      "disabled": false,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [],
+      "roll": {
+        "value": 77,
+        "min": 75,
+        "default": {
+          "min": 75,
+          "max": 78
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 1
+      }
+    },
+    {
+      "tradeId": [
+        "item.aps"
+      ],
+      "statRef": "Attacks per Second: #",
+      "text": "Attacks per Second: #",
+      "tag": "property",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [],
+      "roll": {
+        "value": 1.2,
+        "min": 1.2,
+        "default": {
+          "min": 1.2,
+          "max": 1.21
+        },
+        "dp": true,
+        "isNegated": false,
+        "goodness": 1
+      }
+    },
+    {
+      "tradeId": [
+        "item.crit"
+      ],
+      "statRef": "Critical Hit Chance: #%",
+      "text": "Critical Hit Chance: #%",
+      "tag": "property",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [],
+      "roll": {
+        "value": 5,
+        "min": 5,
+        "default": {
+          "min": 5,
+          "max": 5
+        },
+        "dp": 2,
+        "isNegated": false,
+        "goodness": 1
+      }
+    },
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_strength"
+      ],
+      "statRef": "+# total to Strength",
+      "text": "+# total to Strength ",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Brute",
+          "tier": 8,
+          "tags": [
+            "Attribute"
+          ]
+        }
+      ],
+      "roll": {
+        "value": 8,
+        "min": 7,
+        "default": {
+          "min": 7,
+          "max": 8
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 1
+      }
+    },
+    {
+      "tradeId": [
+        "item.rarity_magic"
+      ],
+      "statRef": "Rarity: Magic",
+      "text": "Rarity: Magic",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": "filters.hide_low_ilvl",
+      "option": null,
+      "oils": null,
+      "sources": [],
+      "roll": null
+    }
+  ],
+  "rung0": {
+    "stats": [
+      "item.total_dps",
+      "item.elemental_dps",
+      "item.physical_dps",
+      "pseudo.pseudo_total_strength"
+    ],
+    "body": "{\"query\":{\"status\":{\"option\":\"securable\"},\"stats\":[{\"type\":\"and\",\"filters\":[{\"id\":\"pseudo.pseudo_total_strength\",\"value\":{\"min\":7},\"disabled\":false}]}],\"filters\":{\"trade_filters\":{\"filters\":{\"collapse\":{\"option\":\"true\"}}},\"type_filters\":{\"filters\":{\"category\":{\"option\":\"weapon.twomace\"},\"rarity\":{\"option\":\"nonunique\"}}},\"misc_filters\":{\"filters\":{\"identified\":{\"option\":\"true\"},\"corrupted\":{\"option\":\"false\"},\"mirrored\":{\"option\":\"false\"},\"sanctified\":{\"option\":\"false\"}}},\"equipment_filters\":{\"filters\":{\"dps\":{\"min\":105},\"edps\":{\"min\":28},\"pdps\":{\"min\":75}}}}},\"sort\":{\"price\":\"asc\"}}",
+    "bodyError": null
+  }
+}

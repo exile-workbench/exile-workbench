@@ -1,0 +1,21 @@
+Item Class: Body Armours
+Rarity: Rare
+Foe Ward
+Flowing Raiment
+--------
+Energy Shield: 235 (augmented)
+--------
+Requires: Level 70, 121 Int
+--------
+Item Level: 77
+--------
+{ Implicit Modifier }
+45(40-50)% increased Mana Regeneration Rate
+--------
+{ Prefix Modifier "Deacon's" (Tier: 6) }
++15(4-7) to maximum Energy Shield
+40(6-13)% increased Energy Shield
+{ Prefix Modifier "Exarch's" (Tier: 2) }
++36(33-41) to maximum Life
+{ Suffix Modifier "of the Ice" (Tier: 2) }
++37(36-40)% to Cold Resistance

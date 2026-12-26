@@ -1,0 +1,22 @@
+Item Class: Body Armours
+Rarity: Rare
+Grim Keep
+Utzaal Cuirass
+--------
+Armour: 967 (augmented)
+--------
+Requires: Level 75, 121 Str
+--------
+Item Level: 82
+--------
+{ Implicit Modifier }
+38(30-40)% increased Stun Threshold
+--------
+{ Prefix Modifier "Impregnable" (Tier: 2) }
+95(92-100)% increased Armour
+{ Prefix Modifier "Virile" (Tier: 6) }
++105(100-119) to maximum Life
+{ Suffix Modifier "of the Volcano" (Tier: 3) }
++31(31-35)% to Fire Resistance
+{ Suffix Modifier "of the Maelstrom" (Tier: 3) }
++34(31-35)% to Lightning Resistance

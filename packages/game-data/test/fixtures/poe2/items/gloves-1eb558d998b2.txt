@@ -1,0 +1,22 @@
+Item Class: Gloves
+Rarity: Rare
+Rage Vise
+Ornate Cuffs
+--------
+Armour: 82
+Energy Shield: 23
+--------
+Requires: Level 59, 41 Str, 41 Int
+--------
+Item Level: 75
+--------
+{ Prefix Modifier "Frigid" (Tier: 6) }
+Adds 8(7-8) to 14(12-14) Cold damage to Attacks
+{ Prefix Modifier "Hunter's" (Tier: 3) }
++246(237-346) to Accuracy Rating
+{ Suffix Modifier "of the Gorilla" (Tier: 4) }
++21(21-24) to Strength
+{ Suffix Modifier "of the Mongoose" (Tier: 9) }
++6(5-8) to Dexterity
+{ Suffix Modifier "of the Salamander" (Tier: 7) }
++12(11-15)% to Fire Resistance

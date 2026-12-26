@@ -1,0 +1,146 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "ok": {
+      "type": "boolean",
+      "const": true
+    },
+    "league": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "queryId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096
+    },
+    "total": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "offset": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "idsAvailable": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "cached": {
+      "type": "boolean"
+    },
+    "ageMinutes": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "spend": {
+      "type": "object",
+      "properties": {
+        "searches": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 14
+        },
+        "fetches": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": ["searches", "fetches"],
+      "additionalProperties": false
+    },
+    "partial": {
+      "type": "boolean"
+    },
+    "fetchError": {
+      "type": "string"
+    },
+    "match": {
+      "type": "string",
+      "enum": ["exact", "near"]
+    },
+    "replayOf": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "listings": {
+      "maxItems": 10,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9]{1,128}$"
+          },
+          "price": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "amount": {
+                    "type": "number"
+                  },
+                  "currency": {
+                    "type": "string",
+                    "pattern": "^[[\\p{Ll}&&\\p{Script=Latin}]0-9\\-]{1,64}$"
+                  }
+                },
+                "required": ["amount", "currency"],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "divine": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "age": {
+            "type": ["string", "null"]
+          },
+          "seller": {
+            "type": ["string", "null"]
+          },
+          "online": {
+            "type": ["boolean", "null"]
+          },
+          "item": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {}
+          }
+        },
+        "required": ["id", "price", "divine", "age", "seller", "online", "item"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

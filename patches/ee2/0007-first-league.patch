@@ -1,0 +1,16 @@
+ee2/0007-first-league: a fresh profile selects the first league GGG lists (TMP_CHALLENGE 0), the
+newest challenge league; a league already chosen and still listed is kept (S6 R9).
+
+diff --git a/renderer/src/web/background/Leagues.ts b/renderer/src/web/background/Leagues.ts
+index b746afa..6b71e51 100644
+--- a/renderer/src/web/background/Leagues.ts
++++ b/renderer/src/web/background/Leagues.ts
+@@ -64,7 +64,7 @@ export const useLeagues = createGlobalState(() => {
+       );
+       if (!leagueIsAlive && !isPrivateLeague(selectedId.value ?? "")) {
+         if (tradeLeagues.value.length > 2) {
+-          const TMP_CHALLENGE = 2;
++          const TMP_CHALLENGE = 0; // EW: GGG lists the newest challenge league first (R9)
+           selectedId.value = tradeLeagues.value[TMP_CHALLENGE].id;
+         } else {
+           const STANDARD = 0;

@@ -1,0 +1,24 @@
+Item Class: Boots
+Rarity: Rare
+Anarchy Stride
+Sekhema Sandals
+--------
+Quality: +22% (augmented)
+Energy Shield: 143 (augmented)
+--------
+Requires: Level 80, 108 Int
+--------
+Item Level: 82
+--------
+{ Prefix Modifier "Hellion's" (Tier: 1) }
+35% increased Movement Speed
+{ Prefix Modifier "Seraphim's" (Tier: 1) }
+41(39-42)% increased Energy Shield
+{ Prefix Modifier "Aqua" (Tier: 4) }
++72(65-79) to maximum Mana
+{ Suffix Modifier "of Archaeology" (Tier: 1) }
+15(15-18)% increased Rarity of Items found
+{ Suffix Modifier "of the Polar Bear" (Tier: 3) }
++31(31-35)% to Cold Resistance
+{ Prefix Modifier "Seraphim's" (Tier: 1) }
++237(95-136) to Stun Threshold

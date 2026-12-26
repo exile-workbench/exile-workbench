@@ -1,0 +1,15 @@
+/* The panel's one sheet (S20 R1, R3): Tailwind 4 over the kit's theme, no preflight and no layer, scanned only from
+   the price panel package and the kit's recipes (S21 R32). build-overlay compiles it and scopes it to .ew-ui (panel-css.mjs). */
+@import 'tailwindcss-v4/theme.css';
+@import 'tailwindcss-v4/utilities.css' source(none);
+@import '@exile-workbench/ui/theme.css';
+
+@source './**/*.{vue,ts}';
+@source not './**/*.test.ts';
+@source '../../ui/src/recipes.ts';
+
+/* The card's colours: shadcn-vue's names, which the kit's theme maps for every other surface. */
+@theme inline {
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+}

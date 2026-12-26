@@ -1,0 +1,790 @@
+{
+  "amulet-048cf821451a.txt": {
+    "archive": "recordings/37-poe2-freshness/run1-2026-10-12/r06-amulet-cheap-fetch.json",
+    "listing": "048cf821451a02d437e3ed77c28f98a7991fd50d70d20ce66bcd13a12320d922"
+  },
+  "amulet-0b85224a28be.txt": {
+    "archive": "recordings/37-poe2-freshness/run1-2026-10-12/r08-amulet-recent-fetch.json",
+    "listing": "0b85224a28bee845f9684118cc98a7c67dd2788b96ba6cde2b285534b08ef0af"
+  },
+  "amulet-17f0b0c5ed6e.txt": {
+    "archive": "recordings/37-poe2-freshness/run2-2026-10-12/r08-amulet-recent-fetch.json",
+    "listing": "17f0b0c5ed6e2be83558c138c60e43befb03f2c38b8a86462b223c227f544acc"
+  },
+  "amulet-1985013948c1.txt": {
+    "archive": "recordings/37-poe2-freshness/run1-2026-10-12/r06-amulet-cheap-fetch.json",
+    "listing": "1985013948c12e789751ec5565e96c9f7deef673612eba2f5263a4d81a04e087"
+  },
+  "amulet-24d59a0c9d87.txt": {
+    "archive": "recordings/37-poe2-freshness/run1-2026-10-12/r06-amulet-cheap-fetch.json",
+    "listing": "24d59a0c9d878dd9ea1133c881504f3efea6378147115296ed64fbde70cc4b29"
+  },
+  "amulet-37450f583c87.txt": {
+    "archive": "recordings/37-poe2-freshness/run2-2026-10-12/r06-amulet-cheap-fetch.json",
+    "listing": "37450f583c87f8ebb61a5de6958510a63d420b686be44dcdac531185bdfed454"
+  },
+  "amulet-3c621b2ac5b0.txt": {
+    "archive": "recordings/37-poe2-freshness/run2-2026-10-12/r08-amulet-recent-fetch.json",
+    "listing": "3c621b2ac5b030cd172c18951c7df7a46fb2c6b5748dcf6584a4cb32c0412b6e"
+  },
+  "amulet-4c460121b4b5.txt": {
+    "archive": "recordings/37-poe2-freshness/run2-2026-10-12/r06-amulet-cheap-fetch.json",
+    "listing": "4c460121b4b5f600fa07afa7e9e97536621984f21587163e06135c7ab9d66b22"
+  },
+  "amulet-541c3ddee2bf.txt": {
+    "archive": "recordings/37-poe2-freshness/run2-2026-10-12/r08-amulet-recent-fetch.json",
+    "listing": "541c3ddee2bfa7ffbd452d4e9caa64bab8c0e62901594e51b2c82d521615bd2f"
+  },
+  "amulet-66fe9de039cb.txt": {
+    "archive": "recordings/37-poe2-freshness/run1-2026-10-12/r06-amulet-cheap-fetch.json",
+    "listing": "66fe9de039cb4a281e9f1364b57b83f1e022ad4321d6e7507f65fe7db7a22235"
+  },
+  "amulet-68e30986428e.txt": {
+    "archive": "recordings/37-poe2-freshness/run1-2026-10-12/r06-amulet-cheap-fetch.json",
+    "listing": "68e30986428e13959ab1e7bcbc0590d1b59b72918997cbbb0d611f2aa8b53fa1"
+  },
+  "amulet-6b86f3a6673a.txt": {
+    "archive": "recordings/37-poe2-freshness/run2-2026-10-12/r08-amulet-recent-fetch.json",
+    "listing": "6b86f3a6673ad94fb40a8bc5303851dff7b0e59bc63e43a4859820a3e8f7bc28"
+  },
+  "amulet-6c1cb74e5b87.txt": {
+    "archive": "recordings/37-poe2-freshness/run1-2026-10-12/r08-amulet-recent-fetch.json",
+    "listing": "6c1cb74e5b870ba443383ae1dc32e4c2d2cd23b1553f336278c58c32d007a98f"
+  },
+  "amulet-6d21ab35872c.txt": {
+    "archive": "recordings/37-poe2-freshness/run2-2026-10-12/r08-amulet-recent-fetch.json",
+    "listing": "6d21ab35872c87b184e00458f74b6ed238798f5025dc3f52f75682228ce570dd"
+  },
+  "amulet-76cecddc8101.txt": {
+    "archive": "recordings/37-poe2-freshness/run1-2026-10-12/r06-amulet-cheap-fetch.json",
+    "listing": "76cecddc8101c1115d8dd4c8e400626708029b21f0534c18992f6b4aa64d4451"
+  },
+  "amulet-8255ae79e984.txt": {
+    "archive": "recordings/37-poe2-freshness/run2-2026-10-12/r08-amulet-recent-fetch.json",
+    "listing": "8255ae79e984511389e3ece5078e46792b872658684ea1a9c74db1c0bbc7996f"
+  },
+  "amulet-8536b0f8cdb3.txt": {
+    "archive": "recordings/37-poe2-freshness/run1-2026-10-12/r08-amulet-recent-fetch.json",
+    "listing": "8536b0f8cdb3b46657d2cef697b4b4abce6c4f7ec19c86881638b2b336da473c"
+  },
+  "amulet-a2c309e5c04c.txt": {
+    "archive": "recordings/37-poe2-freshness/run2-2026-10-12/r08-amulet-recent-fetch.json",
+    "listing": "a2c309e5c04cd5756bc60851e420a414c133544978601d0d632530158d8fb55b"
+  },
+  "amulet-afb040f713e2.txt": {
+    "archive": "recordings/37-poe2-freshness/run1-2026-10-12/r08-amulet-recent-fetch.json",
+    "listing": "afb040f713e275f54e1641f12836c721d841cb11a24fe0f151f63aa381fd446f"
+  },
+  "amulet-b1243ae7522d.txt": {
+    "archive": "recordings/37-poe2-freshness/run1-2026-10-12/r06-amulet-cheap-fetch.json",
+    "listing": "b1243ae7522da238e9a00926f7542c0e2ff99929aa76b3ba1d6ceedb843b3305"
+  },
+  "amulet-c6459b3fec0f.txt": {
+    "archive": "recordings/37-poe2-freshness/run2-2026-10-12/r08-amulet-recent-fetch.json",
+    "listing": "c6459b3fec0f90ac2a589bcf40350ef5259b89edf675a9be57daabfb4994f960"
+  },
+  "amulet-c9288a09a7b4.txt": {
+    "archive": "recordings/37-poe2-freshness/run2-2026-10-12/r06-amulet-cheap-fetch.json",
+    "listing": "c9288a09a7b40f726bcac300ab93c9e6c1715a5c8f7464eeadae016faedbb4bd"
+  },
+  "amulet-d43dfb7ea8a4.txt": {
+    "archive": "recordings/37-poe2-freshness/run1-2026-10-12/r06-amulet-cheap-fetch.json",
+    "listing": "d43dfb7ea8a42f0f16e8bcd9826904ab38c4ef00d0bf1a3616c6429a5b08b84d"
+  },
+  "amulet-df65164956cd.txt": {
+    "archive": "recordings/37-poe2-freshness/run2-2026-10-12/r08-amulet-recent-fetch.json",
+    "listing": "df65164956cddec2460df75a778404e64f248989a94709c2fc3ba04e894aa775"
+  },
+  "amulet-e6a829605f59.txt": {
+    "archive": "recordings/37-poe2-freshness/run2-2026-10-12/r08-amulet-recent-fetch.json",
+    "listing": "e6a829605f5963960f314f299e6d86557099510dce25137dc2ca7091b7a43871"
+  },
+  "amulet-f95f026cd5e4.txt": {
+    "archive": "recordings/37-poe2-freshness/run1-2026-10-12/r08-amulet-recent-fetch.json",
+    "listing": "f95f026cd5e4f421bf60fa67ded48e69ae7cadba6d515535a09b8961b19d39f5"
+  },
+  "amulet-fa1bbb423753.txt": {
+    "archive": "recordings/37-poe2-freshness/run2-2026-10-12/r06-amulet-cheap-fetch.json",
+    "listing": "fa1bbb42375370cea9688939de035ddfddc2b8e1bbb1ee3a3a16cab482032f3d"
+  },
+  "amulet-fe840816cb54.txt": {
+    "archive": "recordings/37-poe2-freshness/run1-2026-10-12/r06-amulet-cheap-fetch.json",
+    "listing": "fe840816cb54e6fc7af6e2b6c96699743769629bfd931389f1019a0153d1eb3b"
+  },
+  "amulet-ffc3389a72aa.txt": {
+    "archive": "recordings/37-poe2-freshness/run1-2026-10-12/r06-amulet-cheap-fetch.json",
+    "listing": "ffc3389a72aa6d054a476b9160574a818576c54ae6491bb61982f43c5963b767"
+  },
+  "belt-043d3e626762.txt": {
+    "archive": "recordings/37-poe2-freshness/run2-2026-10-12/r10-belt-cheap-fetch.json",
+    "listing": "043d3e626762b873e0b936bd7cd368a4df2c10f279cebe1bf8e9ccfe5e847246"
+  },
+  "belt-0c0861dcc444.txt": {
+    "archive": "recordings/37-poe2-freshness/run1-2026-10-12/r12-belt-recent-fetch.json",
+    "listing": "0c0861dcc444e38d6cc1da16efb9ca0ecdacc77dcbdab3352a574b88090dae66"
+  },
+  "belt-193e3dc3a27d.txt": {
+    "archive": "recordings/37-poe2-freshness/run1-2026-10-12/r10-belt-cheap-fetch.json",
+    "listing": "193e3dc3a27d7843dc65d1822c99f768ca310f83eba3515b8d8edb91d737ca70"
+  },
+  "belt-2364134201a2.txt": {
+    "archive": "recordings/37-poe2-freshness/run1-2026-10-12/r10-belt-cheap-fetch.json",
+    "listing": "2364134201a260643147ab7f745245904ac9267fd13071bf9d7a92b5c1830d6f"
+  },
+  "belt-375ffd8c6d31.txt": {
+    "archive": "recordings/37-poe2-freshness/run2-2026-10-12/r10-belt-cheap-fetch.json",
+    "listing": "375ffd8c6d317781c52c6d5aabec8aeb282961af66583af143bc06089f06873f"
+  },
+  "belt-502455787f28.txt": {
+    "archive": "recordings/37-poe2-freshness/run1-2026-10-12/r12-belt-recent-fetch.json",
+    "listing": "502455787f28839984d9a21724b41d63477e2f39054e9389a27bb2e5d99e613c"
+  },
+  "belt-50544a0e00d3.txt": {
+    "archive": "recordings/37-poe2-freshness/run2-2026-10-12/r10-belt-cheap-fetch.json",
+    "listing": "50544a0e00d349956debc09a5bfd5d7d1be6a2dfa5d71e632e5c6ada336b055d"
+  },
+  "belt-50ccb331f346.txt": {
+    "archive": "recordings/37-poe2-freshness/run1-2026-10-12/r10-belt-cheap-fetch.json",
+    "listing": "50ccb331f34614170b88a6aec6527aa70807528ca119174f3172fb4f73a2b1ba"
+  },
+  "belt-578658d7b533.txt": {
+    "archive": "recordings/37-poe2-freshness/run1-2026-10-12/r10-belt-cheap-fetch.json",
+    "listing": "578658d7b533a0e7f60ec9d71a3ff6cdf2475fef03790f1efa131e0bd6d2df87"
+  },
+  "belt-64f4fc682dec.txt": {
+    "archive": "recordings/37-poe2-freshness/run1-2026-10-12/r12-belt-recent-fetch.json",
+    "listing": "64f4fc682decbcd57c007e4acce901a11e8c566650fafd4d5b9938aa59d3416e"
+  },
+  "belt-81080511d9ca.txt": {
+    "archive": "recordings/37-poe2-freshness/run1-2026-10-12/r10-belt-cheap-fetch.json",
+    "listing": "81080511d9ca04366b4e536c163556c93a0058000a96bf2b57ef8974696192f7"
+  },
+  "belt-8a97f3325487.txt": {
+    "archive": "recordings/37-poe2-freshness/run2-2026-10-12/r10-belt-cheap-fetch.json",
+    "listing": "8a97f33254878ff35328cbcead7d0a6ef665a9216359c3afb0217bed572b2d58"
+  },
+  "belt-92cd6bc20c68.txt": {
+    "archive": "recordings/37-poe2-freshness/run2-2026-10-12/r10-belt-cheap-fetch.json",
+    "listing": "92cd6bc20c689f5357a4475ad9e58d0d42d4b61bae6a159fb0d5173487c0a4f8"
+  },
+  "belt-9ee504010a77.txt": {
+    "archive": "recordings/37-poe2-freshness/run2-2026-10-12/r10-belt-cheap-fetch.json",
+    "listing": "9ee504010a77c777af8d1629c7510caa437deaac661b25cad6ee13b431067d82"
+  },
+  "belt-9eecde6334d6.txt": {
+    "archive": "recordings/37-poe2-freshness/run1-2026-10-12/r10-belt-cheap-fetch.json",
+    "listing": "9eecde6334d641d6e8d054a6fe0eccebcea832ceb5600d0fee2f762c32db9e3a"
+  },
+  "belt-b607149d0b95.txt": {
+    "archive": "recordings/37-poe2-freshness/run2-2026-10-12/r12-belt-recent-fetch.json",
+    "listing": "b607149d0b95d5479a52d40c8002b025d1a5df7837b5471ce6b9df08a5d0e670"
+  },
+  "belt-b6ea31791ba8.txt": {
+    "archive": "recordings/37-poe2-freshness/run1-2026-10-12/r10-belt-cheap-fetch.json",
+    "listing": "b6ea31791ba8d55ca486a3a8dc0e776b93f03454de0f04a44bf2a08adc73c56d"
+  },
+  "belt-b7b9bb40ffd3.txt": {
+    "archive": "recordings/37-poe2-freshness/run1-2026-10-12/r12-belt-recent-fetch.json",
+    "listing": "b7b9bb40ffd38bb42cb7ac63f8650cdea50e8b0e7641c9a2054bae154ae4b3b2"
+  },
+  "belt-ce92ca4df9d2.txt": {
+    "archive": "recordings/37-poe2-freshness/run1-2026-10-12/r10-belt-cheap-fetch.json",
+    "listing": "ce92ca4df9d2fb7b28249c84a765620fca6488a84369ea97aeb4b872c1ac2a94"
+  },
+  "belt-e3a0b3d34744.txt": {
+    "archive": "recordings/37-poe2-freshness/run1-2026-10-12/r12-belt-recent-fetch.json",
+    "listing": "e3a0b3d347446db769f85aa09fe93339f6df53d491ca250726bae9c421592ad4"
+  },
+  "belt-e73b7a4a9473.txt": {
+    "archive": "recordings/37-poe2-freshness/run1-2026-10-12/r12-belt-recent-fetch.json",
+    "listing": "e73b7a4a9473f3e5c983b96792322794c80f0f254ebc7688654d1d5e6422b580"
+  },
+  "belt-f10ac7961e6f.txt": {
+    "archive": "recordings/37-poe2-freshness/run1-2026-10-12/r10-belt-cheap-fetch.json",
+    "listing": "f10ac7961e6f0c71dcec86f1eed0df913673d35f75aefccc255d1b14fa6351b4"
+  },
+  "belt-f914dace5fca.txt": {
+    "archive": "recordings/37-poe2-freshness/run1-2026-10-12/r10-belt-cheap-fetch.json",
+    "listing": "f914dace5fcabdd7f4de49d5ed60927affebb3c7a8dbabbc02db876947bf2eb8"
+  },
+  "body-armour-024b1220738b.txt": {
+    "archive": "recordings/37-poe2-freshness/run1-2026-10-12/r14-body-cheap-fetch.json",
+    "listing": "024b1220738bba9a20e0c5a78ef503735a7ca388992cb5b3013e651d5ae46c33"
+  },
+  "body-armour-19df2b2619a4.txt": {
+    "archive": "recordings/37-poe2-freshness/run1-2026-10-12/r14-body-cheap-fetch.json",
+    "listing": "19df2b2619a47f52b8c56ba27d7ca6deb3477f99961c65f0dfb4fec464c25b49"
+  },
+  "body-armour-24e86c0385df.txt": {
+    "archive": "recordings/37-poe2-freshness/run1-2026-10-12/r14-body-cheap-fetch.json",
+    "listing": "24e86c0385df180b55e6147de343fee0b0ede0b1657a3fe868bc7c84c22b7b3b"
+  },
+  "body-armour-32ea16be8068.txt": {
+    "archive": "recordings/37-poe2-freshness/run1-2026-10-12/r14-body-cheap-fetch.json",
+    "listing": "32ea16be806875a152142a4e96a9d935b13d5d51bb246f372be91ee1d6884194"
+  },
+  "body-armour-33a16da2f317.txt": {
+    "archive": "recordings/37-poe2-freshness/run1-2026-10-12/r14-body-cheap-fetch.json",
+    "listing": "33a16da2f3174992613a9cb6a4f843494304ad11c63d71e65e9a72fd24c2d6f4"
+  },
+  "body-armour-46457e88fd65.txt": {
+    "archive": "recordings/37-poe2-freshness/run1-2026-10-12/r14-body-cheap-fetch.json",
+    "listing": "46457e88fd65562439d19dcf35983f1371135bc4d257c3357eff9ac4e4491de7"
+  },
+  "body-armour-5e3b5e9c791d.txt": {
+    "archive": "recordings/37-poe2-freshness/run1-2026-10-12/r16-body-recent-fetch.json",
+    "listing": "5e3b5e9c791d898725c4d03fdfd2ab318f0fdf7a382ee1bab15e6c1432e0db10"
+  },
+  "body-armour-6b4658bab6a7.txt": {
+    "archive": "recordings/37-poe2-freshness/run2-2026-10-12/r14-body-cheap-fetch.json",
+    "listing": "6b4658bab6a77ee49bbadfa0115778843360340cf0d013aec42839d2a2c62a07"
+  },
+  "body-armour-6d8f78143429.txt": {
+    "archive": "recordings/37-poe2-freshness/run1-2026-10-12/r16-body-recent-fetch.json",
+    "listing": "6d8f7814342912d8dcb70a85f66ad7e5d5476308aa7aa6b3ab23961670df88e8"
+  },
+  "body-armour-b24e23c996c0.txt": {
+    "archive": "recordings/37-poe2-freshness/run2-2026-10-12/r14-body-cheap-fetch.json",
+    "listing": "b24e23c996c0094f5a434ff7d409d96f696989266cdab6d2205be0cd4c24a0ab"
+  },
+  "body-armour-b509dc31d88f.txt": {
+    "archive": "recordings/37-poe2-freshness/run1-2026-10-12/r14-body-cheap-fetch.json",
+    "listing": "b509dc31d88fc5aa2e96ba04212ccf4dacbed1b4459e6ba0d8cf5bdee2957b77"
+  },
+  "body-armour-b56d35a88b2e.txt": {
+    "archive": "recordings/37-poe2-freshness/run1-2026-10-12/r16-body-recent-fetch.json",
+    "listing": "b56d35a88b2e004e62b89911a2c9bb8e6a77a3879c08d9dd2beb71c2345789fb"
+  },
+  "body-armour-c0bd26fdfb84.txt": {
+    "archive": "recordings/37-poe2-freshness/run1-2026-10-12/r14-body-cheap-fetch.json",
+    "listing": "c0bd26fdfb84f031686b28d3e1ed81416196e5894e8f142cc42fc2102f1ab1e3"
+  },
+  "body-armour-c64bdcab0956.txt": {
+    "archive": "recordings/37-poe2-freshness/run2-2026-10-12/r14-body-cheap-fetch.json",
+    "listing": "c64bdcab09565a1a3618a4be6d3ff9f3ebd58a3d2a9b23aae55994002e28acc7"
+  },
+  "body-armour-cf63822d7448.txt": {
+    "archive": "recordings/37-poe2-freshness/run1-2026-10-12/r14-body-cheap-fetch.json",
+    "listing": "cf63822d7448c1f4265d31efa87f0adf8176c74a4a5dd11b85f09dc3e6886fed"
+  },
+  "body-armour-d03f6dfe9e7b.txt": {
+    "archive": "recordings/37-poe2-freshness/run2-2026-10-12/r14-body-cheap-fetch.json",
+    "listing": "d03f6dfe9e7b97f43f676f28204bed30317cc8ac52d5345f76e4c1f56e54a69a"
+  },
+  "body-armour-d38e6c52ddbd.txt": {
+    "archive": "recordings/37-poe2-freshness/run2-2026-10-12/r14-body-cheap-fetch.json",
+    "listing": "d38e6c52ddbdd8ffd3addbcf17f2e3ebaaab5e9e3c35bfe0ca4856474f008bfd"
+  },
+  "body-armour-dda2f0163182.txt": {
+    "archive": "recordings/37-poe2-freshness/run2-2026-10-12/r14-body-cheap-fetch.json",
+    "listing": "dda2f01631824aeb5bc00811a795f79776985299c078d1ffeefcc93951c5db57"
+  },
+  "body-armour-fcab5f4dec1f.txt": {
+    "archive": "recordings/37-poe2-freshness/run1-2026-10-12/r14-body-cheap-fetch.json",
+    "listing": "fcab5f4dec1f1b1d53f3384f0c01c01b5d511b02a58fe54fcb3e6cf2e1ef5d9c"
+  },
+  "boots-15f95056a48a.txt": {
+    "archive": "recordings/37-poe2-freshness/run1-2026-10-12/r26-boots-cheap-fetch.json",
+    "listing": "15f95056a48abd09cfbda171e882c99833ad26207a474a08e0b46e3596c034c3"
+  },
+  "boots-19f135d314e2.txt": {
+    "archive": "recordings/37-poe2-freshness/run1-2026-10-12/r28-boots-recent-fetch.json",
+    "listing": "19f135d314e2b7d59474a25654134decd23d484e14553c36a62be5b5b567bbbb"
+  },
+  "boots-19f6cb31a057.txt": {
+    "archive": "recordings/37-poe2-freshness/run2-2026-10-12/r26-boots-cheap-fetch.json",
+    "listing": "19f6cb31a057fe0d4eea9c2451331024c569331144317a2ab853a9fb68c2f44a"
+  },
+  "boots-19fc691e66ae.txt": {
+    "archive": "recordings/37-poe2-freshness/run2-2026-10-12/r26-boots-cheap-fetch.json",
+    "listing": "19fc691e66ae15458d2cfd81c4083671d00bbba2c18791ec43d2ebe48d8117bd"
+  },
+  "boots-1b6c9c4a0d75.txt": {
+    "archive": "recordings/37-poe2-freshness/run1-2026-10-12/r28-boots-recent-fetch.json",
+    "listing": "1b6c9c4a0d7591e7ae040c000ad0ee1bfa5574fdcebcc24f958adc3025e8f358"
+  },
+  "boots-58af35007360.txt": {
+    "archive": "recordings/37-poe2-freshness/run2-2026-10-12/r26-boots-cheap-fetch.json",
+    "listing": "58af350073601dcb8d25aeccd75dfbc5cf62af08ebc4bd4186a73d26d9ff96f9"
+  },
+  "boots-78b46d7801d4.txt": {
+    "archive": "recordings/37-poe2-freshness/run1-2026-10-12/r26-boots-cheap-fetch.json",
+    "listing": "78b46d7801d4a24674146d4530167645732f238732617fe5040dcc5c6ef41ea6"
+  },
+  "boots-82c53ececc39.txt": {
+    "archive": "recordings/37-poe2-freshness/run1-2026-10-12/r26-boots-cheap-fetch.json",
+    "listing": "82c53ececc395d3f6ab6bbb5ae4f2af791297e26c11ac179044bdeaad2611b7b"
+  },
+  "boots-8e74c7bc9325.txt": {
+    "archive": "recordings/37-poe2-freshness/run1-2026-10-12/r26-boots-cheap-fetch.json",
+    "listing": "8e74c7bc9325c0843e5c0134def757e58ae1733f2ab74caa75038f413b9f58d9"
+  },
+  "boots-9ac512ca6762.txt": {
+    "archive": "recordings/37-poe2-freshness/run1-2026-10-12/r26-boots-cheap-fetch.json",
+    "listing": "9ac512ca6762b2264be69755b9fd834145a34ec8f5ae565e18fcf1c62e0cb0e4"
+  },
+  "boots-9c5e26574e5d.txt": {
+    "archive": "recordings/37-poe2-freshness/run2-2026-10-12/r26-boots-cheap-fetch.json",
+    "listing": "9c5e26574e5d5f638cf2d72b5752f3da0cbaabc471aa327376b4f073c97c3b5e"
+  },
+  "boots-b1621ab97ec7.txt": {
+    "archive": "recordings/37-poe2-freshness/run2-2026-10-12/r26-boots-cheap-fetch.json",
+    "listing": "b1621ab97ec7d7ac6e8ee876e762d2797a03009b395649bbaa4f2ce66b186d1a"
+  },
+  "boots-b2d1969ecd8b.txt": {
+    "archive": "recordings/37-poe2-freshness/run2-2026-10-12/r26-boots-cheap-fetch.json",
+    "listing": "b2d1969ecd8b3997a945acb8bd2df8a8ed67354574670c5c4785783b9f4ecae9"
+  },
+  "boots-b465f9adedb4.txt": {
+    "archive": "recordings/37-poe2-freshness/run2-2026-10-12/r26-boots-cheap-fetch.json",
+    "listing": "b465f9adedb425c9fb02024162b9c4a7661b1ca12f4195b9a8d421e3eb1bb615"
+  },
+  "boots-b4c85f25d064.txt": {
+    "archive": "recordings/37-poe2-freshness/run1-2026-10-12/r28-boots-recent-fetch.json",
+    "listing": "b4c85f25d0642937bb9876f4abef75365b175ea7a1f210ff56004bf2a41fd001"
+  },
+  "boots-b58719d749a5.txt": {
+    "archive": "recordings/37-poe2-freshness/run1-2026-10-12/r26-boots-cheap-fetch.json",
+    "listing": "b58719d749a595fe01504da85731458fed5bf229b14a038c49c8d459579f6109"
+  },
+  "boots-bec9eb7af0d5.txt": {
+    "archive": "recordings/37-poe2-freshness/run2-2026-10-12/r26-boots-cheap-fetch.json",
+    "listing": "bec9eb7af0d5fe4e8a3be9ba90391ba8ba08fac975ded65f3784221f10c9c357"
+  },
+  "boots-c83073bdb63b.txt": {
+    "archive": "recordings/37-poe2-freshness/run1-2026-10-12/r26-boots-cheap-fetch.json",
+    "listing": "c83073bdb63b25d08617447214080b3559f29597103c21495c77e37e0a0db0f9"
+  },
+  "boots-e9f515f1acde.txt": {
+    "archive": "recordings/37-poe2-freshness/run1-2026-10-12/r26-boots-cheap-fetch.json",
+    "listing": "e9f515f1acde65c1bf54d93383a40366c51ba5057801c3650902d4769b2d1fac"
+  },
+  "boots-f86eb1590a23.txt": {
+    "archive": "recordings/37-poe2-freshness/run1-2026-10-12/r26-boots-cheap-fetch.json",
+    "listing": "f86eb1590a23d8f2222d3b1d59ca2218c106825e2eaf0850885ad1717f9c1e11"
+  },
+  "boots-fc9e3f1fb8cb.txt": {
+    "archive": "recordings/37-poe2-freshness/run1-2026-10-12/r26-boots-cheap-fetch.json",
+    "listing": "fc9e3f1fb8cb2baf4d9e2713d1a4149f434e76a5875cb5bccecaff7d56fad295"
+  },
+  "gloves-07b82442013f.txt": {
+    "archive": "recordings/37-poe2-freshness/run1-2026-10-12/r22-gloves-cheap-fetch.json",
+    "listing": "07b82442013faf7e214a889b3587176cad3977738b863bf7acde5c6071dc1e7d"
+  },
+  "gloves-10b4c85099ba.txt": {
+    "archive": "recordings/37-poe2-freshness/run1-2026-10-12/r22-gloves-cheap-fetch.json",
+    "listing": "10b4c85099bab1f94136d2b7bfa0b0388a0f56136375bc36bc700dfb7dbafe2c"
+  },
+  "gloves-1eb558d998b2.txt": {
+    "archive": "recordings/37-poe2-freshness/run2-2026-10-12/r22-gloves-cheap-fetch.json",
+    "listing": "1eb558d998b2e765eb953ec72dad382cd55c4116d1e79e6a701ad08d90e84e2e"
+  },
+  "gloves-3bd5307f9815.txt": {
+    "archive": "recordings/37-poe2-freshness/run1-2026-10-12/r22-gloves-cheap-fetch.json",
+    "listing": "3bd5307f98154ed8b83ff258f3435c4d041fbc5bfa6f92509f517cb0077fe4fe"
+  },
+  "gloves-479f1fc9fdcf.txt": {
+    "archive": "recordings/37-poe2-freshness/run1-2026-10-12/r22-gloves-cheap-fetch.json",
+    "listing": "479f1fc9fdcfff0f49649051d973d28623d6541f878427699ea0e80ae9c6258a"
+  },
+  "gloves-48f9282770cf.txt": {
+    "archive": "recordings/37-poe2-freshness/run1-2026-10-12/r24-gloves-recent-fetch.json",
+    "listing": "48f9282770cf3c3621b040e9cd3477e3c83bab08bdb4ae849f577fc5b8131fa8"
+  },
+  "gloves-497b841089a5.txt": {
+    "archive": "recordings/37-poe2-freshness/run2-2026-10-12/r22-gloves-cheap-fetch.json",
+    "listing": "497b841089a54dbd26cb65a0fee3b4cbfcae5d3971cbe752d32447fbf104328d"
+  },
+  "gloves-628c6026e93c.txt": {
+    "archive": "recordings/37-poe2-freshness/run1-2026-10-12/r22-gloves-cheap-fetch.json",
+    "listing": "628c6026e93c075d6681418382d4ae29279fd7eee8e22082da800dcf8e094e74"
+  },
+  "gloves-6665c8990d22.txt": {
+    "archive": "recordings/37-poe2-freshness/run2-2026-10-12/r22-gloves-cheap-fetch.json",
+    "listing": "6665c8990d22e295f30a5045f7f92cd68745fd512b0c753f2599a98a36b480b7"
+  },
+  "gloves-6991c9e9f235.txt": {
+    "archive": "recordings/37-poe2-freshness/run1-2026-10-12/r22-gloves-cheap-fetch.json",
+    "listing": "6991c9e9f23577f51cfb6298a8c4bb7559c059d79db6ec6893cbecbaf2d74b02"
+  },
+  "gloves-747722df2965.txt": {
+    "archive": "recordings/37-poe2-freshness/run1-2026-10-12/r22-gloves-cheap-fetch.json",
+    "listing": "747722df2965ba2287cb534f3f9a837dc878bf822447d7fac5aef101c61f6e2e"
+  },
+  "gloves-7d6ebb8ecaf4.txt": {
+    "archive": "recordings/37-poe2-freshness/run1-2026-10-12/r22-gloves-cheap-fetch.json",
+    "listing": "7d6ebb8ecaf436262fb156b91ab35f2a9458fd20eff72a936fc10e6e3ef15613"
+  },
+  "gloves-91cdbcd44066.txt": {
+    "archive": "recordings/37-poe2-freshness/run2-2026-10-12/r22-gloves-cheap-fetch.json",
+    "listing": "91cdbcd440667e47633bef37be2e8d0b606249e1540e9144d5e38e36eaa30f85"
+  },
+  "gloves-96124d2b336e.txt": {
+    "archive": "recordings/37-poe2-freshness/run1-2026-10-12/r22-gloves-cheap-fetch.json",
+    "listing": "96124d2b336e38d6f64d3a62418884435f08a60dd93c3a6ec8cdc5a6cab07d9d"
+  },
+  "gloves-99221a276d9a.txt": {
+    "archive": "recordings/37-poe2-freshness/run1-2026-10-12/r22-gloves-cheap-fetch.json",
+    "listing": "99221a276d9ab67114d841eec27c29b92e321afce5e82762daddd2519baa37b3"
+  },
+  "gloves-9bc020852a2b.txt": {
+    "archive": "recordings/37-poe2-freshness/run2-2026-10-12/r22-gloves-cheap-fetch.json",
+    "listing": "9bc020852a2b3c58bdf92332ed14a3d45393cc4b33fa7832f022cf453a27670a"
+  },
+  "gloves-a0196e843faf.txt": {
+    "archive": "recordings/37-poe2-freshness/run1-2026-10-12/r24-gloves-recent-fetch.json",
+    "listing": "a0196e843faf6d69678b405884e11480fe775331443c3ff2c35a4448a1c41cfe"
+  },
+  "gloves-ad72e4d5cfd7.txt": {
+    "archive": "recordings/37-poe2-freshness/run2-2026-10-12/r22-gloves-cheap-fetch.json",
+    "listing": "ad72e4d5cfd77a579555402aaecc26b31b5c1470ad7481385c967c9ae224e50d"
+  },
+  "gloves-ef2d3ac3bba6.txt": {
+    "archive": "recordings/37-poe2-freshness/run1-2026-10-12/r24-gloves-recent-fetch.json",
+    "listing": "ef2d3ac3bba6a1c6a5f1f8bd7b2a7143c4adc0a5211cbff20f0d8f3405e6f770"
+  },
+  "gloves-f24c7151e414.txt": {
+    "archive": "recordings/37-poe2-freshness/run2-2026-10-12/r22-gloves-cheap-fetch.json",
+    "listing": "f24c7151e414c8c4fa0c9adfe3c5e47918607117f912211c9b0646bc0c7ebaa2"
+  },
+  "gloves-fa4681ba1864.txt": {
+    "archive": "recordings/37-poe2-freshness/run1-2026-10-12/r24-gloves-recent-fetch.json",
+    "listing": "fa4681ba186443dde77204e341df54e66cc4385469d3e6ff0c459539ab47a456"
+  },
+  "gloves-fd574789f296.txt": {
+    "archive": "recordings/37-poe2-freshness/run2-2026-10-12/r22-gloves-cheap-fetch.json",
+    "listing": "fd574789f296c4959b0b49f53da444a2098fc927bf757307ede4134215cce11d"
+  },
+  "helmet-046d240b6e27.txt": {
+    "archive": "recordings/34-trade2-probe/f/fetch-any.json",
+    "listing": "046d240b6e27318ef4b37e82975ea260ad604eea92faa3374db1f61a6086a6fb"
+  },
+  "helmet-06421fd54dca.txt": {
+    "archive": "recordings/37-poe2-freshness/run2-2026-10-12/r18-helmet-cheap-fetch.json",
+    "listing": "06421fd54dca02b88572f7b61ae41fd4b4e21472444e38088db04815bb4c109e"
+  },
+  "helmet-10df2596ffd0.txt": {
+    "archive": "recordings/37-poe2-freshness/run1-2026-10-12/r18-helmet-cheap-fetch.json",
+    "listing": "10df2596ffd0c0bb18a1d540b4cac05d55bd1515fdf3fa0d09bd1ec0675f0328"
+  },
+  "helmet-114ed54b199c.txt": {
+    "archive": "recordings/34-trade2-probe/f/fetch-securable.json",
+    "listing": "114ed54b199caafa5b312553eb4ae48eadd5876236ade7c00f5f0e1c18d94240"
+  },
+  "helmet-15c1454151a5.txt": {
+    "archive": "recordings/37-poe2-freshness/run1-2026-10-12/r18-helmet-cheap-fetch.json",
+    "listing": "15c1454151a55945172fafa164ddef3a0b5f9d84f2f5d1f1e1688db79e550436"
+  },
+  "helmet-1b1f0140a9eb.txt": {
+    "archive": "recordings/37-poe2-freshness/run2-2026-10-12/r18-helmet-cheap-fetch.json",
+    "listing": "1b1f0140a9ebdbd95e80eb9a123e06bb38ccb5df2c0f1ec06d09ec6bf48a57db"
+  },
+  "helmet-2300732c0c58.txt": {
+    "archive": "recordings/34-trade2-probe/r5.json",
+    "listing": "2300732c0c58df4a4d9f9a022a5f74a645f70ef738ad9d1fbfb2c9d2ed2ed1e5"
+  },
+  "helmet-2bafbeb85d51.txt": {
+    "archive": "recordings/37-poe2-freshness/run2-2026-10-12/r18-helmet-cheap-fetch.json",
+    "listing": "2bafbeb85d51f0567935fede59feaa9acdc49b07a5bb8223e292dca9221a00db"
+  },
+  "helmet-306d803486b6.txt": {
+    "archive": "recordings/37-poe2-freshness/run2-2026-10-12/r18-helmet-cheap-fetch.json",
+    "listing": "306d803486b66bc3834418f453cf58a79fd7d9681cdc3952acf02ef01217f4fd"
+  },
+  "helmet-3f1d460e3681.txt": {
+    "archive": "recordings/34-trade2-probe/f/fetch-online.json",
+    "listing": "3f1d460e3681084f0ab199e4f0c3aa4b89fc8b1553dda1516edfdfb3587be8be"
+  },
+  "helmet-40ca52dc0480.txt": {
+    "archive": "recordings/37-poe2-freshness/run1-2026-10-12/r20-helmet-recent-fetch.json",
+    "listing": "40ca52dc048005855bffdd5eef60452b4778edad95817734b1cf19d3849abe69"
+  },
+  "helmet-4e4c1f3f20bf.txt": {
+    "archive": "recordings/37-poe2-freshness/run1-2026-10-12/r20-helmet-recent-fetch.json",
+    "listing": "4e4c1f3f20bf76bfc47d6b7f2b14b989b4222efc862f82e52875ba87e27f635f"
+  },
+  "helmet-4fec7307df3f.txt": {
+    "archive": "recordings/34-trade2-probe/f/fetch-any.json",
+    "listing": "4fec7307df3fa197cd5f5e508094f2fb67ee316978dcbb2a6a73862af174897c"
+  },
+  "helmet-65ec9e3d9c64.txt": {
+    "archive": "recordings/37-poe2-freshness/run2-2026-10-12/r18-helmet-cheap-fetch.json",
+    "listing": "65ec9e3d9c64ae8bea0408b6daf72e0499809f0c090b14e8f00574721e5784e6"
+  },
+  "helmet-6ba933ac8a7b.txt": {
+    "archive": "recordings/37-poe2-freshness/run2-2026-10-12/r18-helmet-cheap-fetch.json",
+    "listing": "6ba933ac8a7bd4dfaf3f3375c6b753076511186cea4559e15b9a5cf305288ad4"
+  },
+  "helmet-75f66e4c4f6a.txt": {
+    "archive": "recordings/34-trade2-probe/f/fetch-online.json",
+    "listing": "75f66e4c4f6af36fd1aaf171645865740b838a607730eb0c2bddae88f5b0354f"
+  },
+  "helmet-7849207d0519.txt": {
+    "archive": "recordings/34-trade2-probe/f/fetch-any.json",
+    "listing": "7849207d0519356a3f0b89495e4ef817183637b15688500f1b9ee9b2e9bdd974"
+  },
+  "helmet-7ee517477828.txt": {
+    "archive": "recordings/34-trade2-probe/f/fetch-securable.json",
+    "listing": "7ee5174778282d8c707303c33d432a00261594315c797eabdc5971b2575c018f"
+  },
+  "helmet-8c00e9100dfb.txt": {
+    "archive": "recordings/34-trade2-probe/f/fetch-online.json",
+    "listing": "8c00e9100dfbb92c1d5bb075fd09062e272710e27cf64af0e9fefd8baa146712"
+  },
+  "helmet-920694708ae2.txt": {
+    "archive": "recordings/34-trade2-probe/f/fetch-online.json",
+    "listing": "920694708ae22b7b7796a86b0b823509db2282bd2c04fa140bbdc24246e21887"
+  },
+  "helmet-9f04f48c0a78.txt": {
+    "archive": "recordings/37-poe2-freshness/run1-2026-10-12/r18-helmet-cheap-fetch.json",
+    "listing": "9f04f48c0a78260d7fa8cb3468600308b48a35cad7ef956d885339801d193953"
+  },
+  "helmet-9fd9d4f2f447.txt": {
+    "archive": "recordings/37-poe2-freshness/run1-2026-10-12/r18-helmet-cheap-fetch.json",
+    "listing": "9fd9d4f2f447b86f7cfe7de0d75fb354acb35bea5128eea6d53acb21ed15ccb6"
+  },
+  "helmet-a098ca022dc1.txt": {
+    "archive": "recordings/37-poe2-freshness/run1-2026-10-12/r18-helmet-cheap-fetch.json",
+    "listing": "a098ca022dc1f6836f8f317406550b66e1a3a9a1a6846d49dd79318acdf9118e"
+  },
+  "helmet-a7ee07c40420.txt": {
+    "archive": "recordings/37-poe2-freshness/run1-2026-10-12/r18-helmet-cheap-fetch.json",
+    "listing": "a7ee07c404207d10af7a61f637a34917664b4b4983e2be5327adbdae97d41611"
+  },
+  "helmet-a859c6b1ffc1.txt": {
+    "archive": "recordings/34-trade2-probe/f/fetch-securable.json",
+    "listing": "a859c6b1ffc1e5518ef509b6984fff1077e424398844ff93f3c980da2e1826f7"
+  },
+  "helmet-b326813a0088.txt": {
+    "archive": "recordings/37-poe2-freshness/run1-2026-10-12/r18-helmet-cheap-fetch.json",
+    "listing": "b326813a0088ed41b540d698123c89809a263a67761cfcf9e3dbeded3960d1e1"
+  },
+  "helmet-b650ea02843e.txt": {
+    "archive": "recordings/37-poe2-freshness/run2-2026-10-12/r18-helmet-cheap-fetch.json",
+    "listing": "b650ea02843e182a8a336f916535d780b3e929e96317eebb92fb793f1bb7d570"
+  },
+  "helmet-b73308dc6190.txt": {
+    "archive": "recordings/37-poe2-freshness/run2-2026-10-12/r18-helmet-cheap-fetch.json",
+    "listing": "b73308dc6190109923df6e8d230422f676382a5d859ae525865600869fe8782b"
+  },
+  "helmet-b77607a0f10a.txt": {
+    "archive": "recordings/34-trade2-probe/f/fetch-any.json",
+    "listing": "b77607a0f10acd8d8640159e34b6c3fbec3e34b82e9f4aad8dbbe13a87b50371"
+  },
+  "helmet-cddf277f754c.txt": {
+    "archive": "recordings/34-trade2-probe/r5.json",
+    "listing": "cddf277f754c56b885e00bb9e575221af177a81ebbacfb6bd8448c74372f5fae"
+  },
+  "helmet-d5a85fbc5c06.txt": {
+    "archive": "recordings/37-poe2-freshness/run1-2026-10-12/r18-helmet-cheap-fetch.json",
+    "listing": "d5a85fbc5c06be0c54feeba8b4cdefbe32006aca8ba3f05ca78e0636a08d83a0"
+  },
+  "helmet-db9ed93c6368.txt": {
+    "archive": "recordings/37-poe2-freshness/run1-2026-10-12/r20-helmet-recent-fetch.json",
+    "listing": "db9ed93c6368e4469c41c19974d5fe71ec93a4bc22154353138b5e4f7741fc3c"
+  },
+  "helmet-dc7d1554d6d7.txt": {
+    "archive": "recordings/34-trade2-probe/f/fetch-online.json",
+    "listing": "dc7d1554d6d7cd9144053e7eb4e2bfc562fb8244e8751e47be8237afbf8dba59"
+  },
+  "helmet-dc8150ff5f2e.txt": {
+    "archive": "recordings/37-poe2-freshness/run2-2026-10-12/r18-helmet-cheap-fetch.json",
+    "listing": "dc8150ff5f2e9652e2c15de1d6e20a550d0333f96d7f137de9ddfc574939db52"
+  },
+  "helmet-e089aac680b0.txt": {
+    "archive": "recordings/34-trade2-probe/f/fetch-any.json",
+    "listing": "e089aac680b0c95c78a03d7de2d95b4f33d6ffa3728be3447c45a11845870c1f"
+  },
+  "helmet-ec0035efa548.txt": {
+    "archive": "recordings/37-poe2-freshness/run1-2026-10-12/r18-helmet-cheap-fetch.json",
+    "listing": "ec0035efa54848259a7a9b88e824b39573995f24bc4d71b7e213f2c2ddafe549"
+  },
+  "helmet-f3f624e4cd0c.txt": {
+    "archive": "recordings/34-trade2-probe/f/fetch-securable.json",
+    "listing": "f3f624e4cd0c7a69a06971aa776fecb8542deb592a4d21c85ada2f3ada80ecc6"
+  },
+  "jewel-000a3a49dae1.txt": {
+    "archive": "recordings/37-poe2-freshness/run2-2026-10-12/r45-jewel-recent-fetch.json",
+    "listing": "000a3a49dae1288e4973200e85685ded3337c1c0a6ede50a6a0986172a09e00d"
+  },
+  "jewel-062b35033965.txt": {
+    "archive": "recordings/37-poe2-freshness/run2-2026-10-12/r43-jewel-cheap-fetch.json",
+    "listing": "062b3503396504989543e3b7eadf33ae2ccf0f7c3b2c04f8ba89f5ccacb5fd44"
+  },
+  "jewel-1b8ddb171bc2.txt": {
+    "archive": "recordings/37-poe2-freshness/run2-2026-10-12/r45-jewel-recent-fetch.json",
+    "listing": "1b8ddb171bc2ee7fcd5dfadb72b22afce95026de69df60c4a724ba7e96e4ecbc"
+  },
+  "jewel-2f182504c1a0.txt": {
+    "archive": "recordings/37-poe2-freshness/run2-2026-10-12/r45-jewel-recent-fetch.json",
+    "listing": "2f182504c1a028999d66c5fa7b2c650994aae2913c18b80f3b2c298eca3cdcd3"
+  },
+  "jewel-2f749f6505cb.txt": {
+    "archive": "recordings/37-poe2-freshness/run2-2026-10-12/r43-jewel-cheap-fetch.json",
+    "listing": "2f749f6505cb247f3617042574934d1cf09350306d281c405fb5c5d79fd76483"
+  },
+  "jewel-67d4a128cdb8.txt": {
+    "archive": "recordings/37-poe2-freshness/run2-2026-10-12/r43-jewel-cheap-fetch.json",
+    "listing": "67d4a128cdb802f678cac622efae071adf32a31bb1d89b84eeab8f42fa227e14"
+  },
+  "jewel-7de42739ee38.txt": {
+    "archive": "recordings/37-poe2-freshness/run2-2026-10-12/r43-jewel-cheap-fetch.json",
+    "listing": "7de42739ee38bb924c302a8024c5b34553e16492975d55a35f2fd7cec7919cae"
+  },
+  "jewel-800559d21386.txt": {
+    "archive": "recordings/37-poe2-freshness/run2-2026-10-12/r43-jewel-cheap-fetch.json",
+    "listing": "800559d21386e5e49e58e122eae465da818f934ef17e36dc99c4809711204df1"
+  },
+  "jewel-a64fb1cd34fb.txt": {
+    "archive": "recordings/37-poe2-freshness/run2-2026-10-12/r43-jewel-cheap-fetch.json",
+    "listing": "a64fb1cd34fb1263a0031e61fe6e2a0892c99cd17a3f4e7f397cb490410e6b84"
+  },
+  "jewel-a9b0318e5b57.txt": {
+    "archive": "recordings/37-poe2-freshness/run2-2026-10-12/r45-jewel-recent-fetch.json",
+    "listing": "a9b0318e5b572c56bd121dd9adee1277a26cb941a27fc38f7aa4e8f834a94f30"
+  },
+  "jewel-b11d032a3aa9.txt": {
+    "archive": "recordings/37-poe2-freshness/run2-2026-10-12/r45-jewel-recent-fetch.json",
+    "listing": "b11d032a3aa9244fa54344a15d4a960c6750fc30e691f6a8204a2f387d6613c5"
+  },
+  "jewel-b4bd5678ef9c.txt": {
+    "archive": "recordings/37-poe2-freshness/run2-2026-10-12/r45-jewel-recent-fetch.json",
+    "listing": "b4bd5678ef9c4f38e2dccd33b82c7283bec39334cc2690d91fa810b988eac824"
+  },
+  "jewel-bcf24c8828e6.txt": {
+    "archive": "recordings/37-poe2-freshness/run2-2026-10-12/r43-jewel-cheap-fetch.json",
+    "listing": "bcf24c8828e661bd1e81f3c29bbf70a25c72a2d265e75a875cbc9c6666b6cec9"
+  },
+  "jewel-bdfab23f1b44.txt": {
+    "archive": "recordings/37-poe2-freshness/run2-2026-10-12/r45-jewel-recent-fetch.json",
+    "listing": "bdfab23f1b441af7d936062d23ec85baa33dcc707ba6f9373892008b6e356be1"
+  },
+  "jewel-dcfec62c198c.txt": {
+    "archive": "recordings/37-poe2-freshness/run2-2026-10-12/r43-jewel-cheap-fetch.json",
+    "listing": "dcfec62c198c319263a9458ab19da0d1b5f2d76a91a7f64b3fa74e7229f55fc4"
+  },
+  "jewel-e5e37c09733b.txt": {
+    "archive": "recordings/37-poe2-freshness/run2-2026-10-12/r43-jewel-cheap-fetch.json",
+    "listing": "e5e37c09733b963833db87adf526f07817f56b140e0c0c49286cadcd76625180"
+  },
+  "jewel-e79545e8e183.txt": {
+    "archive": "recordings/37-poe2-freshness/run2-2026-10-12/r45-jewel-recent-fetch.json",
+    "listing": "e79545e8e18378c0a52fcca3cd0a8f166bcbd349abe9eb2793abc72dad846577"
+  },
+  "jewel-fd31041c8bcb.txt": {
+    "archive": "recordings/37-poe2-freshness/run2-2026-10-12/r43-jewel-cheap-fetch.json",
+    "listing": "fd31041c8bcbaef84d8e692a6c6d489f3c4fe19499166b1ef5c9f6dc34d6ad2c"
+  },
+  "ring-02ce66a28a99.txt": {
+    "archive": "recordings/37-poe2-freshness/run1-2026-10-12/r04-ring-recent-fetch.json",
+    "listing": "02ce66a28a99950112c5382408b7b420dc67278a455e3321f1f4285e9ef8949a"
+  },
+  "ring-09c4d8bda525.txt": {
+    "archive": "recordings/37-poe2-freshness/run1-2026-10-12/r02-ring-cheap-fetch.json",
+    "listing": "09c4d8bda5252bcabfd871cee631649bcd8c484807ebea60d9e8a3c6d57f5ae8"
+  },
+  "ring-12101201b44d.txt": {
+    "archive": "recordings/37-poe2-freshness/run1-2026-10-12/r02-ring-cheap-fetch.json",
+    "listing": "12101201b44da0a8cfa345a6fbc2684392a437c5fe7c50999e77c957e57f6c1f"
+  },
+  "ring-1555dbd4c493.txt": {
+    "archive": "recordings/37-poe2-freshness/run1-2026-10-12/r02-ring-cheap-fetch.json",
+    "listing": "1555dbd4c4936e618520c9a69e295652dfb01fe28fde2c83e447820970f86779"
+  },
+  "ring-1f13ce9c3de0.txt": {
+    "archive": "recordings/37-poe2-freshness/run1-2026-10-12/r04-ring-recent-fetch.json",
+    "listing": "1f13ce9c3de0dbda0273e7914f778e8b6b26af49a987ec28ac18e983acb3c04e"
+  },
+  "ring-2d2a0bd92441.txt": {
+    "archive": "recordings/37-poe2-freshness/run1-2026-10-12/r02-ring-cheap-fetch.json",
+    "listing": "2d2a0bd92441869b905d1decab7b9c99c0d6c2d047c46811b083fcfbb133a8d9"
+  },
+  "ring-3365bfa0e5e7.txt": {
+    "archive": "recordings/37-poe2-freshness/run2-2026-10-12/r02-ring-cheap-fetch.json",
+    "listing": "3365bfa0e5e74aafd3bde066b288b4145ad157d1b52a32b59fda8ca314f73ae4"
+  },
+  "ring-352916f375b8.txt": {
+    "archive": "recordings/37-poe2-freshness/run2-2026-10-12/r02-ring-cheap-fetch.json",
+    "listing": "352916f375b80f21db9037ed1bd943cbdccfdc0896d79d3101e6998bc31000a3"
+  },
+  "ring-45ca860f5a9a.txt": {
+    "archive": "recordings/37-poe2-freshness/run1-2026-10-12/r04-ring-recent-fetch.json",
+    "listing": "45ca860f5a9ada68ce30c3960946d0a285882d173915dd1fc7b954b6aaeac893"
+  },
+  "ring-494e24d91497.txt": {
+    "archive": "recordings/37-poe2-freshness/run2-2026-10-12/r02-ring-cheap-fetch.json",
+    "listing": "494e24d91497c1d57b4dc79356c4141e276c1272e5caea25be5f4fd777f1b1f0"
+  },
+  "ring-4bffa8226fd9.txt": {
+    "archive": "recordings/37-poe2-freshness/run1-2026-10-12/r02-ring-cheap-fetch.json",
+    "listing": "4bffa8226fd910755d8bec28f188c49cae04bf60e729269ad19e283e6a3b88e7"
+  },
+  "ring-4c4ca5515e47.txt": {
+    "archive": "recordings/37-poe2-freshness/run2-2026-10-12/r02-ring-cheap-fetch.json",
+    "listing": "4c4ca5515e4748dc680a2c5f8b74062ad8512a0836d872b5b63ab39ab605c9d6"
+  },
+  "ring-64899581ce01.txt": {
+    "archive": "recordings/37-poe2-freshness/run1-2026-10-12/r02-ring-cheap-fetch.json",
+    "listing": "64899581ce0119c748ca2eec5bc232c0b0fff4d3981fab32c7df65849fec9e51"
+  },
+  "ring-69400a7cb1ac.txt": {
+    "archive": "recordings/37-poe2-freshness/run1-2026-10-12/r02-ring-cheap-fetch.json",
+    "listing": "69400a7cb1ac9faec42d4670e79be2b470187c4d8b8db2b65869d43c0cea9a04"
+  },
+  "ring-72b39432bc65.txt": {
+    "archive": "recordings/37-poe2-freshness/run1-2026-10-12/r04-ring-recent-fetch.json",
+    "listing": "72b39432bc6589a05904719c79f0c5d2e976229a754ad819508427f6edcd10bf"
+  },
+  "ring-85cb865c1024.txt": {
+    "archive": "recordings/37-poe2-freshness/run1-2026-10-12/r02-ring-cheap-fetch.json",
+    "listing": "85cb865c10244c9d1ee7ecff995fdbe6c93ba6b9821e71f3c5a5a58e499edd09"
+  },
+  "ring-a0d328939ef5.txt": {
+    "archive": "recordings/37-poe2-freshness/run1-2026-10-12/r04-ring-recent-fetch.json",
+    "listing": "a0d328939ef5323aa8eb2cd4b96f528fbf11d1be09061c454b645b6e1360291e"
+  },
+  "ring-aa558c5196bf.txt": {
+    "archive": "recordings/37-poe2-freshness/run1-2026-10-12/r04-ring-recent-fetch.json",
+    "listing": "aa558c5196bfce9e37314d6ca83f4ddc96f7a1cce25ba0e6ec72bcad578167ca"
+  },
+  "ring-ad951c07aff5.txt": {
+    "archive": "recordings/37-poe2-freshness/run1-2026-10-12/r02-ring-cheap-fetch.json",
+    "listing": "ad951c07aff552616345d5168225155e9ada74d2d45093f49aa49dda8b96c016"
+  },
+  "ring-b2849c6d4716.txt": {
+    "archive": "recordings/37-poe2-freshness/run2-2026-10-12/r02-ring-cheap-fetch.json",
+    "listing": "b2849c6d471630f6a9cf96a014b03a0ffaf10419cd29827a80398a3bb7ddc091"
+  },
+  "ring-b70390a7f93b.txt": {
+    "archive": "recordings/37-poe2-freshness/run2-2026-10-12/r02-ring-cheap-fetch.json",
+    "listing": "b70390a7f93b37729b26275c56bc0cbae0f5847a8185812e957ddc3fcd660c61"
+  },
+  "ring-c827544655db.txt": {
+    "archive": "recordings/37-poe2-freshness/run2-2026-10-12/r02-ring-cheap-fetch.json",
+    "listing": "c827544655dbd96be6870d4e9c3b842181e92f76eab4d27c18e6ed8fc48615e7"
+  },
+  "ring-d2e7e0a76e4c.txt": {
+    "archive": "recordings/37-poe2-freshness/run1-2026-10-12/r04-ring-recent-fetch.json",
+    "listing": "d2e7e0a76e4ce4faa3116a6c8d6722a621ca3b0098286fd88dcb44479ae18bd8"
+  },
+  "ring-d374f46f9bdb.txt": {
+    "archive": "recordings/37-poe2-freshness/run1-2026-10-12/r04-ring-recent-fetch.json",
+    "listing": "d374f46f9bdb6df979fab8366dc4c55f19f796a994889083f8f74f9ea106a577"
+  },
+  "ring-d3b04afd8bf8.txt": {
+    "archive": "recordings/37-poe2-freshness/run2-2026-10-12/r02-ring-cheap-fetch.json",
+    "listing": "d3b04afd8bf802ad11c630bba463819112b725323ff146889ffd4e420fc97c3a"
+  },
+  "ring-df6bd320b997.txt": {
+    "archive": "recordings/37-poe2-freshness/run1-2026-10-12/r04-ring-recent-fetch.json",
+    "listing": "df6bd320b9974f10b3a6429498dc22c484e86ccff85bdc69cda292848b0be02e"
+  },
+  "ring-e05bb9c606a3.txt": {
+    "archive": "recordings/37-poe2-freshness/run1-2026-10-12/r02-ring-cheap-fetch.json",
+    "listing": "e05bb9c606a3d003d8c041a6dcaaee04b08a13e4ef31847b5b200f876b2210b0"
+  },
+  "ring-ee47bbad23fa.txt": {
+    "archive": "recordings/37-poe2-freshness/run1-2026-10-12/r04-ring-recent-fetch.json",
+    "listing": "ee47bbad23fafbc5ad80fe31934d3618e194dadcb0fe8706ecd1aee32d5fab1b"
+  }
+}

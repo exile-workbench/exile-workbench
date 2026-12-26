@@ -1,0 +1,20 @@
+Item Class: Body Armours
+Rarity: Rare
+Carrion Shroud
+Heartcarver Mantle
+--------
+Armour: 334 (augmented)
+Energy Shield: 93 (augmented)
+--------
+Requires: Level 62, 54 Str, 54 Int
+--------
+Item Level: 79
+--------
+{ Prefix Modifier "Haruspex's" (Tier: 3) }
+28(27-32)% increased Armour and Energy Shield
+{ Prefix Modifier "Stalwart" (Tier: 10) }
++72(40-59) to maximum Life
+{ Suffix Modifier "of Lining" (Tier: 4) }
++29(26-31)% of Armour also applies to Elemental Damage
+{ Suffix Modifier "of Resurgence" (Tier: 3) }
+24.8(23.1-29) Life Regeneration per second

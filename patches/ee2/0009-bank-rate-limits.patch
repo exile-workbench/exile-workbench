@@ -1,0 +1,93 @@
+ee2/0009-bank-rate-limits: EE2's Rate limiting popup shows the daemon bank's live search and fetch limits (each
+window's used / max and the next free slot) through @ew/poe2-panel/bank-limits, which reads main's GET /ew/status
+once a second only while the popup is on screen (its flag on and the price window shown: EE2 keeps the window
+mounted while hidden). Our price searches spend the bank, never EE2's own counters, so the stock lines stayed still
+while a price waited. The token stays in main (S6 R27). EE2's own queue still marks the button for its
+Search click, and the popup names it in one line.
+diff --git a/renderer/src/web/price-check/trade/RateLimiterState.vue b/renderer/src/web/price-check/trade/RateLimiterState.vue
+index e53d52d..4f77f43 100644
+--- a/renderer/src/web/price-check/trade/RateLimiterState.vue
++++ b/renderer/src/web/price-check/trade/RateLimiterState.vue
+@@ -12,19 +12,25 @@
+     style="border-width: 0.25rem"
+     v-bind="$attrs"
+   >
+-    <div v-for="limit in limits" :key="limit.policy">
+-      <div :class="{ 'text-red-400': limit.hasQueue }">
+-        Policy: {{ limit.policy }}
+-      </div>
+-      <div>
+-        <div v-for="(rule, idx) in limit.rules" :key="idx">
+-          <span
+-            >{{ rule.active }} / {{ rule.max }} over {{ rule.window }}s</span
++    <!-- EW: the daemon bank's live search and fetch limits, which our price searches spend -->
++    <div v-if="ee2Queue" class="text-red-400">{{ ee2Queue }}</div>
++    <div v-if="bank === null">Reading the bank...</div>
++    <div v-else-if="bank.kind === 'unavailable'" class="text-red-400">
++      Bank: {{ bank.text }}
++    </div>
++    <template v-else>
++      <div v-for="family in bank.families" :key="family.family">
++        <div :class="{ 'text-red-400': family.waiting }">
++          Bank {{ family.family }}: {{ family.nextSlot }}
++          <span v-if="family.queued" class="pl-1"
++            >(queue: {{ family.queued }})</span
+           >
+-          <span v-if="rule.queue" class="pl-1">(queue: {{ rule.queue }})</span>
++        </div>
++        <div v-for="(rule, idx) in family.rules" :key="idx">
++          <span :class="{ 'text-red-400': rule.full }">{{ rule.text }}</span>
+         </div>
+       </div>
+-    </div>
++    </template>
+   </div>
+ </template>
+ 
+@@ -33,6 +39,11 @@ import { computed, defineComponent } from "vue";
+ import { RATE_LIMIT_RULES } from "./common";
+ import { PriceCheckWidget } from "@/web/overlay/interfaces";
+ import { AppConfig } from "@/web/Config";
++import {
++  bankPopupShown,
++  ee2QueueLine,
++  useBankLimits,
++} from "@ew/poe2-panel/bank-limits";
+ 
+ export default defineComponent({
+   inheritAttrs: false,
+@@ -72,10 +83,6 @@ export default defineComponent({
+       }));
+     });
+ 
+-    const isLimited = computed(() =>
+-      limits.value.some((limit) => limit.hasQueue),
+-    );
+-
+     const showRateLimitState = computed<boolean>({
+       get() {
+         return widget.value.showRateLimitState;
+@@ -85,8 +92,22 @@ export default defineComponent({
+       },
+     });
+ 
++    // EW: the bank is read only while the popup is on screen: EE2 keeps this window mounted while hidden.
++    const bank = useBankLimits(() => bankPopupShown(widget.value));
++    // EW: EE2's own queue (its Search click) still marks the button, so the popup names it.
++    const ee2Queue = computed(() =>
++      ee2QueueLine(limits.value.flatMap((limit) => limit.rules)),
++    );
++
++    const isLimited = computed(
++      () =>
++        limits.value.some((limit) => limit.hasQueue) ||
++        (bank.value?.kind === "families" && bank.value.limited),
++    );
++
+     return {
+-      limits,
++      bank,
++      ee2Queue,
+       showRateLimitState,
+       isLimited,
+     };

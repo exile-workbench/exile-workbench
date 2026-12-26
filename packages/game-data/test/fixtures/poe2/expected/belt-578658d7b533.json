@@ -1,0 +1,616 @@
+{
+  "oracle": "poe2/renderer/src: parseClipboard -> createPresets (the active preset) -> createTradeRequest over the suggester rung 0 (cloneStats + unimpose); pseudo rules on (#513); the live trade-data lookups stubbed to no-ops",
+  "item": "belt-578658d7b533.txt",
+  "opts": {
+    "league": "Standard",
+    "currency": null,
+    "listingType": "securable",
+    "collapseListings": "api",
+    "activateStockFilter": false,
+    "searchStatRange": 10,
+    "useEn": true,
+    "defaultAllSelected": false
+  },
+  "active": "filters.preset_pseudo",
+  "parsed": {
+    "rarity": "Rare",
+    "category": "Belt",
+    "name": "Wide Belt",
+    "refName": "Wide Belt",
+    "itemLevel": 22,
+    "quality": null,
+    "isUnidentified": false,
+    "isCorrupted": false,
+    "isMirrored": false,
+    "isFractured": false,
+    "isSanctified": false,
+    "requires": {
+      "level": 14,
+      "str": 0,
+      "dex": 0,
+      "int": 0
+    },
+    "note": null,
+    "unknownModifiers": [],
+    "newMods": [
+      {
+        "info": {
+          "type": "implicit",
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "Has # Charm Slot",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_1416292992"
+                ],
+                "implicit": [
+                  "implicit.stat_1416292992"
+                ]
+              }
+            },
+            "translation": {
+              "string": "Has # Charm Slot"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 1,
+              "min": 1,
+              "max": 1,
+              "option": 1
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "implicit",
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% increased Flask Charges gained",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_1836676211"
+                ],
+                "implicit": [
+                  "implicit.stat_1836676211"
+                ],
+                "fractured": [
+                  "fractured.stat_1836676211"
+                ],
+                "desecrated": [
+                  "desecrated.stat_1836676211"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% increased Flask Charges gained"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 20,
+              "min": 20,
+              "max": 30
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Lacquered",
+          "tier": 10,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "# to Armour",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_809229260"
+                ],
+                "implicit": [
+                  "implicit.stat_809229260"
+                ],
+                "fractured": [
+                  "fractured.stat_809229260"
+                ],
+                "desecrated": [
+                  "desecrated.stat_809229260"
+                ]
+              }
+            },
+            "translation": {
+              "string": "# to Armour"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 14,
+              "min": 12,
+              "max": 22
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Brute",
+          "tier": 9,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "# to Strength",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_4080418644"
+                ],
+                "implicit": [
+                  "implicit.stat_4080418644"
+                ],
+                "fractured": [
+                  "fractured.stat_4080418644"
+                ],
+                "enchant": [
+                  "enchant.stat_4080418644"
+                ],
+                "rune": [
+                  "rune.stat_4080418644"
+                ],
+                "desecrated": [
+                  "desecrated.stat_4080418644"
+                ],
+                "crafted": [
+                  "crafted.stat_4080418644"
+                ]
+              }
+            },
+            "translation": {
+              "string": "# to Strength"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 8,
+              "min": 5,
+              "max": 8
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Starfish",
+          "tier": 6,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "# Life Regeneration per second",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_3325883026"
+                ],
+                "implicit": [
+                  "implicit.stat_3325883026"
+                ],
+                "fractured": [
+                  "fractured.stat_3325883026"
+                ],
+                "rune": [
+                  "rune.stat_3325883026"
+                ],
+                "desecrated": [
+                  "desecrated.stat_3325883026"
+                ]
+              }
+            },
+            "translation": {
+              "string": "# Life Regeneration per second"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": true,
+              "value": 4.5,
+              "min": 4.1,
+              "max": 6
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Sipping",
+          "tier": 6,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% reduced Flask Charges used",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_644456512"
+                ],
+                "implicit": [
+                  "implicit.stat_644456512"
+                ],
+                "fractured": [
+                  "fractured.stat_644456512"
+                ],
+                "desecrated": [
+                  "desecrated.stat_644456512"
+                ]
+              },
+              "inverted": true
+            },
+            "translation": {
+              "string": "#% reduced Flask Charges used"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": -8,
+              "min": -10,
+              "max": -8
+            }
+          }
+        ]
+      }
+    ],
+    "statsByType": [
+      {
+        "ref": "Has # Charm Slot",
+        "type": "implicit",
+        "sources": [
+          {
+            "value": 1,
+            "min": 1,
+            "max": 1
+          }
+        ]
+      },
+      {
+        "ref": "#% increased Flask Charges gained",
+        "type": "implicit",
+        "sources": [
+          {
+            "value": 20,
+            "min": 20,
+            "max": 30
+          }
+        ]
+      },
+      {
+        "ref": "# to Armour",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 14,
+            "min": 12,
+            "max": 22
+          }
+        ]
+      },
+      {
+        "ref": "# to Strength",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 8,
+            "min": 5,
+            "max": 8
+          }
+        ]
+      },
+      {
+        "ref": "# Life Regeneration per second",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 4.5,
+            "min": 4.1,
+            "max": 6
+          }
+        ]
+      },
+      {
+        "ref": "#% reduced Flask Charges used",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": -8,
+            "min": -10,
+            "max": -8
+          }
+        ]
+      }
+    ]
+  },
+  "filters": {
+    "searchExact": {
+      "baseType": "Wide Belt",
+      "baseTypeTrade": "Wide Belt"
+    },
+    "trade": {
+      "offline": false,
+      "onlineInLeague": false,
+      "listingType": "securable",
+      "listed": null,
+      "league": "Standard",
+      "collapseListings": "api"
+    },
+    "searchRelaxed": {
+      "category": "Belt",
+      "disabled": false
+    },
+    "itemEditorSelection": {
+      "disabled": true,
+      "editing": false,
+      "value": "None"
+    },
+    "requires": {
+      "level": {
+        "value": 14,
+        "disabled": true
+      }
+    },
+    "corrupted": {
+      "value": false,
+      "twice": false,
+      "exact": false
+    },
+    "rarity": {
+      "value": "nonunique",
+      "disabled": false
+    },
+    "itemLevel": {
+      "value": 22,
+      "disabled": true
+    }
+  },
+  "stats": [
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_strength"
+      ],
+      "statRef": "+# total to Strength",
+      "text": "+# total to Strength ",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Brute",
+          "tier": 9,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 8,
+        "min": 7,
+        "default": {
+          "min": 7,
+          "max": 8
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 1
+      }
+    },
+    {
+      "tradeId": [
+        "implicit.stat_1416292992"
+      ],
+      "statRef": "Has # Charm Slot",
+      "text": "Has # Charm Slot",
+      "tag": "implicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "implicit",
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 1,
+        "min": 1,
+        "default": {
+          "min": 1,
+          "max": 2
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 1
+      }
+    },
+    {
+      "tradeId": [
+        "implicit.stat_1836676211"
+      ],
+      "statRef": "#% increased Flask Charges gained",
+      "text": "#% increased Flask Charges gained",
+      "tag": "implicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "implicit",
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 20,
+        "min": 20,
+        "default": {
+          "min": 20,
+          "max": 22
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_809229260"
+      ],
+      "statRef": "# to Armour",
+      "text": "# to Armour",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Lacquered",
+          "tier": 10,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 14,
+        "min": 12,
+        "default": {
+          "min": 12,
+          "max": 16
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.2
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_3325883026"
+      ],
+      "statRef": "# Life Regeneration per second",
+      "text": "# Life Regeneration per second",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Starfish",
+          "tier": 6,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 4.5,
+        "min": 4.1,
+        "default": {
+          "min": 4.1,
+          "max": 5
+        },
+        "dp": true,
+        "isNegated": false,
+        "goodness": 0.21052631578947384
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_644456512"
+      ],
+      "statRef": "#% reduced Flask Charges used",
+      "text": "#% reduced Flask Charges used",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Sipping",
+          "tier": 6,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 8,
+        "min": 8,
+        "default": {
+          "min": 8,
+          "max": 9
+        },
+        "dp": false,
+        "isNegated": true,
+        "tradeInvert": false,
+        "goodness": 0
+      }
+    },
+    {
+      "tradeId": [
+        "item.has_empty_modifier"
+      ],
+      "statRef": "# Empty Modifier",
+      "text": "# Empty Modifier",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": "filters.hide_empty_mod",
+      "option": {
+        "value": 1
+      },
+      "oils": null,
+      "sources": [],
+      "roll": {
+        "value": 2,
+        "min": 2,
+        "default": {
+          "min": 2,
+          "max": 2
+        },
+        "dp": false,
+        "isNegated": false
+      }
+    }
+  ],
+  "rung0": {
+    "stats": [
+      "pseudo.pseudo_total_strength",
+      "implicit.stat_1416292992",
+      "implicit.stat_1836676211",
+      "explicit.stat_809229260",
+      "explicit.stat_3325883026",
+      "explicit.stat_644456512"
+    ],
+    "body": "{\"query\":{\"status\":{\"option\":\"securable\"},\"stats\":[{\"type\":\"and\",\"filters\":[{\"id\":\"pseudo.pseudo_total_strength\",\"value\":{\"min\":7},\"disabled\":false},{\"id\":\"implicit.stat_1416292992\",\"value\":{\"min\":1},\"disabled\":false},{\"id\":\"implicit.stat_1836676211\",\"value\":{\"min\":20},\"disabled\":false},{\"id\":\"explicit.stat_809229260\",\"value\":{\"min\":12},\"disabled\":false},{\"id\":\"explicit.stat_3325883026\",\"value\":{\"min\":4.1},\"disabled\":false},{\"id\":\"explicit.stat_644456512\",\"value\":{\"min\":8},\"disabled\":false}]}],\"filters\":{\"trade_filters\":{\"filters\":{\"collapse\":{\"option\":\"true\"}}},\"type_filters\":{\"filters\":{\"category\":{\"option\":\"accessory.belt\"},\"rarity\":{\"option\":\"nonunique\"}}},\"misc_filters\":{\"filters\":{\"identified\":{\"option\":\"true\"},\"corrupted\":{\"option\":\"false\"},\"mirrored\":{\"option\":\"false\"},\"sanctified\":{\"option\":\"false\"}}}}},\"sort\":{\"price\":\"asc\"}}",
+    "bodyError": null
+  }
+}

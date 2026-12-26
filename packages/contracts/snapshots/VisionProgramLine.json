@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "anyOf": [
+    {
+      "type": "object",
+      "properties": {
+        "x": {
+          "type": "number",
+          "minimum": 0
+        },
+        "y": {
+          "type": "number",
+          "minimum": 0
+        },
+        "w": {
+          "type": "number",
+          "minimum": 0
+        },
+        "h": {
+          "type": "number",
+          "minimum": 0
+        },
+        "words": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "x": {
+                "type": "number",
+                "minimum": 0
+              },
+              "y": {
+                "type": "number",
+                "minimum": 0
+              },
+              "w": {
+                "type": "number",
+                "minimum": 0
+              },
+              "h": {
+                "type": "number",
+                "minimum": 0
+              },
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": ["x", "y", "w", "h", "text"],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": ["x", "y", "w", "h", "words"],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "done": {
+          "type": "boolean",
+          "const": true
+        },
+        "w": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "h": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": ["done", "w", "h"],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "ready": {
+          "type": "boolean",
+          "const": true
+        }
+      },
+      "required": ["ready"],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "kept": {
+          "type": "boolean",
+          "const": true
+        }
+      },
+      "required": ["kept"],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "error": {
+          "type": "string",
+          "enum": [
+            "not-in-front",
+            "bad-picture",
+            "no-english-ocr",
+            "bad-args",
+            "bad-image",
+            "capture-failed",
+            "reader-failed",
+            "keep-failed"
+          ]
+        },
+        "detail": {
+          "type": "string"
+        }
+      },
+      "required": ["error", "detail"],
+      "additionalProperties": false
+    }
+  ]
+}

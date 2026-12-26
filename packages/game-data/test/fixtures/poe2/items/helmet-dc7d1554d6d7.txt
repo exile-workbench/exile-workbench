@@ -1,0 +1,21 @@
+Item Class: Helmets
+Rarity: Rare
+Glyph Visage
+Jade Tiara
+--------
+Energy Shield: 142 (augmented)
+--------
+Requires: Level 50, 71 Int
+--------
+Item Level: 54
+--------
+{ Prefix Modifier "Fearless" (Tier: 4) }
+94(56-67)% increased Energy Shield
+{ Prefix Modifier "Hale" (Tier: 10) }
++16(10-19) to maximum Life
+{ Prefix Modifier "Celestial" (Tier: 3) }
++24(21-26) to maximum Mana
+{ Suffix Modifier "of the Augur" (Tier: 6) }
++19(17-20) to Intelligence
+{ Suffix Modifier "of the Tempest" (Tier: 4) }
++26(26-30)% to Lightning Resistance

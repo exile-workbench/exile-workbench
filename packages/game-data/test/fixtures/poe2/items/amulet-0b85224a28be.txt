@@ -1,0 +1,24 @@
+Item Class: Amulets
+Rarity: Rare
+Kraken Torc
+Gold Amulet
+--------
+Requires: Level 35
+--------
+Item Level: 36
+--------
+{ Implicit Modifier }
+18(12-20)% increased Rarity of Items found
+--------
+{ Prefix Modifier "Adept's" (Tier: 5) }
+9(8-12)% increased Spell Damage
+{ Prefix Modifier "Glittering" (Tier: 8) }
++21(21-24) to maximum Energy Shield
+{ Prefix Modifier "Resolute" (Tier: 5) }
+24(21-26)% increased maximum Energy Shield
+{ Suffix Modifier "of the Mage" (Tier: 3) }
++1 to Level of all Spell Skills
+{ Suffix Modifier "of the Kiln" (Tier: 5) }
++25(21-25)% to Fire Resistance
+{ Suffix Modifier "of the Storm" (Tier: 6) }
++20(16-20)% to Lightning Resistance

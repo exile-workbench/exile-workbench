@@ -1,0 +1,22 @@
+Item Class: Gloves
+Rarity: Rare
+Morbid Hand
+Zealot Gauntlets
+--------
+Armour: 82
+Evasion Rating: 74
+--------
+Requires: Level 59, 41 Str, 41 Dex
+--------
+Item Level: 76
+--------
+{ Prefix Modifier "Burning" (Tier: 6) }
+Adds 9(9-11) to 14(14-17) Fire damage to Attacks
+{ Prefix Modifier "Steady" (Tier: 4) }
++200(168-236) to Accuracy Rating
+{ Suffix Modifier "of the Yeti" (Tier: 5) }
++22(21-25)% to Cold Resistance
+{ Suffix Modifier "of Padding" (Tier: 2) }
++36(32-37)% of Armour also applies to Elemental Damage
+{ Suffix Modifier "of Rejuvenation" (Tier: 4) }
+Gain 2 Life per Enemy Hit with Attacks

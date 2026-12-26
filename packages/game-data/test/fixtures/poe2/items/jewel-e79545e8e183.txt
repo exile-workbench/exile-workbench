@@ -1,0 +1,15 @@
+Item Class: Jewels
+Rarity: Rare
+Sol Blood
+Ruby
+--------
+Item Level: 81
+--------
+{ Suffix Modifier "of Ignition" (Tier: 1) }
+16(10-20)% increased Flammability Magnitude
+{ Prefix Modifier "Prismatic" (Tier: 1) }
+13(5-15)% increased Elemental Damage
+{ Suffix Modifier "of Rallying" (Tier: 1) }
+14(5-15)% increased Warcry Cooldown Recovery Rate
+{ Prefix Modifier "Shielding" (Tier: 1) }
+22(18-32)% increased Armour, Evasion and Energy Shield from Equipped Shield

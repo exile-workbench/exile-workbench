@@ -1,0 +1,21 @@
+Item Class: Body Armours
+Rarity: Rare
+Blight Sanctuary
+Swiftstalker Coat
+--------
+Evasion Rating: 1117 (augmented)
+--------
+Requires: Level 65, 78 Dex
+--------
+Item Level: 81
+--------
+{ Implicit Modifier }
+29(30-20)% reduced Slowing Potency of Debuffs on You
+--------
+{ Prefix Modifier "Caribou's" (Tier: 2) }
++66(54-70) to Evasion Rating
+116(33-38)% increased Evasion Rating
+{ Suffix Modifier "of the Proficient" (Tier: 1) }
+35% reduced Attribute Requirements
+{ Suffix Modifier "of the Volcano" (Tier: 3) }
++35(31-35)% to Fire Resistance

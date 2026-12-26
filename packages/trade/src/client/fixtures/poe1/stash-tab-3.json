@@ -1,0 +1,16 @@
+{
+  "copies": "synthetic",
+  "method": "GET",
+  "path": "/character-window/get-stash-items?accountName=Seller1%230001&realm=pc&league=Mercenaries&tabIndex=3",
+  "status": 200,
+  "headers": {
+    "content-type": "application/json",
+    "x-rate-limit-policy": "backend-item-request-limit",
+    "x-rate-limit-rules": "Account,Ip",
+    "x-rate-limit-account": "30:60:60,100:1800:600",
+    "x-rate-limit-account-state": "1:60:0,1:1800:0",
+    "x-rate-limit-ip": "45:60:120,180:1800:600",
+    "x-rate-limit-ip-state": "1:60:0,1:1800:0"
+  },
+  "body": "{\"numTabs\":4,\"items\":[{\"verified\":false,\"w\":1,\"h\":1,\"league\":\"Mercenaries\",\"id\":\"0303030303030303030303030303030303030303030303030303030303030303\",\"name\":\"Mageblood\",\"typeLine\":\"Heavy Belt\",\"baseType\":\"Heavy Belt\",\"identified\":true,\"ilvl\":84,\"frameType\":3,\"x\":3,\"y\":0,\"inventoryId\":\"Stash4\",\"rarity\":\"Unique\"},{\"verified\":false,\"w\":1,\"h\":1,\"league\":\"Mercenaries\",\"id\":\"0404040404040404040404040404040404040404040404040404040404040404\",\"name\":\"\",\"typeLine\":\"Divine Orb\",\"baseType\":\"Divine Orb\",\"identified\":true,\"ilvl\":0,\"frameType\":5,\"x\":4,\"y\":0,\"inventoryId\":\"Stash4\",\"stackSize\":12,\"maxStackSize\":20},{\"verified\":false,\"w\":1,\"h\":1,\"league\":\"Mercenaries\",\"id\":\"0505050505050505050505050505050505050505050505050505050505050505\",\"name\":\"Grim Bite\",\"typeLine\":\"Vaal Regalia\",\"baseType\":\"Vaal Regalia\",\"identified\":true,\"ilvl\":86,\"frameType\":2,\"x\":5,\"y\":0,\"inventoryId\":\"Stash4\",\"rarity\":\"Rare\"}]}"
+}

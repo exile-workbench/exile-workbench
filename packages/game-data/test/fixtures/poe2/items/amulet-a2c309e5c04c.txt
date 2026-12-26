@@ -1,0 +1,20 @@
+Item Class: Amulets
+Rarity: Rare
+Fate Medallion
+Bloodstone Amulet
+--------
+Requires: Level 64
+--------
+Item Level: 80
+--------
+{ Implicit Modifier }
++37(30-40) to maximum Life
+--------
+{ Prefix Modifier "Unassailable" (Tier: 1) }
+46(45-50)% increased maximum Energy Shield
+{ Suffix Modifier "of the Titan" (Tier: 1) }
++33(31-33) to Strength
+{ Suffix Modifier "of the Sage" (Tier: 3) }
++25(25-27) to Intelligence
+{ Suffix Modifier "of Zen" (Tier: 1) }
+22(22-24)% of Damage taken Recouped as Mana

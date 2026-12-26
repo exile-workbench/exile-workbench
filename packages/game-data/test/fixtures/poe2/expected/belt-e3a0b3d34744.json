@@ -1,0 +1,785 @@
+{
+  "oracle": "poe2/renderer/src: parseClipboard -> createPresets (the active preset) -> createTradeRequest over the suggester rung 0 (cloneStats + unimpose); pseudo rules on (#513); the live trade-data lookups stubbed to no-ops",
+  "item": "belt-e3a0b3d34744.txt",
+  "opts": {
+    "league": "Standard",
+    "currency": null,
+    "listingType": "securable",
+    "collapseListings": "api",
+    "activateStockFilter": false,
+    "searchStatRange": 10,
+    "useEn": true,
+    "defaultAllSelected": false
+  },
+  "active": "filters.preset_pseudo",
+  "parsed": {
+    "rarity": "Rare",
+    "category": "Belt",
+    "name": "Plate Belt",
+    "refName": "Plate Belt",
+    "itemLevel": 82,
+    "quality": null,
+    "isUnidentified": false,
+    "isCorrupted": false,
+    "isMirrored": false,
+    "isFractured": false,
+    "isSanctified": false,
+    "requires": {
+      "level": 50,
+      "str": 0,
+      "dex": 0,
+      "int": 0
+    },
+    "note": null,
+    "unknownModifiers": [],
+    "newMods": [
+      {
+        "info": {
+          "type": "implicit",
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "# to Armour",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_809229260"
+                ],
+                "implicit": [
+                  "implicit.stat_809229260"
+                ],
+                "fractured": [
+                  "fractured.stat_809229260"
+                ],
+                "desecrated": [
+                  "desecrated.stat_809229260"
+                ]
+              }
+            },
+            "translation": {
+              "string": "# to Armour"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 156,
+              "min": 140,
+              "max": 180
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "implicit",
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "Has # Charm Slot",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_1416292992"
+                ],
+                "implicit": [
+                  "implicit.stat_1416292992"
+                ]
+              }
+            },
+            "translation": {
+              "string": "Has # Charm Slots"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 3,
+              "min": 1,
+              "max": 3
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Virile",
+          "tier": 3,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "# to maximum Life",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_3299347043"
+                ],
+                "implicit": [
+                  "implicit.stat_3299347043"
+                ],
+                "fractured": [
+                  "fractured.stat_3299347043"
+                ],
+                "enchant": [
+                  "enchant.stat_3299347043"
+                ],
+                "rune": [
+                  "rune.stat_3299347043"
+                ],
+                "desecrated": [
+                  "desecrated.stat_3299347043"
+                ],
+                "crafted": [
+                  "crafted.stat_3299347043"
+                ]
+              }
+            },
+            "translation": {
+              "string": "# to maximum Life"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 119,
+              "min": 100,
+              "max": 119
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Chalybeous",
+          "tier": 1,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "# to maximum Mana",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_1050105434"
+                ],
+                "implicit": [
+                  "implicit.stat_1050105434"
+                ],
+                "fractured": [
+                  "fractured.stat_1050105434"
+                ],
+                "enchant": [
+                  "enchant.stat_1050105434"
+                ],
+                "rune": [
+                  "rune.stat_1050105434"
+                ],
+                "desecrated": [
+                  "desecrated.stat_1050105434"
+                ],
+                "crafted": [
+                  "crafted.stat_1050105434"
+                ]
+              }
+            },
+            "translation": {
+              "string": "# to maximum Mana"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 110,
+              "min": 105,
+              "max": 124
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Furnace",
+          "tier": 4,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% to Fire Resistance",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_3372524247"
+                ],
+                "implicit": [
+                  "implicit.stat_3372524247"
+                ],
+                "fractured": [
+                  "fractured.stat_3372524247"
+                ],
+                "enchant": [
+                  "enchant.stat_3372524247"
+                ],
+                "rune": [
+                  "rune.stat_3372524247"
+                ],
+                "desecrated": [
+                  "desecrated.stat_3372524247"
+                ],
+                "crafted": [
+                  "crafted.stat_3372524247"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% to Fire Resistance"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 28,
+              "min": 26,
+              "max": 30
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Polar Bear",
+          "tier": 3,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% to Cold Resistance",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_4220027924"
+                ],
+                "implicit": [
+                  "implicit.stat_4220027924"
+                ],
+                "fractured": [
+                  "fractured.stat_4220027924"
+                ],
+                "enchant": [
+                  "enchant.stat_4220027924"
+                ],
+                "rune": [
+                  "rune.stat_4220027924"
+                ],
+                "desecrated": [
+                  "desecrated.stat_4220027924"
+                ],
+                "crafted": [
+                  "crafted.stat_4220027924"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% to Cold Resistance"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 34,
+              "min": 31,
+              "max": 35
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Relishing",
+          "tier": 4,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% reduced Flask Charges used",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_644456512"
+                ],
+                "implicit": [
+                  "implicit.stat_644456512"
+                ],
+                "fractured": [
+                  "fractured.stat_644456512"
+                ],
+                "desecrated": [
+                  "desecrated.stat_644456512"
+                ]
+              },
+              "inverted": true
+            },
+            "translation": {
+              "string": "#% reduced Flask Charges used"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": -14,
+              "min": -16,
+              "max": -14
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Edged",
+          "tier": 2,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "# to # Physical Thorns damage",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_2881298780"
+                ],
+                "fractured": [
+                  "fractured.stat_2881298780"
+                ],
+                "rune": [
+                  "rune.stat_2881298780"
+                ],
+                "desecrated": [
+                  "desecrated.stat_2881298780"
+                ],
+                "crafted": [
+                  "crafted.stat_2881298780"
+                ]
+              }
+            },
+            "translation": {
+              "string": "# to # Physical Thorns damage"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 117,
+              "min": 81,
+              "max": 121
+            }
+          }
+        ]
+      }
+    ],
+    "statsByType": [
+      {
+        "ref": "# to Armour",
+        "type": "implicit",
+        "sources": [
+          {
+            "value": 156,
+            "min": 140,
+            "max": 180
+          }
+        ]
+      },
+      {
+        "ref": "Has # Charm Slot",
+        "type": "implicit",
+        "sources": [
+          {
+            "value": 3,
+            "min": 1,
+            "max": 3
+          }
+        ]
+      },
+      {
+        "ref": "# to maximum Life",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 119,
+            "min": 100,
+            "max": 119
+          }
+        ]
+      },
+      {
+        "ref": "# to maximum Mana",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 110,
+            "min": 105,
+            "max": 124
+          }
+        ]
+      },
+      {
+        "ref": "#% to Fire Resistance",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 28,
+            "min": 26,
+            "max": 30
+          }
+        ]
+      },
+      {
+        "ref": "#% to Cold Resistance",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 34,
+            "min": 31,
+            "max": 35
+          }
+        ]
+      },
+      {
+        "ref": "#% reduced Flask Charges used",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": -14,
+            "min": -16,
+            "max": -14
+          }
+        ]
+      },
+      {
+        "ref": "# to # Physical Thorns damage",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 117,
+            "min": 81,
+            "max": 121
+          }
+        ]
+      }
+    ]
+  },
+  "filters": {
+    "searchExact": {
+      "baseType": "Plate Belt",
+      "baseTypeTrade": "Plate Belt"
+    },
+    "trade": {
+      "offline": false,
+      "onlineInLeague": false,
+      "listingType": "securable",
+      "listed": null,
+      "league": "Standard",
+      "collapseListings": "api"
+    },
+    "searchRelaxed": {
+      "category": "Belt",
+      "disabled": false
+    },
+    "itemEditorSelection": {
+      "disabled": true,
+      "editing": false,
+      "value": "None"
+    },
+    "corrupted": {
+      "value": false,
+      "twice": false,
+      "exact": false
+    },
+    "rarity": {
+      "value": "nonunique",
+      "disabled": false
+    },
+    "itemLevel": {
+      "value": 82,
+      "disabled": true
+    }
+  },
+  "stats": [
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_elemental_resistance"
+      ],
+      "statRef": "#% total Elemental Resistance",
+      "text": "#% total Elemental Resistance ",
+      "tag": "pseudo",
+      "disabled": false,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Furnace",
+          "tier": 4,
+          "tags": []
+        },
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Polar Bear",
+          "tier": 3,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 62,
+        "min": 57,
+        "default": {
+          "min": 57,
+          "max": 65
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.625
+      }
+    },
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_cold_resistance"
+      ],
+      "statRef": "#% total to Cold Resistance",
+      "text": "#% total to Cold Resistance ",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": "filters.hide_ele_res",
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Polar Bear",
+          "tier": 3,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 34,
+        "min": 31,
+        "default": {
+          "min": 31,
+          "max": 35
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.75
+      }
+    },
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_life"
+      ],
+      "statRef": "+# total maximum Life",
+      "text": "+# total maximum Life ",
+      "tag": "pseudo",
+      "disabled": false,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Virile",
+          "tier": 3,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 119,
+        "min": 107,
+        "default": {
+          "min": 107,
+          "max": 119
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 1
+      }
+    },
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_mana"
+      ],
+      "statRef": "+# total maximum Mana",
+      "text": "+# total maximum Mana ",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Chalybeous",
+          "tier": 1,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 110,
+        "min": 105,
+        "default": {
+          "min": 105,
+          "max": 121
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.2631578947368421
+      }
+    },
+    {
+      "tradeId": [
+        "implicit.stat_809229260"
+      ],
+      "statRef": "# to Armour",
+      "text": "# to Armour",
+      "tag": "implicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "implicit",
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 156,
+        "min": 140,
+        "default": {
+          "min": 140,
+          "max": 172
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.4
+      }
+    },
+    {
+      "tradeId": [
+        "implicit.stat_1416292992"
+      ],
+      "statRef": "Has # Charm Slot",
+      "text": "Has # Charm Slots",
+      "tag": "implicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "implicit",
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 3,
+        "min": 3,
+        "default": {
+          "min": 3,
+          "max": 3
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 1
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_644456512"
+      ],
+      "statRef": "#% reduced Flask Charges used",
+      "text": "#% reduced Flask Charges used",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Relishing",
+          "tier": 4,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 14,
+        "min": 14,
+        "default": {
+          "min": 14,
+          "max": 16
+        },
+        "dp": false,
+        "isNegated": true,
+        "tradeInvert": false,
+        "goodness": 0
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_2881298780"
+      ],
+      "statRef": "# to # Physical Thorns damage",
+      "text": "# to # Physical Thorns damage",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Edged",
+          "tier": 2,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 117,
+        "min": 105,
+        "default": {
+          "min": 105,
+          "max": 121
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.9
+      }
+    }
+  ],
+  "rung0": {
+    "stats": [
+      "pseudo.pseudo_total_elemental_resistance",
+      "pseudo.pseudo_total_life",
+      "pseudo.pseudo_total_mana",
+      "implicit.stat_809229260",
+      "implicit.stat_1416292992",
+      "explicit.stat_644456512",
+      "explicit.stat_2881298780"
+    ],
+    "body": "{\"query\":{\"status\":{\"option\":\"securable\"},\"stats\":[{\"type\":\"and\",\"filters\":[{\"id\":\"pseudo.pseudo_total_elemental_resistance\",\"value\":{\"min\":57},\"disabled\":false},{\"id\":\"pseudo.pseudo_total_life\",\"value\":{\"min\":107},\"disabled\":false},{\"id\":\"pseudo.pseudo_total_mana\",\"value\":{\"min\":105},\"disabled\":false},{\"id\":\"implicit.stat_809229260\",\"value\":{\"min\":140},\"disabled\":false},{\"id\":\"implicit.stat_1416292992\",\"value\":{\"min\":3},\"disabled\":false},{\"id\":\"explicit.stat_644456512\",\"value\":{\"min\":14},\"disabled\":false},{\"id\":\"explicit.stat_2881298780\",\"value\":{\"min\":105},\"disabled\":false}]}],\"filters\":{\"trade_filters\":{\"filters\":{\"collapse\":{\"option\":\"true\"}}},\"type_filters\":{\"filters\":{\"category\":{\"option\":\"accessory.belt\"},\"rarity\":{\"option\":\"nonunique\"}}},\"misc_filters\":{\"filters\":{\"identified\":{\"option\":\"true\"},\"corrupted\":{\"option\":\"false\"},\"mirrored\":{\"option\":\"false\"},\"sanctified\":{\"option\":\"false\"}}}}},\"sort\":{\"price\":\"asc\"}}",
+    "bodyError": null
+  }
+}

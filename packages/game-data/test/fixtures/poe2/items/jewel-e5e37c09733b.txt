@@ -1,0 +1,15 @@
+Item Class: Jewels
+Rarity: Rare
+Honour Glimmer
+Sapphire
+--------
+Item Level: 76
+--------
+{ Suffix Modifier "of Paralyzing" (Tier: 1) }
+22(15-25)% increased Shock Duration
+{ Suffix Modifier "of Acclimatisation" (Tier: 1) }
+Minions have +6(5-10)% to all Elemental Resistances
+{ Prefix Modifier "Numbing" (Tier: 1) }
+Damage Penetrates 7(5-10)% Cold Resistance
+{ Prefix Modifier "Jolting" (Tier: 1) }
+15(10-15)% increased Magnitude of Shock you inflict

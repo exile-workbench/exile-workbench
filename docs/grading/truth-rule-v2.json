@@ -1,0 +1,14 @@
+{
+  "id": "truth-rule-v2",
+  "game": "poe2",
+  "bar": 20,
+  "worst": 40,
+  "harvestMaxAgeMs": 172800000,
+  "sources": ["vanish", "ledger", "note", "old-note", "harvest"],
+  "text": "The population, the conversion, the arms and the ledger, note, old-note and harvest truths are truth-rule-v1's. The vanish truth is new and holds no price. A graded check's page is the newest archived search of its query id and body at or before it, compared with the first search of the same body 2 hours to 7 days later. When the later search answered its whole market, every ask of the page is decided. When the later page was cut off by the page limit, an ask is decided only when two asks the first page ranks as dearer are still listed after every still-listed ask at or under its price: equal prices come back in any order, and one dearer ask may have been made cheap since. A decided ask vanished when the later page lacks it. A page whose decided asks all vanished or all stayed, or all sit on one side of our band low, counts and is no pair, and no stretch of time of one search is used twice in an arm. The score is the vanish rate of asks at or under our band low minus the rate of dearer asks, each page compared with itself and weighted by the product over the sum of its two sides. Every grade of this rule prints, from 20 pairs, its score beside the mean score of 1000 seeded shuffles of its labels: of which asks vanished within each page, and for the other truths (score: the share within 2x) of which truth belongs to which check. A grade is decided only when fewer than 5 percent of the shuffles score at least the real score. Pairs of two truth rules are never pooled.",
+  "repeats": {
+    "minGapMs": 7200000,
+    "maxGapMs": 604800000,
+    "shuffle": { "runs": 1000, "seed": 1, "maxShare": 0.05 }
+  }
+}

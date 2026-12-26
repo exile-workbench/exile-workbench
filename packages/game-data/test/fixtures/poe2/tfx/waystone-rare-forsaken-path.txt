@@ -1,0 +1,23 @@
+Item Class: Waystones
+Rarity: Rare
+Forsaken Path
+Waystone (Tier 1)
+--------
+Revives Available: 2 (augmented)
+Item Rarity: +29% (augmented)
+Pack Size: +8% (augmented)
+Monster Effectiveness: +15% (augmented)
+Waystone Drop Chance: +60% (augmented)
+--------
+Item Level: 64
+--------
+{ Prefix Modifier "Profane" (Tier: 1) }
+Monsters deal 6(5-9)% of Damage as Extra Chaos
+{ Prefix Modifier "Thunderous" (Tier: 1) }
+Monsters deal 6(5-9)% of Damage as Extra Lightning
+{ Prefix Modifier "Frostbitten" (Tier: 1) }
+Monsters deal 5(5-9)% of Damage as Extra Cold
+{ Suffix Modifier "of Flames" (Tier: 1) }
+Area has patches of Ignited Ground
+--------
+Can be used in a Map Device, allowing you to enter a Map. Waystones can only be used once.

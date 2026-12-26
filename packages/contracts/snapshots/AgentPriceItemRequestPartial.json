@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "itemText": {
+      "type": "string",
+      "maxLength": 16384
+    },
+    "maxAgeMinutes": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "purpose": {
+      "type": "string",
+      "maxLength": 500
+    },
+    "build": {
+      "anyOf": [
+        {
+          "type": "string",
+          "maxLength": 500
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "item": {
+      "anyOf": [
+        {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "shape": {
+                  "type": "string",
+                  "const": "trade2"
+                },
+                "listing": {
+                  "type": "object",
+                  "propertyNames": {
+                    "type": "string"
+                  },
+                  "additionalProperties": {}
+                }
+              },
+              "required": ["shape", "listing"],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "shape": {
+                  "type": "string",
+                  "const": "character"
+                },
+                "item": {
+                  "type": "object",
+                  "propertyNames": {
+                    "type": "string"
+                  },
+                  "additionalProperties": {}
+                }
+              },
+              "required": ["shape", "item"],
+              "additionalProperties": false
+            }
+          ]
+        },
+        {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {}
+        }
+      ]
+    },
+    "excludeListingIds": {
+      "maxItems": 50,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9]{1,128}$"
+      }
+    },
+    "game": {
+      "type": "string",
+      "enum": ["poe1", "poe2"]
+    }
+  },
+  "additionalProperties": false
+}

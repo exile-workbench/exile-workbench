@@ -1,0 +1,5 @@
+Item Class: Stackable Currency
+Rarity: Currency
+Adaptive Catalyst
+--------
+Stack Size: 1/20

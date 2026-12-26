@@ -1,0 +1,22 @@
+Item Class: Rings
+Rarity: Rare
+Demon Knuckle
+Topaz Ring
+--------
+Requires: Level 37
+--------
+Item Level: 82
+--------
+{ Implicit Modifier }
++25(20-30)% to Lightning Resistance
+--------
+{ Prefix Modifier "Burning" (Tier: 6) }
+Adds 10(9-11) to 14(14-17) Fire damage to Attacks
+{ Prefix Modifier "Stout" (Tier: 4) }
++68(60-69) to maximum Life
+{ Prefix Modifier "Hoarder's" (Tier: 1) }
+35(16-19)% increased Rarity of Items found
+{ Suffix Modifier "of Expertise" (Tier: 3) }
+17(16-18)% increased Cast Speed
+{ Suffix Modifier "of the Lizard" (Tier: 6) }
+3(2.1-3) Life Regeneration per second

@@ -1,0 +1,7 @@
+Item Class: Corpses
+Rarity: Currency
+Frozen Cannibal
+--------
+Item Level: 83
+--------
+Can be used in the Necropolis.

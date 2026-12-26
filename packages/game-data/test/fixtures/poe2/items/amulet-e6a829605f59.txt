@@ -1,0 +1,26 @@
+Item Class: Amulets
+Rarity: Rare
+Grim Choker
+Stellar Amulet
+--------
+Requires: Level 48
+--------
+Item Level: 78
+--------
+Allocates Serrated Edges (enchant)
+--------
+{ Implicit Modifier }
++6(5-7) to all Attributes
+--------
+{ Prefix Modifier "Stout" (Tier: 5) }
++62(60-69) to maximum Life
+{ Prefix Modifier "Teal" (Tier: 10) }
++40(35-54) to maximum Mana
+{ Prefix Modifier "Baronness'" (Tier: 4) }
++35(34-37) to Spirit
+{ Suffix Modifier "of Variegation" (Tier: 3) }
++12(12-14)% to all Elemental Resistances
+{ Suffix Modifier "of the Volcano" (Tier: 3) }
++35(31-35)% to Fire Resistance
+{ Suffix Modifier "of Bliss" (Tier: 3) }
+42(40-49)% increased Mana Regeneration Rate

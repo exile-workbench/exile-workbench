@@ -1,0 +1,130 @@
+ee2/0012-item-property-rows: the rows EE2 computes from a weapon's or an armour's values, as a PoE2 1.0 item is listed
+(S6 R14, second amendment of 13.12.2026). The daemon's core bundle and the overlay's renderer take it alike.
+isPdpsImportant gains Claw, Dagger and Talisman, which roll the local physical prefixes as every class it names does
+(PoB2 src/Data/Bases: the `weapon` tag and a physical range). Upstream may take it as it is.
+WEAPON_STATS drops "#% increased Spirit" from every weapon, but only a sceptre has a Spirit value that holds it: a quarterstaff's
+implicit, the global stat, vanished from the search. It now leaves with the Spirit row alone.
+propAt20Quality answers the least number the trade site may show for the same item (both round, each at its own quality);
+propToFilter holds a minimum at or under it. A Temple Maul listed at 77.81 physical dps was searched from 78.
+
+diff --git a/renderer/src/parser/calc-q20.ts b/renderer/src/parser/calc-q20.ts
+index 690fff0..b6d6291 100644
+--- a/renderer/src/parser/calc-q20.ts
++++ b/renderer/src/parser/calc-q20.ts
+@@ -95,13 +95,16 @@ export function propAt20Quality(
+   total: number,
+   statRefs: { flat: string[]; incr: string[] },
+   item: ParsedItem,
+-): { roll: StatRoll; sources: StatSource[] } {
++): { roll: StatRoll; sources: StatSource[]; lowest: number } {
+   const { incr, flat, sources } = calcPropBase(statRefs, item);
+   const base = calcFlat(total, incr.value, item.quality) - flat.value;
+   const quality = itemIsModifiable(item)
+     ? Math.max(20, item.quality ?? 0)
+     : (item.quality ?? 0);
++  const rescale = (1 + quality / 100) / (1 + (item.quality ?? 0) / 100);
+   return {
++    // EW: the least the copied number, itself rounded, stands for at that quality (ee2/0012)
++    lowest: rescale === 1 ? Infinity : (total - 0.5) * rescale,
+     roll: {
+       value: calcIncreased(base + flat.value, incr.value, quality),
+       min: calcIncreased(base + flat.min, incr.min, quality),
+diff --git a/renderer/src/web/price-check/filters/pseudo/item-property.ts b/renderer/src/web/price-check/filters/pseudo/item-property.ts
+index 9b601f2..3204b15 100644
+--- a/renderer/src/web/price-check/filters/pseudo/item-property.ts
++++ b/renderer/src/web/price-check/filters/pseudo/item-property.ts
+@@ -74,6 +74,7 @@ function armourProps(ctx: FiltersCreationContext) {
+           ref: "Armour: #",
+           tradeId: "item.armour",
+           roll: totalQ20.roll,
++          lowest: totalQ20.lowest + 0.5,
+           sources: totalQ20.sources,
+           disabled: !isSingleAttrArmour(item),
+         },
+@@ -95,6 +96,7 @@ function armourProps(ctx: FiltersCreationContext) {
+           ref: "Evasion Rating: #",
+           tradeId: "item.evasion_rating",
+           roll: totalQ20.roll,
++          lowest: totalQ20.lowest + 0.5,
+           sources: totalQ20.sources,
+           disabled: !isSingleAttrArmour(item),
+         },
+@@ -116,6 +118,7 @@ function armourProps(ctx: FiltersCreationContext) {
+           ref: "Energy Shield: #",
+           tradeId: "item.energy_shield",
+           roll: totalQ20.roll,
++          lowest: totalQ20.lowest + 0.5,
+           sources: totalQ20.sources,
+           disabled: !isSingleAttrArmour(item),
+         },
+@@ -253,6 +256,10 @@ function weaponProps(ctx: FiltersCreationContext) {
+     min: pdpsQ20.min + edps.min,
+     max: pdpsQ20.max + edps.max,
+   };
++  // EW: the site rounds both ends of the range, a half each at most (ee2/0012)
++  const pdpsLowest = item.weaponPHYSICAL
++    ? (physQ20.lowest - 0.5) * attackSpeed.roll.value
++    : 0;
+   const fireDps: StatRoll = {
+     value: fireDmg.roll.value * attackSpeed.roll.value,
+     min: fireDmg.roll.min * attackSpeed.roll.min,
+@@ -295,6 +302,7 @@ function weaponProps(ctx: FiltersCreationContext) {
+           ref: "Total DPS: #",
+           tradeId: "item.total_dps",
+           roll: dps,
++          lowest: pdpsLowest + edps.value,
+           sources: [eleDmg.sources, physQ20.sources].flat(),
+           disabled: false,
+         },
+@@ -335,6 +343,7 @@ function weaponProps(ctx: FiltersCreationContext) {
+           ref: "Physical DPS: #",
+           tradeId: "item.physical_dps",
+           roll: pdpsQ20,
++          lowest: pdpsLowest,
+           sources: physQ20.sources,
+           disabled: !isPdpsImportant(item) || pdpsQ20.value / dps.value < 0.67,
+           hidden:
+@@ -442,7 +451,10 @@ function weaponProps(ctx: FiltersCreationContext) {
+     item.weaponPHYSICAL ||
+     item.weaponSPIRIT
+   ) {
+-    removeUsedStats(ctx, WEAPON_STATS);
++    // EW: local only on an item with a Spirit value of its own (ee2/0012)
++    const used = new Set(WEAPON_STATS);
++    if (!item.weaponSPIRIT) used.delete("#% increased Spirit");
++    removeUsedStats(ctx, used);
+   }
+ }
+ 
+@@ -662,6 +674,10 @@ function isPdpsImportant(item: ParsedItem) {
+     case ItemCategory.Spear:
+     case ItemCategory.Flail:
+     case ItemCategory.Trap:
++    // EW: the same local physical prefixes (ee2/0012)
++    case ItemCategory.Claw:
++    case ItemCategory.Dagger:
++    case ItemCategory.Talisman:
+       return true;
+     default:
+       return false;
+@@ -678,6 +694,8 @@ export function propToFilter(
+     disabled?: StatFilter["disabled"];
+     hidden?: StatFilter["hidden"];
+     option?: StatFilter["option"];
++    /** EW: the least the trade site may show for this very item (ee2/0012) */
++    lowest?: number;
+   },
+   ctx: FiltersCreationContext,
+ ): StatFilter {
+@@ -720,6 +738,11 @@ export function propToFilter(
+   if (opts.disabled != null) filter.disabled = opts.disabled;
+   if (opts.hidden != null) filter.hidden = opts.hidden;
+   if (opts.option != null) filter.option = opts.option;
++  const lowest = Math.floor(opts.lowest ?? Infinity);
++  if (typeof filter.roll?.min === "number" && filter.roll.min > lowest) {
++    filter.roll.min = lowest;
++    filter.roll.default.min = lowest;
++  }
+ 
+   return filter;
+ }

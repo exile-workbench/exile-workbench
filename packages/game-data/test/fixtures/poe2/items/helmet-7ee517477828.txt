@@ -1,0 +1,19 @@
+Item Class: Helmets
+Rarity: Rare
+Golem Veil
+Jade Tiara
+--------
+Energy Shield: 112 (augmented)
+--------
+Requires: Level 50, 71 Int
+--------
+Item Level: 51
+--------
+{ Prefix Modifier "Resolute" (Tier: 5) }
+54(43-55)% increased Energy Shield
+{ Prefix Modifier "Focused" (Tier: 7) }
++61(61-84) to Accuracy Rating
+{ Prefix Modifier "Teal" (Tier: 7) }
++53(35-54) to maximum Mana
+{ Suffix Modifier "of the Thunderhead" (Tier: 5) }
++23(21-25)% to Lightning Resistance

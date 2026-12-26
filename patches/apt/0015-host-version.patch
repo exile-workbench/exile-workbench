@@ -1,0 +1,25 @@
+apt/0015-host-version: APT main's /config hands the renderer hostVersion() from apps/overlay/src/main/overlay-build.ts,
+the overlay's package version and build revision as build-overlay.mjs defines them (the daemon's EW_BUILD form), never
+app.getVersion(), which answers Electron's version in an unpackaged run (S6 R10).
+
+diff --git a/main/src/server.ts b/main/src/server.ts
+index 8f9ab3d..8b5f6c1 100644
+--- a/main/src/server.ts
++++ b/main/src/server.ts
+@@ -7,6 +7,7 @@ import { EventEmitter } from 'events'
+ import * as fs from 'fs'
+ import * as path from 'path'
+ import { app } from 'electron'
++import { hostVersion } from '../../../../../apps/overlay/src/main/overlay-build'
+ import { IpcEvent, IpcEventPayload, HostState } from '../../ipc/types'
+ import { ConfigStore } from './host-files/ConfigStore'
+ import { addFileUploadRoutes } from './host-files/file-uploads'
+@@ -110,7 +111,7 @@ export async function startServer (
+     if (req.url === '/config') {
+       res.setHeader('content-type', 'application/json')
+       const resBody: HostState = {
+-        version: app.getVersion(),
++        version: hostVersion(),
+         updater: appUpdater.info,
+         contents: await configStore.load()
+       }

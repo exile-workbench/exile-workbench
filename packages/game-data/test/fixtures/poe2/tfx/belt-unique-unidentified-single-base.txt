@@ -1,0 +1,14 @@
+Item Class: Belts
+Rarity: Unique
+Mail Belt
+--------
+Requires: Level 40
+--------
+Item Level: 72
+--------
+{ Implicit Modifier }
+12(10-15)% reduced Flask Charges used
+{ Implicit Modifier }
+Has 2(1-3) Charm Slots
+--------
+Unidentified

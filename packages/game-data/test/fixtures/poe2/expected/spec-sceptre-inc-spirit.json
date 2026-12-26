@@ -1,0 +1,728 @@
+{
+  "oracle": "poe2/renderer/src: parseClipboard -> createPresets (the active preset) -> createTradeRequest over the suggester rung 0 (cloneStats + unimpose); pseudo rules on (#513); the live trade-data lookups stubbed to no-ops",
+  "item": "spec-sceptre-inc-spirit.txt",
+  "opts": {
+    "league": "Standard",
+    "currency": null,
+    "listingType": "securable",
+    "collapseListings": "api",
+    "activateStockFilter": false,
+    "searchStatRange": 10,
+    "useEn": true,
+    "defaultAllSelected": false
+  },
+  "active": "filters.preset_pseudo",
+  "parsed": {
+    "rarity": "Rare",
+    "category": "Sceptre",
+    "name": "Shrine Sceptre",
+    "refName": "Shrine Sceptre",
+    "itemLevel": 79,
+    "quality": null,
+    "isUnidentified": false,
+    "isCorrupted": false,
+    "isMirrored": false,
+    "isFractured": false,
+    "isSanctified": false,
+    "requires": {
+      "level": 72,
+      "str": 39,
+      "dex": 0,
+      "int": 98
+    },
+    "note": null,
+    "unknownModifiers": [],
+    "newMods": [
+      {
+        "info": {
+          "type": "skill",
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "Grants Skill: Level # Purity of Lightning",
+            "trade": {
+              "ids": {
+                "skill": [
+                  "skill.purity_of_lightning"
+                ]
+              }
+            },
+            "translation": {
+              "string": "Grants Skill: Level # Purity of Lightning"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 17,
+              "min": 17,
+              "max": 17
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Duke's",
+          "tier": 3,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% increased Spirit",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_3984865854"
+                ],
+                "fractured": [
+                  "fractured.stat_3984865854"
+                ],
+                "enchant": [
+                  "enchant.stat_3984865854"
+                ],
+                "rune": [
+                  "rune.stat_3984865854"
+                ],
+                "desecrated": [
+                  "desecrated.stat_3984865854"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% increased Spirit"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 52,
+              "min": 51,
+              "max": 55
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Arcing",
+          "tier": 4,
+          "tags": [
+            "Damage",
+            "Elemental",
+            "Lightning",
+            "Attack"
+          ]
+        },
+        "stats": [
+          {
+            "ref": "Allies in your Presence deal # to # added Attack Lightning Damage",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_2854751904"
+                ],
+                "fractured": [
+                  "fractured.stat_2854751904"
+                ],
+                "rune": [
+                  "rune.stat_2854751904"
+                ],
+                "desecrated": [
+                  "desecrated.stat_2854751904"
+                ]
+              }
+            },
+            "translation": {
+              "string": "Allies in your Presence deal # to # added Attack Lightning Damage"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 18,
+              "min": 17,
+              "max": 21
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Opalescent",
+          "tier": 5,
+          "tags": [
+            "Mana"
+          ]
+        },
+        "stats": [
+          {
+            "ref": "# to maximum Mana",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_1050105434"
+                ],
+                "implicit": [
+                  "implicit.stat_1050105434"
+                ],
+                "fractured": [
+                  "fractured.stat_1050105434"
+                ],
+                "enchant": [
+                  "enchant.stat_1050105434"
+                ],
+                "rune": [
+                  "rune.stat_1050105434"
+                ],
+                "desecrated": [
+                  "desecrated.stat_1050105434"
+                ],
+                "crafted": [
+                  "crafted.stat_1050105434"
+                ]
+              }
+            },
+            "translation": {
+              "string": "# to maximum Mana"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 83,
+              "min": 80,
+              "max": 89
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Excitement",
+          "tier": 6,
+          "tags": [
+            "Mana"
+          ]
+        },
+        "stats": [
+          {
+            "ref": "#% increased Mana Regeneration Rate",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_789117908"
+                ],
+                "implicit": [
+                  "implicit.stat_789117908"
+                ],
+                "fractured": [
+                  "fractured.stat_789117908"
+                ],
+                "enchant": [
+                  "enchant.stat_789117908"
+                ],
+                "rune": [
+                  "rune.stat_789117908"
+                ],
+                "desecrated": [
+                  "desecrated.stat_789117908"
+                ],
+                "crafted": [
+                  "crafted.stat_789117908"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% increased Mana Regeneration Rate"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 18,
+              "min": 10,
+              "max": 19
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Tutor",
+          "tier": 5,
+          "tags": [
+            "Life",
+            "Minion"
+          ]
+        },
+        "stats": [
+          {
+            "ref": "Minions have #% increased maximum Life",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_770672621"
+                ],
+                "fractured": [
+                  "fractured.stat_770672621"
+                ],
+                "rune": [
+                  "rune.stat_770672621"
+                ],
+                "desecrated": [
+                  "desecrated.stat_770672621"
+                ]
+              }
+            },
+            "translation": {
+              "string": "Minions have #% increased maximum Life"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 28,
+              "min": 26,
+              "max": 30
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Sage",
+          "tier": 3,
+          "tags": [
+            "Attribute"
+          ]
+        },
+        "stats": [
+          {
+            "ref": "# to Intelligence",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_328541901"
+                ],
+                "implicit": [
+                  "implicit.stat_328541901"
+                ],
+                "fractured": [
+                  "fractured.stat_328541901"
+                ],
+                "enchant": [
+                  "enchant.stat_328541901"
+                ],
+                "rune": [
+                  "rune.stat_328541901"
+                ],
+                "desecrated": [
+                  "desecrated.stat_328541901"
+                ],
+                "crafted": [
+                  "crafted.stat_328541901"
+                ]
+              }
+            },
+            "translation": {
+              "string": "# to Intelligence"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 27,
+              "min": 25,
+              "max": 27
+            }
+          }
+        ]
+      }
+    ],
+    "statsByType": [
+      {
+        "ref": "Grants Skill: Level # Purity of Lightning",
+        "type": "skill",
+        "sources": [
+          {
+            "value": 17,
+            "min": 17,
+            "max": 17
+          }
+        ]
+      },
+      {
+        "ref": "#% increased Spirit",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 52,
+            "min": 51,
+            "max": 55
+          }
+        ]
+      },
+      {
+        "ref": "Allies in your Presence deal # to # added Attack Lightning Damage",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 18,
+            "min": 17,
+            "max": 21
+          }
+        ]
+      },
+      {
+        "ref": "# to maximum Mana",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 83,
+            "min": 80,
+            "max": 89
+          }
+        ]
+      },
+      {
+        "ref": "#% increased Mana Regeneration Rate",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 18,
+            "min": 10,
+            "max": 19
+          }
+        ]
+      },
+      {
+        "ref": "Minions have #% increased maximum Life",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 28,
+            "min": 26,
+            "max": 30
+          }
+        ]
+      },
+      {
+        "ref": "# to Intelligence",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 27,
+            "min": 25,
+            "max": 27
+          }
+        ]
+      }
+    ]
+  },
+  "filters": {
+    "searchExact": {
+      "baseType": "Shrine Sceptre",
+      "baseTypeTrade": "Shrine Sceptre"
+    },
+    "trade": {
+      "offline": false,
+      "onlineInLeague": false,
+      "listingType": "securable",
+      "listed": null,
+      "league": "Standard",
+      "collapseListings": "api"
+    },
+    "searchRelaxed": {
+      "category": "Sceptre",
+      "disabled": false
+    },
+    "augmentSockets": {
+      "value": 1,
+      "disabled": true
+    },
+    "itemEditorSelection": {
+      "disabled": true,
+      "editing": false,
+      "value": "None"
+    },
+    "corrupted": {
+      "value": false,
+      "twice": false,
+      "exact": false
+    },
+    "rarity": {
+      "value": "nonunique",
+      "disabled": false
+    },
+    "itemLevel": {
+      "value": 79,
+      "disabled": true
+    },
+    "tempAugmentStorage": []
+  },
+  "stats": [
+    {
+      "tradeId": [
+        "item.spirit"
+      ],
+      "statRef": "Spirit: #%",
+      "text": "Spirit: #%",
+      "tag": "property",
+      "disabled": false,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Duke's",
+          "tier": 3,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 152,
+        "min": 151,
+        "default": {
+          "min": 151,
+          "max": 155
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.25
+      }
+    },
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_intelligence"
+      ],
+      "statRef": "+# total to Intelligence",
+      "text": "+# total to Intelligence ",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Sage",
+          "tier": 3,
+          "tags": [
+            "Attribute"
+          ]
+        }
+      ],
+      "roll": {
+        "value": 27,
+        "min": 25,
+        "default": {
+          "min": 25,
+          "max": 27
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 1
+      }
+    },
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_mana"
+      ],
+      "statRef": "+# total maximum Mana",
+      "text": "+# total maximum Mana ",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Opalescent",
+          "tier": 5,
+          "tags": [
+            "Mana"
+          ]
+        },
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Sage",
+          "tier": 3,
+          "tags": [
+            "Attribute"
+          ]
+        }
+      ],
+      "roll": {
+        "value": 137,
+        "min": 130,
+        "default": {
+          "min": 130,
+          "max": 143
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.5384615384615384
+      }
+    },
+    {
+      "tradeId": [
+        "skill.purity_of_lightning"
+      ],
+      "statRef": "Grants Skill: Level # Purity of Lightning",
+      "text": "Grants Skill: Level # Purity of Lightning",
+      "tag": "skill",
+      "disabled": true,
+      "hidden": "filters.hide_not_max_level",
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "skill",
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 17,
+        "min": 17,
+        "default": {
+          "min": 17,
+          "max": 17
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 1
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_2854751904"
+      ],
+      "statRef": "Allies in your Presence deal # to # added Attack Lightning Damage",
+      "text": "Allies in your Presence deal # to # added Attack Lightning Damage",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Arcing",
+          "tier": 4,
+          "tags": [
+            "Damage",
+            "Elemental",
+            "Lightning",
+            "Attack"
+          ]
+        }
+      ],
+      "roll": {
+        "value": 18,
+        "min": 17,
+        "default": {
+          "min": 17,
+          "max": 20
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.25
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_789117908"
+      ],
+      "statRef": "#% increased Mana Regeneration Rate",
+      "text": "#% increased Mana Regeneration Rate",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Excitement",
+          "tier": 6,
+          "tags": [
+            "Mana"
+          ]
+        }
+      ],
+      "roll": {
+        "value": 18,
+        "min": 16,
+        "default": {
+          "min": 16,
+          "max": 19
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.8888888888888888
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_770672621"
+      ],
+      "statRef": "Minions have #% increased maximum Life",
+      "text": "Minions have #% increased maximum Life",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Tutor",
+          "tier": 5,
+          "tags": [
+            "Life",
+            "Minion"
+          ]
+        }
+      ],
+      "roll": {
+        "value": 28,
+        "min": 26,
+        "default": {
+          "min": 26,
+          "max": 30
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.5
+      }
+    }
+  ],
+  "rung0": {
+    "stats": [
+      "item.spirit",
+      "pseudo.pseudo_total_intelligence",
+      "pseudo.pseudo_total_mana",
+      "explicit.stat_2854751904",
+      "explicit.stat_789117908",
+      "explicit.stat_770672621"
+    ],
+    "body": "{\"query\":{\"status\":{\"option\":\"securable\"},\"stats\":[{\"type\":\"and\",\"filters\":[{\"id\":\"pseudo.pseudo_total_intelligence\",\"value\":{\"min\":25},\"disabled\":false},{\"id\":\"pseudo.pseudo_total_mana\",\"value\":{\"min\":130},\"disabled\":false},{\"id\":\"explicit.stat_2854751904\",\"value\":{\"min\":17},\"disabled\":false},{\"id\":\"explicit.stat_789117908\",\"value\":{\"min\":16},\"disabled\":false},{\"id\":\"explicit.stat_770672621\",\"value\":{\"min\":26},\"disabled\":false}]}],\"filters\":{\"trade_filters\":{\"filters\":{\"collapse\":{\"option\":\"true\"}}},\"type_filters\":{\"filters\":{\"category\":{\"option\":\"weapon.sceptre\"},\"rarity\":{\"option\":\"nonunique\"}}},\"misc_filters\":{\"filters\":{\"identified\":{\"option\":\"true\"},\"corrupted\":{\"option\":\"false\"},\"mirrored\":{\"option\":\"false\"},\"sanctified\":{\"option\":\"false\"}}},\"equipment_filters\":{\"filters\":{\"spirit\":{\"min\":151}}}}},\"sort\":{\"price\":\"asc\"}}",
+    "bodyError": null
+  }
+}

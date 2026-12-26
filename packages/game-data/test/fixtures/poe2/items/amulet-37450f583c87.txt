@@ -1,0 +1,22 @@
+Item Class: Amulets
+Rarity: Rare
+Oblivion Braid
+Bloodstone Amulet
+--------
+Requires: Level 48
+--------
+Item Level: 66
+--------
+{ Implicit Modifier }
++31(30-40) to maximum Life
+--------
+{ Prefix Modifier "Professor's" (Tier: 3) }
+22(18-22)% increased Spell Damage
+{ Prefix Modifier "Glowing" (Tier: 7) }
++28(25-33) to maximum Energy Shield
+{ Suffix Modifier "of the Falcon" (Tier: 5) }
++18(17-20) to Dexterity
+{ Suffix Modifier "of the Polar Bear" (Tier: 3) }
++33(31-35)% to Cold Resistance
+{ Suffix Modifier "of Convalescence" (Tier: 4) }
+16.6(13.1-18) Life Regeneration per second

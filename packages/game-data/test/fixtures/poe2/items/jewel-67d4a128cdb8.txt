@@ -1,0 +1,15 @@
+Item Class: Jewels
+Rarity: Rare
+Gale Curio
+Sapphire
+--------
+Item Level: 22
+--------
+{ Prefix Modifier "Serene" (Tier: 1) }
+12(10-15)% faster start of Energy Shield Recharge
+{ Suffix Modifier "of Energy" (Tier: 1) }
+12(5-15)% increased Mana Regeneration Rate
+{ Suffix Modifier "of Ailing" (Tier: 1) }
+10(5-15)% increased chance to inflict Ailments
+{ Prefix Modifier "Sacrificial" (Tier: 1) }
+Offerings have 20(15-25)% increased Maximum Life

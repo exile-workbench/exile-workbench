@@ -1,0 +1,23 @@
+Item Class: Body Armours
+Rarity: Rare
+Gale Mantle
+Shrouded Mail
+--------
+Armour: 273
+Evasion Rating: 248
+--------
+Requires: Level 70, 67 Str, 67 Dex
+--------
+Item Level: 71
+--------
+{ Implicit Modifier }
++24(20-25)% to Cold Resistance
+--------
+{ Prefix Modifier "Baronness'" (Tier: 7) }
++36(34-37) to Spirit
+{ Suffix Modifier "of the Whelpling" (Tier: 8) }
++7(6-10)% to Fire Resistance
+{ Suffix Modifier "of Covering" (Tier: 6) }
++15(14-19)% of Armour also applies to Elemental Damage
+{ Suffix Modifier "of Steel Skin" (Tier: 6) }
++87(73-97) to Stun Threshold

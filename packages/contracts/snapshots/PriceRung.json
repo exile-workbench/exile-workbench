@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "droppedId": {
+      "type": "string"
+    },
+    "droppedText": {
+      "type": "string"
+    },
+    "totalBefore": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "totalAfter": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "droppedKey": {
+      "type": "string"
+    }
+  },
+  "required": ["droppedId", "droppedText", "totalBefore", "totalAfter"],
+  "additionalProperties": false
+}

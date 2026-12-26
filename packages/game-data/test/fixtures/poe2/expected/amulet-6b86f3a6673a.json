@@ -1,0 +1,740 @@
+{
+  "oracle": "poe2/renderer/src: parseClipboard -> createPresets (the active preset) -> createTradeRequest over the suggester rung 0 (cloneStats + unimpose); pseudo rules on (#513); the live trade-data lookups stubbed to no-ops",
+  "item": "amulet-6b86f3a6673a.txt",
+  "opts": {
+    "league": "Standard",
+    "currency": null,
+    "listingType": "securable",
+    "collapseListings": "api",
+    "activateStockFilter": false,
+    "searchStatRange": 10,
+    "useEn": true,
+    "defaultAllSelected": false
+  },
+  "active": "filters.preset_pseudo",
+  "parsed": {
+    "rarity": "Rare",
+    "category": "Amulet",
+    "name": "Amber Amulet",
+    "refName": "Amber Amulet",
+    "itemLevel": 81,
+    "quality": null,
+    "isUnidentified": false,
+    "isCorrupted": false,
+    "isMirrored": false,
+    "isFractured": false,
+    "isSanctified": false,
+    "requires": {
+      "level": 60,
+      "str": 0,
+      "dex": 0,
+      "int": 0
+    },
+    "note": null,
+    "unknownModifiers": [],
+    "newMods": [
+      {
+        "info": {
+          "type": "implicit",
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "# to Strength",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_4080418644"
+                ],
+                "implicit": [
+                  "implicit.stat_4080418644"
+                ],
+                "fractured": [
+                  "fractured.stat_4080418644"
+                ],
+                "enchant": [
+                  "enchant.stat_4080418644"
+                ],
+                "rune": [
+                  "rune.stat_4080418644"
+                ],
+                "desecrated": [
+                  "desecrated.stat_4080418644"
+                ],
+                "crafted": [
+                  "crafted.stat_4080418644"
+                ]
+              }
+            },
+            "translation": {
+              "string": "# to Strength"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 15,
+              "min": 10,
+              "max": 15
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Dauntless",
+          "tier": 3,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% increased maximum Energy Shield",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_2482852589"
+                ],
+                "fractured": [
+                  "fractured.stat_2482852589"
+                ],
+                "enchant": [
+                  "enchant.stat_2482852589"
+                ],
+                "desecrated": [
+                  "desecrated.stat_2482852589"
+                ],
+                "crafted": [
+                  "crafted.stat_2482852589"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% increased maximum Energy Shield"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 37,
+              "min": 33,
+              "max": 38
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Confident",
+          "tier": 1,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% increased maximum Life",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_983749596"
+                ],
+                "implicit": [
+                  "implicit.stat_983749596"
+                ],
+                "fractured": [
+                  "fractured.stat_983749596"
+                ],
+                "rune": [
+                  "rune.stat_983749596"
+                ],
+                "desecrated": [
+                  "desecrated.stat_983749596"
+                ],
+                "crafted": [
+                  "crafted.stat_983749596"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% increased maximum Life"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 8,
+              "min": 7,
+              "max": 8
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Gentian",
+          "tier": 6,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "# to maximum Mana",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_1050105434"
+                ],
+                "implicit": [
+                  "implicit.stat_1050105434"
+                ],
+                "fractured": [
+                  "fractured.stat_1050105434"
+                ],
+                "enchant": [
+                  "enchant.stat_1050105434"
+                ],
+                "rune": [
+                  "rune.stat_1050105434"
+                ],
+                "desecrated": [
+                  "desecrated.stat_1050105434"
+                ],
+                "crafted": [
+                  "crafted.stat_1050105434"
+                ]
+              }
+            },
+            "translation": {
+              "string": "# to maximum Mana"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 91,
+              "min": 90,
+              "max": 104
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Enchanter",
+          "tier": 2,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "# to Level of all Spell Skills",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_124131830"
+                ],
+                "fractured": [
+                  "fractured.stat_124131830"
+                ],
+                "rune": [
+                  "rune.stat_124131830"
+                ],
+                "desecrated": [
+                  "desecrated.stat_124131830"
+                ],
+                "crafted": [
+                  "crafted.stat_124131830"
+                ]
+              }
+            },
+            "translation": {
+              "string": "# to Level of all Spell Skills"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 2,
+              "min": 2,
+              "max": 2
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Rage",
+          "tier": 4,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% increased Critical Damage Bonus",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_3556824919"
+                ],
+                "fractured": [
+                  "fractured.stat_3556824919"
+                ],
+                "enchant": [
+                  "enchant.stat_3556824919"
+                ],
+                "desecrated": [
+                  "desecrated.stat_3556824919"
+                ],
+                "crafted": [
+                  "crafted.stat_3556824919"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% increased Critical Damage Bonus"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 22,
+              "min": 20,
+              "max": 24
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Tempest",
+          "tier": 4,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% to Lightning Resistance",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_1671376347"
+                ],
+                "implicit": [
+                  "implicit.stat_1671376347"
+                ],
+                "fractured": [
+                  "fractured.stat_1671376347"
+                ],
+                "enchant": [
+                  "enchant.stat_1671376347"
+                ],
+                "rune": [
+                  "rune.stat_1671376347"
+                ],
+                "desecrated": [
+                  "desecrated.stat_1671376347"
+                ],
+                "crafted": [
+                  "crafted.stat_1671376347"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% to Lightning Resistance"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 27,
+              "min": 26,
+              "max": 30
+            }
+          }
+        ]
+      }
+    ],
+    "statsByType": [
+      {
+        "ref": "# to Strength",
+        "type": "implicit",
+        "sources": [
+          {
+            "value": 15,
+            "min": 10,
+            "max": 15
+          }
+        ]
+      },
+      {
+        "ref": "#% increased maximum Energy Shield",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 37,
+            "min": 33,
+            "max": 38
+          }
+        ]
+      },
+      {
+        "ref": "#% increased maximum Life",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 8,
+            "min": 7,
+            "max": 8
+          }
+        ]
+      },
+      {
+        "ref": "# to maximum Mana",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 91,
+            "min": 90,
+            "max": 104
+          }
+        ]
+      },
+      {
+        "ref": "# to Level of all Spell Skills",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 2,
+            "min": 2,
+            "max": 2
+          }
+        ]
+      },
+      {
+        "ref": "#% increased Critical Damage Bonus",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 22,
+            "min": 20,
+            "max": 24
+          }
+        ]
+      },
+      {
+        "ref": "#% to Lightning Resistance",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 27,
+            "min": 26,
+            "max": 30
+          }
+        ]
+      }
+    ]
+  },
+  "filters": {
+    "searchExact": {
+      "baseType": "Amber Amulet",
+      "baseTypeTrade": "Amber Amulet"
+    },
+    "trade": {
+      "offline": false,
+      "onlineInLeague": false,
+      "listingType": "securable",
+      "listed": null,
+      "league": "Standard",
+      "collapseListings": "api"
+    },
+    "searchRelaxed": {
+      "category": "Amulet",
+      "disabled": false
+    },
+    "itemEditorSelection": {
+      "disabled": true,
+      "editing": false,
+      "value": "None"
+    },
+    "corrupted": {
+      "value": false,
+      "twice": false,
+      "exact": false
+    },
+    "rarity": {
+      "value": "nonunique",
+      "disabled": false
+    },
+    "itemLevel": {
+      "value": 81,
+      "disabled": true
+    }
+  },
+  "stats": [
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_elemental_resistance"
+      ],
+      "statRef": "#% total Elemental Resistance",
+      "text": "#% total Elemental Resistance ",
+      "tag": "pseudo",
+      "disabled": false,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Tempest",
+          "tier": 4,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 27,
+        "min": 26,
+        "default": {
+          "min": 26,
+          "max": 30
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.25
+      }
+    },
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_lightning_resistance"
+      ],
+      "statRef": "#% total to Lightning Resistance",
+      "text": "#% total to Lightning Resistance ",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": "filters.hide_ele_res",
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Tempest",
+          "tier": 4,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 27,
+        "min": 26,
+        "default": {
+          "min": 26,
+          "max": 30
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.25
+      }
+    },
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_strength"
+      ],
+      "statRef": "+# total to Strength",
+      "text": "+# total to Strength ",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "implicit",
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 15,
+        "min": 13,
+        "default": {
+          "min": 13,
+          "max": 15
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 1
+      }
+    },
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_mana"
+      ],
+      "statRef": "+# total maximum Mana",
+      "text": "+# total maximum Mana ",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Gentian",
+          "tier": 6,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 91,
+        "min": 90,
+        "default": {
+          "min": 90,
+          "max": 101
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.07142857142857142
+      }
+    },
+    {
+      "tradeId": [
+        "pseudo.pseudo_increased_energy_shield"
+      ],
+      "statRef": "#% total increased maximum Energy Shield",
+      "text": "#% total increased maximum Energy Shield ",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Dauntless",
+          "tier": 3,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 37,
+        "min": 33,
+        "default": {
+          "min": 33,
+          "max": 38
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.8
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_983749596"
+      ],
+      "statRef": "#% increased maximum Life",
+      "text": "#% increased maximum Life",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Confident",
+          "tier": 1,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 8,
+        "min": 7,
+        "default": {
+          "min": 7,
+          "max": 8
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 1
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_124131830"
+      ],
+      "statRef": "# to Level of all Spell Skills",
+      "text": "# to Level of all Spell Skills",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Enchanter",
+          "tier": 2,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 2,
+        "min": 2,
+        "default": {
+          "min": 2,
+          "max": 2
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 1
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_3556824919"
+      ],
+      "statRef": "#% increased Critical Damage Bonus",
+      "text": "#% increased Critical Damage Bonus",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Rage",
+          "tier": 4,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 22,
+        "min": 20,
+        "default": {
+          "min": 20,
+          "max": 24
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.5
+      }
+    }
+  ],
+  "rung0": {
+    "stats": [
+      "pseudo.pseudo_total_elemental_resistance",
+      "pseudo.pseudo_total_strength",
+      "pseudo.pseudo_total_mana",
+      "pseudo.pseudo_increased_energy_shield",
+      "explicit.stat_983749596",
+      "explicit.stat_124131830",
+      "explicit.stat_3556824919"
+    ],
+    "body": "{\"query\":{\"status\":{\"option\":\"securable\"},\"stats\":[{\"type\":\"and\",\"filters\":[{\"id\":\"pseudo.pseudo_total_elemental_resistance\",\"value\":{\"min\":26},\"disabled\":false},{\"id\":\"pseudo.pseudo_total_strength\",\"value\":{\"min\":13},\"disabled\":false},{\"id\":\"pseudo.pseudo_total_mana\",\"value\":{\"min\":90},\"disabled\":false},{\"id\":\"pseudo.pseudo_increased_energy_shield\",\"value\":{\"min\":33},\"disabled\":false},{\"id\":\"explicit.stat_983749596\",\"value\":{\"min\":7},\"disabled\":false},{\"id\":\"explicit.stat_124131830\",\"value\":{\"min\":2},\"disabled\":false},{\"id\":\"explicit.stat_3556824919\",\"value\":{\"min\":20},\"disabled\":false}]}],\"filters\":{\"trade_filters\":{\"filters\":{\"collapse\":{\"option\":\"true\"}}},\"type_filters\":{\"filters\":{\"category\":{\"option\":\"accessory.amulet\"},\"rarity\":{\"option\":\"nonunique\"}}},\"misc_filters\":{\"filters\":{\"identified\":{\"option\":\"true\"},\"corrupted\":{\"option\":\"false\"},\"mirrored\":{\"option\":\"false\"},\"sanctified\":{\"option\":\"false\"}}}}},\"sort\":{\"price\":\"asc\"}}",
+    "bodyError": null
+  }
+}

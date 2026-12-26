@@ -1,0 +1,5 @@
+Item Class: Socketable
+Rarity: Currency
+Atziri's Soul Core of Alacrity
+--------
+Stack Size: 1/10

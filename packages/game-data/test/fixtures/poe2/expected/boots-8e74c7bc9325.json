@@ -1,0 +1,499 @@
+{
+  "oracle": "poe2/renderer/src: parseClipboard -> createPresets (the active preset) -> createTradeRequest over the suggester rung 0 (cloneStats + unimpose); pseudo rules on (#513); the live trade-data lookups stubbed to no-ops",
+  "item": "boots-8e74c7bc9325.txt",
+  "opts": {
+    "league": "Standard",
+    "currency": null,
+    "listingType": "securable",
+    "collapseListings": "api",
+    "activateStockFilter": false,
+    "searchStatRange": 10,
+    "useEn": true,
+    "defaultAllSelected": false
+  },
+  "active": "filters.preset_pseudo",
+  "parsed": {
+    "rarity": "Rare",
+    "category": "Boots",
+    "name": "Charmed Shoes",
+    "refName": "Charmed Shoes",
+    "itemLevel": 80,
+    "quality": null,
+    "isUnidentified": false,
+    "isCorrupted": false,
+    "isMirrored": false,
+    "isFractured": false,
+    "isSanctified": false,
+    "requires": {
+      "level": 70,
+      "str": 0,
+      "dex": 51,
+      "int": 51
+    },
+    "note": null,
+    "unknownModifiers": [],
+    "newMods": [
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Illusionist's",
+          "tier": 3,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% increased Evasion and Energy Shield",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_1999113824"
+                ],
+                "fractured": [
+                  "fractured.stat_1999113824"
+                ],
+                "enchant": [
+                  "enchant.stat_1999113824"
+                ],
+                "desecrated": [
+                  "desecrated.stat_1999113824"
+                ],
+                "crafted": [
+                  "crafted.stat_1999113824"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% increased Evasion and Energy Shield"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 31,
+              "min": 27,
+              "max": 32
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Diversion",
+          "tier": 2,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "Gain Deflection Rating equal to #% of Evasion Rating",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_3033371881"
+                ],
+                "implicit": [
+                  "implicit.stat_3033371881"
+                ],
+                "fractured": [
+                  "fractured.stat_3033371881"
+                ],
+                "rune": [
+                  "rune.stat_3033371881"
+                ],
+                "desecrated": [
+                  "desecrated.stat_3033371881"
+                ]
+              }
+            },
+            "translation": {
+              "string": "Gain Deflection Rating equal to #% of Evasion Rating"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 18,
+              "min": 18,
+              "max": 20
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Buffering",
+          "tier": 1,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% increased Energy Shield Recharge Rate",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_2339757871"
+                ],
+                "implicit": [
+                  "implicit.stat_2339757871"
+                ],
+                "fractured": [
+                  "fractured.stat_2339757871"
+                ],
+                "rune": [
+                  "rune.stat_2339757871"
+                ],
+                "desecrated": [
+                  "desecrated.stat_2339757871"
+                ],
+                "crafted": [
+                  "crafted.stat_2339757871"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% increased Energy Shield Recharge Rate"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 19,
+              "min": 16,
+              "max": 19
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Titanium Skin",
+          "tier": 1,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "# to Stun Threshold",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_915769802"
+                ],
+                "fractured": [
+                  "fractured.stat_915769802"
+                ],
+                "rune": [
+                  "rune.stat_915769802"
+                ],
+                "desecrated": [
+                  "desecrated.stat_915769802"
+                ],
+                "crafted": [
+                  "crafted.stat_915769802"
+                ]
+              }
+            },
+            "translation": {
+              "string": "# to Stun Threshold"
+            },
+            "roll": {
+              "unscalable": false,
+              "legacy": true,
+              "dp": false,
+              "value": 385,
+              "min": 305,
+              "max": 385
+            }
+          }
+        ]
+      }
+    ],
+    "statsByType": [
+      {
+        "ref": "#% increased Evasion and Energy Shield",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 31,
+            "min": 27,
+            "max": 32
+          }
+        ]
+      },
+      {
+        "ref": "Gain Deflection Rating equal to #% of Evasion Rating",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 18,
+            "min": 18,
+            "max": 20
+          }
+        ]
+      },
+      {
+        "ref": "#% increased Energy Shield Recharge Rate",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 19,
+            "min": 16,
+            "max": 19
+          }
+        ]
+      },
+      {
+        "ref": "# to Stun Threshold",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 385,
+            "min": 305,
+            "max": 385
+          }
+        ]
+      }
+    ]
+  },
+  "filters": {
+    "searchExact": {
+      "baseType": "Charmed Shoes",
+      "baseTypeTrade": "Charmed Shoes"
+    },
+    "trade": {
+      "offline": false,
+      "onlineInLeague": false,
+      "listingType": "securable",
+      "listed": null,
+      "league": "Standard",
+      "collapseListings": "api"
+    },
+    "searchRelaxed": {
+      "category": "Boots",
+      "disabled": false
+    },
+    "augmentSockets": {
+      "value": 1,
+      "disabled": true
+    },
+    "itemEditorSelection": {
+      "disabled": true,
+      "editing": false,
+      "value": "None"
+    },
+    "corrupted": {
+      "value": false,
+      "twice": false,
+      "exact": false
+    },
+    "rarity": {
+      "value": "nonunique",
+      "disabled": false
+    },
+    "itemLevel": {
+      "value": 80,
+      "disabled": true
+    },
+    "tempAugmentStorage": []
+  },
+  "stats": [
+    {
+      "tradeId": [
+        "item.evasion_rating"
+      ],
+      "statRef": "Evasion Rating: #",
+      "text": "Evasion Rating: #",
+      "tag": "property",
+      "disabled": false,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Illusionist's",
+          "tier": 3,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 201,
+        "min": 195,
+        "default": {
+          "min": 195,
+          "max": 204
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.7999999999999978
+      }
+    },
+    {
+      "tradeId": [
+        "item.energy_shield"
+      ],
+      "statRef": "Energy Shield: #",
+      "text": "Energy Shield: #",
+      "tag": "property",
+      "disabled": false,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Illusionist's",
+          "tier": 3,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 61,
+        "min": 59,
+        "default": {
+          "min": 59,
+          "max": 62
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.7999999999999982
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_3033371881"
+      ],
+      "statRef": "Gain Deflection Rating equal to #% of Evasion Rating",
+      "text": "Gain Deflection Rating equal to #% of Evasion Rating",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Diversion",
+          "tier": 2,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 18,
+        "min": 18,
+        "default": {
+          "min": 18,
+          "max": 20
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_2339757871"
+      ],
+      "statRef": "#% increased Energy Shield Recharge Rate",
+      "text": "#% increased Energy Shield Recharge Rate",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Buffering",
+          "tier": 1,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 19,
+        "min": 17,
+        "default": {
+          "min": 17,
+          "max": 19
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 1
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_915769802"
+      ],
+      "statRef": "# to Stun Threshold",
+      "text": "# to Stun Threshold",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Titanium Skin",
+          "tier": 1,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 385,
+        "min": 346,
+        "default": {
+          "min": 346,
+          "max": 385
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 1
+      }
+    },
+    {
+      "tradeId": [
+        "item.has_empty_modifier"
+      ],
+      "statRef": "# Empty Modifier",
+      "text": "# Empty Modifier",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": "filters.hide_empty_mod",
+      "option": {
+        "value": 1
+      },
+      "oils": null,
+      "sources": [],
+      "roll": {
+        "value": 2,
+        "min": 2,
+        "default": {
+          "min": 2,
+          "max": 2
+        },
+        "dp": false,
+        "isNegated": false
+      }
+    }
+  ],
+  "rung0": {
+    "stats": [
+      "item.evasion_rating",
+      "item.energy_shield",
+      "explicit.stat_3033371881",
+      "explicit.stat_2339757871",
+      "explicit.stat_915769802"
+    ],
+    "body": "{\"query\":{\"status\":{\"option\":\"securable\"},\"stats\":[{\"type\":\"and\",\"filters\":[{\"id\":\"explicit.stat_3033371881\",\"value\":{\"min\":18},\"disabled\":false},{\"id\":\"explicit.stat_2339757871\",\"value\":{\"min\":17},\"disabled\":false},{\"id\":\"explicit.stat_915769802\",\"value\":{\"min\":346},\"disabled\":false}]}],\"filters\":{\"trade_filters\":{\"filters\":{\"collapse\":{\"option\":\"true\"}}},\"type_filters\":{\"filters\":{\"category\":{\"option\":\"armour.boots\"},\"rarity\":{\"option\":\"nonunique\"}}},\"misc_filters\":{\"filters\":{\"identified\":{\"option\":\"true\"},\"corrupted\":{\"option\":\"false\"},\"mirrored\":{\"option\":\"false\"},\"sanctified\":{\"option\":\"false\"}}},\"equipment_filters\":{\"filters\":{\"ev\":{\"min\":195},\"es\":{\"min\":59}}}}},\"sort\":{\"price\":\"asc\"}}",
+    "bodyError": null
+  }
+}

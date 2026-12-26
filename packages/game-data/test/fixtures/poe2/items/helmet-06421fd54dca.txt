@@ -1,0 +1,21 @@
+Item Class: Helmets
+Rarity: Rare
+Fate Salvation
+Noble Greathelm
+--------
+Armour: 395 (augmented)
+--------
+Requires: Level 59, 83 Str
+--------
+Item Level: 77
+--------
+{ Prefix Modifier "Chieftain's" (Tier: 2) }
+33(33-38)% increased Armour
+{ Prefix Modifier "Hunter's" (Tier: 3) }
++346(237-346) to Accuracy Rating
+{ Prefix Modifier "Chieftain's" (Tier: 2) }
++30(27-32) to maximum Mana
+{ Suffix Modifier "of the Thunderhead" (Tier: 5) }
++22(21-25)% to Lightning Resistance
+{ Suffix Modifier "of Lining" (Tier: 3) }
++27(26-31)% of Armour also applies to Elemental Damage

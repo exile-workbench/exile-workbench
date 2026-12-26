@@ -1,0 +1,791 @@
+{
+  "oracle": "poe2/renderer/src: parseClipboard -> createPresets (the active preset) -> createTradeRequest over the suggester rung 0 (cloneStats + unimpose); pseudo rules on (#513); the live trade-data lookups stubbed to no-ops",
+  "item": "amulet-e6a829605f59.txt",
+  "opts": {
+    "league": "Standard",
+    "currency": null,
+    "listingType": "securable",
+    "collapseListings": "api",
+    "activateStockFilter": false,
+    "searchStatRange": 10,
+    "useEn": true,
+    "defaultAllSelected": false
+  },
+  "active": "filters.preset_pseudo",
+  "parsed": {
+    "rarity": "Rare",
+    "category": "Amulet",
+    "name": "Stellar Amulet",
+    "refName": "Stellar Amulet",
+    "itemLevel": 78,
+    "quality": null,
+    "isUnidentified": false,
+    "isCorrupted": false,
+    "isMirrored": false,
+    "isFractured": false,
+    "isSanctified": false,
+    "requires": {
+      "level": 48,
+      "str": 0,
+      "dex": 0,
+      "int": 0
+    },
+    "note": null,
+    "unknownModifiers": [
+      {
+        "text": "Allocates Serrated Edges",
+        "type": "enchant"
+      }
+    ],
+    "newMods": [
+      {
+        "info": {
+          "type": "enchant",
+          "tags": []
+        },
+        "stats": []
+      },
+      {
+        "info": {
+          "type": "implicit",
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "# to all Attributes",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_1379411836"
+                ],
+                "implicit": [
+                  "implicit.stat_1379411836"
+                ],
+                "fractured": [
+                  "fractured.stat_1379411836"
+                ],
+                "rune": [
+                  "rune.stat_1379411836"
+                ],
+                "desecrated": [
+                  "desecrated.stat_1379411836"
+                ]
+              }
+            },
+            "translation": {
+              "string": "# to all Attributes"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 6,
+              "min": 5,
+              "max": 7
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Stout",
+          "tier": 5,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "# to maximum Life",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_3299347043"
+                ],
+                "implicit": [
+                  "implicit.stat_3299347043"
+                ],
+                "fractured": [
+                  "fractured.stat_3299347043"
+                ],
+                "enchant": [
+                  "enchant.stat_3299347043"
+                ],
+                "rune": [
+                  "rune.stat_3299347043"
+                ],
+                "desecrated": [
+                  "desecrated.stat_3299347043"
+                ],
+                "crafted": [
+                  "crafted.stat_3299347043"
+                ]
+              }
+            },
+            "translation": {
+              "string": "# to maximum Life"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 62,
+              "min": 60,
+              "max": 69
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Teal",
+          "tier": 10,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "# to maximum Mana",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_1050105434"
+                ],
+                "implicit": [
+                  "implicit.stat_1050105434"
+                ],
+                "fractured": [
+                  "fractured.stat_1050105434"
+                ],
+                "enchant": [
+                  "enchant.stat_1050105434"
+                ],
+                "rune": [
+                  "rune.stat_1050105434"
+                ],
+                "desecrated": [
+                  "desecrated.stat_1050105434"
+                ],
+                "crafted": [
+                  "crafted.stat_1050105434"
+                ]
+              }
+            },
+            "translation": {
+              "string": "# to maximum Mana"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 40,
+              "min": 35,
+              "max": 54
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Baronness'",
+          "tier": 4,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "# to Spirit",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_3981240776"
+                ],
+                "implicit": [
+                  "implicit.stat_3981240776"
+                ],
+                "fractured": [
+                  "fractured.stat_3981240776"
+                ],
+                "enchant": [
+                  "enchant.stat_3981240776"
+                ],
+                "rune": [
+                  "rune.stat_3981240776"
+                ],
+                "desecrated": [
+                  "desecrated.stat_3981240776"
+                ],
+                "crafted": [
+                  "crafted.stat_3981240776"
+                ]
+              }
+            },
+            "translation": {
+              "string": "# to Spirit"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 35,
+              "min": 34,
+              "max": 37
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Variegation",
+          "tier": 3,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% to all Elemental Resistances",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_2901986750"
+                ],
+                "implicit": [
+                  "implicit.stat_2901986750"
+                ],
+                "fractured": [
+                  "fractured.stat_2901986750"
+                ],
+                "enchant": [
+                  "enchant.stat_2901986750"
+                ],
+                "rune": [
+                  "rune.stat_2901986750"
+                ],
+                "desecrated": [
+                  "desecrated.stat_2901986750"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% to all Elemental Resistances"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 12,
+              "min": 12,
+              "max": 14
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Volcano",
+          "tier": 3,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% to Fire Resistance",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_3372524247"
+                ],
+                "implicit": [
+                  "implicit.stat_3372524247"
+                ],
+                "fractured": [
+                  "fractured.stat_3372524247"
+                ],
+                "enchant": [
+                  "enchant.stat_3372524247"
+                ],
+                "rune": [
+                  "rune.stat_3372524247"
+                ],
+                "desecrated": [
+                  "desecrated.stat_3372524247"
+                ],
+                "crafted": [
+                  "crafted.stat_3372524247"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% to Fire Resistance"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 35,
+              "min": 31,
+              "max": 35
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Bliss",
+          "tier": 3,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% increased Mana Regeneration Rate",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_789117908"
+                ],
+                "implicit": [
+                  "implicit.stat_789117908"
+                ],
+                "fractured": [
+                  "fractured.stat_789117908"
+                ],
+                "enchant": [
+                  "enchant.stat_789117908"
+                ],
+                "rune": [
+                  "rune.stat_789117908"
+                ],
+                "desecrated": [
+                  "desecrated.stat_789117908"
+                ],
+                "crafted": [
+                  "crafted.stat_789117908"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% increased Mana Regeneration Rate"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 42,
+              "min": 40,
+              "max": 49
+            }
+          }
+        ]
+      }
+    ],
+    "statsByType": [
+      {
+        "ref": "# to all Attributes",
+        "type": "implicit",
+        "sources": [
+          {
+            "value": 6,
+            "min": 5,
+            "max": 7
+          }
+        ]
+      },
+      {
+        "ref": "# to maximum Life",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 62,
+            "min": 60,
+            "max": 69
+          }
+        ]
+      },
+      {
+        "ref": "# to maximum Mana",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 40,
+            "min": 35,
+            "max": 54
+          }
+        ]
+      },
+      {
+        "ref": "# to Spirit",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 35,
+            "min": 34,
+            "max": 37
+          }
+        ]
+      },
+      {
+        "ref": "#% to all Elemental Resistances",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 12,
+            "min": 12,
+            "max": 14
+          }
+        ]
+      },
+      {
+        "ref": "#% to Fire Resistance",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 35,
+            "min": 31,
+            "max": 35
+          }
+        ]
+      },
+      {
+        "ref": "#% increased Mana Regeneration Rate",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 42,
+            "min": 40,
+            "max": 49
+          }
+        ]
+      }
+    ]
+  },
+  "filters": {
+    "searchExact": {
+      "baseType": "Stellar Amulet",
+      "baseTypeTrade": "Stellar Amulet"
+    },
+    "trade": {
+      "offline": false,
+      "onlineInLeague": false,
+      "listingType": "securable",
+      "listed": null,
+      "league": "Standard",
+      "collapseListings": "api"
+    },
+    "searchRelaxed": {
+      "category": "Amulet",
+      "disabled": false
+    },
+    "itemEditorSelection": {
+      "disabled": true,
+      "editing": false,
+      "value": "None"
+    },
+    "corrupted": {
+      "value": false,
+      "twice": false,
+      "exact": false
+    },
+    "rarity": {
+      "value": "nonunique",
+      "disabled": false
+    },
+    "itemLevel": {
+      "value": 78,
+      "disabled": true
+    }
+  },
+  "stats": [
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_all_elemental_resistances"
+      ],
+      "statRef": "#% total to all Elemental Resistances",
+      "text": "#% total to all Elemental Resistances ",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": "filters.hide_total_all_res",
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Variegation",
+          "tier": 3,
+          "tags": []
+        },
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Volcano",
+          "tier": 3,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 12,
+        "min": 12,
+        "default": {
+          "min": 12,
+          "max": 14
+        },
+        "dp": false,
+        "isNegated": false
+      }
+    },
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_elemental_resistance"
+      ],
+      "statRef": "#% total Elemental Resistance",
+      "text": "#% total Elemental Resistance ",
+      "tag": "pseudo",
+      "disabled": false,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Variegation",
+          "tier": 3,
+          "tags": []
+        },
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Volcano",
+          "tier": 3,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 71,
+        "min": 67,
+        "default": {
+          "min": 67,
+          "max": 77
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.4
+      }
+    },
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_fire_resistance"
+      ],
+      "statRef": "#% total to Fire Resistance",
+      "text": "#% total to Fire Resistance ",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": "filters.hide_ele_res",
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Variegation",
+          "tier": 3,
+          "tags": []
+        },
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Volcano",
+          "tier": 3,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 47,
+        "min": 43,
+        "default": {
+          "min": 43,
+          "max": 49
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.6666666666666666
+      }
+    },
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_all_attributes"
+      ],
+      "statRef": "+# total to all Attributes",
+      "text": "+# total to all Attributes ",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "implicit",
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 6,
+        "min": 5,
+        "default": {
+          "min": 5,
+          "max": 7
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.5
+      }
+    },
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_life"
+      ],
+      "statRef": "+# total maximum Life",
+      "text": "+# total maximum Life ",
+      "tag": "pseudo",
+      "disabled": false,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "implicit",
+          "tags": []
+        },
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Stout",
+          "tier": 5,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 74,
+        "min": 70,
+        "default": {
+          "min": 70,
+          "max": 82
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.3076923076923077
+      }
+    },
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_mana"
+      ],
+      "statRef": "+# total maximum Mana",
+      "text": "+# total maximum Mana ",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "implicit",
+          "tags": []
+        },
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Teal",
+          "tier": 10,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 52,
+        "min": 46,
+        "default": {
+          "min": 46,
+          "max": 58
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.30434782608695654
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_3981240776"
+      ],
+      "statRef": "# to Spirit",
+      "text": "# to Spirit",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Baronness'",
+          "tier": 4,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 35,
+        "min": 34,
+        "default": {
+          "min": 34,
+          "max": 37
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.3333333333333333
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_789117908"
+      ],
+      "statRef": "#% increased Mana Regeneration Rate",
+      "text": "#% increased Mana Regeneration Rate",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Bliss",
+          "tier": 3,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 42,
+        "min": 40,
+        "default": {
+          "min": 40,
+          "max": 47
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.2222222222222222
+      }
+    }
+  ],
+  "rung0": {
+    "stats": [
+      "pseudo.pseudo_total_elemental_resistance",
+      "pseudo.pseudo_total_all_attributes",
+      "pseudo.pseudo_total_life",
+      "pseudo.pseudo_total_mana",
+      "explicit.stat_3981240776",
+      "explicit.stat_789117908"
+    ],
+    "body": "{\"query\":{\"status\":{\"option\":\"securable\"},\"stats\":[{\"type\":\"and\",\"filters\":[{\"id\":\"pseudo.pseudo_total_elemental_resistance\",\"value\":{\"min\":67},\"disabled\":false},{\"id\":\"pseudo.pseudo_total_all_attributes\",\"value\":{\"min\":5},\"disabled\":false},{\"id\":\"pseudo.pseudo_total_life\",\"value\":{\"min\":70},\"disabled\":false},{\"id\":\"pseudo.pseudo_total_mana\",\"value\":{\"min\":46},\"disabled\":false},{\"id\":\"explicit.stat_3981240776\",\"value\":{\"min\":34},\"disabled\":false},{\"id\":\"explicit.stat_789117908\",\"value\":{\"min\":40},\"disabled\":false}]}],\"filters\":{\"trade_filters\":{\"filters\":{\"collapse\":{\"option\":\"true\"}}},\"type_filters\":{\"filters\":{\"category\":{\"option\":\"accessory.amulet\"},\"rarity\":{\"option\":\"nonunique\"}}},\"misc_filters\":{\"filters\":{\"identified\":{\"option\":\"true\"},\"corrupted\":{\"option\":\"false\"},\"mirrored\":{\"option\":\"false\"},\"sanctified\":{\"option\":\"false\"}}}}},\"sort\":{\"price\":\"asc\"}}",
+    "bodyError": "refused: unmapped-lines: unmapped lines: enchant line: Allocates Serrated Edges"
+  }
+}

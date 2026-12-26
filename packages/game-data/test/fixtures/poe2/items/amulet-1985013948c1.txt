@@ -1,0 +1,20 @@
+Item Class: Amulets
+Rarity: Rare
+Agony Braid
+Jade Amulet
+--------
+Requires: Level 55
+--------
+Item Level: 70
+--------
+{ Implicit Modifier }
++11(10-15) to Dexterity
+--------
+{ Prefix Modifier "Fearless" (Tier: 4) }
+29(27-32)% increased maximum Energy Shield
+{ Prefix Modifier "Cerulean" (Tier: 9) }
++61(55-64) to maximum Mana
+{ Suffix Modifier "of the Thunderhead" (Tier: 5) }
++24(21-25)% to Lightning Resistance
+{ Suffix Modifier "of Serenity" (Tier: 2) }
+20(19-21)% of Damage taken Recouped as Mana

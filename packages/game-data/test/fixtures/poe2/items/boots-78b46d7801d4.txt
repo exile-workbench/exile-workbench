@@ -1,0 +1,20 @@
+Item Class: Boots
+Rarity: Rare
+Nemesis Trail
+Bastion Sabatons
+--------
+Armour: 237 (augmented)
+Evasion Rating: 214 (augmented)
+--------
+Requires: Level 59, 44 Str, 44 Dex
+--------
+Item Level: 77
+--------
+{ Prefix Modifier "Legend's" (Tier: 1) }
+93(92-100)% increased Armour and Evasion
+{ Suffix Modifier "of the Brute" (Tier: 8) }
++8(5-8) to Strength
+{ Suffix Modifier "of Flexure" (Tier: 1) }
+Gain Deflection Rating equal to 21(21-23)% of Evasion Rating
+{ Suffix Modifier "of Granite Skin" (Tier: 6) }
++122(98-124) to Stun Threshold

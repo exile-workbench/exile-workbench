@@ -1,0 +1,22 @@
+Item Class: Two Hand Maces
+Rarity: Rare
+Brood Mangler
+Zealot Greathammer
+--------
+Quality: +20% (augmented)
+Physical Damage: 120-162 (augmented)
+Critical Hit Chance: 5.00%
+Attacks per Second: 1.05
+--------
+Requires: Level 77, 182 Str
+--------
+Sockets: S S S 
+--------
+Item Level: 82
+--------
+{ Prefix Modifier "Bloodthirsty" (Tier: 4) — Damage, Physical, Attack }
+85(80-89)% increased Physical Damage
+{ Suffix Modifier "of the Titan" (Tier: 1) — Attribute }
++32(31-33) to Strength
+--------
+Corrupted

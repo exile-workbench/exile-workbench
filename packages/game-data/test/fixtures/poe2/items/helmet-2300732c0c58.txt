@@ -1,0 +1,19 @@
+Item Class: Helmets
+Rarity: Rare
+Plague Visage
+Jade Tiara
+--------
+Energy Shield: 73
+--------
+Requires: Level 50, 60 Int
+--------
+Item Level: 54
+--------
+{ Prefix Modifier "Steady" (Tier: 4) }
++188(168-236) to Accuracy Rating
+{ Prefix Modifier "Stout" (Tier: 6) }
++62(60-69) to maximum Life
+{ Prefix Modifier "Hoarder's" (Tier: 1) }
+16(16-19)% increased Rarity of Items found
+{ Suffix Modifier "of the Worthy" (Tier: 5) }
+15% reduced Attribute Requirements

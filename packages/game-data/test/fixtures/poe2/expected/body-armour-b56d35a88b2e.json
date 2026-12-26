@@ -1,0 +1,712 @@
+{
+  "oracle": "poe2/renderer/src: parseClipboard -> createPresets (the active preset) -> createTradeRequest over the suggester rung 0 (cloneStats + unimpose); pseudo rules on (#513); the live trade-data lookups stubbed to no-ops",
+  "item": "body-armour-b56d35a88b2e.txt",
+  "opts": {
+    "league": "Standard",
+    "currency": null,
+    "listingType": "securable",
+    "collapseListings": "api",
+    "activateStockFilter": false,
+    "searchStatRange": 10,
+    "useEn": true,
+    "defaultAllSelected": false
+  },
+  "active": "filters.preset_pseudo",
+  "parsed": {
+    "rarity": "Rare",
+    "category": "Body Armour",
+    "name": "Shrouded Mail",
+    "refName": "Shrouded Mail",
+    "itemLevel": 81,
+    "quality": null,
+    "isUnidentified": false,
+    "isCorrupted": false,
+    "isMirrored": false,
+    "isFractured": false,
+    "isSanctified": false,
+    "requires": {
+      "level": 70,
+      "str": 67,
+      "dex": 67,
+      "int": 0
+    },
+    "note": null,
+    "unknownModifiers": [],
+    "newMods": [
+      {
+        "info": {
+          "type": "implicit",
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% to Lightning Resistance",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_1671376347"
+                ],
+                "implicit": [
+                  "implicit.stat_1671376347"
+                ],
+                "fractured": [
+                  "fractured.stat_1671376347"
+                ],
+                "enchant": [
+                  "enchant.stat_1671376347"
+                ],
+                "rune": [
+                  "rune.stat_1671376347"
+                ],
+                "desecrated": [
+                  "desecrated.stat_1671376347"
+                ],
+                "crafted": [
+                  "crafted.stat_1671376347"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% to Lightning Resistance"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 21,
+              "min": 20,
+              "max": 25
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Centurion's",
+          "tier": 1,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "# to Armour",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_3484657501"
+                ],
+                "fractured": [
+                  "fractured.stat_3484657501"
+                ],
+                "rune": [
+                  "rune.stat_3484657501"
+                ],
+                "desecrated": [
+                  "desecrated.stat_3484657501"
+                ]
+              }
+            },
+            "translation": {
+              "string": "# to Armour"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 42,
+              "min": 42,
+              "max": 52
+            }
+          },
+          {
+            "ref": "# to Evasion Rating",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_53045048"
+                ],
+                "fractured": [
+                  "fractured.stat_53045048"
+                ],
+                "rune": [
+                  "rune.stat_53045048"
+                ],
+                "desecrated": [
+                  "desecrated.stat_53045048"
+                ]
+              }
+            },
+            "translation": {
+              "string": "# to Evasion Rating"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 45,
+              "min": 40,
+              "max": 50
+            }
+          },
+          {
+            "ref": "#% increased Armour and Evasion",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_2451402625"
+                ],
+                "fractured": [
+                  "fractured.stat_2451402625"
+                ],
+                "enchant": [
+                  "enchant.stat_2451402625"
+                ],
+                "desecrated": [
+                  "desecrated.stat_2451402625"
+                ],
+                "crafted": [
+                  "crafted.stat_2451402625"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% increased Armour and Evasion"
+            },
+            "roll": {
+              "unscalable": false,
+              "legacy": true,
+              "dp": false,
+              "value": 78,
+              "min": 39,
+              "max": 78
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Aggressor's",
+          "tier": 2,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "# to maximum Life",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_3299347043"
+                ],
+                "implicit": [
+                  "implicit.stat_3299347043"
+                ],
+                "fractured": [
+                  "fractured.stat_3299347043"
+                ],
+                "enchant": [
+                  "enchant.stat_3299347043"
+                ],
+                "rune": [
+                  "rune.stat_3299347043"
+                ],
+                "desecrated": [
+                  "desecrated.stat_3299347043"
+                ],
+                "crafted": [
+                  "crafted.stat_3299347043"
+                ]
+              }
+            },
+            "translation": {
+              "string": "# to maximum Life"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 35,
+              "min": 33,
+              "max": 41
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Phoenix",
+          "tier": 1,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "# Life Regeneration per second",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_3325883026"
+                ],
+                "implicit": [
+                  "implicit.stat_3325883026"
+                ],
+                "fractured": [
+                  "fractured.stat_3325883026"
+                ],
+                "rune": [
+                  "rune.stat_3325883026"
+                ],
+                "desecrated": [
+                  "desecrated.stat_3325883026"
+                ]
+              }
+            },
+            "translation": {
+              "string": "# Life Regeneration per second"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": true,
+              "value": 35.1,
+              "min": 33.1,
+              "max": 36
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Edged",
+          "tier": 2,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "# to # Physical Thorns damage",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_2881298780"
+                ],
+                "fractured": [
+                  "fractured.stat_2881298780"
+                ],
+                "rune": [
+                  "rune.stat_2881298780"
+                ],
+                "desecrated": [
+                  "desecrated.stat_2881298780"
+                ],
+                "crafted": [
+                  "crafted.stat_2881298780"
+                ]
+              }
+            },
+            "translation": {
+              "string": "# to # Physical Thorns damage"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 104,
+              "min": 81,
+              "max": 121
+            }
+          }
+        ]
+      }
+    ],
+    "statsByType": [
+      {
+        "ref": "#% to Lightning Resistance",
+        "type": "implicit",
+        "sources": [
+          {
+            "value": 21,
+            "min": 20,
+            "max": 25
+          }
+        ]
+      },
+      {
+        "ref": "# to Armour",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 42,
+            "min": 42,
+            "max": 52
+          }
+        ]
+      },
+      {
+        "ref": "# to Evasion Rating",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 45,
+            "min": 40,
+            "max": 50
+          }
+        ]
+      },
+      {
+        "ref": "#% increased Armour and Evasion",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 78,
+            "min": 39,
+            "max": 78
+          }
+        ]
+      },
+      {
+        "ref": "# to maximum Life",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 35,
+            "min": 33,
+            "max": 41
+          }
+        ]
+      },
+      {
+        "ref": "# Life Regeneration per second",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 35.1,
+            "min": 33.1,
+            "max": 36
+          }
+        ]
+      },
+      {
+        "ref": "# to # Physical Thorns damage",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 104,
+            "min": 81,
+            "max": 121
+          }
+        ]
+      }
+    ]
+  },
+  "filters": {
+    "searchExact": {
+      "baseType": "Shrouded Mail",
+      "baseTypeTrade": "Shrouded Mail"
+    },
+    "trade": {
+      "offline": false,
+      "onlineInLeague": false,
+      "listingType": "securable",
+      "listed": null,
+      "league": "Standard",
+      "collapseListings": "api"
+    },
+    "searchRelaxed": {
+      "category": "Body Armour",
+      "disabled": false
+    },
+    "augmentSockets": {
+      "value": 2,
+      "disabled": true
+    },
+    "itemEditorSelection": {
+      "disabled": true,
+      "editing": false,
+      "value": "None"
+    },
+    "corrupted": {
+      "value": false,
+      "twice": false,
+      "exact": false
+    },
+    "rarity": {
+      "value": "nonunique",
+      "disabled": false
+    },
+    "itemLevel": {
+      "value": 81,
+      "disabled": true
+    },
+    "tempAugmentStorage": []
+  },
+  "stats": [
+    {
+      "tradeId": [
+        "item.armour"
+      ],
+      "statRef": "Armour: #",
+      "text": "Armour: #",
+      "tag": "property",
+      "disabled": false,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Centurion's",
+          "tier": 1,
+          "tags": []
+        },
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Centurion's",
+          "tier": 1,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 673,
+        "min": 605,
+        "default": {
+          "min": 605,
+          "max": 695
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.8735038367255682
+      }
+    },
+    {
+      "tradeId": [
+        "item.evasion_rating"
+      ],
+      "statRef": "Evasion Rating: #",
+      "text": "Evasion Rating: #",
+      "tag": "property",
+      "disabled": false,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Centurion's",
+          "tier": 1,
+          "tags": []
+        },
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Centurion's",
+          "tier": 1,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 626,
+        "min": 563,
+        "default": {
+          "min": 563,
+          "max": 638
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.9316545365908377
+      }
+    },
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_elemental_resistance"
+      ],
+      "statRef": "#% total Elemental Resistance",
+      "text": "#% total Elemental Resistance ",
+      "tag": "pseudo",
+      "disabled": false,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "implicit",
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 21,
+        "min": 20,
+        "default": {
+          "min": 20,
+          "max": 24
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.2
+      }
+    },
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_lightning_resistance"
+      ],
+      "statRef": "#% total to Lightning Resistance",
+      "text": "#% total to Lightning Resistance ",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": "filters.hide_ele_res",
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "implicit",
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 21,
+        "min": 20,
+        "default": {
+          "min": 20,
+          "max": 24
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.2
+      }
+    },
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_life"
+      ],
+      "statRef": "+# total maximum Life",
+      "text": "+# total maximum Life ",
+      "tag": "pseudo",
+      "disabled": false,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Aggressor's",
+          "tier": 2,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 35,
+        "min": 33,
+        "default": {
+          "min": 33,
+          "max": 39
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.25
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_3325883026"
+      ],
+      "statRef": "# Life Regeneration per second",
+      "text": "# Life Regeneration per second",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Phoenix",
+          "tier": 1,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 35,
+        "min": 33,
+        "default": {
+          "min": 33,
+          "max": 36
+        },
+        "dp": true,
+        "isNegated": false,
+        "goodness": 0.6896551724137935
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_2881298780"
+      ],
+      "statRef": "# to # Physical Thorns damage",
+      "text": "# to # Physical Thorns damage",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Edged",
+          "tier": 2,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 104,
+        "min": 93,
+        "default": {
+          "min": 93,
+          "max": 115
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.575
+      }
+    },
+    {
+      "tradeId": [
+        "item.has_empty_modifier"
+      ],
+      "statRef": "# Empty Modifier",
+      "text": "# Empty Modifier",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": "filters.hide_empty_mod",
+      "option": {
+        "value": 2
+      },
+      "oils": null,
+      "sources": [],
+      "roll": {
+        "value": 2,
+        "min": 2,
+        "default": {
+          "min": 2,
+          "max": 2
+        },
+        "dp": false,
+        "isNegated": false
+      }
+    }
+  ],
+  "rung0": {
+    "stats": [
+      "item.armour",
+      "item.evasion_rating",
+      "pseudo.pseudo_total_elemental_resistance",
+      "pseudo.pseudo_total_life",
+      "explicit.stat_3325883026",
+      "explicit.stat_2881298780"
+    ],
+    "body": "{\"query\":{\"status\":{\"option\":\"securable\"},\"stats\":[{\"type\":\"and\",\"filters\":[{\"id\":\"pseudo.pseudo_total_elemental_resistance\",\"value\":{\"min\":20},\"disabled\":false},{\"id\":\"pseudo.pseudo_total_life\",\"value\":{\"min\":33},\"disabled\":false},{\"id\":\"explicit.stat_3325883026\",\"value\":{\"min\":33},\"disabled\":false},{\"id\":\"explicit.stat_2881298780\",\"value\":{\"min\":93},\"disabled\":false}]}],\"filters\":{\"trade_filters\":{\"filters\":{\"collapse\":{\"option\":\"true\"}}},\"type_filters\":{\"filters\":{\"category\":{\"option\":\"armour.chest\"},\"rarity\":{\"option\":\"nonunique\"}}},\"misc_filters\":{\"filters\":{\"identified\":{\"option\":\"true\"},\"corrupted\":{\"option\":\"false\"},\"mirrored\":{\"option\":\"false\"},\"sanctified\":{\"option\":\"false\"}}},\"equipment_filters\":{\"filters\":{\"ar\":{\"min\":605},\"ev\":{\"min\":563}}}}},\"sort\":{\"price\":\"asc\"}}",
+    "bodyError": null
+  }
+}

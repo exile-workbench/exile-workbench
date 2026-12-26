@@ -1,0 +1,514 @@
+{
+  "oracle": "poe2/renderer/src: parseClipboard -> createPresets (the active preset) -> createTradeRequest over the suggester rung 0 (cloneStats + unimpose); pseudo rules on (#513); the live trade-data lookups stubbed to no-ops",
+  "item": "spec-unique-item.txt",
+  "opts": {
+    "league": "Standard",
+    "currency": null,
+    "listingType": "securable",
+    "collapseListings": "api",
+    "activateStockFilter": false,
+    "searchStatRange": 10,
+    "useEn": true,
+    "defaultAllSelected": false
+  },
+  "active": "filters.preset_pseudo",
+  "parsed": {
+    "rarity": "Unique",
+    "category": "Focus",
+    "name": "The Eternal Spark",
+    "refName": "The Eternal Spark",
+    "itemLevel": 81,
+    "quality": null,
+    "isUnidentified": false,
+    "isCorrupted": false,
+    "isMirrored": false,
+    "isFractured": false,
+    "isSanctified": false,
+    "requires": {
+      "level": 26,
+      "str": 0,
+      "dex": 0,
+      "int": 43
+    },
+    "note": null,
+    "unknownModifiers": [],
+    "newMods": [
+      {
+        "info": {
+          "type": "explicit",
+          "tags": [
+            "Defences"
+          ]
+        },
+        "stats": [
+          {
+            "ref": "#% increased Energy Shield",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_4015621042"
+                ],
+                "fractured": [
+                  "fractured.stat_4015621042"
+                ],
+                "enchant": [
+                  "enchant.stat_4015621042"
+                ],
+                "desecrated": [
+                  "desecrated.stat_4015621042"
+                ],
+                "crafted": [
+                  "crafted.stat_4015621042"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% increased Energy Shield"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 56,
+              "min": 50,
+              "max": 70
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "tags": [
+            "Mana"
+          ]
+        },
+        "stats": [
+          {
+            "ref": "#% increased Mana Regeneration Rate while stationary",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_3308030688"
+                ],
+                "desecrated": [
+                  "desecrated.stat_3308030688"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% increased Mana Regeneration Rate while stationary"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 40,
+              "min": 40,
+              "max": 40
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "tags": [
+            "Elemental",
+            "Lightning",
+            "Resistance"
+          ]
+        },
+        "stats": [
+          {
+            "ref": "#% to Lightning Resistance",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_1671376347"
+                ],
+                "implicit": [
+                  "implicit.stat_1671376347"
+                ],
+                "fractured": [
+                  "fractured.stat_1671376347"
+                ],
+                "enchant": [
+                  "enchant.stat_1671376347"
+                ],
+                "rune": [
+                  "rune.stat_1671376347"
+                ],
+                "desecrated": [
+                  "desecrated.stat_1671376347"
+                ],
+                "crafted": [
+                  "crafted.stat_1671376347"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% to Lightning Resistance"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 26,
+              "min": 20,
+              "max": 30
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "tags": [
+            "Elemental",
+            "Lightning",
+            "Resistance"
+          ]
+        },
+        "stats": [
+          {
+            "ref": "#% to Maximum Lightning Resistance",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_1011760251"
+                ],
+                "fractured": [
+                  "fractured.stat_1011760251"
+                ],
+                "enchant": [
+                  "enchant.stat_1011760251"
+                ],
+                "rune": [
+                  "rune.stat_1011760251"
+                ],
+                "desecrated": [
+                  "desecrated.stat_1011760251"
+                ],
+                "crafted": [
+                  "crafted.stat_1011760251"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% to Maximum Lightning Resistance"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 5,
+              "min": 5,
+              "max": 5
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "tags": [
+            "Mana"
+          ]
+        },
+        "stats": [
+          {
+            "ref": "#% increased Mana Regeneration Rate",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_789117908"
+                ],
+                "implicit": [
+                  "implicit.stat_789117908"
+                ],
+                "fractured": [
+                  "fractured.stat_789117908"
+                ],
+                "enchant": [
+                  "enchant.stat_789117908"
+                ],
+                "rune": [
+                  "rune.stat_789117908"
+                ],
+                "desecrated": [
+                  "desecrated.stat_789117908"
+                ],
+                "crafted": [
+                  "crafted.stat_789117908"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% increased Mana Regeneration Rate"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 40,
+              "min": 40,
+              "max": 40
+            }
+          }
+        ]
+      }
+    ],
+    "statsByType": [
+      {
+        "ref": "#% increased Energy Shield",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 56,
+            "min": 50,
+            "max": 70
+          }
+        ]
+      },
+      {
+        "ref": "#% increased Mana Regeneration Rate while stationary",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 40,
+            "min": 40,
+            "max": 40
+          }
+        ]
+      },
+      {
+        "ref": "#% to Lightning Resistance",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 26,
+            "min": 20,
+            "max": 30
+          }
+        ]
+      },
+      {
+        "ref": "#% to Maximum Lightning Resistance",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 5,
+            "min": 5,
+            "max": 5
+          }
+        ]
+      },
+      {
+        "ref": "#% increased Mana Regeneration Rate",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 40,
+            "min": 40,
+            "max": 40
+          }
+        ]
+      }
+    ]
+  },
+  "filters": {
+    "searchExact": {
+      "name": "The Eternal Spark",
+      "nameTrade": "The Eternal Spark",
+      "baseTypeTrade": "Crystal Focus"
+    },
+    "trade": {
+      "offline": false,
+      "onlineInLeague": false,
+      "listingType": "securable",
+      "listed": null,
+      "league": "Standard",
+      "collapseListings": "api"
+    },
+    "itemEditorSelection": {
+      "disabled": true,
+      "editing": false,
+      "value": "None"
+    },
+    "corrupted": {
+      "value": false,
+      "twice": false,
+      "exact": false
+    }
+  },
+  "stats": [
+    {
+      "tradeId": [
+        "explicit.stat_4015621042"
+      ],
+      "statRef": "#% increased Energy Shield",
+      "text": "#% increased Energy Shield",
+      "tag": "explicit",
+      "disabled": false,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "tags": [
+            "Defences"
+          ]
+        }
+      ],
+      "roll": {
+        "value": 56,
+        "min": 54,
+        "default": {
+          "min": 54,
+          "max": 58
+        },
+        "bounds": {
+          "min": 50,
+          "max": 70
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.3
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_3308030688"
+      ],
+      "statRef": "#% increased Mana Regeneration Rate while stationary",
+      "text": "#% increased Mana Regeneration Rate while stationary",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": "filters.hide_const_roll",
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "tags": [
+            "Mana"
+          ]
+        }
+      ],
+      "roll": {
+        "value": 40,
+        "default": {
+          "min": 40,
+          "max": 40
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 1
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_1671376347"
+      ],
+      "statRef": "#% to Lightning Resistance",
+      "text": "#% to Lightning Resistance",
+      "tag": "explicit",
+      "disabled": false,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "tags": [
+            "Elemental",
+            "Lightning",
+            "Resistance"
+          ]
+        }
+      ],
+      "roll": {
+        "value": 26,
+        "min": 25,
+        "default": {
+          "min": 25,
+          "max": 27
+        },
+        "bounds": {
+          "min": 20,
+          "max": 30
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.6
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_1011760251"
+      ],
+      "statRef": "#% to Maximum Lightning Resistance",
+      "text": "#% to Maximum Lightning Resistance",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": "filters.hide_const_roll",
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "tags": [
+            "Elemental",
+            "Lightning",
+            "Resistance"
+          ]
+        }
+      ],
+      "roll": {
+        "value": 5,
+        "default": {
+          "min": 5,
+          "max": 5
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 1
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_789117908"
+      ],
+      "statRef": "#% increased Mana Regeneration Rate",
+      "text": "#% increased Mana Regeneration Rate",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": "filters.hide_const_roll",
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "tags": [
+            "Mana"
+          ]
+        }
+      ],
+      "roll": {
+        "value": 40,
+        "default": {
+          "min": 40,
+          "max": 40
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 1
+      }
+    }
+  ],
+  "rung0": {
+    "stats": [
+      "explicit.stat_4015621042",
+      "explicit.stat_1671376347"
+    ],
+    "body": "{\"query\":{\"status\":{\"option\":\"securable\"},\"stats\":[{\"type\":\"and\",\"filters\":[{\"id\":\"explicit.stat_4015621042\",\"value\":{\"min\":54},\"disabled\":false},{\"id\":\"explicit.stat_1671376347\",\"value\":{\"min\":25},\"disabled\":false}]}],\"filters\":{\"trade_filters\":{\"filters\":{\"collapse\":{\"option\":\"true\"}}},\"misc_filters\":{\"filters\":{\"identified\":{\"option\":\"true\"},\"corrupted\":{\"option\":\"false\"}}}},\"name\":\"The Eternal Spark\",\"type\":\"Crystal Focus\"},\"sort\":{\"price\":\"asc\"}}",
+    "bodyError": null
+  }
+}

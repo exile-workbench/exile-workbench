@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "ok": {
+      "type": "boolean",
+      "const": true
+    },
+    "game": {
+      "type": "string",
+      "const": "poe2"
+    },
+    "stats": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "lines": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "filters": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "value": {
+                  "type": "object",
+                  "properties": {
+                    "min": {
+                      "type": "number"
+                    },
+                    "max": {
+                      "type": "number"
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "required": ["id", "value"],
+              "additionalProperties": false
+            }
+          },
+          "roll": {
+            "type": ["number", "null"]
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "implicit",
+              "explicit",
+              "enchant",
+              "crafted",
+              "fractured",
+              "rune",
+              "desecrated",
+              "mutated"
+            ]
+          },
+          "tag": {
+            "type": "string"
+          },
+          "hidden": {
+            "type": "string"
+          }
+        },
+        "required": ["lines", "filters", "kind"],
+        "additionalProperties": false
+      }
+    },
+    "unmapped": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "line": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "implicit",
+              "explicit",
+              "enchant",
+              "crafted",
+              "fractured",
+              "rune",
+              "desecrated",
+              "mutated"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "enum": ["unrevealed", "unmapped-lines", "no-trade-id", "not-searched", "read-limit"]
+          }
+        },
+        "required": ["line", "kind"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["ok", "stats", "unmapped"],
+  "additionalProperties": false
+}

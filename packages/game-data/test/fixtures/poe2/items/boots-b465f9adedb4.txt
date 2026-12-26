@@ -1,0 +1,19 @@
+Item Class: Boots
+Rarity: Rare
+Cataclysm Sole
+Studded Boots
+--------
+Evasion Rating: 300 (augmented)
+--------
+Requires: Level 54, 72 Dex
+--------
+Item Level: 76
+--------
+{ Prefix Modifier "Agile" (Tier: 7) }
++18(11-18) to Evasion Rating
+{ Prefix Modifier "Spectre's" (Tier: 5) }
+47(43-55)% increased Evasion Rating
+{ Prefix Modifier "Robust" (Tier: 4) }
++80(70-84) to maximum Life
+{ Suffix Modifier "of Dissipation" (Tier: 2) }
+51(51-55)% reduced Chill Duration on you

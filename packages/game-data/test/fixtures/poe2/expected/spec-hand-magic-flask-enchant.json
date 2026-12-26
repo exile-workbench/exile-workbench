@@ -1,0 +1,323 @@
+{
+  "oracle": "poe2/renderer/src: parseClipboard -> createPresets (the active preset) -> createTradeRequest over the suggester rung 0 (cloneStats + unimpose); pseudo rules on (#513); the live trade-data lookups stubbed to no-ops",
+  "item": "spec-hand-magic-flask-enchant.txt",
+  "opts": {
+    "league": "Standard",
+    "currency": null,
+    "listingType": "securable",
+    "collapseListings": "api",
+    "activateStockFilter": false,
+    "searchStatRange": 10,
+    "useEn": true,
+    "defaultAllSelected": false
+  },
+  "active": "filters.preset_exact",
+  "parsed": {
+    "rarity": "Magic",
+    "category": "Flask",
+    "name": "Transcendent Life Flask",
+    "refName": "Transcendent Life Flask",
+    "itemLevel": 53,
+    "quality": 23,
+    "isUnidentified": false,
+    "isCorrupted": false,
+    "isMirrored": false,
+    "isFractured": false,
+    "isSanctified": false,
+    "requires": {
+      "level": 50,
+      "str": 0,
+      "dex": 0,
+      "int": 0
+    },
+    "note": null,
+    "unknownModifiers": [],
+    "newMods": [
+      {
+        "info": {
+          "type": "enchant",
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "Life Flasks gain # charges per Second",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_1102738251"
+                ],
+                "enchant": [
+                  "enchant.stat_1102738251"
+                ],
+                "desecrated": [
+                  "desecrated.stat_1102738251"
+                ]
+              }
+            },
+            "translation": {
+              "string": "Life Flasks gain # charges per Second"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": true,
+              "value": 0.1,
+              "min": 0.1,
+              "max": 0.1
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Effervescent",
+          "tier": 2,
+          "tags": [
+            "Flask"
+          ]
+        },
+        "stats": [
+          {
+            "ref": "#% of Recovery applied Instantly",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_2503377690"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% of Recovery applied Instantly"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 24,
+              "min": 24,
+              "max": 27
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Bottomless",
+          "tier": 3,
+          "tags": [
+            "Flask"
+          ]
+        },
+        "stats": [
+          {
+            "ref": "#% increased Charges gained",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_3196823591"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% increased Charges gained"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 48,
+              "min": 47,
+              "max": 54
+            }
+          }
+        ]
+      }
+    ],
+    "statsByType": [
+      {
+        "ref": "Life Flasks gain # charges per Second",
+        "type": "enchant",
+        "sources": [
+          {
+            "value": 0.1,
+            "min": 0.1,
+            "max": 0.1
+          }
+        ]
+      },
+      {
+        "ref": "#% of Recovery applied Instantly",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 24,
+            "min": 24,
+            "max": 27
+          }
+        ]
+      },
+      {
+        "ref": "#% increased Charges gained",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 48,
+            "min": 47,
+            "max": 54
+          }
+        ]
+      }
+    ]
+  },
+  "filters": {
+    "searchExact": {
+      "baseType": "Transcendent Life Flask",
+      "baseTypeTrade": "Transcendent Life Flask"
+    },
+    "trade": {
+      "offline": false,
+      "onlineInLeague": false,
+      "listingType": "securable",
+      "listed": null,
+      "league": "Standard",
+      "collapseListings": "api"
+    },
+    "searchRelaxed": {
+      "category": "Flask",
+      "disabled": true
+    },
+    "quality": {
+      "value": 23,
+      "disabled": false
+    },
+    "itemEditorSelection": {
+      "disabled": true,
+      "editing": false,
+      "value": "None"
+    },
+    "corrupted": {
+      "value": false,
+      "twice": false,
+      "exact": false
+    },
+    "rarity": {
+      "value": "nonunique",
+      "disabled": false
+    },
+    "fractured": {
+      "value": false
+    },
+    "itemLevel": {
+      "value": 53,
+      "disabled": true
+    }
+  },
+  "stats": [
+    {
+      "tradeId": [
+        "enchant.stat_1102738251"
+      ],
+      "statRef": "Life Flasks gain # charges per Second",
+      "text": "Life Flasks gain # charges per Second",
+      "tag": "enchant",
+      "disabled": true,
+      "hidden": "hide_harvest_and_instilling",
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "enchant",
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 0.1,
+        "min": 0.1,
+        "default": {
+          "min": 0.1,
+          "max": 0.11
+        },
+        "dp": true,
+        "isNegated": false,
+        "goodness": 1
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_2503377690"
+      ],
+      "statRef": "#% of Recovery applied Instantly",
+      "text": "#% of Recovery applied Instantly",
+      "tag": "explicit",
+      "disabled": false,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Effervescent",
+          "tier": 2,
+          "tags": [
+            "Flask"
+          ]
+        }
+      ],
+      "roll": {
+        "value": 24,
+        "min": 24,
+        "default": {
+          "min": 24,
+          "max": 25
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_3196823591"
+      ],
+      "statRef": "#% increased Charges gained",
+      "text": "#% increased Charges gained",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Bottomless",
+          "tier": 3,
+          "tags": [
+            "Flask"
+          ]
+        }
+      ],
+      "roll": {
+        "value": 48,
+        "min": 47,
+        "default": {
+          "min": 47,
+          "max": 49
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.14285714285714285
+      }
+    }
+  ],
+  "rung0": {
+    "stats": [
+      "explicit.stat_2503377690",
+      "explicit.stat_3196823591"
+    ],
+    "body": "{\"query\":{\"status\":{\"option\":\"securable\"},\"stats\":[{\"type\":\"and\",\"filters\":[{\"id\":\"explicit.stat_2503377690\",\"value\":{\"min\":24},\"disabled\":false},{\"id\":\"explicit.stat_3196823591\",\"value\":{\"min\":47},\"disabled\":false}]}],\"filters\":{\"trade_filters\":{\"filters\":{\"collapse\":{\"option\":\"true\"}}},\"type_filters\":{\"filters\":{\"rarity\":{\"option\":\"nonunique\"},\"quality\":{\"min\":23}}},\"misc_filters\":{\"filters\":{\"identified\":{\"option\":\"true\"},\"corrupted\":{\"option\":\"false\"},\"fractured_item\":{\"option\":\"false\"},\"mirrored\":{\"option\":\"false\"},\"sanctified\":{\"option\":\"false\"}}}},\"type\":\"Transcendent Life Flask\"},\"sort\":{\"price\":\"asc\"}}",
+    "bodyError": null
+  }
+}

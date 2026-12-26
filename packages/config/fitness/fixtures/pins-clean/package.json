@@ -1,0 +1,12 @@
+{
+  "name": "pins-clean",
+  "private": true,
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "packageManager": "pnpm@12.10.1",
+  "devDependencies": {
+    "eslint": "catalog:",
+    "tool": "1.2.3"
+  }
+}

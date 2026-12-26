@@ -1,0 +1,24 @@
+Item Class: Quarterstaves
+Rarity: Rare
+Doom Pillar
+Wyrm Quarterstaff
+--------
+Quality: +20% (augmented)
+Physical Damage: 102-170 (augmented)
+Critical Hit Chance: 10.00%
+Attacks per Second: 1.54 (augmented)
+--------
+Requires: Level 72, 66 Dex, 66 Int
+--------
+Sockets: S S 
+--------
+Item Level: 80
+--------
+{ Prefix Modifier "Cruel" (Tier: 3) — Damage, Physical, Attack }
+151(135-154)% increased Physical Damage
+{ Prefix Modifier "Razor-sharp" (Tier: 3) — Damage, Physical, Attack }
+Adds 21(16-24) to 39(28-42) Physical Damage
+{ Suffix Modifier "of Renown" (Tier: 2) — Attack, Speed }
+10(8-10)% increased Attack Speed
+{ Suffix Modifier "of the Goliath" (Tier: 3) — Attribute }
++27(25-27) to Strength

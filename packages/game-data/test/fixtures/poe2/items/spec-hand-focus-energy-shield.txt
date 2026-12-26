@@ -1,0 +1,20 @@
+Item Class: Foci
+Rarity: Rare
+Mind Veil
+Wreath Focus
+--------
+Quality: +20% (augmented)
+Energy Shield: 151 (augmented)
+--------
+Requires: Level 70, 98 Int
+--------
+Item Level: 81
+--------
+{ Prefix Modifier "Seraphim's" (Tier: 2) — Defences }
+92(86-98)% increased Energy Shield
+{ Prefix Modifier "Shimmering" (Tier: 4) — Defences }
++21(20-27) to maximum Energy Shield
+{ Suffix Modifier "of the Sage" (Tier: 3) — Attribute }
++27(25-27) to Intelligence
+{ Suffix Modifier "of the Rainbow" (Tier: 4) — Elemental, Resistance }
++11(9-12)% to all Elemental Resistances

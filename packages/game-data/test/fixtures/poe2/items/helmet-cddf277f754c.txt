@@ -1,0 +1,24 @@
+Item Class: Helmets
+Rarity: Rare
+Cataclysm Visage
+Jade Tiara
+--------
+Energy Shield: 85 (augmented)
+--------
+Requires: Level 50, 49 Int
+--------
+Item Level: 58
+--------
+{ Prefix Modifier "Prior's" (Tier: 5) }
+17(14-20)% increased Energy Shield
++15(11-19) to maximum Life
+{ Prefix Modifier "Azure" (Tier: 8) }
++30(25-34) to maximum Mana
+{ Prefix Modifier "Magpie's" (Tier: 3) }
+11(8-11)% increased Rarity of Items found
+{ Suffix Modifier "of the Skilled" (Tier: 2) }
+30% reduced Attribute Requirements
+{ Suffix Modifier "of the Thunderhead" (Tier: 5) }
++22(21-25)% to Lightning Resistance
+{ Suffix Modifier "of Banishment" (Tier: 5) }
++11(8-11)% to Chaos Resistance

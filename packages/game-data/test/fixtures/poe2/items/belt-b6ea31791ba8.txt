@@ -1,0 +1,22 @@
+Item Class: Belts
+Rarity: Rare
+Behemoth Strap
+Rawhide Belt
+--------
+Requires: Level 48
+--------
+Item Level: 76
+--------
+{ Implicit Modifier }
+29(20-30)% increased Life Recovery from Flasks
+{ Implicit Modifier }
+Has 1(1-3) Charm Slot
+--------
+{ Prefix Modifier "Ribbed" (Tier: 8) }
++60(52-68) to Armour
+{ Prefix Modifier "Athlete's" (Tier: 2) }
++135(120-149) to maximum Life
+{ Suffix Modifier "of the Thunderhead" (Tier: 5) }
++25(21-25)% to Lightning Resistance
+{ Suffix Modifier "of the Newt" (Tier: 9) }
+1.3(1-2) Life Regeneration per second

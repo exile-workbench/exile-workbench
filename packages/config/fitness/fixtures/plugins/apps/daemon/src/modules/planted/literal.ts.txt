@@ -1,0 +1,2 @@
+export const enabledOf = (doc: Record<string, unknown>) => doc['plugins'];
+export const safe = { safeStart: null };

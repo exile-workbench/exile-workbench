@@ -1,0 +1,3 @@
+# Provenance of the rates-fallback fixtures
+
+`cx-digest-poe2.json`: GGG's hourly currency-exchange digest `GET https://web.poecdn.com/api/currency-exchange/poe2/1796824800` (the hour 14:00-15:00 UTC of 9 December 2026), read once on that day with no login. Trimmed by hand to the anchor pairs of `Standard` and `Hardcore` plus two pairs the reader must skip (a greater chaos and a pair with no anchor); every kept market is byte-for-byte GGG's values. The running hour answered 404 `{"next_change_id":1796832000,"markets":[]}` the same minute (S37 R3). sha256 of the trimmed file: `07f354fa599a1d30103b672715fac9db68cdd4f810e168560832de7f23000202`.

@@ -1,0 +1,25 @@
+Item Class: Body Armours
+Rarity: Rare
+Brood Wrap
+Shrouded Mail
+--------
+Armour: 561 (augmented)
+Evasion Rating: 522 (augmented)
+--------
+Requires: Level 70, 67 Str, 67 Dex
+--------
+Item Level: 81
+--------
+{ Implicit Modifier }
++21(20-25)% to Lightning Resistance
+--------
+{ Prefix Modifier "Centurion's" (Tier: 1) }
++42(42-52) to Armour
++45(40-50) to Evasion Rating
+78(39-42)% increased Armour and Evasion
+{ Prefix Modifier "Aggressor's" (Tier: 2) }
++35(33-41) to maximum Life
+{ Suffix Modifier "of the Phoenix" (Tier: 1) }
+35.1(33.1-36) Life Regeneration per second
+{ Prefix Modifier "Edged" (Tier: 2) }
+97(64-97) to 111(98-145) Physical Thorns damage

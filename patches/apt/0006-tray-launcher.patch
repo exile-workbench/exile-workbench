@@ -1,0 +1,31 @@
+apt/0006-tray-launcher: AppTray's menu gains, after its title and separator, Configure Exile Workbench... and Open Hub,
+whose clicks call trayActions() from apps/overlay/src/main/launcher/tray-actions.ts, which holds the launcher's two actions (S16 R11, S6 R2),
+then one Sign in: <title> item per identity a ready plugin offers a sign-in for (traySignIns(), S48 R40), built again through
+setTrayRebuild when that list changes, and the game switch's line, Switch to PoE1 or PoE2, calling trayActions().switchGame() (S24 R10, R22).
+diff --git a/main/src/AppTray.ts b/main/src/AppTray.ts
+index 5c837f6..4944900 100644
+--- a/main/src/AppTray.ts
++++ b/main/src/AppTray.ts
+@@ -2,6 +2,7 @@ import path from 'path'
+ import { app, Tray, Menu, shell, nativeImage, dialog } from 'electron'
+ import type { ServerEvents } from './server'
+ import { trayTitle } from '../../../../../apps/overlay/src/main/tray-title'
++import { setTrayRebuild, trayActions, traySignIns } from '../../../../../apps/overlay/src/main/launcher/tray-actions'
+ 
+ export class AppTray {
+   public overlayKey = 'Shift + Space'
+@@ -35,9 +36,14 @@ export class AppTray {
+   }
+ 
+   rebuildMenu () {
++    setTrayRebuild(() => { this.rebuildMenu() })
+     const contextMenu = Menu.buildFromTemplate([
+       { label: trayTitle(), enabled: false },
+       { type: 'separator' },
++      { label: 'Configure Exile Workbench...', click: () => { trayActions().configure() } },
++      { label: 'Open Hub', click: () => { trayActions().openHub() } },
++      ...traySignIns().map((item) => ({ label: item.label, click: () => { item.click() } })),
++      { label: trayActions().switchLabel(), click: () => { trayActions().switchGame() } },
+       {
+         label: 'Settings/League',
+         click: () => {

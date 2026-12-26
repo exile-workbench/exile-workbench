@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "tabId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "itemId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "typeLine": {
+            "type": "string"
+          },
+          "baseType": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "frameType": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "stackSize": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "ilvl": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "unitChaos": {
+            "type": ["number", "null"]
+          },
+          "matchKind": {
+            "type": "string",
+            "enum": ["exact", "approx", "none"]
+          }
+        },
+        "required": [
+          "tabId",
+          "itemId",
+          "typeLine",
+          "baseType",
+          "name",
+          "frameType",
+          "stackSize",
+          "ilvl",
+          "unitChaos",
+          "matchKind"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "next": {
+      "type": ["string", "null"]
+    },
+    "itemsPruned": {
+      "type": "boolean",
+      "const": true
+    }
+  },
+  "required": ["id", "items", "next"],
+  "additionalProperties": false
+}

@@ -1,0 +1,2 @@
+// Fixture: the GGG host named in a file other than the own transport.
+export const HOST = `https://www.pathofexile.com/api/trade2`;

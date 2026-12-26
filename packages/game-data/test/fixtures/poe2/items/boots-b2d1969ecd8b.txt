@@ -1,0 +1,19 @@
+Item Class: Boots
+Rarity: Rare
+Havoc Track
+Dunerunner Sandals
+--------
+Energy Shield: 63
+--------
+Requires: Level 59, 50 Int
+--------
+Item Level: 71
+--------
+{ Prefix Modifier "Stallion's" (Tier: 4) }
+20% increased Movement Speed
+{ Prefix Modifier "Opalescent" (Tier: 3) }
++89(80-89) to maximum Mana
+{ Suffix Modifier "of the Proficient" (Tier: 1) }
+35% reduced Attribute Requirements
+{ Suffix Modifier "of Convalescence" (Tier: 2) }
+13.4(13.1-18) Life Regeneration per second

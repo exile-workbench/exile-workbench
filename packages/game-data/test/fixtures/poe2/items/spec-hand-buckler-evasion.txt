@@ -1,0 +1,20 @@
+Item Class: Bucklers
+Rarity: Rare
+Dusk Ward
+Spikeward Buckler
+--------
+Block chance: 20%
+Evasion Rating: 248 (augmented)
+--------
+Requires: Level 70, 121 Dex
+--------
+Item Level: 80
+--------
+Grants Skill: Parry
+--------
+{ Prefix Modifier "Agile" (Tier: 3) — Defences }
++52(45-60) to Evasion Rating
+{ Prefix Modifier "Vigorous" (Tier: 3) — Life }
++176(175-189) to maximum Life
+{ Suffix Modifier "of the Lightning" (Tier: 3) — Elemental, Lightning, Resistance }
++30(26-30)% to Lightning Resistance

@@ -1,0 +1,19 @@
+Item Class: Helmets
+Rarity: Rare
+Skull Crest
+Jade Tiara
+--------
+Energy Shield: 119 (augmented)
+--------
+Requires: Level 50, 71 Int
+--------
+Item Level: 53
+--------
+{ Prefix Modifier "Fearless" (Tier: 4) }
+63(56-67)% increased Energy Shield
+{ Prefix Modifier "Hale" (Tier: 10) }
++11(10-19) to maximum Life
+{ Prefix Modifier "Hoarder's" (Tier: 1) }
+19(16-19)% increased Rarity of Items found
+{ Suffix Modifier "of the Student" (Tier: 8) }
++11(9-12) to Intelligence

@@ -1,0 +1,48 @@
+ee2/0013-item-line-reading: two lines of a PoE2 1.0 copy EE2 reads wrong (S6 R14, second amendment of 13.12.2026). The
+daemon's core bundle and the overlay's renderer take it alike.
+"+# to all Attributes" on a unique weapon is the global stat_1379411836, the only id PoB2 gives a unique's roll and the
+one its listings carry; stat_2897413282, which EE2 gives every weapon, is a weapon's crafted and rune line.
+parseWaystone takes the property section wherever "Revives Available" stands in it: the trade site lists "Monster Level"
+first, and such a section was skipped whole, the map tier with it. Re-cut on EE2 949d4a76: its 4650bea2 reads the section by
+its leading Monster Level line, so this one takes a section that holds either line.
+
+diff --git a/renderer/src/parser/Parser.ts b/renderer/src/parser/Parser.ts
+index 704ac18b..a2edeae5 100644
+--- a/renderer/src/parser/Parser.ts
++++ b/renderer/src/parser/Parser.ts
+@@ -396,7 +396,15 @@ function parseMap(section: string[], item: ParsedItem) {
+ function parseWaystone(section: string[], item: ParsedItem) {
+   performance.mark("parseWaystone");
+ 
+-  if (section[0].startsWith(_$.WAYSTONE_MONSTER_LEVEL) && item.info.map?.tier) {
++  // EW: the trade site lists Monster Level before Revives Available (ee2/0013)
++  if (
++    section.some(
++      (line) =>
++        line.startsWith(_$.WAYSTONE_MONSTER_LEVEL) ||
++        line.startsWith(_$.WAYSTONE_REVIVES),
++    ) &&
++    item.info.map?.tier
++  ) {
+     // we are a map now
+     item.mapTier = item.info.map.tier;
+ 
+diff --git a/renderer/src/parser/stat-translations.ts b/renderer/src/parser/stat-translations.ts
+index 809d8c24..5988c097 100644
+--- a/renderer/src/parser/stat-translations.ts
++++ b/renderer/src/parser/stat-translations.ts
+@@ -413,6 +413,14 @@ export function _resolveTranslation(
+ 
+   if (resolve.strat === "select") {
+     const test = resolve.test.filter((_, index) => mapping[index]);
++    // EW: the weapon's own stat is its crafted and rune line; a unique rolls the global one (ee2/0013)
++    if (
++      itemRarity === ItemRarity.Unique &&
++      modType === ModifierType.Explicit &&
++      matchStr === "# to all Attributes"
++    ) {
++      return onTradeStats[test.indexOf(null)];
++    }
+     // give priority to exact match
+     let idx = test.findIndex(
+       (expected) =>

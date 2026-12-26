@@ -1,0 +1,15 @@
+Item Class: Jewels
+Rarity: Rare
+Hypnotic Curio
+Emerald
+--------
+Item Level: 48
+--------
+{ Prefix Modifier "Humming" (Tier: 1) }
+9(5-15)% increased Lightning Damage
+{ Suffix Modifier "of the Woodland" (Tier: 1) }
+5(5-15)% increased Charm Effect Duration
+{ Suffix Modifier "of Paralyzing" (Tier: 1) }
+22(15-25)% increased Shock Duration
+{ Prefix Modifier "Heralding" (Tier: 1) }
+Herald Skills deal 18(15-25)% increased Damage

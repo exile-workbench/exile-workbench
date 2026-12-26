@@ -1,0 +1,1158 @@
+{
+  "oracle": "poe2/renderer/src: parseClipboard -> createPresets (the active preset) -> createTradeRequest over the suggester rung 0 (cloneStats + unimpose); pseudo rules on (#513); the live trade-data lookups stubbed to no-ops",
+  "item": "spec-crossbow-all-modifier-types.txt",
+  "opts": {
+    "league": "Standard",
+    "currency": null,
+    "listingType": "securable",
+    "collapseListings": "api",
+    "activateStockFilter": false,
+    "searchStatRange": 10,
+    "useEn": true,
+    "defaultAllSelected": false
+  },
+  "active": "filters.preset_pseudo",
+  "parsed": {
+    "rarity": "Rare",
+    "category": "Crossbow",
+    "name": "Gemini Crossbow",
+    "refName": "Gemini Crossbow",
+    "itemLevel": 80,
+    "quality": 20,
+    "isUnidentified": false,
+    "isCorrupted": true,
+    "isMirrored": false,
+    "isFractured": true,
+    "isSanctified": false,
+    "requires": {
+      "level": 78,
+      "str": 89,
+      "dex": 89,
+      "int": 0
+    },
+    "note": null,
+    "unknownModifiers": [],
+    "newMods": [
+      {
+        "info": {
+          "type": "enchant",
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% increased Elemental Damage with Attacks",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_387439868"
+                ],
+                "fractured": [
+                  "fractured.stat_387439868"
+                ],
+                "enchant": [
+                  "enchant.stat_387439868"
+                ],
+                "rune": [
+                  "rune.stat_387439868"
+                ],
+                "desecrated": [
+                  "desecrated.stat_387439868"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% increased Elemental Damage with Attacks"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 45,
+              "min": 45,
+              "max": 45
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "rune",
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% increased Physical Damage",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_1509134228"
+                ],
+                "fractured": [
+                  "fractured.stat_1509134228"
+                ],
+                "enchant": [
+                  "enchant.stat_1509134228"
+                ],
+                "rune": [
+                  "rune.stat_1509134228"
+                ],
+                "desecrated": [
+                  "desecrated.stat_1509134228"
+                ],
+                "crafted": [
+                  "crafted.stat_1509134228"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% increased Physical Damage"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 18,
+              "min": 18,
+              "max": 18
+            }
+          },
+          {
+            "ref": "Gain # Mana per enemy killed",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_1368271171"
+                ],
+                "implicit": [
+                  "implicit.stat_1368271171"
+                ],
+                "fractured": [
+                  "fractured.stat_1368271171"
+                ],
+                "enchant": [
+                  "enchant.stat_1368271171"
+                ],
+                "rune": [
+                  "rune.stat_1368271171"
+                ],
+                "desecrated": [
+                  "desecrated.stat_1368271171"
+                ]
+              }
+            },
+            "translation": {
+              "string": "Gain # Mana per enemy killed"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 30,
+              "min": 30,
+              "max": 30
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "implicit",
+          "tags": [
+            "Attack"
+          ]
+        },
+        "stats": [
+          {
+            "ref": "Loads an additional bolt",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_1967051901"
+                ],
+                "implicit": [
+                  "implicit.stat_1967051901"
+                ],
+                "fractured": [
+                  "fractured.stat_1967051901"
+                ],
+                "enchant": [
+                  "enchant.stat_1967051901"
+                ],
+                "desecrated": [
+                  "desecrated.stat_1967051901"
+                ]
+              }
+            },
+            "translation": {
+              "string": "Loads an additional bolt"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 1,
+              "min": 1,
+              "max": 1,
+              "option": 1
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "skill",
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "Grants Skill: Level # Cackling Companions",
+            "trade": {
+              "ids": {
+                "skill": [
+                  "skill.hyena_cackle"
+                ]
+              }
+            },
+            "translation": {
+              "string": "Grants Skill: Level # Cackling Companions"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 18,
+              "min": 18,
+              "max": 18
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "fractured",
+          "generation": "prefix",
+          "name": "Electrocuting",
+          "tier": 2,
+          "tags": [
+            "Damage",
+            "Elemental",
+            "Lightning",
+            "Attack"
+          ]
+        },
+        "stats": [
+          {
+            "ref": "Adds # to # Lightning Damage",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_3336890334"
+                ],
+                "fractured": [
+                  "fractured.stat_3336890334"
+                ],
+                "enchant": [
+                  "enchant.stat_3336890334"
+                ],
+                "rune": [
+                  "rune.stat_3336890334"
+                ],
+                "desecrated": [
+                  "desecrated.stat_3336890334"
+                ],
+                "crafted": [
+                  "crafted.stat_3336890334"
+                ]
+              }
+            },
+            "translation": {
+              "string": "Adds # to # Lightning Damage"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 141.5,
+              "min": 120,
+              "max": 158
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Razor-sharp",
+          "tier": 3,
+          "tags": [
+            "Damage",
+            "Physical",
+            "Attack"
+          ]
+        },
+        "stats": [
+          {
+            "ref": "Adds # to # Physical Damage",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_1940865751"
+                ],
+                "fractured": [
+                  "fractured.stat_1940865751"
+                ],
+                "rune": [
+                  "rune.stat_1940865751"
+                ],
+                "desecrated": [
+                  "desecrated.stat_1940865751"
+                ],
+                "crafted": [
+                  "crafted.stat_1940865751"
+                ]
+              }
+            },
+            "translation": {
+              "string": "Adds # to # Physical Damage"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 37.5,
+              "min": 31,
+              "max": 47
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Overpowering",
+          "tier": 2,
+          "tags": [
+            "Damage",
+            "Elemental",
+            "Attack"
+          ]
+        },
+        "stats": [
+          {
+            "ref": "#% increased Elemental Damage with Attacks",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_387439868"
+                ],
+                "fractured": [
+                  "fractured.stat_387439868"
+                ],
+                "enchant": [
+                  "enchant.stat_387439868"
+                ],
+                "rune": [
+                  "rune.stat_387439868"
+                ],
+                "desecrated": [
+                  "desecrated.stat_387439868"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% increased Elemental Damage with Attacks"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 109,
+              "min": 100,
+              "max": 119
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Drought",
+          "tier": 1,
+          "tags": [
+            "Mana",
+            "Physical",
+            "Attack"
+          ]
+        },
+        "stats": [
+          {
+            "ref": "Leeches #% of Physical Damage as Mana",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_669069897"
+                ],
+                "implicit": [
+                  "implicit.stat_669069897"
+                ],
+                "fractured": [
+                  "fractured.stat_669069897"
+                ],
+                "rune": [
+                  "rune.stat_669069897"
+                ],
+                "desecrated": [
+                  "desecrated.stat_669069897"
+                ]
+              }
+            },
+            "translation": {
+              "string": "Leeches #% of Physical Damage as Mana"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": true,
+              "value": 7.59,
+              "min": 7,
+              "max": 7.9
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "desecrated",
+          "generation": "suffix",
+          "name": "of Siphoning",
+          "tier": 3,
+          "tags": [
+            "Mana"
+          ]
+        },
+        "stats": [
+          {
+            "ref": "Gain # Mana per enemy killed",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_1368271171"
+                ],
+                "implicit": [
+                  "implicit.stat_1368271171"
+                ],
+                "fractured": [
+                  "fractured.stat_1368271171"
+                ],
+                "enchant": [
+                  "enchant.stat_1368271171"
+                ],
+                "rune": [
+                  "rune.stat_1368271171"
+                ],
+                "desecrated": [
+                  "desecrated.stat_1368271171"
+                ]
+              }
+            },
+            "translation": {
+              "string": "Gain # Mana per enemy killed"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 21,
+              "min": 21,
+              "max": 27
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Acclaim",
+          "tier": 1,
+          "tags": [
+            "Attack",
+            "Speed"
+          ]
+        },
+        "stats": [
+          {
+            "ref": "#% increased Attack Speed",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_210067635"
+                ],
+                "fractured": [
+                  "fractured.stat_210067635"
+                ],
+                "enchant": [
+                  "enchant.stat_210067635"
+                ],
+                "rune": [
+                  "rune.stat_210067635"
+                ],
+                "desecrated": [
+                  "desecrated.stat_210067635"
+                ],
+                "crafted": [
+                  "crafted.stat_210067635"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% increased Attack Speed"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 18,
+              "min": 17,
+              "max": 19
+            }
+          }
+        ]
+      }
+    ],
+    "statsByType": [
+      {
+        "ref": "#% increased Elemental Damage with Attacks",
+        "type": "enchant",
+        "sources": [
+          {
+            "value": 45,
+            "min": 45,
+            "max": 45
+          }
+        ]
+      },
+      {
+        "ref": "#% increased Physical Damage",
+        "type": "rune",
+        "sources": [
+          {
+            "value": 18,
+            "min": 18,
+            "max": 18
+          }
+        ]
+      },
+      {
+        "ref": "Gain # Mana per enemy killed",
+        "type": "rune",
+        "sources": [
+          {
+            "value": 30,
+            "min": 30,
+            "max": 30
+          }
+        ]
+      },
+      {
+        "ref": "Loads an additional bolt",
+        "type": "implicit",
+        "sources": [
+          {
+            "value": 1,
+            "min": 1,
+            "max": 1
+          }
+        ]
+      },
+      {
+        "ref": "Grants Skill: Level # Cackling Companions",
+        "type": "skill",
+        "sources": [
+          {
+            "value": 18,
+            "min": 18,
+            "max": 18
+          }
+        ]
+      },
+      {
+        "ref": "Adds # to # Lightning Damage",
+        "type": "fractured",
+        "sources": [
+          {
+            "value": 141.5,
+            "min": 120,
+            "max": 158
+          }
+        ]
+      },
+      {
+        "ref": "Adds # to # Physical Damage",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 37.5,
+            "min": 31,
+            "max": 47
+          }
+        ]
+      },
+      {
+        "ref": "#% increased Elemental Damage with Attacks",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 109,
+            "min": 100,
+            "max": 119
+          }
+        ]
+      },
+      {
+        "ref": "Leeches #% of Physical Damage as Mana",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 7.59,
+            "min": 7,
+            "max": 7.9
+          }
+        ]
+      },
+      {
+        "ref": "Gain # Mana per enemy killed",
+        "type": "desecrated",
+        "sources": [
+          {
+            "value": 21,
+            "min": 21,
+            "max": 27
+          }
+        ]
+      },
+      {
+        "ref": "#% increased Attack Speed",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 18,
+            "min": 17,
+            "max": 19
+          }
+        ]
+      }
+    ]
+  },
+  "filters": {
+    "searchExact": {
+      "baseType": "Gemini Crossbow",
+      "baseTypeTrade": "Gemini Crossbow"
+    },
+    "trade": {
+      "offline": false,
+      "onlineInLeague": false,
+      "listingType": "securable",
+      "listed": null,
+      "league": "Standard",
+      "collapseListings": "api"
+    },
+    "searchRelaxed": {
+      "category": "Crossbow",
+      "disabled": false
+    },
+    "augmentSockets": {
+      "value": 2,
+      "disabled": false
+    },
+    "itemEditorSelection": {
+      "disabled": true,
+      "editing": false,
+      "value": "None"
+    },
+    "corrupted": {
+      "value": true,
+      "twice": false,
+      "exact": false
+    },
+    "rarity": {
+      "value": "nonunique",
+      "disabled": false
+    },
+    "itemLevel": {
+      "value": 80,
+      "disabled": true
+    }
+  },
+  "stats": [
+    {
+      "tradeId": [
+        "item.total_dps"
+      ],
+      "statRef": "Total DPS: #",
+      "text": "Total DPS: #",
+      "tag": "property",
+      "disabled": false,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "fractured",
+          "generation": "prefix",
+          "name": "Electrocuting",
+          "tier": 2,
+          "tags": [
+            "Damage",
+            "Elemental",
+            "Lightning",
+            "Attack"
+          ]
+        },
+        {
+          "type": "rune",
+          "tags": []
+        },
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Razor-sharp",
+          "tier": 3,
+          "tags": [
+            "Damage",
+            "Physical",
+            "Attack"
+          ]
+        }
+      ],
+      "roll": {
+        "value": 555,
+        "min": 500,
+        "default": {
+          "min": 500,
+          "max": 612
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.5018128629599554
+      }
+    },
+    {
+      "tradeId": [
+        "item.elemental_dps"
+      ],
+      "statRef": "Elemental DPS: #",
+      "text": "Elemental DPS: #",
+      "tag": "property",
+      "disabled": false,
+      "hidden": null,
+      "option": {
+        "value": 0
+      },
+      "oils": null,
+      "sources": [
+        {
+          "type": "fractured",
+          "generation": "prefix",
+          "name": "Electrocuting",
+          "tier": 2,
+          "tags": [
+            "Damage",
+            "Elemental",
+            "Lightning",
+            "Attack"
+          ]
+        }
+      ],
+      "roll": {
+        "value": 267,
+        "min": 240,
+        "default": {
+          "min": 240,
+          "max": 295
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.5579588408231837
+      }
+    },
+    {
+      "tradeId": [
+        "item.physical_dps"
+      ],
+      "statRef": "Physical DPS: #",
+      "text": "Physical DPS: #",
+      "tag": "property",
+      "disabled": true,
+      "hidden": "filters.hide_phys_dps",
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "rune",
+          "tags": []
+        },
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Razor-sharp",
+          "tier": 3,
+          "tags": [
+            "Damage",
+            "Physical",
+            "Attack"
+          ]
+        }
+      ],
+      "roll": {
+        "value": 288,
+        "min": 268,
+        "default": {
+          "min": 268,
+          "max": 317
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.4121722384344682
+      }
+    },
+    {
+      "tradeId": [
+        "item.aps"
+      ],
+      "statRef": "Attacks per Second: #",
+      "text": "Attacks per Second: #",
+      "tag": "property",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Acclaim",
+          "tier": 1,
+          "tags": [
+            "Attack",
+            "Speed"
+          ]
+        }
+      ],
+      "roll": {
+        "value": 1.89,
+        "min": 1.87,
+        "default": {
+          "min": 1.87,
+          "max": 1.91
+        },
+        "dp": true,
+        "isNegated": false,
+        "goodness": 0.5
+      }
+    },
+    {
+      "tradeId": [
+        "item.crit"
+      ],
+      "statRef": "Critical Hit Chance: #%",
+      "text": "Critical Hit Chance: #%",
+      "tag": "property",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [],
+      "roll": {
+        "value": 5,
+        "min": 5,
+        "default": {
+          "min": 5,
+          "max": 5
+        },
+        "dp": 2,
+        "isNegated": false,
+        "goodness": 1
+      }
+    },
+    {
+      "tradeId": [
+        "item.reload_time"
+      ],
+      "statRef": "Reload Time: #",
+      "text": "Reload Time: #",
+      "tag": "property",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Acclaim",
+          "tier": 1,
+          "tags": [
+            "Attack",
+            "Speed"
+          ]
+        }
+      ],
+      "roll": {
+        "value": 0.93,
+        "max": 0.93,
+        "default": {
+          "min": 0.93,
+          "max": 0.93
+        },
+        "dp": true,
+        "isNegated": false,
+        "goodness": 0.504237288135596
+      }
+    },
+    {
+      "tradeId": [
+        "enchant.stat_387439868"
+      ],
+      "statRef": "#% increased Elemental Damage with Attacks",
+      "text": "#% increased Elemental Damage with Attacks",
+      "tag": "enchant",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "enchant",
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 45,
+        "min": 45,
+        "default": {
+          "min": 45,
+          "max": 45
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 1
+      }
+    },
+    {
+      "tradeId": [
+        "rune.stat_1368271171"
+      ],
+      "statRef": "Gain # Mana per enemy killed",
+      "text": "Gain # Mana per enemy killed",
+      "tag": "rune",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "rune",
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 30,
+        "min": 30,
+        "default": {
+          "min": 30,
+          "max": 30
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 1
+      }
+    },
+    {
+      "tradeId": [
+        "implicit.stat_1967051901"
+      ],
+      "statRef": "Loads an additional bolt",
+      "text": "Loads an additional bolt",
+      "tag": "implicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "implicit",
+          "tags": [
+            "Attack"
+          ]
+        }
+      ],
+      "roll": {
+        "value": 1,
+        "min": 1,
+        "default": {
+          "min": 1,
+          "max": 2
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 1
+      }
+    },
+    {
+      "tradeId": [
+        "skill.hyena_cackle"
+      ],
+      "statRef": "Grants Skill: Level # Cackling Companions",
+      "text": "Grants Skill: Level # Cackling Companions",
+      "tag": "skill",
+      "disabled": true,
+      "hidden": "filters.hide_not_max_level",
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "skill",
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 18,
+        "min": 18,
+        "default": {
+          "min": 18,
+          "max": 18
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 1
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_387439868"
+      ],
+      "statRef": "#% increased Elemental Damage with Attacks",
+      "text": "#% increased Elemental Damage with Attacks",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Overpowering",
+          "tier": 2,
+          "tags": [
+            "Damage",
+            "Elemental",
+            "Attack"
+          ]
+        }
+      ],
+      "roll": {
+        "value": 109,
+        "min": 100,
+        "default": {
+          "min": 100,
+          "max": 119
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.47368421052631576
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_669069897"
+      ],
+      "statRef": "Leeches #% of Physical Damage as Mana",
+      "text": "Leeches #% of Physical Damage as Mana",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Drought",
+          "tier": 1,
+          "tags": [
+            "Mana",
+            "Physical",
+            "Attack"
+          ]
+        }
+      ],
+      "roll": {
+        "value": 7.5,
+        "min": 7,
+        "default": {
+          "min": 7,
+          "max": 7.9
+        },
+        "dp": true,
+        "isNegated": false,
+        "goodness": 0.6555555555555551
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_1368271171"
+      ],
+      "statRef": "Gain # Mana per enemy killed",
+      "text": "Gain # Mana per enemy killed",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "desecrated",
+          "generation": "suffix",
+          "name": "of Siphoning",
+          "tier": 3,
+          "tags": [
+            "Mana"
+          ]
+        }
+      ],
+      "roll": {
+        "value": 21,
+        "min": 21,
+        "default": {
+          "min": 21,
+          "max": 24
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0
+      }
+    },
+    {
+      "tradeId": [
+        "implicit.stat_3663551379"
+      ],
+      "statRef": "Cannot load or fire Ammunition",
+      "text": "Cannot load or fire Ammunition",
+      "tag": "not",
+      "disabled": false,
+      "hidden": "filters.hide_not_cannon",
+      "option": null,
+      "oils": null,
+      "sources": [],
+      "roll": null
+    }
+  ],
+  "rung0": {
+    "stats": [
+      "item.total_dps",
+      "item.elemental_dps",
+      "enchant.stat_387439868",
+      "rune.stat_1368271171",
+      "implicit.stat_1967051901",
+      "explicit.stat_387439868",
+      "explicit.stat_669069897",
+      "explicit.stat_1368271171"
+    ],
+    "body": "{\"query\":{\"status\":{\"option\":\"securable\"},\"stats\":[{\"type\":\"and\",\"filters\":[{\"id\":\"enchant.stat_387439868\",\"value\":{\"min\":45},\"disabled\":false},{\"id\":\"rune.stat_1368271171\",\"value\":{\"min\":30},\"disabled\":false},{\"id\":\"implicit.stat_1967051901\",\"value\":{\"min\":1},\"disabled\":false},{\"id\":\"explicit.stat_387439868\",\"value\":{\"min\":100},\"disabled\":false},{\"id\":\"explicit.stat_669069897\",\"value\":{\"min\":7},\"disabled\":false},{\"id\":\"explicit.stat_1368271171\",\"value\":{\"min\":21},\"disabled\":false}]}],\"filters\":{\"trade_filters\":{\"filters\":{\"collapse\":{\"option\":\"true\"}}},\"type_filters\":{\"filters\":{\"category\":{\"option\":\"weapon.crossbow\"},\"rarity\":{\"option\":\"nonunique\"}}},\"equipment_filters\":{\"filters\":{\"rune_sockets\":{\"min\":2},\"dps\":{\"min\":500},\"edps\":{\"min\":240}}},\"misc_filters\":{\"filters\":{\"identified\":{\"option\":\"true\"},\"twice_corrupted\":{\"option\":\"false\"},\"mirrored\":{\"option\":\"false\"}}}}},\"sort\":{\"price\":\"asc\"}}",
+    "bodyError": null
+  }
+}

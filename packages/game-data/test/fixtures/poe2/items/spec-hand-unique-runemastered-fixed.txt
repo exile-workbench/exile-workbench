@@ -1,0 +1,21 @@
+Item Class: Body Armours
+Rarity: Unique
+Loreweave
+Runemastered Ornate Ringmail
+--------
+Armour: 200
+Evasion Rating: 180
+--------
+Requires: Level 60
+--------
+Item Level: 80
+--------
+{ Implicit Modifier }
++8(7-10)% to all Elemental Resistances
+--------
+{ Unique Modifier }
++60(50-80) to maximum Mana
+{ Unique Modifier }
++176(175-189) to maximum Life
+--------
+Woven from the stories of the fallen.

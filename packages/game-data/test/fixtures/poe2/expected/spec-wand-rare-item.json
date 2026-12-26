@@ -1,0 +1,625 @@
+{
+  "oracle": "poe2/renderer/src: parseClipboard -> createPresets (the active preset) -> createTradeRequest over the suggester rung 0 (cloneStats + unimpose); pseudo rules on (#513); the live trade-data lookups stubbed to no-ops",
+  "item": "spec-wand-rare-item.txt",
+  "opts": {
+    "league": "Standard",
+    "currency": null,
+    "listingType": "securable",
+    "collapseListings": "api",
+    "activateStockFilter": false,
+    "searchStatRange": 10,
+    "useEn": true,
+    "defaultAllSelected": false
+  },
+  "active": "filters.preset_pseudo",
+  "parsed": {
+    "rarity": "Rare",
+    "category": "Wand",
+    "name": "Withered Wand",
+    "refName": "Withered Wand",
+    "itemLevel": 82,
+    "quality": null,
+    "isUnidentified": false,
+    "isCorrupted": false,
+    "isMirrored": false,
+    "isFractured": false,
+    "isSanctified": false,
+    "requires": {
+      "level": 90,
+      "str": 0,
+      "dex": 0,
+      "int": 125
+    },
+    "note": "~b/o 5 exalted",
+    "unknownModifiers": [],
+    "newMods": [
+      {
+        "info": {
+          "type": "skill",
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "Grants Skill: Level # Chaos Bolt",
+            "trade": {
+              "ids": {
+                "skill": [
+                  "skill.chaosbolt"
+                ]
+              }
+            },
+            "translation": {
+              "string": "Grants Skill: Level # Chaos Bolt"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 20,
+              "min": 20,
+              "max": 20
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Malignant",
+          "tier": 4,
+          "tags": [
+            "Damage",
+            "Chaos"
+          ]
+        },
+        "stats": [
+          {
+            "ref": "#% increased Chaos Damage",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_736967255"
+                ],
+                "implicit": [
+                  "implicit.stat_736967255"
+                ],
+                "fractured": [
+                  "fractured.stat_736967255"
+                ],
+                "desecrated": [
+                  "desecrated.stat_736967255"
+                ],
+                "crafted": [
+                  "crafted.stat_736967255"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% increased Chaos Damage"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 71,
+              "min": 65,
+              "max": 74
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Frostbound",
+          "tier": 1,
+          "tags": [
+            "Damage",
+            "Elemental",
+            "Cold"
+          ]
+        },
+        "stats": [
+          {
+            "ref": "Gain #% of Damage as Extra Cold Damage",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_2505884597"
+                ],
+                "fractured": [
+                  "fractured.stat_2505884597"
+                ],
+                "rune": [
+                  "rune.stat_2505884597"
+                ],
+                "desecrated": [
+                  "desecrated.stat_2505884597"
+                ],
+                "crafted": [
+                  "crafted.stat_2505884597"
+                ]
+              }
+            },
+            "translation": {
+              "string": "Gain #% of Damage as Extra Cold Damage"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 28,
+              "min": 28,
+              "max": 30
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Hearth",
+          "tier": 1,
+          "tags": [
+            "Mana"
+          ]
+        },
+        "stats": [
+          {
+            "ref": "#% increased Mana Regeneration Rate",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_789117908"
+                ],
+                "implicit": [
+                  "implicit.stat_789117908"
+                ],
+                "fractured": [
+                  "fractured.stat_789117908"
+                ],
+                "enchant": [
+                  "enchant.stat_789117908"
+                ],
+                "rune": [
+                  "rune.stat_789117908"
+                ],
+                "desecrated": [
+                  "desecrated.stat_789117908"
+                ],
+                "crafted": [
+                  "crafted.stat_789117908"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% increased Mana Regeneration Rate"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 22,
+              "min": 18,
+              "max": 22
+            }
+          },
+          {
+            "ref": "#% increased Light Radius",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_1263695895"
+                ],
+                "fractured": [
+                  "fractured.stat_1263695895"
+                ],
+                "desecrated": [
+                  "desecrated.stat_1263695895"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% increased Light Radius"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 15,
+              "min": 15,
+              "max": 15
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Apt",
+          "tier": 4,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% increased Attribute Requirements",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_3639275092"
+                ],
+                "fractured": [
+                  "fractured.stat_3639275092"
+                ],
+                "enchant": [
+                  "enchant.stat_3639275092"
+                ],
+                "desecrated": [
+                  "desecrated.stat_3639275092"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% reduced Attribute Requirements"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": -20,
+              "min": -20,
+              "max": -20
+            }
+          }
+        ]
+      }
+    ],
+    "statsByType": [
+      {
+        "ref": "Grants Skill: Level # Chaos Bolt",
+        "type": "skill",
+        "sources": [
+          {
+            "value": 20,
+            "min": 20,
+            "max": 20
+          }
+        ]
+      },
+      {
+        "ref": "#% increased Chaos Damage",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 71,
+            "min": 65,
+            "max": 74
+          }
+        ]
+      },
+      {
+        "ref": "Gain #% of Damage as Extra Cold Damage",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 28,
+            "min": 28,
+            "max": 30
+          }
+        ]
+      },
+      {
+        "ref": "#% increased Mana Regeneration Rate",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 22,
+            "min": 18,
+            "max": 22
+          }
+        ]
+      },
+      {
+        "ref": "#% increased Light Radius",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 15,
+            "min": 15,
+            "max": 15
+          }
+        ]
+      },
+      {
+        "ref": "#% increased Attribute Requirements",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": -20,
+            "min": -20,
+            "max": -20
+          }
+        ]
+      }
+    ]
+  },
+  "filters": {
+    "searchExact": {
+      "baseType": "Withered Wand",
+      "baseTypeTrade": "Withered Wand"
+    },
+    "trade": {
+      "offline": false,
+      "onlineInLeague": false,
+      "listingType": "securable",
+      "listed": null,
+      "league": "Standard",
+      "collapseListings": "api"
+    },
+    "searchRelaxed": {
+      "category": "Wand",
+      "disabled": false
+    },
+    "augmentSockets": {
+      "value": 1,
+      "disabled": true
+    },
+    "itemEditorSelection": {
+      "disabled": true,
+      "editing": false,
+      "value": "None"
+    },
+    "corrupted": {
+      "value": false,
+      "twice": false,
+      "exact": false
+    },
+    "rarity": {
+      "value": "nonunique",
+      "disabled": false
+    },
+    "itemLevel": {
+      "value": 81,
+      "disabled": true
+    },
+    "tempAugmentStorage": []
+  },
+  "stats": [
+    {
+      "tradeId": [
+        "skill.chaosbolt"
+      ],
+      "statRef": "Grants Skill: Level # Chaos Bolt",
+      "text": "Grants Skill: Level # Chaos Bolt",
+      "tag": "skill",
+      "disabled": false,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "skill",
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 20,
+        "min": 20,
+        "default": {
+          "min": 20,
+          "max": 20
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 1
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_736967255"
+      ],
+      "statRef": "#% increased Chaos Damage",
+      "text": "#% increased Chaos Damage",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Malignant",
+          "tier": 4,
+          "tags": [
+            "Damage",
+            "Chaos"
+          ]
+        }
+      ],
+      "roll": {
+        "value": 71,
+        "min": 65,
+        "default": {
+          "min": 65,
+          "max": 74
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.6666666666666666
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_2505884597"
+      ],
+      "statRef": "Gain #% of Damage as Extra Cold Damage",
+      "text": "Gain #% of Damage as Extra Cold Damage",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Frostbound",
+          "tier": 1,
+          "tags": [
+            "Damage",
+            "Elemental",
+            "Cold"
+          ]
+        }
+      ],
+      "roll": {
+        "value": 28,
+        "min": 28,
+        "default": {
+          "min": 28,
+          "max": 30
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_789117908"
+      ],
+      "statRef": "#% increased Mana Regeneration Rate",
+      "text": "#% increased Mana Regeneration Rate",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Hearth",
+          "tier": 1,
+          "tags": [
+            "Mana"
+          ]
+        }
+      ],
+      "roll": {
+        "value": 22,
+        "min": 19,
+        "default": {
+          "min": 19,
+          "max": 22
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 1
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_1263695895"
+      ],
+      "statRef": "#% increased Light Radius",
+      "text": "#% increased Light Radius",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Hearth",
+          "tier": 1,
+          "tags": [
+            "Mana"
+          ]
+        }
+      ],
+      "roll": {
+        "value": 15,
+        "min": 15,
+        "default": {
+          "min": 15,
+          "max": 15
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 1
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_3639275092"
+      ],
+      "statRef": "#% increased Attribute Requirements",
+      "text": "#% reduced Attribute Requirements",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Apt",
+          "tier": 4,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 20,
+        "min": 20,
+        "default": {
+          "min": 20,
+          "max": 20
+        },
+        "dp": false,
+        "isNegated": true,
+        "tradeInvert": true,
+        "goodness": 1
+      }
+    },
+    {
+      "tradeId": [
+        "item.has_empty_modifier"
+      ],
+      "statRef": "# Empty Modifier",
+      "text": "# Empty Modifier",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": "filters.hide_empty_mod",
+      "option": {
+        "value": 0
+      },
+      "oils": null,
+      "sources": [],
+      "roll": {
+        "value": 2,
+        "min": 2,
+        "default": {
+          "min": 2,
+          "max": 2
+        },
+        "dp": false,
+        "isNegated": false
+      }
+    }
+  ],
+  "rung0": {
+    "stats": [
+      "skill.chaosbolt",
+      "explicit.stat_736967255",
+      "explicit.stat_2505884597",
+      "explicit.stat_789117908",
+      "explicit.stat_1263695895",
+      "explicit.stat_3639275092"
+    ],
+    "body": "{\"query\":{\"status\":{\"option\":\"securable\"},\"stats\":[{\"type\":\"and\",\"filters\":[{\"id\":\"skill.chaosbolt\",\"value\":{\"min\":20},\"disabled\":false},{\"id\":\"explicit.stat_736967255\",\"value\":{\"min\":65},\"disabled\":false},{\"id\":\"explicit.stat_2505884597\",\"value\":{\"min\":28},\"disabled\":false},{\"id\":\"explicit.stat_789117908\",\"value\":{\"min\":19},\"disabled\":false},{\"id\":\"explicit.stat_1263695895\",\"value\":{\"min\":15},\"disabled\":false},{\"id\":\"explicit.stat_3639275092\",\"value\":{\"max\":-20},\"disabled\":false}]}],\"filters\":{\"trade_filters\":{\"filters\":{\"collapse\":{\"option\":\"true\"}}},\"type_filters\":{\"filters\":{\"category\":{\"option\":\"weapon.wand\"},\"rarity\":{\"option\":\"nonunique\"}}},\"misc_filters\":{\"filters\":{\"identified\":{\"option\":\"true\"},\"corrupted\":{\"option\":\"false\"},\"mirrored\":{\"option\":\"false\"},\"sanctified\":{\"option\":\"false\"}}}}},\"sort\":{\"price\":\"asc\"}}",
+    "bodyError": null
+  }
+}

@@ -1,0 +1,262 @@
+{
+  "6.txt": {
+    "outcome": "input",
+    "mode": "ladder",
+    "path": "ladder"
+  },
+  "82.txt": {
+    "outcome": "input",
+    "mode": "ladder",
+    "path": "ladder"
+  },
+  "86.txt": {
+    "outcome": "input",
+    "mode": "ladder",
+    "path": "ladder"
+  },
+  "87.txt": {
+    "outcome": "input",
+    "mode": "ladder",
+    "path": "ladder"
+  },
+  "88.txt": {
+    "outcome": "input",
+    "mode": "ladder",
+    "path": "ladder"
+  },
+  "89.txt": {
+    "outcome": "input",
+    "mode": "ladder",
+    "path": "ladder"
+  },
+  "112.txt": {
+    "outcome": "input",
+    "mode": "exchange",
+    "path": "exchange"
+  },
+  "144.txt": {
+    "outcome": "input",
+    "mode": "ladder",
+    "path": "ladder"
+  },
+  "148.txt": {
+    "outcome": "input",
+    "mode": "exchange",
+    "path": "exchange"
+  },
+  "149.txt": {
+    "outcome": "input",
+    "mode": "exchange",
+    "path": "exchange"
+  },
+  "332.txt": {
+    "outcome": "input",
+    "mode": "exchange",
+    "path": "exchange"
+  },
+  "1383.txt": {
+    "outcome": "input",
+    "mode": "ladder",
+    "path": "ladder"
+  },
+  "1384.txt": {
+    "outcome": "input",
+    "mode": "ladder",
+    "path": "ladder"
+  },
+  "1385.txt": {
+    "outcome": "input",
+    "mode": "ladder",
+    "path": "ladder"
+  },
+  "1386.txt": {
+    "outcome": "input",
+    "mode": "ladder",
+    "path": "ladder"
+  },
+  "1387.txt": {
+    "outcome": "input",
+    "mode": "ladder",
+    "path": "ladder"
+  },
+  "1388.txt": {
+    "outcome": "input",
+    "mode": "ladder",
+    "path": "ladder"
+  },
+  "1389.txt": {
+    "outcome": "input",
+    "mode": "ladder",
+    "path": "ladder"
+  },
+  "1390.txt": {
+    "outcome": "input",
+    "mode": "ladder",
+    "path": "ladder"
+  },
+  "1391.txt": {
+    "outcome": "input",
+    "mode": "ladder",
+    "path": "ladder"
+  },
+  "1392.txt": {
+    "outcome": "input",
+    "mode": "ladder",
+    "path": "ladder"
+  },
+  "1393.txt": {
+    "outcome": "input",
+    "mode": "ladder",
+    "path": "ladder"
+  },
+  "1394.txt": {
+    "outcome": "input",
+    "mode": "ladder",
+    "path": "ladder"
+  },
+  "1395.txt": {
+    "outcome": "input",
+    "mode": "ladder",
+    "path": "ladder"
+  },
+  "1396.txt": {
+    "outcome": "input",
+    "mode": "ladder",
+    "path": "ladder"
+  },
+  "1399.txt": {
+    "outcome": "input",
+    "mode": "exact",
+    "path": "unidentified"
+  },
+  "1402.txt": {
+    "outcome": "input",
+    "mode": "exact",
+    "path": "unidentified"
+  },
+  "1404.txt": {
+    "outcome": "input",
+    "mode": "exact",
+    "path": "unidentified"
+  },
+  "1405.txt": {
+    "outcome": "input",
+    "mode": "exact",
+    "path": "unidentified"
+  },
+  "1406.txt": {
+    "outcome": "input",
+    "mode": "exact",
+    "path": "unidentified"
+  },
+  "1409.txt": {
+    "outcome": "input",
+    "mode": "exact",
+    "path": "wombgift"
+  },
+  "1410.txt": {
+    "outcome": "input",
+    "mode": "exact",
+    "path": "wombgift"
+  },
+  "1411.txt": {
+    "outcome": "input",
+    "mode": "exact",
+    "path": "wombgift"
+  },
+  "1412.txt": {
+    "outcome": "input",
+    "mode": "exact",
+    "path": "wombgift"
+  },
+  "1417.txt": {
+    "outcome": "input",
+    "mode": "exact",
+    "path": "waystone"
+  },
+  "1420.txt": {
+    "outcome": "input",
+    "mode": "exact",
+    "path": "unidentified"
+  },
+  "1425.txt": {
+    "outcome": "input",
+    "mode": "exact",
+    "path": "unidentified"
+  },
+  "1426.txt": {
+    "outcome": "input",
+    "mode": "exact",
+    "path": "unidentified"
+  },
+  "1427.txt": {
+    "outcome": "input",
+    "mode": "exact",
+    "path": "unidentified"
+  },
+  "1444.txt": {
+    "outcome": "input",
+    "mode": "ladder",
+    "path": "ladder"
+  },
+  "1445.txt": {
+    "outcome": "input",
+    "mode": "ladder",
+    "path": "ladder"
+  },
+  "1446.txt": {
+    "outcome": "input",
+    "mode": "ladder",
+    "path": "ladder"
+  },
+  "1447.txt": {
+    "outcome": "input",
+    "mode": "ladder",
+    "path": "ladder"
+  },
+  "1448.txt": {
+    "outcome": "input",
+    "mode": "ladder",
+    "path": "ladder"
+  },
+  "1449.txt": {
+    "outcome": "input",
+    "mode": "ladder",
+    "path": "ladder"
+  },
+  "1450.txt": {
+    "outcome": "input",
+    "mode": "ladder",
+    "path": "ladder"
+  },
+  "1462.txt": {
+    "outcome": "input",
+    "mode": "ladder",
+    "path": "ladder"
+  },
+  "1464.txt": {
+    "outcome": "input",
+    "mode": "ladder",
+    "path": "ladder"
+  },
+  "1465.txt": {
+    "outcome": "input",
+    "mode": "ladder",
+    "path": "ladder"
+  },
+  "1466.txt": {
+    "outcome": "input",
+    "mode": "ladder",
+    "path": "ladder"
+  },
+  "1467.txt": {
+    "outcome": "input",
+    "mode": "ladder",
+    "path": "ladder"
+  },
+  "1468.txt": {
+    "outcome": "input",
+    "mode": "ladder",
+    "path": "ladder"
+  }
+}

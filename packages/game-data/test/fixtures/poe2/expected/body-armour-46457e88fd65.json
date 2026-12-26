@@ -1,0 +1,580 @@
+{
+  "oracle": "poe2/renderer/src: parseClipboard -> createPresets (the active preset) -> createTradeRequest over the suggester rung 0 (cloneStats + unimpose); pseudo rules on (#513); the live trade-data lookups stubbed to no-ops",
+  "item": "body-armour-46457e88fd65.txt",
+  "opts": {
+    "league": "Standard",
+    "currency": null,
+    "listingType": "securable",
+    "collapseListings": "api",
+    "activateStockFilter": false,
+    "searchStatRange": 10,
+    "useEn": true,
+    "defaultAllSelected": false
+  },
+  "active": "filters.preset_pseudo",
+  "parsed": {
+    "rarity": "Rare",
+    "category": "Body Armour",
+    "name": "Death Mantle",
+    "refName": "Death Mantle",
+    "itemLevel": 80,
+    "quality": null,
+    "isUnidentified": false,
+    "isCorrupted": false,
+    "isMirrored": false,
+    "isFractured": false,
+    "isSanctified": false,
+    "requires": {
+      "level": 75,
+      "str": 67,
+      "dex": 0,
+      "int": 67
+    },
+    "note": null,
+    "unknownModifiers": [],
+    "newMods": [
+      {
+        "info": {
+          "type": "implicit",
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% to all Maximum Elemental Resistances",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_1978899297"
+                ],
+                "implicit": [
+                  "implicit.stat_1978899297"
+                ],
+                "fractured": [
+                  "fractured.stat_1978899297"
+                ],
+                "enchant": [
+                  "enchant.stat_1978899297"
+                ],
+                "rune": [
+                  "rune.stat_1978899297"
+                ],
+                "desecrated": [
+                  "desecrated.stat_1978899297"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% to all Maximum Elemental Resistances"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 1,
+              "min": 1,
+              "max": 1
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Inculcated",
+          "tier": 4,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% increased Armour and Energy Shield",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_3321629045"
+                ],
+                "fractured": [
+                  "fractured.stat_3321629045"
+                ],
+                "enchant": [
+                  "enchant.stat_3321629045"
+                ],
+                "desecrated": [
+                  "desecrated.stat_3321629045"
+                ],
+                "crafted": [
+                  "crafted.stat_3321629045"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% increased Armour and Energy Shield"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 73,
+              "min": 68,
+              "max": 79
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Virile",
+          "tier": 6,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "# to maximum Life",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_3299347043"
+                ],
+                "implicit": [
+                  "implicit.stat_3299347043"
+                ],
+                "fractured": [
+                  "fractured.stat_3299347043"
+                ],
+                "enchant": [
+                  "enchant.stat_3299347043"
+                ],
+                "rune": [
+                  "rune.stat_3299347043"
+                ],
+                "desecrated": [
+                  "desecrated.stat_3299347043"
+                ],
+                "crafted": [
+                  "crafted.stat_3299347043"
+                ]
+              }
+            },
+            "translation": {
+              "string": "# to maximum Life"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 107,
+              "min": 100,
+              "max": 119
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Immortality",
+          "tier": 2,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "# Life Regeneration per second",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_3325883026"
+                ],
+                "implicit": [
+                  "implicit.stat_3325883026"
+                ],
+                "fractured": [
+                  "fractured.stat_3325883026"
+                ],
+                "rune": [
+                  "rune.stat_3325883026"
+                ],
+                "desecrated": [
+                  "desecrated.stat_3325883026"
+                ]
+              }
+            },
+            "translation": {
+              "string": "# Life Regeneration per second"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": true,
+              "value": 31.9,
+              "min": 29.1,
+              "max": 33
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Staunching",
+          "tier": 1,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% increased Duration of Bleeding on You",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_1692879867"
+                ],
+                "fractured": [
+                  "fractured.stat_1692879867"
+                ],
+                "desecrated": [
+                  "desecrated.stat_1692879867"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% reduced Duration of Bleeding on You"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": -56,
+              "min": -60,
+              "max": -56
+            }
+          }
+        ]
+      }
+    ],
+    "statsByType": [
+      {
+        "ref": "#% to all Maximum Elemental Resistances",
+        "type": "implicit",
+        "sources": [
+          {
+            "value": 1,
+            "min": 1,
+            "max": 1
+          }
+        ]
+      },
+      {
+        "ref": "#% increased Armour and Energy Shield",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 73,
+            "min": 68,
+            "max": 79
+          }
+        ]
+      },
+      {
+        "ref": "# to maximum Life",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 107,
+            "min": 100,
+            "max": 119
+          }
+        ]
+      },
+      {
+        "ref": "# Life Regeneration per second",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 31.9,
+            "min": 29.1,
+            "max": 33
+          }
+        ]
+      },
+      {
+        "ref": "#% increased Duration of Bleeding on You",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": -56,
+            "min": -60,
+            "max": -56
+          }
+        ]
+      }
+    ]
+  },
+  "filters": {
+    "searchExact": {
+      "baseType": "Death Mantle",
+      "baseTypeTrade": "Death Mantle"
+    },
+    "trade": {
+      "offline": false,
+      "onlineInLeague": false,
+      "listingType": "securable",
+      "listed": null,
+      "league": "Standard",
+      "collapseListings": "api"
+    },
+    "searchRelaxed": {
+      "category": "Body Armour",
+      "disabled": false
+    },
+    "augmentSockets": {
+      "value": 2,
+      "disabled": true
+    },
+    "itemEditorSelection": {
+      "disabled": true,
+      "editing": false,
+      "value": "None"
+    },
+    "corrupted": {
+      "value": false,
+      "twice": false,
+      "exact": false
+    },
+    "rarity": {
+      "value": "nonunique",
+      "disabled": false
+    },
+    "itemLevel": {
+      "value": 80,
+      "disabled": true
+    },
+    "tempAugmentStorage": []
+  },
+  "stats": [
+    {
+      "tradeId": [
+        "item.armour"
+      ],
+      "statRef": "Armour: #",
+      "text": "Armour: #",
+      "tag": "property",
+      "disabled": false,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Inculcated",
+          "tier": 4,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 566,
+        "min": 550,
+        "default": {
+          "min": 550,
+          "max": 587
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.4545454545454534
+      }
+    },
+    {
+      "tradeId": [
+        "item.energy_shield"
+      ],
+      "statRef": "Energy Shield: #",
+      "text": "Energy Shield: #",
+      "tag": "property",
+      "disabled": false,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Inculcated",
+          "tier": 4,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 157,
+        "min": 152,
+        "default": {
+          "min": 152,
+          "max": 163
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.45454545454545403
+      }
+    },
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_life"
+      ],
+      "statRef": "+# total maximum Life",
+      "text": "+# total maximum Life ",
+      "tag": "pseudo",
+      "disabled": false,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Virile",
+          "tier": 6,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 107,
+        "min": 100,
+        "default": {
+          "min": 100,
+          "max": 118
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.3684210526315789
+      }
+    },
+    {
+      "tradeId": [
+        "implicit.stat_1978899297"
+      ],
+      "statRef": "#% to all Maximum Elemental Resistances",
+      "text": "#% to all Maximum Elemental Resistances",
+      "tag": "implicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "implicit",
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 1,
+        "min": 1,
+        "default": {
+          "min": 1,
+          "max": 2
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 1
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_3325883026"
+      ],
+      "statRef": "# Life Regeneration per second",
+      "text": "# Life Regeneration per second",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Immortality",
+          "tier": 2,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 31,
+        "min": 29,
+        "default": {
+          "min": 29,
+          "max": 33
+        },
+        "dp": true,
+        "isNegated": false,
+        "goodness": 0.7179487179487175
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_1692879867"
+      ],
+      "statRef": "#% increased Duration of Bleeding on You",
+      "text": "#% reduced Duration of Bleeding on You",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Staunching",
+          "tier": 1,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 56,
+        "min": 56,
+        "default": {
+          "min": 56,
+          "max": 60
+        },
+        "dp": false,
+        "isNegated": true,
+        "tradeInvert": true,
+        "goodness": 0
+      }
+    },
+    {
+      "tradeId": [
+        "item.has_empty_modifier"
+      ],
+      "statRef": "# Empty Modifier",
+      "text": "# Empty Modifier",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": "filters.hide_empty_mod",
+      "option": {
+        "value": 0
+      },
+      "oils": null,
+      "sources": [],
+      "roll": {
+        "value": 2,
+        "min": 2,
+        "default": {
+          "min": 2,
+          "max": 2
+        },
+        "dp": false,
+        "isNegated": false
+      }
+    }
+  ],
+  "rung0": {
+    "stats": [
+      "item.armour",
+      "item.energy_shield",
+      "pseudo.pseudo_total_life",
+      "implicit.stat_1978899297",
+      "explicit.stat_3325883026",
+      "explicit.stat_1692879867"
+    ],
+    "body": "{\"query\":{\"status\":{\"option\":\"securable\"},\"stats\":[{\"type\":\"and\",\"filters\":[{\"id\":\"pseudo.pseudo_total_life\",\"value\":{\"min\":100},\"disabled\":false},{\"id\":\"implicit.stat_1978899297\",\"value\":{\"min\":1},\"disabled\":false},{\"id\":\"explicit.stat_3325883026\",\"value\":{\"min\":29},\"disabled\":false},{\"id\":\"explicit.stat_1692879867\",\"value\":{\"max\":-56},\"disabled\":false}]}],\"filters\":{\"trade_filters\":{\"filters\":{\"collapse\":{\"option\":\"true\"}}},\"type_filters\":{\"filters\":{\"category\":{\"option\":\"armour.chest\"},\"rarity\":{\"option\":\"nonunique\"}}},\"misc_filters\":{\"filters\":{\"identified\":{\"option\":\"true\"},\"corrupted\":{\"option\":\"false\"},\"mirrored\":{\"option\":\"false\"},\"sanctified\":{\"option\":\"false\"}}},\"equipment_filters\":{\"filters\":{\"ar\":{\"min\":550},\"es\":{\"min\":152}}}}},\"sort\":{\"price\":\"asc\"}}",
+    "bodyError": null
+  }
+}

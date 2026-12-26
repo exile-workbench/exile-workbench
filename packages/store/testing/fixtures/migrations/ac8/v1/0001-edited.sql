@@ -1,0 +1,1 @@
+CREATE TABLE edited_items (id INTEGER PRIMARY KEY) STRICT;

@@ -1,0 +1,541 @@
+{
+  "oracle": "poe2/renderer/src: parseClipboard -> createPresets (the active preset) -> createTradeRequest over the suggester rung 0 (cloneStats + unimpose); pseudo rules on (#513); the live trade-data lookups stubbed to no-ops",
+  "item": "body-armour-6b4658bab6a7.txt",
+  "opts": {
+    "league": "Standard",
+    "currency": null,
+    "listingType": "securable",
+    "collapseListings": "api",
+    "activateStockFilter": false,
+    "searchStatRange": 10,
+    "useEn": true,
+    "defaultAllSelected": false
+  },
+  "active": "filters.preset_pseudo",
+  "parsed": {
+    "rarity": "Rare",
+    "category": "Body Armour",
+    "name": "Warlord Cuirass",
+    "refName": "Warlord Cuirass",
+    "itemLevel": 81,
+    "quality": null,
+    "isUnidentified": false,
+    "isCorrupted": false,
+    "isMirrored": false,
+    "isFractured": false,
+    "isSanctified": false,
+    "requires": {
+      "level": 80,
+      "str": 121,
+      "dex": 0,
+      "int": 0
+    },
+    "note": null,
+    "unknownModifiers": [],
+    "newMods": [
+      {
+        "info": {
+          "type": "implicit",
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% of Armour also applies to Elemental Damage",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_3362812763"
+                ],
+                "implicit": [
+                  "implicit.stat_3362812763"
+                ],
+                "fractured": [
+                  "fractured.stat_3362812763"
+                ],
+                "rune": [
+                  "rune.stat_3362812763"
+                ],
+                "desecrated": [
+                  "desecrated.stat_3362812763"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% of Armour also applies to Elemental Damage"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 18,
+              "min": 15,
+              "max": 25
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Impervious",
+          "tier": 1,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "# to Armour",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_3484657501"
+                ],
+                "fractured": [
+                  "fractured.stat_3484657501"
+                ],
+                "rune": [
+                  "rune.stat_3484657501"
+                ],
+                "desecrated": [
+                  "desecrated.stat_3484657501"
+                ]
+              }
+            },
+            "translation": {
+              "string": "# to Armour"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 304,
+              "min": 278,
+              "max": 310
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Prime",
+          "tier": 1,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "# to maximum Life",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_3299347043"
+                ],
+                "implicit": [
+                  "implicit.stat_3299347043"
+                ],
+                "fractured": [
+                  "fractured.stat_3299347043"
+                ],
+                "enchant": [
+                  "enchant.stat_3299347043"
+                ],
+                "rune": [
+                  "rune.stat_3299347043"
+                ],
+                "desecrated": [
+                  "desecrated.stat_3299347043"
+                ],
+                "crafted": [
+                  "crafted.stat_3299347043"
+                ]
+              }
+            },
+            "translation": {
+              "string": "# to maximum Life"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 206,
+              "min": 200,
+              "max": 214
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Cure",
+          "tier": 3,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% increased Poison Duration on you",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_3301100256"
+                ],
+                "fractured": [
+                  "fractured.stat_3301100256"
+                ],
+                "desecrated": [
+                  "desecrated.stat_3301100256"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% reduced Poison Duration on you"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": -49,
+              "min": -50,
+              "max": -46
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Edged",
+          "tier": 2,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "# to # Physical Thorns damage",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_2881298780"
+                ],
+                "fractured": [
+                  "fractured.stat_2881298780"
+                ],
+                "rune": [
+                  "rune.stat_2881298780"
+                ],
+                "desecrated": [
+                  "desecrated.stat_2881298780"
+                ],
+                "crafted": [
+                  "crafted.stat_2881298780"
+                ]
+              }
+            },
+            "translation": {
+              "string": "# to # Physical Thorns damage"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 103,
+              "min": 81,
+              "max": 121
+            }
+          }
+        ]
+      }
+    ],
+    "statsByType": [
+      {
+        "ref": "#% of Armour also applies to Elemental Damage",
+        "type": "implicit",
+        "sources": [
+          {
+            "value": 18,
+            "min": 15,
+            "max": 25
+          }
+        ]
+      },
+      {
+        "ref": "# to Armour",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 304,
+            "min": 278,
+            "max": 310
+          }
+        ]
+      },
+      {
+        "ref": "# to maximum Life",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 206,
+            "min": 200,
+            "max": 214
+          }
+        ]
+      },
+      {
+        "ref": "#% increased Poison Duration on you",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": -49,
+            "min": -50,
+            "max": -46
+          }
+        ]
+      },
+      {
+        "ref": "# to # Physical Thorns damage",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 103,
+            "min": 81,
+            "max": 121
+          }
+        ]
+      }
+    ]
+  },
+  "filters": {
+    "searchExact": {
+      "baseType": "Warlord Cuirass",
+      "baseTypeTrade": "Warlord Cuirass"
+    },
+    "trade": {
+      "offline": false,
+      "onlineInLeague": false,
+      "listingType": "securable",
+      "listed": null,
+      "league": "Standard",
+      "collapseListings": "api"
+    },
+    "searchRelaxed": {
+      "category": "Body Armour",
+      "disabled": false
+    },
+    "augmentSockets": {
+      "value": 2,
+      "disabled": true
+    },
+    "itemEditorSelection": {
+      "disabled": true,
+      "editing": false,
+      "value": "None"
+    },
+    "corrupted": {
+      "value": false,
+      "twice": false,
+      "exact": false
+    },
+    "rarity": {
+      "value": "nonunique",
+      "disabled": false
+    },
+    "itemLevel": {
+      "value": 81,
+      "disabled": true
+    },
+    "tempAugmentStorage": []
+  },
+  "stats": [
+    {
+      "tradeId": [
+        "item.armour"
+      ],
+      "statRef": "Armour: #",
+      "text": "Armour: #",
+      "tag": "property",
+      "disabled": false,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Impervious",
+          "tier": 1,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 960,
+        "min": 928,
+        "default": {
+          "min": 928,
+          "max": 968
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.8125000000000017
+      }
+    },
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_life"
+      ],
+      "statRef": "+# total maximum Life",
+      "text": "+# total maximum Life ",
+      "tag": "pseudo",
+      "disabled": false,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Prime",
+          "tier": 1,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 206,
+        "min": 200,
+        "default": {
+          "min": 200,
+          "max": 214
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.42857142857142855
+      }
+    },
+    {
+      "tradeId": [
+        "implicit.stat_3362812763"
+      ],
+      "statRef": "#% of Armour also applies to Elemental Damage",
+      "text": "#% of Armour also applies to Elemental Damage",
+      "tag": "implicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "implicit",
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 18,
+        "min": 16,
+        "default": {
+          "min": 16,
+          "max": 20
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.3
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_3301100256"
+      ],
+      "statRef": "#% increased Poison Duration on you",
+      "text": "#% reduced Poison Duration on you",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Cure",
+          "tier": 3,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 49,
+        "max": 50,
+        "default": {
+          "min": 46,
+          "max": 50
+        },
+        "dp": false,
+        "isNegated": true,
+        "tradeInvert": true,
+        "goodness": 0.25
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_2881298780"
+      ],
+      "statRef": "# to # Physical Thorns damage",
+      "text": "# to # Physical Thorns damage",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Edged",
+          "tier": 2,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 103,
+        "min": 92,
+        "default": {
+          "min": 92,
+          "max": 114
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.55
+      }
+    },
+    {
+      "tradeId": [
+        "item.has_empty_modifier"
+      ],
+      "statRef": "# Empty Modifier",
+      "text": "# Empty Modifier",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": "filters.hide_empty_mod",
+      "option": {
+        "value": 2
+      },
+      "oils": null,
+      "sources": [],
+      "roll": {
+        "value": 2,
+        "min": 2,
+        "default": {
+          "min": 2,
+          "max": 2
+        },
+        "dp": false,
+        "isNegated": false
+      }
+    }
+  ],
+  "rung0": {
+    "stats": [
+      "item.armour",
+      "pseudo.pseudo_total_life",
+      "implicit.stat_3362812763",
+      "explicit.stat_3301100256",
+      "explicit.stat_2881298780"
+    ],
+    "body": "{\"query\":{\"status\":{\"option\":\"securable\"},\"stats\":[{\"type\":\"and\",\"filters\":[{\"id\":\"pseudo.pseudo_total_life\",\"value\":{\"min\":200},\"disabled\":false},{\"id\":\"implicit.stat_3362812763\",\"value\":{\"min\":16},\"disabled\":false},{\"id\":\"explicit.stat_3301100256\",\"value\":{\"min\":-50},\"disabled\":false},{\"id\":\"explicit.stat_2881298780\",\"value\":{\"min\":92},\"disabled\":false}]}],\"filters\":{\"trade_filters\":{\"filters\":{\"collapse\":{\"option\":\"true\"}}},\"type_filters\":{\"filters\":{\"category\":{\"option\":\"armour.chest\"},\"rarity\":{\"option\":\"nonunique\"}}},\"misc_filters\":{\"filters\":{\"identified\":{\"option\":\"true\"},\"corrupted\":{\"option\":\"false\"},\"mirrored\":{\"option\":\"false\"},\"sanctified\":{\"option\":\"false\"}}},\"equipment_filters\":{\"filters\":{\"ar\":{\"min\":928}}}}},\"sort\":{\"price\":\"asc\"}}",
+    "bodyError": null
+  }
+}

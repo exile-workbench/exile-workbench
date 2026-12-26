@@ -1,0 +1,670 @@
+{
+  "oracle": "poe2/renderer/src: parseClipboard -> createPresets (the active preset) -> createTradeRequest over the suggester rung 0 (cloneStats + unimpose); pseudo rules on (#513); the live trade-data lookups stubbed to no-ops",
+  "item": "spec-body-armour-high-value.txt",
+  "opts": {
+    "league": "Standard",
+    "currency": null,
+    "listingType": "securable",
+    "collapseListings": "api",
+    "activateStockFilter": false,
+    "searchStatRange": 10,
+    "useEn": true,
+    "defaultAllSelected": false
+  },
+  "active": "filters.preset_pseudo",
+  "parsed": {
+    "rarity": "Rare",
+    "category": "Body Armour",
+    "name": "Soldier Cuirass",
+    "refName": "Soldier Cuirass",
+    "itemLevel": 80,
+    "quality": 20,
+    "isUnidentified": false,
+    "isCorrupted": false,
+    "isMirrored": false,
+    "isFractured": false,
+    "isSanctified": false,
+    "requires": {
+      "level": 65,
+      "str": 121,
+      "dex": 0,
+      "int": 0
+    },
+    "note": "~b/o 10 divine",
+    "unknownModifiers": [],
+    "newMods": [
+      {
+        "info": {
+          "type": "rune",
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% increased Armour, Evasion and Energy Shield",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_3523867985"
+                ],
+                "fractured": [
+                  "fractured.stat_3523867985"
+                ],
+                "rune": [
+                  "rune.stat_3523867985"
+                ],
+                "desecrated": [
+                  "desecrated.stat_3523867985"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% increased Armour, Evasion and Energy Shield"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 54,
+              "min": 54,
+              "max": 54
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Impenetrable",
+          "tier": 1,
+          "tags": [
+            "Defences"
+          ]
+        },
+        "stats": [
+          {
+            "ref": "#% increased Armour",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_1062208444"
+                ],
+                "fractured": [
+                  "fractured.stat_1062208444"
+                ],
+                "enchant": [
+                  "enchant.stat_1062208444"
+                ],
+                "desecrated": [
+                  "desecrated.stat_1062208444"
+                ],
+                "crafted": [
+                  "crafted.stat_1062208444"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% increased Armour"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 103,
+              "min": 101,
+              "max": 110
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Hardened",
+          "tier": 1,
+          "tags": [
+            "Defences"
+          ]
+        },
+        "stats": [
+          {
+            "ref": "# to Armour",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_3484657501"
+                ],
+                "fractured": [
+                  "fractured.stat_3484657501"
+                ],
+                "rune": [
+                  "rune.stat_3484657501"
+                ],
+                "desecrated": [
+                  "desecrated.stat_3484657501"
+                ]
+              }
+            },
+            "translation": {
+              "string": "# to Armour"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 70,
+              "min": 70,
+              "max": 86
+            }
+          },
+          {
+            "ref": "#% increased Armour",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_1062208444"
+                ],
+                "fractured": [
+                  "fractured.stat_1062208444"
+                ],
+                "enchant": [
+                  "enchant.stat_1062208444"
+                ],
+                "desecrated": [
+                  "desecrated.stat_1062208444"
+                ],
+                "crafted": [
+                  "crafted.stat_1062208444"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% increased Armour"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 41,
+              "min": 39,
+              "max": 42
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "desecrated",
+          "generation": "prefix",
+          "name": "Unmoving",
+          "tier": 2,
+          "tags": [
+            "Defences"
+          ]
+        },
+        "stats": [
+          {
+            "ref": "# to Armour",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_3484657501"
+                ],
+                "fractured": [
+                  "fractured.stat_3484657501"
+                ],
+                "rune": [
+                  "rune.stat_3484657501"
+                ],
+                "desecrated": [
+                  "desecrated.stat_3484657501"
+                ]
+              }
+            },
+            "translation": {
+              "string": "# to Armour"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 256,
+              "min": 226,
+              "max": 256
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Titan",
+          "tier": 1,
+          "tags": [
+            "Attribute"
+          ]
+        },
+        "stats": [
+          {
+            "ref": "# to Strength",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_4080418644"
+                ],
+                "implicit": [
+                  "implicit.stat_4080418644"
+                ],
+                "fractured": [
+                  "fractured.stat_4080418644"
+                ],
+                "enchant": [
+                  "enchant.stat_4080418644"
+                ],
+                "rune": [
+                  "rune.stat_4080418644"
+                ],
+                "desecrated": [
+                  "desecrated.stat_4080418644"
+                ],
+                "crafted": [
+                  "crafted.stat_4080418644"
+                ]
+              }
+            },
+            "translation": {
+              "string": "# to Strength"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 32,
+              "min": 31,
+              "max": 33
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Allaying",
+          "tier": 3,
+          "tags": [
+            "Physical",
+            "Ailment"
+          ]
+        },
+        "stats": [
+          {
+            "ref": "#% increased Duration of Bleeding on You",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_1692879867"
+                ],
+                "fractured": [
+                  "fractured.stat_1692879867"
+                ],
+                "desecrated": [
+                  "desecrated.stat_1692879867"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% reduced Duration of Bleeding on You"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": -48,
+              "min": -50,
+              "max": -46
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Essence",
+          "tier": 1,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "Hits against you have #% reduced Critical Damage Bonus",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_3855016469"
+                ],
+                "implicit": [
+                  "implicit.stat_3855016469"
+                ],
+                "fractured": [
+                  "fractured.stat_3855016469"
+                ],
+                "rune": [
+                  "rune.stat_3855016469"
+                ],
+                "desecrated": [
+                  "desecrated.stat_3855016469"
+                ],
+                "crafted": [
+                  "crafted.stat_3855016469"
+                ]
+              }
+            },
+            "translation": {
+              "string": "Hits against you have #% reduced Critical Damage Bonus"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 44,
+              "min": 40,
+              "max": 50
+            }
+          }
+        ]
+      }
+    ],
+    "statsByType": [
+      {
+        "ref": "#% increased Armour, Evasion and Energy Shield",
+        "type": "rune",
+        "sources": [
+          {
+            "value": 54,
+            "min": 54,
+            "max": 54
+          }
+        ]
+      },
+      {
+        "ref": "#% increased Armour",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 103,
+            "min": 101,
+            "max": 110
+          },
+          {
+            "value": 41,
+            "min": 39,
+            "max": 42
+          }
+        ]
+      },
+      {
+        "ref": "# to Armour",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 70,
+            "min": 70,
+            "max": 86
+          },
+          {
+            "value": 256,
+            "min": 226,
+            "max": 256
+          }
+        ]
+      },
+      {
+        "ref": "# to Strength",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 32,
+            "min": 31,
+            "max": 33
+          }
+        ]
+      },
+      {
+        "ref": "#% increased Duration of Bleeding on You",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": -48,
+            "min": -50,
+            "max": -46
+          }
+        ]
+      },
+      {
+        "ref": "Hits against you have #% reduced Critical Damage Bonus",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 44,
+            "min": 40,
+            "max": 50
+          }
+        ]
+      }
+    ]
+  },
+  "filters": {
+    "searchExact": {
+      "baseType": "Soldier Cuirass",
+      "baseTypeTrade": "Soldier Cuirass"
+    },
+    "trade": {
+      "offline": false,
+      "onlineInLeague": false,
+      "listingType": "securable",
+      "listed": null,
+      "league": "Standard",
+      "collapseListings": "api"
+    },
+    "searchRelaxed": {
+      "category": "Body Armour",
+      "disabled": false
+    },
+    "augmentSockets": {
+      "value": 3,
+      "disabled": false
+    },
+    "itemEditorSelection": {
+      "disabled": true,
+      "editing": false,
+      "value": "None"
+    },
+    "corrupted": {
+      "value": false,
+      "twice": false,
+      "exact": false
+    },
+    "rarity": {
+      "value": "nonunique",
+      "disabled": false
+    },
+    "itemLevel": {
+      "value": 80,
+      "disabled": true
+    }
+  },
+  "stats": [
+    {
+      "tradeId": [
+        "item.armour"
+      ],
+      "statRef": "Armour: #",
+      "text": "Armour: #",
+      "tag": "property",
+      "disabled": false,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "rune",
+          "tags": []
+        },
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Impenetrable",
+          "tier": 1,
+          "tags": [
+            "Defences"
+          ]
+        },
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Hardened",
+          "tier": 1,
+          "tags": [
+            "Defences"
+          ]
+        },
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Hardened",
+          "tier": 1,
+          "tags": [
+            "Defences"
+          ]
+        },
+        {
+          "type": "desecrated",
+          "generation": "prefix",
+          "name": "Unmoving",
+          "tier": 2,
+          "tags": [
+            "Defences"
+          ]
+        }
+      ],
+      "roll": {
+        "value": 3075,
+        "min": 2927,
+        "default": {
+          "min": 2927,
+          "max": 3217
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.5100771141611256
+      }
+    },
+    {
+      "tradeId": [
+        "pseudo.pseudo_total_strength"
+      ],
+      "statRef": "+# total to Strength",
+      "text": "+# total to Strength ",
+      "tag": "pseudo",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Titan",
+          "tier": 1,
+          "tags": [
+            "Attribute"
+          ]
+        }
+      ],
+      "roll": {
+        "value": 32,
+        "min": 31,
+        "default": {
+          "min": 31,
+          "max": 33
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.5
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_1692879867"
+      ],
+      "statRef": "#% increased Duration of Bleeding on You",
+      "text": "#% reduced Duration of Bleeding on You",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Allaying",
+          "tier": 3,
+          "tags": [
+            "Physical",
+            "Ailment"
+          ]
+        }
+      ],
+      "roll": {
+        "value": 48,
+        "min": 46,
+        "default": {
+          "min": 46,
+          "max": 50
+        },
+        "dp": false,
+        "isNegated": true,
+        "tradeInvert": true,
+        "goodness": 0.5
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_3855016469"
+      ],
+      "statRef": "Hits against you have #% reduced Critical Damage Bonus",
+      "text": "Hits against you have #% reduced Critical Damage Bonus",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Essence",
+          "tier": 1,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 44,
+        "min": 40,
+        "default": {
+          "min": 40,
+          "max": 49
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.4
+      }
+    }
+  ],
+  "rung0": {
+    "stats": [
+      "item.armour",
+      "pseudo.pseudo_total_strength",
+      "explicit.stat_1692879867",
+      "explicit.stat_3855016469"
+    ],
+    "body": "{\"query\":{\"status\":{\"option\":\"securable\"},\"stats\":[{\"type\":\"and\",\"filters\":[{\"id\":\"pseudo.pseudo_total_strength\",\"value\":{\"min\":31},\"disabled\":false},{\"id\":\"explicit.stat_1692879867\",\"value\":{\"max\":-46},\"disabled\":false},{\"id\":\"explicit.stat_3855016469\",\"value\":{\"min\":40},\"disabled\":false}]}],\"filters\":{\"trade_filters\":{\"filters\":{\"collapse\":{\"option\":\"true\"}}},\"type_filters\":{\"filters\":{\"category\":{\"option\":\"armour.chest\"},\"rarity\":{\"option\":\"nonunique\"}}},\"equipment_filters\":{\"filters\":{\"rune_sockets\":{\"min\":3},\"ar\":{\"min\":2927}}},\"misc_filters\":{\"filters\":{\"identified\":{\"option\":\"true\"},\"corrupted\":{\"option\":\"false\"},\"mirrored\":{\"option\":\"false\"},\"sanctified\":{\"option\":\"false\"}}}}},\"sort\":{\"price\":\"asc\"}}",
+    "bodyError": null
+  }
+}

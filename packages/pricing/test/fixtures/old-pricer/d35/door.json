@@ -1,0 +1,33 @@
+{
+  "ts": 1791822961979,
+  "revision": "3e1ae48e",
+  "status": 200,
+  "body": {
+    "ok": true,
+    "league": "Forbidden Rites",
+    "game": "poe2",
+    "status": "insufficient_data",
+    "price": null,
+    "divine": null,
+    "rates": {
+      "divine": 10.51,
+      "exalted": 0.014013333333333333
+    },
+    "basis": null,
+    "band": null,
+    "floor": null,
+    "comparables": 9,
+    "queryId": "H4sIAAAAAAAAA6WS3Y6DIBSE34XrpgEEhb7KxjQspc1JFFx-mm2M777Q9kKjTUzWK2XOfMwgIwpRxRTQaURuiOAsOqFgdPLquzNoOjz1LH-NKD4Gk1VlL-iArtBF418CXPIy9EMHGuKxGM5UYiJF3XCcZ--qS6bs0EPGiwy9QCj87LuqLpjp8IaY3zmEYYEZETVjKwihuymNkIQ0Eot_JCG0rmrJheQrCN9fh1KMaSPpRp0tSls470PXLtm4tq1dG39mmYISxoikmK-rEFbtLsMrzDhm60PdhrRTO0v2qnWefc9etYrm5vxjcSWV1iaEvHr0YG_lXnrlIS6HrLPJwk8OM015ooegP-3hvE9DLPlm_mdU9HR67_wnNSirI1xhWy_PH6_GyVJWAwAA",
+    "rung": 1,
+    "spend": {
+      "searches": 1,
+      "fetches": 1
+    },
+    "cached": false,
+    "ageMinutes": 0,
+    "form": "itemText",
+    "warnings": [
+      "no fresh asks: none of the 9 comparables was listed or repriced in the last 2 days — the band 0.6448426666666668..2.8 chaos is information, not a price"
+    ]
+  }
+}

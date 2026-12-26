@@ -1,0 +1,20 @@
+Item Class: Boots
+Rarity: Rare
+Corpse Spur
+Shamanistic Leggings
+--------
+Armour: 123
+Energy Shield: 34
+--------
+Requires: Level 59, 44 Str, 44 Int
+--------
+Item Level: 70
+--------
+{ Prefix Modifier "Azure" (Tier: 7) }
++26(25-34) to maximum Mana
+{ Suffix Modifier "of the Brute" (Tier: 8) }
++8(5-8) to Strength
+{ Suffix Modifier "of the Starfish" (Tier: 5) }
+5.6(4.1-6) Life Regeneration per second
+{ Suffix Modifier "of Dissipation" (Tier: 2) }
+55(51-55)% reduced Chill Duration on you

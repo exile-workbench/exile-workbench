@@ -1,0 +1,13 @@
+# The cargo workspace of the native components (ADR-0012). Every cargo command runs in this folder.
+[workspace]
+members = ["backup", "pob-cli", "vision"]
+resolver = "3"
+
+[workspace.package]
+edition = "2024"
+rust-version = "1.99"
+
+# Profiles are read from the workspace root only: cargo ignores them in a member's manifest.
+[profile.release]
+lto = "thin"
+codegen-units = 1

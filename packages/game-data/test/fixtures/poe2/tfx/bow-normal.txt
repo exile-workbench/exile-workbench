@@ -1,0 +1,13 @@
+Item Class: Bows
+Rarity: Normal
+Warmonger Bow
+--------
+Physical Damage: 56-84
+Critical Hit Chance: 5.00%
+Attacks per Second: 1.20
+--------
+Requires: Level 77, 163 Dex
+--------
+Sockets: S
+--------
+Item Level: 81

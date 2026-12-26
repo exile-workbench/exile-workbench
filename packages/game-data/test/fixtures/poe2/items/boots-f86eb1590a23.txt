@@ -1,0 +1,20 @@
+Item Class: Boots
+Rarity: Rare
+Agony Spark
+Quickslip Shoes
+--------
+Evasion Rating: 188 (augmented)
+Energy Shield: 57 (augmented)
+--------
+Requires: Level 75, 56 Dex, 56 Int
+--------
+Item Level: 75
+--------
+{ Prefix Modifier "Trickster's" (Tier: 1) }
+40(39-42)% increased Evasion and Energy Shield
+{ Prefix Modifier "Opalescent" (Tier: 3) }
++86(80-89) to maximum Mana
+{ Suffix Modifier "of the Virtuoso" (Tier: 1) }
++33(31-33) to Intelligence
+{ Suffix Modifier "of Stone Skin" (Tier: 9) }
++178(30-49) to Stun Threshold

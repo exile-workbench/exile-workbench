@@ -1,0 +1,21 @@
+Item Class: Helmets
+Rarity: Rare
+Phoenix Shelter
+Desert Cap
+--------
+Evasion Rating: 355 (augmented)
+--------
+Requires: Level 70, 99 Dex
+--------
+Item Level: 75
+--------
+{ Prefix Modifier "Dancer's" (Tier: 7) }
++44(19-46) to Evasion Rating
+{ Prefix Modifier "Athlete's" (Tier: 2) }
++123(120-149) to maximum Life
+{ Suffix Modifier "of the Ice" (Tier: 2) }
++36(36-40)% to Cold Resistance
+{ Suffix Modifier "of the Thunderhead" (Tier: 5) }
++21(21-25)% to Lightning Resistance
+{ Suffix Modifier "of the Newt" (Tier: 8) }
+1.1(1-2) Life Regeneration per second

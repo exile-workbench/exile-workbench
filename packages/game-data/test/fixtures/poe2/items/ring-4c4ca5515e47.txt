@@ -1,0 +1,23 @@
+Item Class: Rings
+Rarity: Rare
+Brood Hold
+Amethyst Ring
+--------
+Requires: Level 44
+--------
+Item Level: 79
+--------
+{ Implicit Modifier }
++9(7-13)% to Chaos Resistance
+--------
+{ Prefix Modifier "Charged" (Tier: 6) }
+6(3-7)% increased Lightning Damage
+{ Prefix Modifier "Aqua" (Tier: 7) }
++76(65-79) to maximum Mana
+{ Suffix Modifier "of the Leopard" (Tier: 3) }
++27(25-27) to Dexterity
+{ Suffix Modifier "of the Troll" (Tier: 2) }
+12.5(9.1-13) Life Regeneration per second
+{ Suffix Modifier "of Kindling" (Tier: 2) }
+15(13-17)% increased Mana Regeneration Rate
+10% increased Light Radius

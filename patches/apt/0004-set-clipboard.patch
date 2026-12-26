@@ -1,0 +1,154 @@
+apt/0004-set-clipboard: main takes the user action set-clipboard { text } and writes text to the system clipboard, so the
+panel's auto-copy works while the overlay lacks focus. The handler lives in apps/overlay/src/main/set-clipboard.ts (S6 R13).
+While a price press reads the clipboard, a set-clipboard is dropped, and presses in a row end on the newest press's item,
+the screen price key's included (apps/overlay/src/main/item-copy.ts, S6 R47). The text is read once Windows counted a change of the clipboard
+(apps/overlay/src/adapters/clipboard-changes.ts, S6 R55).
+
+diff --git a/ipc/types.ts b/ipc/types.ts
+index 8fac182..7bcde02 100644
+--- a/ipc/types.ts
++++ b/ipc/types.ts
+@@ -174,6 +174,9 @@ type IpcUserAction =
+   } | {
+     action: 'stash-search'
+     text: string
++  } | {
++    action: 'set-clipboard'
++    text: string
+   }>
+ 
+ interface Event<TName extends string, TPayload = undefined> {
+diff --git a/main/src/shortcuts/HostClipboard.ts b/main/src/shortcuts/HostClipboard.ts
+index 05a2092..3dbb09b 100644
+--- a/main/src/shortcuts/HostClipboard.ts
++++ b/main/src/shortcuts/HostClipboard.ts
+@@ -1,8 +1,7 @@
+ import { clipboard, Clipboard } from 'electron'
+ import type { Logger } from '../RemoteLogger'
+-
+-const POLL_DELAY = 48
+-const POLL_LIMIT = 500
++import { createClipboardChanges } from '../../../../../../apps/overlay/src/adapters/clipboard-changes'
++import { createItemCopy } from '../../../../../../apps/overlay/src/main/item-copy'
+ 
+ // PoE must read clipboard within this timeframe,
+ // after that we restore clipboard.
+@@ -11,28 +10,41 @@ const POLL_LIMIT = 500
+ const RESTORE_AFTER = 120
+ 
+ export class HostClipboard {
+-  private pollPromise?: Promise<string>
+-  private elapsed = 0
+   private shouldRestore = false
+ 
+   private isRestored = true
+ 
+-  get isPolling () { return this.pollPromise != null }
++  get isPolling () { return this.ew.busy() }
++
++  // EW: an auto-copy while a press reads waits for the row (S6 R47).
++  holdWhileReading (text: string) { return this.ew.hold(text) }
++
++  // EW: the screen price key takes the place of a press that waits for its copy (S6 R47).
++  dropReading () { this.ew.drop() }
++
++  // EW: presses in a row on a slow copy end on the newest press's item (apps/overlay/src/main/item-copy.ts, S6 R47, R55).
++  private ew: ReturnType<typeof createItemCopy>
+ 
+   constructor (
+     private logger: Logger
+-  ) {}
++  ) {
++    this.ew = createItemCopy({
++      clipboard,
++      changes: createClipboardChanges(),
++      isItem: (text) => Boolean(isPoeItem(text)),
++      restore: () => this.shouldRestore,
++      wait: async (ms) => { await new Promise((resolve) => setTimeout(resolve, ms)) },
++      monotonicMs: () => performance.now(),
++      warn: (line) => { logger.write(line) },
++    })
++  }
+ 
+   updateOptions (restoreClipboard: boolean) {
+     this.shouldRestore = restoreClipboard
+   }
+ 
+   async readItemText (): Promise<string> {
+-    this.elapsed = 0
+-    if (this.pollPromise) {
+-      return await this.pollPromise
+-    }
+-
++    return await this.ew.read(() => {
+     let textBefore = clipboard.readText()
+     if (isPoeItem(textBefore)) {
+       textBefore = ''
+@@ -48,37 +60,8 @@ export class HostClipboard {
+       clipboard.writeText(`__APT_FORCE_EMPTY_${Date.now()}`)
+     }
+ 
+-    this.pollPromise = new Promise((resolve, reject) => {
+-      const poll = () => {
+-        const textAfter = clipboard.readText()
+-
+-        if (isPoeItem(textAfter)) {
+-          if (this.shouldRestore) {
+-            clipboard.writeText(textBefore)
+-          }
+-          this.pollPromise = undefined
+-          resolve(textAfter)
+-        } else {
+-          this.elapsed += POLL_DELAY
+-          if (this.elapsed < POLL_LIMIT) {
+-            setTimeout(poll, POLL_DELAY)
+-          } else {
+-            if (this.shouldRestore) {
+-              clipboard.writeText(textBefore)
+-            }
+-            this.pollPromise = undefined
+-
+-            if (!isPoeItem(textAfter)) {
+-              this.logger.write('warn [ClipboardPoller] No item text found.')
+-            }
+-            reject(new Error('Reading clipboard timed out'))
+-          }
+-        }
+-      }
+-      setTimeout(poll, POLL_DELAY)
++    return textBefore
+     })
+-
+-    return this.pollPromise
+   }
+ 
+   // when `shouldRestore` is false, this function continues
+diff --git a/main/src/shortcuts/Shortcuts.ts b/main/src/shortcuts/Shortcuts.ts
+index 90e3deb..2159120 100644
+--- a/main/src/shortcuts/Shortcuts.ts
++++ b/main/src/shortcuts/Shortcuts.ts
+@@ -13,6 +13,7 @@ import type { GameConfig } from '../host-files/GameConfig'
+ import type { ServerEvents } from '../server'
+ import { copyModsKey, EW_PROFILE } from '../../../../../../apps/overlay/src/main/host-config'
+ import type { ScreenPrice } from '../../../../../../apps/overlay/src/main/screen-price'
++import { attachSetClipboard } from '../../../../../../apps/overlay/src/main/set-clipboard'
+ 
+ type UiohookKeyT = keyof typeof UiohookKey
+ const UiohookToName = Object.fromEntries(Object.entries(UiohookKey).map(([k, v]) => ([v, k])))
+@@ -48,6 +49,8 @@ export class Shortcuts {
+   ) {
+     this.areaTracker = new WidgetAreaTracker(server, overlay)
+     this.clipboard = new HostClipboard(logger)
++    // EW: the panel's auto-copy (S6 R13), never while a press reads the clipboard (S6 R47).
++    attachSetClipboard(server, undefined, (text) => this.clipboard.holdWhileReading(text))
+ 
+     this.poeWindow.on('active-change', (isActive) => {
+       process.nextTick(() => {
+@@ -141,6 +144,7 @@ export class Shortcuts {
+ 
+         // EW: the screen price key is one picture of the window: no key sent or let go, no clipboard (S39 R2).
+         if (entry.action.type === 'copy-item' && this.ewScreen?.press(entry.action)) {
++          this.clipboard.dropReading()
+           return
+         }
+ 

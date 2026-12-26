@@ -1,0 +1,23 @@
+Item Class: Body Armours
+Rarity: Rare
+Cataclysm Coat
+Rambler Jacket
+--------
+Evasion Rating: 248
+Energy Shield: 76
+--------
+Requires: Level 70, 67 Dex, 67 Int
+--------
+Item Level: 76
+--------
+{ Implicit Modifier }
++10(7-13)% to Chaos Resistance
+--------
+{ Prefix Modifier "Duchess'" (Tier: 3) }
++52(51-53) to Spirit
+{ Suffix Modifier "of the Walrus" (Tier: 4) }
++30(26-30)% to Cold Resistance
+{ Suffix Modifier "of the Flatworm" (Tier: 9) }
+3.8(3.1-4) Life Regeneration per second
+{ Prefix Modifier "Spiked" (Tier: 3) }
+57(40-60) to 68(61-92) Physical Thorns damage

@@ -1,0 +1,9 @@
+{
+  "id": "truth-rule-v1",
+  "game": "poe1",
+  "bar": 20,
+  "worst": 40,
+  "harvestMaxAgeMs": 172800000,
+  "sources": ["vanish", "ledger", "note"],
+  "text": "A check is graded when it is a run or reprice of the league with answer_v 1, status ok, a band low above 0 and a divine rate above 0 (no exalted rate is asked), and every other row of the league counts in the window by status. Truth comes only from a stranger's vanished ask, the owner's sale after the newest market-watch run at or before it, and a seller note in the check's own item text, never from any answer of ours: a note whose ask, through an earlier check's rates, equals that check's band low (same item hash, earlier) counts echo and is no pair. A vanished ask is a market_vanishes row on its prior check's mod vector, or a scan_vanishes row of a listing that no market_vanishes row holds, so one listing counts once across both tables. A scan row pairs with the newest graded check before it whose stored answer holds its query id, and one with no such check counts scanUnpaired. Both tables weigh the same: one pair per check, its truth the median over all its vanished asks, with the rows used counted per table as market and scan. Every amount converts through the graded check's own rates: chaos as is, divine times its rate, exalted times its rate when the check holds one, anything else no pair. Until the PoE1 listing-input port no market_vanishes row and no market-watch run exists, so the vanish truth rests on scan_vanishes alone and every sale counts unmatched; from the port on both join under this same rule, seen in the counts per table. The old pricer and the harvest are no source. Per arm (rules version) and source a grade prints only from 20 pairs, as the median of low over truth, the shares within, under and over 2x, the five ln 2 buckets and the 40 worst pairs, and two arms are never pooled."
+}

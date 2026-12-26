@@ -1,0 +1,22 @@
+Item Class: Amulets
+Rarity: Rare
+Behemoth Idol
+Crimson Amulet
+--------
+Requires: Level 48
+--------
+Item Level: 81
+--------
+{ Implicit Modifier }
+3.3(2-4) Life Regeneration per second
+--------
+{ Prefix Modifier "Scholar's" (Tier: 4) }
+16(13-17)% increased Spell Damage
+{ Prefix Modifier "Spectre's" (Tier: 5) }
+26(21-26)% increased Evasion Rating
+{ Prefix Modifier "Opalescent" (Tier: 7) }
++86(80-89) to maximum Mana
+{ Suffix Modifier "of the Volcano" (Tier: 3) }
++35(31-35)% to Fire Resistance
+{ Suffix Modifier "of the Hydra" (Tier: 6) }
+7.5(6.1-9) Life Regeneration per second

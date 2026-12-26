@@ -1,0 +1,22 @@
+Item Class: Belts
+Rarity: Rare
+Chimeric Bind
+Wide Belt
+--------
+Requires: Level 14
+--------
+Item Level: 22
+--------
+{ Implicit Modifier }
+Has 1 Charm Slot
+{ Implicit Modifier }
+20(20-30)% increased Flask Charges gained
+--------
+{ Prefix Modifier "Lacquered" (Tier: 10) }
++14(12-22) to Armour
+{ Suffix Modifier "of the Brute" (Tier: 9) }
++8(5-8) to Strength
+{ Suffix Modifier "of the Starfish" (Tier: 6) }
+4.5(4.1-6) Life Regeneration per second
+{ Suffix Modifier "of Sipping" (Tier: 6) }
+8(10-8)% reduced Flask Charges used

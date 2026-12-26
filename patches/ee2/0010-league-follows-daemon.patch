@@ -1,0 +1,41 @@
+ee2/0010-league-follows-daemon: EE2 reads the trade league list again every minute (it read it once per start), so
+after a league switch made in the Hub, Configure or the panel its kept league moves to the daemon's: main answers the
+list filtered to the daemon's configured league (S16 R43, A7); a Switch done in the panel re-reads it at once (the panel's ew-league-switched event), and EE2's own rule for a league no longer listed
+(ee2/0007, S6 R9) selects it. The trade window is then never refused as another league than the daemon prices.
+A league that arrives while the Settings window is open goes into the copy its Save writes back, unless one was picked there (S6 R52).
+
+diff --git a/renderer/src/web/overlay/OverlayWindow.vue b/renderer/src/web/overlay/OverlayWindow.vue
+index ea4cf48..c9f4b80 100644
+--- a/renderer/src/web/overlay/OverlayWindow.vue
++++ b/renderer/src/web/overlay/OverlayWindow.vue
+@@ -88,6 +88,9 @@ export default defineComponent({
+   setup() {
+     usePoeninja();
+     useLeagues().load();
++    // EW: main answers the list filtered to the daemon's league; read again each minute so a switch lands (S16 R43)
++    window.setInterval(() => useLeagues().load(), 60_000);
++    window.addEventListener("ew-league-switched", () => useLeagues().load());
+     const { handleLine } = useClientLog();
+ 
+     const active = shallowRef(!Host.isElectron);
+diff --git a/renderer/src/web/settings/SettingsWindow.vue b/renderer/src/web/settings/SettingsWindow.vue
+index c2ed75b..a0442d4 100644
+--- a/renderer/src/web/settings/SettingsWindow.vue
++++ b/renderer/src/web/settings/SettingsWindow.vue
+@@ -218,6 +218,16 @@ export default defineComponent({
+       },
+     );
+ 
++    // EW: a league that arrives while the window is open goes into its copy, or Save would undo it (S6 R52); one picked here stays
++    watch(
++      () => AppConfig().leagueId,
++      (id, was) => {
++        if (id && configClone.value && configClone.value.leagueId === was) {
++          configClone.value.leagueId = id;
++        }
++      },
++    );
++
+     const selectedWmId = shallowRef<number | null>(null);
+     const configWidget = computed(() =>
+       configClone.value?.widgets.find((w) => w.wmId === selectedWmId.value),

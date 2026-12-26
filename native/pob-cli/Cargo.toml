@@ -1,0 +1,17 @@
+[package]
+name = "ew-pob"
+version = "0.1.0"
+description = "The Exile Workbench command line of the daemon's pob module: it asks the daemon for the commands and runs one."
+license = "MIT"
+publish = false
+edition.workspace = true
+rust-version.workspace = true
+
+# Every pre-1.0 crate is pinned with `=` (ADR-0012). `ureq` without its defaults has no TLS and no gzip: the daemon is
+# plain HTTP on loopback. `raw_value` keeps a number's own digits on the way through.
+[dependencies]
+serde_json = { version = "1.0.157", features = ["raw_value"] }
+ureq = { version = "=3.5.1", default-features = false }
+
+[dev-dependencies]
+tempfile = "3.27.0"

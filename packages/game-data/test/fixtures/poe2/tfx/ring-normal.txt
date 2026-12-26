@@ -1,0 +1,10 @@
+Item Class: Rings
+Rarity: Normal
+Ruby Ring
+--------
+Requires: Level 8
+--------
+Item Level: 84
+--------
+{ Implicit Modifier — Elemental, Fire, Resistance }
++27(20-30)% to Fire Resistance

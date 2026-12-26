@@ -1,0 +1,22 @@
+Item Class: Amulets
+Rarity: Rare
+Damnation Heart
+Gold Amulet
+--------
+Requires: Level 52
+--------
+Item Level: 82
+--------
+{ Implicit Modifier }
+12(12-20)% increased Rarity of Items found
+--------
+{ Prefix Modifier "Wraith's" (Tier: 4) }
+27(27-32)% increased Evasion Rating
+{ Prefix Modifier "Dauntless" (Tier: 3) }
+36(33-38)% increased maximum Energy Shield
+{ Suffix Modifier "of the Leviathan" (Tier: 2) }
++28(28-30) to Strength
+{ Suffix Modifier "of the Savant" (Tier: 2) }
++28(28-30) to Intelligence
+{ Suffix Modifier "of the Troll" (Tier: 5) }
+10(9.1-13) Life Regeneration per second

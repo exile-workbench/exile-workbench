@@ -1,0 +1,266 @@
+{
+  "oracle": "poe2/renderer/src: parseClipboard -> createPresets (the active preset) -> createTradeRequest over the suggester rung 0 (cloneStats + unimpose); pseudo rules on (#513); the live trade-data lookups stubbed to no-ops",
+  "item": "spec-hand-unique-flask-enchant.txt",
+  "opts": {
+    "league": "Standard",
+    "currency": null,
+    "listingType": "securable",
+    "collapseListings": "api",
+    "activateStockFilter": false,
+    "searchStatRange": 10,
+    "useEn": true,
+    "defaultAllSelected": false
+  },
+  "active": "filters.preset_pseudo",
+  "parsed": {
+    "rarity": "Unique",
+    "category": "Flask",
+    "name": "Lavianga's Spirits",
+    "refName": "Lavianga's Spirits",
+    "itemLevel": 80,
+    "quality": 20,
+    "isUnidentified": false,
+    "isCorrupted": false,
+    "isMirrored": false,
+    "isFractured": false,
+    "isSanctified": false,
+    "requires": {
+      "level": 49,
+      "str": 0,
+      "dex": 0,
+      "int": 0
+    },
+    "note": null,
+    "unknownModifiers": [],
+    "newMods": [
+      {
+        "info": {
+          "type": "enchant",
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "Mana Flasks gain # charges per Second",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_2200293569"
+                ],
+                "enchant": [
+                  "enchant.stat_2200293569"
+                ],
+                "desecrated": [
+                  "desecrated.stat_2200293569"
+                ]
+              }
+            },
+            "translation": {
+              "string": "Mana Flasks gain # charges per Second"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": true,
+              "value": 0.1,
+              "min": 0.1,
+              "max": 0.1
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "This Flask cannot be Used but applies its Effect constantly",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_2980117882"
+                ]
+              }
+            },
+            "translation": {
+              "string": "This Flask cannot be Used but applies its Effect constantly"
+            },
+            "roll": null
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% increased Amount Recovered",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_700317374"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% reduced Amount Recovered"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": -70,
+              "min": -70,
+              "max": -70
+            }
+          }
+        ]
+      }
+    ],
+    "statsByType": [
+      {
+        "ref": "Mana Flasks gain # charges per Second",
+        "type": "enchant",
+        "sources": [
+          {
+            "value": 0.1,
+            "min": 0.1,
+            "max": 0.1
+          }
+        ]
+      },
+      {
+        "ref": "This Flask cannot be Used but applies its Effect constantly",
+        "type": "explicit",
+        "sources": [
+          {}
+        ]
+      },
+      {
+        "ref": "#% increased Amount Recovered",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": -70,
+            "min": -70,
+            "max": -70
+          }
+        ]
+      }
+    ]
+  },
+  "filters": {
+    "searchExact": {
+      "name": "Lavianga's Spirits",
+      "nameTrade": "Lavianga's Spirits",
+      "baseTypeTrade": "Gargantuan Mana Flask"
+    },
+    "trade": {
+      "offline": false,
+      "onlineInLeague": false,
+      "listingType": "securable",
+      "listed": null,
+      "league": "Standard",
+      "collapseListings": "api"
+    },
+    "quality": {
+      "value": 20,
+      "disabled": true
+    },
+    "itemEditorSelection": {
+      "disabled": true,
+      "editing": false,
+      "value": "None"
+    },
+    "corrupted": {
+      "value": false,
+      "twice": false,
+      "exact": false
+    }
+  },
+  "stats": [
+    {
+      "tradeId": [
+        "enchant.stat_2200293569"
+      ],
+      "statRef": "Mana Flasks gain # charges per Second",
+      "text": "Mana Flasks gain # charges per Second",
+      "tag": "enchant",
+      "disabled": true,
+      "hidden": "hide_harvest_and_instilling",
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "enchant",
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 0.1,
+        "min": 0.1,
+        "default": {
+          "min": 0.1,
+          "max": 0.11
+        },
+        "dp": true,
+        "isNegated": false,
+        "goodness": 1
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_2980117882"
+      ],
+      "statRef": "This Flask cannot be Used but applies its Effect constantly",
+      "text": "This Flask cannot be Used but applies its Effect constantly",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": "filters.hide_const_roll",
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "tags": []
+        }
+      ],
+      "roll": null
+    },
+    {
+      "tradeId": [
+        "explicit.stat_700317374"
+      ],
+      "statRef": "#% increased Amount Recovered",
+      "text": "#% reduced Amount Recovered",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": "filters.hide_const_roll",
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 70,
+        "default": {
+          "min": 70,
+          "max": 70
+        },
+        "dp": false,
+        "isNegated": true,
+        "tradeInvert": true,
+        "goodness": 1
+      }
+    }
+  ],
+  "rung0": {
+    "stats": [],
+    "body": "{\"query\":{\"status\":{\"option\":\"securable\"},\"stats\":[{\"type\":\"and\",\"filters\":[]}],\"filters\":{\"trade_filters\":{\"filters\":{\"collapse\":{\"option\":\"true\"}}},\"misc_filters\":{\"filters\":{\"identified\":{\"option\":\"true\"},\"corrupted\":{\"option\":\"false\"}}}},\"name\":\"Lavianga's Spirits\",\"type\":\"Gargantuan Mana Flask\"},\"sort\":{\"price\":\"asc\"}}",
+    "bodyError": null
+  }
+}

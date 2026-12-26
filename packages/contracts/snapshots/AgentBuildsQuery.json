@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "game": {
+      "type": "string",
+      "enum": ["poe1", "poe2"]
+    },
+    "account": {
+      "type": "string",
+      "maxLength": 128
+    },
+    "name": {
+      "type": "string",
+      "maxLength": 128
+    },
+    "class": {
+      "type": "string",
+      "maxLength": 128
+    },
+    "skill": {
+      "type": "string",
+      "maxLength": 128
+    },
+    "uses": {
+      "type": "string",
+      "maxLength": 128
+    },
+    "minLevel": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100
+    },
+    "maxLevel": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100
+    },
+    "limit": {
+      "default": 50,
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 500
+    },
+    "offset": {
+      "default": 0,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100000
+    },
+    "includePob": {
+      "default": "false",
+      "type": "string",
+      "enum": ["true", "false"]
+    }
+  },
+  "required": ["game"],
+  "additionalProperties": false
+}

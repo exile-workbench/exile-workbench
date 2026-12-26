@@ -1,0 +1,17 @@
+Item Class: Helmets
+Rarity: Rare
+Grim Halo
+Jade Tiara
+--------
+Energy Shield: 118 (augmented)
+--------
+Requires: Level 50, 71 Int
+--------
+Item Level: 53
+--------
+{ Prefix Modifier "Fearless" (Tier: 4) }
+61(56-67)% increased Energy Shield
+{ Prefix Modifier "Beryl" (Tier: 10) }
++11(10-14) to maximum Mana
+{ Suffix Modifier "of the Kiln" (Tier: 5) }
++25(21-25)% to Fire Resistance

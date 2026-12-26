@@ -1,0 +1,19 @@
+Item Class: Gloves
+Rarity: Rare
+Phoenix Clutches
+Spined Bracers
+--------
+Evasion Rating: 94 (augmented)
+--------
+Requires: Level 33, 42 Dex
+--------
+Item Level: 38
+--------
+{ Prefix Modifier "Shade's" (Tier: 7) }
+19(15-26)% increased Evasion Rating
+{ Prefix Modifier "Humming" (Tier: 9) }
+Adds 1 to 6(4-6) Lightning damage to Attacks
+{ Prefix Modifier "Beryl" (Tier: 9) }
++10(10-14) to maximum Mana
+{ Suffix Modifier "of Curvation" (Tier: 3) }
+Gain Deflection Rating equal to 17(15-17)% of Evasion Rating

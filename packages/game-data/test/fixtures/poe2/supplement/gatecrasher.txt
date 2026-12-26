@@ -1,0 +1,30 @@
+Item Class: Crossbows
+Rarity: Unique
+Gatecrasher
+Sturdy Crossbow
+--------
+Physical Damage: 12-68 (augmented)
+Critical Hit Chance: 5.00%
+Attacks per Second: 1.45
+Reload Time: 0.66 (augmented)
+--------
+Requires: Level 10, 13 Str, 13 Dex
+--------
+Item Level: 70
+--------
+Grants Skill: Level 16 Kinetic Overload
+--------
+{ Unique Modifier — Damage, Physical, Attack }
+Adds 1 to 43(41-52) Physical Damage
+{ Unique Modifier — Attack, Speed }
+14(7-14)% increased Reload speed
+{ Unique Modifier — Attack }
+Loads 2(1-3) additional bolts
+{ Unique Modifier }
++25% to Block chance
+{ Unique Modifier — Elemental, Lightning, Ailment }
+Physical Damage from Hits also Contributes to Shock Chance — Unscalable Value
+--------
+"Diplomacy is a civilised art," Gaius shouted. His Eternal legion
+readied their weapons, aiming at the gate. Ezomytes gathered
+above it, eyes wide. "But to savages, we show no mercy!"

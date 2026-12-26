@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "game": {
+          "type": "string",
+          "const": "poe2"
+        },
+        "unit": {
+          "type": "string",
+          "enum": ["exalted", "chaos"]
+        },
+        "itemText": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16384
+        },
+        "refresh": {
+          "type": "boolean"
+        },
+        "unidUnique": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        }
+      },
+      "required": ["game", "unit", "itemText"],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "game": {
+          "type": "string",
+          "const": "poe1"
+        },
+        "unit": {
+          "type": "string",
+          "enum": ["chaos", "divine"]
+        },
+        "itemText": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16384
+        },
+        "refresh": {
+          "type": "boolean"
+        },
+        "unidUnique": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        }
+      },
+      "required": ["game", "unit", "itemText"],
+      "additionalProperties": false
+    }
+  ]
+}

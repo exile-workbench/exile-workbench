@@ -1,0 +1,126 @@
+{
+  "topic": "rate-limit-headers",
+  "source": "renderer/src/web/price-check/trade/common.ts adjustRateLimits (apiLatencySeconds stubbed to 0)",
+  "generator": "scripts/gen-contract-fixtures.mjs",
+  "cases": [
+    {
+      "name": "search tiers, nothing spent",
+      "headers": {
+        "X-Rate-Limit-Rules": "Ip",
+        "X-Rate-Limit-Ip": "5:10:60,15:60:300,30:300:1800,600:21600:3600",
+        "X-Rate-Limit-Ip-State": "0:10:0,0:60:0,0:300:0,0:21600:0"
+      },
+      "windows": [
+        {
+          "max": 5,
+          "periodSeconds": 10,
+          "used": 0
+        },
+        {
+          "max": 15,
+          "periodSeconds": 60,
+          "used": 0
+        },
+        {
+          "max": 30,
+          "periodSeconds": 300,
+          "used": 0
+        },
+        {
+          "max": 600,
+          "periodSeconds": 21600,
+          "used": 0
+        }
+      ],
+      "availableNow": 5
+    },
+    {
+      "name": "fetch tiers mid-use",
+      "headers": {
+        "X-Rate-Limit-Rules": "Ip",
+        "X-Rate-Limit-Ip": "12:4:10,16:12:300,50:300:300,1000:21600:1800",
+        "X-Rate-Limit-Ip-State": "3:4:0,5:12:0,20:300:0,180:21600:0"
+      },
+      "windows": [
+        {
+          "max": 12,
+          "periodSeconds": 4,
+          "used": 3
+        },
+        {
+          "max": 16,
+          "periodSeconds": 12,
+          "used": 5
+        },
+        {
+          "max": 50,
+          "periodSeconds": 300,
+          "used": 20
+        },
+        {
+          "max": 1000,
+          "periodSeconds": 21600,
+          "used": 180
+        }
+      ],
+      "availableNow": 9
+    },
+    {
+      "name": "two rules flatten into one window set",
+      "headers": {
+        "X-Rate-Limit-Rules": "Ip,Account",
+        "X-Rate-Limit-Ip": "5:10:60,15:60:300",
+        "X-Rate-Limit-Ip-State": "1:10:0,2:60:0",
+        "X-Rate-Limit-Account": "30:300:1800",
+        "X-Rate-Limit-Account-State": "3:300:0"
+      },
+      "windows": [
+        {
+          "max": 5,
+          "periodSeconds": 10,
+          "used": 1
+        },
+        {
+          "max": 15,
+          "periodSeconds": 60,
+          "used": 2
+        },
+        {
+          "max": 30,
+          "periodSeconds": 300,
+          "used": 3
+        }
+      ],
+      "availableNow": 4
+    },
+    {
+      "name": "a window at capacity leaves nothing",
+      "headers": {
+        "X-Rate-Limit-Rules": "Ip",
+        "X-Rate-Limit-Ip": "5:10:60,600:21600:3600",
+        "X-Rate-Limit-Ip-State": "5:10:0,42:21600:0"
+      },
+      "windows": [
+        {
+          "max": 5,
+          "periodSeconds": 10,
+          "used": 5
+        },
+        {
+          "max": 600,
+          "periodSeconds": 21600,
+          "used": 42
+        }
+      ],
+      "availableNow": 0
+    },
+    {
+      "name": "a response that says nothing about pacing",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "windows": [],
+      "availableNow": null
+    }
+  ]
+}

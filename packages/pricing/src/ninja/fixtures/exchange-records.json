@@ -1,0 +1,101 @@
+{
+  "comment": "The exchange record (S8 inputs, X25) of each item text in items/, transcribed by hand: refName is the copy's name line, stackSize its Stack Size count (null with no Stack Size line), tradeTag the poe.ninja overview item id of that name.",
+  "records": [
+    {
+      "file": "exchange-abyss-bone.txt",
+      "refName": "Altered Collarbone",
+      "tradeTag": "altered-collarbone",
+      "stackSize": 1
+    },
+    {
+      "file": "exchange-breachstone.txt",
+      "refName": "Breachstone",
+      "tradeTag": "breachstone",
+      "stackSize": null
+    },
+    {
+      "file": "exchange-catalyst.txt",
+      "refName": "Adaptive Catalyst",
+      "tradeTag": "adaptive-catalyst",
+      "stackSize": 1
+    },
+    {
+      "file": "exchange-currency-alchemy.txt",
+      "refName": "Orb of Alchemy",
+      "tradeTag": "alch",
+      "stackSize": 7
+    },
+    {
+      "file": "exchange-essence.txt",
+      "refName": "Essence of Command",
+      "tradeTag": "essence-of-command",
+      "stackSize": 1
+    },
+    {
+      "file": "exchange-flux.txt",
+      "refName": "Blazing Flux",
+      "tradeTag": "blazing-flux",
+      "stackSize": 1
+    },
+    {
+      "file": "exchange-idol.txt",
+      "refName": "Bear Idol",
+      "tradeTag": "bear-idol",
+      "stackSize": 1
+    },
+    {
+      "file": "exchange-lineage-gem.txt",
+      "refName": "Ahn's Citadel",
+      "tradeTag": "ahns-citadel",
+      "stackSize": null
+    },
+    {
+      "file": "exchange-liquid-emotion.txt",
+      "refName": "Ancient Concentrated Liquid Fear",
+      "tradeTag": "ancient-concentrated-liquid-fear",
+      "stackSize": 1
+    },
+    {
+      "file": "exchange-omen.txt",
+      "refName": "Omen of Abyssal Echoes",
+      "tradeTag": "omen-of-abyssal-echoes",
+      "stackSize": 1
+    },
+    {
+      "file": "exchange-pinnacle-fragment.txt",
+      "refName": "Ancient Crisis Fragment",
+      "tradeTag": "ancient-crisis-fragment",
+      "stackSize": 1
+    },
+    {
+      "file": "exchange-rune.txt",
+      "refName": "Adept Rune",
+      "tradeTag": "adept-rune",
+      "stackSize": 1
+    },
+    {
+      "file": "exchange-soul-core.txt",
+      "refName": "Atziri's Soul Core of Alacrity",
+      "tradeTag": "atziris-soul-core-of-alacrity",
+      "stackSize": 1
+    },
+    {
+      "file": "exchange-splinter.txt",
+      "refName": "Breach Splinter",
+      "tradeTag": "breach-splinter",
+      "stackSize": 1
+    },
+    {
+      "file": "exchange-vault-key.txt",
+      "refName": "Azmeri Reliquary Key",
+      "tradeTag": "azmeri-reliquary-key",
+      "stackSize": null
+    },
+    {
+      "file": "uncut-skill-gem.txt",
+      "refName": "Uncut Skill Gem (Level 7)",
+      "tradeTag": "uncut-skill-gem-7",
+      "stackSize": null
+    }
+  ]
+}

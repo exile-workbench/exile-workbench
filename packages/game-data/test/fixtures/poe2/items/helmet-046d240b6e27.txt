@@ -1,0 +1,19 @@
+Item Class: Helmets
+Rarity: Rare
+Empyrean Horn
+Jade Tiara
+--------
+Energy Shield: 113 (augmented)
+--------
+Requires: Level 50, 71 Int
+--------
+Item Level: 53
+--------
+{ Prefix Modifier "Radiating" (Tier: 4) }
++40(36-41) to maximum Energy Shield
+{ Prefix Modifier "Steady" (Tier: 4) }
++227(168-236) to Accuracy Rating
+{ Prefix Modifier "Magpie's" (Tier: 3) }
+11(8-11)% increased Rarity of Items found
+{ Suffix Modifier "of Buffering" (Tier: 1) }
+18(16-19)% increased Energy Shield Recharge Rate

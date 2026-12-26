@@ -1,0 +1,21 @@
+Item Class: Gloves
+Rarity: Rare
+Apocalypse Vise
+Spiked Bracers
+--------
+Evasion Rating: 149 (augmented)
+--------
+Requires: Level 59, 73 Dex
+--------
+Item Level: 75
+--------
+{ Prefix Modifier "Agile" (Tier: 7) }
++14(11-18) to Evasion Rating
+{ Prefix Modifier "Burnished" (Tier: 8) }
+Adds 3(2-3) to 4(4-6) Physical Damage to Attacks
+{ Prefix Modifier "Arcing" (Tier: 4) }
+Adds 1(1-2) to 33(33-40) Lightning damage to Attacks
+{ Suffix Modifier "of Archaeology" (Tier: 1) }
+18(15-18)% increased Rarity of Items found
+{ Suffix Modifier "of the Remora" (Tier: 3) }
+Leech 7.56(7-7.9)% of Physical Attack Damage as Life

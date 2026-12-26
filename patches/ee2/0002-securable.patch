@@ -1,0 +1,153 @@
+ee2/0002-securable: every search and bulk exchange body EE2 builds carries status.option securable,
+the price-check listing type loads as securable with the choice fixed to it, and a bulk check in CheckedItem.vue
+sets listing type securable, never online (S6 R4, AC4).
+
+diff --git a/renderer/src/web/price-check/CheckedItem.vue b/renderer/src/web/price-check/CheckedItem.vue
+index 163b0b02..0b65912d 100644
+--- a/renderer/src/web/price-check/CheckedItem.vue
++++ b/renderer/src/web/price-check/CheckedItem.vue
+@@ -198,7 +198,7 @@ export default defineComponent({
+         );
+ 
+         if (tradeAPI.value === "bulk") {
+-          itemFilters.value.trade.listingType = "online";
++          itemFilters.value.trade.listingType = "securable"; // EW: instant buyout only (R4)
+         }
+         performance.mark("checked-item-switch-item-end");
+       },
+diff --git a/renderer/src/web/price-check/filters/create-item-filters.ts b/renderer/src/web/price-check/filters/create-item-filters.ts
+index 96350d97..5329fd62 100644
+--- a/renderer/src/web/price-check/filters/create-item-filters.ts
++++ b/renderer/src/web/price-check/filters/create-item-filters.ts
+@@ -48,7 +48,7 @@ export function createFilters(
+     trade: {
+       offline: false,
+       onlineInLeague: false,
+-      listingType: opts.listingType ?? "securable",
++      listingType: "securable", // EW: instant buyout only, a remembered type is not loaded
+       listed: null,
+       currency: opts.currency,
+       league: opts.league,
+diff --git a/renderer/src/web/price-check/trade/OnlineFilter.vue b/renderer/src/web/price-check/trade/OnlineFilter.vue
+index c471cb13..b9ad0cbf 100644
+--- a/renderer/src/web/price-check/trade/OnlineFilter.vue
++++ b/renderer/src/web/price-check/trade/OnlineFilter.vue
+@@ -11,15 +11,7 @@
+       >
+         <span
+           ><i class="fas fa-history"></i>
+-          {{
+-            t(
+-              filters.trade.listingType === "securable"
+-                ? "Instant"
+-                : filters.trade.listingType === "any"
+-                  ? "Offline"
+-                  : "Online",
+-            )
+-          }}</span
++          {{ t("Instant") }}</span
+         >
+         <span v-if="showLeagueName()">, {{ filters.trade.league }}</span>
+       </button>
+diff --git a/renderer/src/web/price-check/trade/OnlineFilterCore.vue b/renderer/src/web/price-check/trade/OnlineFilterCore.vue
+index a44608a8..5784e0ea 100644
+--- a/renderer/src/web/price-check/trade/OnlineFilterCore.vue
++++ b/renderer/src/web/price-check/trade/OnlineFilterCore.vue
+@@ -1,31 +1,10 @@
+ <template>
+   <div class="flex gap-x-8 bg-gray-800 p-2 text-gray-400">
+     <div class="flex flex-col gap-y-1">
+-      <template v-if="api === 'trade'">
+-        <ui-radio v-model="filters.listingType" value="available">{{
+-          t("Instant or Online")
+-        }}</ui-radio>
+-        <ui-radio v-model="filters.listingType" value="securable">{{
+-          t("Instant")
+-        }}</ui-radio>
+-        <ui-radio v-model="filters.listingType" value="online">{{
+-          t("Online")
+-        }}</ui-radio>
+-        <ui-radio v-model="filters.listingType" value="any">{{
+-          t(":offline_toggle")
+-        }}</ui-radio>
+-      </template>
+-      <template v-else>
+-        <ui-radio v-model="filters.listingType" value="onlineleague">{{
+-          t(":in_league_toggle")
+-        }}</ui-radio>
+-        <ui-radio v-model="filters.listingType" value="online">{{
+-          t("Online")
+-        }}</ui-radio>
+-        <ui-radio v-model="filters.listingType" value="any">{{
+-          t(":offline_toggle")
+-        }}</ui-radio>
+-      </template>
++      <!-- EW: instant buyout only, the one listing type there is to pick -->
++      <ui-radio model-value="securable" value="securable">{{
++        t("Instant")
++      }}</ui-radio>
+       <template v-if="api === 'trade'">
+         <ui-radio
+           v-model="filters.listed"
+diff --git a/renderer/src/web/price-check/trade/pathofexile-bulk.ts b/renderer/src/web/price-check/trade/pathofexile-bulk.ts
+index fc35400c..ad88c088 100644
+--- a/renderer/src/web/price-check/trade/pathofexile-bulk.ts
++++ b/renderer/src/web/price-check/trade/pathofexile-bulk.ts
+@@ -17,7 +17,7 @@ import { Cache } from "./Cache";
+ interface TradeRequest {
+   engine: "new";
+   query: {
+-    status: { option: "online" | "onlineleague" | "any" };
++    status: { option: "online" | "onlineleague" | "any" | "securable" };
+     have: string[];
+     want: string[];
+     minimum?: number;
+@@ -141,22 +141,14 @@ export function createTradeRequest(
+   item: ParsedItem,
+   have: string[],
+ ): TradeRequest {
+-  if (
+-    filters.trade.listingType === "securable" ||
+-    filters.trade.listingType === "available"
+-  ) {
+-    console.error(
+-      "securable and available are not supported for bulk, you shouldn't ever see this",
+-    );
+-    filters.trade.listingType = "online";
+-  }
+   return {
+     engine: "new",
+     query: {
+       have,
+       want: [tradeTag(item)!],
+       status: {
+-        option: filters.trade.listingType,
++        // EW: instant buyout only, whatever the listing filter holds. The exchange takes securable: verified live 25.10.2026, 200 (open-questions #14).
++        option: "securable",
+       },
+       minimum:
+         filters.stackSize && !filters.stackSize.disabled
+diff --git a/renderer/src/web/price-check/trade/pathofexile-trade.ts b/renderer/src/web/price-check/trade/pathofexile-trade.ts
+index ced99168..6c493aa5 100644
+--- a/renderer/src/web/price-check/trade/pathofexile-trade.ts
++++ b/renderer/src/web/price-check/trade/pathofexile-trade.ts
+@@ -573,17 +573,11 @@ export function createTradeRequest(
+   stats: StatFilter[],
+   item: ParsedItem,
+ ) {
+-  if (filters.trade.listingType === "onlineleague") {
+-    console.error(
+-      "onlineleague is not supported for trade, you shouldn't ever see this",
+-    );
+-    filters.trade.listingType = "securable";
+-  }
+-
+   const body: TradeRequest = {
+     query: {
+       status: {
+-        option: filters.trade.listingType,
++        // EW: instant buyout only, whatever the listing filter holds.
++        option: "securable",
+       },
+       stats: [{ type: "and", filters: [] }],
+       filters: {},

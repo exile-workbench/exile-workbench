@@ -1,0 +1,58 @@
+apt/0001-mount-ew-main: APT main calls our main package once at its start (mountEw, which sets the user-data folder
+before ready and takes APT's server, window events and event pipe), once right after its single-instance lock is held
+(ew.afterLock: the game choice and the profile's user-data folder, S24 R3, R23) and once at quit, and AppTray's one hunk
+takes the tray tooltip and menu title from tray-title.ts. Everything else lives in apps/overlay/src/main (S6 R10, R12).
+The quit hook asks app.quit() again only on a later turn (setImmediate): a call made while will-quit is still being
+dispatched, as when ew.quit() settles in microtasks (a reused daemon, a game switch), is ignored and the app never exits.
+
+diff --git a/main/src/main.ts b/main/src/main.ts
+index d8bb9ca..19ff1f0 100644
+--- a/main/src/main.ts
++++ b/main/src/main.ts
+@@ -14,10 +14,16 @@ import { AppTray } from './AppTray'
+ import { OverlayVisibility } from './windowing/OverlayVisibility'
+ import { GameLogWatcher } from './host-files/GameLogWatcher'
+ import { HttpProxy } from './proxy'
++import { OverlayController } from 'electron-overlay-window'
++import { mountEw } from '../../../../../apps/overlay/src/main/mount'
++
++const ew = mountEw({ server: () => server, windowEvents: () => OverlayController.events, events: () => eventPipe })
++app.once('will-quit', (event) => { event.preventDefault(); void ew.quit().finally(() => { setImmediate(() => { app.quit() }) }) })
+ 
+ if (!app.requestSingleInstanceLock()) {
+   app.exit()
+ }
++if (app.hasSingleInstanceLock()) { ew.afterLock() }
+ 
+ if (process.platform !== 'darwin') {
+   app.disableHardwareAcceleration()
+diff --git a/main/src/AppTray.ts b/main/src/AppTray.ts
+index bd76860..5c837f6 100644
+--- a/main/src/AppTray.ts
++++ b/main/src/AppTray.ts
+@@ -1,6 +1,7 @@
+ import path from 'path'
+ import { app, Tray, Menu, shell, nativeImage, dialog } from 'electron'
+ import type { ServerEvents } from './server'
++import { trayTitle } from '../../../../../apps/overlay/src/main/tray-title'
+ 
+ export class AppTray {
+   public overlayKey = 'Shift + Space'
+@@ -23,7 +24,7 @@ export class AppTray {
+     }
+ 
+     this.tray = new Tray(trayImage)
+-    this.tray.setToolTip(`Awakened PoE Trade v${app.getVersion()}`)
++    this.tray.setToolTip(trayTitle())
+     this.rebuildMenu()
+ 
+     server.onEventAnyClient('CLIENT->MAIN::user-action', ({ action }) => {
+@@ -35,6 +36,8 @@ export class AppTray {
+ 
+   rebuildMenu () {
+     const contextMenu = Menu.buildFromTemplate([
++      { label: trayTitle(), enabled: false },
++      { type: 'separator' },
+       {
+         label: 'Settings/League',
+         click: () => {

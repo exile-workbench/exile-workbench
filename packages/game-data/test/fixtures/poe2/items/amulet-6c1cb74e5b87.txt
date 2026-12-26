@@ -1,0 +1,22 @@
+Item Class: Amulets
+Rarity: Rare
+Pain Medallion
+Gold Amulet
+--------
+Requires: Level 35
+--------
+Item Level: 64
+--------
+{ Implicit Modifier }
+19(12-20)% increased Rarity of Items found
+--------
+{ Prefix Modifier "Shade's" (Tier: 7) }
+12(10-14)% increased Evasion Rating
+{ Prefix Modifier "Glimmering" (Tier: 9) }
++17(15-20) to maximum Energy Shield
+{ Prefix Modifier "Aqua" (Tier: 8) }
++75(65-79) to maximum Mana
+{ Suffix Modifier "of Expertise" (Tier: 4) }
+17(16-18)% increased Cast Speed
+{ Suffix Modifier "of the Thunderhead" (Tier: 5) }
++21(21-25)% to Lightning Resistance

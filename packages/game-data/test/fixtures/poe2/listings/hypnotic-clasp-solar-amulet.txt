@@ -1,0 +1,24 @@
+Item Class: Amulets
+Rarity: Rare
+Hypnotic Clasp
+Solar Amulet
+--------
+Requires: Level 54
+--------
+Item Level: 81
+--------
+{ Implicit Modifier }
++11(10-15) to Spirit
+--------
+{ Prefix Modifier "Beryl" (Tier: 13) — Mana }
++10(10-14) to maximum Mana
+{ Prefix Modifier "Magpie's" (Tier: 3) }
+9(8-11)% increased Rarity of Items found
+{ Suffix Modifier "of the Meteor" (Tier: 7) — Attribute }
++10(8-10) to all Attributes
+{ Suffix Modifier "of the Polar Bear" (Tier: 3) — Elemental, Cold, Resistance }
++35(31-35)% to Cold Resistance
+{ Suffix Modifier "of Exile" (Tier: 2) — Chaos, Resistance }
++21(20-23)% to Chaos Resistance
+--------
+Note: ~b/o 33 exalted

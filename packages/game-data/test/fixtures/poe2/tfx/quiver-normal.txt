@@ -1,0 +1,10 @@
+Item Class: Quivers
+Rarity: Normal
+Primed Quiver
+--------
+Requires: Level 55
+--------
+Item Level: 82
+--------
+{ Implicit Modifier — Attack, Speed }
+9(7-10)% increased Attack Speed

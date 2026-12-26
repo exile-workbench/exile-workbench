@@ -1,0 +1,52 @@
+{
+  "name": "exile-workbench",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://github.com/exile-workbench/exile-workbench#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/exile-workbench/exile-workbench.git"
+  },
+  "bugs": {
+    "url": "https://github.com/exile-workbench/exile-workbench/issues"
+  },
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "packageManager": "pnpm@12.10.1",
+  "prettier": "@exile-workbench/config/prettier",
+  "scripts": {
+    "test": "node scripts/touched.mjs",
+    "test:unit": "node apps/overlay/node_modules/electron/install.js && node scripts/unit-run.mjs",
+    "gate": "node scripts/gate.mjs",
+    "contracts:snapshots": "node packages/contracts/fixtures/write-snapshots.ts",
+    "migrations:lock": "node apps/daemon/scripts/write-migrations-lock.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "lint": "node scripts/lint.mjs",
+    "depcruise": "depcruise --config packages/config/depcruise.cjs .",
+    "test:dependency-audit": "pnpm audit --json | node scripts/dependency-audit.mjs",
+    "test:duplication-scan": "node scripts/duplication-scan.mjs",
+    "refusal-count": "node tools/refusal-count/src/main.ts",
+    "export-pg": "node tools/export-pg/src/main.ts",
+    "pob-corpus": "node tools/pob-corpus/src/main.ts"
+  },
+  "devDependencies": {
+    "@exile-workbench/config": "workspace:*",
+    "@types/node": "catalog:",
+    "@vitejs/plugin-vue": "catalog:",
+    "dependency-cruiser": "18.7.0",
+    "eslint": "catalog:",
+    "fast-check": "4.10.2",
+    "jscpd": "5.4.2",
+    "knip": "6.43.0",
+    "kysely": "catalog:",
+    "kysely-codegen": "0.20.0",
+    "prettier": "3.9.10",
+    "typescript": "7.0.2",
+    "vite": "catalog:",
+    "vitest": "catalog:",
+    "wxt": "catalog:"
+  }
+}

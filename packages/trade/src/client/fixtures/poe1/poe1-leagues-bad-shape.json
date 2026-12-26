@@ -1,0 +1,17 @@
+{
+  "copies": "synthetic",
+  "twin": "packages/trade/src/client/fixtures/synthetic/synthetic-result-x.json",
+  "method": "GET",
+  "path": "/api/leagues?type=main&realm=pc",
+  "status": 200,
+  "headers": {
+    "content-type": "application/json",
+    "x-rate-limit-account": "3:5:60",
+    "x-rate-limit-account-state": "2:5:0",
+    "x-rate-limit-ip": "8:10:60,15:60:120,60:300:1800,600:10800:3600",
+    "x-rate-limit-ip-state": "2:10:0,2:60:0,2:300:0,12:10800:0",
+    "x-rate-limit-policy": "trade-search-request-limit",
+    "x-rate-limit-rules": "Account,Ip"
+  },
+  "body": "{\"result\":\"x\"}"
+}

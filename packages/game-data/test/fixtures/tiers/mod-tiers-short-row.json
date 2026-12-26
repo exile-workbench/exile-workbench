@@ -1,0 +1,9 @@
+{"_meta":{"source":"hand-written fixture","commit":"0000000000000000000000000000000000000000","generator":"none"},
+"mods":{
+"ModItem":[
+["Strength1","S","of the Brute","Strength",1,["ring","amulet","default"],[1,1],["attribute"],["+(5-8) to Strength"],[["4080418644",["+# to Strength"]]],[],null,1]
+]
+},
+"stats":{},
+"untraded":[]
+}

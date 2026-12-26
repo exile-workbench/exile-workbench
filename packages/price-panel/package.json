@@ -1,0 +1,38 @@
+{
+  "name": "@exile-workbench/price-panel",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "exports": {
+    "./adapter": "./src/adapter.ts",
+    "./PriceCheck.vue": "./src/PriceCheck.vue",
+    "./QuickPrice.vue": "./src/QuickPrice.vue",
+    "./limits": "./src/limits.ts",
+    "./panel-style": "./src/panel-style.ts",
+    "./screen-event": "./src/screen-event.ts",
+    "./ScreenLabels.vue": "./src/ScreenLabels.vue",
+    "./auto-copy": "./src/auto-copy.ts",
+    "./panel.css": "./src/panel.css"
+  },
+  "peerDependencies": {
+    "vue": "catalog:"
+  },
+  "dependencies": {
+    "@exile-workbench/contracts": "workspace:*",
+    "@exile-workbench/ui": "workspace:*",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@exile-workbench/config": "workspace:*",
+    "@exile-workbench/pricing": "workspace:*",
+    "@types/node": "catalog:",
+    "@vue/test-utils": "catalog:",
+    "happy-dom": "catalog:",
+    "tailwindcss-v4": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:",
+    "vue": "catalog:",
+    "vue-tsc": "catalog:"
+  }
+}

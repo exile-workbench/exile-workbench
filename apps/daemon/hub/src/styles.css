@@ -1,0 +1,31 @@
+/* The Hub page's styles (S14 R27): Tailwind 4, the kit's theme, and the sources Tailwind scans for classes. */
+@import 'tailwindcss';
+@import '@exile-workbench/ui/theme.css';
+
+@source '../../../../packages/ui/src';
+@source './';
+
+/*
+ * The classes plugin pages may rely on. A plugin page is laid out by this stylesheet and its own files are not scanned,
+ * so what it uses and no Hub screen does must be named here. Add freely; hub.e2e.test.ts holds the list.
+ */
+@source inline('grid-cols-[16rem_minmax(0,1fr)] grid-cols-2 xl:grid-cols-4 gap-y-2 m-4 min-h-0');
+@source inline('max-h-[70vh] overscroll-contain disabled:opacity-50');
+
+/* body only: a font-size on html would move the rem every spacing utility counts in (h-12 = 48 px). */
+html {
+  background: var(--w-bg);
+  /* dark only: native scrollbars and controls follow the theme */
+  color-scheme: dark;
+  /* what a focus or a link scrolls to stops below the sticky 48 px header */
+  scroll-padding-top: 4rem;
+}
+
+body {
+  background: var(--w-bg);
+  color: var(--w-text);
+  font-family: var(--font-sans);
+  font-size: var(--w-fs-2);
+  line-height: var(--w-lh-2);
+  font-variant-numeric: tabular-nums;
+}

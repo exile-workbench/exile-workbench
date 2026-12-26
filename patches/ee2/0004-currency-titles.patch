@@ -1,0 +1,268 @@
+ee2/0004-currency-titles: the alias @ew/currency-name (Vite and tsconfig) onto apps/overlay/src/currency-name,
+and a hover title from currencyName on CoreCurrencyImg, the three bulk icons of TradeBulk, the currency
+icons of ItemQuickPrice and ItemSumPrice, and the rate popover's divine in PriceCheckWindow through
+ItemQuickPrice's new itemName prop; an unknown id is titled with the id (S6 R6, AC6).
+
+diff --git a/renderer/src/web/price-check/PriceCheckWindow.vue b/renderer/src/web/price-check/PriceCheckWindow.vue
+index 020118e5..68199e64 100644
+--- a/renderer/src/web/price-check/PriceCheckWindow.vue
++++ b/renderer/src/web/price-check/PriceCheckWindow.vue
+@@ -41,6 +41,7 @@
+                 currency: xchgRateCurrency.id,
+               }"
+               item-img="/images/divine.png"
++              :item-name="currencyName('div')"
+             />
+             <div v-for="i in 9" :key="i">
+               <div class="pl-1">
+@@ -164,6 +165,7 @@ import {
+ } from "../overlay/interfaces";
+ import { loadUltraLateItems } from "@/assets/data";
+ import ReloadTradeData from "./fallback/ReloadTradeData.vue";
++import { currencyName } from "@ew/currency-name";
+ 
+ type ParseError = {
+   name: string;
+@@ -431,6 +433,7 @@ export default defineComponent({
+ 
+     return {
+       t,
++      currencyName,
+       clickPosition,
+       isBrowserShown,
+       iframeEl,
+diff --git a/renderer/src/web/price-check/trade/TradeBulk.vue b/renderer/src/web/price-check/trade/TradeBulk.vue
+index 67b361e3..6e1eebf7 100644
+--- a/renderer/src/web/price-check/trade/TradeBulk.vue
++++ b/renderer/src/web/price-check/trade/TradeBulk.vue
+@@ -17,7 +17,11 @@
+             }"
+             @click="selectedCurr = 'xchgExalted'"
+           >
+-            <img src="/images/exa.png" class="trade-bulk-currency-icon" />
++            <img
++              src="/images/exa.png"
++              :title="currencyName('exa')"
++              class="trade-bulk-currency-icon"
++            />
+             <span>{{ result.xchgExalted.listed.value?.total ?? "?" }}</span>
+           </button>
+           <button
+@@ -28,7 +32,11 @@
+             }"
+             @click="selectedCurr = 'xchgChaos'"
+           >
+-            <img src="/images/chaos.png" class="trade-bulk-currency-icon" />
++            <img
++              src="/images/chaos.png"
++              :title="currencyName('chaos')"
++              class="trade-bulk-currency-icon"
++            />
+             <span>{{ result.xchgChaos.listed.value?.total ?? "?" }}</span>
+           </button>
+           <button
+@@ -39,7 +47,11 @@
+             }"
+             @click="selectedCurr = 'xchgStable'"
+           >
+-            <img src="/images/divine.png" class="trade-bulk-currency-icon" />
++            <img
++              src="/images/divine.png"
++              :title="currencyName('div')"
++              class="trade-bulk-currency-icon"
++            />
+             <span>{{ result.xchgStable.listed.value?.total ?? "?" }}</span>
+           </button>
+           <span class="ml-1"
+@@ -178,6 +190,7 @@ import OnlineFilter from "./OnlineFilter.vue";
+ import TradeLinks from "./TradeLinks.vue";
+ import { Host } from "@/web/background/IPC";
+ import { useBulkApi } from "./bulk-api";
++import { currencyName } from "@ew/currency-name";
+ 
+ const slowdown = artificialSlowdown(900);
+ 
+@@ -263,6 +276,7 @@ export default defineComponent({
+ 
+     return {
+       t,
++      currencyName,
+       error,
+       result,
+       selectedResults,
+diff --git a/renderer/src/web/ui/CoreCurrencyImg.vue b/renderer/src/web/ui/CoreCurrencyImg.vue
+index ce352081..fa92ac5d 100644
+--- a/renderer/src/web/ui/CoreCurrencyImg.vue
++++ b/renderer/src/web/ui/CoreCurrencyImg.vue
+@@ -3,13 +3,14 @@
+     class="max-h-full max-w-full"
+     :class="{ 'overflow-hidden': overflowHidden }"
+   >
+-    <ui-item-img :icon="icon" />
++    <ui-item-img :icon="icon" :title="name" />
+   </div>
+ </template>
+ 
+ <script lang="ts">
+ import { computed, defineComponent } from "vue";
+ import UiItemImg from "@/web/ui/UiItemImg.vue";
++import { currencyName } from "@ew/currency-name";
+ 
+ export default defineComponent({
+   components: {
+@@ -43,6 +44,7 @@ export default defineComponent({
+ 
+     return {
+       icon,
++      name: computed(() => currencyName(props.currency)),
+     };
+   },
+ });
+diff --git a/renderer/src/web/ui/ItemQuickPrice.vue b/renderer/src/web/ui/ItemQuickPrice.vue
+index b1944cf9..6e40b35d 100644
+--- a/renderer/src/web/ui/ItemQuickPrice.vue
++++ b/renderer/src/web/ui/ItemQuickPrice.vue
+@@ -6,7 +6,7 @@
+         class="flex shrink-0 items-center justify-center"
+         :class="imgSize"
+       >
+-        <ui-item-img :icon="itemImg" overflow-hidden />
++        <ui-item-img :icon="itemImg" :title="itemName" overflow-hidden />
+       </div>
+     </slot>
+     <i
+@@ -40,19 +40,27 @@
+       <img
+         v-if="price?.currency === 'div'"
+         src="/images/divine.png"
++        :title="currencyName('div')"
+         class="max-h-full max-w-full"
+       />
+       <img
+         v-else-if="price?.currency === 'chaos'"
+         src="/images/chaos.png"
++        :title="currencyName('chaos')"
+         class="max-h-full max-w-full"
+       />
+       <img
+         v-else-if="price?.currency === 'annul'"
+         src="/images/annul.png"
++        :title="currencyName('annul')"
++        class="max-h-full max-w-full"
++      />
++      <img
++        v-else
++        src="/images/exa.png"
++        :title="currencyName('exa')"
+         class="max-h-full max-w-full"
+       />
+-      <img v-else src="/images/exa.png" class="max-h-full max-w-full" />
+     </div>
+   </div>
+ </template>
+@@ -62,6 +70,7 @@ import { defineComponent, computed, PropType } from "vue";
+ import { displayRounding } from "../background/Prices";
+ import { ITEM_BY_REF, BaseType } from "@/assets/data";
+ import UiItemImg from "./UiItemImg.vue";
++import { currencyName } from "@ew/currency-name";
+ 
+ export default defineComponent({
+   components: {
+@@ -88,6 +97,11 @@ export default defineComponent({
+       type: String,
+       default: "/images/wisdom.png",
+     },
++    // EW: the item picture's hover title, where a caller names it (S6 R6).
++    itemName: {
++      type: String,
++      default: undefined,
++    },
+     currencyText: {
+       type: Boolean,
+       default: false,
+@@ -133,6 +147,7 @@ export default defineComponent({
+     });
+ 
+     return {
++      currencyName,
+       minText,
+       maxText,
+       imgSize,
+diff --git a/renderer/src/web/ui/ItemSumPrice.vue b/renderer/src/web/ui/ItemSumPrice.vue
+index b33fa199..49b9bec9 100644
+--- a/renderer/src/web/ui/ItemSumPrice.vue
++++ b/renderer/src/web/ui/ItemSumPrice.vue
+@@ -25,11 +25,13 @@
+     <img
+       v-if="currency === 'div'"
+       src="/images/divine.png"
++      :title="currencyName('div')"
+       class="max-h-full max-w-full"
+     />
+     <img
+       v-else-if="currency === 'chaos'"
+       src="/images/chaos.png"
++      :title="currencyName('chaos')"
+       class="max-h-full max-w-full"
+     />
+     <!-- <img
+@@ -37,7 +39,12 @@
+         src="/images/annul.png"
+         class="max-w-full max-h-full"
+       /> -->
+-    <img v-else src="/images/exa.png" class="max-h-full max-w-full" />
++    <img
++      v-else
++      src="/images/exa.png"
++      :title="currencyName('exa')"
++      class="max-h-full max-w-full"
++    />
+   </div>
+ </template>
+ 
+@@ -45,6 +52,7 @@
+ import { defineComponent, computed, PropType } from "vue";
+ import { displayRounding, usePoeninja } from "@/web/background/Prices";
+ import { BaseType } from "@/assets/data";
++import { currencyName } from "@ew/currency-name";
+ 
+ export default defineComponent({
+   props: {
+@@ -110,6 +118,7 @@ export default defineComponent({
+     );
+ 
+     return {
++      currencyName,
+       currency: computed(() => sumPriceMin.value.currency),
+       minText,
+       maxText,
+diff --git a/renderer/tsconfig.json b/renderer/tsconfig.json
+index 5cb1b974..895e74f8 100644
+--- a/renderer/tsconfig.json
++++ b/renderer/tsconfig.json
+@@ -16,7 +16,8 @@
+       "@ipc/*": ["../ipc/*"],
+       "@specs/*": ["./specs/*"],
+       "@ew/poe2-panel": ["../../../../apps/overlay/src/poe2-panel/index.ts"],
+-      "@ew/poe2-panel/*": ["../../../../apps/overlay/src/poe2-panel/*"]
++      "@ew/poe2-panel/*": ["../../../../apps/overlay/src/poe2-panel/*"],
++      "@ew/currency-name": ["../../../../apps/overlay/src/currency-name/index.ts"]
+     },
+     "types": ["vite/client", "vitest/importMeta", "vitest/globals"],
+     "lib": ["esnext", "dom", "dom.iterable"]
+diff --git a/renderer/vite.config.mts b/renderer/vite.config.mts
+index 50399055..40884957 100644
+--- a/renderer/vite.config.mts
++++ b/renderer/vite.config.mts
+@@ -34,6 +34,11 @@ export default defineConfig({
+         __dirname,
+         "../../../../apps/overlay/src/poe2-panel",
+       ),
++      // EW: the one currency-name map the currency pictures' hover titles read (S6 R6).
++      "@ew/currency-name": path.resolve(
++        __dirname,
++        "../../../../apps/overlay/src/currency-name/index.ts",
++      ),
+     },
+     extensions: [".ts", ".js", ".vue", ".json"],
+     // EW: the panel's vue imports resolve to this tree's one copy.

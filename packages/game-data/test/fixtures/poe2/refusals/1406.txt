@@ -1,0 +1,9 @@
+Item Class: Jewels
+Rarity: Rare
+Sapphire
+--------
+Item Level: 68
+--------
+Unidentified
+--------
+Place into an allocated Jewel Socket on the Passive Skill Tree. Right click to remove from the Socket.

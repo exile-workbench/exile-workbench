@@ -1,0 +1,11 @@
+Item Class: Body Armours
+Rarity: Normal
+Vaal Cuirass
+--------
+Armour: 298
+--------
+Requires: Level 37, 60 Str
+--------
+Sockets: S S S
+--------
+Item Level: 82

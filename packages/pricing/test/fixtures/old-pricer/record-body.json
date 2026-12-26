@@ -1,0 +1,2589 @@
+{
+  "topic": "record-body",
+  "source": "renderer/src/web/price-check/price-suggest/market-watch-logic.ts recordBodyFor, over summarise() of a chaos-only page",
+  "generator": "scripts/gen-contract-fixtures.mjs",
+  "cases": [
+    {
+      "name": "the mod vector is carried forward, not rebuilt",
+      "row": {
+        "itemText": "an item",
+        "modVector": "[{\"id\":\"explicit.stat_3299347043\",\"text\":\"+# to maximum Life\",\"min\":31}]",
+        "queryBody": "{\"query\":{\"status\":{\"option\":\"securable\"},\"stats\":[{\"type\":\"and\",\"filters\":[]}]},\"sort\":{\"price\":\"asc\"}}",
+        "populationSwap": null
+      },
+      "rowJson": {
+        "populationSwap": "null",
+        "droppedMods": "null",
+        "unimposed": "null",
+        "soften": "null"
+      },
+      "listings": [
+        {
+          "id": "l0",
+          "priceAmount": 1,
+          "priceCurrency": "chaos",
+          "indexed": "2026-08-01T00:00:00Z",
+          "accountStatus": "offline",
+          "raw": {
+            "id": "l0"
+          }
+        },
+        {
+          "id": "l1",
+          "priceAmount": 2,
+          "priceCurrency": "chaos",
+          "indexed": "2026-08-01T00:00:00Z",
+          "accountStatus": "online",
+          "raw": {
+            "id": "l1"
+          }
+        },
+        {
+          "id": "l2",
+          "priceAmount": 3,
+          "priceCurrency": "chaos",
+          "indexed": "2026-08-01T00:00:00Z",
+          "accountStatus": "online",
+          "raw": {
+            "id": "l2"
+          }
+        },
+        {
+          "id": "l3",
+          "priceAmount": 4,
+          "priceCurrency": "chaos",
+          "indexed": "2026-08-01T00:00:00Z",
+          "accountStatus": "offline",
+          "raw": {
+            "id": "l3"
+          }
+        },
+        {
+          "id": "l4",
+          "priceAmount": 5,
+          "priceCurrency": "chaos",
+          "indexed": "2026-08-01T00:00:00Z",
+          "accountStatus": "online",
+          "raw": {
+            "id": "l4"
+          }
+        },
+        {
+          "id": "l5",
+          "priceAmount": 6,
+          "priceCurrency": "chaos",
+          "indexed": "2026-08-01T00:00:00Z",
+          "accountStatus": "online",
+          "raw": {
+            "id": "l5"
+          }
+        }
+      ],
+      "league": "Allflame",
+      "searchTotal": 42,
+      "divineChaos": 180,
+      "nowMs": 1785628800000,
+      "expected": {
+        "league": "Allflame",
+        "itemText": "an item",
+        "modVector": [
+          {
+            "id": "explicit.stat_3299347043",
+            "text": "+# to maximum Life",
+            "min": 31
+          }
+        ],
+        "queryBody": {
+          "query": {
+            "status": {
+              "option": "securable"
+            },
+            "stats": [
+              {
+                "type": "and",
+                "filters": []
+              }
+            ]
+          },
+          "sort": {
+            "price": "asc"
+          }
+        },
+        "populationSwap": null,
+        "droppedMods": [],
+        "loweredMins": false,
+        "unimposed": [],
+        "soften": null,
+        "searchesUsed": 1,
+        "status": "ok",
+        "bandLow": 2,
+        "bandHigh": 4,
+        "bandMode": null,
+        "medianChaos": 3.5,
+        "mode": null,
+        "priceFixing": false,
+        "outliersRemoved": 0,
+        "totalMatching": 42,
+        "divineChaos": 180,
+        "listings": [
+          {
+            "id": "l0",
+            "chaos": 1,
+            "amount": 1,
+            "currency": "chaos",
+            "indexed": "2026-08-01T00:00:00Z",
+            "online": false,
+            "raw": {
+              "id": "l0"
+            }
+          },
+          {
+            "id": "l1",
+            "chaos": 2,
+            "amount": 2,
+            "currency": "chaos",
+            "indexed": "2026-08-01T00:00:00Z",
+            "online": true,
+            "raw": {
+              "id": "l1"
+            }
+          },
+          {
+            "id": "l2",
+            "chaos": 3,
+            "amount": 3,
+            "currency": "chaos",
+            "indexed": "2026-08-01T00:00:00Z",
+            "online": true,
+            "raw": {
+              "id": "l2"
+            }
+          },
+          {
+            "id": "l3",
+            "chaos": 4,
+            "amount": 4,
+            "currency": "chaos",
+            "indexed": "2026-08-01T00:00:00Z",
+            "online": false,
+            "raw": {
+              "id": "l3"
+            }
+          },
+          {
+            "id": "l4",
+            "chaos": 5,
+            "amount": 5,
+            "currency": "chaos",
+            "indexed": "2026-08-01T00:00:00Z",
+            "online": true,
+            "raw": {
+              "id": "l4"
+            }
+          },
+          {
+            "id": "l5",
+            "chaos": 6,
+            "amount": 6,
+            "currency": "chaos",
+            "indexed": "2026-08-01T00:00:00Z",
+            "online": true,
+            "raw": {
+              "id": "l5"
+            }
+          }
+        ],
+        "outliers": []
+      },
+      "expectedJson": {
+        "modVector": "[{\"id\":\"explicit.stat_3299347043\",\"text\":\"+# to maximum Life\",\"min\":31}]",
+        "queryBody": "{\"query\":{\"status\":{\"option\":\"securable\"},\"stats\":[{\"type\":\"and\",\"filters\":[]}]},\"sort\":{\"price\":\"asc\"}}",
+        "populationSwap": "null",
+        "droppedMods": "[]",
+        "unimposed": "[]",
+        "soften": "null",
+        "loweredMins": "false",
+        "searchesUsed": "1"
+      }
+    },
+    {
+      "name": "an absent mod vector becomes an EMPTY ARRAY, never null",
+      "row": {
+        "itemText": "an item",
+        "modVector": null,
+        "queryBody": "{\"query\":{\"status\":{\"option\":\"securable\"},\"stats\":[{\"type\":\"and\",\"filters\":[]}]},\"sort\":{\"price\":\"asc\"}}",
+        "populationSwap": null
+      },
+      "rowJson": {
+        "populationSwap": "null",
+        "droppedMods": "null",
+        "unimposed": "null",
+        "soften": "null"
+      },
+      "listings": [
+        {
+          "id": "l0",
+          "priceAmount": 1,
+          "priceCurrency": "chaos",
+          "indexed": "2026-08-01T00:00:00Z",
+          "accountStatus": "offline",
+          "raw": {
+            "id": "l0"
+          }
+        },
+        {
+          "id": "l1",
+          "priceAmount": 2,
+          "priceCurrency": "chaos",
+          "indexed": "2026-08-01T00:00:00Z",
+          "accountStatus": "online",
+          "raw": {
+            "id": "l1"
+          }
+        },
+        {
+          "id": "l2",
+          "priceAmount": 3,
+          "priceCurrency": "chaos",
+          "indexed": "2026-08-01T00:00:00Z",
+          "accountStatus": "online",
+          "raw": {
+            "id": "l2"
+          }
+        },
+        {
+          "id": "l3",
+          "priceAmount": 4,
+          "priceCurrency": "chaos",
+          "indexed": "2026-08-01T00:00:00Z",
+          "accountStatus": "offline",
+          "raw": {
+            "id": "l3"
+          }
+        },
+        {
+          "id": "l4",
+          "priceAmount": 5,
+          "priceCurrency": "chaos",
+          "indexed": "2026-08-01T00:00:00Z",
+          "accountStatus": "online",
+          "raw": {
+            "id": "l4"
+          }
+        },
+        {
+          "id": "l5",
+          "priceAmount": 6,
+          "priceCurrency": "chaos",
+          "indexed": "2026-08-01T00:00:00Z",
+          "accountStatus": "online",
+          "raw": {
+            "id": "l5"
+          }
+        }
+      ],
+      "league": "Allflame",
+      "searchTotal": 42,
+      "divineChaos": 180,
+      "nowMs": 1785628800000,
+      "expected": {
+        "league": "Allflame",
+        "itemText": "an item",
+        "modVector": [],
+        "queryBody": {
+          "query": {
+            "status": {
+              "option": "securable"
+            },
+            "stats": [
+              {
+                "type": "and",
+                "filters": []
+              }
+            ]
+          },
+          "sort": {
+            "price": "asc"
+          }
+        },
+        "populationSwap": null,
+        "droppedMods": [],
+        "loweredMins": false,
+        "unimposed": [],
+        "soften": null,
+        "searchesUsed": 1,
+        "status": "ok",
+        "bandLow": 2,
+        "bandHigh": 4,
+        "bandMode": null,
+        "medianChaos": 3.5,
+        "mode": null,
+        "priceFixing": false,
+        "outliersRemoved": 0,
+        "totalMatching": 42,
+        "divineChaos": 180,
+        "listings": [
+          {
+            "id": "l0",
+            "chaos": 1,
+            "amount": 1,
+            "currency": "chaos",
+            "indexed": "2026-08-01T00:00:00Z",
+            "online": false,
+            "raw": {
+              "id": "l0"
+            }
+          },
+          {
+            "id": "l1",
+            "chaos": 2,
+            "amount": 2,
+            "currency": "chaos",
+            "indexed": "2026-08-01T00:00:00Z",
+            "online": true,
+            "raw": {
+              "id": "l1"
+            }
+          },
+          {
+            "id": "l2",
+            "chaos": 3,
+            "amount": 3,
+            "currency": "chaos",
+            "indexed": "2026-08-01T00:00:00Z",
+            "online": true,
+            "raw": {
+              "id": "l2"
+            }
+          },
+          {
+            "id": "l3",
+            "chaos": 4,
+            "amount": 4,
+            "currency": "chaos",
+            "indexed": "2026-08-01T00:00:00Z",
+            "online": false,
+            "raw": {
+              "id": "l3"
+            }
+          },
+          {
+            "id": "l4",
+            "chaos": 5,
+            "amount": 5,
+            "currency": "chaos",
+            "indexed": "2026-08-01T00:00:00Z",
+            "online": true,
+            "raw": {
+              "id": "l4"
+            }
+          },
+          {
+            "id": "l5",
+            "chaos": 6,
+            "amount": 6,
+            "currency": "chaos",
+            "indexed": "2026-08-01T00:00:00Z",
+            "online": true,
+            "raw": {
+              "id": "l5"
+            }
+          }
+        ],
+        "outliers": []
+      },
+      "expectedJson": {
+        "modVector": "[]",
+        "queryBody": "{\"query\":{\"status\":{\"option\":\"securable\"},\"stats\":[{\"type\":\"and\",\"filters\":[]}]},\"sort\":{\"price\":\"asc\"}}",
+        "populationSwap": "null",
+        "droppedMods": "[]",
+        "unimposed": "[]",
+        "soften": "null",
+        "loweredMins": "false",
+        "searchesUsed": "1"
+      }
+    },
+    {
+      "name": "the stored query is carried forward, never rebuilt",
+      "row": {
+        "itemText": "an item",
+        "modVector": "[{\"id\":\"explicit.stat_3299347043\",\"text\":\"+# to maximum Life\",\"min\":31}]",
+        "queryBody": "{\"query\":{\"status\":{\"option\":\"securable\"},\"stats\":[{\"type\":\"and\",\"filters\":[]}]},\"sort\":{\"price\":\"asc\"}}",
+        "populationSwap": null
+      },
+      "rowJson": {
+        "populationSwap": "null",
+        "droppedMods": "null",
+        "unimposed": "null",
+        "soften": "null"
+      },
+      "listings": [
+        {
+          "id": "l0",
+          "priceAmount": 7,
+          "priceCurrency": "chaos",
+          "indexed": "2026-08-01T00:00:00Z",
+          "accountStatus": "offline",
+          "raw": {
+            "id": "l0"
+          }
+        },
+        {
+          "id": "l1",
+          "priceAmount": 7,
+          "priceCurrency": "chaos",
+          "indexed": "2026-08-01T00:00:00Z",
+          "accountStatus": "online",
+          "raw": {
+            "id": "l1"
+          }
+        },
+        {
+          "id": "l2",
+          "priceAmount": 8,
+          "priceCurrency": "chaos",
+          "indexed": "2026-08-01T00:00:00Z",
+          "accountStatus": "online",
+          "raw": {
+            "id": "l2"
+          }
+        },
+        {
+          "id": "l3",
+          "priceAmount": 9,
+          "priceCurrency": "chaos",
+          "indexed": "2026-08-01T00:00:00Z",
+          "accountStatus": "offline",
+          "raw": {
+            "id": "l3"
+          }
+        },
+        {
+          "id": "l4",
+          "priceAmount": 10,
+          "priceCurrency": "chaos",
+          "indexed": "2026-08-01T00:00:00Z",
+          "accountStatus": "online",
+          "raw": {
+            "id": "l4"
+          }
+        }
+      ],
+      "league": "Allflame",
+      "searchTotal": 5,
+      "divineChaos": null,
+      "nowMs": 1785628800000,
+      "expected": {
+        "league": "Allflame",
+        "itemText": "an item",
+        "modVector": [
+          {
+            "id": "explicit.stat_3299347043",
+            "text": "+# to maximum Life",
+            "min": 31
+          }
+        ],
+        "queryBody": {
+          "query": {
+            "status": {
+              "option": "securable"
+            },
+            "stats": [
+              {
+                "type": "and",
+                "filters": []
+              }
+            ]
+          },
+          "sort": {
+            "price": "asc"
+          }
+        },
+        "populationSwap": null,
+        "droppedMods": [],
+        "loweredMins": false,
+        "unimposed": [],
+        "soften": null,
+        "searchesUsed": 1,
+        "status": "ok",
+        "bandLow": 7,
+        "bandHigh": 8.4,
+        "bandMode": 7,
+        "medianChaos": 8,
+        "mode": {
+          "amount": 7,
+          "currency": "chaos",
+          "count": 2,
+          "chaos": 7
+        },
+        "priceFixing": false,
+        "outliersRemoved": 0,
+        "totalMatching": 5,
+        "divineChaos": null,
+        "listings": [
+          {
+            "id": "l0",
+            "chaos": 7,
+            "amount": 7,
+            "currency": "chaos",
+            "indexed": "2026-08-01T00:00:00Z",
+            "online": false,
+            "raw": {
+              "id": "l0"
+            }
+          },
+          {
+            "id": "l1",
+            "chaos": 7,
+            "amount": 7,
+            "currency": "chaos",
+            "indexed": "2026-08-01T00:00:00Z",
+            "online": true,
+            "raw": {
+              "id": "l1"
+            }
+          },
+          {
+            "id": "l2",
+            "chaos": 8,
+            "amount": 8,
+            "currency": "chaos",
+            "indexed": "2026-08-01T00:00:00Z",
+            "online": true,
+            "raw": {
+              "id": "l2"
+            }
+          },
+          {
+            "id": "l3",
+            "chaos": 9,
+            "amount": 9,
+            "currency": "chaos",
+            "indexed": "2026-08-01T00:00:00Z",
+            "online": false,
+            "raw": {
+              "id": "l3"
+            }
+          },
+          {
+            "id": "l4",
+            "chaos": 10,
+            "amount": 10,
+            "currency": "chaos",
+            "indexed": "2026-08-01T00:00:00Z",
+            "online": true,
+            "raw": {
+              "id": "l4"
+            }
+          }
+        ],
+        "outliers": []
+      },
+      "expectedJson": {
+        "modVector": "[{\"id\":\"explicit.stat_3299347043\",\"text\":\"+# to maximum Life\",\"min\":31}]",
+        "queryBody": "{\"query\":{\"status\":{\"option\":\"securable\"},\"stats\":[{\"type\":\"and\",\"filters\":[]}]},\"sort\":{\"price\":\"asc\"}}",
+        "populationSwap": "null",
+        "droppedMods": "[]",
+        "unimposed": "[]",
+        "soften": "null",
+        "loweredMins": "false",
+        "searchesUsed": "1"
+      }
+    },
+    {
+      "name": "populationSwap survives the replay — reprice checks it FIRST",
+      "row": {
+        "itemText": "an item",
+        "modVector": "[{\"id\":\"explicit.stat_3299347043\",\"text\":\"+# to maximum Life\",\"min\":31}]",
+        "queryBody": "{\"query\":{\"status\":{\"option\":\"securable\"},\"stats\":[{\"type\":\"and\",\"filters\":[]}]},\"sort\":{\"price\":\"asc\"}}",
+        "populationSwap": {
+          "droppedText": "+31 to maximum Life",
+          "ratio": 61.5
+        }
+      },
+      "rowJson": {
+        "populationSwap": "{\"droppedText\":\"+31 to maximum Life\",\"ratio\":61.5}",
+        "droppedMods": "null",
+        "unimposed": "null",
+        "soften": "null"
+      },
+      "listings": [
+        {
+          "id": "l0",
+          "priceAmount": 1,
+          "priceCurrency": "chaos",
+          "indexed": "2026-08-01T00:00:00Z",
+          "accountStatus": "offline",
+          "raw": {
+            "id": "l0"
+          }
+        },
+        {
+          "id": "l1",
+          "priceAmount": 2,
+          "priceCurrency": "chaos",
+          "indexed": "2026-08-01T00:00:00Z",
+          "accountStatus": "online",
+          "raw": {
+            "id": "l1"
+          }
+        },
+        {
+          "id": "l2",
+          "priceAmount": 3,
+          "priceCurrency": "chaos",
+          "indexed": "2026-08-01T00:00:00Z",
+          "accountStatus": "online",
+          "raw": {
+            "id": "l2"
+          }
+        },
+        {
+          "id": "l3",
+          "priceAmount": 4,
+          "priceCurrency": "chaos",
+          "indexed": "2026-08-01T00:00:00Z",
+          "accountStatus": "offline",
+          "raw": {
+            "id": "l3"
+          }
+        },
+        {
+          "id": "l4",
+          "priceAmount": 5,
+          "priceCurrency": "chaos",
+          "indexed": "2026-08-01T00:00:00Z",
+          "accountStatus": "online",
+          "raw": {
+            "id": "l4"
+          }
+        },
+        {
+          "id": "l5",
+          "priceAmount": 6,
+          "priceCurrency": "chaos",
+          "indexed": "2026-08-01T00:00:00Z",
+          "accountStatus": "online",
+          "raw": {
+            "id": "l5"
+          }
+        }
+      ],
+      "league": "Allflame",
+      "searchTotal": 42,
+      "divineChaos": 180,
+      "nowMs": 1785628800000,
+      "expected": {
+        "league": "Allflame",
+        "itemText": "an item",
+        "modVector": [
+          {
+            "id": "explicit.stat_3299347043",
+            "text": "+# to maximum Life",
+            "min": 31
+          }
+        ],
+        "queryBody": {
+          "query": {
+            "status": {
+              "option": "securable"
+            },
+            "stats": [
+              {
+                "type": "and",
+                "filters": []
+              }
+            ]
+          },
+          "sort": {
+            "price": "asc"
+          }
+        },
+        "populationSwap": {
+          "droppedText": "+31 to maximum Life",
+          "ratio": 61.5
+        },
+        "droppedMods": [],
+        "loweredMins": false,
+        "unimposed": [],
+        "soften": null,
+        "searchesUsed": 1,
+        "status": "ok",
+        "bandLow": 2,
+        "bandHigh": 4,
+        "bandMode": null,
+        "medianChaos": 3.5,
+        "mode": null,
+        "priceFixing": false,
+        "outliersRemoved": 0,
+        "totalMatching": 42,
+        "divineChaos": 180,
+        "listings": [
+          {
+            "id": "l0",
+            "chaos": 1,
+            "amount": 1,
+            "currency": "chaos",
+            "indexed": "2026-08-01T00:00:00Z",
+            "online": false,
+            "raw": {
+              "id": "l0"
+            }
+          },
+          {
+            "id": "l1",
+            "chaos": 2,
+            "amount": 2,
+            "currency": "chaos",
+            "indexed": "2026-08-01T00:00:00Z",
+            "online": true,
+            "raw": {
+              "id": "l1"
+            }
+          },
+          {
+            "id": "l2",
+            "chaos": 3,
+            "amount": 3,
+            "currency": "chaos",
+            "indexed": "2026-08-01T00:00:00Z",
+            "online": true,
+            "raw": {
+              "id": "l2"
+            }
+          },
+          {
+            "id": "l3",
+            "chaos": 4,
+            "amount": 4,
+            "currency": "chaos",
+            "indexed": "2026-08-01T00:00:00Z",
+            "online": false,
+            "raw": {
+              "id": "l3"
+            }
+          },
+          {
+            "id": "l4",
+            "chaos": 5,
+            "amount": 5,
+            "currency": "chaos",
+            "indexed": "2026-08-01T00:00:00Z",
+            "online": true,
+            "raw": {
+              "id": "l4"
+            }
+          },
+          {
+            "id": "l5",
+            "chaos": 6,
+            "amount": 6,
+            "currency": "chaos",
+            "indexed": "2026-08-01T00:00:00Z",
+            "online": true,
+            "raw": {
+              "id": "l5"
+            }
+          }
+        ],
+        "outliers": []
+      },
+      "expectedJson": {
+        "modVector": "[{\"id\":\"explicit.stat_3299347043\",\"text\":\"+# to maximum Life\",\"min\":31}]",
+        "queryBody": "{\"query\":{\"status\":{\"option\":\"securable\"},\"stats\":[{\"type\":\"and\",\"filters\":[]}]},\"sort\":{\"price\":\"asc\"}}",
+        "populationSwap": "{\"droppedText\":\"+31 to maximum Life\",\"ratio\":61.5}",
+        "droppedMods": "[]",
+        "unimposed": "[]",
+        "soften": "null",
+        "loweredMins": "false",
+        "searchesUsed": "1"
+      }
+    },
+    {
+      "name": "populationSwap is still SENT when there was none",
+      "row": {
+        "itemText": "an item",
+        "modVector": "[{\"id\":\"explicit.stat_3299347043\",\"text\":\"+# to maximum Life\",\"min\":31}]",
+        "queryBody": "{\"query\":{\"status\":{\"option\":\"securable\"},\"stats\":[{\"type\":\"and\",\"filters\":[]}]},\"sort\":{\"price\":\"asc\"}}",
+        "populationSwap": null
+      },
+      "rowJson": {
+        "populationSwap": "null",
+        "droppedMods": "null",
+        "unimposed": "null",
+        "soften": "null"
+      },
+      "listings": [
+        {
+          "id": "l0",
+          "priceAmount": 1,
+          "priceCurrency": "chaos",
+          "indexed": "2026-08-01T00:00:00Z",
+          "accountStatus": "offline",
+          "raw": {
+            "id": "l0"
+          }
+        },
+        {
+          "id": "l1",
+          "priceAmount": 2,
+          "priceCurrency": "chaos",
+          "indexed": "2026-08-01T00:00:00Z",
+          "accountStatus": "online",
+          "raw": {
+            "id": "l1"
+          }
+        },
+        {
+          "id": "l2",
+          "priceAmount": 3,
+          "priceCurrency": "chaos",
+          "indexed": "2026-08-01T00:00:00Z",
+          "accountStatus": "online",
+          "raw": {
+            "id": "l2"
+          }
+        },
+        {
+          "id": "l3",
+          "priceAmount": 4,
+          "priceCurrency": "chaos",
+          "indexed": "2026-08-01T00:00:00Z",
+          "accountStatus": "offline",
+          "raw": {
+            "id": "l3"
+          }
+        },
+        {
+          "id": "l4",
+          "priceAmount": 5,
+          "priceCurrency": "chaos",
+          "indexed": "2026-08-01T00:00:00Z",
+          "accountStatus": "online",
+          "raw": {
+            "id": "l4"
+          }
+        },
+        {
+          "id": "l5",
+          "priceAmount": 6,
+          "priceCurrency": "chaos",
+          "indexed": "2026-08-01T00:00:00Z",
+          "accountStatus": "online",
+          "raw": {
+            "id": "l5"
+          }
+        }
+      ],
+      "league": "Allflame",
+      "searchTotal": 42,
+      "divineChaos": 180,
+      "nowMs": 1785628800000,
+      "expected": {
+        "league": "Allflame",
+        "itemText": "an item",
+        "modVector": [
+          {
+            "id": "explicit.stat_3299347043",
+            "text": "+# to maximum Life",
+            "min": 31
+          }
+        ],
+        "queryBody": {
+          "query": {
+            "status": {
+              "option": "securable"
+            },
+            "stats": [
+              {
+                "type": "and",
+                "filters": []
+              }
+            ]
+          },
+          "sort": {
+            "price": "asc"
+          }
+        },
+        "populationSwap": null,
+        "droppedMods": [],
+        "loweredMins": false,
+        "unimposed": [],
+        "soften": null,
+        "searchesUsed": 1,
+        "status": "ok",
+        "bandLow": 2,
+        "bandHigh": 4,
+        "bandMode": null,
+        "medianChaos": 3.5,
+        "mode": null,
+        "priceFixing": false,
+        "outliersRemoved": 0,
+        "totalMatching": 42,
+        "divineChaos": 180,
+        "listings": [
+          {
+            "id": "l0",
+            "chaos": 1,
+            "amount": 1,
+            "currency": "chaos",
+            "indexed": "2026-08-01T00:00:00Z",
+            "online": false,
+            "raw": {
+              "id": "l0"
+            }
+          },
+          {
+            "id": "l1",
+            "chaos": 2,
+            "amount": 2,
+            "currency": "chaos",
+            "indexed": "2026-08-01T00:00:00Z",
+            "online": true,
+            "raw": {
+              "id": "l1"
+            }
+          },
+          {
+            "id": "l2",
+            "chaos": 3,
+            "amount": 3,
+            "currency": "chaos",
+            "indexed": "2026-08-01T00:00:00Z",
+            "online": true,
+            "raw": {
+              "id": "l2"
+            }
+          },
+          {
+            "id": "l3",
+            "chaos": 4,
+            "amount": 4,
+            "currency": "chaos",
+            "indexed": "2026-08-01T00:00:00Z",
+            "online": false,
+            "raw": {
+              "id": "l3"
+            }
+          },
+          {
+            "id": "l4",
+            "chaos": 5,
+            "amount": 5,
+            "currency": "chaos",
+            "indexed": "2026-08-01T00:00:00Z",
+            "online": true,
+            "raw": {
+              "id": "l4"
+            }
+          },
+          {
+            "id": "l5",
+            "chaos": 6,
+            "amount": 6,
+            "currency": "chaos",
+            "indexed": "2026-08-01T00:00:00Z",
+            "online": true,
+            "raw": {
+              "id": "l5"
+            }
+          }
+        ],
+        "outliers": []
+      },
+      "expectedJson": {
+        "modVector": "[{\"id\":\"explicit.stat_3299347043\",\"text\":\"+# to maximum Life\",\"min\":31}]",
+        "queryBody": "{\"query\":{\"status\":{\"option\":\"securable\"},\"stats\":[{\"type\":\"and\",\"filters\":[]}]},\"sort\":{\"price\":\"asc\"}}",
+        "populationSwap": "null",
+        "droppedMods": "[]",
+        "unimposed": "[]",
+        "soften": "null",
+        "loweredMins": "false",
+        "searchesUsed": "1"
+      }
+    },
+    {
+      "name": "droppedMods are carried forward, not re-asserted as none",
+      "row": {
+        "itemText": "an item",
+        "modVector": "[{\"id\":\"explicit.stat_3299347043\",\"text\":\"+# to maximum Life\",\"min\":31}]",
+        "queryBody": "{\"query\":{\"status\":{\"option\":\"securable\"},\"stats\":[{\"type\":\"and\",\"filters\":[]}]},\"sort\":{\"price\":\"asc\"}}",
+        "populationSwap": {
+          "droppedText": "+31 to maximum Life",
+          "ratio": 61.5
+        },
+        "droppedMods": [
+          "#% increased Evasion Rating",
+          "a \"quoted\" mod é"
+        ],
+        "loweredMins": false
+      },
+      "rowJson": {
+        "populationSwap": "{\"droppedText\":\"+31 to maximum Life\",\"ratio\":61.5}",
+        "droppedMods": "[\"#% increased Evasion Rating\",\"a \\\"quoted\\\" mod é\"]",
+        "unimposed": "null",
+        "soften": "null"
+      },
+      "listings": [
+        {
+          "id": "l0",
+          "priceAmount": 1,
+          "priceCurrency": "chaos",
+          "indexed": "2026-08-01T00:00:00Z",
+          "accountStatus": "offline",
+          "raw": {
+            "id": "l0"
+          }
+        },
+        {
+          "id": "l1",
+          "priceAmount": 2,
+          "priceCurrency": "chaos",
+          "indexed": "2026-08-01T00:00:00Z",
+          "accountStatus": "online",
+          "raw": {
+            "id": "l1"
+          }
+        },
+        {
+          "id": "l2",
+          "priceAmount": 3,
+          "priceCurrency": "chaos",
+          "indexed": "2026-08-01T00:00:00Z",
+          "accountStatus": "online",
+          "raw": {
+            "id": "l2"
+          }
+        },
+        {
+          "id": "l3",
+          "priceAmount": 4,
+          "priceCurrency": "chaos",
+          "indexed": "2026-08-01T00:00:00Z",
+          "accountStatus": "offline",
+          "raw": {
+            "id": "l3"
+          }
+        },
+        {
+          "id": "l4",
+          "priceAmount": 5,
+          "priceCurrency": "chaos",
+          "indexed": "2026-08-01T00:00:00Z",
+          "accountStatus": "online",
+          "raw": {
+            "id": "l4"
+          }
+        },
+        {
+          "id": "l5",
+          "priceAmount": 6,
+          "priceCurrency": "chaos",
+          "indexed": "2026-08-01T00:00:00Z",
+          "accountStatus": "online",
+          "raw": {
+            "id": "l5"
+          }
+        }
+      ],
+      "league": "Allflame",
+      "searchTotal": 42,
+      "divineChaos": 180,
+      "nowMs": 1785628800000,
+      "expected": {
+        "league": "Allflame",
+        "itemText": "an item",
+        "modVector": [
+          {
+            "id": "explicit.stat_3299347043",
+            "text": "+# to maximum Life",
+            "min": 31
+          }
+        ],
+        "queryBody": {
+          "query": {
+            "status": {
+              "option": "securable"
+            },
+            "stats": [
+              {
+                "type": "and",
+                "filters": []
+              }
+            ]
+          },
+          "sort": {
+            "price": "asc"
+          }
+        },
+        "populationSwap": {
+          "droppedText": "+31 to maximum Life",
+          "ratio": 61.5
+        },
+        "droppedMods": [
+          "#% increased Evasion Rating",
+          "a \"quoted\" mod é"
+        ],
+        "loweredMins": false,
+        "unimposed": [],
+        "soften": null,
+        "searchesUsed": 1,
+        "status": "ok",
+        "bandLow": 2,
+        "bandHigh": 4,
+        "bandMode": null,
+        "medianChaos": 3.5,
+        "mode": null,
+        "priceFixing": false,
+        "outliersRemoved": 0,
+        "totalMatching": 42,
+        "divineChaos": 180,
+        "listings": [
+          {
+            "id": "l0",
+            "chaos": 1,
+            "amount": 1,
+            "currency": "chaos",
+            "indexed": "2026-08-01T00:00:00Z",
+            "online": false,
+            "raw": {
+              "id": "l0"
+            }
+          },
+          {
+            "id": "l1",
+            "chaos": 2,
+            "amount": 2,
+            "currency": "chaos",
+            "indexed": "2026-08-01T00:00:00Z",
+            "online": true,
+            "raw": {
+              "id": "l1"
+            }
+          },
+          {
+            "id": "l2",
+            "chaos": 3,
+            "amount": 3,
+            "currency": "chaos",
+            "indexed": "2026-08-01T00:00:00Z",
+            "online": true,
+            "raw": {
+              "id": "l2"
+            }
+          },
+          {
+            "id": "l3",
+            "chaos": 4,
+            "amount": 4,
+            "currency": "chaos",
+            "indexed": "2026-08-01T00:00:00Z",
+            "online": false,
+            "raw": {
+              "id": "l3"
+            }
+          },
+          {
+            "id": "l4",
+            "chaos": 5,
+            "amount": 5,
+            "currency": "chaos",
+            "indexed": "2026-08-01T00:00:00Z",
+            "online": true,
+            "raw": {
+              "id": "l4"
+            }
+          },
+          {
+            "id": "l5",
+            "chaos": 6,
+            "amount": 6,
+            "currency": "chaos",
+            "indexed": "2026-08-01T00:00:00Z",
+            "online": true,
+            "raw": {
+              "id": "l5"
+            }
+          }
+        ],
+        "outliers": []
+      },
+      "expectedJson": {
+        "modVector": "[{\"id\":\"explicit.stat_3299347043\",\"text\":\"+# to maximum Life\",\"min\":31}]",
+        "queryBody": "{\"query\":{\"status\":{\"option\":\"securable\"},\"stats\":[{\"type\":\"and\",\"filters\":[]}]},\"sort\":{\"price\":\"asc\"}}",
+        "populationSwap": "{\"droppedText\":\"+31 to maximum Life\",\"ratio\":61.5}",
+        "droppedMods": "[\"#% increased Evasion Rating\",\"a \\\"quoted\\\" mod é\"]",
+        "unimposed": "[]",
+        "soften": "null",
+        "loweredMins": "false",
+        "searchesUsed": "1"
+      }
+    },
+    {
+      "name": "loweredMins is carried forward — a softened query keeps saying it was softened",
+      "row": {
+        "itemText": "an item",
+        "modVector": "[{\"id\":\"explicit.stat_3299347043\",\"text\":\"+# to maximum Life\",\"min\":31}]",
+        "queryBody": "{\"query\":{\"status\":{\"option\":\"securable\"},\"stats\":[{\"type\":\"and\",\"filters\":[]}]},\"sort\":{\"price\":\"asc\"}}",
+        "populationSwap": null,
+        "droppedMods": [],
+        "loweredMins": true
+      },
+      "rowJson": {
+        "populationSwap": "null",
+        "droppedMods": "[]",
+        "unimposed": "null",
+        "soften": "null"
+      },
+      "listings": [
+        {
+          "id": "l0",
+          "priceAmount": 1,
+          "priceCurrency": "chaos",
+          "indexed": "2026-08-01T00:00:00Z",
+          "accountStatus": "offline",
+          "raw": {
+            "id": "l0"
+          }
+        },
+        {
+          "id": "l1",
+          "priceAmount": 2,
+          "priceCurrency": "chaos",
+          "indexed": "2026-08-01T00:00:00Z",
+          "accountStatus": "online",
+          "raw": {
+            "id": "l1"
+          }
+        },
+        {
+          "id": "l2",
+          "priceAmount": 3,
+          "priceCurrency": "chaos",
+          "indexed": "2026-08-01T00:00:00Z",
+          "accountStatus": "online",
+          "raw": {
+            "id": "l2"
+          }
+        },
+        {
+          "id": "l3",
+          "priceAmount": 4,
+          "priceCurrency": "chaos",
+          "indexed": "2026-08-01T00:00:00Z",
+          "accountStatus": "offline",
+          "raw": {
+            "id": "l3"
+          }
+        },
+        {
+          "id": "l4",
+          "priceAmount": 5,
+          "priceCurrency": "chaos",
+          "indexed": "2026-08-01T00:00:00Z",
+          "accountStatus": "online",
+          "raw": {
+            "id": "l4"
+          }
+        },
+        {
+          "id": "l5",
+          "priceAmount": 6,
+          "priceCurrency": "chaos",
+          "indexed": "2026-08-01T00:00:00Z",
+          "accountStatus": "online",
+          "raw": {
+            "id": "l5"
+          }
+        }
+      ],
+      "league": "Allflame",
+      "searchTotal": 42,
+      "divineChaos": 180,
+      "nowMs": 1785628800000,
+      "expected": {
+        "league": "Allflame",
+        "itemText": "an item",
+        "modVector": [
+          {
+            "id": "explicit.stat_3299347043",
+            "text": "+# to maximum Life",
+            "min": 31
+          }
+        ],
+        "queryBody": {
+          "query": {
+            "status": {
+              "option": "securable"
+            },
+            "stats": [
+              {
+                "type": "and",
+                "filters": []
+              }
+            ]
+          },
+          "sort": {
+            "price": "asc"
+          }
+        },
+        "populationSwap": null,
+        "droppedMods": [],
+        "loweredMins": true,
+        "unimposed": [],
+        "soften": null,
+        "searchesUsed": 1,
+        "status": "ok",
+        "bandLow": 2,
+        "bandHigh": 4,
+        "bandMode": null,
+        "medianChaos": 3.5,
+        "mode": null,
+        "priceFixing": false,
+        "outliersRemoved": 0,
+        "totalMatching": 42,
+        "divineChaos": 180,
+        "listings": [
+          {
+            "id": "l0",
+            "chaos": 1,
+            "amount": 1,
+            "currency": "chaos",
+            "indexed": "2026-08-01T00:00:00Z",
+            "online": false,
+            "raw": {
+              "id": "l0"
+            }
+          },
+          {
+            "id": "l1",
+            "chaos": 2,
+            "amount": 2,
+            "currency": "chaos",
+            "indexed": "2026-08-01T00:00:00Z",
+            "online": true,
+            "raw": {
+              "id": "l1"
+            }
+          },
+          {
+            "id": "l2",
+            "chaos": 3,
+            "amount": 3,
+            "currency": "chaos",
+            "indexed": "2026-08-01T00:00:00Z",
+            "online": true,
+            "raw": {
+              "id": "l2"
+            }
+          },
+          {
+            "id": "l3",
+            "chaos": 4,
+            "amount": 4,
+            "currency": "chaos",
+            "indexed": "2026-08-01T00:00:00Z",
+            "online": false,
+            "raw": {
+              "id": "l3"
+            }
+          },
+          {
+            "id": "l4",
+            "chaos": 5,
+            "amount": 5,
+            "currency": "chaos",
+            "indexed": "2026-08-01T00:00:00Z",
+            "online": true,
+            "raw": {
+              "id": "l4"
+            }
+          },
+          {
+            "id": "l5",
+            "chaos": 6,
+            "amount": 6,
+            "currency": "chaos",
+            "indexed": "2026-08-01T00:00:00Z",
+            "online": true,
+            "raw": {
+              "id": "l5"
+            }
+          }
+        ],
+        "outliers": []
+      },
+      "expectedJson": {
+        "modVector": "[{\"id\":\"explicit.stat_3299347043\",\"text\":\"+# to maximum Life\",\"min\":31}]",
+        "queryBody": "{\"query\":{\"status\":{\"option\":\"securable\"},\"stats\":[{\"type\":\"and\",\"filters\":[]}]},\"sort\":{\"price\":\"asc\"}}",
+        "populationSwap": "null",
+        "droppedMods": "[]",
+        "unimposed": "[]",
+        "soften": "null",
+        "loweredMins": "true",
+        "searchesUsed": "1"
+      }
+    },
+    {
+      "name": "a row that stored neither falls back to [] and false, as every pre-2026-08-25 row does",
+      "row": {
+        "itemText": "an item",
+        "modVector": "[{\"id\":\"explicit.stat_3299347043\",\"text\":\"+# to maximum Life\",\"min\":31}]",
+        "queryBody": "{\"query\":{\"status\":{\"option\":\"securable\"},\"stats\":[{\"type\":\"and\",\"filters\":[]}]},\"sort\":{\"price\":\"asc\"}}",
+        "populationSwap": {
+          "droppedText": "+31 to maximum Life",
+          "ratio": 61.5
+        }
+      },
+      "rowJson": {
+        "populationSwap": "{\"droppedText\":\"+31 to maximum Life\",\"ratio\":61.5}",
+        "droppedMods": "null",
+        "unimposed": "null",
+        "soften": "null"
+      },
+      "listings": [
+        {
+          "id": "l0",
+          "priceAmount": 1,
+          "priceCurrency": "chaos",
+          "indexed": "2026-08-01T00:00:00Z",
+          "accountStatus": "offline",
+          "raw": {
+            "id": "l0"
+          }
+        },
+        {
+          "id": "l1",
+          "priceAmount": 2,
+          "priceCurrency": "chaos",
+          "indexed": "2026-08-01T00:00:00Z",
+          "accountStatus": "online",
+          "raw": {
+            "id": "l1"
+          }
+        },
+        {
+          "id": "l2",
+          "priceAmount": 3,
+          "priceCurrency": "chaos",
+          "indexed": "2026-08-01T00:00:00Z",
+          "accountStatus": "online",
+          "raw": {
+            "id": "l2"
+          }
+        },
+        {
+          "id": "l3",
+          "priceAmount": 4,
+          "priceCurrency": "chaos",
+          "indexed": "2026-08-01T00:00:00Z",
+          "accountStatus": "offline",
+          "raw": {
+            "id": "l3"
+          }
+        },
+        {
+          "id": "l4",
+          "priceAmount": 5,
+          "priceCurrency": "chaos",
+          "indexed": "2026-08-01T00:00:00Z",
+          "accountStatus": "online",
+          "raw": {
+            "id": "l4"
+          }
+        },
+        {
+          "id": "l5",
+          "priceAmount": 6,
+          "priceCurrency": "chaos",
+          "indexed": "2026-08-01T00:00:00Z",
+          "accountStatus": "online",
+          "raw": {
+            "id": "l5"
+          }
+        }
+      ],
+      "league": "Allflame",
+      "searchTotal": 42,
+      "divineChaos": 180,
+      "nowMs": 1785628800000,
+      "expected": {
+        "league": "Allflame",
+        "itemText": "an item",
+        "modVector": [
+          {
+            "id": "explicit.stat_3299347043",
+            "text": "+# to maximum Life",
+            "min": 31
+          }
+        ],
+        "queryBody": {
+          "query": {
+            "status": {
+              "option": "securable"
+            },
+            "stats": [
+              {
+                "type": "and",
+                "filters": []
+              }
+            ]
+          },
+          "sort": {
+            "price": "asc"
+          }
+        },
+        "populationSwap": {
+          "droppedText": "+31 to maximum Life",
+          "ratio": 61.5
+        },
+        "droppedMods": [],
+        "loweredMins": false,
+        "unimposed": [],
+        "soften": null,
+        "searchesUsed": 1,
+        "status": "ok",
+        "bandLow": 2,
+        "bandHigh": 4,
+        "bandMode": null,
+        "medianChaos": 3.5,
+        "mode": null,
+        "priceFixing": false,
+        "outliersRemoved": 0,
+        "totalMatching": 42,
+        "divineChaos": 180,
+        "listings": [
+          {
+            "id": "l0",
+            "chaos": 1,
+            "amount": 1,
+            "currency": "chaos",
+            "indexed": "2026-08-01T00:00:00Z",
+            "online": false,
+            "raw": {
+              "id": "l0"
+            }
+          },
+          {
+            "id": "l1",
+            "chaos": 2,
+            "amount": 2,
+            "currency": "chaos",
+            "indexed": "2026-08-01T00:00:00Z",
+            "online": true,
+            "raw": {
+              "id": "l1"
+            }
+          },
+          {
+            "id": "l2",
+            "chaos": 3,
+            "amount": 3,
+            "currency": "chaos",
+            "indexed": "2026-08-01T00:00:00Z",
+            "online": true,
+            "raw": {
+              "id": "l2"
+            }
+          },
+          {
+            "id": "l3",
+            "chaos": 4,
+            "amount": 4,
+            "currency": "chaos",
+            "indexed": "2026-08-01T00:00:00Z",
+            "online": false,
+            "raw": {
+              "id": "l3"
+            }
+          },
+          {
+            "id": "l4",
+            "chaos": 5,
+            "amount": 5,
+            "currency": "chaos",
+            "indexed": "2026-08-01T00:00:00Z",
+            "online": true,
+            "raw": {
+              "id": "l4"
+            }
+          },
+          {
+            "id": "l5",
+            "chaos": 6,
+            "amount": 6,
+            "currency": "chaos",
+            "indexed": "2026-08-01T00:00:00Z",
+            "online": true,
+            "raw": {
+              "id": "l5"
+            }
+          }
+        ],
+        "outliers": []
+      },
+      "expectedJson": {
+        "modVector": "[{\"id\":\"explicit.stat_3299347043\",\"text\":\"+# to maximum Life\",\"min\":31}]",
+        "queryBody": "{\"query\":{\"status\":{\"option\":\"securable\"},\"stats\":[{\"type\":\"and\",\"filters\":[]}]},\"sort\":{\"price\":\"asc\"}}",
+        "populationSwap": "{\"droppedText\":\"+31 to maximum Life\",\"ratio\":61.5}",
+        "droppedMods": "[]",
+        "unimposed": "[]",
+        "soften": "null",
+        "loweredMins": "false",
+        "searchesUsed": "1"
+      }
+    },
+    {
+      "name": "unimposed is carried forward — a replay of a check that never sent the modifier keeps saying so",
+      "row": {
+        "itemText": "an item",
+        "modVector": "[{\"id\":\"explicit.stat_3299347043\",\"text\":\"+# to maximum Life\",\"min\":31}]",
+        "queryBody": "{\"query\":{\"status\":{\"option\":\"securable\"},\"stats\":[{\"type\":\"and\",\"filters\":[]}]},\"sort\":{\"price\":\"asc\"}}",
+        "populationSwap": null,
+        "droppedMods": [],
+        "loweredMins": false,
+        "unimposed": [
+          "Adds # to # Physical Damage",
+          "a \"quoted\" unimposed mod é"
+        ]
+      },
+      "rowJson": {
+        "populationSwap": "null",
+        "droppedMods": "[]",
+        "unimposed": "[\"Adds # to # Physical Damage\",\"a \\\"quoted\\\" unimposed mod é\"]",
+        "soften": "null"
+      },
+      "listings": [
+        {
+          "id": "l0",
+          "priceAmount": 1,
+          "priceCurrency": "chaos",
+          "indexed": "2026-08-01T00:00:00Z",
+          "accountStatus": "offline",
+          "raw": {
+            "id": "l0"
+          }
+        },
+        {
+          "id": "l1",
+          "priceAmount": 2,
+          "priceCurrency": "chaos",
+          "indexed": "2026-08-01T00:00:00Z",
+          "accountStatus": "online",
+          "raw": {
+            "id": "l1"
+          }
+        },
+        {
+          "id": "l2",
+          "priceAmount": 3,
+          "priceCurrency": "chaos",
+          "indexed": "2026-08-01T00:00:00Z",
+          "accountStatus": "online",
+          "raw": {
+            "id": "l2"
+          }
+        },
+        {
+          "id": "l3",
+          "priceAmount": 4,
+          "priceCurrency": "chaos",
+          "indexed": "2026-08-01T00:00:00Z",
+          "accountStatus": "offline",
+          "raw": {
+            "id": "l3"
+          }
+        },
+        {
+          "id": "l4",
+          "priceAmount": 5,
+          "priceCurrency": "chaos",
+          "indexed": "2026-08-01T00:00:00Z",
+          "accountStatus": "online",
+          "raw": {
+            "id": "l4"
+          }
+        },
+        {
+          "id": "l5",
+          "priceAmount": 6,
+          "priceCurrency": "chaos",
+          "indexed": "2026-08-01T00:00:00Z",
+          "accountStatus": "online",
+          "raw": {
+            "id": "l5"
+          }
+        }
+      ],
+      "league": "Allflame",
+      "searchTotal": 42,
+      "divineChaos": 180,
+      "nowMs": 1785628800000,
+      "expected": {
+        "league": "Allflame",
+        "itemText": "an item",
+        "modVector": [
+          {
+            "id": "explicit.stat_3299347043",
+            "text": "+# to maximum Life",
+            "min": 31
+          }
+        ],
+        "queryBody": {
+          "query": {
+            "status": {
+              "option": "securable"
+            },
+            "stats": [
+              {
+                "type": "and",
+                "filters": []
+              }
+            ]
+          },
+          "sort": {
+            "price": "asc"
+          }
+        },
+        "populationSwap": null,
+        "droppedMods": [],
+        "loweredMins": false,
+        "unimposed": [
+          "Adds # to # Physical Damage",
+          "a \"quoted\" unimposed mod é"
+        ],
+        "soften": null,
+        "searchesUsed": 1,
+        "status": "ok",
+        "bandLow": 2,
+        "bandHigh": 4,
+        "bandMode": null,
+        "medianChaos": 3.5,
+        "mode": null,
+        "priceFixing": false,
+        "outliersRemoved": 0,
+        "totalMatching": 42,
+        "divineChaos": 180,
+        "listings": [
+          {
+            "id": "l0",
+            "chaos": 1,
+            "amount": 1,
+            "currency": "chaos",
+            "indexed": "2026-08-01T00:00:00Z",
+            "online": false,
+            "raw": {
+              "id": "l0"
+            }
+          },
+          {
+            "id": "l1",
+            "chaos": 2,
+            "amount": 2,
+            "currency": "chaos",
+            "indexed": "2026-08-01T00:00:00Z",
+            "online": true,
+            "raw": {
+              "id": "l1"
+            }
+          },
+          {
+            "id": "l2",
+            "chaos": 3,
+            "amount": 3,
+            "currency": "chaos",
+            "indexed": "2026-08-01T00:00:00Z",
+            "online": true,
+            "raw": {
+              "id": "l2"
+            }
+          },
+          {
+            "id": "l3",
+            "chaos": 4,
+            "amount": 4,
+            "currency": "chaos",
+            "indexed": "2026-08-01T00:00:00Z",
+            "online": false,
+            "raw": {
+              "id": "l3"
+            }
+          },
+          {
+            "id": "l4",
+            "chaos": 5,
+            "amount": 5,
+            "currency": "chaos",
+            "indexed": "2026-08-01T00:00:00Z",
+            "online": true,
+            "raw": {
+              "id": "l4"
+            }
+          },
+          {
+            "id": "l5",
+            "chaos": 6,
+            "amount": 6,
+            "currency": "chaos",
+            "indexed": "2026-08-01T00:00:00Z",
+            "online": true,
+            "raw": {
+              "id": "l5"
+            }
+          }
+        ],
+        "outliers": []
+      },
+      "expectedJson": {
+        "modVector": "[{\"id\":\"explicit.stat_3299347043\",\"text\":\"+# to maximum Life\",\"min\":31}]",
+        "queryBody": "{\"query\":{\"status\":{\"option\":\"securable\"},\"stats\":[{\"type\":\"and\",\"filters\":[]}]},\"sort\":{\"price\":\"asc\"}}",
+        "populationSwap": "null",
+        "droppedMods": "[]",
+        "unimposed": "[\"Adds # to # Physical Damage\",\"a \\\"quoted\\\" unimposed mod é\"]",
+        "soften": "null",
+        "loweredMins": "false",
+        "searchesUsed": "1"
+      }
+    },
+    {
+      "name": "soften is carried forward — the replay keeps the depth the dial reached",
+      "row": {
+        "itemText": "an item",
+        "modVector": "[{\"id\":\"explicit.stat_3299347043\",\"text\":\"+# to maximum Life\",\"min\":31}]",
+        "queryBody": "{\"query\":{\"status\":{\"option\":\"securable\"},\"stats\":[{\"type\":\"and\",\"filters\":[]}]},\"sort\":{\"price\":\"asc\"}}",
+        "populationSwap": null,
+        "droppedMods": [],
+        "loweredMins": true,
+        "unimposed": [],
+        "soften": {
+          "path": "thin",
+          "factor": 0.5,
+          "step": 1
+        }
+      },
+      "rowJson": {
+        "populationSwap": "null",
+        "droppedMods": "[]",
+        "unimposed": "[]",
+        "soften": "{\"path\":\"thin\",\"factor\":0.5,\"step\":1}"
+      },
+      "listings": [
+        {
+          "id": "l0",
+          "priceAmount": 1,
+          "priceCurrency": "chaos",
+          "indexed": "2026-08-01T00:00:00Z",
+          "accountStatus": "offline",
+          "raw": {
+            "id": "l0"
+          }
+        },
+        {
+          "id": "l1",
+          "priceAmount": 2,
+          "priceCurrency": "chaos",
+          "indexed": "2026-08-01T00:00:00Z",
+          "accountStatus": "online",
+          "raw": {
+            "id": "l1"
+          }
+        },
+        {
+          "id": "l2",
+          "priceAmount": 3,
+          "priceCurrency": "chaos",
+          "indexed": "2026-08-01T00:00:00Z",
+          "accountStatus": "online",
+          "raw": {
+            "id": "l2"
+          }
+        },
+        {
+          "id": "l3",
+          "priceAmount": 4,
+          "priceCurrency": "chaos",
+          "indexed": "2026-08-01T00:00:00Z",
+          "accountStatus": "offline",
+          "raw": {
+            "id": "l3"
+          }
+        },
+        {
+          "id": "l4",
+          "priceAmount": 5,
+          "priceCurrency": "chaos",
+          "indexed": "2026-08-01T00:00:00Z",
+          "accountStatus": "online",
+          "raw": {
+            "id": "l4"
+          }
+        },
+        {
+          "id": "l5",
+          "priceAmount": 6,
+          "priceCurrency": "chaos",
+          "indexed": "2026-08-01T00:00:00Z",
+          "accountStatus": "online",
+          "raw": {
+            "id": "l5"
+          }
+        }
+      ],
+      "league": "Allflame",
+      "searchTotal": 42,
+      "divineChaos": 180,
+      "nowMs": 1785628800000,
+      "expected": {
+        "league": "Allflame",
+        "itemText": "an item",
+        "modVector": [
+          {
+            "id": "explicit.stat_3299347043",
+            "text": "+# to maximum Life",
+            "min": 31
+          }
+        ],
+        "queryBody": {
+          "query": {
+            "status": {
+              "option": "securable"
+            },
+            "stats": [
+              {
+                "type": "and",
+                "filters": []
+              }
+            ]
+          },
+          "sort": {
+            "price": "asc"
+          }
+        },
+        "populationSwap": null,
+        "droppedMods": [],
+        "loweredMins": true,
+        "unimposed": [],
+        "soften": {
+          "path": "thin",
+          "factor": 0.5,
+          "step": 1
+        },
+        "searchesUsed": 1,
+        "status": "ok",
+        "bandLow": 2,
+        "bandHigh": 4,
+        "bandMode": null,
+        "medianChaos": 3.5,
+        "mode": null,
+        "priceFixing": false,
+        "outliersRemoved": 0,
+        "totalMatching": 42,
+        "divineChaos": 180,
+        "listings": [
+          {
+            "id": "l0",
+            "chaos": 1,
+            "amount": 1,
+            "currency": "chaos",
+            "indexed": "2026-08-01T00:00:00Z",
+            "online": false,
+            "raw": {
+              "id": "l0"
+            }
+          },
+          {
+            "id": "l1",
+            "chaos": 2,
+            "amount": 2,
+            "currency": "chaos",
+            "indexed": "2026-08-01T00:00:00Z",
+            "online": true,
+            "raw": {
+              "id": "l1"
+            }
+          },
+          {
+            "id": "l2",
+            "chaos": 3,
+            "amount": 3,
+            "currency": "chaos",
+            "indexed": "2026-08-01T00:00:00Z",
+            "online": true,
+            "raw": {
+              "id": "l2"
+            }
+          },
+          {
+            "id": "l3",
+            "chaos": 4,
+            "amount": 4,
+            "currency": "chaos",
+            "indexed": "2026-08-01T00:00:00Z",
+            "online": false,
+            "raw": {
+              "id": "l3"
+            }
+          },
+          {
+            "id": "l4",
+            "chaos": 5,
+            "amount": 5,
+            "currency": "chaos",
+            "indexed": "2026-08-01T00:00:00Z",
+            "online": true,
+            "raw": {
+              "id": "l4"
+            }
+          },
+          {
+            "id": "l5",
+            "chaos": 6,
+            "amount": 6,
+            "currency": "chaos",
+            "indexed": "2026-08-01T00:00:00Z",
+            "online": true,
+            "raw": {
+              "id": "l5"
+            }
+          }
+        ],
+        "outliers": []
+      },
+      "expectedJson": {
+        "modVector": "[{\"id\":\"explicit.stat_3299347043\",\"text\":\"+# to maximum Life\",\"min\":31}]",
+        "queryBody": "{\"query\":{\"status\":{\"option\":\"securable\"},\"stats\":[{\"type\":\"and\",\"filters\":[]}]},\"sort\":{\"price\":\"asc\"}}",
+        "populationSwap": "null",
+        "droppedMods": "[]",
+        "unimposed": "[]",
+        "soften": "{\"path\":\"thin\",\"factor\":0.5,\"step\":1}",
+        "loweredMins": "true",
+        "searchesUsed": "1"
+      }
+    },
+    {
+      "name": "the league is the tick's, not the row's",
+      "row": {
+        "itemText": "an item",
+        "modVector": "[{\"id\":\"explicit.stat_3299347043\",\"text\":\"+# to maximum Life\",\"min\":31}]",
+        "queryBody": "{\"query\":{\"status\":{\"option\":\"securable\"},\"stats\":[{\"type\":\"and\",\"filters\":[]}]},\"sort\":{\"price\":\"asc\"}}",
+        "populationSwap": null
+      },
+      "rowJson": {
+        "populationSwap": "null",
+        "droppedMods": "null",
+        "unimposed": "null",
+        "soften": "null"
+      },
+      "listings": [
+        {
+          "id": "l0",
+          "priceAmount": 1,
+          "priceCurrency": "chaos",
+          "indexed": "2026-08-01T00:00:00Z",
+          "accountStatus": "offline",
+          "raw": {
+            "id": "l0"
+          }
+        },
+        {
+          "id": "l1",
+          "priceAmount": 2,
+          "priceCurrency": "chaos",
+          "indexed": "2026-08-01T00:00:00Z",
+          "accountStatus": "online",
+          "raw": {
+            "id": "l1"
+          }
+        },
+        {
+          "id": "l2",
+          "priceAmount": 3,
+          "priceCurrency": "chaos",
+          "indexed": "2026-08-01T00:00:00Z",
+          "accountStatus": "online",
+          "raw": {
+            "id": "l2"
+          }
+        },
+        {
+          "id": "l3",
+          "priceAmount": 4,
+          "priceCurrency": "chaos",
+          "indexed": "2026-08-01T00:00:00Z",
+          "accountStatus": "offline",
+          "raw": {
+            "id": "l3"
+          }
+        },
+        {
+          "id": "l4",
+          "priceAmount": 5,
+          "priceCurrency": "chaos",
+          "indexed": "2026-08-01T00:00:00Z",
+          "accountStatus": "online",
+          "raw": {
+            "id": "l4"
+          }
+        },
+        {
+          "id": "l5",
+          "priceAmount": 6,
+          "priceCurrency": "chaos",
+          "indexed": "2026-08-01T00:00:00Z",
+          "accountStatus": "online",
+          "raw": {
+            "id": "l5"
+          }
+        }
+      ],
+      "league": "Hardcore Allflame",
+      "searchTotal": 42,
+      "divineChaos": 180,
+      "nowMs": 1785628800000,
+      "expected": {
+        "league": "Hardcore Allflame",
+        "itemText": "an item",
+        "modVector": [
+          {
+            "id": "explicit.stat_3299347043",
+            "text": "+# to maximum Life",
+            "min": 31
+          }
+        ],
+        "queryBody": {
+          "query": {
+            "status": {
+              "option": "securable"
+            },
+            "stats": [
+              {
+                "type": "and",
+                "filters": []
+              }
+            ]
+          },
+          "sort": {
+            "price": "asc"
+          }
+        },
+        "populationSwap": null,
+        "droppedMods": [],
+        "loweredMins": false,
+        "unimposed": [],
+        "soften": null,
+        "searchesUsed": 1,
+        "status": "ok",
+        "bandLow": 2,
+        "bandHigh": 4,
+        "bandMode": null,
+        "medianChaos": 3.5,
+        "mode": null,
+        "priceFixing": false,
+        "outliersRemoved": 0,
+        "totalMatching": 42,
+        "divineChaos": 180,
+        "listings": [
+          {
+            "id": "l0",
+            "chaos": 1,
+            "amount": 1,
+            "currency": "chaos",
+            "indexed": "2026-08-01T00:00:00Z",
+            "online": false,
+            "raw": {
+              "id": "l0"
+            }
+          },
+          {
+            "id": "l1",
+            "chaos": 2,
+            "amount": 2,
+            "currency": "chaos",
+            "indexed": "2026-08-01T00:00:00Z",
+            "online": true,
+            "raw": {
+              "id": "l1"
+            }
+          },
+          {
+            "id": "l2",
+            "chaos": 3,
+            "amount": 3,
+            "currency": "chaos",
+            "indexed": "2026-08-01T00:00:00Z",
+            "online": true,
+            "raw": {
+              "id": "l2"
+            }
+          },
+          {
+            "id": "l3",
+            "chaos": 4,
+            "amount": 4,
+            "currency": "chaos",
+            "indexed": "2026-08-01T00:00:00Z",
+            "online": false,
+            "raw": {
+              "id": "l3"
+            }
+          },
+          {
+            "id": "l4",
+            "chaos": 5,
+            "amount": 5,
+            "currency": "chaos",
+            "indexed": "2026-08-01T00:00:00Z",
+            "online": true,
+            "raw": {
+              "id": "l4"
+            }
+          },
+          {
+            "id": "l5",
+            "chaos": 6,
+            "amount": 6,
+            "currency": "chaos",
+            "indexed": "2026-08-01T00:00:00Z",
+            "online": true,
+            "raw": {
+              "id": "l5"
+            }
+          }
+        ],
+        "outliers": []
+      },
+      "expectedJson": {
+        "modVector": "[{\"id\":\"explicit.stat_3299347043\",\"text\":\"+# to maximum Life\",\"min\":31}]",
+        "queryBody": "{\"query\":{\"status\":{\"option\":\"securable\"},\"stats\":[{\"type\":\"and\",\"filters\":[]}]},\"sort\":{\"price\":\"asc\"}}",
+        "populationSwap": "null",
+        "droppedMods": "[]",
+        "unimposed": "[]",
+        "soften": "null",
+        "loweredMins": "false",
+        "searchesUsed": "1"
+      }
+    },
+    {
+      "name": "an insufficient page withholds the band and the mode but still records",
+      "row": {
+        "itemText": "an item",
+        "modVector": "[{\"id\":\"explicit.stat_3299347043\",\"text\":\"+# to maximum Life\",\"min\":31}]",
+        "queryBody": "{\"query\":{\"status\":{\"option\":\"securable\"},\"stats\":[{\"type\":\"and\",\"filters\":[]}]},\"sort\":{\"price\":\"asc\"}}",
+        "populationSwap": null
+      },
+      "rowJson": {
+        "populationSwap": "null",
+        "droppedMods": "null",
+        "unimposed": "null",
+        "soften": "null"
+      },
+      "listings": [
+        {
+          "id": "l0",
+          "priceAmount": 1,
+          "priceCurrency": "chaos",
+          "indexed": "2026-08-01T00:00:00Z",
+          "accountStatus": "offline",
+          "raw": {
+            "id": "l0"
+          }
+        },
+        {
+          "id": "l1",
+          "priceAmount": 2,
+          "priceCurrency": "chaos",
+          "indexed": "2026-08-01T00:00:00Z",
+          "accountStatus": "online",
+          "raw": {
+            "id": "l1"
+          }
+        }
+      ],
+      "league": "Allflame",
+      "searchTotal": 2,
+      "divineChaos": 180,
+      "nowMs": 1785628800000,
+      "expected": {
+        "league": "Allflame",
+        "itemText": "an item",
+        "modVector": [
+          {
+            "id": "explicit.stat_3299347043",
+            "text": "+# to maximum Life",
+            "min": 31
+          }
+        ],
+        "queryBody": {
+          "query": {
+            "status": {
+              "option": "securable"
+            },
+            "stats": [
+              {
+                "type": "and",
+                "filters": []
+              }
+            ]
+          },
+          "sort": {
+            "price": "asc"
+          }
+        },
+        "populationSwap": null,
+        "droppedMods": [],
+        "loweredMins": false,
+        "unimposed": [],
+        "soften": null,
+        "searchesUsed": 1,
+        "status": "insufficient_data",
+        "bandLow": null,
+        "bandHigh": null,
+        "bandMode": null,
+        "medianChaos": 1.5,
+        "mode": null,
+        "priceFixing": false,
+        "outliersRemoved": 0,
+        "totalMatching": 2,
+        "divineChaos": 180,
+        "listings": [
+          {
+            "id": "l0",
+            "chaos": 1,
+            "amount": 1,
+            "currency": "chaos",
+            "indexed": "2026-08-01T00:00:00Z",
+            "online": false,
+            "raw": {
+              "id": "l0"
+            }
+          },
+          {
+            "id": "l1",
+            "chaos": 2,
+            "amount": 2,
+            "currency": "chaos",
+            "indexed": "2026-08-01T00:00:00Z",
+            "online": true,
+            "raw": {
+              "id": "l1"
+            }
+          }
+        ],
+        "outliers": []
+      },
+      "expectedJson": {
+        "modVector": "[{\"id\":\"explicit.stat_3299347043\",\"text\":\"+# to maximum Life\",\"min\":31}]",
+        "queryBody": "{\"query\":{\"status\":{\"option\":\"securable\"},\"stats\":[{\"type\":\"and\",\"filters\":[]}]},\"sort\":{\"price\":\"asc\"}}",
+        "populationSwap": "null",
+        "droppedMods": "[]",
+        "unimposed": "[]",
+        "soften": "null",
+        "loweredMins": "false",
+        "searchesUsed": "1"
+      }
+    },
+    {
+      "name": "no item text — the caller guards this, the body still says what it says",
+      "row": {
+        "itemText": null,
+        "modVector": "[{\"id\":\"explicit.stat_3299347043\",\"text\":\"+# to maximum Life\",\"min\":31}]",
+        "queryBody": "{\"query\":{\"status\":{\"option\":\"securable\"},\"stats\":[{\"type\":\"and\",\"filters\":[]}]},\"sort\":{\"price\":\"asc\"}}",
+        "populationSwap": null
+      },
+      "rowJson": {
+        "populationSwap": "null",
+        "droppedMods": "null",
+        "unimposed": "null",
+        "soften": "null"
+      },
+      "listings": [
+        {
+          "id": "l0",
+          "priceAmount": 1,
+          "priceCurrency": "chaos",
+          "indexed": "2026-08-01T00:00:00Z",
+          "accountStatus": "offline",
+          "raw": {
+            "id": "l0"
+          }
+        },
+        {
+          "id": "l1",
+          "priceAmount": 2,
+          "priceCurrency": "chaos",
+          "indexed": "2026-08-01T00:00:00Z",
+          "accountStatus": "online",
+          "raw": {
+            "id": "l1"
+          }
+        },
+        {
+          "id": "l2",
+          "priceAmount": 3,
+          "priceCurrency": "chaos",
+          "indexed": "2026-08-01T00:00:00Z",
+          "accountStatus": "online",
+          "raw": {
+            "id": "l2"
+          }
+        },
+        {
+          "id": "l3",
+          "priceAmount": 4,
+          "priceCurrency": "chaos",
+          "indexed": "2026-08-01T00:00:00Z",
+          "accountStatus": "offline",
+          "raw": {
+            "id": "l3"
+          }
+        },
+        {
+          "id": "l4",
+          "priceAmount": 5,
+          "priceCurrency": "chaos",
+          "indexed": "2026-08-01T00:00:00Z",
+          "accountStatus": "online",
+          "raw": {
+            "id": "l4"
+          }
+        },
+        {
+          "id": "l5",
+          "priceAmount": 6,
+          "priceCurrency": "chaos",
+          "indexed": "2026-08-01T00:00:00Z",
+          "accountStatus": "online",
+          "raw": {
+            "id": "l5"
+          }
+        }
+      ],
+      "league": "Allflame",
+      "searchTotal": 42,
+      "divineChaos": null,
+      "nowMs": 1785628800000,
+      "expected": {
+        "league": "Allflame",
+        "itemText": null,
+        "modVector": [
+          {
+            "id": "explicit.stat_3299347043",
+            "text": "+# to maximum Life",
+            "min": 31
+          }
+        ],
+        "queryBody": {
+          "query": {
+            "status": {
+              "option": "securable"
+            },
+            "stats": [
+              {
+                "type": "and",
+                "filters": []
+              }
+            ]
+          },
+          "sort": {
+            "price": "asc"
+          }
+        },
+        "populationSwap": null,
+        "droppedMods": [],
+        "loweredMins": false,
+        "unimposed": [],
+        "soften": null,
+        "searchesUsed": 1,
+        "status": "ok",
+        "bandLow": 2,
+        "bandHigh": 4,
+        "bandMode": null,
+        "medianChaos": 3.5,
+        "mode": null,
+        "priceFixing": false,
+        "outliersRemoved": 0,
+        "totalMatching": 42,
+        "divineChaos": null,
+        "listings": [
+          {
+            "id": "l0",
+            "chaos": 1,
+            "amount": 1,
+            "currency": "chaos",
+            "indexed": "2026-08-01T00:00:00Z",
+            "online": false,
+            "raw": {
+              "id": "l0"
+            }
+          },
+          {
+            "id": "l1",
+            "chaos": 2,
+            "amount": 2,
+            "currency": "chaos",
+            "indexed": "2026-08-01T00:00:00Z",
+            "online": true,
+            "raw": {
+              "id": "l1"
+            }
+          },
+          {
+            "id": "l2",
+            "chaos": 3,
+            "amount": 3,
+            "currency": "chaos",
+            "indexed": "2026-08-01T00:00:00Z",
+            "online": true,
+            "raw": {
+              "id": "l2"
+            }
+          },
+          {
+            "id": "l3",
+            "chaos": 4,
+            "amount": 4,
+            "currency": "chaos",
+            "indexed": "2026-08-01T00:00:00Z",
+            "online": false,
+            "raw": {
+              "id": "l3"
+            }
+          },
+          {
+            "id": "l4",
+            "chaos": 5,
+            "amount": 5,
+            "currency": "chaos",
+            "indexed": "2026-08-01T00:00:00Z",
+            "online": true,
+            "raw": {
+              "id": "l4"
+            }
+          },
+          {
+            "id": "l5",
+            "chaos": 6,
+            "amount": 6,
+            "currency": "chaos",
+            "indexed": "2026-08-01T00:00:00Z",
+            "online": true,
+            "raw": {
+              "id": "l5"
+            }
+          }
+        ],
+        "outliers": []
+      },
+      "expectedJson": {
+        "modVector": "[{\"id\":\"explicit.stat_3299347043\",\"text\":\"+# to maximum Life\",\"min\":31}]",
+        "queryBody": "{\"query\":{\"status\":{\"option\":\"securable\"},\"stats\":[{\"type\":\"and\",\"filters\":[]}]},\"sort\":{\"price\":\"asc\"}}",
+        "populationSwap": "null",
+        "droppedMods": "[]",
+        "unimposed": "[]",
+        "soften": "null",
+        "loweredMins": "false",
+        "searchesUsed": "1"
+      }
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+packages:
+  - packages/*
+
+catalog:
+  eslint: 10.13.0
+  shared-lib: 2.0.0
+
+overrides:
+  '@scope/old': npm:typescript@6.0.3

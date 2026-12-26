@@ -1,0 +1,28 @@
+Item Class: Quarterstaves
+Rarity: Unique
+Nazir's Judgement
+Runeforged Steelpoint Quarterstaff
+--------
+Physical Damage: 122-246 (augmented)
+Critical Hit Chance: 10.00%
+Attacks per Second: 1.40
+--------
+Requires: Level 40, 52 (augmented) Dex, 21 (augmented) Int
+--------
+Item Level: 58
+--------
+{ Unique Modifier — Damage, Physical, Attack }
+Adds 32(30-36) to 79(75-81) Physical Damage
+{ Unique Modifier — Attack }
++65(50-100) to Accuracy Rating
+{ Unique Modifier }
+11(10-20)% increased Stun Duration
+{ Unique Modifier }
+Dazes on Hit
+{ Unique Modifier }
+50(35-50)% increased Melee Damage against Heavy Stunned enemies
+--------
+The first witch hunter knew one critical tactic:
+never let your enemy have a clear moment.
+--------
+Note: ~b/o 333 exalted

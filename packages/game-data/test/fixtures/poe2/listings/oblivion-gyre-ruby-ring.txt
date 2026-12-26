@@ -1,0 +1,26 @@
+Item Class: Rings
+Rarity: Rare
+Oblivion Gyre
+Ruby Ring
+--------
+Requires: Level 26
+--------
+Item Level: 35
+--------
+{ Implicit Modifier — Elemental, Fire, Resistance }
++27(20-30)% to Fire Resistance
+--------
+{ Prefix Modifier "Precise" (Tier: 8) — Attack }
++20(11-32) to Accuracy Rating
+{ Prefix Modifier "Stout" (Tier: 4) — Life }
++62(60-69) to maximum Life
+{ Prefix Modifier "Magpie's" (Tier: 3) }
+10(8-11)% increased Rarity of Items found
+{ Suffix Modifier "of the Salamander" (Tier: 7) — Elemental, Fire, Resistance }
++12(11-15)% to Fire Resistance
+{ Suffix Modifier "of the Hydra" (Tier: 3) — Life }
+6.2(6.1-9) Life Regeneration per second
+{ Suffix Modifier "of Joy" (Tier: 5) — Mana }
+22(20-29)% increased Mana Regeneration Rate
+--------
+Note: ~b/o 11 exalted

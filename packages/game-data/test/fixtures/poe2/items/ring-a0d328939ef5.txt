@@ -1,0 +1,24 @@
+Item Class: Rings
+Rarity: Rare
+Golem Grip
+Gold Ring
+--------
+Requires: Level 60
+--------
+Item Level: 80
+--------
+{ Implicit Modifier }
+12(6-15)% increased Rarity of Items found
+--------
+{ Prefix Modifier "Annealed" (Tier: 4) }
+Adds 8(6-10) to 15(12-17) Physical Damage to Attacks
+{ Prefix Modifier "Cremating" (Tier: 1) }
+Adds 29(25-29) to 44(37-45) Fire damage to Attacks
+{ Prefix Modifier "Arcing" (Tier: 4) }
+Adds 2(1-2) to 36(33-40) Lightning damage to Attacks
+{ Suffix Modifier "of the Furnace" (Tier: 4) }
++29(26-30)% to Fire Resistance
+{ Suffix Modifier "of the Maelstrom" (Tier: 3) }
++31(31-35)% to Lightning Resistance
+{ Suffix Modifier "of Exile" (Tier: 2) }
++23(20-23)% to Chaos Resistance

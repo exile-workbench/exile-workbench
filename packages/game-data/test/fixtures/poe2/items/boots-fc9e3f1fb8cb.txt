@@ -1,0 +1,21 @@
+Item Class: Boots
+Rarity: Rare
+Carrion Tread
+Noble Sabatons
+--------
+Armour: 218 (augmented)
+Evasion Rating: 193 (augmented)
+--------
+Requires: Level 70, 51 Str, 51 Dex
+--------
+Item Level: 76
+--------
+{ Prefix Modifier "Durable" (Tier: 1) }
++77(72-85) to Armour
++65(65-78) to Evasion Rating
+{ Prefix Modifier "Aqua" (Tier: 4) }
++76(65-79) to maximum Mana
+{ Suffix Modifier "of the Penguin" (Tier: 7) }
++12(11-15)% to Cold Resistance
+{ Suffix Modifier "of Reinforced Skin" (Tier: 10) }
++16(12-29) to Stun Threshold

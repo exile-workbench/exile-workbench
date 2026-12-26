@@ -1,0 +1,2777 @@
+{
+  "ts": 1791822973147,
+  "request": {
+    "query": {
+      "status": {
+        "option": "securable"
+      },
+      "stats": [
+        {
+          "type": "and",
+          "filters": [
+            {
+              "id": "implicit.stat_2901986750",
+              "value": {
+                "min": 7
+              },
+              "disabled": false
+            },
+            {
+              "id": "explicit.stat_4080418644",
+              "value": {
+                "min": 10
+              },
+              "disabled": false
+            },
+            {
+              "id": "explicit.stat_789117908",
+              "value": {
+                "min": 8
+              },
+              "disabled": false
+            },
+            {
+              "id": "explicit.stat_1263695895",
+              "value": {
+                "min": 5
+              },
+              "disabled": false
+            },
+            {
+              "id": "explicit.stat_4220027924",
+              "value": {
+                "min": 13
+              },
+              "disabled": false
+            }
+          ]
+        },
+        {
+          "type": "count",
+          "value": {
+            "min": 1
+          },
+          "disabled": false,
+          "filters": [
+            {
+              "id": "explicit.stat_2144192055",
+              "value": {
+                "min": 128
+              },
+              "disabled": false
+            },
+            {
+              "id": "explicit.stat_53045048",
+              "value": {
+                "min": 128
+              },
+              "disabled": false
+            }
+          ]
+        }
+      ],
+      "filters": {
+        "trade_filters": {
+          "filters": {
+            "collapse": {
+              "option": "true"
+            }
+          }
+        },
+        "type_filters": {
+          "filters": {
+            "category": {
+              "option": "accessory.ring"
+            },
+            "rarity": {
+              "option": "nonunique"
+            }
+          }
+        },
+        "misc_filters": {
+          "filters": {
+            "corrupted": {
+              "option": "false"
+            },
+            "mirrored": {
+              "option": "false"
+            },
+            "sanctified": {
+              "option": "false"
+            },
+            "identified": {
+              "option": "true"
+            }
+          }
+        }
+      }
+    },
+    "sort": {
+      "price": "asc"
+    }
+  },
+  "search": {
+    "status": 200,
+    "policy": "trade-search-request-limit",
+    "body": {
+      "id": "H4sIAAAAAAAAA42S0YrDIBBF_8XnUtRqEvsrSymusWXAalZN2VL899VuCwkmkDeZ6z0zd_SJQpRxDOj4RG6I4Cw6oqDV6OW30SjtXnqWv54oPgadVWl7tEMXMFH7fwH6XIbbYEBB3BfDmQpMRNe0HOe7d2lGXTrcIOPbDO0hFH72XaQJOu3eEP07hTDcYUa6hrEKQvBmStsJQlqBuwrSbWYQ2hwawTvBKwjfHodSjGkr6EKcwwLlVDjvpSs32ljbatfCy8ynoIQxIijmdRRCt2-EHzDjmNVLXYac0mkyWY7lZa_Pk8LkqJwxcgh69iejzz1SyuiykTWnjPrq_GPmlErpEHJ178Fey5f20kOcX7LOjhZ-Pj1uENTqdN6PQyzRJv5XSvRyeu_8mhqkVREusKZDr-2C_gmf0h-VjL-8sAMAAA",
+      "complexity": 32,
+      "result": [
+        "7b9ef184cedf8394aa0de740b152410c3f660bb3b5ddb7ee9299ce543336b447",
+        "7e483d662b9ae39e1709b197734250f9b0d2e6c23fecc2e6b6cb80c028476b6f",
+        "1e03693b38dbc4e8c45a9e2d0c469e69a617cbf68ded670e9352edeef701462d",
+        "ec8b8b2f43c0dc6d20965128ab6553f80caa69e8c635222618ccdf8b75a7e011",
+        "44b1a32683b3b1356b2689fa9d69eeecce4db4466fee5028b62a1818d0228543",
+        "db442e589d14d4c4dab1b3a2f44a12d4069899a9fb1c03f5b03049461d9e15ca",
+        "909b2fa20ec9df7a4016ec8eef2f074988bcfd4b9ea8105207fd9bf28af74a6c",
+        "09196a615899e90431315f52745d39527df8746dbf6d10582753ebbbf31e79d9",
+        "cf055b113caae56061fb2b361dc188105e1c67702c863681d179f8c7e857266e",
+        "cf4bf626d15d286dabfd0288539c48e0be875d9ef080b3ded04bf55bb02b46c7",
+        "6e54819c99e813e76995900583e66393a11a1cfb270cf73bb529134b2a55247b",
+        "f14919b3cea2cc881c0f5def3c88d28bc97130e057c2ba81a63cf31f53bd7590"
+      ],
+      "total": 12
+    }
+  },
+  "fetch": {
+    "status": 200,
+    "policy": "trade-fetch-request-limit",
+    "body": {
+      "result": [
+        {
+          "id": "7b9ef184cedf8394aa0de740b152410c3f660bb3b5ddb7ee9299ce543336b447",
+          "listing": {
+            "method": "psapi",
+            "indexed": "2026-09-29T15:33:36Z",
+            "stash": {
+              "name": "16",
+              "x": 9,
+              "y": 11
+            },
+            "price": {
+              "type": "~b/o",
+              "amount": 2,
+              "currency": "exalted"
+            },
+            "fee": 12071,
+            "account": {
+              "name": "Seller301#0301",
+              "online": null
+            },
+            "hideout_token": "fixture-token"
+          },
+          "item": {
+            "realm": "poe2",
+            "verified": true,
+            "w": 1,
+            "h": 1,
+            "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvUmluZ3MvQmFzZXR5cGVzL1ByaXNtYXRpY1JpbmciLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/a9bd534c46/PrismaticRing.png",
+            "league": "Forbidden Rites",
+            "id": "7b9ef184cedf8394aa0de740b152410c3f660bb3b5ddb7ee9299ce543336b447",
+            "name": "Agony Coil",
+            "typeLine": "Prismatic Ring",
+            "baseType": "Prismatic Ring",
+            "rarity": "Rare",
+            "ilvl": 77,
+            "identified": true,
+            "note": "~b/o 02 exalted",
+            "properties": [
+              {
+                "name": "Ring",
+                "values": [],
+                "displayMode": 0,
+                "type": 109
+              }
+            ],
+            "requirements": [
+              {
+                "name": "Level",
+                "values": [
+                  [
+                    "56",
+                    0
+                  ]
+                ],
+                "displayMode": 0,
+                "type": 62
+              }
+            ],
+            "implicitMods": [
+              {
+                "description": "+9% to all [ElementalDamage|Elemental] [Resistances]",
+                "domain": "implicit",
+                "hash": "stat.implicit.stat_2901986750",
+                "mods": [
+                  {
+                    "level": 44,
+                    "magnitudes": [
+                      {
+                        "min": "7",
+                        "max": "10"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "explicitMods": [
+              {
+                "description": "+209 to [Evasion] Rating",
+                "domain": "explicit",
+                "hash": "stat.explicit.stat_2144192055",
+                "mods": [
+                  {
+                    "name": "Adroit",
+                    "tier": "P1",
+                    "level": 70,
+                    "magnitudes": [
+                      {
+                        "min": "203",
+                        "max": "233"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "description": "+25 to [Strength|Strength]",
+                "domain": "explicit",
+                "hash": "stat.explicit.stat_4080418644",
+                "mods": [
+                  {
+                    "name": "of the Goliath",
+                    "tier": "S3",
+                    "level": 55,
+                    "magnitudes": [
+                      {
+                        "min": "25",
+                        "max": "27"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "description": "+25% to [Resistances|Cold Resistance]",
+                "domain": "explicit",
+                "hash": "stat.explicit.stat_4220027924",
+                "mods": [
+                  {
+                    "name": "of the Yeti",
+                    "tier": "S5",
+                    "level": 38,
+                    "magnitudes": [
+                      {
+                        "min": "21",
+                        "max": "25"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "description": "19% increased Mana Regeneration Rate",
+                "domain": "explicit",
+                "hash": "stat.explicit.stat_789117908",
+                "mods": [
+                  {
+                    "name": "of the Hearth",
+                    "tier": "S1",
+                    "level": 30,
+                    "magnitudes": [
+                      {
+                        "min": "18",
+                        "max": "22"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "description": "15% increased [LightRadius|Light Radius]",
+                "domain": "explicit",
+                "hash": "stat.explicit.stat_1263695895",
+                "mods": [
+                  {
+                    "name": "of the Hearth",
+                    "tier": "S1",
+                    "level": 30,
+                    "magnitudes": [
+                      {
+                        "min": "15",
+                        "max": "15"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "frameType": 2,
+            "frameTypeId": "Rare",
+            "extended": {
+              "hashes": {
+                "explicit": [
+                  [
+                    "explicit.stat_2144192055",
+                    [
+                      3
+                    ]
+                  ],
+                  [
+                    "explicit.stat_4080418644",
+                    [
+                      1
+                    ]
+                  ],
+                  [
+                    "explicit.stat_4220027924",
+                    [
+                      0
+                    ]
+                  ],
+                  [
+                    "explicit.stat_789117908",
+                    [
+                      2
+                    ]
+                  ],
+                  [
+                    "explicit.stat_1263695895",
+                    [
+                      2
+                    ]
+                  ]
+                ],
+                "implicit": [
+                  [
+                    "implicit.stat_2901986750",
+                    [
+                      0
+                    ]
+                  ]
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "7e483d662b9ae39e1709b197734250f9b0d2e6c23fecc2e6b6cb80c028476b6f",
+          "listing": {
+            "method": "psapi",
+            "indexed": "2026-10-09T12:31:56Z",
+            "stash": {
+              "name": "RINGS/AMMIES/JEWELS",
+              "x": 6,
+              "y": 9
+            },
+            "price": {
+              "type": "~b/o",
+              "amount": 8,
+              "currency": "exalted"
+            },
+            "fee": 26319,
+            "account": {
+              "name": "Seller302#0302",
+              "online": null
+            },
+            "hideout_token": "fixture-token"
+          },
+          "item": {
+            "realm": "poe2",
+            "verified": true,
+            "w": 1,
+            "h": 1,
+            "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvUmluZ3MvQmFzZXR5cGVzL1ByaXNtYXRpY1JpbmciLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/a9bd534c46/PrismaticRing.png",
+            "league": "Forbidden Rites",
+            "id": "7e483d662b9ae39e1709b197734250f9b0d2e6c23fecc2e6b6cb80c028476b6f",
+            "name": "Dusk Grasp",
+            "typeLine": "Prismatic Ring",
+            "baseType": "Prismatic Ring",
+            "rarity": "Rare",
+            "ilvl": 82,
+            "identified": true,
+            "note": "~b/o 8 exalted",
+            "properties": [
+              {
+                "name": "Ring",
+                "values": [],
+                "displayMode": 0,
+                "type": 109
+              }
+            ],
+            "requirements": [
+              {
+                "name": "Level",
+                "values": [
+                  [
+                    "60",
+                    0
+                  ]
+                ],
+                "displayMode": 0,
+                "type": 62
+              }
+            ],
+            "implicitMods": [
+              {
+                "description": "+8% to all [ElementalDamage|Elemental] [Resistances]",
+                "domain": "implicit",
+                "hash": "stat.implicit.stat_2901986750",
+                "mods": [
+                  {
+                    "level": 44,
+                    "magnitudes": [
+                      {
+                        "min": "7",
+                        "max": "10"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "explicitMods": [
+              {
+                "description": "Adds 11 to 16 [Physical|Physical] Damage to [Attack|Attacks]",
+                "domain": "explicit",
+                "hash": "stat.explicit.stat_3032590688",
+                "mods": [
+                  {
+                    "name": "Razor-sharp",
+                    "tier": "P3",
+                    "level": 60,
+                    "magnitudes": [
+                      {
+                        "min": "7",
+                        "max": "11"
+                      },
+                      {
+                        "min": "14",
+                        "max": "20"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "description": "+215 to [Evasion] Rating",
+                "domain": "explicit",
+                "hash": "stat.explicit.stat_2144192055",
+                "mods": [
+                  {
+                    "name": "Adroit",
+                    "tier": "P1",
+                    "level": 70,
+                    "magnitudes": [
+                      {
+                        "min": "203",
+                        "max": "233"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "description": "+174 to maximum Mana",
+                "domain": "explicit",
+                "hash": "stat.explicit.stat_1050105434",
+                "mods": [
+                  {
+                    "name": "Zaffre",
+                    "tier": "P1",
+                    "level": 75,
+                    "magnitudes": [
+                      {
+                        "min": "165",
+                        "max": "179"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "description": "+32 to [Strength|Strength]",
+                "domain": "explicit",
+                "hash": "stat.explicit.stat_4080418644",
+                "mods": [
+                  {
+                    "name": "of the Titan",
+                    "tier": "S1",
+                    "level": 74,
+                    "magnitudes": [
+                      {
+                        "min": "31",
+                        "max": "33"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "description": "+30% to [Resistances|Cold Resistance]",
+                "domain": "explicit",
+                "hash": "stat.explicit.stat_4220027924",
+                "mods": [
+                  {
+                    "name": "of the Walrus",
+                    "tier": "S4",
+                    "level": 50,
+                    "magnitudes": [
+                      {
+                        "min": "26",
+                        "max": "30"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "description": "20% increased Mana Regeneration Rate",
+                "domain": "explicit",
+                "hash": "stat.explicit.stat_789117908",
+                "mods": [
+                  {
+                    "name": "of the Hearth",
+                    "tier": "S1",
+                    "level": 30,
+                    "magnitudes": [
+                      {
+                        "min": "18",
+                        "max": "22"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "description": "15% increased [LightRadius|Light Radius]",
+                "domain": "explicit",
+                "hash": "stat.explicit.stat_1263695895",
+                "mods": [
+                  {
+                    "name": "of the Hearth",
+                    "tier": "S1",
+                    "level": 30,
+                    "magnitudes": [
+                      {
+                        "min": "15",
+                        "max": "15"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "frameType": 2,
+            "frameTypeId": "Rare",
+            "extended": {
+              "hashes": {
+                "explicit": [
+                  [
+                    "explicit.stat_3032590688",
+                    [
+                      2
+                    ]
+                  ],
+                  [
+                    "explicit.stat_2144192055",
+                    [
+                      1
+                    ]
+                  ],
+                  [
+                    "explicit.stat_1050105434",
+                    [
+                      3
+                    ]
+                  ],
+                  [
+                    "explicit.stat_4080418644",
+                    [
+                      4
+                    ]
+                  ],
+                  [
+                    "explicit.stat_4220027924",
+                    [
+                      0
+                    ]
+                  ],
+                  [
+                    "explicit.stat_789117908",
+                    [
+                      5
+                    ]
+                  ],
+                  [
+                    "explicit.stat_1263695895",
+                    [
+                      5
+                    ]
+                  ]
+                ],
+                "implicit": [
+                  [
+                    "implicit.stat_2901986750",
+                    [
+                      0
+                    ]
+                  ]
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "1e03693b38dbc4e8c45a9e2d0c469e69a617cbf68ded670e9352edeef701462d",
+          "listing": {
+            "method": "psapi",
+            "indexed": "2026-10-10T10:40:06Z",
+            "stash": {
+              "name": "Rings",
+              "x": 2,
+              "y": 11
+            },
+            "price": {
+              "type": "~b/o",
+              "amount": 15,
+              "currency": "exalted"
+            },
+            "fee": 16240,
+            "account": {
+              "name": "Seller303#0303",
+              "online": null
+            },
+            "hideout_token": "fixture-token"
+          },
+          "item": {
+            "realm": "poe2",
+            "verified": true,
+            "w": 1,
+            "h": 1,
+            "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvUmluZ3MvQmFzZXR5cGVzL1ByaXNtYXRpY1JpbmciLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/a9bd534c46/PrismaticRing.png",
+            "league": "Forbidden Rites",
+            "id": "1e03693b38dbc4e8c45a9e2d0c469e69a617cbf68ded670e9352edeef701462d",
+            "name": "Dusk Whorl",
+            "typeLine": "Prismatic Ring",
+            "baseType": "Prismatic Ring",
+            "rarity": "Rare",
+            "ilvl": 71,
+            "identified": true,
+            "note": "~b/o 15 exalted",
+            "properties": [
+              {
+                "name": "Ring",
+                "values": [],
+                "displayMode": 0,
+                "type": 109
+              }
+            ],
+            "requirements": [
+              {
+                "name": "Level",
+                "values": [
+                  [
+                    "56",
+                    0
+                  ]
+                ],
+                "displayMode": 0,
+                "type": 62
+              }
+            ],
+            "implicitMods": [
+              {
+                "description": "+7% to all [ElementalDamage|Elemental] [Resistances]",
+                "domain": "implicit",
+                "hash": "stat.implicit.stat_2901986750",
+                "mods": [
+                  {
+                    "level": 44,
+                    "magnitudes": [
+                      {
+                        "min": "7",
+                        "max": "10"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "explicitMods": [
+              {
+                "description": "24% increased [Chaos] Damage",
+                "domain": "explicit",
+                "hash": "stat.explicit.stat_736967255",
+                "mods": [
+                  {
+                    "name": "Malignant",
+                    "tier": "P2",
+                    "level": 65,
+                    "magnitudes": [
+                      {
+                        "min": "23",
+                        "max": "26"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "description": "+213 to [Evasion] Rating",
+                "domain": "explicit",
+                "hash": "stat.explicit.stat_2144192055",
+                "mods": [
+                  {
+                    "name": "Adroit",
+                    "tier": "P1",
+                    "level": 70,
+                    "magnitudes": [
+                      {
+                        "min": "203",
+                        "max": "233"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "description": "14% increased [ItemRarity|Rarity of Items] found",
+                "domain": "explicit",
+                "hash": "stat.explicit.stat_3917489142",
+                "mods": [
+                  {
+                    "name": "Collector's",
+                    "tier": "P2",
+                    "level": 29,
+                    "magnitudes": [
+                      {
+                        "min": "12",
+                        "max": "15"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "description": "+23 to [Strength|Strength]",
+                "domain": "explicit",
+                "hash": "stat.explicit.stat_4080418644",
+                "mods": [
+                  {
+                    "name": "of the Gorilla",
+                    "tier": "S4",
+                    "level": 44,
+                    "magnitudes": [
+                      {
+                        "min": "21",
+                        "max": "24"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "description": "+30% to [Resistances|Cold Resistance]",
+                "domain": "explicit",
+                "hash": "stat.explicit.stat_4220027924",
+                "mods": [
+                  {
+                    "name": "of the Walrus",
+                    "tier": "S4",
+                    "level": 50,
+                    "magnitudes": [
+                      {
+                        "min": "26",
+                        "max": "30"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "description": "22% increased Mana Regeneration Rate",
+                "domain": "explicit",
+                "hash": "stat.explicit.stat_789117908",
+                "mods": [
+                  {
+                    "name": "of the Hearth",
+                    "tier": "S1",
+                    "level": 30,
+                    "magnitudes": [
+                      {
+                        "min": "18",
+                        "max": "22"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "description": "15% increased [LightRadius|Light Radius]",
+                "domain": "explicit",
+                "hash": "stat.explicit.stat_1263695895",
+                "mods": [
+                  {
+                    "name": "of the Hearth",
+                    "tier": "S1",
+                    "level": 30,
+                    "magnitudes": [
+                      {
+                        "min": "15",
+                        "max": "15"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "frameType": 2,
+            "frameTypeId": "Rare",
+            "extended": {
+              "hashes": {
+                "explicit": [
+                  [
+                    "explicit.stat_736967255",
+                    [
+                      4
+                    ]
+                  ],
+                  [
+                    "explicit.stat_2144192055",
+                    [
+                      5
+                    ]
+                  ],
+                  [
+                    "explicit.stat_3917489142",
+                    [
+                      3
+                    ]
+                  ],
+                  [
+                    "explicit.stat_4080418644",
+                    [
+                      0
+                    ]
+                  ],
+                  [
+                    "explicit.stat_4220027924",
+                    [
+                      2
+                    ]
+                  ],
+                  [
+                    "explicit.stat_789117908",
+                    [
+                      1
+                    ]
+                  ],
+                  [
+                    "explicit.stat_1263695895",
+                    [
+                      1
+                    ]
+                  ]
+                ],
+                "implicit": [
+                  [
+                    "implicit.stat_2901986750",
+                    [
+                      0
+                    ]
+                  ]
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "ec8b8b2f43c0dc6d20965128ab6553f80caa69e8c635222618ccdf8b75a7e011",
+          "listing": {
+            "method": "psapi",
+            "indexed": "2026-09-12T16:50:50Z",
+            "stash": {
+              "name": "6",
+              "x": 11,
+              "y": 0
+            },
+            "price": {
+              "type": "~b/o",
+              "amount": 1,
+              "currency": "chaos"
+            },
+            "fee": 16478,
+            "account": {
+              "name": "Seller304#0304",
+              "online": null
+            },
+            "hideout_token": "fixture-token"
+          },
+          "item": {
+            "realm": "poe2",
+            "verified": true,
+            "w": 1,
+            "h": 1,
+            "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvUmluZ3MvQmFzZXR5cGVzL1ByaXNtYXRpY1JpbmciLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/a9bd534c46/PrismaticRing.png",
+            "league": "Forbidden Rites",
+            "id": "ec8b8b2f43c0dc6d20965128ab6553f80caa69e8c635222618ccdf8b75a7e011",
+            "name": "Demon Spiral",
+            "typeLine": "Prismatic Ring",
+            "baseType": "Prismatic Ring",
+            "rarity": "Rare",
+            "ilvl": 80,
+            "identified": true,
+            "note": "~b/o 1 chaos",
+            "properties": [
+              {
+                "name": "Ring",
+                "values": [],
+                "displayMode": 0,
+                "type": 109
+              }
+            ],
+            "requirements": [
+              {
+                "name": "Level",
+                "values": [
+                  [
+                    "52",
+                    0
+                  ]
+                ],
+                "displayMode": 0,
+                "type": 62
+              }
+            ],
+            "implicitMods": [
+              {
+                "description": "+9% to all [ElementalDamage|Elemental] [Resistances]",
+                "domain": "implicit",
+                "hash": "stat.implicit.stat_2901986750",
+                "mods": [
+                  {
+                    "level": 44,
+                    "magnitudes": [
+                      {
+                        "min": "7",
+                        "max": "10"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "explicitMods": [
+              {
+                "description": "24% increased [Fire] Damage",
+                "domain": "explicit",
+                "hash": "stat.explicit.stat_3962278098",
+                "mods": [
+                  {
+                    "name": "Volcanic",
+                    "tier": "P2",
+                    "level": 65,
+                    "magnitudes": [
+                      {
+                        "min": "23",
+                        "max": "26"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "description": "19% increased [Chaos] Damage",
+                "domain": "explicit",
+                "hash": "stat.explicit.stat_736967255",
+                "mods": [
+                  {
+                    "name": "Darkened",
+                    "tier": "P3",
+                    "level": 46,
+                    "magnitudes": [
+                      {
+                        "min": "18",
+                        "max": "22"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "description": "+144 to [Evasion] Rating",
+                "domain": "explicit",
+                "hash": "stat.explicit.stat_2144192055",
+                "mods": [
+                  {
+                    "name": "Vaporous",
+                    "tier": "P3",
+                    "level": 54,
+                    "magnitudes": [
+                      {
+                        "min": "142",
+                        "max": "174"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "description": "+25 to [Strength|Strength]",
+                "domain": "explicit",
+                "hash": "stat.explicit.stat_4080418644",
+                "mods": [
+                  {
+                    "name": "of the Goliath",
+                    "tier": "S3",
+                    "level": 55,
+                    "magnitudes": [
+                      {
+                        "min": "25",
+                        "max": "27"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "description": "+31% to [Resistances|Cold Resistance]",
+                "domain": "explicit",
+                "hash": "stat.explicit.stat_4220027924",
+                "mods": [
+                  {
+                    "name": "of the Polar Bear",
+                    "tier": "S3",
+                    "level": 60,
+                    "magnitudes": [
+                      {
+                        "min": "31",
+                        "max": "35"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "description": "21% increased Mana Regeneration Rate",
+                "domain": "explicit",
+                "hash": "stat.explicit.stat_789117908",
+                "mods": [
+                  {
+                    "name": "of the Hearth",
+                    "tier": "S1",
+                    "level": 30,
+                    "magnitudes": [
+                      {
+                        "min": "18",
+                        "max": "22"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "description": "15% increased [LightRadius|Light Radius]",
+                "domain": "explicit",
+                "hash": "stat.explicit.stat_1263695895",
+                "mods": [
+                  {
+                    "name": "of the Hearth",
+                    "tier": "S1",
+                    "level": 30,
+                    "magnitudes": [
+                      {
+                        "min": "15",
+                        "max": "15"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "frameType": 2,
+            "frameTypeId": "Rare",
+            "extended": {
+              "hashes": {
+                "explicit": [
+                  [
+                    "explicit.stat_3962278098",
+                    [
+                      5
+                    ]
+                  ],
+                  [
+                    "explicit.stat_736967255",
+                    [
+                      2
+                    ]
+                  ],
+                  [
+                    "explicit.stat_2144192055",
+                    [
+                      1
+                    ]
+                  ],
+                  [
+                    "explicit.stat_4080418644",
+                    [
+                      3
+                    ]
+                  ],
+                  [
+                    "explicit.stat_4220027924",
+                    [
+                      0
+                    ]
+                  ],
+                  [
+                    "explicit.stat_789117908",
+                    [
+                      4
+                    ]
+                  ],
+                  [
+                    "explicit.stat_1263695895",
+                    [
+                      4
+                    ]
+                  ]
+                ],
+                "implicit": [
+                  [
+                    "implicit.stat_2901986750",
+                    [
+                      0
+                    ]
+                  ]
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "44b1a32683b3b1356b2689fa9d69eeecce4db4466fee5028b62a1818d0228543",
+          "listing": {
+            "method": "psapi",
+            "indexed": "2026-09-12T04:28:03Z",
+            "stash": {
+              "name": "6",
+              "x": 10,
+              "y": 6
+            },
+            "price": {
+              "type": "~b/o",
+              "amount": 2,
+              "currency": "chaos"
+            },
+            "fee": 24806,
+            "account": {
+              "name": "Seller307#0307",
+              "online": null
+            },
+            "hideout_token": "fixture-token"
+          },
+          "item": {
+            "realm": "poe2",
+            "verified": true,
+            "w": 1,
+            "h": 1,
+            "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvUmluZ3MvQmFzZXR5cGVzL1ByaXNtYXRpY1JpbmciLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/a9bd534c46/PrismaticRing.png",
+            "league": "Forbidden Rites",
+            "id": "44b1a32683b3b1356b2689fa9d69eeecce4db4466fee5028b62a1818d0228543",
+            "name": "Pain Whorl",
+            "typeLine": "Prismatic Ring",
+            "baseType": "Prismatic Ring",
+            "rarity": "Rare",
+            "ilvl": 81,
+            "identified": true,
+            "note": "~b/o 2 chaos",
+            "properties": [
+              {
+                "name": "Ring",
+                "values": [],
+                "displayMode": 0,
+                "type": 109
+              }
+            ],
+            "requirements": [
+              {
+                "name": "Level",
+                "values": [
+                  [
+                    "60",
+                    0
+                  ]
+                ],
+                "displayMode": 0,
+                "type": 62
+              }
+            ],
+            "implicitMods": [
+              {
+                "description": "+10% to all [ElementalDamage|Elemental] [Resistances]",
+                "domain": "implicit",
+                "hash": "stat.implicit.stat_2901986750",
+                "mods": [
+                  {
+                    "level": 44,
+                    "magnitudes": [
+                      {
+                        "min": "7",
+                        "max": "10"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "explicitMods": [
+              {
+                "description": "Adds 23 to 35 [Cold] damage to [Attack|Attacks]",
+                "domain": "explicit",
+                "hash": "stat.explicit.stat_4067062424",
+                "mods": [
+                  {
+                    "name": "Entombing",
+                    "tier": "P1",
+                    "level": 75,
+                    "magnitudes": [
+                      {
+                        "min": "21",
+                        "max": "24"
+                      },
+                      {
+                        "min": "32",
+                        "max": "37"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "description": "+141 to [Evasion] Rating",
+                "domain": "explicit",
+                "hash": "stat.explicit.stat_2144192055",
+                "mods": [
+                  {
+                    "name": "Phased",
+                    "tier": "P4",
+                    "level": 46,
+                    "magnitudes": [
+                      {
+                        "min": "108",
+                        "max": "141"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "description": "+175 to maximum Mana",
+                "domain": "explicit",
+                "hash": "stat.explicit.stat_1050105434",
+                "mods": [
+                  {
+                    "name": "Zaffre",
+                    "tier": "P1",
+                    "level": 75,
+                    "magnitudes": [
+                      {
+                        "min": "165",
+                        "max": "179"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "description": "+24 to [Strength|Strength]",
+                "domain": "explicit",
+                "hash": "stat.explicit.stat_4080418644",
+                "mods": [
+                  {
+                    "name": "of the Gorilla",
+                    "tier": "S4",
+                    "level": 44,
+                    "magnitudes": [
+                      {
+                        "min": "21",
+                        "max": "24"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "description": "+39% to [Resistances|Cold Resistance]",
+                "domain": "explicit",
+                "hash": "stat.explicit.stat_4220027924",
+                "mods": [
+                  {
+                    "name": "of the Ice",
+                    "tier": "S2",
+                    "level": 71,
+                    "magnitudes": [
+                      {
+                        "min": "36",
+                        "max": "40"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "description": "16% increased Mana Regeneration Rate",
+                "domain": "explicit",
+                "hash": "stat.explicit.stat_789117908",
+                "mods": [
+                  {
+                    "name": "of Kindling",
+                    "tier": "S2",
+                    "level": 15,
+                    "magnitudes": [
+                      {
+                        "min": "13",
+                        "max": "17"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "description": "10% increased [LightRadius|Light Radius]",
+                "domain": "explicit",
+                "hash": "stat.explicit.stat_1263695895",
+                "mods": [
+                  {
+                    "name": "of Kindling",
+                    "tier": "S2",
+                    "level": 15,
+                    "magnitudes": [
+                      {
+                        "min": "10",
+                        "max": "10"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "frameType": 2,
+            "frameTypeId": "Rare",
+            "extended": {
+              "hashes": {
+                "explicit": [
+                  [
+                    "explicit.stat_4067062424",
+                    [
+                      1
+                    ]
+                  ],
+                  [
+                    "explicit.stat_2144192055",
+                    [
+                      5
+                    ]
+                  ],
+                  [
+                    "explicit.stat_1050105434",
+                    [
+                      4
+                    ]
+                  ],
+                  [
+                    "explicit.stat_4080418644",
+                    [
+                      2
+                    ]
+                  ],
+                  [
+                    "explicit.stat_4220027924",
+                    [
+                      0
+                    ]
+                  ],
+                  [
+                    "explicit.stat_789117908",
+                    [
+                      3
+                    ]
+                  ],
+                  [
+                    "explicit.stat_1263695895",
+                    [
+                      3
+                    ]
+                  ]
+                ],
+                "implicit": [
+                  [
+                    "implicit.stat_2901986750",
+                    [
+                      0
+                    ]
+                  ]
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "db442e589d14d4c4dab1b3a2f44a12d4069899a9fb1c03f5b03049461d9e15ca",
+          "listing": {
+            "method": "psapi",
+            "indexed": "2026-09-26T10:14:01Z",
+            "stash": {
+              "name": "14",
+              "x": 0,
+              "y": 11
+            },
+            "price": {
+              "type": "~b/o",
+              "amount": 2,
+              "currency": "chaos"
+            },
+            "fee": 20931,
+            "account": {
+              "name": "Seller305#0305",
+              "online": null
+            },
+            "hideout_token": "fixture-token"
+          },
+          "item": {
+            "realm": "poe2",
+            "verified": true,
+            "w": 1,
+            "h": 1,
+            "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvUmluZ3MvQmFzZXR5cGVzL1ByaXNtYXRpY1JpbmciLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/a9bd534c46/PrismaticRing.png",
+            "league": "Forbidden Rites",
+            "id": "db442e589d14d4c4dab1b3a2f44a12d4069899a9fb1c03f5b03049461d9e15ca",
+            "name": "Kraken Coil",
+            "typeLine": "Prismatic Ring",
+            "baseType": "Prismatic Ring",
+            "rarity": "Rare",
+            "ilvl": 83,
+            "identified": true,
+            "note": "~b/o 2 chaos",
+            "properties": [
+              {
+                "name": "Ring",
+                "values": [],
+                "displayMode": 0,
+                "type": 109
+              }
+            ],
+            "requirements": [
+              {
+                "name": "Level",
+                "values": [
+                  [
+                    "60",
+                    0
+                  ]
+                ],
+                "displayMode": 0,
+                "type": 62
+              }
+            ],
+            "implicitMods": [
+              {
+                "description": "+8% to all [ElementalDamage|Elemental] [Resistances]",
+                "domain": "implicit",
+                "hash": "stat.implicit.stat_2901986750",
+                "mods": [
+                  {
+                    "level": 44,
+                    "magnitudes": [
+                      {
+                        "min": "7",
+                        "max": "10"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "explicitMods": [
+              {
+                "description": "Adds 1 to 40 [Lightning] damage to [Attack|Attacks]",
+                "domain": "explicit",
+                "hash": "stat.explicit.stat_1754445556",
+                "mods": [
+                  {
+                    "name": "Arcing",
+                    "tier": "P4",
+                    "level": 54,
+                    "magnitudes": [
+                      {
+                        "min": "1",
+                        "max": "2"
+                      },
+                      {
+                        "min": "33",
+                        "max": "40"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "description": "30% increased [Cold] Damage",
+                "domain": "explicit",
+                "hash": "stat.explicit.stat_3291658075",
+                "mods": [
+                  {
+                    "name": "Crystalline",
+                    "tier": "P1",
+                    "level": 75,
+                    "magnitudes": [
+                      {
+                        "min": "27",
+                        "max": "30"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "description": "+194 to [Evasion] Rating",
+                "domain": "explicit",
+                "hash": "stat.explicit.stat_2144192055",
+                "mods": [
+                  {
+                    "name": "Elusory",
+                    "tier": "P2",
+                    "level": 65,
+                    "magnitudes": [
+                      {
+                        "min": "175",
+                        "max": "202"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "description": "+27 to [Strength|Strength]",
+                "domain": "explicit",
+                "hash": "stat.explicit.stat_4080418644",
+                "mods": [
+                  {
+                    "name": "of the Goliath",
+                    "tier": "S3",
+                    "level": 55,
+                    "magnitudes": [
+                      {
+                        "min": "25",
+                        "max": "27"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "description": "+37% to [Resistances|Cold Resistance]",
+                "domain": "explicit",
+                "hash": "stat.explicit.stat_4220027924",
+                "mods": [
+                  {
+                    "name": "of the Ice",
+                    "tier": "S2",
+                    "level": 71,
+                    "magnitudes": [
+                      {
+                        "min": "36",
+                        "max": "40"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "description": "19% increased Mana Regeneration Rate",
+                "domain": "explicit",
+                "hash": "stat.explicit.stat_789117908",
+                "mods": [
+                  {
+                    "name": "of the Hearth",
+                    "tier": "S1",
+                    "level": 30,
+                    "magnitudes": [
+                      {
+                        "min": "18",
+                        "max": "22"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "description": "15% increased [LightRadius|Light Radius]",
+                "domain": "explicit",
+                "hash": "stat.explicit.stat_1263695895",
+                "mods": [
+                  {
+                    "name": "of the Hearth",
+                    "tier": "S1",
+                    "level": 30,
+                    "magnitudes": [
+                      {
+                        "min": "15",
+                        "max": "15"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "frameType": 2,
+            "frameTypeId": "Rare",
+            "extended": {
+              "hashes": {
+                "explicit": [
+                  [
+                    "explicit.stat_1754445556",
+                    [
+                      4
+                    ]
+                  ],
+                  [
+                    "explicit.stat_3291658075",
+                    [
+                      0
+                    ]
+                  ],
+                  [
+                    "explicit.stat_2144192055",
+                    [
+                      3
+                    ]
+                  ],
+                  [
+                    "explicit.stat_4080418644",
+                    [
+                      5
+                    ]
+                  ],
+                  [
+                    "explicit.stat_4220027924",
+                    [
+                      2
+                    ]
+                  ],
+                  [
+                    "explicit.stat_789117908",
+                    [
+                      1
+                    ]
+                  ],
+                  [
+                    "explicit.stat_1263695895",
+                    [
+                      1
+                    ]
+                  ]
+                ],
+                "implicit": [
+                  [
+                    "implicit.stat_2901986750",
+                    [
+                      0
+                    ]
+                  ]
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "909b2fa20ec9df7a4016ec8eef2f074988bcfd4b9ea8105207fd9bf28af74a6c",
+          "listing": {
+            "method": "psapi",
+            "indexed": "2026-09-17T16:48:26Z",
+            "stash": {
+              "name": "6",
+              "x": 4,
+              "y": 5
+            },
+            "price": {
+              "type": "~b/o",
+              "amount": 2,
+              "currency": "chaos"
+            },
+            "fee": 16756,
+            "account": {
+              "name": "Seller306#0306",
+              "online": null
+            },
+            "hideout_token": "fixture-token"
+          },
+          "item": {
+            "realm": "poe2",
+            "verified": true,
+            "w": 1,
+            "h": 1,
+            "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvUmluZ3MvQmFzZXR5cGVzL1ByaXNtYXRpY1JpbmciLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/a9bd534c46/PrismaticRing.png",
+            "league": "Forbidden Rites",
+            "id": "909b2fa20ec9df7a4016ec8eef2f074988bcfd4b9ea8105207fd9bf28af74a6c",
+            "name": "Brimstone Nail",
+            "typeLine": "Prismatic Ring",
+            "baseType": "Prismatic Ring",
+            "rarity": "Rare",
+            "ilvl": 81,
+            "identified": true,
+            "note": "~b/o 2 chaos",
+            "properties": [
+              {
+                "name": "Ring",
+                "values": [],
+                "displayMode": 0,
+                "type": 109
+              }
+            ],
+            "requirements": [
+              {
+                "name": "Level",
+                "values": [
+                  [
+                    "56",
+                    0
+                  ]
+                ],
+                "displayMode": 0,
+                "type": 62
+              }
+            ],
+            "implicitMods": [
+              {
+                "description": "+9% to all [ElementalDamage|Elemental] [Resistances]",
+                "domain": "implicit",
+                "hash": "stat.implicit.stat_2901986750",
+                "mods": [
+                  {
+                    "level": 44,
+                    "magnitudes": [
+                      {
+                        "min": "7",
+                        "max": "10"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "explicitMods": [
+              {
+                "description": "Adds 1 to 30 [Lightning] damage to [Attack|Attacks]",
+                "domain": "explicit",
+                "hash": "stat.explicit.stat_1754445556",
+                "mods": [
+                  {
+                    "name": "Sparking",
+                    "tier": "P5",
+                    "level": 46,
+                    "magnitudes": [
+                      {
+                        "min": "1",
+                        "max": "1"
+                      },
+                      {
+                        "min": "28",
+                        "max": "32"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "description": "11% increased [Lightning] Damage",
+                "domain": "explicit",
+                "hash": "stat.explicit.stat_2231156303",
+                "mods": [
+                  {
+                    "name": "Hissing",
+                    "tier": "P5",
+                    "level": 16,
+                    "magnitudes": [
+                      {
+                        "min": "8",
+                        "max": "12"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "description": "+211 to [Evasion] Rating",
+                "domain": "explicit",
+                "hash": "stat.explicit.stat_2144192055",
+                "mods": [
+                  {
+                    "name": "Adroit",
+                    "tier": "P1",
+                    "level": 70,
+                    "magnitudes": [
+                      {
+                        "min": "203",
+                        "max": "233"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "description": "+30 to [Strength|Strength]",
+                "domain": "explicit",
+                "hash": "stat.explicit.stat_4080418644",
+                "mods": [
+                  {
+                    "name": "of the Leviathan",
+                    "tier": "S2",
+                    "level": 66,
+                    "magnitudes": [
+                      {
+                        "min": "28",
+                        "max": "30"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "description": "+32% to [Resistances|Cold Resistance]",
+                "domain": "explicit",
+                "hash": "stat.explicit.stat_4220027924",
+                "mods": [
+                  {
+                    "name": "of the Polar Bear",
+                    "tier": "S3",
+                    "level": 60,
+                    "magnitudes": [
+                      {
+                        "min": "31",
+                        "max": "35"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "description": "10% increased Mana Regeneration Rate",
+                "domain": "explicit",
+                "hash": "stat.explicit.stat_789117908",
+                "mods": [
+                  {
+                    "name": "of Warmth",
+                    "tier": "S3",
+                    "level": 8,
+                    "magnitudes": [
+                      {
+                        "min": "8",
+                        "max": "12"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "description": "5% increased [LightRadius|Light Radius]",
+                "domain": "explicit",
+                "hash": "stat.explicit.stat_1263695895",
+                "mods": [
+                  {
+                    "name": "of Warmth",
+                    "tier": "S3",
+                    "level": 8,
+                    "magnitudes": [
+                      {
+                        "min": "5",
+                        "max": "5"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "frameType": 2,
+            "frameTypeId": "Rare",
+            "extended": {
+              "hashes": {
+                "explicit": [
+                  [
+                    "explicit.stat_1754445556",
+                    [
+                      4
+                    ]
+                  ],
+                  [
+                    "explicit.stat_2231156303",
+                    [
+                      5
+                    ]
+                  ],
+                  [
+                    "explicit.stat_2144192055",
+                    [
+                      0
+                    ]
+                  ],
+                  [
+                    "explicit.stat_4080418644",
+                    [
+                      1
+                    ]
+                  ],
+                  [
+                    "explicit.stat_4220027924",
+                    [
+                      2
+                    ]
+                  ],
+                  [
+                    "explicit.stat_789117908",
+                    [
+                      3
+                    ]
+                  ],
+                  [
+                    "explicit.stat_1263695895",
+                    [
+                      3
+                    ]
+                  ]
+                ],
+                "implicit": [
+                  [
+                    "implicit.stat_2901986750",
+                    [
+                      0
+                    ]
+                  ]
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "09196a615899e90431315f52745d39527df8746dbf6d10582753ebbbf31e79d9",
+          "listing": {
+            "method": "psapi",
+            "indexed": "2026-09-13T09:57:13Z",
+            "stash": {
+              "name": "19",
+              "x": 10,
+              "y": 11
+            },
+            "price": {
+              "type": "~b/o",
+              "amount": 3,
+              "currency": "chaos"
+            },
+            "fee": 21046,
+            "account": {
+              "name": "Seller309#0309",
+              "online": null
+            },
+            "hideout_token": "fixture-token"
+          },
+          "item": {
+            "realm": "poe2",
+            "verified": true,
+            "w": 1,
+            "h": 1,
+            "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvUmluZ3MvQmFzZXR5cGVzL1ByaXNtYXRpY1JpbmciLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/a9bd534c46/PrismaticRing.png",
+            "league": "Forbidden Rites",
+            "id": "09196a615899e90431315f52745d39527df8746dbf6d10582753ebbbf31e79d9",
+            "name": "Horror Whorl",
+            "typeLine": "Prismatic Ring",
+            "baseType": "Prismatic Ring",
+            "rarity": "Rare",
+            "ilvl": 79,
+            "identified": true,
+            "note": "~b/o 3 chaos",
+            "properties": [
+              {
+                "name": "Ring",
+                "values": [],
+                "displayMode": 0,
+                "type": 109
+              }
+            ],
+            "requirements": [
+              {
+                "name": "Level",
+                "values": [
+                  [
+                    "60",
+                    0
+                  ]
+                ],
+                "displayMode": 0,
+                "type": 62
+              }
+            ],
+            "implicitMods": [
+              {
+                "description": "+9% to all [ElementalDamage|Elemental] [Resistances]",
+                "domain": "implicit",
+                "hash": "stat.implicit.stat_2901986750",
+                "mods": [
+                  {
+                    "level": 44,
+                    "magnitudes": [
+                      {
+                        "min": "7",
+                        "max": "10"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "explicitMods": [
+              {
+                "description": "Adds 15 to 20 [Physical|Physical] Damage to [Attack|Attacks]",
+                "domain": "explicit",
+                "hash": "stat.explicit.stat_3032590688",
+                "mods": [
+                  {
+                    "name": "Tempered",
+                    "tier": "P2",
+                    "level": 65,
+                    "magnitudes": [
+                      {
+                        "min": "10",
+                        "max": "15"
+                      },
+                      {
+                        "min": "18",
+                        "max": "26"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "description": "27% increased [Fire] Damage",
+                "domain": "explicit",
+                "hash": "stat.explicit.stat_3962278098",
+                "mods": [
+                  {
+                    "name": "Magmatic",
+                    "tier": "P1",
+                    "level": 75,
+                    "magnitudes": [
+                      {
+                        "min": "27",
+                        "max": "30"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "description": "+195 to [Evasion] Rating",
+                "domain": "explicit",
+                "hash": "stat.explicit.stat_2144192055",
+                "mods": [
+                  {
+                    "name": "Elusory",
+                    "tier": "P2",
+                    "level": 65,
+                    "magnitudes": [
+                      {
+                        "min": "175",
+                        "max": "202"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "description": "+28 to [Strength|Strength]",
+                "domain": "explicit",
+                "hash": "stat.explicit.stat_4080418644",
+                "mods": [
+                  {
+                    "name": "of the Leviathan",
+                    "tier": "S2",
+                    "level": 66,
+                    "magnitudes": [
+                      {
+                        "min": "28",
+                        "max": "30"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "description": "+34% to [Resistances|Cold Resistance]",
+                "domain": "explicit",
+                "hash": "stat.explicit.stat_4220027924",
+                "mods": [
+                  {
+                    "name": "of the Polar Bear",
+                    "tier": "S3",
+                    "level": 60,
+                    "magnitudes": [
+                      {
+                        "min": "31",
+                        "max": "35"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "description": "20% increased Mana Regeneration Rate",
+                "domain": "explicit",
+                "hash": "stat.explicit.stat_789117908",
+                "mods": [
+                  {
+                    "name": "of the Hearth",
+                    "tier": "S1",
+                    "level": 30,
+                    "magnitudes": [
+                      {
+                        "min": "18",
+                        "max": "22"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "description": "15% increased [LightRadius|Light Radius]",
+                "domain": "explicit",
+                "hash": "stat.explicit.stat_1263695895",
+                "mods": [
+                  {
+                    "name": "of the Hearth",
+                    "tier": "S1",
+                    "level": 30,
+                    "magnitudes": [
+                      {
+                        "min": "15",
+                        "max": "15"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "frameType": 2,
+            "frameTypeId": "Rare",
+            "extended": {
+              "hashes": {
+                "explicit": [
+                  [
+                    "explicit.stat_3032590688",
+                    [
+                      4
+                    ]
+                  ],
+                  [
+                    "explicit.stat_3962278098",
+                    [
+                      1
+                    ]
+                  ],
+                  [
+                    "explicit.stat_2144192055",
+                    [
+                      3
+                    ]
+                  ],
+                  [
+                    "explicit.stat_4080418644",
+                    [
+                      5
+                    ]
+                  ],
+                  [
+                    "explicit.stat_4220027924",
+                    [
+                      0
+                    ]
+                  ],
+                  [
+                    "explicit.stat_789117908",
+                    [
+                      2
+                    ]
+                  ],
+                  [
+                    "explicit.stat_1263695895",
+                    [
+                      2
+                    ]
+                  ]
+                ],
+                "implicit": [
+                  [
+                    "implicit.stat_2901986750",
+                    [
+                      0
+                    ]
+                  ]
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "cf055b113caae56061fb2b361dc188105e1c67702c863681d179f8c7e857266e",
+          "listing": {
+            "method": "psapi",
+            "indexed": "2026-09-06T18:50:39Z",
+            "stash": {
+              "name": "1",
+              "x": 0,
+              "y": 11
+            },
+            "price": {
+              "type": "~b/o",
+              "amount": 3,
+              "currency": "chaos"
+            },
+            "fee": 10120,
+            "account": {
+              "name": "Seller308#0308",
+              "online": null
+            },
+            "hideout_token": "fixture-token"
+          },
+          "item": {
+            "realm": "poe2",
+            "verified": true,
+            "w": 1,
+            "h": 1,
+            "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvUmluZ3MvQmFzZXR5cGVzL1ByaXNtYXRpY1JpbmciLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/a9bd534c46/PrismaticRing.png",
+            "league": "Forbidden Rites",
+            "id": "cf055b113caae56061fb2b361dc188105e1c67702c863681d179f8c7e857266e",
+            "name": "Dire Coil",
+            "typeLine": "Prismatic Ring",
+            "baseType": "Prismatic Ring",
+            "rarity": "Rare",
+            "ilvl": 65,
+            "identified": true,
+            "note": "~b/o 3 chaos",
+            "properties": [
+              {
+                "name": "Ring",
+                "values": [],
+                "displayMode": 0,
+                "type": 109
+              }
+            ],
+            "requirements": [
+              {
+                "name": "Level",
+                "values": [
+                  [
+                    "52",
+                    0
+                  ]
+                ],
+                "displayMode": 0,
+                "type": 62
+              }
+            ],
+            "implicitMods": [
+              {
+                "description": "+9% to all [ElementalDamage|Elemental] [Resistances]",
+                "domain": "implicit",
+                "hash": "stat.implicit.stat_2901986750",
+                "mods": [
+                  {
+                    "level": 44,
+                    "magnitudes": [
+                      {
+                        "min": "7",
+                        "max": "10"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "explicitMods": [
+              {
+                "description": "Adds 2 to 6 [Physical|Physical] Damage to [Attack|Attacks]",
+                "domain": "explicit",
+                "hash": "stat.explicit.stat_3032590688",
+                "mods": [
+                  {
+                    "name": "Burnished",
+                    "tier": "P8",
+                    "level": 8,
+                    "magnitudes": [
+                      {
+                        "min": "2",
+                        "max": "3"
+                      },
+                      {
+                        "min": "4",
+                        "max": "6"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "description": "+197 to [Evasion] Rating",
+                "domain": "explicit",
+                "hash": "stat.explicit.stat_2144192055",
+                "mods": [
+                  {
+                    "name": "Elusory",
+                    "tier": "P2",
+                    "level": 65,
+                    "magnitudes": [
+                      {
+                        "min": "175",
+                        "max": "202"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "description": "+24 to maximum Life",
+                "domain": "explicit",
+                "hash": "stat.explicit.stat_3299347043",
+                "mods": [
+                  {
+                    "name": "Healthy",
+                    "tier": "P7",
+                    "level": 6,
+                    "magnitudes": [
+                      {
+                        "min": "20",
+                        "max": "29"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "description": "+25 to [Strength|Strength]",
+                "domain": "explicit",
+                "hash": "stat.explicit.stat_4080418644",
+                "mods": [
+                  {
+                    "name": "of the Goliath",
+                    "tier": "S3",
+                    "level": 55,
+                    "magnitudes": [
+                      {
+                        "min": "25",
+                        "max": "27"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "description": "+20% to [Resistances|Cold Resistance]",
+                "domain": "explicit",
+                "hash": "stat.explicit.stat_4220027924",
+                "mods": [
+                  {
+                    "name": "of the Narwhal",
+                    "tier": "S6",
+                    "level": 26,
+                    "magnitudes": [
+                      {
+                        "min": "16",
+                        "max": "20"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "description": "21% increased Mana Regeneration Rate",
+                "domain": "explicit",
+                "hash": "stat.explicit.stat_789117908",
+                "mods": [
+                  {
+                    "name": "of the Hearth",
+                    "tier": "S1",
+                    "level": 30,
+                    "magnitudes": [
+                      {
+                        "min": "18",
+                        "max": "22"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "description": "15% increased [LightRadius|Light Radius]",
+                "domain": "explicit",
+                "hash": "stat.explicit.stat_1263695895",
+                "mods": [
+                  {
+                    "name": "of the Hearth",
+                    "tier": "S1",
+                    "level": 30,
+                    "magnitudes": [
+                      {
+                        "min": "15",
+                        "max": "15"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "frameType": 2,
+            "frameTypeId": "Rare",
+            "extended": {
+              "hashes": {
+                "explicit": [
+                  [
+                    "explicit.stat_3032590688",
+                    [
+                      3
+                    ]
+                  ],
+                  [
+                    "explicit.stat_2144192055",
+                    [
+                      1
+                    ]
+                  ],
+                  [
+                    "explicit.stat_3299347043",
+                    [
+                      4
+                    ]
+                  ],
+                  [
+                    "explicit.stat_4080418644",
+                    [
+                      0
+                    ]
+                  ],
+                  [
+                    "explicit.stat_4220027924",
+                    [
+                      2
+                    ]
+                  ],
+                  [
+                    "explicit.stat_789117908",
+                    [
+                      5
+                    ]
+                  ],
+                  [
+                    "explicit.stat_1263695895",
+                    [
+                      5
+                    ]
+                  ]
+                ],
+                "implicit": [
+                  [
+                    "implicit.stat_2901986750",
+                    [
+                      0
+                    ]
+                  ]
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "cf4bf626d15d286dabfd0288539c48e0be875d9ef080b3ded04bf55bb02b46c7",
+          "listing": {
+            "method": "psapi",
+            "indexed": "2026-09-21T12:40:29Z",
+            "stash": {
+              "name": "8",
+              "x": 10,
+              "y": 0
+            },
+            "price": {
+              "type": "~b/o",
+              "amount": 7,
+              "currency": "chaos"
+            },
+            "fee": 18811,
+            "account": {
+              "name": "Seller310#0310",
+              "online": null
+            },
+            "hideout_token": "fixture-token"
+          },
+          "item": {
+            "realm": "poe2",
+            "verified": true,
+            "w": 1,
+            "h": 1,
+            "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvUmluZ3MvQmFzZXR5cGVzL1ByaXNtYXRpY1JpbmciLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/a9bd534c46/PrismaticRing.png",
+            "league": "Forbidden Rites",
+            "id": "cf4bf626d15d286dabfd0288539c48e0be875d9ef080b3ded04bf55bb02b46c7",
+            "name": "Brimstone Spiral",
+            "typeLine": "Prismatic Ring",
+            "baseType": "Prismatic Ring",
+            "rarity": "Rare",
+            "ilvl": 82,
+            "identified": true,
+            "note": "~b/o 7 chaos",
+            "properties": [
+              {
+                "name": "Ring",
+                "values": [],
+                "displayMode": 0,
+                "type": 109
+              }
+            ],
+            "requirements": [
+              {
+                "name": "Level",
+                "values": [
+                  [
+                    "59",
+                    0
+                  ]
+                ],
+                "displayMode": 0,
+                "type": 62
+              }
+            ],
+            "implicitMods": [
+              {
+                "description": "+10% to all [ElementalDamage|Elemental] [Resistances]",
+                "domain": "implicit",
+                "hash": "stat.implicit.stat_2901986750",
+                "mods": [
+                  {
+                    "level": 44,
+                    "magnitudes": [
+                      {
+                        "min": "7",
+                        "max": "10"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "explicitMods": [
+              {
+                "description": "+145 to [Evasion] Rating",
+                "domain": "explicit",
+                "hash": "stat.explicit.stat_2144192055",
+                "mods": [
+                  {
+                    "name": "Vaporous",
+                    "tier": "P3",
+                    "level": 54,
+                    "magnitudes": [
+                      {
+                        "min": "142",
+                        "max": "174"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "description": "+64 to maximum Mana",
+                "domain": "explicit",
+                "hash": "stat.explicit.stat_1050105434",
+                "mods": [
+                  {
+                    "name": "Cerulean",
+                    "tier": "P8",
+                    "level": 33,
+                    "magnitudes": [
+                      {
+                        "min": "55",
+                        "max": "64"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "description": "+33 to [Strength|Strength]",
+                "domain": "explicit",
+                "hash": "stat.explicit.stat_4080418644",
+                "mods": [
+                  {
+                    "name": "of the Titan",
+                    "tier": "S1",
+                    "level": 74,
+                    "magnitudes": [
+                      {
+                        "min": "31",
+                        "max": "33"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "description": "+17% to [Resistances|Cold Resistance]",
+                "domain": "explicit",
+                "hash": "stat.explicit.stat_4220027924",
+                "mods": [
+                  {
+                    "name": "of the Narwhal",
+                    "tier": "S6",
+                    "level": 26,
+                    "magnitudes": [
+                      {
+                        "min": "16",
+                        "max": "20"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "description": "11% increased Mana Regeneration Rate",
+                "domain": "explicit",
+                "hash": "stat.explicit.stat_789117908",
+                "mods": [
+                  {
+                    "name": "of Warmth",
+                    "tier": "S3",
+                    "level": 8,
+                    "magnitudes": [
+                      {
+                        "min": "8",
+                        "max": "12"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "description": "5% increased [LightRadius|Light Radius]",
+                "domain": "explicit",
+                "hash": "stat.explicit.stat_1263695895",
+                "mods": [
+                  {
+                    "name": "of Warmth",
+                    "tier": "S3",
+                    "level": 8,
+                    "magnitudes": [
+                      {
+                        "min": "5",
+                        "max": "5"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "description": "6% increased maximum Mana",
+                "flags": {
+                  "crafted": true
+                },
+                "domain": "crafted",
+                "hash": "stat.crafted.stat_2748665614",
+                "mods": [
+                  {
+                    "name": "Essences",
+                    "tier": "P0",
+                    "level": 72,
+                    "magnitudes": [
+                      {
+                        "min": "4",
+                        "max": "6"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "frameType": 2,
+            "frameTypeId": "Rare",
+            "extended": {
+              "hashes": {
+                "explicit": [
+                  [
+                    "explicit.stat_2144192055",
+                    [
+                      1
+                    ]
+                  ],
+                  [
+                    "explicit.stat_1050105434",
+                    [
+                      4
+                    ]
+                  ],
+                  [
+                    "explicit.stat_4080418644",
+                    [
+                      0
+                    ]
+                  ],
+                  [
+                    "explicit.stat_4220027924",
+                    [
+                      3
+                    ]
+                  ],
+                  [
+                    "explicit.stat_789117908",
+                    [
+                      2
+                    ]
+                  ],
+                  [
+                    "explicit.stat_1263695895",
+                    [
+                      2
+                    ]
+                  ]
+                ],
+                "implicit": [
+                  [
+                    "implicit.stat_2901986750",
+                    [
+                      0
+                    ]
+                  ]
+                ],
+                "crafted": [
+                  [
+                    "crafted.stat_2748665614",
+                    [
+                      0
+                    ]
+                  ]
+                ]
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "row": {
+    "step": "r0-true",
+    "what": "rung 0 + identified \"true\"",
+    "status": 200,
+    "error": null,
+    "total": 12,
+    "fetched": 10,
+    "identifiedTrue": 10,
+    "identifiedFalse": 0,
+    "identifiedAbsent": 0,
+    "archived": "200"
+  }
+}

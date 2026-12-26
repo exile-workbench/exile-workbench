@@ -1,0 +1,20 @@
+Item Class: Rings
+Rarity: Rare
+Corpse Twirl
+Sapphire Ring
+--------
+Requires: Level 35
+--------
+Item Level: 67
+--------
+{ Implicit Modifier }
++30(20-30)% to Cold Resistance
+--------
+{ Prefix Modifier "Collector's" (Tier: 2) }
+12(12-15)% increased Rarity of Items found
+{ Suffix Modifier "of the Gorilla" (Tier: 4) }
++21(21-24) to Strength
+{ Suffix Modifier "of the Thunderhead" (Tier: 5) }
++22(21-25)% to Lightning Resistance
+{ Suffix Modifier "of Elation" (Tier: 4) }
+31(30-39)% increased Mana Regeneration Rate

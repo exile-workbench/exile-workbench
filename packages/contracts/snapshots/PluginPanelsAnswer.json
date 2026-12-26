@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "ok": {
+      "type": "boolean",
+      "const": true
+    },
+    "panels": {
+      "maxItems": 16,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]{0,31}$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40
+          },
+          "panel": {
+            "type": "object",
+            "properties": {
+              "file": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              "hash": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{12}$"
+              }
+            },
+            "required": ["file", "hash"],
+            "additionalProperties": false
+          },
+          "assets": {
+            "maxItems": 32,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "file": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                },
+                "hash": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{12}$"
+                }
+              },
+              "required": ["file", "hash"],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": ["name", "title", "panel", "assets"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["ok", "panels"],
+  "additionalProperties": false
+}

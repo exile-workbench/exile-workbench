@@ -1,0 +1,21 @@
+{
+  "name": "@exile-workbench/plugin-api",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@exile-workbench/contracts": "workspace:*",
+    "@exile-workbench/store": "workspace:*",
+    "@exile-workbench/trade": "workspace:*",
+    "@exile-workbench/workers": "workspace:*",
+    "fastify": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:"
+  }
+}

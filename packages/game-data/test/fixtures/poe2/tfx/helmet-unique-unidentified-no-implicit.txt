@@ -1,0 +1,11 @@
+Item Class: Helmets
+Rarity: Unique
+Armoured Cap
+--------
+Evasion Rating: 296
+--------
+Requires: Level 65, 91 Dex
+--------
+Item Level: 79
+--------
+Unidentified

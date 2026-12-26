@@ -1,0 +1,18 @@
+Item Class: Jewels
+Rarity: Unique
+Against the Darkness
+Time-Lost Diamond
+--------
+Limited to: 1
+Radius: Small
+--------
+Item Level: 82
+--------
+{ Unique Modifier }
+Notable Passive Skills in Radius also grant Gain 4(3-5)% of Damage as Extra Cold Damage
+{ Unique Modifier }
+Notable Passive Skills in Radius also grant Gain 4(3-5)% of Damage as Extra Chaos Damage
+--------
+The light of the Order endures.
+--------
+Place into an allocated Jewel Socket on the Passive Skill Tree. Right click to remove from the Socket.

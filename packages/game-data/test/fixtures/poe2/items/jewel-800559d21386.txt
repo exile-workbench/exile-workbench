@@ -1,0 +1,13 @@
+Item Class: Jewels
+Rarity: Rare
+Luminous Dream
+Emerald
+--------
+Item Level: 76
+--------
+{ Suffix Modifier "of Nocking" (Tier: 1) }
+4(2-4)% increased Attack Speed with Bows
+{ Prefix Modifier "Kindred" (Tier: 1) }
+Companions have 10(10-20)% increased maximum Life
+{ Suffix Modifier "of Reloading" (Tier: 1) }
+13(10-15)% increased Crossbow Reload Speed

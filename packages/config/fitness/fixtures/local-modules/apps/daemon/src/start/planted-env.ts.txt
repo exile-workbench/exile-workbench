@@ -1,0 +1,3 @@
+// Planted for the local-module fitness test (S27 AC12).
+export const listed = process.env.EW_LOCAL_MODULES;
+export const other = env['EW_LOCAL_MODULE'];

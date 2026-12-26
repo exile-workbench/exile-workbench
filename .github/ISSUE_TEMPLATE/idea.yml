@@ -1,0 +1,14 @@
+name: Idea
+description: Something the program could do
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What do you do today, and what is slow or missing?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would help?

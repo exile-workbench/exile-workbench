@@ -1,0 +1,26 @@
+{
+  "name": "@exile-workbench/store",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "exports": {
+    ".": "./src/index.ts",
+    "./testing": "./testing/create-test-store.ts",
+    "./codegen": "./src/codegen-schema.ts",
+    "./duckdb": "./src/duckdb/index.ts"
+  },
+  "dependencies": {
+    "@duckdb/node-api": "2.0.0-r.1",
+    "@exile-workbench/contracts": "workspace:*",
+    "better-sqlite3": "13.1.1",
+    "kysely": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@exile-workbench/config": "workspace:*",
+    "@types/better-sqlite3": "9.6.0",
+    "@types/node": "catalog:",
+    "vitest": "catalog:"
+  }
+}

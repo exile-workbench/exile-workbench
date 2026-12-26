@@ -1,0 +1,28 @@
+Item Class: Boots
+Rarity: Unique
+Nightwalker
+Frayed Shoes
+--------
+Evasion Rating: 35 (augmented)
+Energy Shield: 31 (augmented)
+--------
+Requires: Level 5
+--------
+Item Level: 13
+--------
+Grants Skill: Level 4 Shadowstep
+--------
+{ Unique Modifier — Speed }
+10% increased Movement Speed
+{ Unique Modifier — Evasion, Energy Shield }
++20(20-30) to Evasion Rating
++21(15-25) to maximum Energy Shield
+{ Unique Modifier — Damage }
+23(20-30)% increased Damage with Ambushing Skills
+{ Unique Modifier — Speed }
+10% increased Movement Speed while in Stealth
+--------
+Balon, son of Ratha, sought the Silent Brotherhood
+and bargained for the secrets of parleying with Prospero. 
+He took these lessons home, offering as recompense 
+the souls of House Azadi's finest assassins.

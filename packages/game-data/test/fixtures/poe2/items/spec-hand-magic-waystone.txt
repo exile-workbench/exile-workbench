@@ -1,0 +1,16 @@
+Item Class: Waystones
+Rarity: Magic
+Painful Waystone (Tier 10) of Splitting
+--------
+Revives Available: 4 (augmented)
+Pack Size: +10% (augmented)
+Waystone Drop Chance: +30% (augmented)
+--------
+Item Level: 76
+--------
+{ Prefix Modifier "Painful" (Tier: 1) }
+27(26-30)% increased Monster Damage
+{ Suffix Modifier "of Splitting" (Tier: 2) }
+Monsters fire 2 additional Projectiles
+--------
+Can be used in a Map Device, allowing you to enter a Map. Waystones can only be used once.

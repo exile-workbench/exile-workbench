@@ -1,0 +1,25 @@
+{
+  "demo": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "flag": { "default": true, "type": "boolean" },
+      "mode": { "type": "string", "enum": ["api", "app"] },
+      "unit": {
+        "type": "string",
+        "enum": ["chaos", "divine", "exalted", "regal", "alch", "annul"]
+      },
+      "listed": { "type": ["string", "null"] },
+      "currency": { "anyOf": [{ "type": "string", "maxLength": 64 }, { "type": "null" }] },
+      "count": { "default": 10, "type": "integer", "minimum": 0, "maximum": 90 },
+      "accounts": { "type": "array", "items": { "type": "string" } },
+      "background": {
+        "type": "object",
+        "properties": { "enabled": { "default": false, "type": "boolean" } },
+        "additionalProperties": false
+      },
+      "raw": {}
+    },
+    "additionalProperties": false
+  }
+}

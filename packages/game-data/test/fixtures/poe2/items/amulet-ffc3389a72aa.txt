@@ -1,0 +1,24 @@
+Item Class: Amulets
+Rarity: Rare
+Spirit Clasp
+Lapis Amulet
+--------
+Requires: Level 54
+--------
+Item Level: 80
+--------
+{ Implicit Modifier }
++11(10-15) to Intelligence
+--------
+{ Prefix Modifier "Deliberate" (Tier: 5) }
++99(85-123) to Accuracy Rating
+{ Prefix Modifier "Glittering" (Tier: 8) }
++22(21-24) to maximum Energy Shield
+{ Prefix Modifier "Magpie's" (Tier: 3) }
+8(8-11)% increased Rarity of Items found
+{ Suffix Modifier "of the Prodigy" (Tier: 6) }
++13(13-16) to Intelligence
+{ Suffix Modifier "of the Drake" (Tier: 6) }
++20(16-20)% to Fire Resistance
+{ Suffix Modifier "of Suturing" (Tier: 2) }
+20(19-21)% of Damage taken Recouped as Life

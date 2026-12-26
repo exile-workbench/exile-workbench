@@ -1,0 +1,10 @@
+Item Class: Jewels
+Rarity: Magic
+Accurate Emerald of Recovery
+--------
+Item Level: 22
+--------
+{ Prefix Modifier "Accurate" (Tier: 1) }
+10(5-10)% increased Accuracy Rating
+{ Suffix Modifier "of Recovery" (Tier: 1) }
+9(5-15)% increased Life Recovery from Flasks

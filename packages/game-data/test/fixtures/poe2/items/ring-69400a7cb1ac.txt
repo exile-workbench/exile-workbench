@@ -1,0 +1,23 @@
+Item Class: Rings
+Rarity: Rare
+Plague Circle
+Emerald Ring
+--------
+Requires: Level 36
+--------
+Item Level: 71
+--------
+{ Implicit Modifier }
++126(120-160) to Accuracy Rating
+--------
+{ Prefix Modifier "Darkened" (Tier: 3) }
+21(18-22)% increased Chaos Damage
+{ Prefix Modifier "Blurred" (Tier: 5) }
++103(80-107) to Evasion Rating
+{ Prefix Modifier "Hale" (Tier: 8) }
++18(10-19) to maximum Life
+{ Suffix Modifier "of the Whelpling" (Tier: 8) }
++7(6-10)% to Fire Resistance
+{ Suffix Modifier "of Kindling" (Tier: 2) }
+13(13-17)% increased Mana Regeneration Rate
+10% increased Light Radius

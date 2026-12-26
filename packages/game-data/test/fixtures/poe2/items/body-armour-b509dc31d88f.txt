@@ -1,0 +1,25 @@
+Item Class: Body Armours
+Rarity: Rare
+Hypnotic Guardian
+Falconer's Jacket
+--------
+Evasion Rating: 248
+Energy Shield: 76
+--------
+Requires: Level 75, 67 Dex, 67 Int
+--------
+Item Level: 76
+--------
+{ Implicit Modifier }
+5% increased Movement Speed
+--------
+{ Prefix Modifier "Robust" (Tier: 8) }
++73(70-84) to maximum Life
+{ Suffix Modifier "of the Furnace" (Tier: 4) }
++27(26-30)% to Fire Resistance
+{ Suffix Modifier "of the Squall" (Tier: 7) }
++12(11-15)% to Lightning Resistance
+{ Suffix Modifier "of Steel Skin" (Tier: 6) }
++82(73-97) to Stun Threshold
+{ Prefix Modifier "Edged" (Tier: 2) }
+74(64-97) to 130(98-145) Physical Thorns damage

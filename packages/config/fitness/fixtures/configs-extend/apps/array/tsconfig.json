@@ -1,0 +1,1 @@
+{ "extends": ["../../other/base.json", "../../packages/config/tsconfig/base.json"] }

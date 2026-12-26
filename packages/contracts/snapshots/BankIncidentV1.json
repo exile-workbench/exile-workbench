@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "tsMs": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+    },
+    "kind": {
+      "type": "string",
+      "enum": ["429", "restricted"]
+    },
+    "family": {
+      "anyOf": [
+        {
+          "type": "string",
+          "enum": [
+            "search",
+            "fetch",
+            "exchange",
+            "history",
+            "trade-data",
+            "ninja",
+            "cdn",
+            "stash-items",
+            "character",
+            "ninja-builds",
+            "character-poe2"
+          ]
+        },
+        {
+          "type": "string",
+          "pattern": "^plugin\\.[\\s\\S]{0,}\\.[\\s\\S]{0,}$"
+        }
+      ]
+    },
+    "origin": {
+      "type": "string"
+    },
+    "gateSec": {
+      "type": "number"
+    },
+    "strikes": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+    },
+    "traceId": {
+      "type": "string"
+    }
+  },
+  "required": ["tsMs", "kind", "family", "origin", "gateSec", "strikes", "traceId"],
+  "additionalProperties": false
+}

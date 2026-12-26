@@ -1,0 +1,19 @@
+Item Class: Helmets
+Rarity: Rare
+Bramble Horn
+Masked Greathelm
+--------
+Armour: 341
+--------
+Requires: Level 70, 99 Str
+--------
+Item Level: 77
+--------
+{ Suffix Modifier "of Shining" (Tier: 3) }
++27(10-20) to Accuracy Rating
+{ Suffix Modifier "of the Goliath" (Tier: 3) }
++27(25-27) to Strength
+{ Suffix Modifier "of the Newt" (Tier: 8) }
+1.7(1-2) Life Regeneration per second
+{ Suffix Modifier "of Shining" (Tier: 3) }
+5% increased Light Radius

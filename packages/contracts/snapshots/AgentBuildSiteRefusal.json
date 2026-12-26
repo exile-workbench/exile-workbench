@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "ok": {
+      "type": "boolean",
+      "const": false
+    },
+    "code": {
+      "type": "string",
+      "enum": [
+        "link-unknown",
+        "needs-browser",
+        "not-found",
+        "site-wait",
+        "site-down",
+        "not-a-build",
+        "off"
+      ]
+    },
+    "message": {
+      "type": "string",
+      "minLength": 1
+    },
+    "retryAfterS": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    }
+  },
+  "required": ["ok", "code", "message"],
+  "additionalProperties": false
+}

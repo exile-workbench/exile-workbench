@@ -1,0 +1,51 @@
+{
+  "advisories": {
+    "1124278": {
+      "findings": [
+        {
+          "version": "9.5.1",
+          "paths": ["apps__overlay>electron-updater>builder-util-runtime"],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1124278,
+      "title": "electron-updater: Cross-origin redirect leaks `PRIVATE-TOKEN` and mixed-case `Authorization` credentials in `builder-util-runtime`",
+      "module_name": "builder-util-runtime",
+      "vulnerable_versions": "<9.7.0",
+      "patched_versions": ">=9.7.0",
+      "severity": "high",
+      "cwe": "CWE-200",
+      "github_advisory_id": "GHSA-p2f4-r6v6-j797",
+      "url": "https://github.com/advisories/GHSA-p2f4-r6v6-j797"
+    },
+    "1244623": {
+      "findings": [
+        {
+          "version": "10.2.6",
+          "paths": ["apps__daemon__hub>@vue/test-utils>js-beautify>editorconfig>minimatch"],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1244623,
+      "title": "minimatch has potential denial of service via globparts amplification",
+      "module_name": "minimatch",
+      "vulnerable_versions": ">=7.0.0 <11.0.1",
+      "patched_versions": ">=11.0.1",
+      "severity": "moderate",
+      "cwe": "CWE-405",
+      "github_advisory_id": "GHSA-g3hv-75wg-m249",
+      "url": "https://github.com/advisories/GHSA-g3hv-75wg-m249"
+    }
+  },
+  "metadata": {
+    "vulnerabilities": { "info": 0, "low": 0, "moderate": 1, "high": 1, "critical": 0 },
+    "dependencies": 393,
+    "devDependencies": 366,
+    "optionalDependencies": 207,
+    "totalDependencies": 856
+  }
+}

@@ -1,0 +1,20 @@
+Item Class: Rings
+Rarity: Rare
+Victory Twirl
+Sapphire Ring
+--------
+Requires: Level 56
+--------
+Item Level: 71
+--------
+{ Implicit Modifier }
++21(20-30)% to Cold Resistance
+--------
+{ Prefix Modifier "Gleaming" (Tier: 5) }
+Adds 5(5-7) to 10(9-13) Physical Damage to Attacks
+{ Prefix Modifier "Deliberate" (Tier: 5) }
++94(85-123) to Accuracy Rating
+{ Prefix Modifier "Phased" (Tier: 4) }
++112(108-141) to Evasion Rating
+{ Suffix Modifier "of Magma" (Tier: 2) }
++36(36-40)% to Fire Resistance

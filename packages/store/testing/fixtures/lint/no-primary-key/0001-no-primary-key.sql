@@ -1,0 +1,1 @@
+CREATE TABLE keyless (id INTEGER NOT NULL, body TEXT) STRICT;

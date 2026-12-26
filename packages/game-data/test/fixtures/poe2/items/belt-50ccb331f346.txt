@@ -1,0 +1,24 @@
+Item Class: Belts
+Rarity: Rare
+Foe Locket
+Long Belt
+--------
+Requires: Level 38
+--------
+Item Level: 69
+--------
+{ Implicit Modifier }
+17(15-20)% increased Charm Effect Duration
+{ Implicit Modifier }
+Has 2(1-3) Charm Slots
+--------
+{ Prefix Modifier "Stalwart" (Tier: 7) }
++43(40-59) to maximum Life
+{ Prefix Modifier "Refreshing" (Tier: 3) }
+23(23-28)% increased Flask Life Recovery rate
+{ Suffix Modifier "of the Furnace" (Tier: 4) }
++29(26-30)% to Fire Resistance
+{ Suffix Modifier "of the Penguin" (Tier: 7) }
++13(11-15)% to Cold Resistance
+{ Suffix Modifier "of Reinforced Skin" (Tier: 9) }
++23(12-29) to Stun Threshold

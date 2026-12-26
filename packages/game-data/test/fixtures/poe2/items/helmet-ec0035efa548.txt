@@ -1,0 +1,20 @@
+Item Class: Helmets
+Rarity: Rare
+Ghoul Glance
+Closed Helm
+--------
+Armour: 128
+Evasion Rating: 115
+--------
+Requires: Level 52, 28 Str, 28 Dex
+--------
+Item Level: 71
+--------
+{ Prefix Modifier "Beryl" (Tier: 10) }
++10(10-14) to maximum Mana
+{ Suffix Modifier "of Archaeology" (Tier: 1) }
+18(15-18)% increased Rarity of Items found
+{ Suffix Modifier "of the Apt" (Tier: 4) }
+20% reduced Attribute Requirements
+{ Suffix Modifier "of Furring" (Tier: 1) }
++42(38-43)% of Armour also applies to Elemental Damage

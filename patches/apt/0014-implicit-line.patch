@@ -1,0 +1,20 @@
+apt/0014-implicit-line: an advanced copy's implicit line keeps the game's " (implicit)" mark under its
+{ Implicit Modifier } header, and APT matched no stat for it, so rung 0 dropped every PoE1 implicit (S23 R11, S6 R18:
+the rows rung 0 selects; 11-rare's total elemental resistance read 76 instead of 100). The mark is cut before the stat
+is matched, as parseModType already does for a copy with no header. APT at 038ff623 (its master on 09.12.2026) has no
+such fix. Numbered 0014: apt/0013 belongs to the league branch, which lands before this one.
+
+diff --git a/renderer/src/parser/Parser.ts b/renderer/src/parser/Parser.ts
+--- a/renderer/src/parser/Parser.ts
++++ b/renderer/src/parser/Parser.ts
+@@ -849,7 +849,9 @@ function parseModifiers (section: string[], item: ParsedItem) {
+         modInfo.type = ModifierType.Veiled
+         item.isVeiled = true
+       }
+-      parseStatsFromMod(statLines, item, { info: modInfo, stats: [] })
++      // EW apt/0014: the game keeps " (implicit)" on an implicit's stat line under its header; cut it before matching.
++      const lines = statLines.map(line => line.endsWith(IMPLICIT_LINE) ? line.slice(0, -IMPLICIT_LINE.length) : line)
++      parseStatsFromMod(lines, item, { info: modInfo, stats: [] })
+     }
+   } else {
+     const { modType, lines } = parseModType(section)

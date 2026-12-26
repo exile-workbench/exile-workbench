@@ -1,0 +1,23 @@
+Item Class: Helmets
+Rarity: Rare
+Rift Guardian
+Masked Greathelm
+--------
+Armour: 632 (augmented)
+--------
+Requires: Level 70, 69 Str
+--------
+Item Level: 76
+--------
+{ Prefix Modifier "Plated" (Tier: 4) }
++101(99-127) to Armour
+{ Prefix Modifier "Lobstered" (Tier: 5) }
+43(43-55)% increased Armour
+{ Prefix Modifier "Aqua" (Tier: 5) }
++78(65-79) to maximum Mana
+{ Suffix Modifier "of the Skilled" (Tier: 2) }
+30% reduced Attribute Requirements
+{ Suffix Modifier "of the Lion" (Tier: 5) }
++20(17-20) to Strength
+{ Suffix Modifier "of the Lightning" (Tier: 2) }
++40(36-40)% to Lightning Resistance

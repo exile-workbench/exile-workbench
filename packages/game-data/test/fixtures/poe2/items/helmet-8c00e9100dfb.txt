@@ -1,0 +1,23 @@
+Item Class: Helmets
+Rarity: Rare
+Rift Crown
+Jade Tiara
+--------
+Energy Shield: 140 (augmented)
+--------
+Requires: Level 50, 53 Int
+--------
+Item Level: 69
+--------
+{ Prefix Modifier "Dazzling" (Tier: 1) }
++67(61-73) to maximum Energy Shield
+{ Prefix Modifier "Rotund" (Tier: 4) }
++95(85-99) to maximum Life
+{ Prefix Modifier "Aqua" (Tier: 5) }
++72(65-79) to maximum Mana
+{ Suffix Modifier "of the Talented" (Tier: 3) }
+25% reduced Attribute Requirements
+{ Suffix Modifier "of Havoc" (Tier: 4) }
+17(15-19)% increased Critical Hit Chance
+{ Suffix Modifier "of the Prodigy" (Tier: 7) }
++13(13-16) to Intelligence

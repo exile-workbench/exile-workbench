@@ -1,0 +1,18 @@
+Item Class: Rings
+Rarity: Rare
+Spirit Nail
+Gold Ring
+--------
+Requires: Level 40
+--------
+Item Level: 44
+--------
+{ Implicit Modifier }
+15(6-15)% increased Rarity of Items found
+--------
+{ Prefix Modifier "Acrobat's" (Tier: 7) }
++44(39-51) to Evasion Rating
+{ Prefix Modifier "Cobalt" (Tier: 11) }
++20(15-24) to maximum Mana
+{ Suffix Modifier "of the Flatworm" (Tier: 5) }
+3.6(3.1-4) Life Regeneration per second

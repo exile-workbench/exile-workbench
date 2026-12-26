@@ -1,0 +1,1384 @@
+{
+  "source": "S23 R24, AC19: the cases of full-ladder.json whose PoE1 replay differs from the old run, by aspect; written from the replay of packages/game-data/src/poe1/full-ladder.corpus.test.ts. Roll bounds are not compared (R11 searchStatRange 10 against the old 0, D-S23X-37).",
+  "deviations": [
+    {
+      "case": "archived/Allflame/01177f1061a289f732e178c541a230d611db0172",
+      "aspect": "input",
+      "detail": "no item text",
+      "reason": "an archived case keeps its PoE1 market by body bytes only: no item text to build an input from (S4 fixture table, M3)",
+      "decision": "D-S23X-38"
+    },
+    {
+      "case": "archived/Allflame/011a08d11d3f0f7fe764b22c0b467c7e98206c91",
+      "aspect": "input",
+      "detail": "no item text",
+      "reason": "an archived case keeps its PoE1 market by body bytes only: no item text to build an input from (S4 fixture table, M3)",
+      "decision": "D-S23X-38"
+    },
+    {
+      "case": "archived/Allflame/01c50b4f5793e39aa9c4d144fa049e2431c9b7bc",
+      "aspect": "input",
+      "detail": "no item text",
+      "reason": "an archived case keeps its PoE1 market by body bytes only: no item text to build an input from (S4 fixture table, M3)",
+      "decision": "D-S23X-38"
+    },
+    {
+      "case": "archived/Allflame/024781604d468dd5b602603943d8cf53c4f57b7a",
+      "aspect": "input",
+      "detail": "no item text",
+      "reason": "an archived case keeps its PoE1 market by body bytes only: no item text to build an input from (S4 fixture table, M3)",
+      "decision": "D-S23X-38"
+    },
+    {
+      "case": "archived/Allflame/0570522d01deba9f4d0c5279d64a45fbe4cc509a",
+      "aspect": "input",
+      "detail": "no item text",
+      "reason": "an archived case keeps its PoE1 market by body bytes only: no item text to build an input from (S4 fixture table, M3)",
+      "decision": "D-S23X-38"
+    },
+    {
+      "case": "archived/Allflame/079314b81f6928d4ff2ea822b8527f9e85d03420",
+      "aspect": "input",
+      "detail": "no item text",
+      "reason": "an archived case keeps its PoE1 market by body bytes only: no item text to build an input from (S4 fixture table, M3)",
+      "decision": "D-S23X-38"
+    },
+    {
+      "case": "archived/Allflame/0a33e31faaa49caeea21405ede5baba2de6487d0",
+      "aspect": "input",
+      "detail": "no item text",
+      "reason": "an archived case keeps its PoE1 market by body bytes only: no item text to build an input from (S4 fixture table, M3)",
+      "decision": "D-S23X-38"
+    },
+    {
+      "case": "archived/Allflame/0a41e9f0a720a75e40bc5fca997df250d3262370",
+      "aspect": "input",
+      "detail": "no item text",
+      "reason": "an archived case keeps its PoE1 market by body bytes only: no item text to build an input from (S4 fixture table, M3)",
+      "decision": "D-S23X-38"
+    },
+    {
+      "case": "archived/Allflame/0f0b596334949ad7ff3cfaaa85991c732ab13e68",
+      "aspect": "input",
+      "detail": "no item text",
+      "reason": "an archived case keeps its PoE1 market by body bytes only: no item text to build an input from (S4 fixture table, M3)",
+      "decision": "D-S23X-38"
+    },
+    {
+      "case": "archived/Allflame/10b52a70a4919ea949069e2ed19692c3ff61cd5a",
+      "aspect": "input",
+      "detail": "no item text",
+      "reason": "an archived case keeps its PoE1 market by body bytes only: no item text to build an input from (S4 fixture table, M3)",
+      "decision": "D-S23X-38"
+    },
+    {
+      "case": "archived/Allflame/12fe4191676fd4a910cf072ab0d0d209ba4e8550",
+      "aspect": "input",
+      "detail": "no item text",
+      "reason": "an archived case keeps its PoE1 market by body bytes only: no item text to build an input from (S4 fixture table, M3)",
+      "decision": "D-S23X-38"
+    },
+    {
+      "case": "archived/Allflame/1a5dcfaa1042f608b70c74e7530b8240c1c8f37b",
+      "aspect": "input",
+      "detail": "no item text",
+      "reason": "an archived case keeps its PoE1 market by body bytes only: no item text to build an input from (S4 fixture table, M3)",
+      "decision": "D-S23X-38"
+    },
+    {
+      "case": "archived/Allflame/1bc75732d636e0e05254ef3168b5d5a1f1f3da8a",
+      "aspect": "input",
+      "detail": "no item text",
+      "reason": "an archived case keeps its PoE1 market by body bytes only: no item text to build an input from (S4 fixture table, M3)",
+      "decision": "D-S23X-38"
+    },
+    {
+      "case": "archived/Allflame/1ca293d0cdeb2f72568da405522adb15091151c3",
+      "aspect": "input",
+      "detail": "no item text",
+      "reason": "an archived case keeps its PoE1 market by body bytes only: no item text to build an input from (S4 fixture table, M3)",
+      "decision": "D-S23X-38"
+    },
+    {
+      "case": "archived/Allflame/22922763927bc3aed516a3768b52b286369e6e68",
+      "aspect": "input",
+      "detail": "no item text",
+      "reason": "an archived case keeps its PoE1 market by body bytes only: no item text to build an input from (S4 fixture table, M3)",
+      "decision": "D-S23X-38"
+    },
+    {
+      "case": "archived/Allflame/23c46277f42a8afc449c894466418535251d7c63",
+      "aspect": "input",
+      "detail": "no item text",
+      "reason": "an archived case keeps its PoE1 market by body bytes only: no item text to build an input from (S4 fixture table, M3)",
+      "decision": "D-S23X-38"
+    },
+    {
+      "case": "archived/Allflame/3379963f24bee937d9d6942308387d8fbd2f7a8f",
+      "aspect": "input",
+      "detail": "no item text",
+      "reason": "an archived case keeps its PoE1 market by body bytes only: no item text to build an input from (S4 fixture table, M3)",
+      "decision": "D-S23X-38"
+    },
+    {
+      "case": "archived/Allflame/36a8f222c1b8fe6460b9b744f6bd22c946bc007c",
+      "aspect": "input",
+      "detail": "no item text",
+      "reason": "an archived case keeps its PoE1 market by body bytes only: no item text to build an input from (S4 fixture table, M3)",
+      "decision": "D-S23X-38"
+    },
+    {
+      "case": "archived/Allflame/3c476d7805338e04ec2d4092e719bcc58ea6f90e",
+      "aspect": "input",
+      "detail": "no item text",
+      "reason": "an archived case keeps its PoE1 market by body bytes only: no item text to build an input from (S4 fixture table, M3)",
+      "decision": "D-S23X-38"
+    },
+    {
+      "case": "archived/Allflame/4003d90a9f9a78c03cdfca147cdfa57344672912",
+      "aspect": "input",
+      "detail": "no item text",
+      "reason": "an archived case keeps its PoE1 market by body bytes only: no item text to build an input from (S4 fixture table, M3)",
+      "decision": "D-S23X-38"
+    },
+    {
+      "case": "archived/Allflame/5963391141a6494225856d0fa0ed2fd5348e3d29",
+      "aspect": "input",
+      "detail": "no item text",
+      "reason": "an archived case keeps its PoE1 market by body bytes only: no item text to build an input from (S4 fixture table, M3)",
+      "decision": "D-S23X-38"
+    },
+    {
+      "case": "archived/Allflame/6c5a52f38398d397a76b82dd4fce2c4c5bc6531f",
+      "aspect": "input",
+      "detail": "no item text",
+      "reason": "an archived case keeps its PoE1 market by body bytes only: no item text to build an input from (S4 fixture table, M3)",
+      "decision": "D-S23X-38"
+    },
+    {
+      "case": "archived/Allflame/6cac49711b9e994e6159a1fff9d71d19843f07cf",
+      "aspect": "input",
+      "detail": "no item text",
+      "reason": "an archived case keeps its PoE1 market by body bytes only: no item text to build an input from (S4 fixture table, M3)",
+      "decision": "D-S23X-38"
+    },
+    {
+      "case": "archived/Allflame/7026564f23b060a05982912ec6e721cef303e9ee",
+      "aspect": "input",
+      "detail": "no item text",
+      "reason": "an archived case keeps its PoE1 market by body bytes only: no item text to build an input from (S4 fixture table, M3)",
+      "decision": "D-S23X-38"
+    },
+    {
+      "case": "archived/Allflame/7a72f3bd02264415350395eec33eaec6bba19e1e",
+      "aspect": "input",
+      "detail": "no item text",
+      "reason": "an archived case keeps its PoE1 market by body bytes only: no item text to build an input from (S4 fixture table, M3)",
+      "decision": "D-S23X-38"
+    },
+    {
+      "case": "archived/Allflame/861a9e1e8d68baaa42a0d102538bd6d57ed8b3e5",
+      "aspect": "input",
+      "detail": "no item text",
+      "reason": "an archived case keeps its PoE1 market by body bytes only: no item text to build an input from (S4 fixture table, M3)",
+      "decision": "D-S23X-38"
+    },
+    {
+      "case": "archived/Allflame/8bb0028de258682a70312b4569221a4222a08d47",
+      "aspect": "input",
+      "detail": "no item text",
+      "reason": "an archived case keeps its PoE1 market by body bytes only: no item text to build an input from (S4 fixture table, M3)",
+      "decision": "D-S23X-38"
+    },
+    {
+      "case": "archived/Allflame/a23564140f19e2b9eaff97d0ff8cce3c84d6fcd4",
+      "aspect": "input",
+      "detail": "no item text",
+      "reason": "an archived case keeps its PoE1 market by body bytes only: no item text to build an input from (S4 fixture table, M3)",
+      "decision": "D-S23X-38"
+    },
+    {
+      "case": "archived/Allflame/b279cf7a1ea18ccc399275af3eca922ed893f081",
+      "aspect": "input",
+      "detail": "no item text",
+      "reason": "an archived case keeps its PoE1 market by body bytes only: no item text to build an input from (S4 fixture table, M3)",
+      "decision": "D-S23X-38"
+    },
+    {
+      "case": "archived/Allflame/c15dbafb6204c8ab9876b21af4d3af886b9fbddd",
+      "aspect": "input",
+      "detail": "no item text",
+      "reason": "an archived case keeps its PoE1 market by body bytes only: no item text to build an input from (S4 fixture table, M3)",
+      "decision": "D-S23X-38"
+    },
+    {
+      "case": "synthetic/oracle-named-another-mod",
+      "aspect": "searches",
+      "detail": "sent 3 of 3, first differs at 0",
+      "reason": "the rung-0 stat set differs: APT at the pin keeps or drops a row unlike the old fork, as in the rung-0 corpus deviations.json (presumed, not traced per case, Q4) (sent 3 of 3, first differs at 0)",
+      "decision": "D-S23X-39"
+    },
+    {
+      "case": "synthetic/oracle-skipped-fill-under-two",
+      "aspect": "searches",
+      "detail": "sent 2 of 2, first differs at 0",
+      "reason": "APT at the pin disables an influence or property pseudo row the old fork kept enabled (presumed APT drift, not traced per case, Q4) (sent 2 of 2, first differs at 0)",
+      "decision": "D-S23X-39"
+    },
+    {
+      "case": "synthetic/oracle-skipped-zero-market",
+      "aspect": "searches",
+      "detail": "sent 4 of 4, first differs at 0",
+      "reason": "the old fork wrote fractured_item true on a fractured item; APT at the pin writes only false (as the rung-0 corpus) (sent 4 of 4, first differs at 0)",
+      "decision": "D-S23X-39"
+    },
+    {
+      "case": "synthetic/resume-reuses-rung-0",
+      "aspect": "searches",
+      "detail": "sent 4 of 0, first differs at -1",
+      "reason": "S4 has no resume and no background (S4 fixture table: D3, D4, no resume, no background); the old run resumed its stored searches (sent 4 of 0, first differs at -1)",
+      "decision": "D-S23X-38"
+    },
+    {
+      "case": "synthetic/resume-reuses-rung-0",
+      "aspect": "status",
+      "detail": "no-market for ok",
+      "reason": "follows this case's searches deviation (length): no-market for ok",
+      "decision": "D-S23X-38"
+    },
+    {
+      "case": "synthetic/resume-reuses-rung-0",
+      "aspect": "price",
+      "detail": "null for 109.5",
+      "reason": "follows this case's searches deviation (length): null for 109.5",
+      "decision": "D-S23X-38"
+    },
+    {
+      "case": "synthetic/resume-reuses-rung-0",
+      "aspect": "band",
+      "detail": "null for {\"low\":103.8,\"high\":111.4}",
+      "reason": "follows this case's searches deviation (length): null for {\"low\":103.8,\"high\":111.4}",
+      "decision": "D-S23X-38"
+    },
+    {
+      "case": "synthetic/anchor-applied",
+      "aspect": "searches",
+      "detail": "sent 4 of 4, first differs at 0",
+      "reason": "APT at the pin disables an influence or property pseudo row the old fork kept enabled (presumed APT drift, not traced per case, Q4) (sent 4 of 4, first differs at 0)",
+      "decision": "D-S23X-39"
+    },
+    {
+      "case": "synthetic/anchor-applied",
+      "aspect": "band",
+      "detail": "null for {\"low\":1000,\"high\":1000}",
+      "reason": "follows this case's searches deviation (disabled): null for {\"low\":1000,\"high\":1000}",
+      "decision": "D-S23X-39"
+    },
+    {
+      "case": "synthetic/anchor-taken-not-applied",
+      "aspect": "searches",
+      "detail": "sent 4 of 4, first differs at 0",
+      "reason": "APT at the pin disables an influence or property pseudo row the old fork kept enabled (presumed APT drift, not traced per case, Q4) (sent 4 of 4, first differs at 0)",
+      "decision": "D-S23X-39"
+    },
+    {
+      "case": "synthetic/anchor-page-will-not-fetch",
+      "aspect": "searches",
+      "detail": "sent 4 of 4, first differs at 0",
+      "reason": "APT at the pin disables an influence or property pseudo row the old fork kept enabled (presumed APT drift, not traced per case, Q4) (sent 4 of 4, first differs at 0)",
+      "decision": "D-S23X-39"
+    },
+    {
+      "case": "synthetic/identity-relaxed-one-per-search",
+      "aspect": "searches",
+      "detail": "sent 4 of 6, first differs at 0",
+      "reason": "APT at the pin disables an influence or property pseudo row the old fork kept enabled (presumed APT drift, not traced per case, Q4) (sent 4 of 6, first differs at 0)",
+      "decision": "D-S23X-39"
+    },
+    {
+      "case": "synthetic/identity-relaxed-all-at-once",
+      "aspect": "searches",
+      "detail": "sent 3 of 4, first differs at 0",
+      "reason": "APT at the pin disables an influence or property pseudo row the old fork kept enabled (presumed APT drift, not traced per case, Q4) (sent 3 of 4, first differs at 0)",
+      "decision": "D-S23X-39"
+    },
+    {
+      "case": "synthetic/identity-relaxed-all-at-once",
+      "aspect": "status",
+      "detail": "no-market for threw",
+      "reason": "follows this case's searches deviation (disabled): no-market for threw",
+      "decision": "D-S23X-39"
+    },
+    {
+      "case": "synthetic/floor-best-subset-wins-past-five-searches",
+      "aspect": "searches",
+      "detail": "sent 5 of 9, first differs at 0",
+      "reason": "APT at the pin disables an influence or property pseudo row the old fork kept enabled (presumed APT drift, not traced per case, Q4) (sent 5 of 9, first differs at 0)",
+      "decision": "D-S23X-39"
+    },
+    {
+      "case": "synthetic/floor-best-subset-wins-past-five-searches",
+      "aspect": "status",
+      "detail": "no-market for insufficient_data",
+      "reason": "follows this case's searches deviation (disabled): no-market for insufficient_data",
+      "decision": "D-S23X-39"
+    },
+    {
+      "case": "synthetic/floor-best-subset-wins-past-five-searches",
+      "aspect": "price",
+      "detail": "null for 0",
+      "reason": "follows this case's searches deviation (disabled): null for 0",
+      "decision": "D-S23X-39"
+    },
+    {
+      "case": "synthetic/floor-subset-page-will-not-fetch",
+      "aspect": "searches",
+      "detail": "sent 5 of 9, first differs at 0",
+      "reason": "APT at the pin disables an influence or property pseudo row the old fork kept enabled (presumed APT drift, not traced per case, Q4) (sent 5 of 9, first differs at 0)",
+      "decision": "D-S23X-39"
+    },
+    {
+      "case": "synthetic/floor-subset-page-will-not-fetch",
+      "aspect": "status",
+      "detail": "no-market for insufficient_data",
+      "reason": "follows this case's searches deviation (disabled): no-market for insufficient_data",
+      "decision": "D-S23X-39"
+    },
+    {
+      "case": "synthetic/floor-subset-page-will-not-fetch",
+      "aspect": "price",
+      "detail": "null for 0",
+      "reason": "follows this case's searches deviation (disabled): null for 0",
+      "decision": "D-S23X-39"
+    },
+    {
+      "case": "synthetic/floor-presence-only-fallback-prices",
+      "aspect": "searches",
+      "detail": "sent 5 of 10, first differs at 0",
+      "reason": "APT at the pin disables an influence or property pseudo row the old fork kept enabled (presumed APT drift, not traced per case, Q4) (sent 5 of 10, first differs at 0)",
+      "decision": "D-S23X-39"
+    },
+    {
+      "case": "synthetic/floor-presence-only-fallback-prices",
+      "aspect": "status",
+      "detail": "no-market for insufficient_data",
+      "reason": "follows this case's searches deviation (disabled): no-market for insufficient_data",
+      "decision": "D-S23X-39"
+    },
+    {
+      "case": "synthetic/floor-presence-only-fallback-prices",
+      "aspect": "price",
+      "detail": "null for 0",
+      "reason": "follows this case's searches deviation (disabled): null for 0",
+      "decision": "D-S23X-39"
+    },
+    {
+      "case": "synthetic/floor-sweep-and-fallback-price-nothing",
+      "aspect": "searches",
+      "detail": "sent 5 of 10, first differs at 0",
+      "reason": "APT at the pin disables an influence or property pseudo row the old fork kept enabled (presumed APT drift, not traced per case, Q4) (sent 5 of 10, first differs at 0)",
+      "decision": "D-S23X-39"
+    },
+    {
+      "case": "synthetic/floor-sweep-and-fallback-price-nothing",
+      "aspect": "status",
+      "detail": "no-market for insufficient_data",
+      "reason": "follows this case's searches deviation (disabled): no-market for insufficient_data",
+      "decision": "D-S23X-39"
+    },
+    {
+      "case": "synthetic/floor-sweep-and-fallback-price-nothing",
+      "aspect": "price",
+      "detail": "null for 305",
+      "reason": "follows this case's searches deviation (disabled): null for 305",
+      "decision": "D-S23X-39"
+    },
+    {
+      "case": "synthetic/swap-refused-on-a-presence-only-rung",
+      "aspect": "searches",
+      "detail": "sent 4 of 4, first differs at 0",
+      "reason": "APT at the pin disables an influence or property pseudo row the old fork kept enabled (presumed APT drift, not traced per case, Q4) (sent 4 of 4, first differs at 0)",
+      "decision": "D-S23X-39"
+    },
+    {
+      "case": "synthetic/own-listings-emptied-the-set",
+      "aspect": "status",
+      "detail": "no-market for threw",
+      "reason": "S4 answers no-market or a refusal where the old ladder threw (S4 R24, R37, R38, R40) (no-market for threw)",
+      "decision": "D-S23X-38"
+    },
+    {
+      "case": "synthetic/unconvertible-currency-refusal",
+      "aspect": "status",
+      "detail": "no-market for threw",
+      "reason": "S4 answers no-market or a refusal where the old ladder threw (S4 R24, R37, R38, R40) (no-market for threw)",
+      "decision": "D-S23X-38"
+    },
+    {
+      "case": "synthetic/no-market",
+      "aspect": "searches",
+      "detail": "sent 5 of 4, first differs at 0",
+      "reason": "the old fork wrote fractured_item true on a fractured item; APT at the pin writes only false (as the rung-0 corpus); the fractured line is searched by its own id too, one search more (sent 5 of 4, first differs at 0)",
+      "decision": "D-S23X-39"
+    },
+    {
+      "case": "synthetic/no-market",
+      "aspect": "status",
+      "detail": "no-market for threw",
+      "reason": "follows this case's searches deviation (filters): no-market for threw",
+      "decision": "D-S23X-39"
+    },
+    {
+      "case": "synthetic/no-trade-matchable-mods",
+      "aspect": "searches",
+      "detail": "sent 3 of 0, first differs at -1",
+      "reason": "S4 has no resume and no background (S4 fixture table: D3, D4, no resume, no background); the old run resumed its stored searches (sent 3 of 0, first differs at -1)",
+      "decision": "D-S23X-38"
+    },
+    {
+      "case": "synthetic/no-trade-matchable-mods",
+      "aspect": "status",
+      "detail": "no-market for threw",
+      "reason": "follows this case's searches deviation (length): no-market for threw",
+      "decision": "D-S23X-38"
+    },
+    {
+      "case": "synthetic/a-trade-error-body-on-a-search-throws",
+      "aspect": "status",
+      "detail": "refused trade-error for threw",
+      "reason": "S4 answers no-market or a refusal where the old ladder threw (S4 R24, R37, R38, R40) (refused trade-error for threw)",
+      "decision": "D-S23X-38"
+    },
+    {
+      "case": "synthetic/background-takes-no-anchor-no-oracle-no-quorum",
+      "aspect": "searches",
+      "detail": "sent 1 of 2, first differs at 1",
+      "reason": "S4 has no background priority (S4 fixture table: no background); the old background run took no anchor (sent 1 of 2, first differs at 1)",
+      "decision": "D-S23X-38"
+    },
+    {
+      "case": "synthetic/background-takes-no-anchor-no-oracle-no-quorum",
+      "aspect": "price",
+      "detail": "104.5 for 109.5",
+      "reason": "follows this case's searches deviation (fewer): 104.5 for 109.5",
+      "decision": "D-S23X-38"
+    },
+    {
+      "case": "synthetic/background-takes-no-anchor-no-oracle-no-quorum",
+      "aspect": "band",
+      "detail": "{\"low\":101.8,\"high\":105.4} for {\"low\":103.8,\"high\":111.4}",
+      "reason": "follows this case's searches deviation (fewer): {\"low\":101.8,\"high\":105.4} for {\"low\":103.8,\"high\":111.4}",
+      "decision": "D-S23X-38"
+    },
+    {
+      "case": "synthetic/floor-sweep-reserves-the-fallback-search",
+      "aspect": "searches",
+      "detail": "sent 5 of 10, first differs at 0",
+      "reason": "the rung-0 stat set differs: APT at the pin keeps or drops a row unlike the old fork, as in the rung-0 corpus deviations.json (presumed, not traced per case, Q4) (sent 5 of 10, first differs at 0)",
+      "decision": "D-S23X-39"
+    },
+    {
+      "case": "synthetic/floor-sweep-reserves-the-fallback-search",
+      "aspect": "status",
+      "detail": "no-market for insufficient_data",
+      "reason": "follows this case's searches deviation (rung0-stats): no-market for insufficient_data",
+      "decision": "D-S23X-39"
+    },
+    {
+      "case": "synthetic/floor-sweep-reserves-the-fallback-search",
+      "aspect": "price",
+      "detail": "null for 0",
+      "reason": "follows this case's searches deviation (rung0-stats): null for 0",
+      "decision": "D-S23X-39"
+    },
+    {
+      "case": "synthetic/rerun-at-the-budget-edge-buys-no-sixth-search",
+      "aspect": "searches",
+      "detail": "sent 5 of 5, first differs at 0",
+      "reason": "the rung-0 stat set differs: APT at the pin keeps or drops a row unlike the old fork, as in the rung-0 corpus deviations.json (presumed, not traced per case, Q4) (sent 5 of 5, first differs at 0)",
+      "decision": "D-S23X-39"
+    },
+    {
+      "case": "synthetic/identity-path-rerun-runs-past-five-searches",
+      "aspect": "searches",
+      "detail": "sent 4 of 6, first differs at 0",
+      "reason": "APT at the pin disables an influence or property pseudo row the old fork kept enabled (presumed APT drift, not traced per case, Q4) (sent 4 of 6, first differs at 0)",
+      "decision": "D-S23X-39"
+    },
+    {
+      "case": "synthetic/identity-path-rerun-runs-past-five-searches",
+      "aspect": "price",
+      "detail": "103 for 104.5",
+      "reason": "follows this case's searches deviation (disabled): 103 for 104.5",
+      "decision": "D-S23X-39"
+    },
+    {
+      "case": "synthetic/identity-path-rerun-runs-past-five-searches",
+      "aspect": "band",
+      "detail": "{\"low\":101.2,\"high\":103.6} for {\"low\":101.8,\"high\":105.4}",
+      "reason": "follows this case's searches deviation (disabled): {\"low\":101.2,\"high\":103.6} for {\"low\":101.8,\"high\":105.4}",
+      "decision": "D-S23X-39"
+    },
+    {
+      "case": "synthetic/expired-rung-at-the-budget-edge-reruns-inside-it",
+      "aspect": "searches",
+      "detail": "sent 5 of 5, first differs at 0",
+      "reason": "the rung-0 stat set differs: APT at the pin keeps or drops a row unlike the old fork, as in the rung-0 corpus deviations.json (presumed, not traced per case, Q4) (sent 5 of 5, first differs at 0)",
+      "decision": "D-S23X-39"
+    },
+    {
+      "case": "synthetic/expired-rung-at-the-budget-edge-reruns-inside-it",
+      "aspect": "status",
+      "detail": "no-market for ok",
+      "reason": "follows this case's searches deviation (rung0-stats): no-market for ok",
+      "decision": "D-S23X-39"
+    },
+    {
+      "case": "synthetic/expired-rung-at-the-budget-edge-reruns-inside-it",
+      "aspect": "price",
+      "detail": "null for 109.5",
+      "reason": "follows this case's searches deviation (rung0-stats): null for 109.5",
+      "decision": "D-S23X-39"
+    },
+    {
+      "case": "synthetic/expired-rung-at-the-budget-edge-reruns-inside-it",
+      "aspect": "band",
+      "detail": "null for {\"low\":103.8,\"high\":111.4}",
+      "reason": "follows this case's searches deviation (rung0-stats): null for {\"low\":103.8,\"high\":111.4}",
+      "decision": "D-S23X-39"
+    },
+    {
+      "case": "synthetic/identity-floor-restore-rerun-at-ten-answers-like-a-fresh-run",
+      "aspect": "searches",
+      "detail": "sent 5 of 10, first differs at 0",
+      "reason": "the rung-0 stat set differs: APT at the pin keeps or drops a row unlike the old fork, as in the rung-0 corpus deviations.json (presumed, not traced per case, Q4) (sent 5 of 10, first differs at 0)",
+      "decision": "D-S23X-39"
+    },
+    {
+      "case": "synthetic/identity-floor-restore-rerun-at-ten-answers-like-a-fresh-run",
+      "aspect": "status",
+      "detail": "no-market for threw",
+      "reason": "follows this case's searches deviation (rung0-stats): no-market for threw",
+      "decision": "D-S23X-39"
+    },
+    {
+      "case": "synthetic/identity-floor-restore-retry-under-ten-reruns",
+      "aspect": "searches",
+      "detail": "sent 5 of 10, first differs at 0",
+      "reason": "APT at the pin disables an influence or property pseudo row the old fork kept enabled (presumed APT drift, not traced per case, Q4) (sent 5 of 10, first differs at 0)",
+      "decision": "D-S23X-39"
+    },
+    {
+      "case": "synthetic/identity-floor-restore-retry-under-ten-reruns",
+      "aspect": "status",
+      "detail": "no-market for insufficient_data",
+      "reason": "follows this case's searches deviation (disabled): no-market for insufficient_data",
+      "decision": "D-S23X-39"
+    },
+    {
+      "case": "synthetic/identity-floor-restore-retry-under-ten-reruns",
+      "aspect": "price",
+      "detail": "null for 305",
+      "reason": "follows this case's searches deviation (disabled): null for 305",
+      "decision": "D-S23X-39"
+    },
+    {
+      "case": "synthetic/anchor-applies-over-a-stale-band",
+      "aspect": "searches",
+      "detail": "sent 4 of 4, first differs at 0",
+      "reason": "APT at the pin disables an influence or property pseudo row the old fork kept enabled (presumed APT drift, not traced per case, Q4) (sent 4 of 4, first differs at 0)",
+      "decision": "D-S23X-39"
+    },
+    {
+      "case": "synthetic/anchor-applies-over-a-stale-band",
+      "aspect": "band",
+      "detail": "null for {\"low\":1000,\"high\":1000}",
+      "reason": "follows this case's searches deviation (disabled): null for {\"low\":1000,\"high\":1000}",
+      "decision": "D-S23X-39"
+    },
+    {
+      "case": "synthetic/anchor-on-1-ask-demotes-the-check",
+      "aspect": "searches",
+      "detail": "sent 4 of 4, first differs at 0",
+      "reason": "APT at the pin disables an influence or property pseudo row the old fork kept enabled (presumed APT drift, not traced per case, Q4) (sent 4 of 4, first differs at 0)",
+      "decision": "D-S23X-39"
+    },
+    {
+      "case": "synthetic/anchor-on-1-ask-demotes-the-check",
+      "aspect": "band",
+      "detail": "null for {\"low\":1000,\"high\":1000}",
+      "reason": "follows this case's searches deviation (disabled): null for {\"low\":1000,\"high\":1000}",
+      "decision": "D-S23X-39"
+    },
+    {
+      "case": "synthetic/anchor-on-2-asks-demotes-the-check",
+      "aspect": "searches",
+      "detail": "sent 4 of 4, first differs at 0",
+      "reason": "APT at the pin disables an influence or property pseudo row the old fork kept enabled (presumed APT drift, not traced per case, Q4) (sent 4 of 4, first differs at 0)",
+      "decision": "D-S23X-39"
+    },
+    {
+      "case": "synthetic/anchor-on-2-asks-demotes-the-check",
+      "aspect": "band",
+      "detail": "null for {\"low\":1000,\"high\":1000}",
+      "reason": "follows this case's searches deviation (disabled): null for {\"low\":1000,\"high\":1000}",
+      "decision": "D-S23X-39"
+    },
+    {
+      "case": "synthetic/anchor-on-3-asks-is-the-headline",
+      "aspect": "searches",
+      "detail": "sent 4 of 4, first differs at 0",
+      "reason": "APT at the pin disables an influence or property pseudo row the old fork kept enabled (presumed APT drift, not traced per case, Q4) (sent 4 of 4, first differs at 0)",
+      "decision": "D-S23X-39"
+    },
+    {
+      "case": "synthetic/anchor-on-2-strangers-and-an-own-ask-demotes-the-check",
+      "aspect": "searches",
+      "detail": "sent 4 of 4, first differs at 0",
+      "reason": "APT at the pin disables an influence or property pseudo row the old fork kept enabled (presumed APT drift, not traced per case, Q4) (sent 4 of 4, first differs at 0)",
+      "decision": "D-S23X-39"
+    },
+    {
+      "case": "synthetic/anchor-on-2-strangers-and-an-own-ask-demotes-the-check",
+      "aspect": "band",
+      "detail": "null for {\"low\":1000,\"high\":1000}",
+      "reason": "follows this case's searches deviation (disabled): null for {\"low\":1000,\"high\":1000}",
+      "decision": "D-S23X-39"
+    },
+    {
+      "case": "synthetic/thin-stored-rung-rerun-anchor-on-2-asks-demotes",
+      "aspect": "band",
+      "detail": "null for {\"low\":1000,\"high\":1000}",
+      "reason": "S4 has no resume (S4 fixture table: no resume); the old rerun read its stored rung (null for {\"low\":1000,\"high\":1000})",
+      "decision": "D-S23X-38"
+    },
+    {
+      "case": "synthetic/gem-level-mods-end-in-a-floor",
+      "aspect": "price",
+      "detail": "null for 0",
+      "reason": "the floor answers medianChaos null where the old floor wrote 0 (presumed S1 PriceRun shape, not traced, Q4) (null for 0)",
+      "decision": "D-S23X-39"
+    },
+    {
+      "case": "synthetic/gem-mods-at-zero-buy-no-presence-rung",
+      "aspect": "status",
+      "detail": "no-market for threw",
+      "reason": "S4 answers no-market or a refusal where the old ladder threw (S4 R24, R37, R38, R40) (no-market for threw)",
+      "decision": "D-S23X-38"
+    },
+    {
+      "case": "synthetic/wide-rung-rerun-at-the-budget-edge-buys-no-sixth-search",
+      "aspect": "searches",
+      "detail": "sent 5 of 5, first differs at 0",
+      "reason": "the rung-0 stat set differs: APT at the pin keeps or drops a row unlike the old fork, as in the rung-0 corpus deviations.json (presumed, not traced per case, Q4) (sent 5 of 5, first differs at 0)",
+      "decision": "D-S23X-39"
+    },
+    {
+      "case": "synthetic/wide-rung-rerun-at-zero-at-the-budget-edge-is-no-market",
+      "aspect": "searches",
+      "detail": "sent 5 of 5, first differs at 0",
+      "reason": "the rung-0 stat set differs: APT at the pin keeps or drops a row unlike the old fork, as in the rung-0 corpus deviations.json (presumed, not traced per case, Q4) (sent 5 of 5, first differs at 0)",
+      "decision": "D-S23X-39"
+    },
+    {
+      "case": "synthetic/wide-rung-rerun-at-zero-at-the-budget-edge-is-no-market",
+      "aspect": "status",
+      "detail": "no-market for threw",
+      "reason": "follows this case's searches deviation (rung0-stats): no-market for threw",
+      "decision": "D-S23X-39"
+    },
+    {
+      "case": "synthetic/thin-soften-rung-rerun-thin-takes-the-next-thin-step",
+      "aspect": "searches",
+      "detail": "sent 4 of 3, first differs at -1",
+      "reason": "S4 has no resume and no background (S4 fixture table: D3, D4, no resume, no background); the old run resumed its stored searches (sent 4 of 3, first differs at -1)",
+      "decision": "D-S23X-38"
+    },
+    {
+      "case": "synthetic/thin-soften-rung-rerun-thin-takes-the-next-thin-step",
+      "aspect": "status",
+      "detail": "no-market for ok",
+      "reason": "follows this case's searches deviation (length): no-market for ok",
+      "decision": "D-S23X-38"
+    },
+    {
+      "case": "synthetic/thin-soften-rung-rerun-thin-takes-the-next-thin-step",
+      "aspect": "price",
+      "detail": "null for 109.5",
+      "reason": "follows this case's searches deviation (length): null for 109.5",
+      "decision": "D-S23X-38"
+    },
+    {
+      "case": "synthetic/thin-soften-rung-rerun-thin-takes-the-next-thin-step",
+      "aspect": "band",
+      "detail": "null for {\"low\":1000,\"high\":1000}",
+      "reason": "follows this case's searches deviation (length): null for {\"low\":1000,\"high\":1000}",
+      "decision": "D-S23X-38"
+    },
+    {
+      "case": "synthetic/dial-rung-rerun-at-zero-takes-the-next-dial-step",
+      "aspect": "searches",
+      "detail": "sent 4 of 3, first differs at -1",
+      "reason": "S4 has no resume and no background (S4 fixture table: D3, D4, no resume, no background); the old run resumed its stored searches (sent 4 of 3, first differs at -1)",
+      "decision": "D-S23X-38"
+    },
+    {
+      "case": "synthetic/dial-rung-rerun-at-zero-takes-the-next-dial-step",
+      "aspect": "status",
+      "detail": "no-market for ok",
+      "reason": "follows this case's searches deviation (length): no-market for ok",
+      "decision": "D-S23X-38"
+    },
+    {
+      "case": "synthetic/dial-rung-rerun-at-zero-takes-the-next-dial-step",
+      "aspect": "price",
+      "detail": "null for 109.5",
+      "reason": "follows this case's searches deviation (length): null for 109.5",
+      "decision": "D-S23X-38"
+    },
+    {
+      "case": "synthetic/dial-rung-rerun-at-zero-takes-the-next-dial-step",
+      "aspect": "band",
+      "detail": "null for {\"low\":103.8,\"high\":111.4}",
+      "reason": "follows this case's searches deviation (length): null for {\"low\":103.8,\"high\":111.4}",
+      "decision": "D-S23X-38"
+    },
+    {
+      "case": "synthetic/dial-rung-rerun-thin-runs-the-noise-batch",
+      "aspect": "searches",
+      "detail": "sent 5 of 4, first differs at -1",
+      "reason": "the old run reused its stored third rung and reran it; the replay holds no stored rung, sends the old four searches and one drop more (sent 5 of 4, first differs at -1)",
+      "decision": "D-S30X-6"
+    },
+    {
+      "case": "synthetic/dial-rung-rerun-thin-runs-the-noise-batch",
+      "aspect": "status",
+      "detail": "no-market for ok",
+      "reason": "follows this case's searches deviation (reused rung): no-market for ok",
+      "decision": "D-S30X-6"
+    },
+    {
+      "case": "synthetic/dial-rung-rerun-thin-runs-the-noise-batch",
+      "aspect": "price",
+      "detail": "null for 109.5",
+      "reason": "follows this case's searches deviation (reused rung): null for 109.5",
+      "decision": "D-S30X-6"
+    },
+    {
+      "case": "synthetic/dial-rung-rerun-thin-runs-the-noise-batch",
+      "aspect": "band",
+      "detail": "null for {\"low\":1000,\"high\":1000}",
+      "reason": "follows this case's searches deviation (reused rung): null for {\"low\":1000,\"high\":1000}",
+      "decision": "D-S30X-6"
+    },
+    {
+      "case": "synthetic/every-earlier-rung-reused-rerun-stands-at-the-fresh-budget",
+      "aspect": "searches",
+      "detail": "sent 5 of 2, first differs at 0",
+      "reason": "the old run reused an earlier run's searches, its first sent one the oracle's count group or a rerun; the replay holds none of them (sent 5 of 2, first differs at 0)",
+      "decision": "D-S30X-6"
+    },
+    {
+      "case": "synthetic/every-earlier-rung-reused-rerun-stands-at-the-fresh-budget",
+      "aspect": "status",
+      "detail": "no-market for insufficient_data",
+      "reason": "follows this case's searches deviation (oracle-count): no-market for insufficient_data",
+      "decision": "D-S23X-38"
+    },
+    {
+      "case": "synthetic/every-earlier-rung-reused-rerun-stands-at-the-fresh-budget",
+      "aspect": "price",
+      "detail": "null for 101",
+      "reason": "follows this case's searches deviation (oracle-count): null for 101",
+      "decision": "D-S23X-38"
+    },
+    {
+      "case": "synthetic/rerun-mid-walk-buys-the-drops-a-fresh-run-has-left",
+      "aspect": "searches",
+      "detail": "sent 5 of 3, first differs at 0",
+      "reason": "the old run reused an earlier run's searches, its first sent one the oracle's count group or a rerun; the replay holds none of them (sent 5 of 3, first differs at 0)",
+      "decision": "D-S30X-6"
+    },
+    {
+      "case": "synthetic/rerun-mid-walk-buys-the-drops-a-fresh-run-has-left",
+      "aspect": "status",
+      "detail": "no-market for insufficient_data",
+      "reason": "follows this case's searches deviation (oracle-count): no-market for insufficient_data",
+      "decision": "D-S23X-38"
+    },
+    {
+      "case": "synthetic/rerun-mid-walk-buys-the-drops-a-fresh-run-has-left",
+      "aspect": "price",
+      "detail": "null for 101",
+      "reason": "follows this case's searches deviation (oracle-count): null for 101",
+      "decision": "D-S23X-38"
+    },
+    {
+      "case": "synthetic/swap-refused-walk-stays-closed-after-the-rerun",
+      "aspect": "searches",
+      "detail": "sent 4 of 2, first differs at 0",
+      "reason": "the old run reused an earlier run's searches, its first sent one the oracle's count group or a rerun; the replay holds none of them (sent 4 of 2, first differs at 0)",
+      "decision": "D-S30X-6"
+    },
+    {
+      "case": "synthetic/swap-refused-walk-stays-closed-after-the-rerun",
+      "aspect": "status",
+      "detail": "no-market for insufficient_data",
+      "reason": "follows this case's searches deviation (oracle-count): no-market for insufficient_data",
+      "decision": "D-S23X-38"
+    },
+    {
+      "case": "synthetic/swap-refused-walk-stays-closed-after-the-rerun",
+      "aspect": "price",
+      "detail": "null for 1010",
+      "reason": "follows this case's searches deviation (oracle-count): null for 1010",
+      "decision": "D-S23X-38"
+    },
+    {
+      "case": "synthetic/swap-refused-walk-stays-closed-after-the-rerun-r4",
+      "aspect": "searches",
+      "detail": "sent 4 of 2, first differs at 0",
+      "reason": "the old run reused an earlier run's searches, its first sent one the oracle's count group or a rerun; the replay holds none of them (sent 4 of 2, first differs at 0)",
+      "decision": "D-S30X-6"
+    },
+    {
+      "case": "synthetic/swap-refused-walk-stays-closed-after-the-rerun-r4",
+      "aspect": "status",
+      "detail": "no-market for insufficient_data",
+      "reason": "follows this case's searches deviation (oracle-count): no-market for insufficient_data",
+      "decision": "D-S23X-38"
+    },
+    {
+      "case": "synthetic/swap-refused-walk-stays-closed-after-the-rerun-r4",
+      "aspect": "price",
+      "detail": "null for 1010",
+      "reason": "follows this case's searches deviation (oracle-count): null for 1010",
+      "decision": "D-S23X-38"
+    },
+    {
+      "case": "synthetic/floor-restored-walk-stays-closed-after-the-rerun",
+      "aspect": "searches",
+      "detail": "sent 5 of 5, first differs at 0",
+      "reason": "the rung-0 stat set differs: APT at the pin keeps or drops a row unlike the old fork, as in the rung-0 corpus deviations.json (presumed, not traced per case, Q4) (sent 5 of 5, first differs at 0)",
+      "decision": "D-S23X-39"
+    },
+    {
+      "case": "synthetic/floor-restored-walk-stays-closed-after-the-rerun",
+      "aspect": "status",
+      "detail": "no-market for insufficient_data",
+      "reason": "follows this case's searches deviation (rung0-stats): no-market for insufficient_data",
+      "decision": "D-S23X-39"
+    },
+    {
+      "case": "synthetic/floor-restored-walk-stays-closed-after-the-rerun",
+      "aspect": "price",
+      "detail": "null for 300",
+      "reason": "follows this case's searches deviation (rung0-stats): null for 300",
+      "decision": "D-S23X-39"
+    },
+    {
+      "case": "synthetic/rerun-at-search-four-skips-the-oracle-for-the-budget",
+      "aspect": "searches",
+      "detail": "sent 5 of 2, first differs at 0",
+      "reason": "the rung-0 stat set differs: APT at the pin keeps or drops a row unlike the old fork, as in the rung-0 corpus deviations.json (presumed, not traced per case, Q4) (sent 5 of 2, first differs at 0)",
+      "decision": "D-S23X-39"
+    },
+    {
+      "case": "synthetic/rerun-at-search-four-skips-the-oracle-for-the-budget",
+      "aspect": "status",
+      "detail": "no-market for ok",
+      "reason": "follows this case's searches deviation (rung0-stats): no-market for ok",
+      "decision": "D-S23X-39"
+    },
+    {
+      "case": "synthetic/rerun-at-search-four-skips-the-oracle-for-the-budget",
+      "aspect": "price",
+      "detail": "null for 109.5",
+      "reason": "follows this case's searches deviation (rung0-stats): null for 109.5",
+      "decision": "D-S23X-39"
+    },
+    {
+      "case": "synthetic/rerun-at-search-four-skips-the-oracle-for-the-budget",
+      "aspect": "band",
+      "detail": "null for {\"low\":1000,\"high\":1000}",
+      "reason": "follows this case's searches deviation (rung0-stats): null for {\"low\":1000,\"high\":1000}",
+      "decision": "D-S23X-39"
+    },
+    {
+      "case": "synthetic/rerun-at-search-six-sweeps-the-fresh-floor-room",
+      "aspect": "searches",
+      "detail": "sent 5 of 5, first differs at 0",
+      "reason": "the rung-0 stat set differs: APT at the pin keeps or drops a row unlike the old fork, as in the rung-0 corpus deviations.json (presumed, not traced per case, Q4) (sent 5 of 5, first differs at 0)",
+      "decision": "D-S23X-39"
+    },
+    {
+      "case": "synthetic/rerun-at-search-six-sweeps-the-fresh-floor-room",
+      "aspect": "status",
+      "detail": "no-market for insufficient_data",
+      "reason": "follows this case's searches deviation (rung0-stats): no-market for insufficient_data",
+      "decision": "D-S23X-39"
+    },
+    {
+      "case": "synthetic/rerun-at-search-six-sweeps-the-fresh-floor-room",
+      "aspect": "price",
+      "detail": "null for 300",
+      "reason": "follows this case's searches deviation (rung0-stats): null for 300",
+      "decision": "D-S23X-39"
+    },
+    {
+      "case": "synthetic/thin-soften-rerun-at-the-quorum-fetch-takes-the-next-thin-step",
+      "aspect": "searches",
+      "detail": "sent 4 of 3, first differs at -1",
+      "reason": "S4 has no resume and no background (S4 fixture table: D3, D4, no resume, no background); the old run resumed its stored searches (sent 4 of 3, first differs at -1)",
+      "decision": "D-S23X-38"
+    },
+    {
+      "case": "synthetic/thin-soften-rerun-at-the-quorum-fetch-takes-the-next-thin-step",
+      "aspect": "status",
+      "detail": "no-market for ok",
+      "reason": "follows this case's searches deviation (length): no-market for ok",
+      "decision": "D-S23X-38"
+    },
+    {
+      "case": "synthetic/thin-soften-rerun-at-the-quorum-fetch-takes-the-next-thin-step",
+      "aspect": "price",
+      "detail": "null for 109.5",
+      "reason": "follows this case's searches deviation (length): null for 109.5",
+      "decision": "D-S23X-38"
+    },
+    {
+      "case": "synthetic/thin-soften-rerun-at-the-quorum-fetch-takes-the-next-thin-step",
+      "aspect": "band",
+      "detail": "null for {\"low\":1000,\"high\":1000}",
+      "reason": "follows this case's searches deviation (length): null for {\"low\":1000,\"high\":1000}",
+      "decision": "D-S23X-38"
+    },
+    {
+      "case": "synthetic/dial-rerun-at-the-quorum-fetch-takes-the-next-dial-step",
+      "aspect": "searches",
+      "detail": "sent 4 of 3, first differs at -1",
+      "reason": "S4 has no resume and no background (S4 fixture table: D3, D4, no resume, no background); the old run resumed its stored searches (sent 4 of 3, first differs at -1)",
+      "decision": "D-S23X-38"
+    },
+    {
+      "case": "synthetic/dial-rerun-at-the-quorum-fetch-takes-the-next-dial-step",
+      "aspect": "status",
+      "detail": "no-market for ok",
+      "reason": "follows this case's searches deviation (length): no-market for ok",
+      "decision": "D-S23X-38"
+    },
+    {
+      "case": "synthetic/dial-rerun-at-the-quorum-fetch-takes-the-next-dial-step",
+      "aspect": "price",
+      "detail": "null for 109.5",
+      "reason": "follows this case's searches deviation (length): null for 109.5",
+      "decision": "D-S23X-38"
+    },
+    {
+      "case": "synthetic/dial-rerun-at-the-quorum-fetch-takes-the-next-dial-step",
+      "aspect": "band",
+      "detail": "null for {\"low\":103.8,\"high\":111.4}",
+      "reason": "follows this case's searches deviation (length): null for {\"low\":103.8,\"high\":111.4}",
+      "decision": "D-S23X-38"
+    },
+    {
+      "case": "synthetic/dial-rerun-at-the-anchor-fetch-takes-the-next-dial-step",
+      "aspect": "searches",
+      "detail": "sent 4 of 3, first differs at -1",
+      "reason": "S4 has no resume and no background (S4 fixture table: D3, D4, no resume, no background); the old run resumed its stored searches (sent 4 of 3, first differs at -1)",
+      "decision": "D-S23X-38"
+    },
+    {
+      "case": "synthetic/dial-rerun-at-the-anchor-fetch-takes-the-next-dial-step",
+      "aspect": "status",
+      "detail": "no-market for ok",
+      "reason": "follows this case's searches deviation (length): no-market for ok",
+      "decision": "D-S23X-38"
+    },
+    {
+      "case": "synthetic/dial-rerun-at-the-anchor-fetch-takes-the-next-dial-step",
+      "aspect": "price",
+      "detail": "null for 109.5",
+      "reason": "follows this case's searches deviation (length): null for 109.5",
+      "decision": "D-S23X-38"
+    },
+    {
+      "case": "synthetic/dial-rerun-at-the-anchor-fetch-takes-the-next-dial-step",
+      "aspect": "band",
+      "detail": "null for {\"low\":103.8,\"high\":111.4}",
+      "reason": "follows this case's searches deviation (length): null for {\"low\":103.8,\"high\":111.4}",
+      "decision": "D-S23X-38"
+    },
+    {
+      "case": "synthetic/swap-refused-with-a-search-left-stays-closed-after-the-rerun",
+      "aspect": "searches",
+      "detail": "sent 4 of 2, first differs at 0",
+      "reason": "the old run reused an earlier run's searches, its first sent one the oracle's count group or a rerun; the replay holds none of them (sent 4 of 2, first differs at 0)",
+      "decision": "D-S30X-6"
+    },
+    {
+      "case": "synthetic/swap-refused-with-a-search-left-stays-closed-after-the-rerun",
+      "aspect": "status",
+      "detail": "no-market for insufficient_data",
+      "reason": "follows this case's searches deviation (oracle-count): no-market for insufficient_data",
+      "decision": "D-S23X-38"
+    },
+    {
+      "case": "synthetic/swap-refused-with-a-search-left-stays-closed-after-the-rerun",
+      "aspect": "price",
+      "detail": "null for 1010",
+      "reason": "follows this case's searches deviation (oracle-count): null for 1010",
+      "decision": "D-S23X-38"
+    },
+    {
+      "case": "synthetic/floor-restored-with-searches-left-stays-closed-after-the-rerun",
+      "aspect": "searches",
+      "detail": "sent 5 of 5, first differs at 0",
+      "reason": "the rung-0 stat set differs: APT at the pin keeps or drops a row unlike the old fork, as in the rung-0 corpus deviations.json (presumed, not traced per case, Q4) (sent 5 of 5, first differs at 0)",
+      "decision": "D-S23X-39"
+    },
+    {
+      "case": "synthetic/floor-restored-with-searches-left-stays-closed-after-the-rerun",
+      "aspect": "status",
+      "detail": "no-market for insufficient_data",
+      "reason": "follows this case's searches deviation (rung0-stats): no-market for insufficient_data",
+      "decision": "D-S23X-39"
+    },
+    {
+      "case": "synthetic/floor-restored-with-searches-left-stays-closed-after-the-rerun",
+      "aspect": "price",
+      "detail": "null for 300",
+      "reason": "follows this case's searches deviation (rung0-stats): null for 300",
+      "decision": "D-S23X-39"
+    },
+    {
+      "case": "synthetic/rerun-total-decides-the-batch-drop",
+      "aspect": "searches",
+      "detail": "sent 5 of 3, first differs at 0",
+      "reason": "the old run reused an earlier run's searches, its first sent one the oracle's count group or a rerun; the replay holds none of them (sent 5 of 3, first differs at 0)",
+      "decision": "D-S30X-6"
+    },
+    {
+      "case": "synthetic/rerun-total-decides-the-batch-drop",
+      "aspect": "status",
+      "detail": "no-market for ok",
+      "reason": "follows this case's searches deviation (oracle-count): no-market for ok",
+      "decision": "D-S23X-38"
+    },
+    {
+      "case": "synthetic/rerun-total-decides-the-batch-drop",
+      "aspect": "price",
+      "detail": "null for 109.5",
+      "reason": "follows this case's searches deviation (oracle-count): null for 109.5",
+      "decision": "D-S23X-38"
+    },
+    {
+      "case": "synthetic/rerun-total-decides-the-batch-drop",
+      "aspect": "band",
+      "detail": "null for {\"low\":103.8,\"high\":111.4}",
+      "reason": "follows this case's searches deviation (oracle-count): null for {\"low\":103.8,\"high\":111.4}",
+      "decision": "D-S23X-38"
+    },
+    {
+      "case": "synthetic/rerun-total-reopens-a-swap-the-stored-total-refused",
+      "aspect": "searches",
+      "detail": "sent 4 of 3, first differs at 0",
+      "reason": "the old run reused an earlier run's searches, its first sent one the oracle's count group or a rerun; the replay holds none of them (sent 4 of 3, first differs at 0)",
+      "decision": "D-S30X-6"
+    },
+    {
+      "case": "synthetic/rerun-total-reopens-a-swap-the-stored-total-refused",
+      "aspect": "status",
+      "detail": "no-market for insufficient_data",
+      "reason": "follows this case's searches deviation (oracle-count): no-market for insufficient_data",
+      "decision": "D-S23X-38"
+    },
+    {
+      "case": "synthetic/rerun-total-reopens-a-swap-the-stored-total-refused",
+      "aspect": "price",
+      "detail": "null for 109.5",
+      "reason": "follows this case's searches deviation (oracle-count): null for 109.5",
+      "decision": "D-S23X-38"
+    },
+    {
+      "case": "synthetic/rerun-total-reopens-a-swap-the-stored-total-refused",
+      "aspect": "band",
+      "detail": "null for {\"low\":900,\"high\":900}",
+      "reason": "follows this case's searches deviation (oracle-count): null for {\"low\":900,\"high\":900}",
+      "decision": "D-S23X-38"
+    },
+    {
+      "case": "synthetic/rerun-total-refuses-a-swap-the-stored-total-kept",
+      "aspect": "searches",
+      "detail": "sent 4 of 3, first differs at 1",
+      "reason": "the old run reused an earlier run's searches, its first sent one the oracle's count group or a rerun; the replay holds none of them (sent 4 of 3, first differs at 1)",
+      "decision": "D-S30X-6"
+    },
+    {
+      "case": "synthetic/rerun-total-refuses-a-swap-the-stored-total-kept",
+      "aspect": "status",
+      "detail": "no-market for ok",
+      "reason": "follows this case's searches deviation (oracle-count): no-market for ok",
+      "decision": "D-S23X-38"
+    },
+    {
+      "case": "synthetic/rerun-total-refuses-a-swap-the-stored-total-kept",
+      "aspect": "price",
+      "detail": "null for 102",
+      "reason": "follows this case's searches deviation (oracle-count): null for 102",
+      "decision": "D-S23X-38"
+    },
+    {
+      "case": "synthetic/rerun-total-refuses-a-swap-the-stored-total-kept",
+      "aspect": "band",
+      "detail": "null for {\"low\":100.8,\"high\":102.4}",
+      "reason": "follows this case's searches deviation (oracle-count): null for {\"low\":100.8,\"high\":102.4}",
+      "decision": "D-S23X-38"
+    },
+    {
+      "case": "synthetic/rerun-total-closes-a-floor-the-stored-total-opened",
+      "aspect": "searches",
+      "detail": "sent 5 of 5, first differs at 0",
+      "reason": "the rung-0 stat set differs: APT at the pin keeps or drops a row unlike the old fork, as in the rung-0 corpus deviations.json (presumed, not traced per case, Q4) (sent 5 of 5, first differs at 0)",
+      "decision": "D-S23X-39"
+    },
+    {
+      "case": "synthetic/rerun-total-closes-a-floor-the-stored-total-opened",
+      "aspect": "status",
+      "detail": "no-market for ok",
+      "reason": "follows this case's searches deviation (rung0-stats): no-market for ok",
+      "decision": "D-S23X-39"
+    },
+    {
+      "case": "synthetic/rerun-total-closes-a-floor-the-stored-total-opened",
+      "aspect": "price",
+      "detail": "null for 335",
+      "reason": "follows this case's searches deviation (rung0-stats): null for 335",
+      "decision": "D-S23X-39"
+    },
+    {
+      "case": "synthetic/rerun-total-closes-a-floor-the-stored-total-opened",
+      "aspect": "band",
+      "detail": "null for {\"low\":314,\"high\":342}",
+      "reason": "follows this case's searches deviation (rung0-stats): null for {\"low\":314,\"high\":342}",
+      "decision": "D-S23X-39"
+    },
+    {
+      "case": "synthetic/rerun-total-is-the-drop-measurement",
+      "aspect": "searches",
+      "detail": "sent 4 of 3, first differs at 0",
+      "reason": "the old run reused an earlier run's searches, its first sent one the oracle's count group or a rerun; the replay holds none of them (sent 4 of 3, first differs at 0)",
+      "decision": "D-S30X-6"
+    },
+    {
+      "case": "synthetic/rerun-total-is-the-drop-measurement",
+      "aspect": "status",
+      "detail": "no-market for ok",
+      "reason": "follows this case's searches deviation (oracle-count): no-market for ok",
+      "decision": "D-S23X-38"
+    },
+    {
+      "case": "synthetic/rerun-total-is-the-drop-measurement",
+      "aspect": "price",
+      "detail": "null for 109.5",
+      "reason": "follows this case's searches deviation (oracle-count): null for 109.5",
+      "decision": "D-S23X-38"
+    },
+    {
+      "case": "synthetic/rerun-total-is-the-drop-measurement",
+      "aspect": "band",
+      "detail": "null for {\"low\":103.8,\"high\":111.4}",
+      "reason": "follows this case's searches deviation (oracle-count): null for {\"low\":103.8,\"high\":111.4}",
+      "decision": "D-S23X-38"
+    },
+    {
+      "case": "synthetic/every-rung-reused-stops-at-the-fresh-budget",
+      "aspect": "searches",
+      "detail": "sent 5 of 1, first differs at 0",
+      "reason": "the old run reused an earlier run's searches, its first sent one the oracle's count group or a rerun; the replay holds none of them (sent 5 of 1, first differs at 0)",
+      "decision": "D-S30X-6"
+    },
+    {
+      "case": "synthetic/every-rung-reused-stops-at-the-fresh-budget",
+      "aspect": "status",
+      "detail": "no-market for insufficient_data",
+      "reason": "follows this case's searches deviation (oracle-count): no-market for insufficient_data",
+      "decision": "D-S23X-38"
+    },
+    {
+      "case": "synthetic/every-rung-reused-stops-at-the-fresh-budget",
+      "aspect": "price",
+      "detail": "null for 101",
+      "reason": "follows this case's searches deviation (oracle-count): null for 101",
+      "decision": "D-S23X-38"
+    },
+    {
+      "case": "synthetic/quorum-rerun-stops-at-the-fresh-budget",
+      "aspect": "searches",
+      "detail": "sent 5 of 3, first differs at 0",
+      "reason": "the old run reused an earlier run's searches, its first sent one the oracle's count group or a rerun; the replay holds none of them (sent 5 of 3, first differs at 0)",
+      "decision": "D-S30X-6"
+    },
+    {
+      "case": "synthetic/quorum-rerun-stops-at-the-fresh-budget",
+      "aspect": "status",
+      "detail": "no-market for insufficient_data",
+      "reason": "follows this case's searches deviation (oracle-count): no-market for insufficient_data",
+      "decision": "D-S23X-38"
+    },
+    {
+      "case": "synthetic/quorum-rerun-stops-at-the-fresh-budget",
+      "aspect": "price",
+      "detail": "null for 101",
+      "reason": "follows this case's searches deviation (oracle-count): null for 101",
+      "decision": "D-S23X-38"
+    },
+    {
+      "case": "synthetic/rederived-walk-past-the-spent-budget-refuses",
+      "aspect": "searches",
+      "detail": "sent 5 of 5, first differs at 0",
+      "reason": "the rung-0 stat set differs: APT at the pin keeps or drops a row unlike the old fork, as in the rung-0 corpus deviations.json (presumed, not traced per case, Q4) (sent 5 of 5, first differs at 0)",
+      "decision": "D-S23X-39"
+    },
+    {
+      "case": "synthetic/rederived-walk-past-the-spent-budget-refuses",
+      "aspect": "status",
+      "detail": "no-market for threw",
+      "reason": "follows this case's searches deviation (rung0-stats): no-market for threw",
+      "decision": "D-S23X-39"
+    },
+    {
+      "case": "synthetic/expired-reused-subset-is-bought-again",
+      "aspect": "searches",
+      "detail": "sent 5 of 9, first differs at 0",
+      "reason": "APT at the pin disables an influence or property pseudo row the old fork kept enabled (presumed APT drift, not traced per case, Q4) (sent 5 of 9, first differs at 0)",
+      "decision": "D-S23X-39"
+    },
+    {
+      "case": "synthetic/expired-reused-subset-is-bought-again",
+      "aspect": "status",
+      "detail": "no-market for insufficient_data",
+      "reason": "follows this case's searches deviation (disabled): no-market for insufficient_data",
+      "decision": "D-S23X-39"
+    },
+    {
+      "case": "synthetic/expired-reused-subset-is-bought-again",
+      "aspect": "price",
+      "detail": "null for 0",
+      "reason": "follows this case's searches deviation (disabled): null for 0",
+      "decision": "D-S23X-39"
+    },
+    {
+      "case": "synthetic/expired-reused-fallback-is-bought-again",
+      "aspect": "searches",
+      "detail": "sent 5 of 10, first differs at 0",
+      "reason": "APT at the pin disables an influence or property pseudo row the old fork kept enabled (presumed APT drift, not traced per case, Q4) (sent 5 of 10, first differs at 0)",
+      "decision": "D-S23X-39"
+    },
+    {
+      "case": "synthetic/expired-reused-fallback-is-bought-again",
+      "aspect": "status",
+      "detail": "no-market for insufficient_data",
+      "reason": "follows this case's searches deviation (disabled): no-market for insufficient_data",
+      "decision": "D-S23X-39"
+    },
+    {
+      "case": "synthetic/expired-reused-fallback-is-bought-again",
+      "aspect": "price",
+      "detail": "null for 0",
+      "reason": "follows this case's searches deviation (disabled): null for 0",
+      "decision": "D-S23X-39"
+    },
+    {
+      "case": "synthetic/fallback-asking-the-subset-body-reads-its-own-page",
+      "aspect": "searches",
+      "detail": "sent 5 of 8, first differs at 0",
+      "reason": "APT at the pin disables an influence or property pseudo row the old fork kept enabled (presumed APT drift, not traced per case, Q4) (sent 5 of 8, first differs at 0)",
+      "decision": "D-S23X-39"
+    },
+    {
+      "case": "synthetic/fallback-asking-the-subset-body-reads-its-own-page",
+      "aspect": "status",
+      "detail": "no-market for insufficient_data",
+      "reason": "follows this case's searches deviation (disabled): no-market for insufficient_data",
+      "decision": "D-S23X-39"
+    },
+    {
+      "case": "synthetic/fallback-asking-the-subset-body-reads-its-own-page",
+      "aspect": "price",
+      "detail": "null for 0",
+      "reason": "follows this case's searches deviation (disabled): null for 0",
+      "decision": "D-S23X-39"
+    },
+    {
+      "case": "synthetic/fallback-reusing-the-subset-step-reads-its-own-page",
+      "aspect": "searches",
+      "detail": "sent 5 of 1, first differs at 0",
+      "reason": "the old run reused an earlier run's searches, its first sent one the oracle's count group or a rerun; the replay holds none of them (sent 5 of 1, first differs at 0)",
+      "decision": "D-S30X-6"
+    },
+    {
+      "case": "synthetic/fallback-reusing-the-subset-step-reads-its-own-page",
+      "aspect": "status",
+      "detail": "no-market for insufficient_data",
+      "reason": "follows this case's searches deviation (oracle-count): no-market for insufficient_data",
+      "decision": "D-S23X-38"
+    },
+    {
+      "case": "synthetic/fallback-reusing-the-subset-step-reads-its-own-page",
+      "aspect": "price",
+      "detail": "null for 0",
+      "reason": "follows this case's searches deviation (oracle-count): null for 0",
+      "decision": "D-S23X-38"
+    },
+    {
+      "case": "synthetic/shared-subset-step-expired-reruns-once-for-both-asks",
+      "aspect": "searches",
+      "detail": "sent 5 of 2, first differs at 0",
+      "reason": "the old run reused an earlier run's searches, its first sent one the oracle's count group or a rerun; the replay holds none of them (sent 5 of 2, first differs at 0)",
+      "decision": "D-S30X-6"
+    },
+    {
+      "case": "synthetic/shared-subset-step-expired-reruns-once-for-both-asks",
+      "aspect": "status",
+      "detail": "no-market for insufficient_data",
+      "reason": "follows this case's searches deviation (oracle-count): no-market for insufficient_data",
+      "decision": "D-S23X-38"
+    },
+    {
+      "case": "synthetic/shared-subset-step-expired-reruns-once-for-both-asks",
+      "aspect": "price",
+      "detail": "null for 0",
+      "reason": "follows this case's searches deviation (oracle-count): null for 0",
+      "decision": "D-S23X-38"
+    },
+    {
+      "case": "synthetic/rerun-keeps-the-valid-stored-rungs",
+      "aspect": "searches",
+      "detail": "sent 5 of 5, first differs at 0",
+      "reason": "the rung-0 stat set differs: APT at the pin keeps or drops a row unlike the old fork, as in the rung-0 corpus deviations.json (presumed, not traced per case, Q4) (sent 5 of 5, first differs at 0)",
+      "decision": "D-S23X-39"
+    },
+    {
+      "case": "synthetic/rerun-keeps-the-valid-stored-rungs",
+      "aspect": "status",
+      "detail": "no-market for ok",
+      "reason": "follows this case's searches deviation (rung0-stats): no-market for ok",
+      "decision": "D-S23X-39"
+    },
+    {
+      "case": "synthetic/rerun-keeps-the-valid-stored-rungs",
+      "aspect": "price",
+      "detail": "null for 109.5",
+      "reason": "follows this case's searches deviation (rung0-stats): null for 109.5",
+      "decision": "D-S23X-39"
+    },
+    {
+      "case": "synthetic/rerun-keeps-the-valid-stored-rungs",
+      "aspect": "band",
+      "detail": "null for {\"low\":103.8,\"high\":111.4}",
+      "reason": "follows this case's searches deviation (rung0-stats): null for {\"low\":103.8,\"high\":111.4}",
+      "decision": "D-S23X-39"
+    }
+  ]
+}

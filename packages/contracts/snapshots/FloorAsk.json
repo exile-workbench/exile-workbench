@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "chaos": {
+      "type": "number",
+      "minimum": 0
+    },
+    "amount": {
+      "type": "number",
+      "minimum": 0
+    },
+    "currency": {
+      "type": "string",
+      "pattern": "^[[\\p{Ll}&&\\p{Script=Latin}]0-9\\-]{1,64}$"
+    },
+    "indexed": {
+      "type": "string"
+    }
+  },
+  "required": ["chaos", "amount", "currency", "indexed"],
+  "additionalProperties": false
+}

@@ -1,0 +1,411 @@
+{
+  "oracle": "poe2/renderer/src: parseClipboard -> createPresets (the active preset) -> createTradeRequest over the suggester rung 0 (cloneStats + unimpose); pseudo rules on (#513); the live trade-data lookups stubbed to no-ops",
+  "item": "jewel-a9b0318e5b57.txt",
+  "opts": {
+    "league": "Standard",
+    "currency": null,
+    "listingType": "securable",
+    "collapseListings": "api",
+    "activateStockFilter": false,
+    "searchStatRange": 10,
+    "useEn": true,
+    "defaultAllSelected": false
+  },
+  "active": "filters.preset_pseudo",
+  "parsed": {
+    "rarity": "Rare",
+    "category": "Jewel",
+    "name": "Ruby",
+    "refName": "Ruby",
+    "itemLevel": 81,
+    "quality": null,
+    "isUnidentified": false,
+    "isCorrupted": false,
+    "isMirrored": false,
+    "isFractured": false,
+    "isSanctified": false,
+    "requires": null,
+    "note": null,
+    "unknownModifiers": [],
+    "newMods": [
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Flaming",
+          "tier": 1,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% increased Fire Damage",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_3962278098"
+                ],
+                "fractured": [
+                  "fractured.stat_3962278098"
+                ],
+                "rune": [
+                  "rune.stat_3962278098"
+                ],
+                "desecrated": [
+                  "desecrated.stat_3962278098"
+                ],
+                "crafted": [
+                  "crafted.stat_3962278098"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% increased Fire Damage"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 11,
+              "min": 5,
+              "max": 15
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Clashing",
+          "tier": 1,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% increased Melee Damage",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_1002362373"
+                ],
+                "fractured": [
+                  "fractured.stat_1002362373"
+                ],
+                "desecrated": [
+                  "desecrated.stat_1002362373"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% increased Melee Damage"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 15,
+              "min": 5,
+              "max": 15
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Raging",
+          "tier": 1,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "Gain # Rage on Melee Hit",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_2709367754"
+                ],
+                "fractured": [
+                  "fractured.stat_2709367754"
+                ],
+                "rune": [
+                  "rune.stat_2709367754"
+                ],
+                "desecrated": [
+                  "desecrated.stat_2709367754"
+                ],
+                "crafted": [
+                  "crafted.stat_2709367754"
+                ]
+              }
+            },
+            "translation": {
+              "string": "Gain # Rage on Melee Hit"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 1,
+              "min": 1,
+              "max": 1
+            }
+          }
+        ]
+      },
+      {
+        "info": {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Wild",
+          "tier": 1,
+          "tags": []
+        },
+        "stats": [
+          {
+            "ref": "#% increased Skill Speed while Shapeshifted",
+            "trade": {
+              "ids": {
+                "explicit": [
+                  "explicit.stat_918325986"
+                ],
+                "fractured": [
+                  "fractured.stat_918325986"
+                ],
+                "desecrated": [
+                  "desecrated.stat_918325986"
+                ]
+              }
+            },
+            "translation": {
+              "string": "#% increased Skill Speed while Shapeshifted"
+            },
+            "roll": {
+              "unscalable": false,
+              "dp": false,
+              "value": 3,
+              "min": 2,
+              "max": 4
+            }
+          }
+        ]
+      }
+    ],
+    "statsByType": [
+      {
+        "ref": "#% increased Fire Damage",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 11,
+            "min": 5,
+            "max": 15
+          }
+        ]
+      },
+      {
+        "ref": "#% increased Melee Damage",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 15,
+            "min": 5,
+            "max": 15
+          }
+        ]
+      },
+      {
+        "ref": "Gain # Rage on Melee Hit",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 1,
+            "min": 1,
+            "max": 1
+          }
+        ]
+      },
+      {
+        "ref": "#% increased Skill Speed while Shapeshifted",
+        "type": "explicit",
+        "sources": [
+          {
+            "value": 3,
+            "min": 2,
+            "max": 4
+          }
+        ]
+      }
+    ]
+  },
+  "filters": {
+    "searchExact": {
+      "baseType": "Ruby",
+      "baseTypeTrade": "Ruby"
+    },
+    "trade": {
+      "offline": false,
+      "onlineInLeague": false,
+      "listingType": "securable",
+      "listed": null,
+      "league": "Standard",
+      "collapseListings": "api"
+    },
+    "searchRelaxed": {
+      "category": "Jewel",
+      "disabled": false
+    },
+    "itemEditorSelection": {
+      "disabled": true,
+      "editing": false,
+      "value": "None"
+    },
+    "corrupted": {
+      "value": false,
+      "twice": false,
+      "exact": false
+    },
+    "rarity": {
+      "value": "nonunique",
+      "disabled": false
+    }
+  },
+  "stats": [
+    {
+      "tradeId": [
+        "explicit.stat_3962278098"
+      ],
+      "statRef": "#% increased Fire Damage",
+      "text": "#% increased Fire Damage",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Flaming",
+          "tier": 1,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 11,
+        "min": 9,
+        "default": {
+          "min": 9,
+          "max": 13
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.6
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_1002362373"
+      ],
+      "statRef": "#% increased Melee Damage",
+      "text": "#% increased Melee Damage",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "prefix",
+          "name": "Clashing",
+          "tier": 1,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 15,
+        "min": 13,
+        "default": {
+          "min": 13,
+          "max": 15
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 1
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_2709367754"
+      ],
+      "statRef": "Gain # Rage on Melee Hit",
+      "text": "Gain # Rage on Melee Hit",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of Raging",
+          "tier": 1,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 1,
+        "min": 1,
+        "default": {
+          "min": 1,
+          "max": 2
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 1
+      }
+    },
+    {
+      "tradeId": [
+        "explicit.stat_918325986"
+      ],
+      "statRef": "#% increased Skill Speed while Shapeshifted",
+      "text": "#% increased Skill Speed while Shapeshifted",
+      "tag": "explicit",
+      "disabled": true,
+      "hidden": null,
+      "option": null,
+      "oils": null,
+      "sources": [
+        {
+          "type": "explicit",
+          "generation": "suffix",
+          "name": "of the Wild",
+          "tier": 1,
+          "tags": []
+        }
+      ],
+      "roll": {
+        "value": 3,
+        "min": 2,
+        "default": {
+          "min": 2,
+          "max": 4
+        },
+        "dp": false,
+        "isNegated": false,
+        "goodness": 0.5
+      }
+    }
+  ],
+  "rung0": {
+    "stats": [
+      "explicit.stat_3962278098",
+      "explicit.stat_1002362373",
+      "explicit.stat_2709367754",
+      "explicit.stat_918325986"
+    ],
+    "body": "{\"query\":{\"status\":{\"option\":\"securable\"},\"stats\":[{\"type\":\"and\",\"filters\":[{\"id\":\"explicit.stat_3962278098\",\"value\":{\"min\":9},\"disabled\":false},{\"id\":\"explicit.stat_1002362373\",\"value\":{\"min\":13},\"disabled\":false},{\"id\":\"explicit.stat_2709367754\",\"value\":{\"min\":1},\"disabled\":false},{\"id\":\"explicit.stat_918325986\",\"value\":{\"min\":3},\"disabled\":false}]}],\"filters\":{\"trade_filters\":{\"filters\":{\"collapse\":{\"option\":\"true\"}}},\"type_filters\":{\"filters\":{\"category\":{\"option\":\"jewel\"},\"rarity\":{\"option\":\"nonunique\"}}},\"misc_filters\":{\"filters\":{\"identified\":{\"option\":\"true\"},\"corrupted\":{\"option\":\"false\"},\"mirrored\":{\"option\":\"false\"},\"sanctified\":{\"option\":\"false\"}}}}},\"sort\":{\"price\":\"asc\"}}",
+    "bodyError": null
+  }
+}
