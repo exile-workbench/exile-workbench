@@ -1,17 +1,19 @@
 # pob
 
 Runs Path of Building itself and answers a build's numbers (spec S40). It knows no
-daemon, no store and no trade: the clock, the files and the process start come in as dependencies.
+daemon, no store and no trade: the clock, the log, the doors to a site and the settings come in as dependencies.
 
-| Folder         | Holds                                                                                  |
-| -------------- | -------------------------------------------------------------------------------------- |
-| `src/engine/`  | the Lua host, PoB's boot file, the engine child and the messages to it (`protocol.ts`) |
-| `src/changes/` | a change, a candidate and a list by name in the caller's words (`change.ts`)           |
-| `src/items/`   | the id of an item text                                                                 |
-| `src/measure/` | a measured candidate as data (`row.ts`)                                                |
-| `src/builds/`  | a held build (`build.ts`): reading, its id, the store                                  |
-| `src/answers/` | what a command answers (`answer.ts`), the basis and the headline                       |
-| `src/why/`     | what makes a number: the formulas (`formulas.ts`), their proof, the sources            |
+| Folder         | Holds                                                                                                                                  |
+| -------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/host/`    | what a program does to run the commands: opens Path of Building (`open.ts`), runs a command with its log line, shows them as MCP tools |
+| `build/`       | what the build of such a program puts beside it                                                                                        |
+| `src/engine/`  | the Lua host, PoB's boot file, the engine child and the messages to it (`protocol.ts`)                                                 |
+| `src/changes/` | a change, a candidate and a list by name in the caller's words (`change.ts`)                                                           |
+| `src/items/`   | the id of an item text                                                                                                                 |
+| `src/measure/` | a measured candidate as data (`row.ts`)                                                                                                |
+| `src/builds/`  | a held build (`build.ts`): reading, its id, the store                                                                                  |
+| `src/answers/` | what a command answers (`answer.ts`), the basis and the headline                                                                       |
+| `src/why/`     | what makes a number: the formulas (`formulas.ts`), their proof, the sources                                                            |
 
 - One process holds one PoB: `openLua` refuses a second one, since PoB owns the working folder and its DLLs.
 - PoB writes no file: every attempt is refused and counted. Its prints go to a list of the last 200 lines.

@@ -24,6 +24,7 @@ const depsOf = (): PopupDeps => ({
     log: () => undefined,
   }),
   now: () => 1_000_000,
+  leagueRefresh: () => 'done',
 });
 
 // One popup window: its form as rendered from a fresh load, its writes collected so a test can await them.

@@ -92,6 +92,8 @@ The assistant finds the words; the numbers come from Path of Building, for both 
 
 The build is a made-up one and the chat is drawn, but the numbers are what `load`, `try` and `rank` answered for it.
 
+To have only these tools, without the rest of Exile Workbench: [`apps/pob-mcp`](apps/pob-mcp/README.md), 17 of them, as a server that a client starts itself.
+
 **Connect Claude Code**, in PowerShell, with the program running:
 
 ```powershell
@@ -130,15 +132,17 @@ button makes a stash search for the items above a price.
 
 ![A made-up build on pobb.in: a click on a ring opened a trade search with the ring's four lines as minimum values](.github/media/extension-click-to-trade.png)
 
-The page is drawn with a made-up build; the search and the note in the corner are the extension's own. The note says the search was not
-counted because the program was not running at that moment.
+The page is drawn with a made-up build; the search and the note in the corner are the extension's own.
 
 To install it in Chrome, after steps 1 to 3 of [Build from source](#build-from-source):
 
 1. `pnpm --filter @exile-workbench/browser-ext build`
 2. Open `chrome://extensions` and turn on Developer mode.
 3. Press "Load unpacked" and take the folder `apps\browser-ext\.output\chrome-mv3`.
-4. Start Exile Workbench, open the Hub's About page in the same browser, press Pair and confirm it in the extension's popup. The extension takes the league from the program.
+
+That is enough for pobb.in: it takes the current league by itself, and its popup lets you pick another. The poe.ninja prices need the program:
+with Exile Workbench running, open the Hub's About page in the same browser, press "Pair the browser extension" and confirm it in the
+extension's popup. Paired, it uses the program's league, and its searches count against the same rate limits as the program's own.
 
 ## Plugins
 

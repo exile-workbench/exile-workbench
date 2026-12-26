@@ -24,6 +24,21 @@ Status: accepted.
 - **TypeScript with the official `@modelcontextprotocol/sdk`.** Every alternative still reaches PoB through FFI or a process
   boundary. Rejected: Python with lupa (a stock LuaJIT), a server inside LuaJIT (no SDK), Rust with mlua (a second language for no gain).
 
+## Amendment (26.12.2026): a second host, the MCP server on its own
+
+`apps/pob-mcp` serves the same commands to an MCP client over standard input and output, for a user without Exile Workbench.
+
+- **One host, two programs.** Opening Path of Building, running a command and showing the commands as tools stand in
+  `packages/pob/src/host`; the daemon module and `apps/pob-mcp` each bring a clock, a log, the doors and the transport.
+- **No port, no token, no request to a site.** The client owns the process: a closed pipe ends it. The commands that ask a site
+  (`characters`, `upgrades`, `listing`, `price`) are not listed, and `load` takes no link and no character's name.
+- **A folder a process.** The stores have one writer, and every client starts a server of its own. Each server holds a
+  numbered folder by a file Windows shares with nobody, so a killed server leaves no lock behind.
+- **Rejected: one shared server on a port.** It would need a start, a stop and a token, which is the daemon.
+
+Strongest argument against: a build held in one client is not known in another. A build is loaded again in a second, and two
+writers of one store lose saves.
+
 ## Parallel evaluation
 
 PoB is single-threaded, so parallelism is processes. Measured before the decision, on a 32-thread desktop: one pass 6 ms (median),

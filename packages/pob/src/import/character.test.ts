@@ -39,7 +39,7 @@ describe('a character by name', () => {
     while (texts.length < names.length) {
       texts.push(refusalText(await fromCharacter(asked, doors.port, nobodyLeaves())));
     }
-    const said = 'daemon-refused: The character was not read, nothing was loaded. The daemon says:';
+    const said = 'daemon-refused: The character was not read, nothing was loaded. The answer was:';
     expect(texts).toEqual([
       `${said} agent cap\nhint: wait 3600 s, then give the same call again`,
       `${said} budget\nhint: wait 120 s, then give the same call again`,
@@ -61,7 +61,7 @@ describe('a character by name', () => {
     expect(refusals.length).toBeGreaterThan(5);
     for (const { message } of refusals) {
       expect(refusalText(await fromCharacter(poe2, port, nobodyLeaves()))).toContain(
-        `The daemon says: ${message}\n`,
+        `The answer was: ${message}\n`,
       );
     }
   });
@@ -70,7 +70,7 @@ describe('a character by name', () => {
     const off = { ok: false, code: 'off', message: 'the agent module is off' } as const;
     const { port } = fakeDoors({ character: [off] });
     expect(refusalText(await fromCharacter(asked, port, nobodyLeaves()))).toBe(
-      'off: The character was not read, nothing was loaded. The daemon says: the agent module is off\nhint: none',
+      'off: The character was not read, nothing was loaded. The answer was: the agent module is off\nhint: none',
     );
   });
 
@@ -108,7 +108,7 @@ describe('a character by name', () => {
     const misspelt = { ...asked, character: 'caracter3' } as const;
     const text = refusalText(await fromCharacter(misspelt, doors.port, nobodyLeaves()));
     expect(text).toMatch(
-      /^daemon-refused: .* The daemon says: character not found\nhint: the closest of the \d+ characters in Path of Exile 1, as of 2026-09-17 08:00 UTC: Character3, .*`characters` lists them all$/u,
+      /^daemon-refused: .* The answer was: character not found\nhint: the closest of the \d+ characters in Path of Exile 1, as of 2026-09-17 08:00 UTC: Character3, .*`characters` lists them all$/u,
     );
     expect(text).not.toContain('Account1');
     expect(doors.asked.map(([door]) => door)).toEqual(['character', 'characters']);
@@ -167,7 +167,7 @@ describe('the command characters', () => {
       },
     });
     expect(refusalText(await listCharacters({ game: 'poe2' }, port, nobodyLeaves()))).toBe(
-      'daemon-refused: The characters were not read. The daemon says: budget\nhint: wait 120 s, then give the same call again',
+      'daemon-refused: The characters were not read. The answer was: budget\nhint: wait 120 s, then give the same call again',
     );
   });
 

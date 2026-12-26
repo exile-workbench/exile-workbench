@@ -90,7 +90,8 @@ const rateLimitedObserve = (): unknown => {
 // Stores the pairing and the last PoE1 league from an extension page, as Confirm and the popup's /status read do.
 const prepare = async (context: BrowserContext, extensionId: string, pairing: object) => {
   const popup = await context.newPage();
-  await popup.goto(`chrome-extension://${extensionId}/popup.html`);
+  // A page of the extension that is no popup: an open popup reads the daemon's leagues over the stored ones.
+  await popup.goto(`chrome-extension://${extensionId}/manifest.json`);
   await popup.evaluate(
     `chrome.storage.local.set({ 'ew.pairing': ${JSON.stringify(pairing)}, 'ew.leagues': { poe1: 'Standard', poe2: '' } })`,
   );

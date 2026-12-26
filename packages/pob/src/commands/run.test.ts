@@ -197,7 +197,7 @@ describe('run', () => {
   });
 
   it.each([
-    ['off', 'off', 'the daemon is stopping'],
+    ['off', 'off', 'the program is stopping'],
     ['busy', 'busy', '16 requests wait for this engine already'],
     ['engine-timeout', 'engine-timeout', 'a request got no answer within 60 s'],
     ['bug', 'engine-died', 'serve.lua:3: attempt to index a nil value\nstack traceback'],

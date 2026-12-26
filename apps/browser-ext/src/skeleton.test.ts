@@ -37,6 +37,11 @@ describe('browser-ext skeleton', () => {
     expect(ignored).toEqual(expect.arrayContaining(['.output/', '.wxt/']));
   });
 
+  it('the manifest shows the one version of the program, the root package.json (S38 R4)', () => {
+    expect(configText).toContain("import product from '../../package.json' with { type: 'json' };");
+    expect(configText).toContain('version: product.version,');
+  });
+
   it('the daemon token header is named in one source file, the daemon client: no other file builds a daemon request (S32 R8: a 401 there removes the pairing)', () => {
     const naming = Object.entries(SOURCES)
       // HTTP header names are case-insensitive: 'X-Apt-Token' builds the same request.

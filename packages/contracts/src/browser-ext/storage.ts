@@ -1,6 +1,7 @@
-// S32 data, R7, R8, S33 R10: the extension's stored shapes, read back from chrome.storage through these schemas: the pairing (`ew.pairing`), the pending pairing (`ew.pairing.pending`), the last leagues read from /status (`ew.leagues`) and the user's settings (`ew.settings`, one table of 14 rows and the schema derived from it).
+// S32 data, R7, R8, S33 R10: the extension's stored shapes, read back from chrome.storage through these schemas: the pairing (`ew.pairing`), the pending pairing (`ew.pairing.pending`), the last leagues read from /status (`ew.leagues`), an unpaired extension's league picks and the trade site's lists (`ew.leaguePicks`, `ew.leagueLists`) and the user's settings (`ew.settings`, one table of 14 rows and the schema derived from it).
 import { z } from 'zod';
 import { DaemonOriginSchema, DaemonTokenSchema } from '../common/daemon.ts';
+import { LeagueIdSchema } from '../common/ids.ts';
 import type { SameType } from '../common/type-equal.ts';
 
 /** The daemon the extension is paired with: always `http://127.0.0.1:<port>`, a 64-hex token. */
@@ -9,8 +10,15 @@ export type StoredPairing = { readonly origin: string; readonly token: string };
 /** A pairing the Hub proposed, waiting for the user's Confirm in the popup until `expiresAt` (wall-clock ms). */
 export type StoredPendingPairing = StoredPairing & { readonly expiresAt: number };
 
-/** The last configured leagues read from /status, `''` when not set (X114). */
+/** One league name per game, `''` when not set: the last ones read from /status (X114), or an unpaired user's picks. */
 export type StoredLeagues = { readonly poe1: string; readonly poe2: string };
+
+/** The trade site's league names in its own order, empty for a game whose list was never read, and when both were last asked (wall-clock ms). */
+export type StoredLeagueLists = {
+  readonly askedAtMs: number;
+  readonly poe1: readonly string[];
+  readonly poe2: readonly string[];
+};
 
 const origin = DaemonOriginSchema;
 const token = DaemonTokenSchema;
@@ -30,6 +38,17 @@ export const StoredLeaguesSchema: z.ZodType<StoredLeagues> = storedLeaguesRaw sa
   StoredLeagues,
   typeof storedLeaguesRaw
 >;
+
+const leagueNames = z.array(
+  z.string().refine((name) => LeagueIdSchema.safeParse(name).success, 'not a league name'),
+);
+const storedLeagueListsRaw = z.strictObject({
+  askedAtMs: z.int(),
+  poe1: leagueNames,
+  poe2: leagueNames,
+});
+export const StoredLeagueListsSchema: z.ZodType<StoredLeagueLists> =
+  storedLeagueListsRaw satisfies SameType<StoredLeagueLists, typeof storedLeagueListsRaw>;
 
 /**
  * The 14 settings of `ew.settings` in the popup's order (S33 R10, `pts: src/lib/settings.ts:8-105`): kind, default and

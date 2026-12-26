@@ -51,7 +51,7 @@ const endOf = (held: unknown): CheckEnd => z.custom<CheckEnd>(isOwn).parse(held)
 const END_WORDS = {
   'out-of-time': 'out of time',
   cancelled: 'cancelled',
-  off: 'the daemon is stopping',
+  off: 'the program is stopping',
 } as const satisfies Readonly<Record<NonNullable<HeldRun['endedBy']>, string>>;
 
 const waitingRow = ({ attempts, ...assumption }: Waiting, why: string): CheckedAssumption => ({

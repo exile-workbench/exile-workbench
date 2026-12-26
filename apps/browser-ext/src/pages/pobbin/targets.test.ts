@@ -257,7 +257,20 @@ describe('toast', () => {
         kind: 'answered',
         value: { kind: 'failed', toast: 'a search is already running in this tab' },
       }),
-    ).toEqual({ tone: 'pending', text: 'still waiting for the bank: one search at a time' });
+    ).toEqual({ tone: 'pending', text: 'still opening the last search: one at a time' });
+  });
+
+  it('with no program paired an open says nothing of a bank, and names the league it assumed on its own line', () => {
+    const opened = { kind: 'opened', itemName: 'Gale Band', unmatched: [], counted: null };
+    const assumed = { ...opened, leagueNote: 'Searched in Standard.' };
+
+    expect(toastOf({ kind: 'answered', value: opened })).toEqual({
+      tone: 'info',
+      text: 'Opened "Gale Band"',
+    });
+    expect(toastOf({ kind: 'answered', value: assumed }).text).toBe(
+      'Opened "Gale Band"\nSearched in Standard.',
+    );
   });
 
   it('an uncounted open says so, a failure shows its text, and no answer or an answer of another shape asks to click again', () => {

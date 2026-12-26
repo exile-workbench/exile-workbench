@@ -1,4 +1,4 @@
-// @layer e2e. S32 R2, R3, R4, R20, AC1, AC3, AC8 (the bundle scan): the build this run made holds exactly the expected manifest, no built file loads remote code or evaluates a string, the content bundle names no storage, pairing key or token header, the GGG API appears only in the worker's tap filter, and the loaded extension's id is EXTENSION_ID.
+// @layer e2e. S32 R2, R3, R4, R20, AC1, AC3, AC8 (the bundle scan): the build this run made holds exactly the expected manifest, no built file loads remote code or evaluates a string, the content bundle names no storage, pairing key or token header, the GGG API appears only as the tap's filter, in the worker and in the popup, which asks the league lists by it, and the loaded extension's id is EXTENSION_ID.
 import { loadScaledMs, slotPerTest } from '@exile-workbench/config/testing';
 import { readdir, readFile } from 'node:fs/promises';
 import { join, relative } from 'node:path';
@@ -39,7 +39,7 @@ const filesUnder = async (root: string): Promise<readonly { path: string; text: 
 describe('built manifest', () => {
   slotPerTest();
   it(
-    'the built manifest deep-equals expected-manifest.ts, no built file holds R3 patterns, content bundles hold no storage., ew.pairing or x-apt-token, and pathofexile.com/api appears only in the worker chunk',
+    'the built manifest deep-equals expected-manifest.ts, no built file holds R3 patterns, content bundles hold no storage., ew.pairing or x-apt-token, and pathofexile.com/api appears only in the worker and the popup chunk',
     async () => {
       const dir = await builtExtension();
       const files = await filesUnder(dir);
@@ -61,13 +61,21 @@ describe('built manifest', () => {
       );
       expect(leaks).toEqual([]);
 
-      // The manifest's host permissions are R2's own; among the code, only the worker chunk names the API.
+      // The manifest's host permissions are R2's own; among the code, only the worker and the popup name the API.
       const api = files
         .filter((f) => f.path !== 'manifest.json')
-        .map((f) => ({ path: f.path, count: [...f.text.matchAll(GGG_API)].length }))
+        .map((f) => ({
+          path: f.path.startsWith('chunks/popup-') ? 'chunks/popup.js' : f.path,
+          count: [...f.text.matchAll(GGG_API)].length,
+        }))
         .filter((f) => f.count > 0);
-      // The worker chunk alone, once per entry of the tap's url filter.
-      expect(api).toEqual([{ path: 'background.js', count: TRADE_API_URLS.length }]);
+      // Each once per entry of the tap's url filter; the popup asks an unpaired user's league lists.
+      expect(new Set(api)).toEqual(
+        new Set([
+          { path: 'background.js', count: TRADE_API_URLS.length },
+          { path: 'chunks/popup.js', count: TRADE_API_URLS.length },
+        ]),
+      );
     },
     TEST_MS,
   );

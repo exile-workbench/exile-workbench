@@ -16,9 +16,8 @@ const PAGE_PATH = '/poe1/economy/covens/currency';
 const TEST_MS = loadScaledMs(60_000);
 const STEP_MS = 15_000;
 const SETUP_MS = loadScaledMs(30_000);
-// The worker's answer with no PoE1 league known (lib/ninja/prices.ts UNAVAILABLE_TEXT['no-league']: a fresh profile,
-// no daemon) and the page's text for a message the worker never answered.
-const NO_LEAGUE_TEXT = 'set the PoE1 league in Exile Workbench';
+// The worker's answer with no program paired (lib/ninja/prices.ts UNAVAILABLE_TEXT['unpaired']: a fresh profile) and the page's text for a message the worker never answered.
+const UNPAIRED_TEXT = 'Prices and stash filters come from the Exile Workbench program';
 const NO_ANSWER_TEXT = 'no response, click again';
 // The page's league (its URL slug) as the daemon names it.
 const DAEMON_LEAGUE = 'Covens';
@@ -133,7 +132,7 @@ const partsOf = (rows: readonly AxRow[]): readonly Part[] =>
 describe('poe.ninja page', () => {
   slotPerTest();
   it(
-    'a trusted click on Create Filter on the recorded PoE1 economy page is answered by the worker (its no-league reason), not left without an answer',
+    'a trusted click on Create Filter on the recorded PoE1 economy page is answered by the worker (what needs the program), not left without an answer',
     async () => {
       await withExtension(
         { extensionDir: run.extensionDir, hostMap: { [NINJA_HOST]: ninjaPort() } },
@@ -145,7 +144,7 @@ describe('poe.ninja page', () => {
 
           await expect
             .poll(async () => accessibleText(cdp), { timeout: STEP_MS })
-            .toContain(NO_LEAGUE_TEXT);
+            .toContain(UNPAIRED_TEXT);
           expect(await accessibleText(cdp)).not.toContain(NO_ANSWER_TEXT);
         },
       );
@@ -173,7 +172,8 @@ describe('poe.ninja page', () => {
               origin: `https://${NINJA_HOST}`,
             });
             const popup = await context.newPage();
-            await popup.goto(`chrome-extension://${extensionId}/popup.html`);
+            // A page of the extension that is no popup: an open popup reads the daemon's leagues over the stored ones.
+            await popup.goto(`chrome-extension://${extensionId}/manifest.json`);
             const local = {
               'ew.pairing': { origin, token: daemon.token },
               'ew.leagues': { poe1: DAEMON_LEAGUE, poe2: '' },

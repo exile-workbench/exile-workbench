@@ -12,7 +12,7 @@ import { differingOutputs } from '../engine/reference.ts';
 import { reasonOf } from '../files/json-file.ts';
 import type { LineStore } from '../lines/line-store.ts';
 import { textOf } from '../same/elements.ts';
-import { type SaveFolders, targetOf } from './name.ts';
+import { type SaveFolders, type SaveRules, targetOf } from './name.ts';
 import type { SaveDeps } from './pending.ts';
 import { createRecords, type SaveRecords, sha256Of } from './records.ts';
 import { createSaver, type Saver, type SaveOutcome } from './replace.ts';
@@ -22,6 +22,7 @@ import type { BuildSaves, OldFile, RewrittenCheck, SaveAsk, SavedBuild } from '.
 export type BuildSavesDeps = SaveDeps & {
   /** The setting `pob.buildsFolder` of each game, null when it is empty. */
   readonly buildsFolders: SaveFolders['builds'];
+  readonly saveRules: SaveRules;
   readonly builds: Pick<BuildStore, 'get' | 'put'>;
   readonly lines: Pick<LineStore, 'join'>;
 };
@@ -128,6 +129,14 @@ const notesOf = (bytes: Uint8Array): readonly string[] | null => {
   return root.ok ? notesIn(root.value) : null;
 };
 
+const ROOTS: readonly string[] = ['PathOfBuilding', 'PathOfBuilding2'] as const;
+
+/** Of either game, whatever versions it names. */
+const isBuild = (bytes: Uint8Array): boolean => {
+  const root = parseBuildXml(new TextDecoder().decode(bytes));
+  return root.ok && ROOTS.includes(root.value.name);
+};
+
 type Replaced = Extract<OldFile, { readonly kind: 'replaced' }>;
 
 const notesLeft = (old: Uint8Array, text: Uint8Array): Replaced['notes'] => {
@@ -218,8 +227,8 @@ class FolderBuildSaves implements BuildSaves {
 
   readonly save: BuildSaves['save'] = async (ask) => {
     const { build, to, measure } = ask;
-    const { files, builds, dataDir, buildsFolders } = this.#deps;
-    const folders = { dataDir, builds: buildsFolders };
+    const { files, builds, dataDir, buildsFolders, saveRules } = this.#deps;
+    const folders = { dataDir, builds: buildsFolders, rules: saveRules };
     const target = await targetOf({ ...to, game: build.game, folders, files });
     if (!target.ok) {
       return target;
@@ -316,6 +325,13 @@ class FolderBuildSaves implements BuildSaves {
       return refuse(
         'file-unreadable',
         `Nothing was written: there is a file at ${path} and it cannot be read: ${reasonOf(error)}.`,
+      );
+    }
+    if (!isBuild(bytes)) {
+      return refuse(
+        'own-file',
+        `Nothing was written: the file ${path} is no build of Path of Building, or not a whole one. Such a file is never replaced.`,
+        'another `name`',
       );
     }
     const owner = await this.#saver.ownerOf(path, bytes);

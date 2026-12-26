@@ -4,6 +4,8 @@ Status: accepted.
 
 Name: **Exile Workbench**. Repository `exile-workbench`, npm scope `@exile-workbench`. No "Path of" in any name: it is GGG's
 trademark, "Exile" alone is not. "Workbench" is descriptive, so the name is free to use and not distinctive.
+Exception (26.12.2026): a tool for Path of Building may carry that program's name, as `path-of-building-mcp` does, since it says
+what the tool runs.
 
 ## Decision
 
@@ -13,6 +15,7 @@ trademark, "Exile" alone is not. "Workbench" is descriptive, so the name is free
   - `apps/daemon`: the Node process that owns all data, the trade bank, workers and the Hub (its web UI).
   - `apps/overlay`: one Electron overlay. Vendored upstream APT main, the APT renderer for PoE1 and
     the Exiled Exchange 2 renderer for PoE2 (ADR-0005). One process at a time, for the game being played.
+  - `apps/pob-mcp`: the MCP server of Path of Building on its own, without the daemon (ADR-0006).
   - `apps/browser-ext`: one extension for both games, with features per page (trade and trade2, the PoE1 and PoE2 pages of
     pobb.in, poe.ninja).
   - `packages/`: `contracts` (zod), `game-data`, `trade` (client and bank), `pricing`, `store`, `pob` (ADR-0006),

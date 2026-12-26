@@ -34,4 +34,10 @@ Every check ends in one of three ways: exit code 0 good, 1 bad, 2 did not run. A
 - Awakened PoE Trade and Exiled Exchange 2 are submodules. Never edit `vendor/`: our changes to them are the files in `patches/`.
 - Exiled Exchange 2 asks its contributors not to use AI agents. Send that project nothing an agent wrote.
 
+## The repositories of single tools
+
+The browser extension and the Path of Building MCP server have repositories of their own, written from this one: `node scripts/parts/publish.mjs`
+publishes them, [`parts/README.md`](parts/README.md) says how. Issues are welcome there. A pull request there is not merged: its change is made
+here, with its author kept, and the pull request is closed with a link to the commit. The paths are the same, so a patch applies to both.
+
 By sending a change you agree that it is published under the licence in [`LICENSE`](LICENSE).

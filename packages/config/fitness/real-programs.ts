@@ -35,6 +35,11 @@ export const REAL_PROGRAMS = [
     ],
   },
   {
+    program: 'PoB behind its own MCP server',
+    shows: 'the built server between a client and the real engines: its streams, folders and end',
+    files: ['apps/pob-mcp/src/main.e2e.test.ts'],
+  },
+  {
     program: 'Windows files',
     shows: 'what NTFS and a killed process leave of a file',
     files: ['packages/pob/test/replace.e2e.test.ts', 'packages/pob/test/save-stopped.e2e.test.ts'],
@@ -149,6 +154,7 @@ export const REAL_PROGRAMS = [
       'apps/browser-ext/test/e2e/pairing.e2e.test.ts',
       'apps/browser-ext/test/e2e/pobbin-poe2.e2e.test.ts',
       'apps/browser-ext/test/e2e/pobbin.e2e.test.ts',
+      'apps/browser-ext/test/e2e/standalone.e2e.test.ts',
       'apps/browser-ext/test/e2e/tap.e2e.test.ts',
       'apps/browser-ext/test/harness/harness.e2e.test.ts',
       'apps/browser-ext/test/probe/platform.e2e.test.ts',

@@ -75,7 +75,7 @@ const savedRows = (
   ...(isListedByPob
     ? []
     : [
-        `Path of Building does not list this file: the setting \`pob.buildsFolder\` for ${GAME_NAMES[build.game]} is empty, so it stands in the data folder of the daemon. With the folder of builds set there, saves go where Path of Building lists them`,
+        `Path of Building does not list this file: the setting \`pob.buildsFolder\` for ${GAME_NAMES[build.game]} is empty, so it stands in the data folder. With the folder of builds set there, saves go where Path of Building lists them`,
       ]),
   notCompared === null
     ? 'An engine loaded the saved text: every output equals the one the build was measured at'

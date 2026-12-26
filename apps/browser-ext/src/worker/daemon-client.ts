@@ -14,7 +14,7 @@ import type {
 } from '@exile-workbench/contracts';
 import type { StoredPairing } from '@exile-workbench/contracts/browser-ext';
 import type { GrantOutcome } from './grant.ts';
-import { clearPairing, readPairing } from './state.ts';
+import { readPairing, refusePairing } from './state.ts';
 
 /** The bound of every daemon call (S32 timer table: observe, pairing reads, popup `/status`). */
 export const DAEMON_CALL_TIMEOUT_MS = 5000;
@@ -118,7 +118,7 @@ const boundedSend =
 const dropPairingIf = async (token: string, log: Log): Promise<void> => {
   try {
     if ((await readPairing())?.token === token) {
-      await clearPairing();
+      await refusePairing();
     }
   } catch {
     log('pairing removal failed: storage refused');

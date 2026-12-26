@@ -10,7 +10,7 @@ type EndCode = 'cancelled' | 'out-of-time' | 'off';
 const END_WORDS = {
   cancelled: 'cancelled',
   'out-of-time': 'out of time',
-  off: 'the daemon is stopping',
+  off: 'the program is stopping',
 } as const satisfies Readonly<Record<EndCode, string>>;
 
 /** Why the signal of a run fell: what was not reached carries this code and these words. */
@@ -385,7 +385,7 @@ class RunRegistry {
     const ago = minutes === 0 ? 'less than a minute' : `${String(minutes)} min`;
     return refused({
       code: 'unknown-run',
-      message: `No run "${runId}" is held. The daemon started ${ago} ago and holds none from before that; of the finished ones it keeps the newest ${String(MAX_FINISHED)}, fewer when they are big.`,
+      message: `No run "${runId}" is held. The program started ${ago} ago and holds none from before that; of the finished ones it keeps the newest ${String(MAX_FINISHED)}, fewer when they are big.`,
       hint: 'the same call again starts a new run',
     });
   }

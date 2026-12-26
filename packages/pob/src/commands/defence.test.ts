@@ -360,6 +360,6 @@ describe('a run that outlives its call', () => {
       'NOT FINISHED: 0 measurements done, how many are left is not known yet. The work goes on: `run` with `run_id` r1 answers the rest, with `cancel` true it ends it\nThe build itself is being read and measured first',
     );
     await t.runs.stop();
-    expect(await t.read('r1')).toBe('off: `defence` measured nothing: the daemon is stopping.');
+    expect(await t.read('r1')).toBe('off: `defence` measured nothing: the program is stopping.');
   });
 });

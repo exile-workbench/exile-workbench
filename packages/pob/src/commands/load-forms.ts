@@ -59,21 +59,37 @@ export const importFormOf = ({
   return file !== undefined && JSON_FILE.test(file) ? { kind: 'file', path: file, game } : null;
 };
 
-const FORMS =
-  "`file`: the absolute path of a .xml, .txt or .json on this PC; `code`: an export code; `xml`: the XML text; `link`: the address of a build on a build site; `character`: the name of one of the user's characters, with `game`; `character_json`: the JSON of one; `ladder`: `<account>/<name>`, with `game`";
+const FORMS = {
+  file: 'the absolute path of a .xml, .txt or .json on this PC',
+  code: 'an export code',
+  xml: 'the XML text',
+  link: 'the address of a build on a build site',
+  character: "the name of one of the user's characters, with `game`",
+  character_json: 'the JSON of a character',
+  ladder: '`<account>/<name>`, with `game`',
+} as const;
 
-/** Why these arguments are no load, null when they are one. */
-export const argumentsRefusal = (args: LoadArgs): ReturnType<typeof refuse> | null => {
+const formsRefusal = (given: number, hidden: readonly string[]): ReturnType<typeof refuse> => {
+  const forms = Object.entries(FORMS).filter(([name]) => !hidden.includes(name));
+  const names = forms.map(([name]) => `\`${name}\``);
+  return refuse(
+    'bad-arguments',
+    `\`load\` takes exactly one of ${names.slice(0, -1).join(', ')} and ${names.at(-1) ?? ''}, ${String(given)} were given. Nothing was loaded.`,
+    forms.map(([name, what]) => `\`${name}\`: ${what}`).join('; '),
+  );
+};
+
+/** Why these arguments are no load, null when they are one. `hidden`: the forms the host does not show. */
+export const argumentsRefusal = (
+  args: LoadArgs,
+  hidden: readonly string[] = [],
+): ReturnType<typeof refuse> | null => {
   const { file, code, xml, link, ladder, character, characterJson, fresh, game, stage } = args;
   const given = [file, code, xml, link, ladder, character, characterJson].filter(
     (each) => each !== undefined,
   );
   if (given.length !== 1) {
-    return refuse(
-      'bad-arguments',
-      `\`load\` takes exactly one of \`file\`, \`code\`, \`xml\`, \`link\`, \`character\`, \`character_json\` and \`ladder\`, ${String(given.length)} were given. Nothing was loaded.`,
-      FORMS,
-    );
+    return formsRefusal(given.length, hidden);
   }
   const form = importFormOf(args);
   if ((ladder !== undefined || character !== undefined) && game === undefined) {

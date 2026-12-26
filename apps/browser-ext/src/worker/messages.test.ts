@@ -4,6 +4,7 @@ import { fakeBrowser } from 'wxt/testing/fake-browser';
 import type { ExtMessage } from '@exile-workbench/contracts/browser-ext';
 import { handleContentMessage, type ContentAnswer, type ContentMessageDeps } from './messages.ts';
 import { TRADE_SITE_ORIGIN } from './family.ts';
+import { clearPairing, writePairing } from './state.ts';
 
 const OWN_ID = 'abcdefghijklmnopabcdefghijklmnop';
 const TRADE_TAB = {
@@ -222,19 +223,27 @@ describe('content messages', () => {
       await from('https://evil.pobb.in/abcde'),
     ];
     const byDefault = await from('https://pobb.in/abcde');
+    await writePairing({ origin: 'http://127.0.0.1:17860', token: 'ab'.repeat(32) });
     await fakeBrowser.storage.sync.set({
       'ew.settings': { clickBind: 'ctrl+shift+mouse1', autoExpandFilters: false },
     });
     const stored = await from('https://pobb.in/abcde');
+    await clearPairing();
     await fakeBrowser.storage.sync.set({ 'ew.settings': { clickBind: 'mouse0' } });
     const conflicting = await from('https://pobb.in/abcde');
 
     expect(refused.map((o) => [o.kept, o.answers.length, o.lines])).toEqual(
       refused.map(() => [false, 0, ['content message refused: hello from outside its page']]),
     );
-    expect(byDefault.answers).toEqual([{ autoExpandFilters: true, clickBind: 'mouse1' }]);
-    expect(stored.answers).toEqual([{ autoExpandFilters: false, clickBind: 'ctrl+shift+mouse1' }]);
-    expect(conflicting.answers).toEqual([{ autoExpandFilters: true, clickBind: 'mouse1' }]);
+    expect(byDefault.answers).toEqual([
+      { autoExpandFilters: true, clickBind: 'mouse1', paired: false },
+    ]);
+    expect(stored.answers).toEqual([
+      { autoExpandFilters: false, clickBind: 'ctrl+shift+mouse1', paired: true },
+    ]);
+    expect(conflicting.answers).toEqual([
+      { autoExpandFilters: true, clickBind: 'mouse1', paired: false },
+    ]);
   });
 
   it("the page is the sending frame's own url from the top frame: a poe.ninja tab with no tab.url (no host permission) is heard, a child frame and a tab.url-only claim from another frame are not", async () => {

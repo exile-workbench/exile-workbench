@@ -1,0 +1,8 @@
+{
+  "repository": "https://github.com/exile-workbench/.github.git",
+  "build": false,
+  "take": [],
+  "leave": {},
+  "vendorFiles": {},
+  "submodules": []
+}

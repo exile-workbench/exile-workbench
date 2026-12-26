@@ -20,17 +20,17 @@
     "@fastify/type-provider-zod": "1.0.3",
     "@fastify/websocket": "11.3.4",
     "@modelcontextprotocol/node": "2.1.2",
-    "@modelcontextprotocol/server": "2.5.0",
+    "@modelcontextprotocol/server": "catalog:",
     "fastify": "catalog:",
-    "pino": "10.4.0",
+    "pino": "catalog:",
     "zod": "catalog:"
   },
   "devDependencies": {
     "@exile-workbench/config": "workspace:*",
-    "@modelcontextprotocol/client": "2.5.0",
+    "@modelcontextprotocol/client": "catalog:",
     "@types/node": "catalog:",
     "@types/ws": "catalog:",
-    "tsdown": "0.23.2",
+    "tsdown": "catalog:",
     "vitest": "catalog:",
     "ws": "catalog:"
   }

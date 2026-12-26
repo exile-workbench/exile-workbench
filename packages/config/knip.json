@@ -1,7 +1,11 @@
 {
   "workspaces": {
     ".": {
-      "entry": ["scripts/*.mjs", "scripts/live/{install,stage}.mjs"],
+      "entry": [
+        "scripts/*.mjs",
+        "scripts/live/{install,stage}.mjs",
+        "scripts/parts/{publish,relock}.mjs"
+      ],
       "project": ["scripts/**/*.{mjs,ts}"]
     },
     "apps/daemon": {
@@ -119,9 +123,11 @@
       "entry": [
         "src/index.ts",
         "src/engine/{child,lua-host,lua-literal}.ts",
+        "src/host/{disk,index,settings}.ts",
+        "build/index.ts",
         "test/watched-engine.ts"
       ],
-      "project": ["src/**/*.ts", "test/**/*.ts"]
+      "project": ["src/**/*.ts", "test/**/*.ts", "build/**/*.ts"]
     },
     "packages/config": {
       "entry": [

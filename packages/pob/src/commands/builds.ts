@@ -69,7 +69,7 @@ const brokenRows = (broken: readonly BrokenBuildFile[]): readonly string[] =>
 export const buildsCommand: Command = command({
   name: 'builds',
   purpose:
-    "Lists the builds that are held, newest first: use it when you need a `build_id` and have none, or to see which file a build came from. It returns no numbers. At most 200 of the user's are kept, the longest unused goes first, and they outlive a restart of the daemon.",
+    "Lists the builds that are held, newest first: use it when you need a `build_id` and have none, or to see which file a build came from. It returns no numbers. At most 200 of the user's are kept, the longest unused goes first, and they outlive a restart.",
   args: z.strictObject({ page: pageArgument() }),
   run: async ({ page }, call) => {
     const known = await stored(async () => ({

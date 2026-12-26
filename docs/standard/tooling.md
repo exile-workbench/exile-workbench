@@ -175,7 +175,7 @@ Every message of a restricted entry is written as `"<why>. Fix: <how>."` (TS-TOO
 | `**/*.test.ts` | `sonarjs/no-floating-point-equality` | specs pin doubles bit-exact (`toBe` = `Object.is`) |
 | `packages/pricing/src/walk/**/*.ts` | `no-param-reassign` property writes through `state` (`ignorePropertyModificationsFor: ['state']`) | S4's `RunState` is the run's one mutable record |
 | `apps/daemon/src/modules/**` | `sonarjs/cognitive-complexity` set to 5 | TS-MOD-17 |
-| `**/*.config.ts`, `eslint.config.js`, `**/*.vue` | `no-restricted-exports` | the tool needs a default export |
+| `**/*.config.{ts,js}`, `**/*.vue` | `no-restricted-exports` | the tool needs a default export |
 | `apps/browser-ext/src/entrypoints/**/*.ts` | `no-restricted-exports` | WXT reads each entry point's default export (S32 R1) |
 | `apps/browser-ext/test/**` | the `fs` and network patterns; in `*.test.ts` the GGG host selector | the e2e harness owns its temp profiles and serves the mapped GGG host from loopback (S32 R19) |
 | `apps/browser-ext/src/worker/{family.ts,family.test.ts,tap.ts}` | the GGG host selector | the tap matches the trade answers the page already got by the GGG host, it never sends to it (S32 R11) |
@@ -194,6 +194,7 @@ Every message of a restricted entry is written as `"<why>. Fix: <how>."` (TS-TOO
 | the child-process job runner | the `child_process` pattern | the one runner |
 | `scripts/**` | `no-console`, `process.exit` | CLI output |
 | `scripts/pack-installer.mjs`, `scripts/pack/**` | the fs, child process and net import bans | S38: the installer's pack copies and reads built files, runs the builds, cargo and vpk, and smokes the packed daemon on loopback |
+| `scripts/parts/**` | the `fs` pattern | a part's repository is laid out in a temp folder, and its tests plant small repositories |
 | `packages/config/testing/children.test.ts` | the `fs` pattern | it writes the nested suite's temp files |
 | `packages/config/testing/children.ts` | the `child_process` pattern | the one test-side child runner |
 | `packages/config/testing/network-guard.ts` | the network pattern | the guard patches `net` itself |

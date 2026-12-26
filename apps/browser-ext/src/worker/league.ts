@@ -18,8 +18,8 @@ export type Leagues = {
    * answers its own toast.
    */
   readonly daemon: (game?: Game) => Promise<string | null>;
-  /** The daemon's league, else the kept one, else `''`; rejects only when storage is unreadable. */
-  readonly poe1: () => Promise<string>;
+  /** The daemon's league, else the kept one, else `''`; null when unpaired. Rejects only when storage is unreadable. */
+  readonly poe1: () => Promise<string | null>;
 };
 
 export const createLeagues = (deps: LeagueDeps): Leagues => {
@@ -38,6 +38,9 @@ export const createLeagues = (deps: LeagueDeps): Leagues => {
   return {
     daemon,
     poe1: async () => {
+      if ((await deps.readPairing()) === null) {
+        return null;
+      }
       const fromDaemon = await daemon();
       if (fromDaemon !== null && fromDaemon !== '') {
         return fromDaemon;

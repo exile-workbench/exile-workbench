@@ -285,7 +285,7 @@ describe('daemon client ninja dense', () => {
     expect(world.calls.map((c) => [c.method, c.url, c.token])).toEqual([
       ['GET', `${ORIGIN}/ninja/poe1/dense?league=Hardcore%20Covens`, TOKEN],
     ]);
-    expect(await fakeBrowser.storage.local.get(null)).toEqual({});
+    expect(await fakeBrowser.storage.local.get(null)).toEqual({ 'ew.tokenRefused': true });
     expect(await client.ninjaDense('Hardcore Covens')).toEqual({ kind: 'unpaired' });
     expect(world.calls).toHaveLength(1);
   });

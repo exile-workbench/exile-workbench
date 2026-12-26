@@ -6,10 +6,11 @@ import { createGameData } from '../worker/game-data.ts';
 import { createLeagues } from '../worker/league.ts';
 import { handleContentMessage, type ContentHandlers } from '../worker/messages.ts';
 import { createNinjaPrices } from '../worker/ninja-prices.ts';
+import { leagueForClick } from '../worker/own-league.ts';
 import { handlePair } from '../worker/pairing.ts';
 import { handleSearch } from '../worker/search.ts';
 import { readNinjaChoices, readSettings, writeNinjaChoices } from '../worker/settings.ts';
-import { readLeagues, readPairing } from '../worker/state.ts';
+import { readLeagues, readPairing, readTokenRefused } from '../worker/state.ts';
 import { onTradeHeaders, TRADE_API_URLS } from '../worker/tap.ts';
 
 // The worker's debug lines: the handlers never put a token, an origin or a header value in one.
@@ -49,9 +50,17 @@ const createHandlers = (client: DaemonClient): ContentHandlers => {
         storedSettings: readSettings,
         daemonLeague: leagues.daemon,
         storedLeagues: readLeagues,
+        ownLeague: async (game) =>
+          await leagueForClick(game, {
+            fetch: fetchUnbound,
+            deadline,
+            now: () => Date.now(),
+            locks: navigator.locks,
+          }),
         inFlight,
         grant: {
           readPairing,
+          tokenRefused: readTokenRefused,
           grant: client.grant,
           createTab: async (props) => await browser.tabs.create(props),
           deadline,

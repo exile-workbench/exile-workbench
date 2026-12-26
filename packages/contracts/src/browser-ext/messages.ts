@@ -127,17 +127,20 @@ export const ExtMessageSchema: z.ZodType<ExtMessage> = extMessageRaw satisfies S
 
 /**
  * The whole answer to a `hello`: the trade helper's one setting and, for the pobb.in page, the stored click binding
- * as its canonical string (S33 R1, R2; the page parses it). R9: no token, no daemon origin.
+ * as its canonical string (S33 R1, R2; the page parses it) and whether a program is paired, whose bank a search then
+ * waits for. R9: no token, no daemon origin.
  */
 export type HelloAnswer = {
   readonly autoExpandFilters: boolean;
   readonly clickBind?: string | undefined;
+  readonly paired?: boolean | undefined;
 };
 
 // The longest canonical binding, `ctrl+alt+shift+meta+mouse4`, is 26 characters.
 const helloAnswerRaw = z.strictObject({
   autoExpandFilters: z.boolean(),
   clickBind: label(1, 32).optional(),
+  paired: z.boolean().optional(),
 });
 export const HelloAnswerSchema: z.ZodType<HelloAnswer> = helloAnswerRaw satisfies SameType<
   HelloAnswer,
@@ -146,14 +149,15 @@ export const HelloAnswerSchema: z.ZodType<HelloAnswer> = helloAnswerRaw satisfie
 
 /**
  * The worker's answer to a `search` (S33 R1, R7, R9): the trade tab opened (named item, its unmatched mod lines as
- * PoB wrote them, whether the bank counted it), or the toast text of the failure that opened nothing.
+ * PoB wrote them, whether the bank counted it, null with no program paired, and what the user must know of its league), or the toast text of the failure that opened nothing.
  */
 export type SearchAnswer =
   | {
       readonly kind: 'opened';
       readonly itemName: string;
       readonly unmatched: readonly string[];
-      readonly counted: boolean;
+      readonly counted: boolean | null;
+      readonly leagueNote?: string | undefined;
     }
   | { readonly kind: 'failed'; readonly toast: string };
 
@@ -163,7 +167,8 @@ const searchAnswerRaw = z.discriminatedUnion('kind', [
     kind: z.literal('opened'),
     itemName: label(1, 256),
     unmatched: z.array(label(1, 512)).max(64),
-    counted: z.boolean(),
+    counted: z.boolean().nullable(),
+    leagueNote: label(1, 512).optional(),
   }),
   z.strictObject({ kind: z.literal('failed'), toast: label(1, 512) }),
 ]);

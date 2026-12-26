@@ -309,7 +309,7 @@ const answered = async (
   { waitS, ...args }: LoadArgs & { readonly waitS: number },
   call: Call,
 ): Promise<Result<Answered, Refusal>> => {
-  const refusal = argumentsRefusal(args);
+  const refusal = argumentsRefusal(args, call.hiddenArguments?.['load']);
   if (refusal !== null) {
     return refusal;
   }

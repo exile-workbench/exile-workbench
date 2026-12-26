@@ -19,7 +19,7 @@ const LONE_TESTS = [
     reason:
       "S32 R1, R5: reads the extension package's own files (package.json, wxt.config.ts, ignore lines) as data",
   },
-  ...['manifest', 'ninja', 'pairing', 'pobbin-poe2', 'pobbin', 'tap'].map((name) => ({
+  ...['manifest', 'ninja', 'pairing', 'pobbin-poe2', 'pobbin', 'standalone', 'tap'].map((name) => ({
     file: `apps/browser-ext/test/e2e/${name}.e2e.test.ts`,
     reason: BUILT_EXTENSION,
   })),

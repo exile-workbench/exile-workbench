@@ -396,7 +396,7 @@ describe('a rank that outlives its call', () => {
     await flush(200);
     await t.pob.stop();
 
-    expect(await waiting).toContain('CUT SHORT, the daemon is stopping: 1 of 2 rows done');
+    expect(await waiting).toContain('CUT SHORT, the program is stopping: 1 of 2 rows done');
   });
 
   it('a base that cannot be measured is a refusal, not a table', async () => {

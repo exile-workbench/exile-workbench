@@ -1,12 +1,12 @@
 // @layer module. S48 R29, R30 / AC24, AC25: the module opened as in production over planted checkouts, its engine played: a `load` of a character reaches the peer `loadedBuild` and the store.
 import { join } from 'node:path';
 import { createPob, type Pob } from '@exile-workbench/pob';
+import { POB_PLACE_FILE } from '@exile-workbench/pob/build';
 import { bench, twoSetsWorld, xmlOf } from '@exile-workbench/pob/testing';
 import { afterEach, describe, expect, it } from 'vitest';
 import { createFsAdapter } from '../../adapters/fs.ts';
 import { defineModule } from '../../define-module.ts';
 import { testModuleContext } from '../../module-context.testing.ts';
-import { POB_PLACE_FILE } from '../../pob-place.ts';
 import { plantFile, tempFolders } from '../../start/plugins.testkit.ts';
 import { pobDefinition } from './index.ts';
 

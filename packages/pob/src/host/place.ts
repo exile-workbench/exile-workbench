@@ -1,13 +1,14 @@
-// Where this copy's Path of Building checkouts stand (S40 R2): pob-place.json beside the daemon, outside the module because the build writes it: POB_PLACE_FILE, PobPlaceFile, readPobPlace, whyMoved.
+// Where this copy's Path of Building checkouts stand: pob-place.json beside the running program, written by its build: POB_PLACE_FILE, PobPlaceFile, readPobPlace, whyMoved.
 import { join, resolve } from 'node:path';
 import { parseJson, type Game, type Result } from '@exile-workbench/contracts';
-import { readPobVersions, type PobVersions } from '@exile-workbench/pob';
 import { z } from 'zod';
-import type { FsAdapter } from './adapters/fs.ts';
+import type { PobVersions } from '../builds/build.ts';
+import { readPobVersions } from '../builds/pob-versions.ts';
+import type { Disk } from './disk.ts';
 
 /**
- * Written beside daemon.mjs by a build of the repository, which names its checkouts, and by the user's own copy (S38 R20),
- * whose folders are named from the daemon's. The installer writes none (D-S40-6).
+ * Written beside the program by a build of the repository, which names its checkouts, and by the user's own copy,
+ * whose folders are named from the program's. The installer writes none (D-S40-6).
  */
 export const POB_PLACE_FILE = 'pob-place.json';
 
@@ -35,7 +36,7 @@ export type PobPlace = {
   readonly versions: Readonly<Record<Game, PobVersions>>;
 };
 
-type PlaceFiles = Pick<FsAdapter, 'kind' | 'readBytes'>;
+type PlaceFiles = Pick<Disk, 'kind' | 'readBytes'>;
 
 const refused = (error: string): Result<never, string> => ({ ok: false, error });
 
@@ -107,7 +108,7 @@ const branchCommit = async (
 };
 
 /** The commit a checkout stands on, read from git's own files: no process is started. Null = it cannot be told. */
-const commitAt = async (dir: string, files: PlaceFiles): Promise<string | null> => {
+export const commitAt = async (dir: string, files: PlaceFiles): Promise<string | null> => {
   const dotGit = join(dir, '.git');
   // The `.git` of a submodule is a file that names the folder.
   const link = await textOf(files, dotGit);
@@ -126,7 +127,7 @@ const commitAt = async (dir: string, files: PlaceFiles): Promise<string | null> 
 export const whyMoved = async (
   game: Game,
   { dirs, versions }: PobPlace,
-  files: PlaceFiles,
+  { files, program }: { readonly files: PlaceFiles; readonly program: string },
 ): Promise<string | null> => {
   const built = versions[game].commit;
   const now = await commitAt(dirs[game], files);
@@ -135,5 +136,5 @@ export const whyMoved = async (
   }
   const stands =
     now === null ? 'its commit cannot be read' : `it is at ${now.slice(0, COMMIT_SHOWN)} now`;
-  return `the Path of Building of ${game} is not the one this copy was built with, commit ${built.slice(0, COMMIT_SHOWN)}: ${stands}. Build Exile Workbench again and restart it`;
+  return `the Path of Building of ${game} is not the one this copy was built with, commit ${built.slice(0, COMMIT_SHOWN)}: ${stands}. Build ${program} again and restart it`;
 };

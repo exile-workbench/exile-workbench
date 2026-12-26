@@ -268,11 +268,15 @@ export const RECORDS = 'C:\\data\\pob\\saves' as const;
 const NOW_MS = 1_797_225_727_000;
 
 /** A saver as a new start of the daemon has it: nothing of the last one but the disk. */
-export const saverOver = (disk: MemoryDisk, waits: number[] = []): Saver =>
+export const saverOver = (
+  disk: Pick<MemoryDisk, 'files'>,
+  waits: number[] = [],
+  nowMs: number = NOW_MS,
+): Saver =>
   createSaver({
     files: disk.files,
     dataDir: DATA,
-    clock: { nowMs: () => NOW_MS },
+    clock: { nowMs: () => nowMs },
     wait: async (ms) => {
       await Promise.resolve();
       waits.push(ms);

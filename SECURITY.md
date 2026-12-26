@@ -98,6 +98,8 @@ By the overlay, also with no contact set, and never with your contact:
 - A site you open by a button or key, such as a wiki, in your browser. Some of these links carry the item's text.
 
 By the browser extension: `pobb.in` and `www.pathofexile.com`, the pages you use it on. It reads the trade site's rate-limit numbers
-from your own searches there and tells them to the daemon.
+from your own searches there and tells them to the daemon. With no program paired it asks the
+trade site for its two league lists, when you open its popup or
+click an item on pobb.in, and at most once a day.
 
 Requests to the trade site that nobody clicked for are off until you turn on "Background requests on" in Configure.

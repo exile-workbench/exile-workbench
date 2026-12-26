@@ -1,4 +1,4 @@
-// S33 R3, R4, R8, R12: the worker's answer to a pobb.in click: the build read once from pobb.in's /raw, the clicked item or gem resolved, its PoE1 or PoE2 trade query built for the daemon's league of that game, then the grant (grant.ts, one family limiter for both games); every failure a plain-text toast and no grant.
+// S33 R3, R4, R8, R12: the worker's answer to a pobb.in click: the build read once from pobb.in's /raw, the clicked item or gem resolved, its PoE1 or PoE2 trade query built for the daemon's league of that game (unpaired: the user's own, own-league.ts), then the grant (grant.ts, one family limiter for both games); every failure a plain-text toast and no grant.
 import { LeagueIdSchema, type Game, type Result } from '@exile-workbench/contracts';
 import {
   CONTROL_CHARACTERS_ALL,
@@ -23,6 +23,7 @@ import { matchMods } from '../lib/stats/match.ts';
 import type { MatchItem, MatchOptions } from '../lib/stats/types.ts';
 import { SEARCH_BUSY_TEXT } from '../pages/pobbin/toast.ts';
 import { grantAndOpen, type GrantDeps } from './grant.ts';
+import type { OwnLeague } from './own-league.ts';
 
 export type SearchMessage = Extract<ExtMessage, { kind: 'search' }>;
 
@@ -60,6 +61,8 @@ export type SearchDeps = {
   readonly daemonLeague: (game: Game) => Promise<string | null>;
   /** `state.ts` `readLeagues`. */
   readonly storedLeagues: () => Promise<StoredLeagues | null>;
+  /** `own-league.ts` `leagueForClick`: null while a program is paired, whose league wins. */
+  readonly ownLeague: (game: Game) => Promise<OwnLeague | null>;
   /** The tab ids with a search pending: one per worker lifetime, so a click on a busy tab answers at once. */
   readonly inFlight: Set<number>;
   readonly grant: GrantDeps;
@@ -82,6 +85,7 @@ const SEARCH_TOAST = {
   noLeague: 'set the PoE1 league in Exile Workbench',
   noLeaguePoe2: 'set the PoE2 league in Exile Workbench',
   notPob2: "pobb.in's answer is not a PoE2 Path of Building build",
+  noStorage: "the extension's storage could not be read: click again",
   noSettings: "the extension's settings could not be read",
   noData: "the extension's game data did not load",
   pobbinDown: 'pobb.in did not answer',
@@ -175,19 +179,40 @@ const fetchRaw = async (message: SearchMessage, deps: SearchDeps): Promise<Raw> 
   }
 };
 
-type Ready = { readonly league: string; readonly settings: Settings; readonly data: SearchData };
+type League = { readonly name: string; readonly note?: string };
+type Ready = { readonly league: League; readonly settings: Settings; readonly data: SearchData };
 type Readiness = Result<Ready, string>;
 
 const refuse = (toast: string): Readiness => ({ ok: false, error: toast });
 
-// R8 (R12 for PoE2): the daemon's league of the build's game, else the last one kept; an unreadable store is no league.
-const leagueOf = async (deps: SearchDeps, game: Game): Promise<string | null> => {
+// Unpaired: the user's own league, with the words for one he did not pick.
+const ownLeague = ({ league, gone, assumed }: OwnLeague): League => {
+  if (gone !== null) {
+    return {
+      name: league,
+      note: `The trade site no longer lists ${gone}: searched in ${league}.`,
+    };
+  }
+  return assumed
+    ? {
+        name: league,
+        note: `Searched in ${league}. To choose your league, click the Exile Workbench icon in the browser's toolbar.`,
+      }
+    : { name: league };
+};
+
+// R8 (R12 for PoE2): the daemon's league of the build's game, else the last one kept.
+const leagueOf = async (deps: SearchDeps, game: Game): Promise<League | null> => {
+  const own = await deps.ownLeague(game);
+  if (own !== null) {
+    return ownLeague(own);
+  }
   const fromDaemon = await deps.daemonLeague(game);
   if (fromDaemon !== null && fromDaemon !== '') {
-    return fromDaemon;
+    return { name: fromDaemon };
   }
   const kept = (await deps.storedLeagues())?.[game] ?? '';
-  return kept === '' ? null : kept;
+  return kept === '' ? null : { name: kept };
 };
 
 const noLeagueToast = (game: Game): string =>
@@ -196,15 +221,14 @@ const noLeagueToast = (game: Game): string =>
 // Everything a search needs besides the build, each read failing closed with its own toast before pobb.in is asked.
 // A league that is not a contracts LeagueId (`..`, a slash, a control character) is no league (S33 R8, R12).
 const prepare = async (deps: SearchDeps, game: Game): Promise<Readiness> => {
-  const noLeague = noLeagueToast(game);
   let league;
   try {
     league = await leagueOf(deps, game);
   } catch {
-    return refuse(noLeague);
+    return refuse(SEARCH_TOAST.noStorage);
   }
-  if (league === null || !LeagueIdSchema.safeParse(league).success) {
-    return refuse(noLeague);
+  if (league === null || !LeagueIdSchema.safeParse(league.name).success) {
+    return refuse(noLeagueToast(game));
   }
   let settings;
   try {
@@ -267,7 +291,10 @@ const poe2Built = (
   }
 };
 
-const opened = (built: Built, result: { readonly counted: boolean }): SearchAnswer => {
+const opened = (
+  built: Built,
+  result: Pick<Extract<SearchAnswer, { kind: 'opened' }>, 'counted' | 'leagueNote'>,
+): SearchAnswer => {
   const itemName = plain(built.itemName, MAX_NAME_CHARS);
   return {
     kind: 'opened',
@@ -277,6 +304,7 @@ const opened = (built: Built, result: { readonly counted: boolean }): SearchAnsw
       .filter((line) => line !== '')
       .slice(0, MAX_LINES),
     counted: result.counted,
+    ...(result.leagueNote === undefined ? {} : { leagueNote: result.leagueNote }),
   };
 };
 
@@ -327,12 +355,14 @@ const searchTab = async (
   if ('toast' in built) {
     return failed(built.toast);
   }
-  const url = tradeUrl(game, league, built.query);
+  const url = tradeUrl(game, league.name, built.query);
   if (!url.ok) {
     return failed(url.error.kind === 'too-long' ? SEARCH_TOAST.tooLong : noLeagueToast(game));
   }
   const result = await grantAndOpen(url.value, senderTab, deps.grant);
-  return result.kind === 'opened' ? opened(built, result) : failed(result.toast);
+  return result.kind === 'opened'
+    ? opened(built, { counted: result.counted, leagueNote: league.note })
+    : failed(result.toast);
 };
 
 /**

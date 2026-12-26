@@ -75,6 +75,8 @@ export type Saver = {
 const NOWHERE: OldBytes = { copy: null, beside: null } as const;
 const CHANGED = { kind: 'changed', ...NOWHERE } as const;
 const TEMP = /^ew-[0-9a-f-]{36}\.tmp$/u;
+/** No save takes so long: a younger one can be of another program that saves here now. */
+const TEMP_LEFT_MS = 3_600_000;
 
 /** How far a save came. */
 class Swap {
@@ -305,12 +307,23 @@ class FolderSaver implements Saver {
     return (await files.kind(path)) === 'file' ? sha256Of(await files.readBytes(path)) : null;
   }
 
-  // What a stop left here. A save of another file of this folder can run now: its temp files stay.
+  async #isLeft(temp: string): Promise<boolean> {
+    const { files, clock } = this.#deps;
+    let ageMs = 0;
+    try {
+      ageMs = clock.nowMs() - (await files.fileStamp(temp)).modifiedAtMs;
+    } catch {
+      // Its own save took it away meanwhile.
+    }
+    return ageMs > TEMP_LEFT_MS;
+  }
+
+  // What a stop left here. A save of another file of this folder can run now, in this program or another: its temp files stay.
   async #removeOldTemps(dir: string): Promise<void> {
     const { files } = this.#deps;
     for (const name of await files.listNames(dir)) {
       const path = win32.join(dir, name);
-      if (TEMP.test(name) && !this.#temps.has(path)) {
+      if (TEMP.test(name) && !this.#temps.has(path) && (await this.#isLeft(path))) {
         await removeIfPossible(files, path);
       }
     }

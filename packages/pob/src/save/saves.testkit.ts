@@ -13,6 +13,7 @@ import type { EngineReply } from '../engine/ask.ts';
 import type { EngineRequest, Outputs, PobValue } from '../engine/protocol.ts';
 import type { LineStore } from '../lines/line-store.ts';
 import { DATA, MemoryDisk } from './disk.testkit.ts';
+import type { SaveRules } from './name.ts';
 import type { BuildSaves } from './types.ts';
 
 export const BUILDS = 'D:\\Builds' as const;
@@ -50,6 +51,7 @@ export type SavesBench = {
 export const savesBench = (
   disk: MemoryDisk = new MemoryDisk(),
   buildsFolder: string | null = BUILDS,
+  saveRules?: SaveRules,
 ): SavesBench => {
   const { outputs, facts, versions } = corpusState('p2-made-two-sets');
   const moved = new Map<string, PobValue>();
@@ -71,6 +73,7 @@ export const savesBench = (
     ...{ dataDir: DATA, clock: { nowMs: () => NOW_MS }, log: deps.log },
     wait: async () => Promise.resolve(),
     buildsFolders: { poe1: null, poe2: buildsFolder },
+    saveRules,
   });
   const { builds, lines, saves } = stores;
   const call: Call = {

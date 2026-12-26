@@ -11,7 +11,7 @@ belong to one requirement; the comment beside it says what it asks.
 | [0003](0003-daemon-architecture.md) | Modular monolith: a folder, `defineModule`, one registry line. One job abstraction |
 | [0004](0004-trade-bank-and-coexistence.md) | The bank owns the rate limits behind a transport interface. No probe of another program |
 | [0005](0005-upstream-forks.md) | Upstream apps as submodules, our changes as patches applied at build |
-| [0006](0006-pob-engine.md) | Path of Building as it is, in child processes behind a daemon module, written anew |
+| [0006](0006-pob-engine.md) | Path of Building as it is, in child processes behind a daemon module or its own MCP server, written anew |
 | [0007](0007-code-standard-and-tooling.md) | Strict TS (7 for types, 6 for lint and vue-tsc), typescript-eslint, Prettier, checks in one config package |
 | [0008](0008-tests.md) | vitest, in-memory SQLite, tests chosen by the import graph |
 | [0009](0009-packaging-and-security.md) | Velopack, unsigned first, then SignPath. Host, Origin and token checks. DPAPI |

@@ -2,7 +2,7 @@
 // eslint-disable-next-line no-restricted-imports -- the build reads git and checks the pinned node.exe through scripts/fetch-node.mjs
 import { execFileSync } from 'node:child_process';
 // eslint-disable-next-line no-restricted-imports -- the build copies the runtime packages into dist/
-import { cpSync, existsSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
+import { cpSync, readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
@@ -10,21 +10,20 @@ import { fileURLToPath } from 'node:url';
 import { ensureEe2CoreBundle } from '@exile-workbench/game-data/build';
 import { ensureAptCoreBundle } from '@exile-workbench/game-data/build-apt';
 import { asciiText } from '@exile-workbench/game-data/build-files';
+import {
+  copyAddons,
+  ENGINE_LUA,
+  KOFFI,
+  POB_PLACE_FILE,
+  writePobPlace as writePlace,
+  type Addon,
+} from '@exile-workbench/pob/build';
 import { defineConfig, type Rolldown } from 'tsdown';
 import { z } from 'zod';
 import { ensureBackupExe, NATIVE_EXES } from '../../scripts/cargo-legs.mjs';
 import { dropRecord, inputsPlugin, loadIds, writeRecord } from '../../scripts/build-inputs.mjs';
-import { POB_PLACE_FILE, type PobPlaceFile } from './src/pob-place.ts';
 import { PROGRAM, PROGRAM_HASH } from './src/vision-program.ts';
 
-type Addon = {
-  readonly package: string;
-  readonly from: string;
-  /** Resolved from this addon's real folder instead of `from`: a native package another addon loads itself. */
-  readonly via?: readonly string[];
-  readonly to: string;
-  readonly entries: readonly string[];
-};
 type DataFolder = { readonly from: string; readonly to: string };
 type RuntimeCopies = { readonly addons: readonly Addon[]; readonly data: readonly DataFolder[] };
 
@@ -65,28 +64,8 @@ export const runtimeCopies = (): RuntimeCopies => ({
       to: 'node_modules/better-sqlite3',
       entries: ['package.json', 'LICENSE', 'lib', 'prebuilds'],
     },
-    // S3 Task 15's DPAPI binding: koffi's loader finds its native package from
-    // node_modules/koffi/src/koffi/ (`require` and `../../../@koromix/koffi-<platform>`), so both sit in dist/node_modules.
-    {
-      package: 'koffi',
-      from: 'packages/trade',
-      to: 'node_modules/koffi',
-      entries: [
-        'package.json',
-        'LICENSE.txt',
-        'index.js',
-        'src/koffi/index.js',
-        'src/koffi/src/static.js',
-      ],
-    },
-    // The daemon runs only on the pinned win32-x64 node.exe (S7 R10).
-    {
-      package: '@koromix/koffi-win32-x64',
-      from: 'packages/trade',
-      via: ['koffi'],
-      to: 'node_modules/@koromix/koffi-win32-x64',
-      entries: ['package.json', 'index.js', 'win32_x64/koffi.node'],
-    },
+    // The trade session's DPAPI binding and the engine child load it. The daemon runs only on the pinned win32-x64 node.exe (S7 R10).
+    ...KOFFI,
     ...DUCKDB_ADDONS,
   ],
   data: [
@@ -118,8 +97,7 @@ export const runtimeCopies = (): RuntimeCopies => ({
     { from: 'packages/game-data/data/poe1', to: 'data/poe1' },
     { from: 'packages/game-data/generated/apt/apt-core.mjs', to: 'apt/apt-core.mjs' },
     { from: 'packages/game-data/generated/apt/data', to: 'apt/data' },
-    // S40 R1: the engine child's Lua files, read beside pob-engine.mjs (child.ts).
-    { from: 'packages/pob/src/engine/lua', to: 'lua' },
+    ENGINE_LUA,
     // S18 R29: the truth rule and its lock, read by the grading worker beside daemon.mjs (worker-paths.ts).
     { from: 'docs/grading', to: 'grading' },
   ],
@@ -194,52 +172,9 @@ const daemonVersion = (): string =>
   z.object({ version: z.string() }).parse(createRequire(import.meta.url)('../../package.json'))
     .version;
 
-/**
- * A package's real folder, resolved from `base`: from its resolved entry up to the package.json that
- * names it, so a package whose `exports` hides package.json (koffi) resolves too.
- */
-// A native package with no main (@duckdb/node-bindings-win32-x64) resolves through its package.json.
-const resolveEntry = (base: string, name: string): string => {
-  const require = createRequire(join(base, 'package.json'));
-  try {
-    return require.resolve(name);
-  } catch {
-    return require.resolve(`${name}/package.json`);
-  }
-};
-
-const packageRoot = (base: string, name: string): string => {
-  const entry = resolveEntry(base, name);
-  for (let dir = dirname(entry); dir !== dirname(dir); dir = dirname(dir)) {
-    const manifest = join(dir, 'package.json');
-    if (
-      existsSync(manifest) &&
-      z.object({ name: z.string() }).safeParse(createRequire(import.meta.url)(manifest)).data
-        ?.name === name
-    ) {
-      return realpathSync(dir);
-    }
-  }
-  throw new Error(`no package.json naming ${name} above ${entry}`);
-};
-
-const addonRoot = (repo: string, addon: Addon): string =>
-  packageRoot(
-    (addon.via ?? []).reduce((base, via) => packageRoot(base, via), join(repo, addon.from)),
-    addon.package,
-  );
-
 const copyRuntime = (outDir: string): void => {
   const repo = repoRoot();
-  for (const addon of runtimeCopies().addons) {
-    const root = addonRoot(repo, addon);
-    for (const entry of addon.entries) {
-      cpSync(join(root, entry), join(outDir, addon.to, entry), {
-        recursive: true,
-        dereference: true,
-      });
-    }
-  }
+  copyAddons({ repo, outDir }, runtimeCopies().addons);
   for (const data of runtimeCopies().data) {
     cpSync(join(repo, data.from), join(outDir, data.to), { recursive: true, dereference: true });
   }
@@ -282,26 +217,19 @@ const gitState = (): GitState => {
  * S40 R2: which Path of Building checkouts a daemon of this build runs, the repository's own. The ship build gets no
  * file (D-S40-6): the installer holds no PoB, and the folders of this PC stay out of it.
  */
-export const writePobPlace = (
+export const writePobPlace = async (
   outDir: string,
   opts: { readonly ship: boolean; readonly vendor?: string },
-): boolean => {
-  const vendor = opts.vendor ?? join(repoRoot(), 'vendor');
-  const dirs = { poe1: join(vendor, 'pob1'), poe2: join(vendor, 'pob2') } as const;
-  // Asked first: in a submodule that is not checked out git answers with the commit of this repository.
-  const missing = Object.values(dirs).find((dir) => !existsSync(join(dir, 'runtime', 'lua51.dll')));
-  if (opts.ship || missing !== undefined) {
-    const why = opts.ship ? 'a ship build' : `no Path of Building in ${missing ?? vendor}`;
-    process.stderr.write(`dist without ${POB_PLACE_FILE}, its pob module is off: ${why}\n`);
-    return false;
+): Promise<boolean> => {
+  const written = opts.ship
+    ? { ok: false as const, error: 'a ship build' }
+    : await writePlace(outDir, opts.vendor ?? join(repoRoot(), 'vendor'));
+  if (!written.ok) {
+    process.stderr.write(
+      `dist without ${POB_PLACE_FILE}, its pob module is off: ${written.error}\n`,
+    );
   }
-  const placeOf = (dir: string): PobPlaceFile['poe1'] => ({
-    dir,
-    commit: git(['-C', dir, 'rev-parse', 'HEAD']).trim(),
-  });
-  const place: PobPlaceFile = { poe1: placeOf(dirs.poe1), poe2: placeOf(dirs.poe2) };
-  writeFileSync(join(outDir, POB_PLACE_FILE), `${JSON.stringify(place, null, 2)}\n`);
-  return true;
+  return written.ok;
 };
 
 // S16 R47: what this build read, beside daemon.mjs: its modules, the Hub's (hub/vite.config.ts) and the copied folders.
@@ -422,11 +350,11 @@ export default defineConfig(() => {
       hooks.hook('build:prepare', (ctx) => {
         dropRecord(ctx.options.outDir);
       });
-      hooks.hook('build:done', (ctx) => {
+      hooks.hook('build:done', async (ctx) => {
         copyRuntime(ctx.options.outDir);
         copyHub(ctx.options.outDir);
         copyBackupExe(backupExe.state, ctx.options.outDir);
-        writePobPlace(ctx.options.outDir, { ship });
+        await writePobPlace(ctx.options.outDir, { ship });
         recordInputs(ctx.options.outDir, state, moduleIds);
       });
     },

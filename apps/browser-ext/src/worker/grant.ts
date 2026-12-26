@@ -39,6 +39,8 @@ type TabCreate = {
 export type GrantDeps = {
   /** `state.ts` `readPairing`: null = unpaired, no grant is sent; a rejection = storage unreadable. */
   readonly readPairing: () => Promise<StoredPairing | null>;
+  /** `state.ts` `readTokenRefused`: the program refused this extension, so its searches are not counted. */
+  readonly tokenRefused: () => Promise<boolean>;
   /** The daemon client's grant call to `pairing`; it aborts its request when `signal` does and never rejects. */
   readonly grant: (
     pairing: StoredPairing,
@@ -51,9 +53,9 @@ export type GrantDeps = {
   readonly deadline: (ms: number) => AbortSignal;
 };
 
-/** The tab opened, counted by the bank or not (D5), or the toast of why nothing opened. */
+/** The tab opened, counted by the bank or not (D5), `null` with no program paired, or the toast of why nothing opened. */
 export type GrantResult =
-  | { readonly kind: 'opened'; readonly counted: boolean }
+  | { readonly kind: 'opened'; readonly counted: boolean | null }
   | { readonly kind: 'failed'; readonly toast: string };
 
 const GRANT_TOAST = {
@@ -69,6 +71,7 @@ const NO_ANSWER = { kind: 'failed', toast: GRANT_TOAST.noAnswer } as const;
 const TAB_FAILED = { kind: 'failed', toast: GRANT_TOAST.tabFailed } as const;
 const COUNTED = { kind: 'opened', counted: true } as const;
 const UNCOUNTED = { kind: 'opened', counted: false } as const;
+const NO_BANK = { kind: 'opened', counted: null } as const;
 
 /** The URL to open and the tab it opens after. */
 type Opening = { readonly url: string; readonly senderTab: SenderTab };
@@ -117,7 +120,7 @@ const openTab = async (
 
 /**
  * R6, R7: asks the bank for one click search, then opens `url` in one inactive tab right after `senderTab` on a
- * grant; unpaired or a daemon that refused the connection opens it uncounted (D5); every other answer, or no answer
+ * grant; unpaired it opens with no bank to count it (uncounted when the program refused the token), a daemon that refused the connection opens it uncounted (D5); every other answer, or no answer
  * within `GRANT_TIMEOUT_MS`, opens nothing.
  */
 export const grantAndOpen = async (
@@ -130,14 +133,18 @@ export const grantAndOpen = async (
   }
   const opening = { url, senderTab };
   let pairing;
+  let unpaired: GrantResult = NO_BANK;
   try {
     pairing = await deps.readPairing();
+    if (pairing === null && (await deps.tokenRefused())) {
+      unpaired = UNCOUNTED;
+    }
   } catch {
     // Fail-closed: an unreadable pairing may be a paired daemon whose bank would refuse this search.
     return NO_ANSWER;
   }
   if (pairing === null) {
-    return await openTab(opening, deps, UNCOUNTED);
+    return await openTab(opening, deps, unpaired);
   }
   const outcome = await boundedGrant(deps, pairing);
   switch (outcome.kind) {

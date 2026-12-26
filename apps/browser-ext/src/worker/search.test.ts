@@ -2,42 +2,16 @@
 import { parseJsonText, type BankGrantRequest, type Result } from '@exile-workbench/contracts';
 import { SearchAnswerSchema } from '@exile-workbench/contracts/browser-ext';
 import { describe, expect, it } from 'vitest';
+import { buildXml, codeOf } from '../../test/pob-code.ts';
 import { createStatsDb } from '../lib/stats/db.ts';
 import { createFallbackDb } from '../lib/stats/fallback.ts';
 import { TRADE_SITE_ORIGIN } from './family.ts';
 import type { GrantOutcome } from './grant.ts';
+import { ownLeagueOf } from './own-league.ts';
 import { handleSearch, type SearchDeps, type SearchMessage } from './search.ts';
 
 const PAIRING = { origin: 'http://127.0.0.1:17860', token: 'ab'.repeat(32) } as const;
 const SENDER = { tab: { id: 3, index: 4, windowId: 7 } } as const;
-
-// The build a pobb.in click lands on: a rare helmet with one mod, a magic ring naming no base, an empty glove slot,
-// one allocated tree socket holding nothing, a timeless jewel, a gem, an item-granted skill and a support gem.
-const buildXml = (): string =>
-  '<?xml version="1.0" encoding="UTF-8"?>\n<PathOfBuilding><Build mainSocketGroup="1"/>' +
-  '<Tree activeSpec="1"><Spec title="" nodes="10"><Sockets><Socket nodeId="10" itemId="0"/></Sockets></Spec></Tree>' +
-  '<Items activeItemSet="1">' +
-  '<Item id="1">\nRarity: RARE\nDoom Veil\nHubris Circlet\n+20 to maximum Life\n</Item>' +
-  '<Item id="2">\nRarity: MAGIC\nPlain Thing\n</Item>' +
-  '<Item id="3">\nRarity: UNIQUE\nGlorious Vanity 1234; Doryani; Corrupted Soul\nTimeless Jewel\n</Item>' +
-  '<ItemSet id="1" title=""><Slot name="Helmet" itemId="1"/><Slot name="Ring 1" itemId="2"/>' +
-  '<Slot name="Gloves" itemId="0"/><Slot name="Amulet" itemId="3"/></ItemSet></Items>' +
-  '<Skills activeSkillSet="1"><SkillSet id="1"><Skill slot="Helmet">' +
-  '<Gem nameSpec="Cleave" gemId="Metadata/Items/Gems/SkillGemCleave" skillId="Cleave" level="20" quality="0" enabled="true"/>' +
-  '<Gem nameSpec="Death Wish" skillId="DeathWish" level="20" enabled="true"/>' +
-  '<Gem nameSpec="Faster Attacks" gemId="Metadata/Items/Gems/SupportGemFasterAttack" skillId="SupportFasterAttack" level="20" enabled="true"/>' +
-  '</Skill></SkillSet></Skills></PathOfBuilding>';
-
-// A PoB code as pobb.in's /raw serves it: zlib, then URL-safe base64.
-const codeOf = async (xml: string): Promise<string> => {
-  const deflated = new Blob([xml]).stream().pipeThrough(new CompressionStream('deflate'));
-  const bytes = new Uint8Array(await new Response(deflated).arrayBuffer());
-  let binary = '';
-  for (const byte of bytes) {
-    binary += String.fromCharCode(byte);
-  }
-  return btoa(binary).replaceAll('+', '-').replaceAll('/', '_');
-};
 
 const DATA = {
   baseTypes: { flask: [], other: ['Hubris Circlet'] },
@@ -55,6 +29,8 @@ type Over = {
   readonly daemonLeague?: string | null;
   readonly storedPoe1?: string | null;
   readonly grant?: GrantOutcome;
+  /** No paired program: the user's pick ('' for none) and the trade site's list. */
+  readonly unpaired?: { readonly pick: string; readonly listed: readonly string[] };
 };
 
 // The worker's collaborators with spies on every way out: pobb.in fetches, grants sent and tabs opened.
@@ -79,9 +55,12 @@ const fakeDeps = async (over: Over = {}) => {
       await Promise.resolve(over.daemonLeague === undefined ? 'Mercenaries' : over.daemonLeague),
     storedLeagues: async () =>
       await Promise.resolve(storedPoe1 === null ? null : { poe1: storedPoe1, poe2: '' }),
+    ownLeague: async () =>
+      await Promise.resolve(over.unpaired === undefined ? null : ownLeagueOf(over.unpaired)),
     inFlight: new Set(),
     grant: {
-      readPairing: async () => await Promise.resolve(PAIRING),
+      readPairing: async () => await Promise.resolve(over.unpaired === undefined ? PAIRING : null),
+      tokenRefused: async () => await Promise.resolve(false),
       grant: async (_pairing, body) => {
         grants.push(body);
         return await Promise.resolve(over.grant ?? { kind: 'answer', answer: { granted: true } });
@@ -247,6 +226,64 @@ describe('search', () => {
         tabs: [],
       },
       fetchedWithoutLeague: [0, 0],
+    });
+  });
+
+  it('with no program paired the search opens in its own league, asks no bank, and names a league it assumed or found gone', async () => {
+    const helmet = { slot: 'Helmet' } as const;
+    const listed = ['Covens', 'Standard'];
+    const seen = [];
+    // The fake daemon names Mercenaries: an unpaired search must not take it.
+    for (const unpaired of [
+      { pick: 'Standard', listed },
+      { pick: 'Allflame', listed },
+      { pick: '', listed: [] },
+    ]) {
+      const { answer, grants, tabs } = await search(helmet, { unpaired });
+      const league = new URL(urlOf(tabs)).pathname.split('/').at(-1);
+      seen.push({ league, answer, grants });
+    }
+
+    const opened = {
+      kind: 'opened',
+      itemName: 'Doom Veil',
+      unmatched: ['+20 to maximum Life'],
+      counted: null,
+    } as const;
+    expect(seen).toEqual([
+      { league: 'Standard', answer: opened, grants: [] },
+      {
+        league: 'Covens',
+        answer: {
+          ...opened,
+          leagueNote: 'The trade site no longer lists Allflame: searched in Covens.',
+        },
+        grants: [],
+      },
+      {
+        league: 'Standard',
+        answer: {
+          ...opened,
+          leagueNote:
+            "Searched in Standard. To choose your league, click the Exile Workbench icon in the browser's toolbar.",
+        },
+        grants: [],
+      },
+    ]);
+  });
+
+  it('a storage that cannot be read says so and opens nothing', async () => {
+    const fake = await fakeDeps();
+    const answer = await handleSearch(message({ slot: 'Helmet' }), SENDER, {
+      ...fake.deps,
+      ownLeague: async () => await Promise.reject(new Error('storage')),
+    });
+    expect({ answer, tabs: fake.tabs }).toEqual({
+      answer: {
+        kind: 'failed',
+        toast: "the extension's storage could not be read: click again",
+      },
+      tabs: [],
     });
   });
 

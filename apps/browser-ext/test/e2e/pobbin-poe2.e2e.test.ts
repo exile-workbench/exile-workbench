@@ -89,7 +89,8 @@ beforeAll(async () => {
     await route.fulfill({ status: 200, contentType: 'text/html', body: '<title>trade</title>' });
   });
   run.popup = await context.newPage();
-  await run.popup.goto(`chrome-extension://${extensionId}/popup.html`);
+  // A page of the extension that is no popup: an open popup reads the daemon's leagues over the stored ones.
+  await run.popup.goto(`chrome-extension://${extensionId}/manifest.json`);
   run.ownTabs = await tabIds(run.popup);
 }, SETUP_MS);
 

@@ -18,6 +18,7 @@ import {
   MODAL_CSS,
   notListedText,
   outcomeText,
+  programLink,
   schemeOf,
   UNIT_LABEL,
   unitKey,
@@ -120,6 +121,7 @@ export class NinjaModal {
       return;
     }
     this.#notice(answer.kind === 'unpriced' ? NO_DENSE_PRICE_TEXT : notListedText(answer));
+    this.#body.append(...programLink(this.#h, answer));
   }
 
   close(): void {

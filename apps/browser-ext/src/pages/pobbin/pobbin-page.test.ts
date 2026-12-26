@@ -67,7 +67,7 @@ describe('pobbin content script', () => {
   // The awaited send and toast settle on the microtask queue.
   const settle = async (): Promise<void> => {
     await vi.waitFor(() => {
-      expect(toastText()).not.toBe('waiting for the bank');
+      expect(toastText()).not.toBe('opening the search');
     });
   };
 
@@ -214,7 +214,7 @@ describe('pobbin content script', () => {
     await run(answeredBind('mouse1'), opened);
 
     press('img.helmet', { button: 1 });
-    expect(toastText()).toBe('waiting for the bank');
+    expect(toastText()).toBe('opening the search');
     await settle();
     expect(toastText()).toBe('Opened "Doom Veil"');
 
@@ -229,6 +229,29 @@ describe('pobbin content script', () => {
     press('img.helmet', { button: 1 });
     await settle();
     expect(toastText()).toBe('Exile Workbench was updated: reload this page');
+  });
+
+  it('on a page of a paired extension the waiting toasts name the bank, as its grant decides', async () => {
+    const toaster = createToaster(document, { setTimeout: () => () => undefined });
+    toasters.push(toaster);
+    const hello = { autoExpandFilters: true, clickBind: 'mouse1', paired: true };
+    stops.push(
+      await runPobbinPage({
+        doc: document,
+        location: { pathname: '/Y_3ewEaMyAOW' },
+        toaster,
+        clock: { setTimeout: () => () => undefined },
+        send: async (message) =>
+          message.kind === 'hello'
+            ? { kind: 'answered', value: hello }
+            : await new Promise<SendOutcome>(() => undefined),
+      }),
+    );
+
+    press('img.helmet', { button: 1 });
+    expect(toastText()).toBe('waiting for the bank');
+    press('img.boots', { button: 1 });
+    expect(toastText()).toBe('still waiting for the bank: one search at a time');
   });
 
   it('a press while this page waits for the bank sends nothing and keeps the waiting toast, never an error, and the first answer still shows', async () => {
@@ -260,7 +283,7 @@ describe('pobbin content script', () => {
       true,
     ]);
     expect([toaster.regions.status.textContent, toaster.regions.alert.textContent]).toEqual([
-      'still waiting for the bank: one search at a time',
+      'still opening the last search: one at a time',
       '',
     ]);
     answer.resolve({
@@ -370,20 +393,20 @@ describe('pobbin content script', () => {
       expect(toastText()).toBe('no response, click again');
     });
     press('img.boots', { button: 1 });
-    expect(toastText()).toBe('waiting for the bank');
+    expect(toastText()).toBe('opening the search');
 
     answers[0]?.resolve(openedAs('Old Veil'));
     // Ten microtask turns: the old answer's chain (a few awaits deep) has run to its end.
     for (let turn = 0; turn < 10; turn++) {
       await Promise.resolve();
     }
-    expect(toastText()).toBe('waiting for the bank');
+    expect(toastText()).toBe('opening the search');
     press('img.gloves', { button: 1 });
 
     expect([
       toaster.regions.status.textContent,
       sent.filter((m) => m.kind === 'search').length,
-    ]).toEqual(['still waiting for the bank: one search at a time', 2]);
+    ]).toEqual(['still opening the last search: one at a time', 2]);
     answers[1]?.resolve(openedAs('New Veil'));
     await vi.waitFor(() => {
       expect(toastText()).toBe('Opened "New Veil"');

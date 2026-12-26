@@ -20,6 +20,11 @@ catalog:
   kysely: 0.29.7
   # The daemon's server, and the route types the plugin API hands a plugin (S48 R4).
   fastify: 5.12.7
+  # The protocol, its test client, the log and the bundler of the daemon and of apps/pob-mcp.
+  '@modelcontextprotocol/client': 2.5.0
+  '@modelcontextprotocol/server': 2.5.0
+  pino: 10.4.0
+  tsdown: 0.23.2
   vitest: 5.0.5
   zod: 4.6.7
   # The root, the Hub and the kit (S14).

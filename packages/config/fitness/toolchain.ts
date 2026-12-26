@@ -10,6 +10,7 @@ export type PackageJson = {
   readonly deps: Readonly<Record<string, string>>;
   readonly engines: Readonly<Record<string, string>>;
   readonly packageManager: string | undefined;
+  readonly version: string | undefined;
 };
 
 export type Workspace = {
@@ -42,12 +43,16 @@ const readPackage = (root: string, path: string): PackageJson => {
   const parsed: unknown = JSON.parse(readFileSync(join(root, path), 'utf8'));
   const record = typeof parsed === 'object' && parsed !== null ? parsed : {};
   const field = (key: string): unknown => Object.entries(record).find(([k]) => k === key)?.[1];
-  const manager = field('packageManager');
+  const text = (key: string): string | undefined => {
+    const value = field(key);
+    return typeof value === 'string' ? value : undefined;
+  };
   return {
     path,
     deps: Object.fromEntries(DEP_KEYS.flatMap((key) => Object.entries(stringRecord(field(key))))),
     engines: stringRecord(field('engines')),
-    packageManager: typeof manager === 'string' ? manager : undefined,
+    packageManager: text('packageManager'),
+    version: text('version'),
   };
 };
 

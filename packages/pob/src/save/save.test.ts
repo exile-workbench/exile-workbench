@@ -103,6 +103,26 @@ describe("the user's file", () => {
     expect(t.disk.text(record)).toContain(`"ownerWords":"${WORDS}"`);
   });
 
+  it.each([
+    ['another program', '<project><modelVersion>4.0.0</modelVersion></project>'],
+    ['nobody that can be told, cut in the middle', OLD.slice(0, -5)],
+    ['nobody that can be told, empty', ''],
+  ])('of %s is never replaced, whatever he said', async (_, text) => {
+    const t = savesBench(hisDisk(text));
+    const id = await t.hold(NEW);
+    expect(await save(t, { build_id: id, file: HIS, owner_words: WORDS })).toMatch(
+      /^own-file: Nothing was written: the file .* is no build of Path of Building.*\nhint: another `name`/u,
+    );
+    expect(t.disk.text(HIS)).toBe(text);
+    expect(written(t)).toEqual([HIS]);
+  });
+
+  it('of the other game is a build too', async () => {
+    const t = savesBench(hisDisk('<PathOfBuilding><Build/></PathOfBuilding>'));
+    const id = await t.hold(NEW);
+    expect(await save(t, { build_id: id, file: HIS, owner_words: WORDS })).toMatch(/^Saved build/u);
+  });
+
   it('that holds the same bytes is already so: nothing is written, no copy is made', async () => {
     const t = savesBench(hisDisk(NEW));
     const id = await t.hold(NEW);
@@ -123,6 +143,36 @@ describe("the user's file", () => {
     const call = { ...t.call, engines };
     expect(await saveCommand.run(args, call)).toMatchObject({ code: 'file-changed' });
     expect(t.disk.text(HIS)).toBe('his newest');
+  });
+});
+
+describe('a program with folders of its own', () => {
+  const RULES = {
+    ownFolder: 'a-tool',
+    replacesOnlyInFolders: true,
+    howToSet: 'give the flag --builds',
+  } as const;
+
+  it("replaces the user's file in the folder of builds alone, and says how to set one", async () => {
+    const elsewhere = 'E:\\mine\\old.xml';
+    const t = savesBench(new MemoryDisk({ [HIS]: OLD, [elsewhere]: OLD }), BUILDS, RULES);
+    const id = await t.hold(NEW);
+    expect(await save(t, { build_id: id, file: elsewhere, owner_words: WORDS })).toMatch(
+      /^outside-folder: .*only inside the folders of builds.*\nhint: .*give the flag --builds/u,
+    );
+    expect(t.disk.text(elsewhere)).toBe(OLD);
+    expect(await save(t, { build_id: id, file: HIS, owner_words: WORDS })).toMatch(/^Saved build/u);
+  });
+
+  it('saves under its own name there, and replaces its own file with no folder set', async () => {
+    const t = savesBench(new MemoryDisk(), BUILDS, RULES);
+    await save(t, { build_id: await t.hold(NEW), name: 'mine' });
+    expect(t.disk.text(`${BUILDS}\\a-tool\\mine.xml`)).toBe(NEW);
+
+    const none = savesBench(new MemoryDisk(), null, RULES);
+    await save(none, { build_id: await none.hold(OLD), name: 'mine' });
+    const again = { build_id: await none.hold(NEW), name: 'mine', replace: 'module-file' };
+    expect(await save(none, again)).toMatch(/^Saved build/u);
   });
 });
 
@@ -260,9 +310,6 @@ describe('notes of the old file', () => {
       expect(text).toContain(COPY);
       expect(text).not.toContain('held notes');
     }
-    expect(await replacing('no build', NEW)).toContain(
-      'Whether the old file held notes is not known',
-    );
   });
 });
 

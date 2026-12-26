@@ -17,12 +17,8 @@ export type { DoorRefusal, DoorsPort } from './doors/port.ts';
 export type { Machine } from './engine/cap.ts';
 export { createNodeStart } from './engine/node-process.ts';
 export { createPool } from './engine/pool.ts';
-export { guardedPool } from './engine/guarded-pool.ts';
-export { rememberingPool } from './engine/remembering-pool.ts';
 export { readReferences } from './engine/reference.ts';
-export { createSiteStats } from './market/deps.ts';
 export type { MarketDeps } from './market/deps.ts';
-export { createListingStore } from './market/listings/store.ts';
 export type {
   ItemCopyAsk,
   MarketAnswer,

@@ -66,7 +66,8 @@ rules of this area are in `review.md`.
 
 ## Files on disk (TS-MOD, continued)
 
-Each app has one fs adapter (`apps/<app>/src/adapters/fs.ts`). Tests read recorded fixtures through
+Each app has one fs adapter (`apps/<app>/src/adapters/fs.ts`). The disk calls of Path of Building's commands, which two
+apps run, are `packages/pob/src/host/disk.ts`; the daemon's adapter is made of them. Tests read recorded fixtures through
 `packages/config/testing/fixtures.ts`. Nothing else imports `fs`.
 
 | ID | Rule | Why | Enforcer | Setting |

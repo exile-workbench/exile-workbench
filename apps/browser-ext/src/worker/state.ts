@@ -1,9 +1,11 @@
-// The worker's stored state (S32 data, R7, R8): the pairing and the leagues in storage.local, the pending pairing in storage.session, each read at call time through its strict contracts schema; no module state.
+// The worker's stored state (S32 data, R7, R8): the pairing, the leagues, an unpaired user's league picks and the trade site's lists in storage.local, the pending pairing in storage.session, each read at call time through its strict contracts schema; no module state.
 import { parseWith } from '@exile-workbench/contracts';
 import {
+  StoredLeagueListsSchema,
   StoredLeaguesSchema,
   StoredPairingSchema,
   StoredPendingPairingSchema,
+  type StoredLeagueLists as LeagueLists,
   type StoredLeagues as Leagues,
   type StoredPairing as Pairing,
   type StoredPendingPairing as PendingPairing,
@@ -15,7 +17,11 @@ export const PENDING_PAIRING_TTL_MS = 120_000;
 
 const PAIRING_KEY = 'ew.pairing';
 const PENDING_KEY = 'ew.pairing.pending';
+// Set when the program refused the stored token: the pairing is gone and the user has not said so.
+const TOKEN_REFUSED_KEY = 'ew.tokenRefused';
 const LEAGUES_KEY = 'ew.leagues';
+const LEAGUE_PICKS_KEY = 'ew.leaguePicks';
+const LEAGUE_LISTS_KEY = 'ew.leagueLists';
 
 const parsePairing = (value: unknown): Pairing | null => {
   const parsed = parseWith(StoredPairingSchema, 'StoredPairing', value);
@@ -32,6 +38,11 @@ const storedPending = async (): Promise<PendingPairing | null> =>
 
 const parseLeagues = (value: unknown): Leagues | null => {
   const parsed = parseWith(StoredLeaguesSchema, 'StoredLeagues', value);
+  return parsed.ok ? parsed.value : null;
+};
+
+const parseLeagueLists = (value: unknown): LeagueLists | null => {
+  const parsed = parseWith(StoredLeagueListsSchema, 'StoredLeagueLists', value);
   return parsed.ok ? parsed.value : null;
 };
 
@@ -54,11 +65,23 @@ export const writePairing = async (pairing: Pairing): Promise<void> => {
     parsePairing,
   );
   await browser.storage.local.set({ [PAIRING_KEY]: value });
+  await browser.storage.local.remove(TOKEN_REFUSED_KEY);
 };
 
+/** The user's own Unpair: the pairing and the memory of a refused one. */
 export const clearPairing = async (): Promise<void> => {
+  await browser.storage.local.remove([PAIRING_KEY, TOKEN_REFUSED_KEY]);
+};
+
+/** The program refused the stored token: the pairing goes, and stays remembered as refused until the user pairs again or unpairs. */
+export const refusePairing = async (): Promise<void> => {
+  await browser.storage.local.set({ [TOKEN_REFUSED_KEY]: true });
   await browser.storage.local.remove(PAIRING_KEY);
 };
+
+/** True after `refusePairing`; it means nothing while a pairing is stored. */
+export const readTokenRefused = async (): Promise<boolean> =>
+  (await browser.storage.local.get(TOKEN_REFUSED_KEY))[TOKEN_REFUSED_KEY] === true;
 
 export const clearPending = async (): Promise<void> => {
   await browser.storage.session.remove(PENDING_KEY);
@@ -109,4 +132,22 @@ export const readLeagues = async (): Promise<Leagues | null> =>
 export const writeLeagues = async (leagues: Leagues): Promise<void> => {
   const value = checked(LEAGUES_KEY, { poe1: leagues.poe1, poe2: leagues.poe2 }, parseLeagues);
   await browser.storage.local.set({ [LEAGUES_KEY]: value });
+};
+
+/** The leagues the user picked with no program paired, `''` for the default; null when absent or malformed. */
+export const readLeaguePicks = async (): Promise<Leagues | null> =>
+  parseLeagues((await browser.storage.local.get(LEAGUE_PICKS_KEY))[LEAGUE_PICKS_KEY]);
+
+export const writeLeaguePicks = async (picks: Leagues): Promise<void> => {
+  const value = checked(LEAGUE_PICKS_KEY, { poe1: picks.poe1, poe2: picks.poe2 }, parseLeagues);
+  await browser.storage.local.set({ [LEAGUE_PICKS_KEY]: value });
+};
+
+/** The trade site's league lists as last asked, null when absent or malformed. */
+export const readLeagueLists = async (): Promise<LeagueLists | null> =>
+  parseLeagueLists((await browser.storage.local.get(LEAGUE_LISTS_KEY))[LEAGUE_LISTS_KEY]);
+
+export const writeLeagueLists = async (lists: LeagueLists): Promise<void> => {
+  const value = checked(LEAGUE_LISTS_KEY, lists, parseLeagueLists);
+  await browser.storage.local.set({ [LEAGUE_LISTS_KEY]: value });
 };

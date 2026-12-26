@@ -1,7 +1,7 @@
-// @layer unit. S40 R2: pob-place.json read over fake files: both checkouts and their versions, and why the module is off when a part is missing, with no folder in the words; and whether a checkout still stands on the commit of the build, read from git's files.
+// @layer unit. pob-place.json read over fake files: both checkouts and their versions, and why the module is off when a part is missing, with no folder in the words; and whether a checkout still stands on the commit of the build, read from git's files.
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { POB_PLACE_FILE, readPobPlace, whyMoved } from './pob-place.ts';
+import { POB_PLACE_FILE, readPobPlace, whyMoved } from './place.ts';
 
 const BIN = 'C:\\ew\\daemon';
 const POB1 = 'C:\\private\\pob1';
@@ -71,7 +71,7 @@ describe('the place of Path of Building', () => {
     });
   });
 
-  it('S38 AC19: a folder named from the daemon is found from there', async () => {
+  it('a folder named from the daemon is found from there', async () => {
     const own = JSON.stringify({
       ...PLACE,
       poe2: { ...PLACE.poe2, dir: '..\\..\\private\\pob2' },
@@ -190,7 +190,7 @@ describe('a checkout against the build', () => {
       },
     },
   ])('$what: it stands where the build left it', async ({ files }) => {
-    expect(await whyMoved('poe1', place, filesWith(files))).toBeNull();
+    expect(await whyMoved('poe1', place, { files: filesWith(files), program: 'Tool' })).toBeNull();
   });
 
   it.each([
@@ -198,8 +198,8 @@ describe('a checkout against the build', () => {
     { what: 'with no git folder', files: {}, now: 'its commit cannot be read' },
     { what: 'on a branch with no commit', files: BRANCH, now: 'its commit cannot be read' },
   ])('$what: the reason names the game, the commits and what to do, no folder', async (row) => {
-    expect(await whyMoved('poe1', place, filesWith(row.files))).toBe(
-      `the Path of Building of poe1 is not the one this copy was built with, commit 1111111111: ${row.now}. Build Exile Workbench again and restart it`,
+    expect(await whyMoved('poe1', place, { files: filesWith(row.files), program: 'Tool' })).toBe(
+      `the Path of Building of poe1 is not the one this copy was built with, commit 1111111111: ${row.now}. Build Tool again and restart it`,
     );
   });
 });

@@ -144,7 +144,7 @@ class FolderItemStore implements ItemStore {
       return refused(
         'file-unreadable',
         `The item text cannot be held now: ${reasonOf(error)}. Nothing was measured.`,
-        String.raw`try the same call again: the texts are files under pob\items in the data folder of the daemon`,
+        String.raw`try the same call again: the texts are files under pob\items in the data folder`,
       );
     }
   };

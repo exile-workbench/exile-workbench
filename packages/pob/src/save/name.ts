@@ -6,7 +6,24 @@ import { pathRefusal } from '../builds/read-build.ts';
 import { reasonOf } from '../files/json-file.ts';
 import type { SaveFiles } from './records.ts';
 
+/** What differs between the programs that save. */
+export type SaveRules = {
+  /** The folder Path of Building lists the program's files in. */
+  readonly ownFolder: string;
+  /** Whether a file that is there is replaced only inside the folders of builds and the program's own of saved ones. */
+  readonly replacesOnlyInFolders: boolean;
+  /** How the user sets the folder of builds, for a hint. */
+  readonly howToSet: string;
+};
+
+export const WORKBENCH_SAVES: SaveRules = {
+  ownFolder: 'Exile Workbench',
+  replacesOnlyInFolders: false,
+  howToSet: 'set buildsFolder',
+} as const;
+
 export type SaveFolders = {
+  readonly rules: SaveRules;
   readonly dataDir: string;
   /** The setting `buildsFolder` of each game, null when it is empty (R24). */
   readonly builds: Readonly<Record<Game, string | null>>;
@@ -30,8 +47,6 @@ type Asked = ({ readonly name: string } | { readonly file: string }) & {
 
 type Refused = { readonly ok: false; readonly error: TargetRefusal };
 
-/** The folder PoB lists the module's files in. */
-const OWN_FOLDER = 'Exile Workbench';
 const XML = '.xml';
 const MAX_NAME = 100;
 const NO_NAME_CHARACTER = /[\\/:*?"<>|\p{Cc}]/u;
@@ -83,10 +98,10 @@ const nameRefusal = (name: string): Refused | null => {
 };
 
 /** The module's folder of saved builds of a game (R24): PoB lists it only when `buildsFolder` is set. */
-export const ownFolder = (game: Game, { dataDir, builds }: SaveFolders): string =>
+export const ownFolder = (game: Game, { dataDir, builds, rules }: SaveFolders): string =>
   builds[game] === null
     ? win32.join(dataDir, 'pob', 'saved', game)
-    : win32.join(builds[game], OWN_FOLDER);
+    : win32.join(builds[game], rules.ownFolder);
 
 const isInside = (folder: string, path: string): boolean => {
   const rest = win32.relative(folder, path);
@@ -127,7 +142,7 @@ const newFileRefusal = (
     return refused(
       'outside-folder',
       `There is no file at this path, and a new one is made only in the folder of builds of ${game}, which is not set.`,
-      'give a name instead of a path, or set buildsFolder',
+      `give a name instead of a path, or ${folders.rules.howToSet}`,
     );
   }
   const folder = files.realPath(builds ?? ownFolder(game, folders));
@@ -147,6 +162,20 @@ const newFileRefusal = (
   );
 };
 
+const GAMES = ['poe1', 'poe2'] as const;
+
+const outsideRefusal = (path: string, { folders, files }: Asked): Refused | null => {
+  const { builds, rules } = folders;
+  const own = GAMES.map((game) => builds[game] ?? ownFolder(game, folders));
+  return !rules.replacesOnlyInFolders || own.some((dir) => isInside(files.realPath(dir), path))
+    ? null
+    : refused(
+        'outside-folder',
+        'There is a file at this path, and one is replaced only inside the folders of builds of Path of Building. This one stands outside of them.',
+        `give a name instead of a path, or ${rules.howToSet}`,
+      );
+};
+
 const realTarget = async (
   wanted: string,
   asked: Asked,
@@ -159,15 +188,16 @@ const realTarget = async (
   }
   const own = 'name' in asked && isInside(files.realPath(ownFolder(game, folders)), path);
   if (!own && isInside(files.realPath(folders.dataDir), path)) {
-    return refused('outside-folder', "This path is in the daemon's own data folder.");
+    return refused('outside-folder', "This path is in the program's own data folder.");
   }
   const kind = await files.kind(path);
   if (kind === 'absent') {
     return newFileRefusal(path, asked) ?? { ok: true, value: { path, exists: false } };
   }
-  return kind === 'file'
-    ? { ok: true, value: { path, exists: true } }
-    : refused('bad-arguments', 'There is something at this path that is no plain file.');
+  if (kind !== 'file') {
+    return refused('bad-arguments', 'There is something at this path that is no plain file.');
+  }
+  return outsideRefusal(path, asked) ?? { ok: true, value: { path, exists: true } };
 };
 
 /** The real path a save goes to, or why not. It writes nothing. */

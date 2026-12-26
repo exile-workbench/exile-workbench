@@ -1,26 +1,38 @@
-// The popup's view-model (S32 R8, R16, S33 R10, R11): DOM-free, it reads the stored state and the daemon when the popup opens and turns them into text and actions; main.ts only renders. The token is read and written here but never put in the model.
-import { DEFAULT_DAEMON_PORT, type Status } from '@exile-workbench/contracts';
+// The popup's view-model (S32 R8, R16, S33 R10, R11): DOM-free, it reads the stored state and a paired daemon when the popup opens (the leagues of an unpaired one: league-view.ts), and turns them into text and actions; main.ts only renders. The token is read and written here but never put in the model.
+import { LeagueIdSchema, type Status } from '@exile-workbench/contracts';
 import type {
   StoredLeagues as Leagues,
   StoredPairing as Pairing,
 } from '@exile-workbench/contracts/browser-ext';
+import { PROGRAM_LINK } from '../../lib/ninja/prices.ts';
 import { resolveSettings, type Settings } from '../../lib/settings/settings.ts';
 import type { DaemonClient } from '../../worker/daemon-client.ts';
 import {
   clearPairing,
   clearPending,
+  readLeaguePicks,
   readLeagues,
   readPairing,
   readPending,
+  readTokenRefused,
+  writeLeaguePicks,
   writeLeagues,
   writePairing,
 } from '../../worker/state.ts';
 import { autoExpandOf, readSettings, writeSettings } from '../../worker/settings.ts';
+import {
+  readLeagueSection,
+  type LeaguePick,
+  type LeagueSection,
+  type RefreshState,
+} from './league-view.ts';
 
 export type PopupDeps = {
   readonly client: Pick<DaemonClient, 'status' | 'identities'>;
   /** Wall-clock ms, compared with a pending pairing's `expiresAt`. */
   readonly now: () => number;
+  /** `league-view.ts` `LeagueKeeper.state`: how far this opening's read of the site's lists is. */
+  readonly leagueRefresh: () => RefreshState;
 };
 
 type PopupAction = 'confirm' | 'reject' | 'unpair';
@@ -38,7 +50,7 @@ export type RefusedSetting = { readonly key: keyof Settings; readonly text: stri
 /** The pair request the popup showed: Confirm stores the pending entry only while it is still this one (S32 R7, R16). */
 export type ShownRequest = { readonly origin: string; readonly expiresAt: number };
 
-export type PopupModel = {
+export type PopupModel = LeagueSection & {
   /** The pairing state in two or three words. */
   readonly headline: string;
   /** One sentence each, in order. */
@@ -49,6 +61,8 @@ export type PopupModel = {
     readonly buttons: readonly PopupButton[];
     readonly pending: ShownRequest;
   } | null;
+  /** Where to get the program, while none was ever paired or the user unpaired it. */
+  readonly link: { readonly text: string; readonly href: string } | null;
   readonly facts: readonly PopupFact[];
   readonly buttons: readonly PopupButton[];
   /** The trade page helper's switch; null when the settings could not be read. */
@@ -61,11 +75,10 @@ export type PopupModel = {
   readonly error: string | null;
 };
 
-// The place to look while nothing is paired: the daemon's default port.
-const DEFAULT_DAEMON_ORIGIN = `http://127.0.0.1:${String(DEFAULT_DAEMON_PORT)}`;
-
+const NEEDS_PROGRAM = 'Prices and stash filters on poe.ninja need the Exile Workbench program.';
+const HOW_TO_PAIR = 'Have it already? Click Pair the browser extension on its About page.';
 const BANK_SENTENCE = 'Your trade-site searches are not counted by the bank.';
-const HOW_TO_PAIR = "To pair, open the Hub's About screen and click Pair.";
+const NO_LEAGUE_NAME = 'That is no league name. Type it as the trade site names it.';
 // Paired but the daemon refused the connection: the search still opens (S33 R7, D5), uncounted.
 const START_DAEMON = 'Start Exile Workbench: searches open uncounted until then.';
 // Paired but the daemon did not answer in time: the grant times out and nothing opens (S33 R7).
@@ -120,20 +133,21 @@ const daemonFacts = (daemon: Daemon, leagues: Leagues | null): readonly PopupFac
 
 const NOTES = {
   paired: [],
-  'not-paired': [BANK_SENTENCE, HOW_TO_PAIR],
+  'not-paired': [NEEDS_PROGRAM, HOW_TO_PAIR],
   'token-refused': [PAIR_AGAIN, BANK_SENTENCE],
 } as const satisfies Readonly<Record<PairState, readonly string[]>>;
 
-const notesOf = (state: PairState, daemon: Daemon): readonly string[] => {
-  if (state === 'paired' && daemon.kind === 'down') {
+const notesOf = (state: PairState, daemon: Daemon | null): readonly string[] => {
+  if (state === 'paired' && daemon?.kind === 'down') {
     return [START_DAEMON];
   }
-  return state === 'paired' && daemon.kind === 'timeout' ? [NOT_ANSWERING] : NOTES[state];
+  return state === 'paired' && daemon?.kind === 'timeout' ? [NOT_ANSWERING] : NOTES[state];
 };
 
 const HEADLINES = {
   paired: 'Paired',
-  'not-paired': 'Not paired',
+  // It works on its own: no pairing is no fault.
+  'not-paired': 'Ready',
   'token-refused': 'Token refused',
 } as const satisfies Readonly<Record<PairState, string>>;
 
@@ -142,6 +156,10 @@ const UNREADABLE = {
   headline: 'State unknown',
   notes: [],
   request: null,
+  leagues: [],
+  leaguesHint: null,
+  leaguesReading: false,
+  link: null,
   facts: [],
   buttons: [],
   autoExpandFilters: null,
@@ -151,11 +169,11 @@ const UNREADABLE = {
 } as const satisfies PopupModel;
 
 const pairState = (
-  pairing: Pairing | null,
-  token: Awaited<ReturnType<PopupDeps['client']['identities']>> | null,
+  { pairing, tokenRefused }: { readonly pairing: Pairing | null; readonly tokenRefused: boolean },
+  token: Asked['token'],
 ): PairState => {
   if (pairing === null) {
-    return 'not-paired';
+    return tokenRefused ? 'token-refused' : 'not-paired';
   }
   return token?.kind === 'unpaired' ? 'token-refused' : 'paired';
 };
@@ -178,43 +196,76 @@ const requestOf = (pending: ShownRequest): NonNullable<PopupModel['request']> =>
   };
 };
 
-/** Reads everything the popup shows: the stored state, then `/status` (and the token check when paired), each bounded by the client. */
+const NO_LEAGUES = {
+  leagues: [],
+  leaguesHint: null,
+  leaguesReading: false,
+} as const satisfies LeagueSection;
+
+type Asked = {
+  readonly daemon: Daemon | null;
+  readonly token: Awaited<ReturnType<PopupDeps['client']['identities']>> | null;
+};
+
+// The paired daemon's /status and the token check, each bounded by the client; unpaired, nothing is asked.
+const askDaemon = async (client: PopupDeps['client'], pairing: Pairing | null): Promise<Asked> => {
+  if (pairing === null) {
+    return { daemon: null, token: null };
+  }
+  const [daemon, token] = await Promise.all([
+    client.status(pairing.origin),
+    client.identities(pairing.origin, pairing.token),
+  ]);
+  return { daemon, token };
+};
+
+/** Reads everything the popup shows: the stored state, then the paired daemon, or the leagues of an unpaired extension. */
 export const loadPopup = async (deps: PopupDeps): Promise<PopupModel> => {
   let stored;
   try {
-    const [pairing, pending, settings, leagues] = await Promise.all([
+    const [pairing, tokenRefused, pending, settings, leagues] = await Promise.all([
       readPairing(),
+      readTokenRefused(),
       readPending(deps.now()),
       readSettings(),
       readLeagues(),
     ]);
-    stored = { pairing, pending, settings, leagues };
+    stored = { pairing, tokenRefused, pending, settings, leagues };
   } catch {
     return UNREADABLE;
   }
   const { pairing, pending, settings } = stored;
-  const origin = pairing?.origin ?? pending?.origin ?? DEFAULT_DAEMON_ORIGIN;
-  const [daemon, token] = await Promise.all([
-    deps.client.status(origin),
-    pairing === null ? null : deps.client.identities(pairing.origin, pairing.token),
-  ]);
+  const { daemon, token } = await askDaemon(deps.client, pairing);
   // A 401 on the stored token removed the pairing inside the client (R8); any other answer leaves it as it is.
-  const state = pairState(pairing, token);
+  const state = pairState({ pairing, tokenRefused: stored.tokenRefused }, token);
   let leagues = stored.leagues;
   let error: string | null = null;
-  if (daemon.kind === 'up') {
+  if (daemon?.kind === 'up') {
     leagues = statusLeagues(daemon.status);
     await writeLeagues(leagues).catch(() => {
       error = WRITE_REFUSED;
     });
   }
+  // A pair request is what to act on: it is shown alone, and no list is read behind it.
+  let section: LeagueSection = NO_LEAGUES;
+  try {
+    if (state !== 'paired' && pending === null) {
+      section = await readLeagueSection(deps.leagueRefresh(), deps.now());
+    }
+  } catch {
+    return UNREADABLE;
+  }
   return {
-    // A pending request replaces the unpaired lines: the card is what to act on.
     headline: pending !== null && state !== 'paired' ? 'Pairing requested' : HEADLINES[state],
     notes: pending === null ? notesOf(state, daemon) : [],
     request: pending === null ? null : requestOf(pending),
-    facts: daemonFacts(daemon, leagues),
-    buttons: state === 'paired' ? [{ action: 'unpair', label: 'Unpair', name: 'Unpair' }] : [],
+    ...section,
+    link: state === 'not-paired' && pending === null ? PROGRAM_LINK : null,
+    facts: state === 'paired' && daemon !== null ? daemonFacts(daemon, leagues) : [],
+    buttons:
+      state === 'paired' || (state === 'token-refused' && pending === null)
+        ? [{ action: 'unpair', label: 'Unpair', name: 'Unpair' }]
+        : [],
     autoExpandFilters: autoExpandOf(settings),
     settings: resolveSettings(settings),
     refusedSetting: null,
@@ -278,6 +329,28 @@ export const unpair = async (deps: PopupDeps): Promise<PopupModel> =>
     await clearPairing();
     return null;
   });
+
+/**
+ * One game's league of an unpaired extension, merged onto a fresh read; an emptied field goes back to the default. A name
+ * no league can have is refused at its field, which keeps what was typed.
+ */
+export const pickLeague = async (deps: PopupDeps, pick: LeaguePick): Promise<PopupModel> => {
+  const league = pick.league.trim();
+  if (league !== '' && !LeagueIdSchema.safeParse(league).success) {
+    const model = await loadPopup(deps);
+    return {
+      ...model,
+      leagues: model.leagues.map((l) =>
+        l.game === pick.game ? { ...l, value: pick.league, error: NO_LEAGUE_NAME } : l,
+      ),
+    };
+  }
+  return await act(deps, async () => {
+    const picks = (await readLeaguePicks()) ?? { poe1: '', poe2: '' };
+    await writeLeaguePicks({ ...picks, [pick.game]: league });
+    return null;
+  });
+};
 
 /** The switch, merged onto a fresh read of `ew.settings` so another window's write between open and click is kept. */
 export const setAutoExpand = async (

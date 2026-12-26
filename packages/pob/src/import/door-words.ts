@@ -32,7 +32,7 @@ export const doorRefusal = (
   ];
   return refuse(
     code,
-    what === undefined ? message : `${what} The daemon says: ${message}`,
+    what === undefined ? message : `${what} The answer was: ${message}`,
     hints.length === 0 ? undefined : hints.join('. '),
   );
 };

@@ -298,6 +298,22 @@ describe('a new file', () => {
     expect(disk.text(his)).toBe('his');
   });
 
+  it('leaves the temp file of another program for an hour', async () => {
+    const [young, old] = ['1', '2'].map((digit) => `${DIR}\\ew-${digit.repeat(36)}.tmp`);
+    const disk = new MemoryDisk({ [young ?? '']: NEW, [old ?? '']: NEW });
+    const nowMs = 100 * 3_600_000;
+    const { fileStamp } = disk.files;
+    const files = {
+      ...disk.files,
+      fileStamp: async (path: string) => ({
+        ...(await fileStamp(path)),
+        modifiedAtMs: nowMs - (path === old ? 3_600_001 : 3_600_000),
+      }),
+    };
+    await saverOver({ files }, [], nowMs).putNew(`${DIR}\\new.xml`, replacing());
+    expect([disk.text(young ?? ''), disk.text(old ?? '')]).toEqual([NEW, null]);
+  });
+
   it('leaves the temp file of another save that runs in the folder', async () => {
     const disk = new MemoryDisk({ [TARGET]: OLD });
     const saver = saverOver(disk);

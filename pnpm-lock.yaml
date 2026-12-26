@@ -164,6 +164,12 @@ settings:
 
 catalogs:
   default:
+    '@modelcontextprotocol/client':
+      specifier: 2.5.0
+      version: 2.5.0
+    '@modelcontextprotocol/server':
+      specifier: 2.5.0
+      version: 2.5.0
     '@sindresorhus/fnv1a':
       specifier: 3.1.0
       version: 3.1.0
@@ -218,12 +224,18 @@ catalogs:
     object-hash:
       specifier: 3.0.0
       version: 3.0.0
+    pino:
+      specifier: 10.4.0
+      version: 10.4.0
     sockette:
       specifier: 2.0.6
       version: 2.0.6
     tailwindcss-v4:
       specifier: npm:tailwindcss@4.3.3
       version: 4.3.3
+    tsdown:
+      specifier: 0.23.2
+      version: 0.23.2
     typescript:
       specifier: npm:typescript@6.0.3
       version: 6.0.3
@@ -412,13 +424,13 @@ importers:
         specifier: 2.1.2
         version: 2.1.2(@modelcontextprotocol/server@2.5.0)
       '@modelcontextprotocol/server':
-        specifier: 2.5.0
+        specifier: 'catalog:'
         version: 2.5.0
       fastify:
         specifier: 'catalog:'
         version: 5.12.7
       pino:
-        specifier: 10.4.0
+        specifier: 'catalog:'
         version: 10.4.0
       zod:
         specifier: 'catalog:'
@@ -428,7 +440,7 @@ importers:
         specifier: workspace:*
         version: link:../../packages/config
       '@modelcontextprotocol/client':
-        specifier: 2.5.0
+        specifier: 'catalog:'
         version: 2.5.0
       '@types/node':
         specifier: 'catalog:'
@@ -437,7 +449,7 @@ importers:
         specifier: 'catalog:'
         version: 8.18.2
       tsdown:
-        specifier: 0.23.2
+        specifier: 'catalog:'
         version: 0.23.2(@volar/typescript@2.4.28(typescript@7.0.2))(@vue/language-core@3.3.13)(oxc-resolver@11.24.2)(typescript@7.0.2)(vue-tsc@3.3.13(typescript@7.0.2))
       vitest:
         specifier: 'catalog:'
@@ -643,6 +655,40 @@ importers:
         specifier: 'catalog:'
         version: 3.3.13(typescript@6.0.3)
 
+  apps/pob-mcp:
+    dependencies:
+      '@exile-workbench/contracts':
+        specifier: workspace:*
+        version: link:../../packages/contracts
+      '@exile-workbench/pob':
+        specifier: workspace:*
+        version: link:../../packages/pob
+      '@modelcontextprotocol/server':
+        specifier: 'catalog:'
+        version: 2.5.0
+      pino:
+        specifier: 'catalog:'
+        version: 10.4.0
+      zod:
+        specifier: 'catalog:'
+        version: 4.6.7
+    devDependencies:
+      '@exile-workbench/config':
+        specifier: workspace:*
+        version: link:../../packages/config
+      '@modelcontextprotocol/client':
+        specifier: 'catalog:'
+        version: 2.5.0
+      '@types/node':
+        specifier: 'catalog:'
+        version: 24.19.2
+      tsdown:
+        specifier: 'catalog:'
+        version: 0.23.2(@volar/typescript@2.4.28(typescript@7.0.2))(@vue/language-core@3.3.13)(oxc-resolver@11.24.2)(typescript@7.0.2)(vue-tsc@3.3.13(typescript@7.0.2))
+      vitest:
+        specifier: 'catalog:'
+        version: 5.0.5(@opentelemetry/api@1.9.1)(@types/node@24.19.2)(happy-dom@21.0.4)(vite@8.3.7(@types/node@24.19.2)(esbuild@0.28.0)(jiti@2.7.0)(yaml@2.9.1))
+
   packages/config:
     dependencies:
       '@eslint-community/eslint-plugin-eslint-comments':
@@ -783,6 +829,9 @@ importers:
       '@exile-workbench/contracts':
         specifier: workspace:*
         version: link:../contracts
+      '@modelcontextprotocol/server':
+        specifier: 'catalog:'
+        version: 2.5.0
       fast-xml-parser:
         specifier: 5.12.1
         version: 5.12.1
@@ -796,6 +845,9 @@ importers:
       '@exile-workbench/config':
         specifier: workspace:*
         version: link:../config
+      '@modelcontextprotocol/client':
+        specifier: 'catalog:'
+        version: 2.5.0
       '@types/node':
         specifier: 'catalog:'
         version: 24.19.2

@@ -31,7 +31,7 @@ const textsOf = (call: Call): ReadonlyMap<string, RunText> =>
 export const runCommand: Command = command({
   name: 'run',
   purpose:
-    'Reads a run that did not end within its call: use it with the `run_id` an earlier answer gave. It waits as that call did and returns the same kind of answer, with more rows done. With `cancel` it ends the run for everyone and answers what was done. The newest 20 finished runs are kept, none over a restart of the daemon.',
+    'Reads a run that did not end within its call: use it with the `run_id` an earlier answer gave. It waits as that call did and returns the same kind of answer, with more rows done. With `cancel` it ends the run for everyone and answers what was done. The newest 20 finished runs are kept, none over a restart.',
   args: z.strictObject({
     run_id: z.string().min(1).max(64).describe('The id of the run as the earlier answer names it'),
     rows: rowsArgument(),

@@ -77,8 +77,11 @@ describe('worker leagues', () => {
     ).rejects.toThrow('storage');
   });
 
-  it("poe1 is the daemon's league, else the kept one, else ''", async () => {
+  it("poe1 is the daemon's league, else the kept one, else '', and null when unpaired", async () => {
     expect(await createLeagues(deps({})).poe1()).toBe('Mercenaries');
+    expect(
+      await createLeagues(deps({ readPairing: async () => await Promise.resolve(null) })).poe1(),
+    ).toBeNull();
     expect(
       await createLeagues(deps({ status: async () => await Promise.resolve(up('')) })).poe1(),
     ).toBe('Phrecia');

@@ -14,6 +14,7 @@ import { fromNinjaPage } from './ninja-prices.ts';
 import { atPage, senderPageUrl, type PageSender } from './page-source.ts';
 import type { SearchMessage, SearchSender } from './search.ts';
 import { readSettings } from './settings.ts';
+import { readPairing } from './state.ts';
 
 /** Every answer the worker sends a content script. */
 export type ContentAnswer = HelloAnswer | SearchAnswer | NinjaPricesAnswer | NinjaFilterAnswer;
@@ -66,12 +67,16 @@ const KIND_PAGE = {
   'ninja-filter': 'ninja',
 } as const satisfies Readonly<Record<Exclude<ExtMessage['kind'], 'hello'>, Page>>;
 
-// S32 R9: the trade pages get the one switch; the pobb.in page also its click binding (canonical and free of a
+// S32 R9: the trade pages get the one switch; the pobb.in page also whether a program is paired and its click binding (canonical and free of a
 // conflict: resolveSettings replaces any other with the default).
 const readHelloAnswer = async (page: HelloPage): Promise<HelloAnswer> => {
   const settings = resolveSettings(await readSettings());
   return page === 'pobbin'
-    ? { autoExpandFilters: settings.autoExpandFilters, clickBind: settings.clickBind }
+    ? {
+        autoExpandFilters: settings.autoExpandFilters,
+        clickBind: settings.clickBind,
+        paired: (await readPairing()) !== null,
+      }
     : { autoExpandFilters: settings.autoExpandFilters };
 };
 

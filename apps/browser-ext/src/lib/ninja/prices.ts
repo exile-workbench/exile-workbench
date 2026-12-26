@@ -8,10 +8,17 @@ type Unavailable = Extract<NinjaPricesAnswer, { kind: 'unavailable' }>['reason']
 
 export const NO_DENSE_PRICE_TEXT = 'no daemon price for this tab';
 
+/** The link beside every text that names the program to somebody who may not have it. */
+export const PROGRAM_LINK = {
+  text: 'Get Exile Workbench',
+  href: 'https://github.com/exile-workbench/exile-workbench',
+} as const;
+
 /** What the modal says when the worker has no answer (S33 failure matrix, Ninja prices). */
 export const UNAVAILABLE_TEXT = {
   'not-yet': 'Exile Workbench has no poe.ninja prices yet: try again in a minute',
-  unpaired: 'pair Exile Workbench first (the extension popup)',
+  unpaired:
+    'Prices and stash filters come from the Exile Workbench program: install it, then pair it from its About page.',
   down: 'Exile Workbench is not running: start it, then open this again',
   'no-league': 'set the PoE1 league in Exile Workbench',
   'no-rule': 'Exile Workbench has no item rule for this poe.ninja tab',

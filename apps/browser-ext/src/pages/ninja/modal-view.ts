@@ -4,7 +4,7 @@ import type {
   NinjaPricesAnswer,
   NinjaUnit,
 } from '@exile-workbench/contracts/browser-ext';
-import { leagueMismatchText, UNAVAILABLE_TEXT } from '../../lib/ninja/prices.ts';
+import { leagueMismatchText, PROGRAM_LINK, UNAVAILABLE_TEXT } from '../../lib/ninja/prices.ts';
 import { NO_ANSWER_TEXT, RELOAD_TEXT, type SendOutcome } from '../pobbin/toast.ts';
 
 type Child = Node | string;
@@ -81,6 +81,18 @@ export const notListedText = (answer: Exclude<NinjaPricesAnswer, Listed>): strin
     ? leagueMismatchText(answer.pageLeague, answer.daemonLeague)
     : UNAVAILABLE_TEXT[answer.reason];
 
+/** The link to the program where the answer is that none is paired, else nothing. */
+export const programLink = (h: Make, answer: NinjaPricesAnswer): readonly Node[] =>
+  answer.kind === 'unavailable' && answer.reason === 'unpaired'
+    ? [
+        h(
+          'a',
+          { href: PROGRAM_LINK.href, target: '_blank', rel: 'noopener noreferrer' },
+          PROGRAM_LINK.text,
+        ),
+      ]
+    : [];
+
 /**
  * The lowest floor at which the selection is part 1 alone: part 1 is the most valuable slice that fits, so the floor is
  * its cheapest price strictly above every selected name outside it; null when no floor does it.
@@ -118,6 +130,8 @@ input, select, button { font: inherit; color: var(--fg); background: var(--bg); 
 input[type='checkbox'] { padding: 0; }
 button { cursor: pointer; }
 button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+a { color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .note { color: var(--muted); margin: 6px 0; }
 .warn { color: var(--warn); margin: 6px 0; }
 ul.items { list-style: none; margin: 8px 0; padding: 0; max-height: 40vh; overflow: auto; border: 1px solid var(--line); border-radius: 4px; }

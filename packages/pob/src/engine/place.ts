@@ -41,7 +41,7 @@ export type PlaceDeps = {
 const EXIT_WAIT_MS = 10_000; // R4
 const PRINTED_LINES = 200; // R1
 
-export const STOPPING = 'the daemon is stopping';
+export const STOPPING = 'the program is stopping';
 
 const messageOf = (e: unknown): string => (e instanceof Error ? e.message : String(e));
 

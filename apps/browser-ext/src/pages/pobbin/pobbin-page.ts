@@ -10,11 +10,11 @@ import { gameOf } from './game.ts';
 import { buildIdOf, poe2Unsupported, selectsOf, targetOf } from './targets.ts';
 import {
   NO_BUILD_TEXT,
-  STILL_WAITING_TEXT,
   toastOf,
-  WAITING_TEXT,
+  WAITING,
   type SendOutcome,
   type Toaster,
+  type Waiting,
 } from './toast.ts';
 
 type PobbinPageDeps = {
@@ -41,17 +41,26 @@ const ACT_ON = 'mousedown' as const;
 const ALSO_CANCELLED = ['auxclick', 'click', 'contextmenu'] as const;
 const LISTENED = [ACT_ON, ...ALSO_CANCELLED] as const;
 
+type Hello = { readonly bind: Bind; readonly waiting: Waiting };
+
 // Only the worker's exact answer with a canonical, allowed binding arms the page (R14: any other shape is not the worker's).
-const bindOf = (outcome: SendOutcome): Bind | null => {
+const helloOf = (outcome: SendOutcome): Hello | null => {
   if (outcome.kind !== 'answered') {
     return null;
   }
-  const bind = parseBind(HelloAnswerSchema.safeParse(outcome.value).data?.clickBind);
-  return bind !== null && bindConflict(bind) === null ? bind : null;
+  const hello = HelloAnswerSchema.safeParse(outcome.value).data;
+  const bind = parseBind(hello?.clickBind);
+  return bind !== null && bindConflict(bind) === null
+    ? { bind, waiting: hello?.paired === true ? WAITING.paired : WAITING.alone }
+    : null;
 };
 
-/** One search's place among the page's searches: whether it is still the newest, and how it frees the page. */
-type Turn = { readonly isNewest: () => boolean; readonly free: () => void };
+/** One search's place among the page's searches: whether it is still the newest, and how it frees the page and what it says meanwhile. */
+type Turn = {
+  readonly isNewest: () => boolean;
+  readonly free: () => void;
+  readonly waiting: Waiting;
+};
 
 const search = async (
   deps: PobbinPageDeps,
@@ -73,7 +82,7 @@ const search = async (
     deps.toaster.show({ tone: 'error', text: NO_BUILD_TEXT });
     return;
   }
-  deps.toaster.show({ tone: 'pending', text: WAITING_TEXT });
+  deps.toaster.show({ tone: 'pending', text: turn.waiting.first });
   const answer = deps.send(message);
   let cancel: () => void = () => undefined;
   const bound = new Promise<'bound'>((resolve) => {
@@ -84,7 +93,7 @@ const search = async (
   const first = await Promise.race([answer, bound]);
   cancel();
   if (first !== 'bound') {
-    deps.toaster.show(toastOf(first));
+    deps.toaster.show(toastOf(first, turn.waiting));
     return;
   }
   // Past the bound the page is free again; a late answer still corrects the toast while no newer search started.
@@ -92,16 +101,17 @@ const search = async (
   turn.free();
   const late = await answer;
   if (turn.isNewest()) {
-    deps.toaster.show(toastOf(late));
+    deps.toaster.show(toastOf(late, turn.waiting));
   }
 };
 
 /** Starts the page; resolves the handler's remover (the page itself never removes it: the old script kept it for the page's life). */
 export const runPobbinPage = async (deps: PobbinPageDeps): Promise<() => void> => {
-  const bind = bindOf(await deps.send({ kind: 'hello', page: 'pobbin' }));
-  if (bind === null) {
+  const hello = helloOf(await deps.send({ kind: 'hello', page: 'pobbin' }));
+  if (hello === null) {
     return () => undefined;
   }
+  const { bind, waiting } = hello;
   // The page's one search in flight: a press while it waits keeps the waiting toast, so a fast second click never reads
   // as an error over a search that is still going to open.
   let inFlight = false;
@@ -126,12 +136,13 @@ export const runPobbinPage = async (deps: PobbinPageDeps): Promise<() => void> =
     event.preventDefault();
     event.stopPropagation();
     if (event.type === ACT_ON && inFlight) {
-      deps.toaster.show({ tone: 'pending', text: STILL_WAITING_TEXT });
+      deps.toaster.show({ tone: 'pending', text: waiting.again });
     } else if (event.type === ACT_ON) {
       inFlight = true;
       const number = ++searches;
       // Only the newest search frees the page: an older one's late end never touches a newer search's state.
       const turn: Turn = {
+        waiting,
         isNewest: () => number === searches,
         free: () => {
           if (number === searches) {

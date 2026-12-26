@@ -6,6 +6,8 @@ import {
   clearPairing,
   clearPending,
   onPendingChanged,
+  readTokenRefused,
+  refusePairing,
   PENDING_PAIRING_TTL_MS,
   readLeagues,
   readPairing,
@@ -90,6 +92,21 @@ describe('pairing state', () => {
       token: TOKEN,
       expiresAt: 120_000,
     });
+  });
+
+  it('a refused pairing is remembered until the extension is paired again or unpaired by its user', async () => {
+    const pairing = { origin: ORIGIN, token: TOKEN };
+    await writePairing(pairing);
+    expect(await readTokenRefused()).toBe(false);
+
+    await refusePairing();
+    expect([await readPairing(), await readTokenRefused()]).toEqual([null, true]);
+    await writePairing(pairing);
+    expect(await readTokenRefused()).toBe(false);
+
+    await refusePairing();
+    await clearPairing();
+    expect(await readTokenRefused()).toBe(false);
   });
 
   it('readPending that read an expired entry keeps a newer one written before its delete', async () => {

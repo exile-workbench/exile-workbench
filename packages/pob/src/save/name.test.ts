@@ -2,11 +2,13 @@
 import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { DATA, MemoryDisk } from './disk.testkit.ts';
-import { cleanName, ownFolder, type SaveFolders, targetOf } from './name.ts';
+import { cleanName, ownFolder, type SaveFolders, targetOf, WORKBENCH_SAVES } from './name.ts';
 
 const BUILDS = 'D:\\Builds';
 const HERE = `${BUILDS}\\Exile Workbench`;
-const FOLDERS: SaveFolders = { dataDir: DATA, builds: { poe1: null, poe2: BUILDS } } as const;
+const FOLDERS: SaveFolders = {
+  ...{ dataDir: DATA, builds: { poe1: null, poe2: BUILDS }, rules: WORKBENCH_SAVES },
+} as const;
 
 type Asked = { readonly name: string } | { readonly file: string };
 const disk = (held: Readonly<Record<string, string>> = {}): MemoryDisk =>
@@ -110,7 +112,7 @@ describe('a new file outside the builds folder', () => {
   });
 
   it('is refused as a path while the folder of builds is not set, and a name goes into the data folder', async () => {
-    const folders = { dataDir: DATA, builds: { poe1: BUILDS, poe2: null } } as const;
+    const folders = { ...FOLDERS, builds: { poe1: BUILDS, poe2: null } } as const;
     expect(await target({ file: `${BUILDS}\\a.xml` }, disk(), folders)).toMatchObject(outside);
     const own = ownFolder('poe2', folders);
     expect(own).toBe(`${DATA}\\pob\\saved\\poe2`);

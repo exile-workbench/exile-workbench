@@ -1,0 +1,56 @@
+{
+  "repository": "https://github.com/exile-workbench/exile-workbench-extension.git",
+  "take": [
+    "LICENSE",
+    "eslint.config.js",
+    "tsconfig.json",
+    "apps/browser-ext",
+    "packages/config",
+    "packages/contracts/package.json",
+    "packages/contracts/tsconfig.json",
+    "packages/contracts/src",
+    "packages/contracts/fixtures/bank/observe-429.json",
+    "packages/contracts/fixtures/ninja-poe1",
+    "packages/game-data/tsconfig.json",
+    "packages/game-data/build/supplement.ts",
+    "packages/game-data/data/poe2/ee2-supplement-items.ndjson",
+    "packages/game-data/data/poe2/ee2-supplement-stats.ndjson"
+  ],
+  "leave": {
+    "apps/browser-ext/README.md": "it describes the folder inside Exile Workbench",
+    "apps/browser-ext/test/e2e": "these tests start the daemon and a browser",
+    "apps/browser-ext/test/harness": "it starts the daemon for them",
+    "apps/browser-ext/test/probe": "it measures a browser, not the extension",
+    "apps/browser-ext/test/expected-manifest.ts": "only an e2e test reads it",
+    "apps/browser-ext/test/fixtures/stubs": "only e2e tests serve them",
+    "packages/config/fitness": "it judges the whole of Exile Workbench",
+    "packages/config/testing/*.test.ts": "they test Exile Workbench's own test runs",
+    "packages/config/testing/build-daemon.ts": "it builds the daemon",
+    "packages/config/testing/build-extension.ts": "it builds for the e2e tests",
+    "packages/config/testing/gate-fixture.ts": "it plants a repository for the gate's tests",
+    "packages/contracts/src/**/*.test.ts": "they read recorded files of other packages"
+  },
+  "vendorFiles": {
+    "vendor/apt": [
+      "LICENSE",
+      "renderer/public/data/en/stats.ndjson",
+      "renderer/public/data/en/items.ndjson"
+    ],
+    "vendor/ee2": [
+      "LICENSE",
+      "renderer/public/data/en/stats.ndjson",
+      "renderer/public/data/en/items.ndjson"
+    ],
+    "vendor/pob1": [
+      "LICENSE.md",
+      "src/Data/FlavourText.lua",
+      "src/Data/ModJewel.lua",
+      "src/Data/ModJewelAbyss.lua",
+      "src/Data/ModJewelCluster.lua",
+      "src/Data/TattooPassives.lua",
+      "src/Data/Uniques"
+    ],
+    "vendor/pob2": ["LICENSE.md", "src/Data/FlavourText.lua"]
+  },
+  "submodules": []
+}

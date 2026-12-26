@@ -307,6 +307,21 @@ describe('modal', () => {
     expect(opened.modal.dialog.querySelector('ul.items')).toBeNull();
   });
 
+  it('with no program paired it says in one sentence what the prices need and links to it; a program that is only not running gets no link', async () => {
+    const unpaired = await open({ kind: 'unavailable', reason: 'unpaired' });
+    const down = await open({ kind: 'unavailable', reason: 'down' });
+    const links = (o: Opened): string[] =>
+      [...o.modal.dialog.querySelectorAll('a')].map((a) => `${a.textContent} ${a.href}`);
+
+    expect(texts(unpaired.modal.dialog, '[role="status"]')).toEqual([
+      'Prices and stash filters come from the Exile Workbench program: install it, then pair it from its About page.',
+    ]);
+    expect(links(unpaired)).toEqual([
+      'Get Exile Workbench https://github.com/exile-workbench/exile-workbench',
+    ]);
+    expect(links(down)).toEqual([]);
+  });
+
   it('a daemon with no pass yet says try again in a minute', async () => {
     const opened = await open({ kind: 'unavailable', reason: 'not-yet' });
     expect(texts(opened.modal.dialog, '[role="status"]')).toEqual([

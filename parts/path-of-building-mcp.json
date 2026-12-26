@@ -1,0 +1,41 @@
+{
+  "repository": "https://github.com/exile-workbench/path-of-building-mcp.git",
+  "take": [
+    "LICENSE",
+    "eslint.config.js",
+    "tsconfig.json",
+    "apps/pob-mcp",
+    "packages/pob",
+    "packages/config",
+    "packages/contracts/package.json",
+    "packages/contracts/tsconfig.json",
+    "packages/contracts/src",
+    "packages/contracts/fixtures",
+    "apps/browser-ext/test/fixtures/pobbin",
+    "packages/game-data/test/fixtures/poe1/listings",
+    "tools/pob-corpus/builds",
+    "tools/pob-corpus/expected",
+    "tools/pob-corpus/package.json",
+    "tools/pob-corpus/tsconfig.json",
+    "tools/pob-corpus/src/builds.ts",
+    "tools/pob-corpus/src/what-ifs.ts"
+  ],
+  "leave": {
+    "apps/pob-mcp/README.md": "it describes the folder inside Exile Workbench",
+    "packages/pob/README.md": "it describes the folder inside Exile Workbench",
+    "packages/pob/**/*.e2e.test.ts": "they hold the engine's answers against recordings of Exile Workbench's test runs",
+    "packages/pob/src/market/plan/query.test.ts": "it compares with files of the two price overlays, which only Exile Workbench holds",
+    "packages/pob/src/market/plan/slots.test.ts": "it compares with files of the two price overlays, which only Exile Workbench holds",
+    "packages/pob/src/waystone/table.test.ts": "it compares with files of the two price overlays, which only Exile Workbench holds",
+    "packages/pob/src/waystone/worst-rolls.test.ts": "it compares with files of the two price overlays, which only Exile Workbench holds",
+    "packages/config/fitness": "it judges the whole of Exile Workbench",
+    "packages/config/testing/*.test.ts": "they test Exile Workbench's own test runs",
+    "packages/config/testing/build-daemon.ts": "it builds the daemon",
+    "packages/config/testing/build-extension.ts": "it builds for the extension's tests",
+    "packages/config/testing/gate-fixture.ts": "it plants a repository for the gate's tests",
+    "packages/contracts/src/**/*.test.ts": "they read recorded files of other packages",
+    "packages/contracts/fixtures/*.ts": "they belong to the tests of the contracts"
+  },
+  "vendorFiles": {},
+  "submodules": ["vendor/pob1", "vendor/pob2"]
+}

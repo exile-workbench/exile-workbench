@@ -13,6 +13,7 @@ import {
   type PobRunAnswer,
   type PobStatus,
 } from '@exile-workbench/contracts/pob';
+import type { RunPob } from '@exile-workbench/pob/host';
 import type { ZodTypeProvider } from '@fastify/type-provider-zod';
 import type { FastifyInstance, FastifyPluginCallback } from 'fastify';
 import { z } from 'zod';
@@ -20,7 +21,6 @@ import { apiErrorHandler } from '../../http/api-error.ts';
 import { GUARD_REPLIES, refuseEveryOrigin } from '../../http/guards.ts';
 import { hangUpOf } from '../../http/hang-up.ts';
 import type { ServeMcp } from './mcp.ts';
-import type { RunPob } from './runner.ts';
 import type { AskDangers } from './waystone-dangers.ts';
 import type { AskWaystone } from './waystone.ts';
 

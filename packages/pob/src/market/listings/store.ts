@@ -243,7 +243,7 @@ export const lookupRefusal = (
       return {
         code: 'file-unreadable',
         message: `The listing "${handle}" cannot be read now: ${lookup.reason}. Whether it is held is not known.`,
-        hint: String.raw`try the same call again: the listings are files under pob\listings in the data folder of the daemon`,
+        hint: String.raw`try the same call again: the listings are files under pob\listings in the data folder`,
       };
   }
 };

@@ -100,7 +100,7 @@ export const answeredOf = <End>(run: HeldRun, read: (held: unknown) => End): End
 const END_TEXT = {
   cancelled: 'CANCELLED',
   'out-of-time': 'OUT OF TIME',
-  off: 'CUT SHORT, the daemon is stopping',
+  off: 'CUT SHORT, the program is stopping',
 } as const satisfies Readonly<Record<NonNullable<HeldRun['endedBy']>, string>>;
 
 const countText = ({ rows, left }: HeldRun, noun: string): string =>
@@ -124,7 +124,7 @@ export const progressText = (run: HeldRun, noun: string): string | null => {
 export const emptyAnswer = (run: HeldRun, noun: string): Result<Answered, Refusal> => {
   const { runId, command, state, endedBy, left } = run;
   if (endedBy === 'off') {
-    return refuse('off', `\`${command}\` measured nothing: the daemon is stopping.`);
+    return refuse('off', `\`${command}\` measured nothing: the program is stopping.`);
   }
   const text = progressText(run, noun);
   if (text === null) {

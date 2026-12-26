@@ -18,6 +18,7 @@ const fakeDeps = (answer: Answer) => {
   const clock = fakeDeadlines();
   const deps: GrantDeps = {
     readPairing: async () => await Promise.resolve(answer === 'unpaired' ? null : PAIRING),
+    tokenRefused: async () => await Promise.resolve(false),
     grant: async (pairing, body) => {
       expect(pairing).toEqual(PAIRING);
       grants.push(body);
@@ -42,7 +43,7 @@ const run = async (answer: Answer, url = URL_OK) => {
 };
 
 describe('grant', () => {
-  it('unpaired opens the tab with the not counted toast and sends no grant; connection refused does the same; a 500 and a grant that never answers (fake clock past 35000 ms) open nothing and toast the bank did not answer', async () => {
+  it('unpaired opens the tab with no bank to count it and sends no grant; connection refused opens it not counted; a 500 and a grant that never answers (fake clock past 35000 ms) open nothing and toast the bank did not answer', async () => {
     const opened = { url: URL_OK, active: false, index: 5, windowId: 7 };
     const unpaired = await run('unpaired');
     const down = await run({ kind: 'down' });
@@ -67,8 +68,8 @@ describe('grant', () => {
       hangTabs: hang.tabs,
       bound: hang.clock.requested,
     }).toEqual({
-      // Unpaired: no grant at all; down: the grant reached no daemon. Both open the tab uncounted (D5).
-      unpaired: { result: { kind: 'opened', counted: false }, grants: [], tabs: [opened] },
+      // Unpaired: no grant at all; down: the grant reached no daemon. Both open the tab, the second one uncounted (D5).
+      unpaired: { result: { kind: 'opened', counted: null }, grants: [], tabs: [opened] },
       down: {
         result: { kind: 'opened', counted: false },
         grants: [{ family: 'search', origin: 'browser-ext', priority: 'click' }],
@@ -148,6 +149,19 @@ describe('grant', () => {
         tabs: [],
       })),
     );
+  });
+
+  it('a pairing the program refused opens the tab as not counted, and sends no grant', async () => {
+    const fake = fakeDeps('unpaired');
+    const result = await grantAndOpen(URL_OK, SENDER, {
+      ...fake.deps,
+      tokenRefused: async () => await Promise.resolve(true),
+    });
+    expect({ result, grants: fake.grants, tabs: fake.tabs.length }).toEqual({
+      result: { kind: 'opened', counted: false },
+      grants: [],
+      tabs: 1,
+    });
   });
 
   it('an unreadable pairing sends no grant and opens nothing', async () => {

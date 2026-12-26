@@ -13,6 +13,9 @@ describe('ExtMessage', () => {
 
   it('the hello answer is exactly { autoExpandFilters: boolean }', () => {
     expect(HelloAnswerSchema.safeParse({ autoExpandFilters: true }).success).toBe(true);
+    expect(HelloAnswerSchema.safeParse({ autoExpandFilters: true, paired: true }).success).toBe(
+      true,
+    );
     expect(HelloAnswerSchema.safeParse({ autoExpandFilters: 'true' }).success).toBe(false);
     expect(HelloAnswerSchema.safeParse({ autoExpandFilters: true, token: 'x' }).success).toBe(
       false,
@@ -39,6 +42,9 @@ describe('SearchAnswer', () => {
       accepts({ kind: 'opened', itemName: 'Doom Veil', unmatched: ['^x7F7F7Fa'], counted: true }),
     ).toBe(true);
     expect(accepts({ kind: 'opened', itemName: 'X', unmatched: [], counted: false })).toBe(true);
+    expect(
+      accepts({ kind: 'opened', itemName: 'X', unmatched: [], counted: null, leagueNote: 'a' }),
+    ).toBe(true);
     expect(accepts({ kind: 'failed', toast: 'the bank did not answer' })).toBe(true);
   });
 

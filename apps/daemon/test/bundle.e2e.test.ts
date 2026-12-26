@@ -14,12 +14,12 @@ import {
   testDaemonDist,
 } from '@exile-workbench/config/testing';
 import { parseJson, StatusSchema, type Status } from '@exile-workbench/contracts';
+import { POB_PLACE_FILE } from '@exile-workbench/pob/build';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { z } from 'zod';
 import { parseRecord, RECORD_NAME } from '../../../scripts/build-inputs.mjs';
 import { NATIVE_EXES } from '../../../scripts/cargo-legs.mjs';
 import { readDataFile } from '../src/adapters/fs.ts';
-import { POB_PLACE_FILE } from '../src/pob-place.ts';
 import { findProgram } from '../src/vision-program.ts';
 import {
   BACKUP_EXE,
@@ -425,10 +425,10 @@ describe.concurrent('bundle', () => {
     await mkdir(join(vendor, 'pob1', 'runtime'), { recursive: true });
     await writeFile(join(vendor, 'pob1', 'runtime', 'lua51.dll'), 'MZ');
 
-    expect(writePobPlace(out, { ship: true })).toBe(false);
-    expect(writePobPlace(out, { ship: false, vendor })).toBe(false);
+    expect(await writePobPlace(out, { ship: true })).toBe(false);
+    expect(await writePobPlace(out, { ship: false, vendor })).toBe(false);
     expect(await exists(join(out, POB_PLACE_FILE))).toBe(false);
-    expect(writePobPlace(out, { ship: false })).toBe(true);
+    expect(await writePobPlace(out, { ship: false })).toBe(true);
     expect((await placeOf(out)).poe1.commit).toMatch(/^[0-9a-f]{40}$/u);
   });
 });

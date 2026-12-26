@@ -128,7 +128,7 @@ describe('ninja prices', () => {
 
   it('no pairing or no PoE1 league sends nothing', async () => {
     await clearPairing();
-    const unpaired = worker(dense());
+    const unpaired = worker(dense(), { poe1League: async () => await Promise.resolve(null) });
     const noLeague = worker(dense(), { poe1League: async () => await Promise.resolve('') });
     expect(await unpaired.prices.prices(CURRENCY)).toEqual({
       kind: 'unavailable',

@@ -1,6 +1,7 @@
 // @layer unit. S32 data, R7, R8: the stored pairing holds exactly a 127.0.0.1 origin and a 64-hex token, the pending one adds a safe-integer expiresAt, the leagues exactly two strings; any other host, an extra member or a missing one refuses. S33 R10: the settings fall back per member and drop an unknown key.
 import { describe, expect, it } from 'vitest';
 import {
+  StoredLeagueListsSchema,
   StoredLeaguesSchema,
   StoredPairingSchema,
   StoredPendingPairingSchema,
@@ -39,6 +40,15 @@ describe('stored shapes', () => {
     expect(StoredLeaguesSchema.safeParse({ poe1: '', poe2: 'Standard' }).success).toBe(true);
     expect(StoredLeaguesSchema.safeParse({ poe1: '', poe2: 1 }).success).toBe(false);
     expect(StoredLeaguesSchema.safeParse({ poe1: '', poe2: '', x: '' }).success).toBe(false);
+  });
+
+  it('the league lists hold the time they were asked and league names; an extra or missing member or a name that is no league refuses', () => {
+    const lists = { askedAtMs: 1, poe1: ['Covens'], poe2: [] };
+    const accepts = (v: unknown): boolean => StoredLeagueListsSchema.safeParse(v).success;
+    expect(accepts(lists)).toBe(true);
+    expect(accepts({ ...lists, poe1: ['a/b'] })).toBe(false);
+    expect(accepts({ ...lists, x: 1 })).toBe(false);
+    expect(accepts({ poe1: [], poe2: [] })).toBe(false);
   });
 
   it('the settings read a wrong-typed or unknown-option member as its default, keep a valid one, drop an unknown key and refuse a non-object', () => {

@@ -2,60 +2,22 @@
 // (S7 R4, SP2), S46's one windowless tasklist read (is PoB2 running) and S48's one windowless read of a registry value.
 // eslint-disable-next-line no-restricted-imports -- the icacls step (S7 R4), S46's tasklist read and S48's registry read are one child each; no child-process runner exists yet to own them
 import { execFile } from 'node:child_process';
-import { readFileSync, realpathSync, statSync } from 'node:fs';
-import {
-  link,
-  lstat,
-  mkdir,
-  open,
-  readdir,
-  readFile,
-  rename,
-  rm,
-  stat,
-  writeFile,
-} from 'node:fs/promises';
-import { basename, dirname, join } from 'node:path';
+import { readFileSync } from 'node:fs';
+import { stat, writeFile } from 'node:fs/promises';
 import { promisify } from 'node:util';
 import type { Result } from '@exile-workbench/contracts';
+import { createDisk, type Disk } from '@exile-workbench/pob/disk';
 
-export type PathKind = 'file' | 'dir' | 'other' | 'absent';
-
-export type FsAdapter = {
-  readonly kind: (path: string) => Promise<PathKind>;
-  /** mkdir -p: succeeds on an existing folder, fails on a file in the way. */
-  readonly makeDir: (path: string) => Promise<void>;
-  readonly readBytes: (path: string) => Promise<Uint8Array>;
+/** The disk calls Path of Building's commands make, and what the daemon alone needs of files and processes. */
+export type FsAdapter = Disk & {
   /** Creates an empty file, failing when the path exists. */
   readonly createEmpty: (path: string) => Promise<void>;
-  /** Writes the whole file, creating or truncating it (an existing file keeps its ACL). */
-  readonly writeBytes: (path: string, bytes: Uint8Array) => Promise<void>;
-  /** The same, and the disk holds the bytes before it answers: a rename after it never names half a file (S43 R29a). */
-  readonly writeFlushed: (path: string, bytes: Uint8Array) => Promise<void>;
-  /** Gives `to` the file of `from` without replacing an existing `to` (a hard link: same file, same ACL). */
-  readonly linkNoReplace: (from: string, to: string) => Promise<void>;
-  /** Removes a file; an absent one is fine. */
-  readonly removeFile: (path: string) => Promise<void>;
   /** Leaves one ACE, `account` full control: the inherited ones and the file's own go. On an empty file: the reset first gives it its folder's rights. */
   readonly restrictToUser: (path: string, account: string) => Promise<void>;
   /** Whether `account`'s own full control is the one ACE of the file, none inherited: one icacls read. */
   readonly isUserAlone: (path: string, account: string) => Promise<boolean>;
-  /** The volume serial and file id of an existing path (links followed), else null: two spellings of one folder match. */
-  readonly identity: (path: string) => string | null;
-  /** The OS's final path of the nearest existing ancestor (8.3 names, junctions, subst resolved), the rest appended. */
-  readonly realPath: (path: string) => string;
-  /** The names of a folder's entries, unsorted (S14 R2: the Hub build listing), [] for an absent folder (S15a R16). */
-  readonly listNames: (path: string) => Promise<readonly string[]>;
   /** The size of a file in bytes (S15a R16). */
   readonly fileSize: (path: string) => Promise<number>;
-  /** At most `length` bytes from `start`, fewer at the file's end (S15a R16: the log tail's chunks). */
-  readonly readRange: (path: string, start: number, length: number) => Promise<Uint8Array>;
-  /** The size of a file in bytes and the wall ms of its last write (S40 R12). */
-  readonly fileStamp: (
-    path: string,
-  ) => Promise<{ readonly sizeBytes: number; readonly modifiedAtMs: number }>;
-  /** Renames `from` to `to` in one step, an existing `to` replaced: no reader sees half a file (S40 R10). */
-  readonly replaceFile: (from: string, to: string) => Promise<void>;
   /** S46 D-S46-2: whether a process of one of these image names runs (any letter case); a listing that fails throws. */
   readonly processRunning: (imageNames: readonly string[]) => Promise<boolean>;
   /** S48 D-S48-22: a text value of a registry key, in any script, null when the key or the value is absent. */
@@ -77,28 +39,6 @@ const errorCode = (error: unknown): string | undefined =>
   error instanceof Error && 'code' in error && typeof error.code === 'string'
     ? error.code
     : undefined;
-
-const kind = async (path: string): Promise<PathKind> => {
-  try {
-    const stats = await lstat(path);
-    if (stats.isFile()) {
-      return 'file';
-    }
-    return stats.isDirectory() ? 'dir' : 'other';
-  } catch (error) {
-    if (errorCode(error) === 'ENOENT') {
-      return 'absent';
-    }
-    throw error;
-  }
-};
-
-const makeDir = async (path: string): Promise<void> => {
-  await mkdir(path, { recursive: true });
-  if ((await kind(path)) !== 'dir') {
-    throw new Error(`${path} is not a folder`);
-  }
-};
 
 /** The program that reads and sets a file's rights; a test gives one that hangs. */
 type RightsTool = { readonly exe: string; readonly timeoutMs: number };
@@ -186,72 +126,12 @@ const registryText = async (
   return /^ {4}\S.* {4}REG_SZ {4}(.+?)\r?$/mu.exec(stdout)?.[1] ?? null;
 };
 
-const identity = (path: string): string | null => {
-  const stats = statSync(path, { bigint: true, throwIfNoEntry: false });
-  return stats === undefined ? null : `${String(stats.dev)}:${String(stats.ino)}`;
-};
-
-// A read error other than absent (a denied folder) throws: the start fails closed with its stack.
-const realPath = (path: string): string => {
-  const rest: string[] = [];
-  let dir = path;
-  while (identity(dir) === null) {
-    if (dirname(dir) === dir) {
-      return path;
-    }
-    rest.unshift(basename(dir));
-    dir = dirname(dir);
-  }
-  return join(realpathSync.native(dir), ...rest);
-};
-
-// An absent folder lists nothing, any other error (a file in the way, a denied folder) throws.
-const listNames = async (path: string): Promise<readonly string[]> => {
-  try {
-    return await readdir(path);
-  } catch (error) {
-    if (errorCode(error) === 'ENOENT') {
-      return [];
-    }
-    throw error;
-  }
-};
-
-// One open, one read into a buffer of `length` at `start`, the handle closed whatever the read did.
-const readRange = async (path: string, start: number, length: number): Promise<Uint8Array> => {
-  const handle = await open(path, 'r');
-  try {
-    const buffer = new Uint8Array(length);
-    const { bytesRead } = await handle.read(buffer, 0, length, start);
-    return buffer.subarray(0, bytesRead);
-  } finally {
-    await handle.close();
-  }
-};
-
-const fileStamp: FsAdapter['fileStamp'] = async (path) => {
-  const { size, mtimeMs } = await stat(path);
-  return { sizeBytes: size, modifiedAtMs: mtimeMs };
-};
-
 export const createFsAdapter = (rights: RightsTool = ICACLS): FsAdapter => ({
-  kind,
-  makeDir,
-  readBytes: async (path) => readFile(path),
+  ...createDisk(),
   createEmpty: async (path) => writeFile(path, new Uint8Array(0), { flag: 'wx' }),
-  writeBytes: async (path, bytes) => writeFile(path, bytes),
-  writeFlushed: async (path, bytes) => writeFile(path, bytes, { flush: true }),
-  linkNoReplace: async (from, to) => link(from, to),
-  removeFile: async (path) => rm(path, { force: true }),
   restrictToUser: async (path, account) => restrictToUser(rights, path, account),
   isUserAlone: async (path, account) => isUserAlone(rights, path, account),
-  identity,
-  realPath,
-  listNames,
   fileSize: async (path) => (await stat(path)).size,
-  readRange,
-  fileStamp,
-  replaceFile: async (from, to) => rename(from, to),
   processRunning,
   registryText,
 });

@@ -1,6 +1,8 @@
-// readFixture: the one disk reader for test fixtures (ADR-0008). It resolves from the repo root and refuses a path outside a fixtures/ folder. bundleReader: a built core bundle's own data, read by the tests that load the bundle.
+// tempFolder: a folder of a test's own. readFixture: the one disk reader for test fixtures (ADR-0008). It resolves from the repo root and refuses a path outside a fixtures/ folder. bundleReader: a built core bundle's own data, read by the tests that load the bundle.
 import { readFileSync, realpathSync } from 'node:fs';
-import { isAbsolute, relative, resolve, sep } from 'node:path';
+import { mkdtempDisposable } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { isAbsolute, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const repoRoot = (): string => realpathSync(fileURLToPath(new URL('../../../', import.meta.url)));
@@ -40,6 +42,10 @@ export const readFixture = (repoRelPath: string): string => {
   }
   return new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(readFileSync(real));
 };
+
+/** Take it with `await using`, or call its `remove` after the last test of the file. */
+export const tempFolder = async (prefix: string): ReturnType<typeof mkdtempDisposable> =>
+  mkdtempDisposable(join(tmpdir(), prefix));
 
 /** Reads a built bundle's data beside it, by the path the core asks for (`data/en/items.ndjson`). */
 export const bundleReader =

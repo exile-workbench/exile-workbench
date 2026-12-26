@@ -23,7 +23,7 @@ import { loadScaledMs, spawnTracked } from '@exile-workbench/config/testing';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { createChains } from '../src/files/chains.ts';
 import { codeOf } from '../src/files/json-file.ts';
-import { type SaveFolders, targetOf } from '../src/save/name.ts';
+import { type SaveFolders, targetOf, WORKBENCH_SAVES } from '../src/save/name.ts';
 import { type SaveFiles, sha256Of } from '../src/save/records.ts';
 import { createSaver, type ReplacingText, type Saver } from '../src/save/replace.ts';
 
@@ -142,18 +142,19 @@ describe('a save on a real disk', { timeout: TEST_MS }, () => {
     const dataDir = join(root, name, 'data');
     await mkdir(dir, { recursive: true });
     const waits: number[] = [];
-    const saverWith = (over: Partial<SaveFiles> = {}): Saver =>
+    const saverWith = (over: Partial<SaveFiles> = {}, nowMs = 1_797_225_727_000): Saver =>
       createSaver({
         files: { ...files, ...over },
         dataDir,
-        clock: { nowMs: () => 1_797_225_727_000 },
+        clock: { nowMs: () => nowMs },
         wait: async (ms) => {
           await Promise.resolve();
           waits.push(ms);
         },
         inTurn: createChains().inTurn,
       });
-    const folders: SaveFolders = { dataDir, builds: { poe1: null, poe2: dir } };
+    const builds = { poe1: null, poe2: dir };
+    const folders: SaveFolders = { dataDir, builds, rules: WORKBENCH_SAVES };
     const target = async (asked: { name: string } | { file: string }) =>
       targetOf({ ...asked, game: 'poe2', folders, files });
     return { dir, copies: join(dataDir, 'pob', 'copies'), waits, saverWith, target };
@@ -266,7 +267,7 @@ describe('a save on a real disk', { timeout: TEST_MS }, () => {
     expect(new Set(kept)).toEqual(new Set([OLD, 'written by the handle']));
   });
 
-  it('gives the old file back after a stop right behind the capture, its new text gone', async () => {
+  it('gives the old file back after a stop right behind the capture, its new text gone an hour later', async () => {
     const { dir, saverWith } = await place('stopped');
     const file = join(dir, 'orb.xml');
     await writeFile(file, OLD);
@@ -300,7 +301,10 @@ describe('a save on a real disk', { timeout: TEST_MS }, () => {
       broken: [],
     });
     expect(await readFile(file, 'utf8')).toBe(OLD);
-    expect(await saverWith().replace(file, replacing())).toMatchObject({ kind: 'saved' });
+    const [left = ''] = (await readdir(dir)).filter((name) => name.endsWith('.tmp'));
+    const { mtimeMs } = await stat(join(dir, left));
+    const later = saverWith({}, mtimeMs + 3_600_001);
+    expect(await later.replace(file, replacing())).toMatchObject({ kind: 'saved' });
     expect(await readdir(dir)).toEqual(['orb.xml']);
   });
 });

@@ -50,6 +50,8 @@ export type PobDeps = {
   readonly log: { readonly info: (fields: object) => void };
   /** The id of a held run, never the same twice, over restarts too (S41 R26). */
   readonly newRunId: () => string;
+  /** The arguments this host leaves out of what it shows, by command: no refusal offers them. */
+  readonly hiddenArguments?: Readonly<Record<string, readonly string[]>> | undefined;
   /** The trade site and its prices, by the daemon's doors (S42). */
   readonly market: MarketDeps;
 };
@@ -101,16 +103,22 @@ type Expected = {
   readonly name: string;
   /** The JSON schema of the arguments, as both faces list it. */
   readonly schema: PobCommand['args'];
+  readonly hidden?: readonly string[] | undefined;
 };
 
-const misfitOf = ({ name, schema }: Expected, raw: unknown, { issues }: z.ZodError): Misfit => {
+const misfitOf = (
+  { name, schema, hidden = [] }: Expected,
+  raw: unknown,
+  { issues }: z.ZodError,
+): Misfit => {
+  const shown = namesOf(schema['properties']).filter((each) => !hidden.includes(each));
   const told = issues.slice(0, ISSUES_SHOWN).map((issue) => issueWords(schema, raw, issue));
   return {
     fields: issues.map(({ path }) => String(path[0] ?? '')),
     refusal: {
       code: 'bad-arguments',
       message: `The arguments of \`${name}\` do not fit, nothing was done. ${told.join('. ')}`,
-      hint: `\`${name}\` takes: ${namesOf(schema['properties']).join(', ')}`,
+      hint: `\`${name}\` takes: ${shown.join(', ')}`,
     },
   };
 };
@@ -137,7 +145,8 @@ export const command = <Args extends z.ZodType>({
     run: async (raw, call) => {
       const parsed = args.safeParse(raw);
       if (!parsed.success) {
-        return refused(misfitOf({ name, schema }, raw, parsed.error).refusal);
+        const hidden = call.hiddenArguments?.[name];
+        return refused(misfitOf({ name, schema, hidden }, raw, parsed.error).refusal);
       }
       const done = await run(parsed.data, call);
       return done.ok ? { ok: true, ...done.value } : refused(done.error);

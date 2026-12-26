@@ -6,9 +6,9 @@ commands, their schemas and texts are `packages/pob`'s. This file holds what the
 
 ## Who does what
 
-- `apps/daemon/src/pob-place.ts` reads `pob-place.json` beside `daemon.mjs`: the folder and the commit of each game's
-  checkout. The build (`tsdown.config.ts`) writes it, the ship build does not.
-- `index.ts` builds the pool of engines, the stores of the data folder (`createStores`) and the `Pob`. Before the first command it
+- `packages/pob/src/host` opens Path of Building for the daemon and for `apps/pob-mcp` alike. Its `place.ts` reads
+  `pob-place.json` beside the program: the folder and the commit of each game's checkout. The build (`tsdown.config.ts`) writes it, the ship build does not.
+- Its `open.ts` builds the pool of engines, the stores of the data folder (`createStores`) and the `Pob`. Before the first command it
   ends the replaces a stop left open: the log line is `pob.saves-finished`, or `pob.saves-not-read` when the disk failed. The engine child is
   `pob-engine.mjs` beside `daemon.mjs`, its Lua files stand in `lua/`, the builds every engine proves itself on in
   `lua/reference/`. In `pob` of the data folder stand `builds`, `items`, `lines` (which builds are one character's),
@@ -28,17 +28,16 @@ commands, their schemas and texts are `packages/pob`'s. This file holds what the
   in the data folder and Path of Building does not list them; read at the start), and `pob.maxEngines` (`"auto"` or 1 to 16), which is read again at every look at the cap.
 - A held run (`rank`, `check-config`, `compare`, `defence`, `load` of a character or a link, the measuring of `why`) is in memory alone: its caller may go, `run` reads it by its id, the daemon's stop ends it.
   Its log line `pob.held-run` counts rows, engines, time and the rows that were measured in the last 24 hours.
-- `runner.ts` runs one command for both faces. Its log line `pob.run` holds the command, the outcome and the time, never an
+- The host's `runner.ts` runs one command for both faces. Its log line `pob.run` holds the command, the outcome and the time, never an
   argument. A command that throws is `pob.run-failed` with its cause, and the caller reads what to do.
-- `market.ts` is what `upgrades`, `listing` and `price` stand on (spec S42): the port, the
-  found listings in `pob\listings` of the data folder, and the trade site's lines, read at their first use from
-  `src/Data/TradeSiteStats.lua` of each checkout.
+- What `upgrades`, `listing` and `price` stand on (spec S42): the port below, the found listings in `pob\listings` of the data
+  folder, and the trade site's lines, read at their first use from `src/Data/TradeSiteStats.lua` of each checkout.
 - `market-port.ts` asks the peer `agentDoors`, read at each call. Nothing here sends: a door does, through the bank. With a
   part off its calls answer `market-refused` and name it, and the rest of the commands go on.
 - `GET /pob/status` is the module's state, from memory. `/status` has its row alone: an installed extension reads that one with
   a strict schema (R27).
 - `routes.ts` holds the doors. Every `Origin` is refused there, the Hub's and the extension's too.
-- `mcp.ts` is the MCP server over the same list. No session: each request gets a fresh server.
+- `mcp.ts` serves the host's MCP tools (`tools.ts`), the same list. No session: each request gets a fresh server.
 
 ## Off
 

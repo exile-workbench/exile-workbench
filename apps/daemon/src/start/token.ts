@@ -2,7 +2,7 @@
 import { randomBytes } from 'node:crypto';
 import { join } from 'node:path';
 import { userInfo } from 'node:os';
-import { createFsAdapter, describeFsError, type FsAdapter, type PathKind } from '../adapters/fs.ts';
+import { createFsAdapter, describeFsError, type FsAdapter } from '../adapters/fs.ts';
 import { startError, type StartStep } from './flags.ts';
 
 export type TokenDeps = {
@@ -132,7 +132,7 @@ export const loadOrCreateToken = async (
   } catch (error) {
     return tokenError(`cannot delete the leftover ${paths.temp}: ${describeFsError(error)}`);
   }
-  let kind: PathKind;
+  let kind: Awaited<ReturnType<FsAdapter['kind']>>;
   try {
     kind = await deps.fs.kind(paths.token);
   } catch (error) {

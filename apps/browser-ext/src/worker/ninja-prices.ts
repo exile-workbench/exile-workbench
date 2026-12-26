@@ -31,8 +31,8 @@ export const fromNinjaPage = (url: string | undefined): boolean =>
 export type NinjaPricesDeps = {
   /** The daemon client's dense read (the stored pairing, its token, a 401 removing it: S32 R8). */
   readonly dense: DaemonClient['ninjaDense'];
-  /** The daemon's PoE1 league name, `''` when none is set. */
-  readonly poe1League: () => Promise<string>;
+  /** The daemon's PoE1 league name, `''` when none is set, null when no program is paired. */
+  readonly poe1League: () => Promise<string | null>;
   /** `ew.ninjaFilter` in storage.sync, read raw and written whole. */
   readonly choices: {
     readonly read: () => Promise<unknown>;
@@ -83,6 +83,9 @@ const reasonOf = (
 
 const readDense = async (deps: NinjaPricesDeps): Promise<Dense> => {
   const league = await deps.poe1League();
+  if (league === null) {
+    return unavailable('unpaired');
+  }
   if (league === '') {
     return unavailable('no-league');
   }

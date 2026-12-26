@@ -9,6 +9,7 @@ import tseslint from 'typescript-eslint';
 import vueParser from 'vue-eslint-parser';
 import { fileURLToPath } from 'node:url';
 import { hubBlocks } from './hub.js';
+import { pobMcpBlocks } from './pob-mcp.js';
 import {
   fix,
   localeCompare,
@@ -235,7 +236,7 @@ export default tseslint.config(
   },
   {
     // WXT reads each entry point's default export (S32 R1).
-    files: ['**/*.config.ts', 'eslint.config.js', 'apps/browser-ext/src/entrypoints/**/*.ts'],
+    files: ['**/*.config.{ts,js}', 'apps/browser-ext/src/entrypoints/**/*.ts'],
     rules: { 'no-restricted-exports': 'off' }, // the tool needs a default export
   },
   {
@@ -311,7 +312,7 @@ export default tseslint.config(
     ],
     rules: ownFetch, // S3 R24, X34: the overlay's loopback daemon client and the PoE2 adapter's main-origin fetch (S21 R3; S17 R27: EE2 reads go through the client)
   },
-  ...hubBlocks(),
+  ...[hubBlocks(), pobMcpBlocks()].flat(),
   // S6: the e2e and patch tests serve a fake daemon on loopback and build a patched tree.
   allowImports(['apps/overlay/test/**'], fsPattern, childPattern, netPattern),
   {
@@ -399,8 +400,8 @@ export default tseslint.config(
     ['scripts/build-inputs.mjs', 'scripts/{build-inputs,start-overlay,start-daemon,land}.test.ts'],
     fsPattern,
   ),
-  // The stamp check reads the derived files and the submodules' git files, it starts no process.
-  allowImports(['scripts/check-vendor-stamps.mjs', 'scripts/third-party.mjs'], fsPattern),
+  // The stamp check reads the derived files and the submodules' git files, a part's repository is laid out in a temp folder.
+  allowImports(['scripts/{check-vendor-stamps,third-party}.mjs', 'scripts/parts/**'], fsPattern),
   // TS-SHAPE-24: the duplication scan runs jscpd and reads the committed baseline's clone count.
   allowImports(['scripts/duplication-scan.mjs'], fsPattern, childPattern),
   // The pob corpus tool reads builds and writes expected numbers, one child per build: PoB keeps its state in the process.
@@ -408,6 +409,8 @@ export default tseslint.config(
   // S40 R1: the engine child and its Lua host read PoB's checkout and their own Lua files. The e2e tests read the corpus,
   // plant temp folders and watch what PoB writes.
   allowImports(['packages/pob/{src/engine/{child,lua-host{,.e2e.test}},test/**/*}.ts'], fsPattern),
+  // The disk calls of the hosts of Path of Building, and what a build puts beside one.
+  allowImports(['packages/pob/{src/host/disk,build/engine-files}.ts'], fsPattern),
   // S40 R1: the one place that starts an engine.
   allowImports(['packages/pob/src/engine/node-process.ts'], childPattern),
   // S39 AC16: the local grade's composition root reads the two files it is given and the built item tables.

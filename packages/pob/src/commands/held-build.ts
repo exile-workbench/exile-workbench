@@ -33,7 +33,7 @@ export const stored = async <T>(work: () => Promise<T>): Promise<Result<T, Refus
     return refuse(
       'file-unreadable',
       `The held builds cannot be read or written now: ${reasonOf(error)}. Whether the build is held is not known, nothing was changed.`,
-      String.raw`try the same call again: the builds are files under pob\builds in the data folder of the daemon`,
+      String.raw`try the same call again: the builds are files under pob\builds in the data folder`,
     );
   }
 };

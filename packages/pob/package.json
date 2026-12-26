@@ -6,6 +6,10 @@
   "license": "MIT",
   "exports": {
     ".": "./src/index.ts",
+    "./build": "./build/index.ts",
+    "./disk": "./src/host/disk.ts",
+    "./host": "./src/host/index.ts",
+    "./settings": "./src/host/settings.ts",
     "./lua-host": "./src/engine/lua-host.ts",
     "./engine-child": "./src/engine/child.ts",
     "./lua-literal": "./src/engine/lua-literal.ts",
@@ -15,12 +19,14 @@
   },
   "dependencies": {
     "@exile-workbench/contracts": "workspace:*",
+    "@modelcontextprotocol/server": "catalog:",
     "fast-xml-parser": "5.12.1",
     "koffi": "catalog:",
     "zod": "catalog:"
   },
   "devDependencies": {
     "@exile-workbench/config": "workspace:*",
+    "@modelcontextprotocol/client": "catalog:",
     "@types/node": "catalog:",
     "vitest": "catalog:"
   }

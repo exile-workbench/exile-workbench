@@ -1,6 +1,7 @@
 // The WXT build of the Exile Workbench browser extension (S32 R1, R2, R4, ADR-0010): no browser is ever opened by a WXT command, imports are explicit, the manifest holds exactly R2's members and the key from contracts.
 import { EXTENSION_KEY } from '@exile-workbench/contracts/browser-ext';
 import { defineConfig, type Wxt } from 'wxt';
+import product from '../../package.json' with { type: 'json' };
 import { runGameData } from './build/game-data/run.ts';
 import { TRADE_SITE_ORIGIN } from './src/worker/family.ts';
 import { TRADE_API_URLS } from './src/worker/tap.ts';
@@ -24,6 +25,8 @@ export default defineConfig({
   hooks: { 'build:before': writeGameData },
   manifest: {
     name: 'Exile Workbench',
+    // S38 R4: the product's one version, the root package.json's.
+    version: product.version,
     minimum_chrome_version: '120',
     key: EXTENSION_KEY,
     permissions: ['storage', 'webRequest'],

@@ -126,13 +126,9 @@ describe.concurrent('pairing', () => {
                 `chrome.storage.${area}.get('${key}').then((r) => r['${key}'] ?? null)`,
               );
 
-            await shows('Not paired');
-            // Unpaired, the popup looks at the default port, which the harness aborts: never the live daemon.
-            await expect
-              .poll(async () => popup.getByText('Down', { exact: true }).count(), {
-                timeout: STEP_MS,
-              })
-              .toBe(1);
+            await shows('Ready');
+            // No trade site here, so the leagues are typed: the scan covers the text fields.
+            await popup.getByLabel('PoE1 league').waitFor({ timeout: STEP_MS });
             expect(await scan()).toEqual([]);
 
             await pairFromHub();
@@ -140,7 +136,7 @@ describe.concurrent('pairing', () => {
             expect(await scan()).toEqual([]);
             expect(await tabTo('Reject')).toBe(true);
             await popup.keyboard.press('Enter');
-            await shows('Not paired');
+            await shows('Ready');
 
             await pairFromHub();
             await shows('Pairing requested');
@@ -202,7 +198,7 @@ describe.concurrent('pairing', () => {
             await popup.locator('body').click({ position: { x: 1, y: 1 } });
             expect(await tabTo('Unpair')).toBe(true);
             await popup.keyboard.press('Space');
-            await shows('Not paired');
+            await shows('Ready');
             expect(await stored('ew.pairing')).toBeNull();
           },
         );

@@ -98,7 +98,7 @@ describe('a ladder character', () => {
     } as const;
     for (const before of [[], [nothing()], [nothing(), nothing()]]) {
       expect(refusalText(await ask(fakeDoors({ ladder: [...before, closed] })))).toBe(
-        'daemon-refused: The ladder archive was not read, nothing was loaded. The daemon says: the poe1 archive is unavailable: not opened\nhint: this says nothing about the player',
+        'daemon-refused: The ladder archive was not read, nothing was loaded. The answer was: the poe1 archive is unavailable: not opened\nhint: this says nothing about the player',
       );
     }
   });

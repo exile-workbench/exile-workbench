@@ -12,10 +12,20 @@ export type SendOutcome =
 /** pending, then info (a full success), warning (opened, some lines left out) or error; only errors are assertive. */
 type Toast = { readonly tone: 'pending' | 'info' | 'warning' | 'error'; readonly text: string };
 
-export const WAITING_TEXT = 'waiting for the bank';
+/** What a page says while its search runs: a paired extension waits for the program's bank, another one only opens. */
+export const WAITING = {
+  paired: {
+    first: 'waiting for the bank',
+    again: 'still waiting for the bank: one search at a time',
+  },
+  alone: {
+    first: 'opening the search',
+    again: 'still opening the last search: one at a time',
+  },
+} as const;
+export type Waiting = (typeof WAITING)[keyof typeof WAITING];
 /** The worker's answer to a search on a tab whose first search still runs (worker/search.ts). */
 export const SEARCH_BUSY_TEXT = 'a search is already running in this tab';
-export const STILL_WAITING_TEXT = 'still waiting for the bank: one search at a time';
 export const NO_ANSWER_TEXT = 'no response, click again';
 export const RELOAD_TEXT = 'Exile Workbench was updated: reload this page';
 export const NO_BUILD_TEXT = 'Exile Workbench: this pobb.in address names no build';
@@ -40,11 +50,13 @@ const openedText = (answer: Extract<SearchAnswer, { kind: 'opened' }>): string =
             ? [`- and ${String(lines.length - SHOWN_UNMATCHED)} more`]
             : []),
         ].join('\n');
-  return answer.counted ? head : `${head}\n${NOT_COUNTED_TEXT}`;
+  // `counted` is null with no program paired: there is no bank to speak of.
+  const after = [answer.leagueNote, answer.counted === false ? NOT_COUNTED_TEXT : undefined];
+  return [head, ...after.filter((line) => line !== undefined)].join('\n');
 };
 
 /** The toast a search's outcome shows; an answer of any other shape is not the worker's and reads as no answer. */
-export const toastOf = (outcome: SendOutcome): Toast => {
+export const toastOf = (outcome: SendOutcome, waiting: Waiting = WAITING.alone): Toast => {
   if (outcome.kind === 'updated') {
     return { tone: 'error', text: RELOAD_TEXT };
   }
@@ -56,7 +68,7 @@ export const toastOf = (outcome: SendOutcome): Toast => {
   if (answer.kind !== 'opened') {
     // The worker's busy refusal (a retry while its first search still runs) is a wait, not a failure.
     return answer.toast === SEARCH_BUSY_TEXT
-      ? { tone: 'pending', text: STILL_WAITING_TEXT }
+      ? { tone: 'pending', text: waiting.again }
       : { tone: 'error', text: answer.toast };
   }
   // A search that left lines out found more than was asked for: a warning, still polite.

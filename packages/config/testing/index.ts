@@ -1,4 +1,4 @@
-// @exile-workbench/config/testing: spawnTracked for every child a test starts and endTracked for one it gives up on, readFixture for every fixture a test reads, bundleReader for a built core bundle's data, loopbackFetch for every request to a server it started, listenLoopback and closeServer for that server, loadScaledMs for every wall-time bound on real work, fakeClock and flush for every hand-driven clock, the temp browser profile helpers of the e2e drivers, testDaemonDist for the built daemon, PROGRAM_MS for every bound on a browser or an Electron, slotPerTest and slotPerFile for a program of which a run holds only so many at once.
+// @exile-workbench/config/testing: spawnTracked for every child a test starts and endTracked for one it gives up on, readFixture for every fixture a test reads, tempFolder for a folder of its own, bundleReader for a built core bundle's data, loopbackFetch for every request to a server it started, listenLoopback and closeServer for that server, loadScaledMs for every wall-time bound on real work, fakeClock and flush for every hand-driven clock, the temp browser profile helpers of the e2e drivers, testDaemonDist for the built daemon, PROGRAM_MS for every bound on a browser or an Electron, slotPerTest and slotPerFile for a program of which a run holds only so many at once.
 export {
   /** @public the Hub's browser driver uses it, outside knip's view. */
   endTrackedBrowser,
@@ -23,6 +23,7 @@ export {
   /** @public the overlay's test harness uses it, outside knip's view. */
   insideRoot,
   readFixture,
+  tempFolder,
 } from './fixtures.ts';
 export { gameProcesses } from './game-processes.ts';
 export { LOOPBACK_TIMEOUT_MS, loopbackFetch } from './loopback.ts';

@@ -1,9 +1,13 @@
 // The popup's DOM glue (S32 R16, S33 R10): builds the deps, renders popup-view's model with plain DOM and text nodes only, and runs one action at a time. No logic lives here.
 import { createDaemonClient } from '../../worker/daemon-client.ts';
+import { refreshLeagueLists } from '../../worker/own-league.ts';
 import { onPendingChanged } from '../../worker/state.ts';
+import { leagueFields } from './league-form.ts';
+import { createLeagueKeeper } from './league-view.ts';
 import {
   confirm,
   loadPopup,
+  pickLeague,
   reject,
   saveSetting,
   unpair,
@@ -53,6 +57,19 @@ const factList = (facts: PopupModel['facts']): HTMLElement => {
   return list;
 };
 
+// What the popup says of itself, then the link to the program where the model holds one.
+const noteParts = ({ notes, link }: PopupModel): readonly HTMLElement[] => {
+  const parts: HTMLElement[] = notes.map((note) => element('p', note, 'note'));
+  if (link !== null) {
+    const anchor = element('a', link.text, null);
+    anchor.href = link.href;
+    anchor.target = '_blank';
+    anchor.rel = 'noopener noreferrer';
+    parts.push(anchor);
+  }
+  return parts;
+};
+
 const render = ({ slots, deps, run }: View, model: PopupModel): void => {
   const { headline, error, body } = slots;
   headline.textContent = model.headline;
@@ -83,7 +100,14 @@ const render = ({ slots, deps, run }: View, model: PopupModel): void => {
     request.append(element('p', model.request.text, null), actions);
     parts.push(request);
   }
-  parts.push(...model.notes.map((note) => element('p', note, 'note')));
+  if (model.leagues.length > 0) {
+    parts.push(
+      leagueFields(model, (pick) => {
+        run(async () => await pickLeague(deps, pick));
+      }),
+    );
+  }
+  parts.push(...noteParts(model));
   if (model.facts.length > 0) {
     parts.push(factList(model.facts));
   }
@@ -115,14 +139,21 @@ const start = (): void => {
     error: slot('error'),
     body: slot('body'),
   };
+  const { fetch } = globalThis;
+  const deadline = (ms: number): AbortSignal => AbortSignal.timeout(ms);
+  const now = (): number => Date.now();
+  const keeper = createLeagueKeeper(async () => {
+    await refreshLeagueLists({ fetch, deadline, now, locks: navigator.locks });
+  });
   const deps: PopupDeps = {
     client: createDaemonClient({
-      fetch: globalThis.fetch,
-      deadline: (ms) => AbortSignal.timeout(ms),
+      fetch,
+      deadline,
       // The popup has no log reader; every outcome the client reports reaches the user through the model instead.
       log: () => undefined,
     }),
-    now: () => Date.now(),
+    now,
+    leagueRefresh: keeper.state,
   };
   // One action at a time: every control is disabled while it runs, the status line says so, the fresh model re-renders.
   const run = (task: () => Promise<PopupModel>): void => {
@@ -139,6 +170,7 @@ const start = (): void => {
       (model) => {
         slots.main.removeAttribute('aria-busy');
         render({ slots, deps, run }, model);
+        keeper.shown(model, load);
         if (kept !== null) {
           slots.body.querySelector<HTMLElement>(`[${FOCUS_KEY}="${kept}"]`)?.focus();
         }
@@ -151,11 +183,12 @@ const start = (): void => {
       },
     );
   };
-  run(async () => await loadPopup(deps));
-  // A pair request that arrives or changes while the popup is open re-renders it, so the address shown is never stale.
-  onPendingChanged(() => {
+  const load = (): void => {
     run(async () => await loadPopup(deps));
-  });
+  };
+  load();
+  // A pair request that arrives or changes while the popup is open re-renders it, so the address shown is never stale.
+  onPendingChanged(load);
 };
 
 start();

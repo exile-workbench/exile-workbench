@@ -3,6 +3,16 @@
 The Exile Workbench browser extension (S32, ADR-0001, ADR-0010): one MV3 extension for PoE1 and PoE2,
 built by WXT. Its source imports only `@exile-workbench/contracts`, `wxt` and its own files.
 
+## With and without the program
+
+On its own the extension opens a pobb.in item as a trade search. The league of each game is chosen in its popup:
+the trade site's own lists, asked at most once a day, by the popup when it opens or by a click on pobb.in, the
+current softcore trade league by default, typed by hand when a list cannot be read. A click waits 2 s at most for the
+lists; with none ever read it opens in Standard and its message says how to choose. The poe.ninja prices and stash filters need Exile Workbench.
+
+Paired with Exile Workbench, the program's leagues win, its request limits count every search, and the lists are
+not asked.
+
 ## Build
 
     pnpm --filter @exile-workbench/browser-ext build
