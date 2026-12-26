@@ -26,7 +26,7 @@ const ARMOUR = ['Helmet', 'Body Armour', 'Gloves', 'Boots', 'Amulet', 'Belt'] as
 const RINGS = ['Ring 1', 'Ring 2'] as const;
 const DEEPER = 3;
 
-type Place = Pick<SlotOutcome, 'slot' | 'worn'>;
+export type Place = Pick<SlotOutcome, 'slot' | 'worn'>;
 type Skipped = Extract<SlotOutcome, { readonly kind: 'skipped' }>;
 
 const skip = (slot: string, why: string, worn: EquippedItem | null = null): Skipped => ({
@@ -54,7 +54,7 @@ const leastMissed = (items: readonly EquippedItem[], rows: readonly Row[]): Equi
 type Chosen = { readonly places: readonly Place[]; readonly skipped: readonly Skipped[] };
 
 /** Each weapon in use, the armour, the amulet, the belt, one ring and one jewel. */
-const chosenSlots = async ({ ask, run, parts, plan }: Opened): Promise<Chosen> => {
+export const chosenSlots = async ({ ask, run, parts, plan }: Opened): Promise<Chosen> => {
   const { base } = plan;
   const { items } = base.facts;
   const jewels = items.filter(({ slot, use }) => /^Jewel /u.test(slot) && use === 'on');

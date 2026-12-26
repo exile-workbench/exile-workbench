@@ -302,12 +302,14 @@ export type SpendLimit = { readonly searches: number; readonly fetches: number |
 export const HELD_RETRY = 1;
 
 export const SPEND_LIMITS: Readonly<
-  Record<'slot' | 'build', Spend> & Record<'item' | 'price', SpendLimit>
+  Record<'slot' | 'build' | 'outfit', Spend> & Record<'item' | 'price', SpendLimit>
 > = {
   /** `upgrades` for one slot. */
   slot: { searches: 6, fetches: 9 },
   /** `upgrades` for a whole build. */
   build: { searches: 16, fetches: 20 },
+  /** `outfit`: two or three prices of up to 18 slots. */
+  outfit: { searches: 36, fetches: 36 },
   /** `price`, one item: the 5 the walk counts and `HELD_RETRY`. */
   item: { searches: 5 + HELD_RETRY, fetches: null },
   /** `price`, the whole command. */

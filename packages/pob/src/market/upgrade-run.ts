@@ -222,12 +222,17 @@ const searchFor = (
   });
 };
 
-/** Weighs a slot and opens its search, or says why there is none. Rejects with the signal's reason. */
-export const openSlot = async (
+/** A slot with its plan, which a search can take with another cap or other needs. */
+export type WeighedSlot = Pick<SlotAsked, 'worn' | 'caller'> & {
+  readonly kind: 'weighed';
+  readonly planned: Extract<PlannedSlot, { readonly kind: 'planned' }>;
+};
+
+/** Weighs the lines of a slot, or says why it cannot be searched. Rejects with the signal's reason. */
+export const weighSlot = async (
   opened: Opened,
   asked: SlotAsked,
-  report: (soFar: LookedSlot) => void,
-): Promise<OpenSlot | SlotOutcome> => {
+): Promise<WeighedSlot | SlotOutcome> => {
   const { row, worn, caller } = asked;
   const { run, parts, plan: shared } = opened;
   const { slot } = row;
@@ -242,10 +247,20 @@ export const openSlot = async (
     { ...shared, caller },
     { parts, signal: run.signal },
   );
-  if (planned.kind !== 'planned') {
-    return { ...place, ...planned };
-  }
+  return planned.kind === 'planned'
+    ? { kind: 'weighed', worn, caller, planned }
+    : { ...place, ...planned };
+};
+
+/** Opens the search of a weighed slot, or says why there is none. */
+export const searchWeighed = (
+  opened: Opened,
+  { worn, caller, planned }: WeighedSlot,
+  report: (soFar: LookedSlot) => void,
+): OpenSlot | SlotOutcome => {
   const { plan, notes } = planned;
+  const { slot } = plan.row;
+  const place = { slot, worn };
   const outcome = (looks: SlotLooks): LookedSlot => ({
     ...place,
     ...{ kind: 'looked', plan, notes, looks },
@@ -266,6 +281,16 @@ export const openSlot = async (
     return { ...place, kind: 'refused', refusal: { code, message } };
   }
   return { search: search.value, outcome };
+};
+
+/** Both at once: a slot weighed and its search opened. */
+export const openSlot = async (
+  opened: Opened,
+  asked: SlotAsked,
+  report: (soFar: LookedSlot) => void,
+): Promise<OpenSlot | SlotOutcome> => {
+  const weighed = await weighSlot(opened, asked);
+  return weighed.kind === 'weighed' ? searchWeighed(opened, weighed, report) : weighed;
 };
 
 export const isOpen = (slot: OpenSlot | SlotOutcome): slot is OpenSlot => 'search' in slot;

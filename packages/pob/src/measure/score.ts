@@ -61,6 +61,9 @@ export const HIS_BY: By = [
   { stat: `${HIS_OUTPUT}${POOL}`, weight: 0.5 },
 ] as const;
 
+/** What a change of his gear and of the character's together is scored by. */
+export const HIS_AND_OWN_BY: By = [...HIS_BY, ...DEFAULT_BY] as const;
+
 /** A stat of the run: what the head of an answer names. */
 type RulerStat = WeightedStat & { readonly label: string; readonly lessIsBetter: boolean };
 

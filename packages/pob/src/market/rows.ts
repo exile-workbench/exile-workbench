@@ -30,7 +30,7 @@ import type { LookListing } from './slot-looks.ts';
 import { buildLines, unprovenLines } from './unproven.ts';
 import type { PartPrice, SecondColumn, ShownParts, Upgrades } from './upgrade-types.ts';
 
-const listedText = (listedAt: string | null, nowMs: number): string =>
+export const listedText = (listedAt: string | null, nowMs: number): string =>
   listedAt === null
     ? 'when it was listed is not known'
     : `listed ${agoText(nowMs - Date.parse(listedAt))}`;
@@ -40,7 +40,7 @@ const textIn = (item: Readonly<Record<string, unknown>>, member: string): string
   return typeof value === 'string' ? value : '';
 };
 
-const titleOf = ({ listing: { item } }: Pick<LookListing, 'listing'>): string => {
+export const titleOf = ({ listing: { item } }: Pick<LookListing, 'listing'>): string => {
   const title = itemTitle({ name: textIn(item, 'name'), base: textIn(item, 'typeLine') });
   return title === '' ? 'an item with no name' : title;
 };
@@ -80,7 +80,7 @@ const listingText = (row: Placed, { of, parts, answer }: Shown): string =>
 const SAID = /^(?:Breaks: |PoB counts this without: )/u;
 
 /** A row's details, each title with its lines on one line. */
-const detailLines = (row: MeasuredRow): readonly string[] => {
+export const detailLines = (row: MeasuredRow): readonly string[] => {
   const isFigureless = row.losses.length + row.gains.length === 0 && row.zero === null;
   const folded: string[] = [];
   // The names of every output that moved are PoB's own words: they stand in the data.
@@ -131,7 +131,7 @@ const secondLines = (
   ];
 };
 
-const indented = (lines: readonly string[]): string =>
+export const indented = (lines: readonly string[]): string =>
   lines.map((line, i) => (i === 0 ? line : `   ${line}`)).join('\n');
 
 /** The prices of a worn item's parts are the same in every row of its slot, so they are printed once. */
@@ -174,7 +174,7 @@ const rankedRow = (gain: SlotGain, rank: number, shown: Printer): string => {
   ]);
 };
 
-const titled = (title: string, rows: readonly string[]): readonly string[] =>
+export const titled = (title: string, rows: readonly string[]): readonly string[] =>
   rows.length === 0 ? [] : ['', `${title}:`, ...rows];
 
 const gainsOnlyDressed = (gain: SlotGain, { of }: Shown): boolean => {

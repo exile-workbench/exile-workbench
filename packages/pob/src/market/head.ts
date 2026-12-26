@@ -42,7 +42,7 @@ export const lookText = (look: LookId): string => LOOKS[look];
 const refusalText = ({ text, retryAfterS }: MarketRefusal): string =>
   retryAfterS === null ? text : `${text}, ask again in ${String(retryAfterS)} s`;
 
-const cutText = (why: CutShort): string => {
+export const cutText = (why: CutShort): string => {
   switch (why.kind) {
     case 'refused':
       return refusalText(why.refusal);
