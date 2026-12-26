@@ -7,7 +7,7 @@ import type { LookListing } from '../slot-looks.ts';
 import type { UpgradeBuild, UpgradeRun, Upgrades } from '../upgrade-types.ts';
 import type { ChosenSet } from './choose.ts';
 import type { Hold } from './rules.ts';
-import type { AskedState, StateTold } from './states.ts';
+import type { AskedState, LowerFloor, StateTold } from './states.ts';
 
 export type OutfitAsk = {
   readonly build: UpgradeBuild;
@@ -83,6 +83,8 @@ export type Missed = {
 export type Outfit = {
   readonly budget: Divine;
   readonly hold: readonly Hold[];
+  /** Without `by`: the least of each figure of the score, as the build is given. */
+  readonly floors: readonly Hold[];
   /** What cannot be worn yet was let in. */
   readonly later: boolean;
   /** The resistances that are at their cap now, so that they are held. */
@@ -102,8 +104,16 @@ export type Outfit = {
     readonly names: readonly string[];
     readonly measured: number;
     readonly isCut: boolean;
-    /** No set is answered yet, and one that holds as the build is given waits for the other states. */
+    /** None was measured there yet, and one that holds as the build is given waits for it. */
     readonly isWaiting: boolean;
+    /** Of the sets measured there those that broke something, with the most frequent reason. Null = none did. */
+    readonly refused: {
+      readonly sets: number;
+      readonly of: number;
+      readonly most: { readonly state: string; readonly what: string; readonly sets: number };
+    } | null;
+    /** The floors the build itself is under in a state, so that a set is held to a lower one there. */
+    readonly floors: readonly { readonly state: string; readonly floors: readonly LowerFloor[] }[];
   };
   /** The build counts a planted banner, and no other state was asked for. */
   readonly countsBanner: boolean;

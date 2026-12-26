@@ -79,6 +79,24 @@ describe('the score', () => {
     ]);
   });
 
+  it('counts the gain of a hit pool up to its double by default, and whole where the caller named it', () => {
+    const five = { CombinedDPS: 700, TotalEHP: 100_000 };
+    expect(scoreOf(undefined, five)).toBeCloseTo(-0.3 + 0.5, 12);
+    expect(scoreOf(undefined, { TotalEHP: Infinity })).toBeCloseTo(0.5, 12);
+    expect(scoreOf(undefined, { TotalEHP: 0 })).toBeCloseTo(-0.5, 12);
+    const named = [
+      { stat: 'damage', weight: 1 },
+      { stat: 'TotalEHP', weight: 0.5 },
+    ];
+    expect(scoreOf(named, five)).toBeCloseTo(-0.3 + 2, 12);
+    const ruler = rulerOf('poe2', BASE);
+    expect(ruler).toMatchObject({
+      value: { stats: [{ stat: 'damage' }, { stat: 'TotalEHP', gainAtMost: 1 }] },
+    });
+    // The column tells the whole of it.
+    expect(ruler.ok ? ruler.value.weigh(moved(five)).columns[1]?.relative : null).toBe(4);
+  });
+
   it('follows a negative base up and down', () => {
     expect(scoreOf('ColdResist', { ColdResist: -25 })).toBeCloseTo(0.5, 12);
     expect(scoreOf('ColdResist', { ColdResist: -100 })).toBeCloseTo(-1, 12);

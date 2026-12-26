@@ -10,7 +10,7 @@ import { chosenSets } from './choose.ts';
 import { setRules, squireHolds, type Judged, type SetRules } from './rules.ts';
 import { isWithin, priceOf, setKey, type ItemSet, type MeasuredSet, type SetItem } from './sets.ts';
 import type { SetState, StateTold } from './states.ts';
-import type { OutfitAsk } from './types.ts';
+import type { Outfit, OutfitAsk } from './types.ts';
 
 /** A listing that can stand in a set. */
 type Single = {
@@ -160,7 +160,7 @@ export class SetBook {
       broken:
         row.reason === null
           ? this.rules.brokenBy(row)
-          : [{ what: 'refused', text: row.reason.message }],
+          : [{ what: 'no numbers', text: row.reason.message }],
     };
     this.#sets.set(setKey(items), set);
     if (row.reason === null) {
@@ -181,9 +181,13 @@ export class SetBook {
     return chosenSets(this.known().filter(isAnswered), this.#ask);
   }
 
-  /** None is answered yet, and one that holds as the build is given waits for the other states. */
+  /** None was measured in the other states yet, and one that holds as the build is given waits for them. */
   isWaiting(): boolean {
-    return this.chosen().length === 0 && chosenSets(this.known(), this.#ask).length > 0;
+    return (
+      this.#told.size === 0 &&
+      this.chosen().length === 0 &&
+      chosenSets(this.known(), this.#ask).length > 0
+    );
   }
 
   /** The sets that would be answered and wait for the other states. One that is likely to break something there comes after them, when it scores more than the best that holds. */
@@ -228,6 +232,19 @@ export class SetBook {
       there.map(({ what, text }) => ({ what, text: `${text} with ${name}`, state: name })),
     );
     this.#sets.set(key, { ...set, broken: [...set.broken, ...broken] });
+  }
+
+  /** Of the sets measured in the other states, how many broke something there, and what most of them did. Null = none did. */
+  refusedThere(): Outfit['inStates']['refused'] {
+    const all = [...this.#told.values()].map((told) =>
+      told.flatMap(({ name, broken }) => broken.map(({ what }) => ({ state: name, what }))),
+    );
+    const sets = all.filter((reasons) => reasons.length > 0).length;
+    const byReason = Map.groupBy(all.flat(), ({ state, what }) => JSON.stringify([state, what]));
+    const [most] = [...byReason.values()].toSorted((a, b) => b.length - a.length);
+    return most?.[0] === undefined
+      ? null
+      : { sets, of: all.length, most: { ...most[0], sets: most.length } };
   }
 
   toldOf({ items }: MeasuredSet): readonly StateTold[] {

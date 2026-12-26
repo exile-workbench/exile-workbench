@@ -2,10 +2,10 @@
 import { describe, expect, it } from 'vitest';
 import type { Measurement, PobValue } from '../../engine/protocol.ts';
 import { NO_NUMBERS } from '../../measure/measure.ts';
-import type { Loss, MeasuredRow } from '../../measure/row.ts';
+import type { Column, Loss, MeasuredRow } from '../../measure/row.ts';
 import { valueOf } from '../../answers/value.ts';
 import { wearing } from '../slot.testkit.ts';
-import { setRules, squireHolds, type Hold } from './rules.ts';
+import { scoreFloors, setRules, squireHolds, type Hold } from './rules.ts';
 
 /** Fire at its cap with 10 to spare, cold 5 under it, 3 Spirit and 20 Strength to spare. */
 const NOW = {
@@ -96,6 +96,28 @@ describe('a cap that was raised', () => {
     expect(textsOf(row({ MissingFireResist: 3 }))).toEqual([]);
     expect(textsOf(row({ FireResist: 74, MissingFireResist: 4 }))).toEqual([
       'Fire resistance 4% under its cap',
+    ]);
+  });
+});
+
+describe('the floors of a score', () => {
+  it('are 99% of each figure it counts, but for those the caller gave a floor', () => {
+    const column = (stat: string, weight: number, value: number): Column => ({
+      ...{ stat, weight, label: stat, from: valueOf(value), to: valueOf(value) },
+      ...{ relative: 0, baseIsZero: false },
+    });
+    const columns = [
+      column('CombinedDPS', 1, 1000),
+      column('TotalEHP', 0.5, 200),
+      column('Life', 0, 9),
+    ];
+
+    expect(scoreFloors({ columns }, [])).toEqual([
+      { stat: 'CombinedDPS', least: 990 },
+      { stat: 'TotalEHP', least: 198 },
+    ]);
+    expect(scoreFloors({ columns }, [{ stat: 'CombinedDPS', least: 1 }])).toEqual([
+      { stat: 'TotalEHP', least: 198 },
     ]);
   });
 });

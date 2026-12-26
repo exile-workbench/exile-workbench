@@ -20,7 +20,7 @@ export type ItemSet = readonly SetItem[];
 
 /** Something a set takes away that the build has now, or a floor it does not reach. */
 export type Broken = {
-  /** The same for every set that breaks it. */
+  /** The same for every set that breaks it, in words a count of them can be told with. */
   readonly what: string;
   readonly text: string;
   /** The other state of the build it breaks in. Absent = in the build as given. */

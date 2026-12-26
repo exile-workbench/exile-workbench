@@ -106,11 +106,12 @@ const weaponSetRow = ({ game }: Prepared, { facts, unusable }: Read): string => 
     return 'Weapon set of a skill: Path of Exile 1 has none';
   }
   // PoB leaves both sets to a skill that can run in neither.
-  const both = facts.skillGroups
-    .filter(runsInBoth)
-    .flatMap(({ position, skills }) =>
-      skills.filter((name) => !unusable.some((o) => o.group === position && o.skill === name)),
-    );
+  const both = facts.skillGroups.filter(runsInBoth).flatMap(({ position, skills }) =>
+    // PoB gives the skill of some effects no name.
+    skills.filter(
+      (name) => name !== '' && !unusable.some((o) => o.group === position && o.skill === name),
+    ),
+  );
   const open =
     both.length === 0
       ? 'none was left open, no skill can run in both'

@@ -13,7 +13,7 @@ import { SetBook } from './book.ts';
 import { SetMarket } from './find.ts';
 import { orderOf, type BuyOrder } from './order.ts';
 import { holdsRefusal, placesOf, slotsOf } from './places.ts';
-import { squireHolds } from './rules.ts';
+import { scoreFloors, squireHolds, type Hold } from './rules.ts';
 import { BANNER, SetState, stateRefusal } from './states.ts';
 import { searchSets } from './search.ts';
 import {
@@ -41,6 +41,8 @@ type SearchParts = {
   readonly ask: OutfitAsk;
   readonly tell: OutfitRun['report'];
   readonly states: readonly SetState[];
+  /** Those of the default score. */
+  readonly floors: readonly Hold[];
 };
 
 class OutfitSearch {
@@ -48,6 +50,7 @@ class OutfitSearch {
   readonly #ask: OutfitAsk;
   readonly #tell: OutfitRun['report'];
   readonly #book: SetBook;
+  readonly #floors: readonly Hold[];
   readonly #startedMs: number;
   #market: SetMarket | null = null;
   #skipped: readonly SlotOutcome[] = [];
@@ -60,13 +63,16 @@ class OutfitSearch {
   #inStates = { measured: 0, isCut: false };
   #stopped: string | null = null;
 
-  constructor({ opened, ask, tell, states }: SearchParts) {
+  constructor({ opened, ask, tell, states, floors }: SearchParts) {
     this.#opened = opened;
     this.#ask = ask;
     this.#tell = tell;
     this.#startedMs = opened.parts.clock.monoMs();
+    const { base, control } = opened.head;
+    this.#floors = floors;
     this.#book = new SetBook({
-      ...{ ask, base: opened.head.base, control: opened.head.control, states },
+      ask: { ...ask, hold: [...ask.hold, ...floors] },
+      ...{ base, control, states },
     });
   }
 
@@ -265,6 +271,7 @@ class OutfitSearch {
         budget,
         hold,
         later,
+        floors: this.#floors,
         withoutNumbers: this.#withoutNumbers,
         capped: book.rules.capped,
         stopped: this.#stopped,
@@ -283,7 +290,10 @@ class OutfitSearch {
       })),
       inStates: {
         ...{ ...this.#inStates, names: this.#ask.alsoIn.map(({ name }) => name) },
-        isWaiting: book.isWaiting(),
+        ...{ isWaiting: book.isWaiting(), refused: book.refusedThere() },
+        floors: book.states.flatMap(({ asked: { name }, floors }) =>
+          floors.length === 0 ? [] : [{ state: name, floors }],
+        ),
       },
       countsBanner:
         this.#ask.alsoIn.length === 0 &&
@@ -375,10 +385,11 @@ export const createOutfit =
     if (refusal !== null) {
       return { ok: false, error: refusal };
     }
-    const states = await statesOf(opened.value, ask);
+    const floors = by === undefined ? scoreFloors(opened.value.head.control, ask.hold) : [];
+    const states = await statesOf(opened.value, { ...ask, hold: [...ask.hold, ...floors] });
     return states.ok
       ? new OutfitSearch({
-          ...{ opened: opened.value, ask, tell: run.report, states: states.value },
+          ...{ opened: opened.value, ask, tell: run.report, states: states.value, floors },
         }).run()
       : states;
   };

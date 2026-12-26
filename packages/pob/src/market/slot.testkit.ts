@@ -82,6 +82,8 @@ const NOTES = NO_NOTES;
 export type Worth = {
   /** The gain in damage: 0.1 = 10 % more, which is its score too. */
   readonly gain: number;
+  /** The gain of the character's own hit pool. */
+  readonly pool?: number;
   readonly parts?: Partial<RowParts>;
 };
 
@@ -106,6 +108,7 @@ type FakeEngine = {
   readonly hold: () => { readonly letGo: () => void };
 };
 
+const POOL = 'TotalEHP';
 const DAMAGE = { own: 'CombinedDPS', his: 'Squire.CombinedDPS' } as const;
 
 /** A build with these items. One with something on the Squire has him, and he deals 20 times the damage of the character. `squire` is for one that gives him nothing. */
@@ -144,9 +147,13 @@ const engine = (worth: (text: string) => Worth, base: Measurement): FakeEngine =
         await Promise.race([gate?.promise, gone.promise]);
       }
       signal.throwIfAborted();
-      const gain = isControl ? 0 : worth(text).gain;
+      const { gain, pool = 0 } = isControl ? { gain: 0 } : worth(text);
       const after: Measurement = {
-        outputs: new Map([...base.outputs, [dealt, damage * (1 + gain)]]),
+        outputs: new Map([
+          ...base.outputs,
+          [dealt, damage * (1 + gain)],
+          ...(pool === 0 ? [] : [[POOL, Number(base.outputs.get(POOL)) * (1 + pool)] as const]),
+        ]),
         facts: base.facts,
       };
       return { ok: true, value: { base, after, notes: NOTES } };

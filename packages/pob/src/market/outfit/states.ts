@@ -33,12 +33,25 @@ type StateAsk = {
   readonly later: boolean;
 };
 
-/** A floor the build does not reach in the state now is the number it has there. */
-const reachedNow = (hold: readonly Hold[], outputs: Outputs): readonly Hold[] =>
-  hold.map(({ stat, least }) => ({
-    stat,
-    least: Math.min(least, numberOf(outputs, stat) ?? least),
-  }));
+/** A floor the build itself is under in a state: what was asked, what it has there, and what the sets are held to there. */
+export type LowerFloor = Hold & { readonly asked: number; readonly has: number };
+
+/**
+ * A floor the build misses in the state is held there by its share of what the build has as it is given: 185,000 asked of 185,131 leaves
+ * the same room there. One it does not reach as it is given either is what it has in the state.
+ */
+const lowerFloors = (
+  hold: readonly Hold[],
+  { given, there }: { readonly given: Outputs; readonly there: Outputs },
+): readonly LowerFloor[] =>
+  hold.flatMap(({ stat, least: asked }) => {
+    const [now, has] = [numberOf(given, stat), numberOf(there, stat)];
+    if (has === null || has >= asked) {
+      return [];
+    }
+    const share = now !== null && now > 0 && asked > 0 && has > 0 ? Math.min(1, asked / now) : 1;
+    return [{ stat, asked, has, least: has * share }];
+  });
 
 /** Every output of `after` told against `from`. */
 const movedBetween = (from: Outputs, after: Outputs): MeasuredRow['moved'] =>
@@ -48,6 +61,8 @@ const movedBetween = (from: Outputs, after: Outputs): MeasuredRow['moved'] =>
 
 export class SetState {
   readonly asked: AskedState;
+  /** The floors the build itself is under here. */
+  readonly floors: readonly LowerFloor[];
   readonly #base: Measurement;
   /** The build in the state. */
   readonly #now: Outputs;
@@ -61,7 +76,9 @@ export class SetState {
     this.#base = base;
     this.#now = outputsAfter(base, row);
     const there: Measurement = { outputs: this.#now, facts: base.facts };
-    const held = [...reachedNow(hold, this.#now), ...squireHolds(there)];
+    this.floors = lowerFloors(hold, { given: base.outputs, there: this.#now });
+    const asAsked = hold.filter(({ stat }) => !this.floors.some((floor) => floor.stat === stat));
+    const held = [...asAsked, ...this.floors, ...squireHolds(there)];
     this.#rules = setRules({ base: there, hold: held, later });
     this.#brokenNow = new Set(this.#rules.brokenBy({ ...row, moved: [] }).map(({ what }) => what));
     this.#figures = [
@@ -88,7 +105,7 @@ export class SetState {
   told(row: Row): StateTold {
     const { name } = this.asked;
     if (row.reason !== null) {
-      return { name, figures: [], broken: [{ what: 'refused', text: row.reason.message }] };
+      return { name, figures: [], broken: [{ what: 'no numbers', text: row.reason.message }] };
     }
     const after = outputsAfter(this.#base, row);
     const there = { ...row, moved: movedBetween(this.#now, after) };

@@ -1,5 +1,6 @@
 // The answer of `outfit` as text and as data: the best set in the first line, then the sets with their items, the order to buy in, and how it was searched. It advises no purchase.
 import type { Divine } from '@exile-workbench/contracts';
+import { HIS_OUTPUT } from '../../answers/squire.ts';
 import { numberText } from '../../answers/value.ts';
 import { listOf } from '../../commands/words.ts';
 import { itemTitle } from '../../compare/breaks.ts';
@@ -21,7 +22,7 @@ import type { LeftOut } from '../slot-looks.ts';
 import type { LookedSlot } from '../upgrade-types.ts';
 import { CHEAPER_PRICE, MOST_OF_GAIN } from './choose.ts';
 import { ELEMENTS, type Hold } from './rules.ts';
-import { BANNER, type StateTold } from './states.ts';
+import { BANNER, type LowerFloor, type StateTold } from './states.ts';
 import type { Dressed, Outfit, OutfitItem, OutfitSet, OutfitStep } from './types.ts';
 
 const ROLES = {
@@ -99,9 +100,13 @@ const figureText = ({ what, now, after }: StateTold['figures'][number]): string 
   return `${name} ${told(after)} (${told(now)} without the set)`;
 };
 
+const lowerText = ({ stat, least, asked, has }: LowerFloor): string =>
+  `${stat} at least ${numberText(least)} (asked ${numberText(asked)}, the build has ${numberText(has)})`;
+
 /** What the best set has in the other states, and the option to ask them by. */
 const stateLines = ({ sets: [best], inStates, countsBanner }: Outfit): readonly string[] => {
-  const { names, measured, isCut } = inStates;
+  const { names, measured, isCut, floors } = inStates;
+  const which = `${names.join('; ')} (${countText(measured, 'measurement', 'measurements')})`;
   return [
     ...titled(
       'Set 1 in the other states, measured, it breaks nothing that is protected there',
@@ -112,8 +117,14 @@ const stateLines = ({ sets: [best], inStates, countsBanner }: Outfit): readonly 
     ...(names.length === 0
       ? []
       : [
-          `Every set answered was measured in these states too: ${names.join('; ')} (${String(measured)} measurements). Only the finalists were, the score is that of the build as given, and so are the steps of the order`,
+          best === undefined
+            ? `Sets measured in these states too, of which none held: ${which}`
+            : `Every set answered was measured in these states too: ${which}. Only the finalists were, the score is that of the build as given, and so are the steps of the order`,
         ]),
+    ...floors.map(
+      ({ state, floors: lower }) =>
+        `In ${state} the build itself is under a floor, so there the set is held to its share of what the build has: ${lower.map(lowerText).join('; ')}`,
+    ),
     ...(isCut
       ? ['Not every finalist was measured in the other states, so a better set can be missing']
       : []),
@@ -234,15 +245,23 @@ const cutLines = ({ found, missed }: Outfit): readonly string[] => {
   ];
 };
 
+const refusedText = ({ sets, of, most }: NonNullable<Outfit['inStates']['refused']>): string =>
+  most.sets === of
+    ? `${String(of)} of ${countText(of, 'set breaks', 'sets break')} in ${most.state}: ${most.what}`
+    : `${String(sets)} of ${countText(of, 'set', 'sets')} measured in the other states break something there, most often (${String(most.sets)}) in ${most.state}: ${most.what}`;
+
 const firstLine = ({ sets, budget, setsMeasured, counts, inStates }: Outfit): string => {
   const [best] = sets;
   const under = `at most ${divineText(budget)}`;
   if (best !== undefined) {
     const { items, price, row } = best;
-    return `The best set measured for ${under}: ${countText(items.length, 'item', 'items')} for ${divineText(price)}, ${changeText(row.score ?? 0)} by the score as they read, and it breaks nothing that is protected`;
+    return `The best set measured for ${under}: ${countText(items.length, 'item', 'items')} for ${divineText(price)}, ${changeText(row.score ?? 0)} by the score, ${damageText(row)}, and it breaks nothing that is protected`;
   }
   if (inStates.isWaiting) {
     return `No set for ${under} yet: the best ones are not measured in the other states yet`;
+  }
+  if (inStates.refused !== null) {
+    return `No set for ${under}: ${refusedText(inStates.refused)}`;
   }
   const alone = counts.reduce((sum, { measured }) => sum + measured, 0);
   return alone === 0
@@ -271,6 +290,27 @@ const brokenLines = ({ broken }: Outfit): readonly string[] =>
 const whyText = (why: readonly string[]): string =>
   why.length === 0 ? 'was not measured in the other states' : `breaks something: ${why.join('; ')}`;
 
+/** Each damage the score counts, or that of the main skill where it counts none. */
+const damageText = ({ columns }: MeasuredRow): string => {
+  const all = columns.filter(({ stat }) => /(?:^|\.)CombinedDPS$/u.test(stat));
+  const counted = all.filter(({ weight }) => weight !== 0);
+  const shown = counted.length === 0 ? all.slice(0, 1) : counted;
+  const said = shown.map(({ stat, relative }) => {
+    const whose =
+      shown.length > 1 && stat.startsWith(HIS_OUTPUT) ? "the Squire's damage" : 'damage';
+    return `${whose} ${relative === null ? 'not compared' : changeText(relative)}`;
+  });
+  const isLower = shown.some(({ relative }) => typeof relative === 'number' && relative < 0);
+  return [...said, ...(isLower ? ['so it lowers the damage'] : [])].join(', ');
+};
+
+const floorLines = ({ floors }: Outfit): readonly string[] =>
+  floors.length === 0
+    ? []
+    : [
+        `Kept without being asked, at most 1% less of each figure of the score: ${floors.map(holdText).join('; ')}. For another floor give \`hold\` with a lower \`least\` for the same stat, and with \`by\` there is none`,
+      ];
+
 const cutShort = ({ found: { ended }, stopped }: Outfit): readonly string[] => [
   ...(ended === null
     ? []
@@ -287,6 +327,7 @@ export const outfitRows = (answer: Outfit, parts: TextParts, stands: string): re
   return [
     firstLine(answer),
     ...(found.done ? [] : [stands]),
+    ...floorLines(answer),
     ...cutShort(answer),
     ...sets.slice(0, 1).flatMap((set) => setLines(set, 1, parts)),
     ...stateLines(answer),
@@ -328,6 +369,7 @@ export const outfitData = (answer: Outfit): object => {
     later: answer.later,
     ...{ spend, rates, ruler, control, sets_measured: setsMeasured, stopped: answer.stopped },
     sets_without_numbers: answer.withoutNumbers,
+    floors: answer.floors,
     ...{ also_in: inStates, counts_planted_banner: countsBanner },
     held: { at_their_cap: answer.capped, squire: answer.squireHeld },
     sets: sets.map(({ role, price, items, row, dressed, states }) => ({
