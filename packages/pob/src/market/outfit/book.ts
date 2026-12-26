@@ -162,9 +162,9 @@ export class SetBook {
     return set;
   }
 
-  /** Whether a step of the order takes nothing away that the build has now. */
+  /** Whether a step of the order takes nothing away that the build has now, as it is given: no step is measured in another state. */
   isStep({ broken }: MeasuredSet): boolean {
-    return broken.every(({ what }) => this.#brokenNow.has(what));
+    return broken.every(({ what, state }) => state !== undefined || this.#brokenNow.has(what));
   }
 
   /** The answered sets. With other states only those that were measured in them: one that breaks something there counts as broken. */
@@ -195,7 +195,7 @@ export class SetBook {
     const key = setKey(set.items);
     this.#told.set(key, told);
     const broken = told.flatMap(({ name, broken: there }) =>
-      there.map(({ what, text }) => ({ what: `${what} in ${name}`, text: `${text} with ${name}` })),
+      there.map(({ what, text }) => ({ what, text: `${text} with ${name}`, state: name })),
     );
     this.#sets.set(key, { ...set, broken: [...set.broken, ...broken] });
   }

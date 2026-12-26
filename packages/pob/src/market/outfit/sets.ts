@@ -23,6 +23,8 @@ export type Broken = {
   /** The same for every set that breaks it. */
   readonly what: string;
   readonly text: string;
+  /** The other state of the build it breaks in. Absent = in the build as given. */
+  readonly state?: string;
 };
 
 export type MeasuredSet = {
