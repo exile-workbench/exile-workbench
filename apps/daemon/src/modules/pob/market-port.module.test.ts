@@ -1,6 +1,7 @@
 // @layer module. The market's port over played doors: what each door is asked, how a refusal
 // reads, what a call paid when its caller left, the item names and the copies no corpus item shows. Nothing is sent.
 import {
+  AgentSearchAnswerSchema,
   LeagueIdSchema,
   ListingIdSchema,
   MoneySchema,
@@ -64,6 +65,7 @@ type Options = {
   readonly league?: string | null;
   readonly trade?: ModuleRow['state'];
   readonly gameDataOf?: BaseContext['gameDataOf'];
+  readonly ownAccounts?: readonly string[];
 };
 
 const portOf = (
@@ -76,6 +78,7 @@ const portOf = (
   return marketPortOf({
     ...ctx,
     ...(o.gameDataOf === undefined ? {} : { gameDataOf: o.gameDataOf }),
+    ownAccounts: () => o.ownAccounts ?? [],
     leagueOf: () => (league === null ? null : LeagueIdSchema.parse(league)),
     daemon: { ...ctx.daemon, view: () => ({ ...view, modules }) },
     peers: doors === null ? {} : { agentDoors: doors },
@@ -128,6 +131,36 @@ describe('the port in the daemon', () => {
         excludeListingIds: [OWN],
       });
     }
+  });
+
+  it('leaves the listings of the user out where the ask says so, and tells the door nothing of it', async () => {
+    const listing = (id: string, seller: string | null) => ({
+      ...{ id: id.repeat(64), price: { amount: 1, currency: 'chaos' }, divine: null, age: null },
+      ...{ seller, online: true, item: {} },
+    });
+    const answer = AgentSearchAnswerSchema.parse({
+      ...{ ok: true, league: 'Standard', queryId: 'q1', total: 40, offset: 0, idsAvailable: 40 },
+      ...{ cached: false, ageMinutes: 0, spend: PAID, partial: false },
+      listings: [listing('a', 'Mine#1'), listing('b', 'Other#2'), listing('c', null)],
+    });
+    const asked: unknown[] = [];
+    const doors: MarketDoors = {
+      ...playedDoors(() => stopped).doors,
+      search: async (request) => {
+        asked.push(request);
+        return Promise.resolve({ ok: true, answer });
+      },
+    };
+    const port = portOf(doors, { ownAccounts: ['', 'Mine#1'] });
+
+    const without = await port.search({ ...SEARCH, leaveOutOwn: true }, never());
+
+    expect(without).toEqual({
+      ...answer,
+      ...{ total: 39, idsAvailable: 39, listings: answer.listings.slice(1) },
+    });
+    expect(asked).toEqual([SEARCH]);
+    expect(await port.search(SEARCH, never())).toEqual(answer);
   });
 
   it('with no agent module each door is a part that is off, by its name, and a copy is still written', async () => {

@@ -1,9 +1,9 @@
 // @layer unit. Which copies a unique's price is of: poe.ninja's line of the ones that are not corrupted, what the corrupted ones ask beside it, and a corrupted item priced by its own kind.
-import { DivineSchema, MoneySchema } from '@exile-workbench/contracts';
+import { DivineSchema, MoneySchema, type AgentSearchAnswer } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';
 import { recordedPrice, refusal, type FakeMarket } from '../market.testkit.ts';
 import type { FoundListing, ItemPrice } from '../types.ts';
-import { priceText } from './answer.ts';
+import { CORRUPTED_RULE, priceText } from './answer.ts';
 import { corruptedAmong, uniqueInText, uniqueOfListing } from './corrupted-copies.ts';
 import { namedItemPrice, wornItems } from './build-items.ts';
 import { priceHandle, priceOne } from './one-item.ts';
@@ -34,6 +34,16 @@ const desk = (known: Readonly<Record<string, number>> = { Headhunter: 0.8 }) => 
 const queriesOf = (market: FakeMarket): readonly unknown[] =>
   market.search.asked().map(({ query }) => query);
 
+/** In a currency the rates do not know. */
+const unreadable = (answer: AgentSearchAnswer): AgentSearchAnswer => ({
+  ...answer,
+  listings: answer.listings.map((listing) => ({
+    ...listing,
+    price: MoneySchema.parse({ amount: 1, currency: 'mirror' }),
+    divine: null,
+  })),
+});
+
 const said = (price: ItemPrice): string => priceText(price, NOW_MS);
 
 describe('a unique priced by its name', () => {
@@ -44,7 +54,7 @@ describe('a unique priced by its name', () => {
     const price = await priceOne({ kind: 'item', item: headhunter() }, at, signal);
 
     expect(said(price)).toMatch(
-      /^0\.8 divine \(640 exalted\); sure; of copies that are not corrupted; corrupted copies from 1 chaos, 0\.1 divine \(709 listed\); source: poe\.ninja/u,
+      /^0\.8 divine \(640 exalted\); sure; of copies that are not corrupted; corrupted copies from 1 chaos, 0\.1 divine, the 3 cheapest up to 2 chaos, 0\.2 divine \(709 listed\); source: poe\.ninja/u,
     );
     expect(queriesOf(market)).toMatchObject([
       {
@@ -63,7 +73,7 @@ describe('a unique priced by its name', () => {
   });
 
   it.each([
-    ['none are listed', corruptedFrom([]), 'no corrupted copy is listed'],
+    ['none are listed', corruptedFrom([]), 'no other seller lists a corrupted copy'],
     [
       'the site refused',
       refusal('part-off'),
@@ -79,13 +89,24 @@ describe('a unique priced by its name', () => {
     expect(said(price)).toContain(words);
   });
 
-  it('by a line that is of corrupted copies says that, and asks the site nothing', async () => {
+  it('takes an answer of the last hour for the corrupted ones, and leaves the listings of the user out', async () => {
+    const { market, desk: at, signal } = desk();
+    market.search.next(corruptedFrom([1]));
+
+    await priceOne({ kind: 'item', item: headhunter() }, at, signal);
+
+    expect(market.search.asked()).toMatchObject([{ maxAgeMinutes: 60, leaveOutOwn: true }]);
+  });
+
+  it('by a line that is of corrupted copies is a guess, and asks the site nothing', async () => {
     const { market, desk: at, signal } = desk();
     list(market, { Headhunter: 437 }, ['Headhunter']);
 
     const price = await priceOne({ kind: 'item', item: headhunter() }, at, signal);
 
-    expect(said(price)).toMatch(/^437 divine .*; sure; of corrupted copies; source: poe\.ninja/u);
+    expect(said(price)).toMatch(
+      /^437 divine .*; a guess \(any-roll\), priced as .*poe\.ninja lists only corrupted copies; of corrupted copies; source: poe\.ninja/u,
+    );
     expect(market.calls().search).toBe(0);
   });
 
@@ -120,32 +141,67 @@ describe('a corrupted unique', () => {
     expect(market.calls().search).toBe(0);
   });
 
-  it('nothing comparable is listed for has the price of the cheapest corrupted copy, as a guess', async () => {
+  it('by a line that is of corrupted copies has the price of its own kind, which is sure', async () => {
+    const { market, desk: at, signal } = desk();
+    list(market, { Headhunter: 437 }, ['Headhunter']);
+
+    const price = await priceOne({ kind: 'item', item: corrupted }, at, signal);
+
+    expect(price).toMatchObject({ divine: 437, certainty: { kind: 'sure' } });
+  });
+
+  it('nothing comparable is listed for has the middle ask of the corrupted copies, as a guess: one bait is no price', async () => {
     const { market, desk: at, signal } = desk();
     market.price.next(recordedPrice('poe2', 'noMarket'));
-    market.search.next(corruptedFrom([2, 1, 4], 30));
+    market.search.next(corruptedFrom([1, 90, 95], 30));
 
     const price = await priceOne({ kind: 'item', item: corrupted }, at, signal);
 
     expect(price).toMatchObject({
-      ...{ kind: 'priced', divine: 0.1, copies: { of: 'corrupted' } },
-      source: { kind: 'trade', asks: 3, band: { low: 0.1, high: 0.4 } },
+      ...{ kind: 'priced', divine: 9, copies: { of: 'corrupted' } },
+      source: { kind: 'trade', asks: 3, band: { low: 0.1, high: 9.5 } },
       certainty: { kind: 'guess', match: 'any-roll' },
     });
   });
 
-  it('with none listed at all has no price, and does not take the one of the others', async () => {
+  it.each([
+    {
+      what: 'none is listed',
+      answer: corruptedFrom([]),
+      why: 'no other corrupted copy is listed',
+    },
+    {
+      what: 'no rate reads their currency',
+      answer: unreadable(corruptedFrom([1, 2])),
+      why: 'their prices cannot be compared',
+    },
+    {
+      what: 'the run has no rates',
+      answer: corruptedFrom([1, 2]),
+      without: { rates: null },
+      why: 'no rates',
+    },
+  ])('has no price when $what, and says why', async ({ answer, without, why }) => {
     const { market, desk: at, signal } = desk();
     market.price.next(recordedPrice('poe2', 'noMarket'));
-    market.search.next(corruptedFrom([]));
+    market.search.next(answer);
+
+    const price = await priceOne({ kind: 'item', item: corrupted }, { ...at, ...without }, signal);
+
+    expect(price).toMatchObject({ kind: 'not-priced', code: 'no-market' });
+    expect(said(price)).toContain(why);
+  });
+
+  it('whose copies the searches ran out before is not reached, so it is asked for again', async () => {
+    const { market, desk: at, signal } = priceDesk('poe2', 6);
+    list(market, { Headhunter: 0.8 });
+    market.itemFilters.standing(() => ({ ok: true, game: 'poe2', stats: [], unmapped: [] }));
+    const none = recordedPrice('poe2', 'noMarket');
+    market.price.next({ ...none, spend: { searches: 6, fetches: 0 } });
 
     const price = await priceOne({ kind: 'item', item: corrupted }, at, signal);
 
-    expect(price).toEqual({
-      kind: 'not-priced',
-      code: 'no-market',
-      text: 'no corrupted copy is listed for an instant buyout',
-    });
+    expect(price).toMatchObject({ kind: 'not-priced', code: 'not-reached' });
   });
 
   it('by its text is priced by its own kind too, one that is not by the price check with the other kind beside', async () => {
@@ -183,6 +239,12 @@ describe('a corrupted unique', () => {
     const { others } = await priceHandle(listing, at, signal);
 
     expect(others).toMatchObject({ kind: 'priced', divine: 0.3 });
+
+    const second = desk();
+    second.market.price.next(recordedPrice('poe2', 'noMarket'));
+    second.market.search.next(corruptedFrom([1]));
+    const alone = await priceHandle(listing, second.desk, second.signal);
+    expect(said(alone.others)).toContain('no other corrupted copy is listed');
   });
 });
 
@@ -197,6 +259,13 @@ describe('a unique whose other copies have no market', () => {
     expect(said(price)).toContain(
       'of copies that are not corrupted; corrupted copies from 1 chaos, 0.1 divine (12 listed)',
     );
+  });
+});
+
+describe('the rule that is said once an answer', () => {
+  it('claims no more than the game holds: some runes still go into a corrupted copy', () => {
+    expect(CORRUPTED_RULE).toContain('Most crafting currency no longer works on a corrupted copy');
+    expect(CORRUPTED_RULE).not.toContain('cannot be changed');
   });
 });
 
@@ -237,7 +306,8 @@ describe('a search that took both kinds of copies', () => {
     expect(
       corruptedAmong({ listings: [at(1, CLEAN), at(3, CORRUPTED), at(2, CORRUPTED)] }),
     ).toMatchObject({
-      ...{ kind: 'listed', listed: null, cheapest: { divine: 0.2 } },
+      ...{ kind: 'listed', listed: null, read: 2 },
+      ...{ cheapest: { divine: 0.2 }, dearest: { divine: 0.3 } },
     });
     expect(corruptedAmong({ listings: [at(1, CLEAN), at(2, CLEAN)] })).toEqual({
       kind: 'none',

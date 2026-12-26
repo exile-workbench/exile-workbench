@@ -175,20 +175,22 @@ const certaintyText = (certainty: PriceCertainty): string => {
 
 /** Said once an answer, not in every row. */
 export const CORRUPTED_RULE =
-  'A unique of PoE2 is priced by copies that are not corrupted, unless its row says otherwise. A corrupted copy cannot be changed any more, and the corruption may have changed a line, taken one or added one: read it before you buy';
+  'A unique of PoE2 is priced by copies that are not corrupted, unless its row says otherwise. Most crafting currency no longer works on a corrupted copy, and the corruption may have changed a line, taken one or added one: read it before you buy';
 
 export const corruptedText = (corrupted: CorruptedCopies): string => {
   switch (corrupted.kind) {
     case 'listed': {
-      const { cheapest, listed } = corrupted;
+      const { cheapest, dearest, read, listed } = corrupted;
+      const upTo = read === 1 ? '' : `, the ${String(read)} cheapest up to ${askedText(dearest)}`;
       const count = listed === null ? '' : ` (${numberText(listed)} listed)`;
-      return `corrupted copies from ${askedText(cheapest)}${count}`;
+      return `corrupted copies from ${askedText(cheapest)}${upTo}${count}`;
     }
     case 'none':
       return corrupted.among === null
-        ? 'no corrupted copy is listed'
+        ? 'no other seller lists a corrupted copy'
         : `no corrupted copy among the ${String(corrupted.among)} cheapest that were read`;
     case 'not-known':
+    case 'not-reached':
       return `what corrupted copies ask is not known: ${corrupted.why}`;
   }
 };

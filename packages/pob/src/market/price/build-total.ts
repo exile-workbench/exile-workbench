@@ -159,7 +159,7 @@ const searchedPrices = async (
   return prices;
 };
 
-/** What corrupted copies of the uniques ask, after every item that has no price without a search. */
+/** What corrupted copies of the uniques poe.ninja lists ask, after every search for an item itself. One it does not list has them from its own search. */
 const corruptedBeside = async (
   entries: readonly WornItem[],
   { corrupted, report, signal }: BuildPriceAsk,
@@ -342,20 +342,32 @@ const spendText = ({ spend, run }: BuildPrice): string => {
 const AGAIN =
   'The same call again goes on with what was not reached: a search of the last 60 minutes is answered from the archive and is not paid twice';
 
+/** Its own price or the one of its corrupted copies was not reached. */
+const isCut = ({ price }: BuildPart): boolean => {
+  if (price.kind === 'not-priced') {
+    return price.code === 'not-reached';
+  }
+  const { copies } = price;
+  return (
+    copies !== undefined &&
+    copies.of !== 'corrupted' &&
+    (copies.corrupted === null || copies.corrupted.kind === 'not-reached')
+  );
+};
+
 /** The rows of the answer, the total first. */
 export const buildPriceRows = (price: BuildPrice, nowMs: number): readonly string[] => {
   const { sure, guessed, leftOut, shown } = totalOf(price.parts);
   if (price.parts.length === 0) {
     return ['The active sets hold no item and no gem: there is nothing to price'];
   }
-  const isReached = leftOut.every((part) => part.price.code !== 'not-reached');
   return [
     `Price of the build, ${thingsText([...sure, ...guessed, ...leftOut])} in three parts that share none:`,
     `1. Sure: ${sumText(sure)}`,
     `2. Guessed or calculated: ${sumText(guessed)}`,
     `3. Left out: ${leftOutText(leftOut)}`,
     spendText(price),
-    ...(isReached ? [] : [AGAIN]),
+    ...([...sure, ...guessed, ...leftOut].some(isCut) ? [AGAIN] : []),
     ...(price.parts.some(({ price: each }) => each.kind === 'priced' && each.copies !== undefined)
       ? [CORRUPTED_RULE]
       : []),

@@ -280,6 +280,8 @@ export type LookResult = {
 
 /** The archive age a look takes, in minutes. */
 export const LOOK_MAX_AGE_MINUTES = 15;
+/** The same of a price: a repeat within this time is answered from the daemon's archive at no search. */
+export const PRICE_MAX_AGE_MINUTES = 60;
 
 /** Why the searching ended before it was done. */
 export type SearchEnd =
@@ -385,12 +387,18 @@ export type CorruptedCopies =
   | {
       readonly kind: 'listed';
       readonly cheapest: ListingPrice;
+      /** The highest ask of those that were read: one low ask can be a bait. */
+      readonly dearest: ListingPrice;
+      /** How many the two span. */
+      readonly read: number;
       /** What the site counts, null where the search was not for them alone. */
       readonly listed: number | null;
     }
   /** `among`: the cheapest listings of either kind that were read. Null = the site has none at all. */
   | { readonly kind: 'none'; readonly among: number | null }
-  | { readonly kind: 'not-known'; readonly why: string };
+  | { readonly kind: 'not-known'; readonly why: string }
+  /** The search for them was cut: the same call again goes on with it. */
+  | { readonly kind: 'not-reached'; readonly why: string };
 
 /** Which copies of a PoE2 unique a price is of. `not-said`: poe.ninja's line does not tell. */
 export type PricedCopies =

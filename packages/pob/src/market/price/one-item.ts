@@ -2,13 +2,14 @@
 import type { EquippedItem } from '../../engine/protocol.ts';
 import { listingPriceOf } from '../cap.ts';
 import type { MarketCaller, MarketPort, MarketRefusal, PriceForm, RatesAnswer } from '../port.ts';
-import type {
-  HandlePrice,
-  ItemPrice,
-  NotPriced,
-  PriceCertainty,
-  SearchEnd,
-  StoredListing,
+import {
+  PRICE_MAX_AGE_MINUTES,
+  type HandlePrice,
+  type ItemPrice,
+  type NotPriced,
+  type PriceCertainty,
+  type SearchEnd,
+  type StoredListing,
 } from '../types.ts';
 import type { Asker } from '../waits.ts';
 import { itemPriceOf, type AskedItem } from './answer.ts';
@@ -16,6 +17,7 @@ import { priceByName, refusedPrice } from './by-name.ts';
 import {
   corruptedCopies,
   corruptedPrice,
+  cutShort,
   uniqueInText,
   uniqueOfItem,
   uniqueOfListing,
@@ -42,9 +44,6 @@ export type PricedItem =
   | { readonly kind: 'good'; readonly name: string; readonly level?: number }
   /** A copy the caller gave. */
   | { readonly kind: 'text'; readonly itemText: string };
-
-/** A repeat within this time is answered from the daemon's archive at no search. */
-const PRICE_MAX_AGE_MINUTES = 60;
 
 const SURE: PriceCertainty = { kind: 'sure' } as const;
 const TIERS_UNKNOWN = 'tiers unknown: Path of Building keeps none, so the rolls weigh without them';
@@ -201,7 +200,7 @@ const ofCorrupted = async (
     return own;
   }
   const found = await corruptedPrice(unique, from, signal);
-  return found.kind === 'refused' || found.kind === 'limit' ? own : found;
+  return found.kind === 'refused' || found.kind === 'limit' ? cutShort(own, found) : found;
 };
 
 /** The price with what corrupted copies ask beside it, where that says more: not of a refusal, nor beside a price that is of them. */

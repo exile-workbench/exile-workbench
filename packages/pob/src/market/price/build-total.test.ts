@@ -402,7 +402,11 @@ describe('uniques of PoE2 in a build', () => {
     const price = await t.all({ items: [headhunter(), other] });
 
     const text = textOf(price);
-    expect(text.split('corrupted copies from 5 chaos, 0.5 divine (40 listed)')).toHaveLength(3);
+    expect(
+      text.split(
+        'corrupted copies from 5 chaos, 0.5 divine, the 2 cheapest up to 7 chaos, 0.7 divine (40 listed)',
+      ),
+    ).toHaveLength(3);
     expect(text.split(CORRUPTED_RULE)).toHaveLength(2);
     expect(text).toContain('1. Sure: 500 divine');
     expect(price.spend.searches).toBe(2);
@@ -417,6 +421,19 @@ describe('uniques of PoE2 in a build', () => {
       { price: { source: { kind: 'trade' }, copies: { of: 'corrupted' } } },
     ]);
     expect(t.market.calls()).toMatchObject({ price: 1, search: 0 });
+  });
+
+  it('whose corrupted copies the searches ran out before leave the answer open: the same call goes on', async () => {
+    const names = Array.from({ length: 6 }, (_, at) => `Unique ${String(at)}`);
+    const t = market(Object.fromEntries(names.map((name) => [name, 1])));
+    const uniques = names.map((name) => ({ ...headhunter(), id: name, slot: name, name }));
+
+    const cut = await t.all({ items: [...uniques, ...rares(11)] });
+    const whole = await market({ 'Unique 0': 1 }).all({ items: uniques.slice(0, 1) });
+
+    expect(textOf(cut)).toContain('3. Left out: nothing');
+    expect(textOf(cut)).toContain('The same call again goes on with what was not reached');
+    expect(textOf(whole)).not.toContain('The same call again');
   });
 
   it('wait for the rares, which have no price without a search', async () => {
