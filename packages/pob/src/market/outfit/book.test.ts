@@ -1,6 +1,7 @@
 // @layer unit. What is answered of the measured sets while other states of the build are still to be measured, and after it.
 import { DivineSchema } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';
+import { valueOf } from '../../answers/value.ts';
 import { NO_NUMBERS } from '../../measure/measure.ts';
 import type { MeasuredRow, Row } from '../../measure/row.ts';
 import { wearing } from '../slot.testkit.ts';
@@ -19,11 +20,14 @@ const lateRow = (): Row => ({
 });
 
 const DOWN = 'the banner is down';
-const bookOf = (states: readonly string[]): SetBook => {
+const bookOf = (
+  states: readonly string[],
+  stats: ConstructorParameters<typeof SetBook>[0]['ruler']['stats'] = [],
+): SetBook => {
   const base = wearing([]);
   return new SetBook({
     ask: { hold: [], later: false, budget: DivineSchema.parse(3), top: 3 },
-    ...{ base, control: row(0) },
+    ...{ base, control: row(0), ruler: { stats } },
     states: states.map(
       (name) =>
         new SetState({ state: { name, changes: [] }, row: row(0), base, hold: [], later: false }),
@@ -58,6 +62,16 @@ describe('the sets of a run', () => {
     const told = book.known().find(({ items }) => items === belt);
     expect(told?.broken.map(({ text }) => text)).toEqual([`Life is 1 with ${DOWN}`]);
     expect(told === undefined ? null : book.isStep(told)).toBe(true);
+  });
+
+  it('tell what a hit pool would add without its limit, and the limit', () => {
+    const pool = { stat: 'TotalEHP', label: 'Effective hit pool', weight: 0.5 } as const;
+    const book = bookOf([], [{ ...pool, lessIsBetter: false, gainAtMost: 1 }]);
+    const column = { ...pool, from: valueOf(100), to: valueOf(500), relative: 4 } as const;
+
+    const set = book.keep(belt, { ...row(0.5), columns: [{ ...column, baseIsZero: false }] });
+
+    expect([book.caps, set.pools]).toEqual([[0.5], [2]]);
   });
 
   it('leave out one that came back with no numbers', () => {

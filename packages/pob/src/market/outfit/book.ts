@@ -2,6 +2,7 @@
 import type { Divine } from '@exile-workbench/contracts';
 import type { Measurement } from '../../engine/protocol.ts';
 import type { MeasuredRow, Row } from '../../measure/row.ts';
+import type { RulerWords } from '../../measure/score.ts';
 import { lookedSlots } from '../gains.ts';
 import type { MeasuredListing } from '../slot-looks.ts';
 import type { LookedSlot, SlotOutcome } from '../upgrade-types.ts';
@@ -25,6 +26,7 @@ type BookAsk = {
   /** The build as it is, measured the same way. */
   readonly control: MeasuredRow;
   readonly states: readonly SetState[];
+  readonly ruler: Pick<RulerWords, 'stats'>;
 };
 
 /** What a candidate is made of. */
@@ -33,12 +35,21 @@ type Changed = Pick<MeasuredRow, 'name' | 'changes' | 'marks'>;
 const scoreOf = ({ score }: Pick<Row, 'score'>): number | null =>
   typeof score === 'number' ? score : null;
 
+/** A figure whose gain counts only up to a limit. */
+type Pool = { readonly stat: string; readonly weight: number; readonly most: number };
+
+/** Over any limit: an endless gain is only a big one. */
+const HUGE = 1e6;
+
 /** Of the sets a guess speaks against, those that are measured in the other states all the same. */
 const MOST_DOUBTED = 8;
 
 export class SetBook {
   readonly rules: SetRules;
   readonly states: readonly SetState[];
+  /** The most each limited figure adds to a score. */
+  readonly caps: readonly number[];
+  readonly #pools: readonly Pool[];
   /** The margins of the build as it is: first those of the state as given, then the guessed ones of the others. */
   readonly now: readonly number[];
   /** How many of them are of the state as given. */
@@ -56,7 +67,11 @@ export class SetBook {
   /** The slots in the order of the search. */
   #places: readonly string[] = [];
 
-  constructor({ ask, base, control, states }: BookAsk) {
+  constructor({ ask, base, control, states, ruler }: BookAsk) {
+    this.#pools = ruler.stats.flatMap(({ stat, weight, gainAtMost }) =>
+      gainAtMost === undefined ? [] : [{ stat, weight, most: gainAtMost }],
+    );
+    this.caps = this.#pools.map(({ weight, most }) => weight * most);
     this.states = states;
     this.#ask = ask;
     this.rules = setRules({
@@ -67,7 +82,17 @@ export class SetBook {
     this.now = this.#marginsOf(control);
     const broken = this.rules.brokenBy(control);
     this.#brokenNow = new Set(broken.map(({ what }) => what));
-    this.#sets.set(setKey([]), { items: [], score: 0, margins: this.now, broken });
+    this.#sets.set(setKey([]), {
+      ...{ items: [], score: 0, margins: this.now, broken },
+      pools: this.#poolsOf(control),
+    });
+  }
+
+  #poolsOf({ columns }: Pick<Row, 'columns'>): readonly number[] {
+    return this.#pools.map(({ stat, weight }) => {
+      const relative = columns.find((column) => column.stat === stat)?.relative ?? 0;
+      return weight * (typeof relative === 'number' ? relative : HUGE);
+    });
   }
 
   #marginsOf(row: Judged): readonly number[] {
@@ -101,10 +126,13 @@ export class SetBook {
     const item: SetItem = {
       ...{ id: listing.id, slot: slot.slot, divine: price.divine, score },
       effects: margins.map((margin, i) => margin - (this.now[i] ?? 0)),
-      breaks: broken.length > 0,
+      ...{ breaks: broken.length > 0, pools: this.#poolsOf(row) },
     };
     this.#singles.set(key, { item, found: { ...found, row }, slot });
-    this.#sets.set(setKey([item]), { items: [item], score, margins, broken });
+    this.#sets.set(setKey([item]), {
+      ...{ items: [item], score, margins, broken },
+      pools: item.pools,
+    });
     this.#rows.set(setKey([item]), row);
   }
 
@@ -156,7 +184,7 @@ export class SetBook {
 
   keep(items: ItemSet, row: Row): MeasuredSet {
     const set: MeasuredSet = {
-      ...{ items, score: scoreOf(row), margins: this.#marginsOf(row) },
+      ...{ items, score: scoreOf(row), margins: this.#marginsOf(row), pools: this.#poolsOf(row) },
       broken:
         row.reason === null
           ? this.rules.brokenBy(row)

@@ -9,7 +9,7 @@ export const item = (
   { divine = 1, ...more }: MadeItem = {},
 ): SetItem => ({
   ...{ slot, id, divine: DivineSchema.parse(divine) },
-  ...{ score: 0.1, effects: [0], breaks: false, ...more },
+  ...{ score: 0.1, effects: [0], pools: [], breaks: false, ...more },
 });
 
 type MadeItem = {
@@ -17,6 +17,7 @@ type MadeItem = {
   readonly score?: number;
   readonly effects?: readonly number[];
   readonly breaks?: boolean;
+  readonly pools?: readonly number[];
 };
 
 /** Two items that are worth another sum together. */
@@ -25,6 +26,8 @@ type Pair = { readonly ids: readonly [string, string]; readonly more: number };
 export type MadeWorld = {
   readonly slots: readonly ItemSet[];
   readonly margins: readonly number[];
+  /** The most the hit pool adds to a score. None = no figure has a limit. */
+  readonly caps: readonly number[];
   /** What a set is by the formula: the items multiply, a pair adds its own, the margins add up. */
   readonly valueOf: (items: ItemSet) => MeasuredSet;
   readonly measure: MeasureSets;
@@ -51,19 +54,90 @@ export const madeWorld = (
     return {
       items,
       score: items.reduce((all, { score }) => all * (1 + score), 1) - 1 + together,
-      margins: left,
+      ...{ margins: left, pools: [] },
       broken: left.flatMap((margin, i) =>
         margin < 0 ? [{ what: `margin ${String(i)}`, text: `margin ${String(i)} is broken` }] : [],
       ),
     };
   };
   return {
-    ...{ slots, margins, valueOf },
+    ...{ slots, margins, valueOf, caps: [] },
     measure: async (sets) => {
       asked.push(...sets);
       return Promise.resolve(sets.map(valueOf));
     },
     asked: () => [...asked],
+  };
+};
+
+/** What an item does to the damage and to the hit pool, shares of them. */
+type Figures = { readonly damage: number; readonly pool: number };
+
+/** The default score, damage once and the pool half up to its double, with the damage held at 99%. */
+const floorValue = ({
+  damage,
+  pool,
+}: Figures): Pick<MeasuredSet, 'score' | 'margins' | 'pools'> => ({
+  pools: [0.5 * pool],
+  score: damage + 0.5 * Math.min(1, pool),
+  margins: [0.01 + damage],
+});
+
+/** Six slots of four items, 15,625 sets: the item with the greatest pool of a slot costs damage, the others gain less of both. */
+export const floorWorld = (seed: number): MadeWorld => {
+  const rest = fc.record({
+    divine: amount(0.1, 1),
+    damage: amount(-0.02, 0.12),
+    pool: amount(0, 0.3),
+  });
+  const brave = fc.record({
+    divine: amount(0.1, 1),
+    damage: amount(-0.3, -0.05),
+    pool: amount(0.6, 2),
+  });
+  const [made = []] = fc.sample(
+    fc.array(fc.tuple(brave, rest, rest, rest), { minLength: 6, maxLength: 6 }),
+    { seed, numRuns: 1 },
+  );
+  const figures = new Map<string, Figures>();
+  const slots = made.map((items, s) =>
+    items.map(({ divine, ...own }, i) => {
+      const id = `s${String(s)}i${String(i)}`;
+      figures.set(id, own);
+      const { score, margins, pools } = floorValue(own);
+      return item(`Slot ${String(s)}`, id, {
+        ...{
+          divine,
+          score: score ?? 0,
+          pools,
+          effects: [own.damage],
+          breaks: (margins[0] ?? 0) < 0,
+        },
+      });
+    }),
+  );
+  const asked: ItemSet[] = [];
+  const valueOf = (items: ItemSet): MeasuredSet => {
+    const all = items.flatMap(({ id }) => figures.get(id) ?? []);
+    const { score, margins, pools } = floorValue({
+      damage: all.reduce((product, { damage }) => product * (1 + damage), 1) - 1,
+      pool: all.reduce((product, { pool }) => product * (1 + pool), 1) - 1,
+    });
+    const isLost = (margins[0] ?? 0) < 0;
+    return {
+      items,
+      score,
+      margins,
+      pools,
+      broken: isLost ? [{ what: 'damage', text: 'damage' }] : [],
+    };
+  };
+  return {
+    ...{ slots, margins: [0.01], caps: [0.5], valueOf, asked: () => [...asked] },
+    measure: async (sets) => {
+      asked.push(...sets);
+      return Promise.resolve(sets.map(valueOf));
+    },
   };
 };
 

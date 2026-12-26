@@ -68,11 +68,11 @@ class OutfitSearch {
     this.#ask = ask;
     this.#tell = tell;
     this.#startedMs = opened.parts.clock.monoMs();
-    const { base, control } = opened.head;
+    const { base, control, ruler } = opened.head;
     this.#floors = floors;
     this.#book = new SetBook({
       ask: { ...ask, hold: [...ask.hold, ...floors] },
-      ...{ base, control, states },
+      ...{ base, control, states, ruler },
     });
   }
 
@@ -112,7 +112,7 @@ class OutfitSearch {
     this.#tried = book.candidates();
     run.step('measuring sets of the found items');
     await searchSets({
-      ...{ slots: this.#tried, margins: book.now, budget: this.#ask.budget },
+      ...{ slots: this.#tried, margins: book.now, caps: book.caps, budget: this.#ask.budget },
       ...{ known: book.known(), measure: this.#measure, limit: MOST_SETS },
     });
     await this.#proveInStates();

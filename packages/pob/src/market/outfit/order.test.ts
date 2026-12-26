@@ -76,7 +76,7 @@ describe('the order of buying', () => {
       measure: async (sets) =>
         Promise.resolve(
           sets.map((items) => ({
-            ...{ items, score: null, margins: [0] },
+            ...{ items, score: null, margins: [0], pools: [] },
             broken: [{ what: 'not-measured', text: 'over 60 s' }],
           })),
         ),
@@ -94,7 +94,7 @@ describe('the order of buying', () => {
     ];
     const world = madeWorld(slots(a, b, c));
     const late: MeasuredSet = {
-      ...{ items: [a, c], score: null, margins: [0] },
+      ...{ items: [a, c], score: null, margins: [0], pools: [] },
       broken: [{ what: 'not-measured', text: 'over 60 s' }],
     };
     const order = await orderOf({

@@ -7,7 +7,7 @@ import type { MeasuredSet } from './sets.ts';
 import { item } from './sets.testkit.ts';
 
 const set = (id: string, divine: number, score: number | null): MeasuredSet => ({
-  ...{ items: [item('Belt', id, { divine })], score, margins: [], broken: [] },
+  ...{ items: [item('Belt', id, { divine })], score, margins: [], pools: [], broken: [] },
 });
 
 const chosen = (sets: readonly MeasuredSet[], top = 3): readonly string[] =>
