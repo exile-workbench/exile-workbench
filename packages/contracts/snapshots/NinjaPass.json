@@ -361,6 +361,9 @@
                             "listingCount": {
                               "type": "number"
                             },
+                            "corrupted": {
+                              "type": "boolean"
+                            },
                             "detailsId": {
                               "type": "string"
                             },

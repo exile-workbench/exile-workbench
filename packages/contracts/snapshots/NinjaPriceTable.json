@@ -303,6 +303,9 @@
                 },
                 "thin": {
                   "type": "boolean"
+                },
+                "corrupted": {
+                  "type": "boolean"
                 }
               },
               "required": ["type", "variant", "divines", "chaos", "listingCount", "thin"],

@@ -62,7 +62,7 @@ const quote: AgentUniqueQuote = (_table, query) =>
   query.name === 'Rampart Raptor'
     ? {
         match: 'name-only',
-        line: line('Tense Crossbow', 0.00424, 3295),
+        line: { ...line('Tense Crossbow', 0.00424, 3295), corrupted: false },
         others: [line('Runemastered Tense Crossbow', 3, 4)],
       }
     : { match: 'none' };
@@ -122,6 +122,7 @@ describe('agent ninja door, PoE2', () => {
             variant: 'Tense Crossbow',
             listingCount: 3295,
             match: 'name-only',
+            corrupted: false,
             candidates: [
               {
                 variant: 'Runemastered Tense Crossbow',

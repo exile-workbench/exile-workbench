@@ -278,6 +278,7 @@ describe('derivePriceTable', () => {
         chaos: 53.35,
         listingCount: 472,
         thin: false,
+        corrupted: false,
       },
     ]);
     expect(table.uniques['Opportunity']?.[0]?.thin).toBe(false);
@@ -315,6 +316,27 @@ describe('derivePriceTable', () => {
         },
       ],
     });
+  });
+
+  it("a unique line keeps poe.ninja's word on whether it prices corrupted copies, and says nothing where that is missing", () => {
+    const line = { baseType: 'Sapphire', primaryValue: 437 };
+    const table = derive([
+      { type: 'Currency', overview: currency() },
+      {
+        type: 'UniqueJewels',
+        overview: {
+          core: { primary: 'divine' },
+          lines: [
+            { ...line, name: 'Voices', corrupted: true },
+            { ...line, name: 'Heroic Tragedy', corrupted: false },
+            { ...line, name: 'Unsaid' },
+          ],
+        },
+      },
+    ]);
+    expect(
+      ['Voices', 'Heroic Tragedy', 'Unsaid'].map((name) => table.uniques[name]?.[0]?.corrupted),
+    ).toEqual([true, false, undefined]);
   });
 
   it('a unique line at 31 divines over three rows at 3 is stored at 31 with no spike', () => {
