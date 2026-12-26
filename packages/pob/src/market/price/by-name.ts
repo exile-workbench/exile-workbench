@@ -9,6 +9,7 @@ import type {
   NotPriced,
   NotSearchedLine,
   PriceCertainty,
+  PricedCopies,
   SmallMoney,
 } from '../types.ts';
 import { calledBy, type Called, type CalledBy } from './names.ts';
@@ -149,6 +150,17 @@ const smallOf = (price: NinjaPrice): SmallMoney | null => {
   return amount === null ? null : { amount, currency };
 };
 
+/** The daemon hands on what poe.ninja says of its line: one line a name and base, of corrupted copies only where no other are sold. */
+const copiesOf = (ask: NamedAsk, price: NinjaPrice): PricedCopies | null => {
+  if (ask.kind !== 'unique' || !('exalted' in price)) {
+    return null;
+  }
+  if (price.corrupted === true) {
+    return { of: 'corrupted' };
+  }
+  return { of: price.corrupted === false ? 'not-corrupted' : 'not-said', corrupted: null };
+};
+
 type Found = {
   readonly ask: NamedAsk;
   readonly price: NinjaPrice;
@@ -168,6 +180,7 @@ const priceOf = ({ ask, price, called, notSearched }: Found, answer: NinjaAnswer
     const why = price.match === 'none' ? 'lists no' : 'gives no price in divine for';
     return notListed([`poe.ninja ${why} ${called.refName}`, ...warning].join(': '));
   }
+  const copies = copiesOf(ask, price);
   const thin =
     'thin' in price ? ['poe.ninja marks this price as thin: few trades are behind it'] : [];
   return {
@@ -181,6 +194,7 @@ const priceOf = ({ ask, price, called, notSearched }: Found, answer: NinjaAnswer
       soldOn: game === 'poe2' && ask.kind !== 'unique' ? 'currency-exchange' : 'trade-site',
     },
     certainty: certaintyOf(price, called, game),
+    ...(copies === null ? {} : { copies }),
     league: answer.league,
     atMs: Date.parse(answer.fetchedAt),
     notSearched,

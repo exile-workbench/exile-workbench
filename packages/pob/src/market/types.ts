@@ -164,7 +164,14 @@ export type QueryFilters = Readonly<
       readonly rarity?: { readonly option: 'nonunique' | 'unique' };
     }>
   > &
-    Record<'misc_filters', Block<{ readonly mirrored: { readonly option: 'false' } }>> &
+    Record<
+      'misc_filters',
+      Block<{
+        readonly mirrored: { readonly option: 'false' };
+        /** Absent = corrupted or not. */
+        readonly corrupted?: { readonly option: 'true' };
+      }>
+    > &
     Partial<
       Record<
         'req_filters',
@@ -223,11 +230,13 @@ export type LookId =
   | 'must-unique'
   | 'unique-1'
   | 'unique-2'
+  /** The corrupted copies of a unique that is priced by name. */
+  | 'corrupted'
   /** The second repair, for its count. */
   | 'without-cap';
 
 /** A search for uniques: it has no weighted sum. */
-export type UniqueLook = Extract<LookId, 'must-unique' | 'unique-1' | 'unique-2'>;
+export type UniqueLook = Extract<LookId, 'must-unique' | 'unique-1' | 'unique-2' | 'corrupted'>;
 
 /** What a seller asks, held against the rates of this run. */
 export type ListingPrice =
@@ -371,6 +380,27 @@ export type PriceCertainty =
   /** Made from another price, for example a skill gem from the uncut gem of its level. `from` names it. */
   | { readonly kind: 'calculated'; readonly from: string };
 
+/** What corrupted copies of a PoE2 unique ask for an instant buyout. */
+export type CorruptedCopies =
+  | {
+      readonly kind: 'listed';
+      readonly cheapest: ListingPrice;
+      /** What the site counts, null where the search was not for them alone. */
+      readonly listed: number | null;
+    }
+  /** `among`: the cheapest listings of either kind that were read. Null = the site has none at all. */
+  | { readonly kind: 'none'; readonly among: number | null }
+  | { readonly kind: 'not-known'; readonly why: string };
+
+/** Which copies of a PoE2 unique a price is of. `not-said`: poe.ninja's line does not tell. */
+export type PricedCopies =
+  | { readonly of: 'corrupted' }
+  | {
+      readonly of: 'not-corrupted' | 'not-said';
+      /** Null = not asked yet. */
+      readonly corrupted: CorruptedCopies | null;
+    };
+
 export type KnownPrice = {
   readonly kind: 'priced';
   readonly divine: Divine;
@@ -378,6 +408,8 @@ export type KnownPrice = {
   readonly small: SmallMoney;
   readonly source: PriceSource;
   readonly certainty: PriceCertainty;
+  /** Of a PoE2 unique only. */
+  readonly copies?: PricedCopies;
   readonly league: LeagueId;
   /** UTC epoch milliseconds of the price itself, never of the answer. */
   readonly atMs: number;
