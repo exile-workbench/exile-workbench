@@ -79,19 +79,30 @@ const listingText = (row: Placed, { of, parts, answer }: Shown): string =>
 /** What the titles of the parts and a row's first line say already. */
 const SAID = /^(?:Breaks: |PoB counts this without: )/u;
 
+/** A title with its lines on one line, the first `most` of them. */
+const foldedText = ([title = '', ...lines]: readonly string[], most: number): string => {
+  const left = lines.length - most;
+  const more = left > 0 ? `; ${String(left)} more in the data` : '';
+  return lines.length === 0 ? title : `${title} ${lines.slice(0, most).join('; ')}${more}`;
+};
+
 /** A row's details, each title with its lines on one line. */
-export const detailLines = (row: MeasuredRow): readonly string[] => {
+export const detailLines = (
+  row: MeasuredRow,
+  { most = Infinity }: { readonly most?: number } = {},
+): readonly string[] => {
   const isFigureless = row.losses.length + row.gains.length === 0 && row.zero === null;
-  const folded: string[] = [];
+  const sections: string[][] = [];
   // The names of every output that moved are PoB's own words: they stand in the data.
   for (const line of rowLines({ ...row, moved: [] }).slice(1)) {
-    const last = folded.at(-1);
+    const last = sections.at(-1);
     if (line.startsWith('- ') && last !== undefined) {
-      folded.splice(-1, 1, `${last}${last.endsWith(':') ? ' ' : '; '}${line.slice(2)}`);
+      last.push(line.slice(2));
     } else {
-      folded.push(line);
+      sections.push([line]);
     }
   }
+  const folded = sections.map((lines) => foldedText(lines, most));
   return [
     ...folded.filter((line) => !SAID.test(line)),
     ...(isFigureless && row.moved.length > 0

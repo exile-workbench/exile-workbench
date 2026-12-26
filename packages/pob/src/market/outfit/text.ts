@@ -8,7 +8,7 @@ import type { MeasuredRow } from '../../measure/row.ts';
 import { lookedSlots, partsOf } from '../gains.ts';
 import { cutText, headLines, lookText, notSearchedLines, type TextParts } from '../head.ts';
 import { askedText } from '../price/answer.ts';
-import { detailLines, indented, listedText, titled, titleOf } from '../rows.ts';
+import { detailLines, indented, titled, titleOf } from '../rows.ts';
 import { buildLines, unprovenLines } from '../unproven.ts';
 import type { LeftOut } from '../slot-looks.ts';
 import type { LookedSlot } from '../upgrade-types.ts';
@@ -37,14 +37,12 @@ const handleText = ({ handle }: OutfitItem): string => {
   return handle.ok ? `handle ${handle.value}` : `no handle, ${handle.error}`;
 };
 
-const itemLine = (item: OutfitItem, { nowMs }: TextParts): string => {
-  const { slot, listing, worn, look } = item;
+const itemLine = (item: OutfitItem): string => {
+  const { slot, listing, worn } = item;
   return `- ${[
     `${slot}: ${titleOf(item)}`,
     `asks ${askedText(listing.price)}`,
-    listedText(listing.listedAt, nowMs),
     handleText(item),
-    `from ${lookText(look)}`,
     worn === null ? 'the slot is empty now' : `in place of ${itemTitle(worn)}`,
   ].join('; ')}`;
 };
@@ -67,15 +65,20 @@ const measuredText = (row: MeasuredRow, name: string): string =>
     ...{ row: { ...row, name }, part: 'clean', figure: row.score, rank: null, equal: false },
   }).slice(2);
 
-const setLines = (set: OutfitSet, nth: number, parts: TextParts): readonly string[] => {
+/** How many of the losses and of the gains are printed: of the best set, and of another one. */
+const SHOWN = { best: 6, cheaper: 3, other: 3 } as const satisfies Readonly<
+  Record<OutfitSet['role'], number>
+>;
+
+const setLines = (set: OutfitSet, nth: number): readonly string[] => {
   const { items, price, row, role, dressed } = set;
   const name = `Set ${String(nth)}, ${ROLES[role]}, ${countText(items.length, 'item')} for ${divineText(price)} in all`;
   return [
     '',
     indented([
       measuredText(row, name),
-      ...items.map((item) => itemLine(item, parts)),
-      ...detailLines(row),
+      ...items.map(itemLine),
+      ...detailLines(row, { most: SHOWN[role] }),
       ...dressedLines(dressed),
     ]),
   ];
@@ -233,10 +236,11 @@ export const outfitRows = (answer: Outfit, parts: TextParts, stands: string): re
     firstLine(answer),
     ...(found.done ? [] : [stands]),
     ...cutShort(answer),
-    ...sets.flatMap((set, i) => setLines(set, i + 1, parts)),
+    ...sets.slice(0, 1).flatMap((set) => setLines(set, 1)),
+    ...orderLines(answer),
+    ...sets.slice(1).flatMap((set, i) => setLines(set, i + 2)),
     ...brokenLines(answer),
     ...cheaperLines(answer),
-    ...orderLines(answer),
     ...titled('What the sets stand on', [
       heldLine(answer),
       countsLine(answer),

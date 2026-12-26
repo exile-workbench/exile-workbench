@@ -115,6 +115,8 @@ describe('outfit', () => {
       /^The best set measured for at most 3 divine: 3 items for 2\.9 divine, \+98%/u,
     );
     expect(text).toContain('a better set is possible');
+    // An answer over its size loses its end, so the order stands before the other sets.
+    expect(text.indexOf('The order to buy set 1 in')).toBeLessThan(text.indexOf('Set 2, '));
     expect(text).toMatch(/Spent on the trade site: \d+ searches/u);
   });
 
