@@ -9,6 +9,7 @@ import { fewOf } from './candidates.ts';
 import { chosenSets } from './choose.ts';
 import { setRules, squireHolds, type SetRules } from './rules.ts';
 import { isWithin, priceOf, setKey, type ItemSet, type MeasuredSet, type SetItem } from './sets.ts';
+import type { SetState, StateTold } from './states.ts';
 import type { OutfitAsk } from './types.ts';
 
 /** A listing that can stand in a set. */
@@ -23,6 +24,7 @@ type BookAsk = {
   readonly base: Measurement;
   /** The build as it is, measured the same way. */
   readonly control: MeasuredRow;
+  readonly states: readonly SetState[];
 };
 
 /** What a candidate is made of. */
@@ -33,7 +35,8 @@ const scoreOf = ({ score }: Pick<Row, 'score'>): number | null =>
 
 export class SetBook {
   readonly rules: SetRules;
-  /** The margins of the build as it is. */
+  readonly states: readonly SetState[];
+  /** The margins of the build as it is: first those of the state as given, then the guessed ones of the others. */
   readonly now: readonly number[];
   readonly #ask: BookAsk['ask'];
   /** What the build breaks already: no step of the order can answer for it. */
@@ -42,19 +45,26 @@ export class SetBook {
   readonly #singles = new Map<string, Single>();
   readonly #sets = new Map<string, MeasuredSet>();
   readonly #rows = new Map<string, MeasuredRow>();
+  /** What was measured of a set in the other states. */
+  readonly #told = new Map<string, readonly StateTold[]>();
   /** The slots in the order of the search. */
   #places: readonly string[] = [];
 
-  constructor({ ask, base, control }: BookAsk) {
+  constructor({ ask, base, control, states }: BookAsk) {
+    this.states = states;
     this.#ask = ask;
     this.rules = setRules({
       ...{ base, later: ask.later },
       hold: [...ask.hold, ...squireHolds(base)],
     });
-    this.now = this.rules.marginsOf(control);
+    this.now = this.#marginsOf(control);
     const broken = this.rules.brokenBy(control);
     this.#brokenNow = new Set(broken.map(({ what }) => what));
     this.#sets.set(setKey([]), { items: [], score: 0, margins: this.now, broken });
+  }
+
+  #marginsOf(row: Pick<Row, 'moved'>): readonly number[] {
+    return [...this.rules.marginsOf(row), ...this.states.flatMap((state) => state.marginsOf(row))];
   }
 
   /** What was measured alone since the last time: each is a set of one. */
@@ -80,7 +90,7 @@ export class SetBook {
     ) {
       return;
     }
-    const [margins, broken] = [this.rules.marginsOf(row), this.rules.brokenBy(row)];
+    const [margins, broken] = [this.#marginsOf(row), this.rules.brokenBy(row)];
     const item: SetItem = {
       ...{ id: listing.id, slot: slot.slot, divine: price.divine, score },
       effects: margins.map((margin, i) => margin - (this.now[i] ?? 0)),
@@ -139,7 +149,7 @@ export class SetBook {
 
   keep(items: ItemSet, row: Row): MeasuredSet {
     const set: MeasuredSet = {
-      ...{ items, score: scoreOf(row), margins: this.rules.marginsOf(row) },
+      ...{ items, score: scoreOf(row), margins: this.#marginsOf(row) },
       broken:
         row.reason === null
           ? this.rules.brokenBy(row)
@@ -157,8 +167,41 @@ export class SetBook {
     return broken.every(({ what }) => this.#brokenNow.has(what));
   }
 
+  /** The answered sets. With other states only those that were measured in them: one that breaks something there counts as broken. */
   chosen(): ReturnType<typeof chosenSets> {
-    return chosenSets(this.known(), this.#ask);
+    const isAnswered = ({ items }: MeasuredSet): boolean =>
+      this.states.length === 0 || this.#told.has(setKey(items));
+    return chosenSets(this.known().filter(isAnswered), this.#ask);
+  }
+
+  /** The sets that would be answered and wait for the other states. One that is likely to break something there waits until no other is left. */
+  unproven(): readonly MeasuredSet[] {
+    if (this.states.length === 0) {
+      return [];
+    }
+    const isWaiting = ({ items }: MeasuredSet): boolean => !this.#told.has(setKey(items));
+    const own = this.rules.marginsOf({ moved: [] }).length;
+    const isLikely = ({ margins }: MeasuredSet): boolean =>
+      margins.slice(own).every((margin) => margin >= -1e-9);
+    const known = this.known();
+    const likely = known.filter((set) => !isWaiting(set) || isLikely(set));
+    const finalists = chosenSets(likely, this.#ask);
+    const from = finalists.length === 0 ? chosenSets(known, this.#ask) : finalists;
+    return from.map(({ set }) => set).filter(isWaiting);
+  }
+
+  /** What a set has in the other states. What it breaks there it breaks for the answer too. */
+  tell(set: MeasuredSet, told: readonly StateTold[]): void {
+    const key = setKey(set.items);
+    this.#told.set(key, told);
+    const broken = told.flatMap(({ name, broken: there }) =>
+      there.map(({ what, text }) => ({ what: `${what} in ${name}`, text: `${text} with ${name}` })),
+    );
+    this.#sets.set(key, { ...set, broken: [...set.broken, ...broken] });
+  }
+
+  toldOf({ items }: MeasuredSet): readonly StateTold[] {
+    return this.#told.get(setKey(items)) ?? [];
   }
 
   /** The best by the score alone, for an answer with no set. */

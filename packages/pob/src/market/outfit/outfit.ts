@@ -14,6 +14,7 @@ import { createSetMarket, type SetMarket } from './find.ts';
 import { orderOf, type BuyOrder } from './order.ts';
 import { holdsRefusal, placesOf, slotsOf } from './places.ts';
 import { squireHolds } from './rules.ts';
+import { BANNER, SetState, stateRefusal } from './states.ts';
 import { searchSets } from './search.ts';
 import {
   priceOf,
@@ -28,10 +29,19 @@ import type { Dressed, Outfit, OutfitAsk, OutfitItem, OutfitRun, OutfitSet } fro
 /** Six batches of the search: a state takes about half a second of an engine. */
 const MOST_SETS = 144;
 const MOST_ORDER_SETS = 60;
+/** Of the finalists in the other states, each state counted. */
+const MOST_IN_STATES = 48;
 /** What the looks of a slot are judged by. */
 const LOOK_TOP = 10;
 
 type State = { readonly ended: string | null; readonly done: boolean };
+
+type SearchParts = {
+  readonly opened: Opened;
+  readonly ask: OutfitAsk;
+  readonly tell: OutfitRun['report'];
+  readonly states: readonly SetState[];
+};
 
 class OutfitSearch {
   readonly #opened: Opened;
@@ -46,14 +56,17 @@ class OutfitSearch {
   #tried: readonly ItemSet[] = [];
   #order: BuyOrder | null = null;
   #setsMeasured = 0;
+  #inStates = { measured: 0, isCut: false };
   #stopped: string | null = null;
 
-  constructor(opened: Opened, ask: OutfitAsk, run: OutfitRun) {
+  constructor({ opened, ask, tell, states }: SearchParts) {
     this.#opened = opened;
     this.#ask = ask;
-    this.#tell = run.report;
+    this.#tell = tell;
     this.#startedMs = opened.parts.clock.monoMs();
-    this.#book = new SetBook({ ask, base: opened.head.base, control: opened.head.control });
+    this.#book = new SetBook({
+      ...{ ask, base: opened.head.base, control: opened.head.control, states },
+    });
   }
 
   async run(): Promise<Result<Outfit, Refusal>> {
@@ -95,6 +108,7 @@ class OutfitSearch {
       ...{ slots: this.#tried, margins: book.now, budget: this.#ask.budget },
       ...{ known: book.known(), measure: this.#measure, limit: MOST_SETS },
     });
+    await this.#proveInStates();
     const [best] = book.chosen();
     if (best !== undefined && best.set.items.length > 1) {
       run.step('measuring the order to buy the best set in');
@@ -104,6 +118,48 @@ class OutfitSearch {
       });
     }
     await this.#dress();
+  }
+
+  /** The sets that would be answered, in every other state, until all that are left hold there. */
+  async #proveInStates(): Promise<void> {
+    const book = this.#book;
+    const { states } = book;
+    for (;;) {
+      const waiting = book.unproven();
+      if (waiting.length === 0) {
+        return;
+      }
+      this.#opened.run.step('measuring the best sets in the other states');
+      const room = Math.floor((MOST_IN_STATES - this.#inStates.measured) / states.length);
+      const sets = waiting.slice(0, room);
+      const rows = await this.#rowsOf(
+        sets.flatMap(({ items }) => {
+          const set = book.changedBy(items);
+          return states.map(({ asked: { changes } }) => ({
+            ...{ ...set, changes: [...changes, ...set.changes] },
+          }));
+        }),
+      );
+      for (const [i, set] of sets.entries()) {
+        const own = rows.slice(i * states.length, (i + 1) * states.length);
+        if (own.length === states.length && own.every(({ status }) => status !== 'not-measured')) {
+          book.tell(
+            set,
+            states.flatMap((state, at) => (own[at] === undefined ? [] : [state.told(own[at])])),
+          );
+        }
+      }
+      const told = sets.filter((set) => book.toldOf(set).length > 0).length;
+      this.#inStates = {
+        measured: this.#inStates.measured + told * states.length,
+        isCut: told < sets.length || room === 0,
+      };
+      this.#opened.run.signal.throwIfAborted();
+      if (this.#inStates.isCut) {
+        return;
+      }
+      this.#tell(this.#answer({ ended: null, done: false }));
+    }
   }
 
   #outcomes(ended: string | null): readonly SlotOutcome[] {
@@ -200,7 +256,12 @@ class OutfitSearch {
       sets: chosen.map(({ role, set }): OutfitSet => ({
         ...{ role, ...this.#told(set) },
         dressed: this.#dressed.get(setKey(set.items)) ?? null,
+        states: book.toldOf(set),
       })),
+      inStates: { ...this.#inStates, names: this.#ask.alsoIn.map(({ name }) => name) },
+      countsBanner:
+        this.#ask.alsoIn.length === 0 &&
+        this.#opened.head.base.facts.config.input.get(BANNER) === true,
       broken: chosen.length > 0 ? null : this.#bestBroken(),
       order: this.#orderTold(),
     };
@@ -241,6 +302,32 @@ class OutfitSearch {
   }
 }
 
+/** The build in each of the asked states, or why one of them has no numbers. */
+const statesOf = async (
+  { parts, run, head: { base } }: Opened,
+  { build, alsoIn, hold, later }: OutfitAsk,
+): Promise<Result<readonly SetState[], Refusal>> => {
+  if (alsoIn.length === 0) {
+    return { ok: true, value: [] };
+  }
+  run.step('measuring the build in the other states');
+  const candidates = alsoIn.map(({ name, changes }) => ({ name, changes, marks: [] }));
+  const measured = await parts.measure({ build, candidates, signal: run.signal });
+  if (!measured.ok) {
+    return measured;
+  }
+  run.signal.throwIfAborted();
+  const states: SetState[] = [];
+  for (const [i, state] of alsoIn.entries()) {
+    const row = measured.value.rows[i];
+    if (row === undefined || row.reason !== null) {
+      return { ok: false, error: stateRefusal(state.name, row ?? { reason: null }) };
+    }
+    states.push(new SetState({ state, row, base, hold, later }));
+  }
+  return { ok: true, value: states };
+};
+
 /** Rejects with the signal's reason only while the build itself is read. */
 export const createOutfit =
   (parts: UpgradeParts) =>
@@ -259,7 +346,13 @@ export const createOutfit =
       return opened;
     }
     const refusal = holdsRefusal(ask.hold, opened.value.head.base);
-    return refusal === null
-      ? new OutfitSearch(opened.value, ask, run).run()
-      : { ok: false, error: refusal };
+    if (refusal !== null) {
+      return { ok: false, error: refusal };
+    }
+    const states = await statesOf(opened.value, ask);
+    return states.ok
+      ? new OutfitSearch({
+          ...{ opened: opened.value, ask, tell: run.report, states: states.value },
+        }).run()
+      : states;
   };

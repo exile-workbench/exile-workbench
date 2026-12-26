@@ -7,6 +7,7 @@ import type { LookListing } from '../slot-looks.ts';
 import type { UpgradeBuild, UpgradeRun, Upgrades } from '../upgrade-types.ts';
 import type { ChosenSet } from './choose.ts';
 import type { Hold } from './rules.ts';
+import type { AskedState, StateTold } from './states.ts';
 
 export type OutfitAsk = {
   readonly build: UpgradeBuild;
@@ -17,6 +18,8 @@ export type OutfitAsk = {
   readonly slots: readonly string[] | null;
   readonly hold: readonly Hold[];
   readonly later: boolean;
+  /** Other states of the build that every answered set has to hold in too. */
+  readonly alsoIn: readonly AskedState[];
   /** How many sets are answered. */
   readonly top: number;
 };
@@ -45,6 +48,8 @@ export type OutfitSet = Pick<ChosenSet, 'role'> & {
   readonly row: MeasuredRow;
   /** Null when no worn item has a rune or an anoint, or it was not reached. */
   readonly dressed: Dressed | null;
+  /** What it has in each other state. */
+  readonly states: readonly StateTold[];
 };
 
 export type OutfitStep = {
@@ -88,6 +93,14 @@ export type Outfit = {
   readonly missed: readonly Missed[];
   /** How many sets of several items were measured, those of the order among them. */
   readonly setsMeasured: number;
+  /** How often a set was measured in another state, and whether that ended before every finalist was. */
+  readonly inStates: {
+    readonly names: readonly string[];
+    readonly measured: number;
+    readonly isCut: boolean;
+  };
+  /** The build counts a planted banner, and no other state was asked for. */
+  readonly countsBanner: boolean;
   /** The best first. */
   readonly sets: readonly OutfitSet[];
   /** Without any set: the best one by the score that breaks something. Null when there is a set, or no such one. */

@@ -1,13 +1,18 @@
 // The command `outfit`: the best set of found items for one budget, every set measured whole, and the order to buy it in. The work is a held run: the bank and the engines take minutes.
-import { DivineSchema } from '@exile-workbench/contracts';
+import { DivineSchema, type Result } from '@exile-workbench/contracts';
 import { z } from 'zod';
+import type { Refusal } from '../answers/answer.ts';
 import type { PobBuild } from '../builds/build.ts';
 import { createOutfit } from '../market/outfit/outfit.ts';
 import { outfitData, outfitRows } from '../market/outfit/text.ts';
 import type { Outfit, OutfitAsk } from '../market/outfit/types.ts';
+import { ConfigChangesSchema, type AskedChange } from '../changes/change.ts';
+import type { AskedState } from '../market/outfit/states.ts';
 import { BySchema } from '../measure/score.ts';
+import { refusalOf, resolveCandidates } from './candidates.ts';
+import { candidateName } from './change-words.ts';
 import { buildIdArgument, command, type Call, type Command } from './command.ts';
-import { heldBuild } from './held-build.ts';
+import { heldBuild, readNow } from './held-build.ts';
 import { answerOfRun, waitArgument, type RunText } from './held-run.ts';
 import { marketRunText, searchedFor } from './market-answer.ts';
 import { MARKET_LIMIT } from './market-run.ts';
@@ -16,8 +21,9 @@ const TOP = 3;
 const MAX_TOP = 5;
 const MAX_SLOTS = 30;
 const MAX_HOLDS = 20;
+const MAX_STATES = 4;
 
-type Asked = OutfitAsk & { readonly build: PobBuild };
+type Asked = Omit<OutfitAsk, 'alsoIn'> & { readonly build: PobBuild };
 
 /** A run of `outfit` at any moment of it. */
 export const outfitRunText = (call: Pick<Call, 'market' | 'clock'>): RunText =>
@@ -25,6 +31,37 @@ export const outfitRunText = (call: Pick<Call, 'market' | 'clock'>): RunText =>
     ...{ rows: outfitRows, data: outfitData },
     more: 'ask again with a smaller `top`, or for fewer slots',
   });
+
+/** The asked states as the engine takes them. One it cannot take refuses the call: no set would be proven in it. */
+const statesIn = async (
+  build: PobBuild,
+  asked: readonly (readonly AskedChange[])[],
+  call: Call,
+): Promise<Result<readonly AskedState[], Refusal>> => {
+  if (asked.length === 0) {
+    return { ok: true, value: [] };
+  }
+  const read = await readNow(build, call);
+  if (!read.ok) {
+    return read;
+  }
+  const named = asked.map((changes) => ({
+    name: candidateName({ changes }, read.value.measured.facts),
+    changes,
+  }));
+  const candidates = await resolveCandidates(read.value, named, call);
+  if (!candidates.ok) {
+    return candidates;
+  }
+  const states: AskedState[] = [];
+  for (const candidate of candidates.value) {
+    if ('refused' in candidate) {
+      return { ok: false, error: refusalOf(candidate.refused) };
+    }
+    states.push(candidate);
+  }
+  return { ok: true, value: states };
+};
 
 export const outfitCommand: Command = command({
   name: 'outfit',
@@ -67,11 +104,20 @@ export const outfitCommand: Command = command({
       .literal(true)
       .optional()
       .describe('true = items that cannot be worn yet are let into a set too'),
+    also_in: z
+      .array(ConfigChangesSchema)
+      .min(1)
+      .max(MAX_STATES)
+      .optional()
+      .describe(
+        'Other states of the build that every answered set has to hold in too, each a list of the config changes `change` takes, for example [[{"kind":"config","option":"bannerPlanted","value":false}]] for a banner that is not always up. The score stays that of the build as given',
+      ),
     top: z.int().min(1).max(MAX_TOP).default(TOP).describe('How many sets the answer shows'),
     wait_s: waitArgument(),
   }),
   run: async (args, call) => {
     const { build_id: id, budget, slots, by, hold = [], later, top, wait_s: waitS } = args;
+    const { also_in: states = [] } = args;
     const build = await heldBuild(id, call);
     if (!build.ok) {
       return build;
@@ -84,18 +130,25 @@ export const outfitCommand: Command = command({
     return answerOfRun(
       {
         ...{ command: 'outfit', args, limit: MARKET_LIMIT },
-        work: async (context) =>
-          searchedFor<Outfit>(
+        work: async (context) => {
+          const own = { ...call, signal: context.signal, runId: context.runId };
+          return searchedFor<Outfit>(
             {
               build: ask.build,
-              search: async (parts, run) => createOutfit(parts)(ask, run),
+              search: async (parts, run) => {
+                const alsoIn = await statesIn(ask.build, states, own);
+                return alsoIn.ok
+                  ? createOutfit(parts)({ ...ask, alsoIn: alsoIn.value }, run)
+                  : alsoIn;
+              },
               foundIn: ({ found }) => found,
               // A set holds every output that moved: the head has what is answered, the run the names.
               keptOf: ({ name }) => ({ name }),
             },
-            { ...call, signal: context.signal, runId: context.runId },
+            own,
             context,
-          ),
+          );
+        },
       },
       {
         ...{ waitS, rows: top, text: outfitRunText(call) },

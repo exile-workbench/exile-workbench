@@ -40,13 +40,16 @@ const siteOf =
     return madeSearch({ game: 'poe2', queryId, total: listings.length, listings });
   };
 
-/** Gains multiply, life adds up. */
+/** Gains multiply, life adds up. `down` = the life that goes in another state of the config. */
 const worthIn =
-  (shop: Shop) =>
+  (shop: Shop, down: (ids: string) => number) =>
   (text: string): Worth => {
     const all = new Map(Object.values(shop).flatMap((items) => Object.entries(items)));
     const made = text.split(' & ').flatMap((id) => all.get(id) ?? []);
-    const life = made.reduce((sum, { life: own = 0 }) => sum + own, 0);
+    const life = made.reduce(
+      (sum, { life: own = 0 }) => sum + own,
+      text.startsWith('config') ? down(text) : 0,
+    );
     const moved = { name: 'Life', from: valueOf(LIFE), to: valueOf(LIFE + life) };
     return {
       gain: made.reduce((product, { gain }) => product * (1 + gain), 1) - 1,
@@ -58,20 +61,39 @@ type Asked = {
   readonly shop?: Shop;
   readonly items?: readonly EquippedItem[];
   readonly ask?: Partial<OutfitAsk>;
+  readonly down?: (ids: string) => number;
+  /** The build counts a planted banner. */
+  readonly banner?: true;
   readonly before?: (world: UpgradeWorld) => void;
   /** Told with every report. */
   readonly onReport?: (soFar: Outfit, world: UpgradeWorld) => void;
 };
 
-const outfit = async ({ shop = SHOP, items, ask = {}, before, onReport }: Asked = {}) => {
+/** The same parts for a build whose config has the banner planted. */
+const withBanner = (parts: UpgradeWorld['parts']): UpgradeWorld['parts'] => ({
+  ...parts,
+  measure: async (ask) => {
+    const done = await parts.measure(ask);
+    if (!done.ok) {
+      return done;
+    }
+    const { facts } = done.value.base;
+    const input = new Map([...facts.config.input, ['bannerPlanted', true] as const]);
+    const base = { ...done.value.base, facts: { ...facts, config: { ...facts.config, input } } };
+    return { ok: true, value: { ...done.value, base } };
+  },
+});
+
+const outfit = async (asked: Asked = {}) => {
+  const { shop = SHOP, items, ask = {}, before, onReport, down = () => 0, banner } = asked;
   const slots = ['Gloves', 'Boots', 'Belt'];
-  const world = upgradeWorld(items ?? slots.map((slot) => worn(slot)), worthIn(shop));
+  const world = upgradeWorld(items ?? slots.map((slot) => worn(slot)), worthIn(shop, down));
   world.market.search.standing(siteOf(shop));
   before?.(world);
-  const answer = await createOutfit(world.parts)(
+  const answer = await createOutfit(banner === true ? withBanner(world.parts) : world.parts)(
     {
       ...{ build: world.ask.build, budget: DivineSchema.parse(3), slots },
-      ...{ hold: [], later: false, top: 3, ...ask },
+      ...{ hold: [], alsoIn: [], later: false, top: 3, ...ask },
     },
     {
       ...{ signal: world.run.signal, step: world.upgradeRun.step, wait: () => undefined },
@@ -128,6 +150,39 @@ describe('outfit', () => {
     const steps = value.order?.steps.map(({ items }) => items.map(({ listing }) => listing.id));
     expect(steps).toEqual([['lively'], ['strong']]);
     expect(textOf(value)).toContain(`Life at least ${LIFE.toLocaleString('en-US')}`);
+  });
+
+  it('answers only sets that hold in the other state too, measured there, and says what they have', async () => {
+    // The boots give back what the gloves take. With the option off the build has 150 life less, and the strong gloves cost another 100 there that no guess knows of.
+    const gloves = { ...SHOP['armour.gloves'], strong: { divine: 1.5, gain: 0.5 } };
+    const down = { kind: 'config', option: 'bannerPlanted', value: false } as const;
+    const { answer, world } = await outfit({
+      ask: {
+        hold: [{ stat: 'Life', least: LIFE - 100 }],
+        alsoIn: [{ name: 'bannerPlanted = false', changes: [down] }],
+      },
+      shop: { ...SHOP, 'armour.gloves': gloves },
+      down: (ids) => (ids.includes('strong') ? -250 : -150),
+    });
+    const value = valueIn(answer);
+
+    expect(idsIn(value)[0]).toBe('best: strong, lively, fine');
+    expect(world.engine.asked()).toEqual(
+      expect.arrayContaining(['config & strong & quick & fine', 'config & strong & lively & fine']),
+    );
+    expect(value.sets.map(({ states }) => states.map(({ broken }) => broken))).toEqual(
+      value.sets.map(() => [[]]),
+    );
+    const life = (LIFE - 150).toLocaleString('en-US');
+    expect(textOf(value)).toContain(`Life ${life} (${life} without the set)`);
+    expect(textOf(value)).toContain('- bannerPlanted = false: Fire resistance ');
+  });
+
+  it('names the option when the build counts a planted banner and no other state was asked for', async () => {
+    const counted = valueIn((await outfit({ banner: true })).answer);
+    expect(textOf(counted)).toContain('This build counts a planted banner (bannerPlanted)');
+    expect(textOf(counted)).toContain('"option":"bannerPlanted","value":false');
+    expect(textOf(valueIn((await outfit()).answer))).not.toContain('planted banner');
   });
 
   it('puts one listing into one of the two rings', async () => {

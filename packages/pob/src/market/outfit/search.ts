@@ -232,11 +232,15 @@ class SetSearch {
     });
   }
 
-  /** The best measured set that breaks nothing, within a price. */
+  /** The best measured set that breaks nothing, within a price. One that is likely to break something in another state stands behind. */
   #bestWithin(price: number): readonly Parent[] {
     return [...this.#parents.values()]
       .filter(({ isOk, divine }) => isOk && isWithin(divine, price))
-      .toSorted((a, b) => (a.score === b.score ? a.divine - b.divine : b.score - a.score));
+      .map((parent) => ({ parent, value: this.#valueOf(parent) }))
+      .toSorted((a, b) =>
+        a.value === b.value ? a.parent.divine - b.parent.divine : b.value - a.value,
+      )
+      .map(({ parent }) => parent);
   }
 
   /** The two budgets that are searched: the whole one, and that of a clearly cheaper set. */
@@ -247,7 +251,10 @@ class SetSearch {
   }
 
   #reached(): readonly number[] {
-    return this.#levels().map((price) => this.#bestWithin(price)[0]?.score ?? -Infinity);
+    return this.#levels().map((price) => {
+      const [best] = this.#bestWithin(price);
+      return best === undefined ? -Infinity : this.#valueOf(best);
+    });
   }
 
   #children(): readonly Child[] {

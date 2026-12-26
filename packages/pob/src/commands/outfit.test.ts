@@ -17,6 +17,23 @@ describe('outfit', () => {
     expect(text).toContain('What these numbers stand on:');
   });
 
+  it('measures a set in the other states that are asked for, and refuses one that cannot be made', async () => {
+    const t = marketCommands();
+    const id = await t.load();
+    const text = async (option: string) =>
+      t.text('outfit', {
+        ...{ build_id: id, ...ARGS },
+        also_in: [[{ kind: 'config', option, value: true }]],
+      });
+
+    expect(await text('conditionEnemyShocked')).toContain(
+      'Every set answered was measured in these states too: conditionEnemyShocked = true',
+    );
+    const searches = t.market.market.calls().search;
+    expect(await text('conditionEnemyShoked')).toMatch(/^[a-z-]+: .*conditionEnemyShoked/u);
+    expect(t.market.market.calls().search).toBe(searches);
+  });
+
   it('answers what is ready past its wait, and `run` the rest', async () => {
     const t = marketCommands();
     const held = t.market.market.search.hold();

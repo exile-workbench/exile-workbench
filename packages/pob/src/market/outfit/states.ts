@@ -1,0 +1,108 @@
+// The build in another state, for example with its banner down: what a set may not take away there. A set is measured in it, and until then its margins there are guessed for the search.
+import type { Refusal } from '../../answers/answer.ts';
+import { numberOf, valueOf } from '../../answers/value.ts';
+import type { Change, Measurement, Outputs } from '../../engine/protocol.ts';
+import type { MeasuredRow, Row } from '../../measure/row.ts';
+import { outputsAfter } from '../plan/slot-plan.ts';
+import { setRules, squireHolds, type Hold, type SetRules } from './rules.ts';
+import type { Broken } from './sets.ts';
+
+/** PoB's config option of both games (`vendor/pob2/src/Modules/ConfigOptions.lua:203`). */
+export const BANNER = 'bannerPlanted';
+
+/** A state as it is asked for: its name in words and the changes that make it. */
+export type AskedState = { readonly name: string; readonly changes: readonly Change[] };
+
+/** What a set has in a state, beside the build now in the same state. */
+export type StateTold = {
+  readonly name: string;
+  readonly figures: readonly {
+    readonly what: string;
+    readonly now: number | null;
+    readonly after: number | null;
+  }[];
+  readonly broken: readonly Broken[];
+};
+
+type StateAsk = {
+  readonly state: AskedState;
+  /** The build with the changes of the state alone. */
+  readonly row: MeasuredRow;
+  readonly base: Measurement;
+  readonly hold: readonly Hold[];
+  readonly later: boolean;
+};
+
+const RESISTANCES = ['Fire', 'Cold', 'Lightning', 'Chaos'] as const;
+
+/** A floor the build does not reach in the state now is the number it has there. */
+const reachedNow = (hold: readonly Hold[], outputs: Outputs): readonly Hold[] =>
+  hold.map(({ stat, least }) => ({
+    stat,
+    least: Math.min(least, numberOf(outputs, stat) ?? least),
+  }));
+
+/** Every output of `after` told against `from`. */
+const movedBetween = (from: Outputs, after: Outputs): MeasuredRow['moved'] =>
+  [...new Set([...from.keys(), ...after.keys()])]
+    .filter((name) => !Object.is(from.get(name), after.get(name)))
+    .map((name) => ({ name, from: valueOf(from.get(name)), to: valueOf(after.get(name)) }));
+
+export class SetState {
+  readonly asked: AskedState;
+  readonly #base: Measurement;
+  /** The build in the state. */
+  readonly #now: Outputs;
+  readonly #rules: SetRules;
+  /** What the state itself breaks: no set can answer for it. */
+  readonly #brokenNow: ReadonlySet<string>;
+  readonly #figures: readonly string[];
+
+  constructor({ state, row, base, hold, later }: StateAsk) {
+    this.asked = state;
+    this.#base = base;
+    this.#now = outputsAfter(base, row);
+    const there: Measurement = { outputs: this.#now, facts: base.facts };
+    const held = [...reachedNow(hold, this.#now), ...squireHolds(there)];
+    this.#rules = setRules({ base: there, hold: held, later });
+    this.#brokenNow = new Set(this.#rules.brokenBy({ ...row, moved: [] }).map(({ what }) => what));
+    this.#figures = [
+      ...new Set([...RESISTANCES.map((type) => `${type}Resist`), ...held.map(({ stat }) => stat)]),
+    ];
+  }
+
+  /** A guess: the state takes from a set what it takes from the build now. */
+  marginsOf(row: Pick<Row, 'moved'>): readonly number[] {
+    const [given, set] = [this.#base.outputs, outputsAfter(this.#base, row)];
+    const guessed = new Map(this.#now);
+    for (const [name, value] of set) {
+      const [now, before] = [numberOf(this.#now, name), numberOf(given, name)];
+      if (typeof value === 'number' && now !== null && before !== null) {
+        guessed.set(name, now + value - before);
+      }
+    }
+    return this.#rules.marginsOf({ moved: movedBetween(this.#now, guessed) });
+  }
+
+  /** `row` = the set and the changes of the state together, told against the build as it is given. */
+  told(row: Row): StateTold {
+    const { name } = this.asked;
+    if (row.reason !== null) {
+      return { name, figures: [], broken: [{ what: 'refused', text: row.reason.message }] };
+    }
+    const after = outputsAfter(this.#base, row);
+    const there = { ...row, moved: movedBetween(this.#now, after) };
+    return {
+      name,
+      figures: this.#figures.map((what) => ({
+        ...{ what, now: numberOf(this.#now, what), after: numberOf(after, what) },
+      })),
+      broken: this.#rules.brokenBy(there).filter(({ what }) => !this.#brokenNow.has(what)),
+    };
+  }
+}
+
+export const stateRefusal = (name: string, { reason }: Pick<Row, 'reason'>): Refusal => ({
+  code: 'bad-arguments',
+  message: `The state "${name}" of \`also_in\` was not measured, so nothing was searched: ${reason?.message ?? 'no row came back'}`,
+});
