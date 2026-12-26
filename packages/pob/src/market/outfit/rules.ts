@@ -3,7 +3,7 @@ import { numberOf, numberText } from '../../answers/value.ts';
 import { HIS_OUTPUT } from '../../answers/squire.ts';
 import { isChaosInoculated } from '../../compare/breaks.ts';
 import type { Measurement, Outputs } from '../../engine/protocol.ts';
-import type { Loss, Row } from '../../measure/row.ts';
+import type { Loss, MeasuredRow, Row } from '../../measure/row.ts';
 import { outputsAfter } from '../plan/slot-plan.ts';
 import type { Broken } from './sets.ts';
 
@@ -63,11 +63,44 @@ export const squireHolds = ({ outputs }: Measurement): readonly Hold[] =>
     .filter((stat) => (numberOf(outputs, stat) ?? 0) >= HIS_CAP)
     .map((stat) => ({ stat, least: HIS_CAP }));
 
+/** Of a figure of the default score: less than this share of it is a loss, more is rounding. */
+export const KEPT_SHARE = 0.99;
+
+const POOLS = ['TotalEHP', `${HIS_OUTPUT}TotalEHP`] as const;
+
+/**
+ * The figures the default score adds up and both hit pools, held at what the build has now: which pool the score counts goes by the
+ * slots, and a set for one of the two can still cost the other. A floor of the caller stands in place of the one for its stat.
+ */
+export const scoreFloors = (
+  { columns }: Pick<MeasuredRow, 'columns'>,
+  { outputs, hold }: { readonly outputs: Outputs; readonly hold: readonly Hold[] },
+): readonly Hold[] => {
+  const counted = columns.filter(({ weight }) => weight > 0).map(({ stat }) => stat);
+  return [...new Set([...counted, ...POOLS])].flatMap((stat) => {
+    const now = numberOf(outputs, stat) ?? 0;
+    return now > 0 && !hold.some((each) => each.stat === stat)
+      ? [{ stat, least: KEPT_SHARE * now }]
+      : [];
+  });
+};
+
+const SPEED = 'EffectiveMovementSpeedMod';
+
+/** The movement speed, which no score counts: a slower character is no gain. */
+export const speedFloor = (outputs: Outputs, hold: readonly Hold[]): readonly Hold[] => {
+  const least = numberOf(outputs, SPEED);
+  return least === null || hold.some(({ stat }) => stat === SPEED) ? [] : [{ stat: SPEED, least }];
+};
+
 const lessBy = (outputs: Outputs, name: string, need: string): number =>
   (numberOf(outputs, name) ?? 0) - (numberOf(outputs, need) ?? 0);
 
-const holdMargin = ({ stat, least }: Hold, outputs: Outputs): number =>
-  (numberOf(outputs, stat) ?? -Infinity) - least;
+const holdMargin = ({ stat, least }: Hold, outputs: Outputs): number => {
+  const is = numberOf(outputs, stat) ?? -Infinity;
+  // An endless one that stayed so: Infinity less Infinity is no number.
+  return is === least ? 0 : is - least;
+};
 
 const marginsIn = (
   now: Outputs,
@@ -105,7 +138,7 @@ const marginsIn = (
 
 /** What a broken thing is known by: what it costs or asks for now is another number in every set. */
 const keyOf = (what: string): string =>
-  what.replaceAll(/\b(?<asks>which costs|which asks for) [\d.,]*\d/gu, '$<asks>');
+  what.replaceAll(/, which (?:costs|asks for) [\d.,]*\d/gu, '');
 
 /** A row calls any fall of a resistance under its cap broken: here only one that is at its cap now is held, by its own rule. */
 const lossesHeld = (
@@ -119,7 +152,7 @@ const lossesHeld = (
   return [
     ...held.map(({ what }) => ({ what: keyOf(what), text: what })),
     ...(wearable?.ok === false && !isTold && !later
-      ? [{ what: 'requirement', text: 'an item of it cannot be worn now' }]
+      ? [{ what: 'an item cannot be worn', text: 'an item of it cannot be worn now' }]
       : []),
   ];
 };
@@ -152,12 +185,17 @@ export const setRules = ({ base, hold, later }: RulesAsk): SetRules => {
         ...capped
           .filter((type) => isLost(type, outputs))
           .map((type) => ({
-            what: `${type} resistance`,
+            what: `${type} resistance under its cap`,
             text: `${type} resistance ${numberText(missing(outputs, type))}% under its cap`,
           })),
         ...hold
-          .filter((each) => holdMargin(each, outputs) < -NOISE * Math.abs(each.least))
-          .map((each) => ({ what: `hold ${each.stat}`, text: holdText(each, outputs) })),
+          .filter(
+            (each) => holdMargin(each, outputs) < -NOISE * Math.min(ENDLESS, Math.abs(each.least)),
+          )
+          .map((each) => ({
+            what: `${each.stat} under ${numberText(each.least)}`,
+            text: holdText(each, outputs),
+          })),
       ];
     },
   };

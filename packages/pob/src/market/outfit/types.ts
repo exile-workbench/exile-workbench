@@ -7,7 +7,7 @@ import type { LookListing } from '../slot-looks.ts';
 import type { UpgradeBuild, UpgradeRun, Upgrades } from '../upgrade-types.ts';
 import type { ChosenSet } from './choose.ts';
 import type { Hold } from './rules.ts';
-import type { AskedState, StateTold } from './states.ts';
+import type { AskedState, LowerFloor, StateTold } from './states.ts';
 
 export type OutfitAsk = {
   readonly build: UpgradeBuild;
@@ -18,8 +18,8 @@ export type OutfitAsk = {
   readonly slots: readonly string[] | null;
   readonly hold: readonly Hold[];
   readonly later: boolean;
-  /** Other states of the build that every answered set has to hold in too. */
-  readonly alsoIn: readonly AskedState[];
+  /** Other states of the build that every answered set has to hold in too. Null = the one with its banner down, where it counts one. */
+  readonly alsoIn: readonly AskedState[] | null;
   /** How many sets are answered. */
   readonly top: number;
 };
@@ -80,9 +80,24 @@ export type Missed = {
   readonly why: string;
 };
 
+/** What stood against sets in the other states. */
+export type RefusedThere = {
+  /** How many sets have numbers there, or broke something in one of the states. */
+  readonly measured: number;
+  /** Those that broke something, with the most frequent reason. */
+  readonly broken: {
+    readonly sets: number;
+    readonly most: { readonly state: string; readonly what: string; readonly sets: number };
+  } | null;
+  /** Those with no numbers there, and why the first one. */
+  readonly blind: { readonly sets: number; readonly state: string; readonly why: string } | null;
+};
+
 export type Outfit = {
   readonly budget: Divine;
   readonly hold: readonly Hold[];
+  /** Without `by`: the least of each figure of the score, as the build is given. */
+  readonly floors: readonly Hold[];
   /** What cannot be worn yet was let in. */
   readonly later: boolean;
   /** The resistances that are at their cap now, so that they are held. */
@@ -101,17 +116,32 @@ export type Outfit = {
   readonly inStates: {
     readonly names: readonly string[];
     readonly measured: number;
+    /** Or one that would be answered was not measured there for another reason. */
     readonly isCut: boolean;
-    /** No set is answered yet, and one that holds as the build is given waits for the other states. */
+    /** None was measured there yet, and one that holds as the build is given waits for it. */
     readonly isWaiting: boolean;
+    /** Null = nothing stood against a set there. */
+    readonly refused: RefusedThere | null;
+    /** The floors the build itself is under in a state, so that a set is held to a lower one there. */
+    readonly floors: readonly { readonly state: string; readonly floors: readonly LowerFloor[] }[];
   };
-  /** The build counts a planted banner, and no other state was asked for. */
-  readonly countsBanner: boolean;
+  /**
+   * Of a build that counts a planted banner: whether its sets were held with it down without being asked. Null = it counts none, or
+   * the caller named other states.
+   */
+  readonly banner: 'held' | 'off' | 'failed' | null;
+  /** The movement speed of the build, where the caller gave no floor for it. */
+  readonly speed: readonly Hold[];
   /** The best first. */
   readonly sets: readonly OutfitSet[];
   /** Without any set: the best one by the score that breaks something. Null when there is a set, or no such one. */
   readonly broken:
-    (Pick<OutfitSet, 'items' | 'price' | 'row'> & { readonly why: readonly string[] }) | null;
+    | (Pick<OutfitSet, 'items' | 'price' | 'row'> & {
+        readonly why: readonly string[];
+        /** Why it has no numbers in another state. Null = it has, or was not measured there. */
+        readonly noNumbers: string | null;
+      })
+    | null;
   /** Of the best set. Null when there is none, or it was not reached. */
   readonly order: OutfitOrder | null;
   /** Why Path of Building gave no more numbers. Null when it did. */

@@ -36,17 +36,20 @@ type SearchAsk = {
   readonly known: readonly MeasuredSet[];
   /** The margins of the build as it is. */
   readonly margins: readonly number[];
+  /** The most each of the `pools` adds to the score. */
+  readonly caps: readonly number[];
   readonly budget: Divine;
   readonly measure: MeasureSets;
   /** The most sets that are measured. */
   readonly limit: number;
 };
 
-/** A choice for one slot: the worn item at 0, then the candidates. `worth` starts as the item's own score and is corrected by what is measured. */
+/** A choice for one slot: the worn item at 0, then the candidates. `worth` starts as the item's own score without its pools and is corrected by what is measured. */
 type Option = {
   readonly id: string | null;
   readonly divine: Divine;
   readonly effects: readonly number[];
+  readonly pools: readonly number[];
   worth: number;
 };
 
@@ -56,6 +59,9 @@ type Guess = {
   readonly pick: Choice;
   readonly divine: Divine;
   readonly score: number;
+  /** The score without its pools: this part adds up. */
+  readonly rest: number;
+  readonly pools: readonly number[];
   readonly margins: readonly number[];
 };
 type Parent = Guess & { readonly isOk: boolean };
@@ -83,10 +89,18 @@ class SetSearch {
 
   constructor(ask: SearchAsk) {
     this.#ask = ask;
-    const { slots, margins, known } = ask;
+    const { slots, margins, known, caps } = ask;
     this.#options = slots.map((items) => [
-      { id: null, divine: priceOf([]), effects: margins.map(() => 0), worth: 0 },
-      ...items.map(({ id, divine, effects, score }) => ({ id, divine, effects, worth: score })),
+      {
+        id: null,
+        divine: priceOf([]),
+        effects: margins.map(() => 0),
+        pools: caps.map(() => 0),
+        worth: 0,
+      },
+      ...items.map(({ id, divine, effects, pools, score }) => ({
+        ...{ id, divine, effects, pools, worth: score - this.#poolsOf(pools) },
+      })),
     ]);
     const all = slots.flat();
     this.#unit = Math.max(0.01, ...all.map(({ score }) => Math.abs(score)));
@@ -115,6 +129,11 @@ class SetSearch {
     return [...this.#measured.values()];
   }
 
+  /** What the pools add to a score, each up to its limit. */
+  #poolsOf(pools: readonly number[]): number {
+    return pools.reduce((sum, pool, i) => sum + Math.min(pool, this.#ask.caps[i] ?? Infinity), 0);
+  }
+
   #itemsOf(pick: Choice): ItemSet {
     return pick.flatMap((option, slot) => this.#ask.slots[slot]?.[option - 1] ?? []);
   }
@@ -135,6 +154,7 @@ class SetSearch {
     }
     this.#parents.set(pick.join(), {
       ...{ pick, score: set.score, margins: set.margins, isOk: set.broken.length === 0 },
+      ...{ pools: set.pools, rest: set.score - this.#poolsOf(set.pools) },
       divine: priceOf(set.items),
     });
   }
@@ -164,7 +184,8 @@ class SetSearch {
 
   /** The guess with other options in some slots, null when two slots would share a listing or the budget is passed. `budget` null = any price. */
   #moved(from: Guess, moves: readonly Move[], budget: Divine | null): Guess | null {
-    let { score } = from;
+    let { rest } = from;
+    const pools = [...from.pools];
     let sum: number = from.divine;
     const margins = [...from.margins];
     for (const { slot, to } of moves) {
@@ -176,7 +197,10 @@ class SetSearch {
         return null;
       }
       sum += now.divine - before.divine;
-      score += now.worth - before.worth;
+      rest += now.worth - before.worth;
+      for (const i of pools.keys()) {
+        pools[i] = (pools[i] ?? 0) + (now.pools[i] ?? 0) - (before.pools[i] ?? 0);
+      }
       for (const i of margins.keys()) {
         margins[i] = (margins[i] ?? 0) + (now.effects[i] ?? 0) - (before.effects[i] ?? 0);
       }
@@ -187,7 +211,8 @@ class SetSearch {
       return null;
     }
     const pick = withMoves(from.pick, moves);
-    return this.#sharesListing(pick) ? null : { pick, divine, score, margins };
+    const score = rest + this.#poolsOf(pools);
+    return this.#sharesListing(pick) ? null : { pick, divine, score, rest, pools, margins };
   }
 
   #sharesListing(pick: Choice): boolean {
@@ -197,9 +222,16 @@ class SetSearch {
 
   /** The best sets on paper for each part of the budget. */
   #starts(): readonly Guess[] {
-    const { budget, margins } = this.#ask;
+    const { budget, margins, caps } = this.#ask;
     let states: readonly Guess[] = [
-      { pick: this.#options.map(() => 0), divine: priceOf([]), score: 0, margins },
+      {
+        pick: this.#options.map(() => 0),
+        divine: priceOf([]),
+        score: 0,
+        rest: 0,
+        pools: caps.map(() => 0),
+        margins,
+      },
     ];
     for (const [slot, options] of this.#options.entries()) {
       states = this.#fewer(
@@ -331,7 +363,7 @@ class SetSearch {
       option === from[slot] ? [] : (this.#options[slot]?.[option] ?? []),
     );
     for (const option of changed.filter(({ id }) => id !== null)) {
-      option.worth += (measured.score - guess.score) / (2 * changed.length);
+      option.worth += (measured.rest - guess.rest) / (2 * changed.length);
     }
   }
 }

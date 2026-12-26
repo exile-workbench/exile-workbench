@@ -5,7 +5,14 @@ import { ordinal } from '../../builds/build-id.ts';
 import { chosenSets } from './choose.ts';
 import { searchSets } from './search.ts';
 import { priceOf, setKey, type ItemSet, type MeasuredSet } from './sets.ts';
-import { allSets, item, madeWorld, randomWorld, type MadeWorld } from './sets.testkit.ts';
+import {
+  allSets,
+  floorWorld,
+  item,
+  madeWorld,
+  randomWorld,
+  type MadeWorld,
+} from './sets.testkit.ts';
 
 const BUDGET = DivineSchema.parse(3);
 const LIMIT = 144;
@@ -15,7 +22,14 @@ const searched = async (
   { limit = LIMIT, budget = BUDGET } = {},
 ): Promise<readonly MeasuredSet[]> =>
   searchSets({
-    ...{ slots: world.slots, margins: world.margins, budget, limit, measure: world.measure },
+    ...{
+      slots: world.slots,
+      margins: world.margins,
+      caps: world.caps,
+      budget,
+      limit,
+      measure: world.measure,
+    },
     known: [[], ...world.slots.flat().map((one): ItemSet => [one])].map(world.valueOf),
   });
 
@@ -34,6 +48,22 @@ describe('the search over sets', () => {
 
       expect(bestOf(await searched(world))?.score).toBe(best);
       expect(world.asked().length).toBeLessThanOrEqual(LIMIT);
+    },
+  );
+
+  it.each(Array.from({ length: 12 }, (_, i) => i + 1))(
+    'comes to the best of 15,625 sets that keep the damage where the greatest pools cost it, world %i',
+    async (seed) => {
+      const world = floorWorld(seed);
+      const best = bestOf(allSets(world).map(world.valueOf));
+
+      const found = bestOf(await searched(world));
+
+      expect(found?.score).toBe(best?.score);
+      expect(found?.margins[0]).toBeGreaterThanOrEqual(0);
+      // It aims at sets that keep the damage: few of those it asked for do not.
+      const lost = world.asked().filter((items) => world.valueOf(items).broken.length > 0);
+      expect(lost.length).toBeLessThan(world.asked().length / 4);
     },
   );
 
@@ -114,7 +144,7 @@ describe('the search over sets', () => {
     expect(new Set(world.asked().map(setKey)).size).toBe(30);
 
     const cut = await searchSets({
-      ...{ slots: world.slots, margins: world.margins, budget: BUDGET, limit: LIMIT },
+      ...{ slots: world.slots, margins: world.margins, caps: [], budget: BUDGET, limit: LIMIT },
       known: [world.valueOf([])],
       measure: async (sets) => Promise.resolve(sets.slice(0, 2).map(world.valueOf)),
     });

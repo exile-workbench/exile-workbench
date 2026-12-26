@@ -9,6 +9,8 @@ export type SetItem = {
   readonly slot: string;
   readonly divine: Divine;
   readonly score: number;
+  /** What each figure whose gain counts only up to a limit would add to the score without the limit. */
+  readonly pools: readonly number[];
   /** What it moves of each margin (`rules.ts`), in their order. */
   readonly effects: readonly number[];
   /** It breaks something when nothing else changes. */
@@ -20,7 +22,7 @@ export type ItemSet = readonly SetItem[];
 
 /** Something a set takes away that the build has now, or a floor it does not reach. */
 export type Broken = {
-  /** The same for every set that breaks it. */
+  /** The same for every set that breaks it, in words a count of them can be told with. */
   readonly what: string;
   readonly text: string;
   /** The other state of the build it breaks in. Absent = in the build as given. */
@@ -31,6 +33,8 @@ export type MeasuredSet = {
   readonly items: ItemSet;
   /** Null = Path of Building gives it no number that can be compared, or did not take it. */
   readonly score: number | null;
+  /** As those of an item. */
+  readonly pools: readonly number[];
   readonly margins: readonly number[];
   readonly broken: readonly Broken[];
 };

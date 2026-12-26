@@ -1,10 +1,11 @@
 // The answer of `outfit` as text and as data: the best set in the first line, then the sets with their items, the order to buy in, and how it was searched. It advises no purchase.
 import type { Divine } from '@exile-workbench/contracts';
+import { HIS_OUTPUT } from '../../answers/squire.ts';
 import { numberText } from '../../answers/value.ts';
 import { listOf } from '../../commands/words.ts';
 import { itemTitle } from '../../compare/breaks.ts';
 import { changeText, rowText } from '../../measure/order.ts';
-import type { MeasuredRow } from '../../measure/row.ts';
+import type { MeasuredRow, RowNumber } from '../../measure/row.ts';
 import { lookedSlots, partsOf } from '../gains.ts';
 import {
   countText,
@@ -21,8 +22,8 @@ import type { LeftOut } from '../slot-looks.ts';
 import type { LookedSlot } from '../upgrade-types.ts';
 import { CHEAPER_PRICE, MOST_OF_GAIN } from './choose.ts';
 import { ELEMENTS, type Hold } from './rules.ts';
-import { BANNER, type StateTold } from './states.ts';
-import type { Dressed, Outfit, OutfitItem, OutfitSet, OutfitStep } from './types.ts';
+import { BANNER, type LowerFloor, type StateTold } from './states.ts';
+import type { Dressed, Outfit, OutfitItem, OutfitSet, OutfitStep, RefusedThere } from './types.ts';
 
 const ROLES = {
   best: 'the best found for the whole budget',
@@ -99,9 +100,29 @@ const figureText = ({ what, now, after }: StateTold['figures'][number]): string 
   return `${name} ${told(after)} (${told(now)} without the set)`;
 };
 
+const lowerText = ({ stat, least, asked, has }: LowerFloor): string =>
+  `${stat} at least ${numberText(least)} (asked ${numberText(asked)}, the build has ${numberText(has)})`;
+
 /** What the best set has in the other states, and the option to ask them by. */
-const stateLines = ({ sets: [best], inStates, countsBanner }: Outfit): readonly string[] => {
-  const { names, measured, isCut } = inStates;
+const BANNER_LINES = {
+  held: [
+    `This build counts a planted banner (${BANNER}), so the sets are held in the state with it down too, without being asked. States in \`also_in\` stand in its place, and an empty list switches it off`,
+  ],
+  off: [
+    `This build counts a planted banner (${BANNER}): what the banner gives is gone when it is down, and the sets were not measured without it. Without \`also_in\` they are`,
+  ],
+  failed: [
+    `This build counts a planted banner (${BANNER}): what the banner gives is gone when it is down. The build could not be measured with it down, so no set was held there`,
+  ],
+} as const satisfies Readonly<Record<NonNullable<Outfit['banner']>, readonly string[]>>;
+
+const stateLines = ({ sets: [best], inStates, banner }: Outfit): readonly string[] => {
+  const { names, measured, isCut, floors } = inStates;
+  const own = banner === null ? [] : BANNER_LINES[banner];
+  if (measured === 0) {
+    return banner === 'held' ? [] : own;
+  }
+  const which = `${names.join('; ')} (${countText(measured, 'measurement', 'measurements')})`;
   return [
     ...titled(
       'Set 1 in the other states, measured, it breaks nothing that is protected there',
@@ -109,19 +130,19 @@ const stateLines = ({ sets: [best], inStates, countsBanner }: Outfit): readonly 
         ({ name, figures }) => `- ${name}: ${figures.map(figureText).join('; ')}`,
       ),
     ),
-    ...(names.length === 0
-      ? []
-      : [
-          `Every set answered was measured in these states too: ${names.join('; ')} (${String(measured)} measurements). Only the finalists were, the score is that of the build as given, and so are the steps of the order`,
-        ]),
+    best === undefined
+      ? `Sets measured in these states too, of which none held: ${which}`
+      : `Every set answered was measured in these states too: ${which}. Only the finalists were, the score is that of the build as given, and so are the steps of the order`,
+    ...floors.map(
+      ({ state, floors: lower }) =>
+        `In ${state} the build itself is under a floor, so there the set is held to at least 99% of what the build has there: ${lower.map(lowerText).join('; ')}`,
+    ),
     ...(isCut
-      ? ['Not every finalist was measured in the other states, so a better set can be missing']
-      : []),
-    ...(countsBanner
       ? [
-          `This build counts a planted banner (${BANNER}): what the banner gives is gone when it is down, and the sets were not measured without it. Ask with \`also_in\` [[{"kind":"config","option":"${BANNER}","value":false}]]`,
+          'Not every finalist was measured in the other states, so a better or a cheaper set can be missing',
         ]
       : []),
+    ...own,
   ];
 };
 
@@ -142,11 +163,15 @@ const orderLines = ({ order }: Outfit): readonly string[] => {
 
 const holdText = ({ stat, least }: Hold): string => `${stat} at least ${numberText(least)}`;
 
-const heldLine = ({ capped, squireHeld, hold, later }: Outfit): string => {
+const heldLine = ({ capped, squireHeld, hold, later, speed }: Outfit): string => {
   const kept = [
     ...(later ? [] : ['what its wearer needs to wear it']),
     'Spirit and the other costs',
     ...(capped.length === 0 ? [] : [`${capped.join(', ')} resistance at the cap`]),
+    ...speed.map(
+      (floor) =>
+        `movement speed, ${holdText(floor)} (\`hold\` with a lower \`least\` for it stands in its place)`,
+    ),
     ...[...squireHeld, ...hold].map(holdText),
   ];
   const left = later
@@ -234,15 +259,37 @@ const cutLines = ({ found, missed }: Outfit): readonly string[] => {
   ];
 };
 
+const refusedText = ({ measured, broken, blind }: RefusedThere): string => {
+  const all = countText(measured, 'set', 'sets');
+  const breaks =
+    broken === null
+      ? []
+      : [
+          broken.most.sets === measured
+            ? `${String(measured)} of ${countText(measured, 'set breaks', 'sets break')} in ${broken.most.state}: ${broken.most.what}`
+            : `${String(broken.sets)} of ${all} measured in the other states break something there, most often (${String(broken.most.sets)}) in ${broken.most.state}: ${broken.most.what}`,
+        ];
+  const late =
+    blind === null
+      ? []
+      : [
+          `${String(blind.sets)} of ${countText(measured + blind.sets, 'set', 'sets')} could not be measured in ${blind.state}: ${blind.why}`,
+        ];
+  return [...breaks, ...late].join('; ');
+};
+
 const firstLine = ({ sets, budget, setsMeasured, counts, inStates }: Outfit): string => {
   const [best] = sets;
   const under = `at most ${divineText(budget)}`;
   if (best !== undefined) {
     const { items, price, row } = best;
-    return `The best set measured for ${under}: ${countText(items.length, 'item', 'items')} for ${divineText(price)}, ${changeText(row.score ?? 0)} by the score as they read, and it breaks nothing that is protected`;
+    return `The best set measured for ${under}: ${countText(items.length, 'item', 'items')} for ${divineText(price)}, ${changeText(row.score ?? 0)} by the score, ${damageText(row)}, and it breaks nothing that is protected`;
   }
   if (inStates.isWaiting) {
     return `No set for ${under} yet: the best ones are not measured in the other states yet`;
+  }
+  if (inStates.refused !== null) {
+    return `No set for ${under}: ${refusedText(inStates.refused)}`;
   }
   const alone = counts.reduce((sum, { measured }) => sum + measured, 0);
   return alone === 0
@@ -256,7 +303,7 @@ const cheaperLines = ({ sets }: Outfit): readonly string[] => {
   return best === undefined || sets.some(({ role }) => role === 'cheaper') || sets.length === 0
     ? []
     : [
-        `No clearly cheaper set keeps most of the gain: none measured costs at most ${numberText(CHEAPER_PRICE * 100)}% of set 1 and gives more than ${numberText(MOST_OF_GAIN * 100)}% of its gain`,
+        `No clearly cheaper set keeps most of the gain: of the sets that hold none costs at most ${numberText(CHEAPER_PRICE * 100)}% of set 1 and gives more than ${numberText(MOST_OF_GAIN * 100)}% of its gain`,
       ];
 };
 
@@ -265,11 +312,38 @@ const brokenLines = ({ broken }: Outfit): readonly string[] =>
   broken === null
     ? []
     : [
-        `The best by the score alone, ${scoreText(broken.row)} for ${divineText(broken.price)}, ${whyText(broken.why)}. It is ${broken.items.map(shortItem).join(' + ')}`,
+        `The best by the score alone, ${scoreText(broken.row)} for ${divineText(broken.price)}, ${whyText(broken)}. It is ${broken.items.map(shortItem).join(' + ')}`,
       ];
 
-const whyText = (why: readonly string[]): string =>
-  why.length === 0 ? 'was not measured in the other states' : `breaks something: ${why.join('; ')}`;
+const whyText = ({ why, noNumbers }: NonNullable<Outfit['broken']>): string => {
+  if (why.length > 0) {
+    return `breaks something: ${why.join('; ')}`;
+  }
+  return noNumbers === null
+    ? 'was not measured in the other states'
+    : `could not be measured in the other states: ${noNumbers}`;
+};
+
+/** Each damage the score counts, or that of the main skill where it counts none. */
+const damageText = ({ columns }: MeasuredRow): string => {
+  const all = columns.filter(({ stat }) => /(?:^|\.)CombinedDPS$/u.test(stat));
+  const counted = all.filter(({ weight }) => weight !== 0);
+  const shown = counted.length === 0 ? all.slice(0, 1) : counted;
+  const said = shown.map(({ stat, relative }) => {
+    const whose =
+      shown.length > 1 && stat.startsWith(HIS_OUTPUT) ? "the Squire's damage" : 'damage';
+    return `${whose} ${relative === null ? 'not compared' : changeText(relative)}`;
+  });
+  const isLower = shown.some(({ relative }) => typeof relative === 'number' && relative < 0);
+  return [...said, ...(isLower ? ['so it lowers the damage'] : [])].join(', ');
+};
+
+const floorLines = ({ floors }: Outfit): readonly string[] =>
+  floors.length === 0
+    ? []
+    : [
+        `Kept without being asked, at most 1% less of each figure of the score and of each hit pool: ${floors.map(holdText).join('; ')}. For another floor give \`hold\` with a lower \`least\` for the same stat, and with \`by\` there is none`,
+      ];
 
 const cutShort = ({ found: { ended }, stopped }: Outfit): readonly string[] => [
   ...(ended === null
@@ -287,6 +361,7 @@ export const outfitRows = (answer: Outfit, parts: TextParts, stands: string): re
   return [
     firstLine(answer),
     ...(found.done ? [] : [stands]),
+    ...floorLines(answer),
     ...cutShort(answer),
     ...sets.slice(0, 1).flatMap((set) => setLines(set, 1, parts)),
     ...stateLines(answer),
@@ -318,17 +393,30 @@ const itemData = (item: OutfitItem): object => ({
   worn: item.worn === null ? null : itemTitle(item.worn),
 });
 
+/** JSON has no Infinity: an endless pool is held endless. */
+const wholeOf = (least: number): RowNumber => (least === Infinity ? 'infinite' : least);
+
+const floorData = ({ stat, least }: Hold): object => ({ stat, least: wholeOf(least) });
+
 /** The answer as data. */
 export const outfitData = (answer: Outfit): object => {
   const { found, sets, broken, order, counts, missed, setsMeasured, budget, hold } = answer;
-  const { inStates, countsBanner } = answer;
+  const { inStates, banner } = answer;
   const { build, spend, rates, ruler, control, ended, done } = found;
   return {
     ...{ build: build.id, game: build.game, budget_divine: budget, hold, done, ended },
     later: answer.later,
     ...{ spend, rates, ruler, control, sets_measured: setsMeasured, stopped: answer.stopped },
     sets_without_numbers: answer.withoutNumbers,
-    ...{ also_in: inStates, counts_planted_banner: countsBanner },
+    ...{ floors: answer.floors.map(floorData), movement_speed: answer.speed },
+    also_in: {
+      ...inStates,
+      floors: inStates.floors.map(({ state, floors }) => ({
+        state,
+        floors: floors.map((floor) => ({ ...floor, asked: wholeOf(floor.asked) })),
+      })),
+    },
+    planted_banner: banner,
     held: { at_their_cap: answer.capped, squire: answer.squireHeld },
     sets: sets.map(({ role, price, items, row, dressed, states }) => ({
       ...{ role, price_divine: price, items: items.map(itemData), row, with_worn_parts: dressed },
@@ -339,7 +427,7 @@ export const outfitData = (answer: Outfit): object => {
         ? null
         : {
             ...{ price_divine: broken.price, items: broken.items.map(itemData) },
-            ...{ row: broken.row, breaks: broken.why },
+            ...{ row: broken.row, breaks: broken.why, no_numbers: broken.noNumbers },
           },
     order:
       order === null

@@ -301,7 +301,10 @@ describe('the text of an import', () => {
     const both = { ...group([gem('Ice Shot')]), weaponSets: [1, 2] };
     const facts = came({
       mainSkill: mainSkill('Ice Shot', { part: 'Arrow', stages: 3 }),
-      skillGroups: [both, { ...group([gem('Rake')]), weaponSets: [1] }],
+      skillGroups: [
+        { ...both, skills: [...both.skills, ''] },
+        { ...group([gem('Rake')]), weaponSets: [1] },
+      ],
       flasks: [{ slot: 'Flask 1', kind: 'flask', name: 'Life Flask', on: false }],
     });
     const rows = importText({

@@ -39,18 +39,29 @@ describe('a search without `by`', () => {
     const slots = ['Ring 1', 'Squire Boots'];
     const his = [
       { stat: 'Squire.CombinedDPS', weight: 1 },
-      { stat: 'Squire.TotalEHP', weight: 0.5 },
+      { stat: 'Squire.TotalEHP', weight: 0.5, gainAtMost: 1 },
     ];
 
     expect(squireBy(dealing(OWN + 1, OWN), slots)?.by).toEqual(
-      expect.arrayContaining([...his, { stat: 'TotalEHP', weight: 0.5 }]),
+      expect.arrayContaining([...his, { stat: 'TotalEHP', weight: 0.5, gainAtMost: 1 }]),
     );
     expect(squireBy(dealing(OWN + 1, OWN), slots)?.by).toHaveLength(3);
     expect(squireBy(dealing(1, OWN), slots)?.by).toEqual([
       ...his,
       { stat: 'damage', weight: 1 },
-      { stat: 'TotalEHP', weight: 0.5 },
+      { stat: 'TotalEHP', weight: 0.5, gainAtMost: 1 },
     ]);
+  });
+
+  it('counts the gain of every pool up to its double', () => {
+    const base = dealing(OWN + 1, OWN);
+    for (const slots of [['Ring 1'], ['Squire Boots'], ['Ring 1', 'Squire Boots']]) {
+      const by = squireBy(base, slots)?.by ?? [];
+      const pools =
+        typeof by === 'string' ? [] : by.filter(({ stat }) => stat.endsWith('TotalEHP'));
+      expect(pools.length).toBeGreaterThan(0);
+      expect(pools.every((pool) => pool.gainAtMost === 1)).toBe(true);
+    }
   });
 
   it('keeps the pool of the one who wears the slot in the score', () => {
@@ -58,11 +69,11 @@ describe('a search without `by`', () => {
     expect([squireBy(base, ['Ring 1'])?.by, squireBy(base, ['Squire Boots'])?.by]).toEqual([
       [
         { stat: 'Squire.CombinedDPS', weight: 1 },
-        { stat: 'TotalEHP', weight: 0.5 },
+        { stat: 'TotalEHP', weight: 0.5, gainAtMost: 1 },
       ],
       [
         { stat: 'Squire.CombinedDPS', weight: 1 },
-        { stat: 'Squire.TotalEHP', weight: 0.5 },
+        { stat: 'Squire.TotalEHP', weight: 0.5, gainAtMost: 1 },
       ],
     ]);
   });

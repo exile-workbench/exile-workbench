@@ -4,19 +4,19 @@ import { damageRows, isMainSquire, squireDamageRows } from '../answers/damage.ts
 import { HIS_OUTPUT, isHisSlot } from '../answers/squire.ts';
 import type { AnswerRow } from '../answers/value.ts';
 import type { Measurement } from '../engine/protocol.ts';
-import { HIS_AND_OWN_BY, HIS_BY, type By } from '../measure/score.ts';
+import { HIS_AND_OWN_BY, HIS_BY, MOST_POOL_GAIN, type By } from '../measure/score.ts';
 import type { SquireReason } from './upgrade-types.ts';
 
 /** His damage and the character's own pool: what the character wears keeps the character alive. */
 const FOR_THE_CHARACTER = [
   { stat: `${HIS_OUTPUT}CombinedDPS`, weight: 1 },
-  { stat: 'TotalEHP', weight: 0.5 },
+  { stat: 'TotalEHP', weight: 0.5, gainAtMost: MOST_POOL_GAIN },
 ] as const satisfies By;
 
 /** The same with his own pool: something of his is changed too. */
 const FOR_BOTH = [
   ...FOR_THE_CHARACTER,
-  { stat: `${HIS_OUTPUT}TotalEHP`, weight: 0.5 },
+  { stat: `${HIS_OUTPUT}TotalEHP`, weight: 0.5, gainAtMost: MOST_POOL_GAIN },
 ] as const satisfies By;
 
 const sizeOf = (row: AnswerRow | undefined): number =>

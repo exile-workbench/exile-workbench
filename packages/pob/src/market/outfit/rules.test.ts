@@ -2,10 +2,10 @@
 import { describe, expect, it } from 'vitest';
 import type { Measurement, PobValue } from '../../engine/protocol.ts';
 import { NO_NUMBERS } from '../../measure/measure.ts';
-import type { Loss, MeasuredRow } from '../../measure/row.ts';
+import type { Column, Loss, MeasuredRow } from '../../measure/row.ts';
 import { valueOf } from '../../answers/value.ts';
 import { wearing } from '../slot.testkit.ts';
-import { setRules, squireHolds, type Hold } from './rules.ts';
+import { scoreFloors, setRules, squireHolds, type Hold } from './rules.ts';
 
 /** Fire at its cap with 10 to spare, cold 5 under it, 3 Spirit and 20 Strength to spare. */
 const NOW = {
@@ -97,6 +97,49 @@ describe('a cap that was raised', () => {
     expect(textsOf(row({ FireResist: 74, MissingFireResist: 4 }))).toEqual([
       'Fire resistance 4% under its cap',
     ]);
+  });
+});
+
+const moved = (name: string, from: number, to: number) => ({
+  ...{ name, from: valueOf(from), to: valueOf(to) },
+});
+
+describe('the floors of a score', () => {
+  it('are 99% of each figure it counts and of both hit pools, but for those the caller gave a floor', () => {
+    const column = (stat: string, weight: number, value: number): Column => ({
+      ...{ stat, weight, label: stat, from: valueOf(value), to: valueOf(value) },
+      ...{ relative: 0, baseIsZero: false },
+    });
+    const columns = [
+      column('CombinedDPS', 1, 1000),
+      column('TotalEHP', 0.5, 200),
+      column('Mana', 1, 0),
+      column('Life', 0, 9),
+    ];
+
+    const has = { CombinedDPS: 1000, TotalEHP: 200, 'Squire.TotalEHP': 5000, Life: 9, Mana: 0 };
+    const floors = (hold: readonly Hold[]) =>
+      scoreFloors({ columns }, { outputs: new Map(Object.entries(has)), hold });
+
+    expect(floors([])).toEqual([
+      { stat: 'CombinedDPS', least: 990 },
+      { stat: 'TotalEHP', least: 198 },
+      { stat: 'Squire.TotalEHP', least: 4950 },
+    ]);
+    const asked = ['CombinedDPS', 'Squire.TotalEHP'].map((stat) => ({ stat, least: 1 }));
+    expect(floors(asked)).toEqual([{ stat: 'TotalEHP', least: 198 }]);
+  });
+
+  it('hold an endless hit pool, which a set can end', () => {
+    const base = { ...baseOf(), outputs: new Map([...baseOf().outputs, ['TotalEHP', Infinity]]) };
+    const hold = scoreFloors({ columns: [] }, { outputs: base.outputs, hold: [] });
+    const held = setRules({ base, hold, later: false });
+    const ended = { ...row({}), moved: [moved('TotalEHP', Infinity, 1e6)] };
+
+    expect(hold).toEqual([{ stat: 'TotalEHP', least: Infinity }]);
+    expect(held.brokenBy(row({}))).toEqual([]);
+    expect(held.marginsOf(row({})).every((margin) => margin >= 0)).toBe(true);
+    expect(textsOf(ended, held)).toEqual(['TotalEHP is 1,000,000, it has to be at least ∞']);
   });
 });
 
