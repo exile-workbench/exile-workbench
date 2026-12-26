@@ -1,5 +1,5 @@
-// @layer unit. The item filters door's PoE2 preset rows give each source line of a hidden pseudo total a row
-// of its own, read door-only; the price read of the same rows and the PoE1 rows (presetRowsOf) are unchanged.
+// @layer unit. The item filters door's preset rows give each source line of a pseudo total a row of its own, read
+// door-only; the price read of the same rows is unchanged.
 import { describe, expect, it } from 'vitest';
 import { presetRowsWithPseudoSources } from './pseudo-source-rows.ts';
 import { ee2StatsOf, presetRowsOf, selectRung0Stats } from './stat-selection.ts';
@@ -41,7 +41,8 @@ const RAW = [
     tag: 'pseudo',
     tradeId: ['pseudo.shown'],
     statRef: 'R',
-    sources: [source('# res', 'stat_res', 9)],
+    roll: { min: 21, value: 21, dp: false },
+    sources: [source('# res', 'stat_res', 9), source('# cold', 'stat_cold', 12)],
   }),
   pseudo('dex', 'D', [source('# to Dex', 'stat_dex', 7)]),
   row({ tradeId: ['explicit.stat_dex'], statRef: '# to Dex' }),
@@ -53,7 +54,7 @@ const sourceRow = (ref: string, id: string, value: number) => ({
     text: ref,
     statRef: ref,
     tag: 'explicit',
-    roll: null,
+    roll: { min: null, max: null, dp: false, tradeInvert: false, goodness: null },
     option: null,
     sourceTiers: [null],
     sourceNames: [null],
@@ -65,7 +66,7 @@ const sourceRow = (ref: string, id: string, value: number) => ({
 });
 
 describe('pseudo source rows', () => {
-  it("a hidden pseudo total gives each source stat its own row, the source's trade id of its mod type, once; a shown total and an id a row has give none", () => {
+  it("a hidden pseudo total gives each source stat its own row, the source's trade id of its mod type, once; an id a row has gives none", () => {
     const rows = presetRowsWithPseudoSources(RAW);
     if (!rows.ok) {
       throw new Error(rows.error);
@@ -76,6 +77,8 @@ describe('pseudo source rows', () => {
       '# to Strength',
       'S',
       'R',
+      '# res',
+      '# cold',
       'D',
       '# to Dex',
     ]);
@@ -83,7 +86,23 @@ describe('pseudo source rows', () => {
     expect(rows.value[2]).toEqual(sourceRow('# to Strength', 'stat_str', 39));
   });
 
-  it('the PoE1 rows (presetRowsOf) and the price selection of the same rows take no source row', () => {
+  // Another line can fill the total: each of its lines is asked for at its own roll.
+  it('a shown total gives each source its row too, bounded by the roll of its line', () => {
+    const rows = presetRowsWithPseudoSources(RAW);
+
+    expect(
+      rows.ok
+        ? rows.value.map(({ stat, hidden, value }) => [stat.statRef, stat.roll?.min, value, hidden])
+        : rows.error,
+    ).toEqual(
+      expect.arrayContaining([
+        ['# res', 9, 9, null],
+        ['# cold', 12, 12, null],
+      ]),
+    );
+  });
+
+  it('the preset rows alone (presetRowsOf) and the price selection of the same rows take no source row', () => {
     const parsed = ee2StatsOf(RAW);
     if (!parsed.ok) {
       throw new Error(parsed.error);

@@ -5,6 +5,7 @@ import type { Refusal } from '../answers/answer.ts';
 import { basisOf, type Basis } from '../answers/basis.ts';
 import type { FileNote, PobBuild } from '../builds/build.ts';
 import { lookedSlots } from '../market/gains.ts';
+import { MUST_ASKS } from '../market/head.ts';
 import type { MarketRefusal } from '../market/port.ts';
 import { upgradesData, upgradesRows } from '../market/rows.ts';
 import type { UpgradeAsk, Upgrades } from '../market/upgrade-types.ts';
@@ -133,13 +134,13 @@ export const upgradesCommand: Command = command({
       .max(64)
       .optional()
       .describe(
-        "The slot to search for by Path of Building's name, for example Ring 1, Body Armour, Weapon 1 or Jewel 12345. Either this or `all`",
+        "The slot to search for by Path of Building's name, for example Ring 1, Body Armour, Weapon 1 or Jewel 12345. A slot of the Squire is named after him: Squire Gloves. Either this or `all`",
       ),
     all: z
       .literal(true)
       .optional()
       .describe(
-        'true = every slot of the build, with a page or two for each. Either this or `slot`',
+        'true = every slot the character wears, with a page or two for each; those of the Squire are asked for one by one. Either this or `slot`',
       ),
     cap: z
       .number()
@@ -153,7 +154,7 @@ export const upgradesCommand: Command = command({
       .max(MAX_MUST)
       .optional()
       .describe(
-        'Lines every found item has to have, as the game writes them, for example "+10% to all Elemental Resistances". The number is the least that is taken',
+        `Lines every found item has to have, as the game writes them, for example "+10% to all Elemental Resistances". The number is the least that is taken. Each is ${MUST_ASKS}`,
       ),
     by: BySchema.optional(),
     top: z

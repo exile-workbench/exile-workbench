@@ -1,5 +1,4 @@
 // @layer module. The query of a plan, and every id and filter of it against what this repo holds of the trade site: PoB's dump of its lines (TradeSiteStats.lua), the filter names of APT (PoE1) and EE2 (PoE2), and the level filter PoB 1 sends.
-import { bundleReader } from '@exile-workbench/config/testing';
 import { AgentSearchRequestSchema, DivineSchema } from '@exile-workbench/contracts';
 import type { AgentItemFiltersAnswer, AgentItemStat, Game } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';
@@ -24,22 +23,9 @@ import {
   withoutNeeds,
   wornSum,
 } from './query.ts';
+import { POB, readVendor, siteStats } from './site.testkit.ts';
 import { slotsPoe1 } from './slots-poe1.ts';
 import { slotsPoe2 } from './slots-poe2.ts';
-
-const readVendor = (path: string): string =>
-  Buffer.from(bundleReader(new URL('../../../../../vendor/', import.meta.url))(path))
-    .toString('utf8')
-    .replaceAll('\r', '');
-const POB = { poe1: 'pob1', poe2: 'pob2' } as const;
-
-const siteStats = (game: Game): ReadonlySet<string> =>
-  new Set(
-    Array.from(
-      readVendor(`${POB[game]}/src/Data/TradeSiteStats.lua`).matchAll(/\["id"\] = "([^"]+)"/g),
-      ([, id]) => id ?? '',
-    ),
-  );
 
 /** 'block.filter' for every filter the vendored pricer of the game types, and for the ones PoB 1 sends. */
 const siteFilters = (game: Game): ReadonlySet<string> => {

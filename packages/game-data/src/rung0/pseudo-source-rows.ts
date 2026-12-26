@@ -1,11 +1,11 @@
-// The item filters door's PoE2 preset rows: presetRowsOf, plus a row for each source line a hidden pseudo
-// total folds away (presetRowsWithPseudoSources). Read door-only: the price read (ee2StatsOf, selectRung0Stats) and
-// the PoE1 rows never parse a source's stat.
+// The item filters door's preset rows of both games: presetRowsOf, plus a row for each source line a pseudo
+// total folds away (presetRowsWithPseudoSources). Read door-only: the price read (ee2StatsOf, selectRung0Stats)
+// never parses a source's stat.
 import { AGENT_PSEUDO_TAG, type Result } from '@exile-workbench/contracts';
 import { z } from 'zod';
 import { ee2StatsOf, presetRowsOf, type Ee2Stat, type PresetRow } from './stat-selection.ts';
 
-/** A hidden pseudo total's sources as EE2 keeps them (`ee2: parser/modifiers.ts StatSource`): type, own stat, roll. */
+/** A pseudo total's sources as EE2 and APT keep them (`ee2: parser/modifiers.ts StatSource`): type, own stat, roll. */
 const PseudoSourcesSchema = z.looseObject({
   sources: z.array(
     z.looseObject({
@@ -19,7 +19,10 @@ const PseudoSourcesSchema = z.looseObject({
       stat: z.looseObject({
         stat: z.looseObject({
           ref: z.string(),
-          trade: z.looseObject({ ids: z.record(z.string(), z.array(z.string())) }),
+          trade: z.looseObject({
+            ids: z.record(z.string(), z.array(z.string())),
+            inverted: z.boolean().optional(),
+          }),
         }),
         roll: z.looseObject({ value: z.number() }).optional(),
       }),
@@ -31,16 +34,14 @@ type PseudoSource = z.infer<typeof PseudoSourcesSchema>['sources'][number];
 
 const SHAPE = 'ee2 preset: a pseudo total source has an unknown shape';
 
-const isHiddenPseudo = (stat: Ee2Stat): boolean =>
-  stat.tag === AGENT_PSEUDO_TAG && stat.hidden !== undefined && stat.hidden !== '';
-
 /**
  * Each source as a row: the trade ids of its modifier's type from the source's own stat, the total's hide reason, the
- * source's roll as the value; a trade id another row (or an earlier source) already has gives none.
+ * source's roll as the value, and as the least one where the total has a least too (a constant roll has none, nor has
+ * its line); a trade id another row (or an earlier source) already has gives none.
  */
 const sourceRows = (
   sources: readonly PseudoSource[],
-  hidden: string | undefined,
+  { hidden, roll }: Ee2Stat,
   taken: Set<string>,
 ): PresetRow[] =>
   sources.flatMap(({ modifier, stat: own }): PresetRow[] => {
@@ -58,14 +59,22 @@ const sourceRows = (
       sources: [{ modifier: { info: { name, tier } } }],
       hidden,
       disabled: true,
+      ...(own.roll === undefined
+        ? {}
+        : {
+            roll: {
+              ...(typeof roll?.min === 'number' ? { min: own.roll.value } : {}),
+              ...{ value: own.roll.value, dp: false, tradeInvert: own.stat.trade.inverted },
+            },
+          }),
     };
-    return presetRowsOf([stat]).map((row) => ({ ...row, value: own.roll?.value ?? null }));
+    return presetRowsOf([stat]);
   });
 
 /**
- * The preset's rows with a trade id (`presetRowsOf`), each hidden pseudo total followed by its sources' rows: the
- * total folds its lines away (`ee2: filters/pseudo/index.ts filterPseudo`), so no other row names them. A source of
- * another shape is the error, never a row left out in silence.
+ * The preset's rows with a trade id (`presetRowsOf`), each pseudo total followed by its sources' rows: the total
+ * folds its lines away (`filterPseudo` of `ee2` and `apt: filters/pseudo/index.ts`), so no other row names them, and
+ * another line can fill it. A source of another shape is the error, never a row left out in silence.
  */
 export const presetRowsWithPseudoSources = (
   raw: readonly unknown[],
@@ -78,12 +87,12 @@ export const presetRowsWithPseudoSources = (
   const rows: PresetRow[] = [];
   for (const [i, stat] of parsed.value.entries()) {
     rows.push(...presetRowsOf([stat]));
-    if (isHiddenPseudo(stat)) {
+    if (stat.tag === AGENT_PSEUDO_TAG) {
       const own = PseudoSourcesSchema.safeParse(raw[i]);
       if (!own.success) {
         return { ok: false, error: SHAPE };
       }
-      rows.push(...sourceRows(own.data.sources, stat.hidden, taken));
+      rows.push(...sourceRows(own.data.sources, stat, taken));
     }
   }
   return { ok: true, value: rows };

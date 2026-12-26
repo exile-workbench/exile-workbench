@@ -10,7 +10,13 @@ import type { MarketRefusal } from './port.ts';
 import { priceText, whenText } from './price/answer.ts';
 import type { CutShort, LeftOut } from './slot-looks.ts';
 import type { LookId, Loosened, MustCount, Need, SlotPlan } from './types.ts';
-import type { LookedSlot, PlanNotes, SlotOutcome, Upgrades } from './upgrade-types.ts';
+import type {
+  LookedSlot,
+  PlanNotes,
+  SlotOutcome,
+  SquireReason,
+  Upgrades,
+} from './upgrade-types.ts';
 
 /** What the text needs beside the answer. */
 export type TextParts = {
@@ -319,10 +325,15 @@ const ratesText = (
   return `Rates: 1 divine is ${divineText(rates)}, by poe.ninja, league ${rates.league}, ${whenText(atMs, nowMs)}${old}`;
 };
 
+/** What the ids of the must lines leave out. */
+export const MUST_ASKS =
+  'asked for by the id of its explicit line where the trade site has one, so an item that has it only by an implicit or a rune is not found';
+
 const budgetText = ({ cap, must }: Upgrades): string => {
   const budget = cap === null ? 'no budget was given' : `at most ${numberText(cap.divine)} divine`;
   const lines = must.map((line) => `"${line}"`).join(' and ');
-  return `${budget}${after('; every item has ', lines)}`;
+  const asked = after(', ', lines === '' ? '' : MUST_ASKS);
+  return `${budget}${after('; every item has ', lines)}${asked}`;
 };
 
 const listed = (league: string | undefined): string =>
@@ -330,6 +341,18 @@ const listed = (league: string | undefined): string =>
 
 const countText = (count: number, one: string, many: string): string =>
   `${String(count)} ${count === 1 ? one : many}`;
+
+const BY_SQUIRE = {
+  'his-slot': 'the slot is his',
+  'his-damage': 'his damage is the damage of this build',
+} as const satisfies Readonly<Record<SquireReason, string>>;
+
+const bySquireLines = ({ bySquire }: Upgrades): readonly string[] =>
+  bySquire === null
+    ? []
+    : [
+        `No \`by\` was given, and ${BY_SQUIRE[bySquire]}: the score goes by his numbers. Name \`by\` for another one`,
+      ];
 
 /** How it was searched. For a whole build the counts are of all its slots, and each slot has its own line in `slotLines`. */
 export const headLines = (answer: Upgrades, parts: TextParts): readonly string[] => {
@@ -341,6 +364,7 @@ export const headLines = (answer: Upgrades, parts: TextParts): readonly string[]
     `Searched: ${listed(league)}; ${budgetText(answer)}`,
     `The search looked at the ${String(counts.measured)} best by weight, a better item outside them is possible. The weight is a guess of what a line is worth here, the scores are measured`,
     rulerText(answer.ruler),
+    ...bySquireLines(answer),
     ratesText(answer, parts),
     `Spent on the trade site: ${countText(searches, 'search', 'searches')} and ${countText(fetches, 'fetch', 'fetches')}`,
     ...(answer.scope === 'slot'

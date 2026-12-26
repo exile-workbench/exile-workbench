@@ -142,8 +142,9 @@ const filtersOf = (
   };
 };
 
-const openMarket = (game: Game, { market }: MarketBench): void => {
-  const found = foundItems(game);
+/** The site finds the recorded items of a game from here on, at most `most` of a kind: the engine rebuilds the build for each. */
+export const openMarket = (game: Game, { market }: MarketBench, most: number = Infinity): void => {
+  const found = new Map([...foundItems(game)].map(([kind, items]) => [kind, items.slice(0, most)]));
   const lines = siteLines(game);
   market.search.standing((ask) => searchAnswer(ask, found));
   market.itemFilters.standing((ask) => filtersOf(ask, lines));

@@ -106,6 +106,22 @@ describe('a whole build', () => {
     ]);
   });
 
+  it('leaves what the Squire wears to a question of its own, and says so', async () => {
+    const world = upgradeWorld([worn('Helmet'), worn('Squire Helmet')], worth);
+
+    const { slots } = await whole(world);
+
+    const helmets = slots.filter(({ slot }) => slot.endsWith('Helmet'));
+    expect(helmets).toMatchObject([
+      { slot: 'Helmet', kind: 'looked' },
+      {
+        slot: 'Squire Helmet',
+        kind: 'skipped',
+        why: 'the Squire wears it: ask for it by its name',
+      },
+    ]);
+  });
+
   it('looks for a ring in the empty place, and takes none off to see what it costs', async () => {
     const world = upgradeWorld([worn('Ring 1')], worth);
 
