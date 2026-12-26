@@ -251,6 +251,7 @@ describe('outfit', () => {
     const gloves = text.split('\n').find((line) => line.includes('- Gloves: '));
     expect(gloves).toMatch(/; (?:when it was )?listed /u);
     expect(text).toContain('items that gain nothing alone and much together can be missed');
+    expect(text).toContain('one that gives back an immunity another one takes');
   });
 
   it('keeps a floor by another item, and buys that one first', async () => {

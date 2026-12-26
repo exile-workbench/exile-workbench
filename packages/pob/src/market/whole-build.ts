@@ -51,12 +51,14 @@ const leastMissed = (items: readonly EquippedItem[], rows: readonly Row[]): Equi
   return items.find(({ slot }) => slot === best?.name) ?? items[0] ?? null;
 };
 
-const IDLE = 'it is on the weapon set that is not in use, so nothing it does is in the numbers';
+const IDLE = 'it is on the weapon set that is not in use, so the score counts nothing it does';
+/** PoB's sum over the marked skills, those of both weapon sets. */
+const BOTH_SETS = 'FullDPS';
 
 type Chosen = { readonly places: readonly Place[]; readonly skipped: readonly Skipped[] };
 
 /** Each weapon in use, the armour, the amulet, the belt, one ring and one jewel. */
-export const chosenSlots = async ({ ask, run, parts, plan }: Opened): Promise<Chosen> => {
+export const chosenSlots = async ({ ask, run, parts, plan, head }: Opened): Promise<Chosen> => {
   const { base } = plan;
   const { items } = base.facts;
   const jewels = items.filter(({ slot, use }) => /^Jewel /u.test(slot) && use === 'on');
@@ -76,7 +78,9 @@ export const chosenSlots = async ({ ask, run, parts, plan }: Opened): Promise<Ch
   const jewel = leastMissed(jewels, rows);
   const worn = (slot: string): Place => ({ slot, worn: wornIn(slot, base) });
   const weapons = WEAPONS.map(worn);
-  const idle = weapons.filter((place) => place.worn?.use === 'other-weapon-set');
+  const { stats, leftOut } = head.ruler;
+  const countsBoth = [...stats, ...leftOut].some(({ stat }) => stat === BOTH_SETS);
+  const idle = countsBoth ? [] : weapons.filter((place) => place.worn?.use === 'other-weapon-set');
   const left = [...rings, ...jewels].filter((item) => item !== ring && item !== jewel);
   return {
     places: [

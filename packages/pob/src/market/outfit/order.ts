@@ -130,10 +130,12 @@ class OrderSearch {
     const measured = taken.length === 0 ? [] : await this.#ask.measure(taken);
     this.#left -= measured.length;
     this.#isCut = this.#isCut || measured.length < fresh.length;
-    this.#isBlind = this.#isBlind || measured.some(({ score }) => score === null);
     for (const set of measured) {
       this.#known.set(setKey(set.items), set);
     }
+    // The search over sets can have got no numbers for a step before.
+    this.#isBlind =
+      this.#isBlind || asked.some(({ all }) => this.#known.get(setKey(all))?.score === null);
     return asked
       .flatMap(({ items, all }) => {
         const after = this.#known.get(setKey(all));

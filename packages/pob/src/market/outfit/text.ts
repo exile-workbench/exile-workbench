@@ -157,7 +157,7 @@ const heldLine = ({ capped, squireHeld, hold, later }: Outfit): string => {
 
 const countsLine = ({ setsMeasured, counts }: Outfit): string => {
   const alone = counts.reduce((sum, { measured }) => sum + measured, 0);
-  return `Measured in Path of Building: ${countText(alone, 'item', 'items')} alone and ${countText(setsMeasured, 'set', 'sets')}, each set whole with all its changes at once. Not every combination was, so a better set is possible: items that gain nothing alone and much together can be missed`;
+  return `Measured in Path of Building: ${countText(alone, 'item', 'items')} alone and ${countText(setsMeasured, 'set', 'sets')}, each set whole with all its changes at once. Not every combination was, so a better set is possible: items that gain nothing alone and much together can be missed, and so can one that gives back an immunity another one takes`;
 };
 
 const blindLines = ({ withoutNumbers }: Outfit): readonly string[] => {

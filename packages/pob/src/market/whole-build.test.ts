@@ -116,8 +116,24 @@ describe('a whole build', () => {
       { slot: 'Weapon 1 Swap', kind: 'looked' },
       {
         ...{ slot: 'Weapon 1', kind: 'skipped' },
-        why: 'it is on the weapon set that is not in use, so nothing it does is in the numbers',
+        why: 'it is on the weapon set that is not in use, so the score counts nothing it does',
       },
+    ]);
+  });
+
+  it('searches the weapons of both sets when the score goes by the sum that counts both', async () => {
+    const idle = worn('Weapon 1', { type: 'Wand', use: 'other-weapon-set' });
+    const world = upgradeWorld([idle, worn('Weapon 1 Swap', { type: 'Wand' })], worth);
+    const by = [
+      { stat: 'CombinedDPS', weight: 1 },
+      { stat: 'FullDPS', weight: 1 },
+    ];
+
+    const { slots } = await whole(world, {}, { by });
+
+    expect(slots.filter(({ slot }) => slot.startsWith('Weapon 1'))).toMatchObject([
+      { slot: 'Weapon 1', kind: 'looked' },
+      { slot: 'Weapon 1 Swap', kind: 'looked' },
     ]);
   });
 

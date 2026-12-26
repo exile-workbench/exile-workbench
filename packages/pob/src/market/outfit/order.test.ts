@@ -1,7 +1,7 @@
 // @layer unit. The order a set is bought in: no step breaks anything where such an order exists, and what holds only together is one step.
 import { describe, expect, it } from 'vitest';
 import { orderOf, type BuyOrder } from './order.ts';
-import type { ItemSet } from './sets.ts';
+import type { ItemSet, MeasuredSet } from './sets.ts';
 import { item, madeWorld, type MadeWorld } from './sets.testkit.ts';
 
 const orderIn = async (world: MadeWorld, limit = 60): Promise<BuyOrder> =>
@@ -83,6 +83,27 @@ describe('the order of buying', () => {
     });
 
     expect(namesOf(order)).toEqual([['one', 'two', 'three']]);
+    expect(order.isProven).toBe(false);
+  });
+
+  it('says so too when it was the search over sets that got no numbers for a step', async () => {
+    const [a, b, c] = [
+      item('Gloves', 'a', { score: 0.3 }),
+      item('Boots', 'b', { score: 0.2, effects: [-20], breaks: true }),
+      item('Belt', 'c', { score: 0.1, effects: [20] }),
+    ];
+    const world = madeWorld(slots(a, b, c));
+    const late: MeasuredSet = {
+      ...{ items: [a, c], score: null, margins: [0] },
+      broken: [{ what: 'not-measured', text: 'over 60 s' }],
+    };
+    const order = await orderOf({
+      ...{ set: world.valueOf([a, b, c]), limit: 60, measure: world.measure },
+      known: [...[[], [a], [b]].map(world.valueOf), { ...late, items: [c] }, late],
+      isOk: ({ broken }) => broken.length === 0,
+    });
+
+    expect(namesOf(order)).toEqual([['a'], ['b', 'c']]);
     expect(order.isProven).toBe(false);
   });
 

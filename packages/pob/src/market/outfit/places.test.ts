@@ -28,6 +28,24 @@ describe('the slots of a set', () => {
     ]);
   });
 
+  it('are the weapons of both sets when the score goes by the sum that counts both', async () => {
+    const world = upgradeWorld([
+      worn('Weapon 1', { type: 'Wand', use: 'other-weapon-set' }),
+      worn('Weapon 1 Swap', { type: 'Wand' }),
+    ]);
+    const by = [
+      { stat: 'CombinedDPS', weight: 1 },
+      { stat: 'FullDPS', weight: 1 },
+    ];
+    const weapons = async (ask = world.ask): Promise<readonly string[]> => {
+      const { places } = await placesOf(await openedOn({ ...world, ask }), { slots: null });
+      return places.map(({ slot }) => slot).filter((slot) => slot.startsWith('Weapon'));
+    };
+
+    expect(await weapons()).toEqual(['Weapon 1 Swap']);
+    expect(await weapons({ ...world.ask, by })).toEqual(['Weapon 1', 'Weapon 1 Swap']);
+  });
+
   it('name no slot of a Squire the build has not', async () => {
     const { skipped } = await placesOf(await openedOn(upgradeWorld([])), { slots: null });
 
