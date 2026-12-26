@@ -55,7 +55,8 @@ const DEFAULT_BY = [
   { stat: POOL, weight: 0.5 },
 ] as const satisfies By;
 
-const HIS_BY = [
+/** What a change of the Squire's gear alone is scored by. */
+export const HIS_BY = [
   { stat: `${HIS_OUTPUT}CombinedDPS`, weight: 1 },
   { stat: `${HIS_OUTPUT}${POOL}`, weight: 0.5 },
 ] as const satisfies By;

@@ -16,7 +16,7 @@ const LIFE: WeightedLine = {
 
 /** A rare item of the slot, named after it. */
 export const worn = (slot: string, more: Partial<EquippedItem> = {}): EquippedItem => {
-  const type = slot.replace(/ \d+(?: Swap)?$/u, '');
+  const type = slot.replace(/^Squire /u, '').replace(/ \d+(?: Swap)?$/u, '');
   return equippedItem({ slot, type, name: `Old ${slot}`, base: `${type} Base`, ...more });
 };
 

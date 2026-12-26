@@ -314,7 +314,6 @@ const ListedSchema: z.ZodType<Listed> = z.union([
 const WeighedSchema: z.ZodType<Weighed> = z.union([
   z.strictObject({
     base: z.string(),
-    hisLevel: z.number().exactOptional(),
     lines: z.array(
       z.strictObject({
         id: z.string(),

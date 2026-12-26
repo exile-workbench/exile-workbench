@@ -147,8 +147,8 @@ describe('the slot table', () => {
     expect(without).toEqual([[], ['Tower Shield', 'Targe', 'Crest Shield', 'Buckler']]);
   });
 
-  // PoB gives a category the lines its bases can roll when it finds them by this name: where it does not, weights.lua makes them (`MISSED`).
-  it('names the rows whose bases PoB 2 does not find for its file as weights.lua does', () => {
+  // PoB gives a category the lines its bases can roll when it finds them by this name: where it does not, query-lines.lua makes them (`MISSED`).
+  it('names the rows whose bases PoB 2 does not find for its file as query-lines.lua does', () => {
     const generator = readPob('poe2', 'Classes/TradeQueryGenerator.lua');
     const names = new Map(
       Array.from(generator.matchAll(/\n\t\["(\w+)"\] = \{ ("[^}]*") ?\}/gu), ([, key, list]) => [
@@ -162,12 +162,11 @@ describe('the slot table', () => {
       .filter((key) => !(names.get(key) ?? []).some((name) => bases.has(name)));
 
     const weights = Buffer.from(
-      bundleReader(new URL('../../engine/lua/', import.meta.url))('weights.lua'),
+      bundleReader(new URL('../../engine/lua/', import.meta.url))('query-lines.lua'),
     ).toString('utf8');
     const made = /local MISSED = \{([^}]*)\}/u.exec(weights)?.[1] ?? '';
-    expect(missed.toSorted()).toEqual(
-      Array.from(made.matchAll(/(\w+) = "/gu), ([, key]) => key ?? '').toSorted(),
-    );
+    const named = made.split(',').map((each) => each.split(' = ')[0]?.trim() ?? '');
+    expect(new Set(missed)).toEqual(new Set(named.filter((name) => name !== '')));
     expect(missed).toContain('Quarterstaff');
   });
 
@@ -221,6 +220,20 @@ describe('the slot table', () => {
       ok: true,
       row: { game, slot, category, queryModsKey: key },
     });
+  });
+
+  it('searches a slot of the Squire as the slot of the character, in PoE2 alone', () => {
+    const his = (game: Game) =>
+      slotRowOf(game, ask('Squire Weapon 2', { baseType: 'Shield: Armour' }));
+    const row = slotRowOf('poe2', ask('Squire Weapon 2', { baseType: 'Tower Shield: Armour' }));
+
+    expect(row).toMatchObject({ row: { slot: 'Squire Weapon 2', queryModsKey: 'TowerShield' } });
+    expect(said(his('poe1'))).toBe('the slot table has no search of a Shield for Squire Weapon 2');
+    // An empty hand of his goes by what is in his other one.
+    expect(said(slotRowOf('poe2', ask('Squire Weapon 2', { otherHand: 'Two Hand Mace' })))).toBe(
+      'the slot table has nothing for Squire Weapon 2 beside a Two Hand Mace',
+    );
+    expect(said(slotRowOf('poe2', ask('Squire Ring 1')))).toBe('accessory.ring');
   });
 
   it.each([

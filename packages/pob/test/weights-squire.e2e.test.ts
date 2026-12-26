@@ -96,7 +96,8 @@ describe("the Squire's numbers", () => {
     ['damage', HIS_DAMAGE, 'explicit.stat_3032590688', otherMainXml],
   ] as const)(
     'weigh a slot of his own by his %s, on the item in his set',
-    async (_, output, id, xmlOf) => {
+    async (...row) => {
+      const [, output, id, xmlOf] = row;
       await onEngine('pob2', async (ask) => {
         const xml = xmlOf();
         const lines = await linesOf(ask, asked(xml, HIS_GLOVES, output));
@@ -120,7 +121,7 @@ describe('an empty slot of the Squire', () => {
           const xml = squireXml().replace(' level="96" main', ` level="${String(level)}" main`);
           const on = { types: ['Gloves'], apart: [] } as const;
           const page = await pageOf(ask, { ...asked(xml, HIS_GLOVES), slot, on });
-          return [page.hisLevel, page.base];
+          return page.base;
         };
         return [
           await at(80, 'Gloves'),
@@ -130,9 +131,8 @@ describe('an empty slot of the Squire', () => {
       });
 
       // The best gloves ask for level 80, the next ones for 75.
-      expect(bases.map(([level]) => level)).toEqual([undefined, 79, 80]);
-      expect(bases[1]).not.toEqual(bases[2]);
-      expect(bases[1]?.[1]).toBe('Barbed Bracers');
+      expect(bases[1]).toBe('Barbed Bracers');
+      expect(bases[2]).not.toBe(bases[1]);
     },
     ENGINE_MS,
   );

@@ -17,6 +17,7 @@ import {
 } from './plan/slot-plan.ts';
 import type { MarketCaller } from './port.ts';
 import type { SlotLooks, SlotSearch } from './slot-looks.ts';
+import { squireBy } from './squire-by.ts';
 import type { Cap, SlotRow, SpendLimit } from './types.ts';
 import { bestUniques, uniquePrices, type MeasureRows } from './uniques.ts';
 import type {
@@ -105,12 +106,14 @@ export const openRun = async (
   }
   const measured = await parts.measure({
     ...{ build, candidates: [], guide: guide.value.candidates, signal },
-    ...(by === undefined ? {} : { by }),
+    by: by ?? ((state) => squireBy(state, slots)?.by),
   });
   if (!measured.ok) {
     return measured;
   }
   const { base, control, ruler, guide: rows } = measured.value;
+  const his = by === undefined ? squireBy(base, slots) : null;
+  const chosen = his === null ? ask : { ...ask, by: his.by };
   const { cap, rates, ratesRefused } = priced.value;
   const asker = createAsker({
     ...{ port: parts.port, clock: parts.clock, limits, rates },
@@ -119,14 +122,15 @@ export const openRun = async (
   return {
     ok: true,
     value: {
-      ...{ ask, run, parts, asker },
+      ...{ ask: chosen, run, parts, asker },
       plan: {
         ...{ build, caller, base, cap, later, must },
-        ...(by === undefined ? {} : { by }),
+        ...(chosen.by === undefined ? {} : { by: chosen.by }),
       },
       head: {
         ...{ scope, build: { id: build.id, game: build.game }, top, cap, must },
         ...{ rates, ratesRefused, base, control, ruler },
+        bySquire: his?.reason ?? null,
         guide: { first: guideLines(guide.value, rows), rows },
       },
     },

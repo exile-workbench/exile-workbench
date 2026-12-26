@@ -133,13 +133,13 @@ export const upgradesCommand: Command = command({
       .max(64)
       .optional()
       .describe(
-        "The slot to search for by Path of Building's name, for example Ring 1, Body Armour, Weapon 1 or Jewel 12345. Either this or `all`",
+        "The slot to search for by Path of Building's name, for example Ring 1, Body Armour, Weapon 1 or Jewel 12345. A slot of the Squire is named after him: Squire Gloves. Either this or `all`",
       ),
     all: z
       .literal(true)
       .optional()
       .describe(
-        'true = every slot of the build, with a page or two for each. Either this or `slot`',
+        'true = every slot the character wears, with a page or two for each; those of the Squire are asked for one by one. Either this or `slot`',
       ),
     cap: z
       .number()
