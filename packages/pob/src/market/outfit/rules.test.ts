@@ -5,7 +5,7 @@ import { NO_NUMBERS } from '../../measure/measure.ts';
 import type { Loss, MeasuredRow } from '../../measure/row.ts';
 import { valueOf } from '../../answers/value.ts';
 import { wearing } from '../slot.testkit.ts';
-import { setRules, type Hold } from './rules.ts';
+import { setRules, squireHolds, type Hold } from './rules.ts';
 
 /** Fire at its cap with 10 to spare, cold 5 under it, 3 Spirit and 20 Strength to spare. */
 const NOW = {
@@ -57,10 +57,22 @@ describe('what a set may not take away', () => {
     ]);
 
     expect(textsOf(row({ Life: 1899 }), held)).toEqual([
-      'Life is 1,899, asked for 1,900',
-      'Ward is not computed, asked for 1',
+      'Life is 1,899, it has to be at least 1,900',
+      'Ward is not computed, it has to be at least 1',
     ]);
     expect(textsOf(row({ Life: 1900 }), rules([{ stat: 'Life', least: 1900 }]))).toEqual([]);
+  });
+
+  it('is a resistance of the Squire at the cap of a monster', () => {
+    const outputs = new Map([
+      ...baseOf().outputs,
+      ...Object.entries({ 'Squire.FireResist': 75, 'Squire.ColdResist': 74 }),
+    ]);
+
+    expect(squireHolds({ ...baseOf(), outputs })).toEqual([
+      { stat: 'Squire.FireResist', least: 75 },
+    ]);
+    expect(squireHolds(baseOf())).toEqual([]);
   });
 
   it('is what a row calls broken, a need of the wearer only when it is not for later', () => {

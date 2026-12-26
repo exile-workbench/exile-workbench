@@ -29,7 +29,7 @@ commands, their schemas and texts are `packages/pob`'s. This file holds what the
   Its log line `pob.held-run` counts rows, engines, time and the rows that were measured in the last 24 hours.
 - The host's `runner.ts` runs one command for both faces. Its log line `pob.run` holds the command, the outcome and the time, never an
   argument. A command that throws is `pob.run-failed` with its cause, and the caller reads what to do.
-- What `upgrades`, `listing` and `price` stand on: the port below, the found listings in `pob\listings` of the data
+- What `upgrades`, `outfit`, `listing` and `price` stand on: the port below, the found listings in `pob\listings` of the data
   folder, and the trade site's lines, read at their first use from `src/Data/TradeSiteStats.lua` of each checkout.
 - `market-port.ts` asks the peer `agentDoors`, read at each call. Nothing here sends: a door does, through the bank. With a
   part off its calls answer `market-refused` and name it, and the rest of the commands go on.

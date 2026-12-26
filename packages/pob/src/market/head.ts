@@ -344,6 +344,7 @@ const countText = (count: number, one: string, many: string): string =>
 
 const BY_SQUIRE = {
   'his-slot': 'the slot is his',
+  'his-and-own': 'some of the slots are his',
   'his-damage': 'his damage is the damage of this build',
 } as const satisfies Readonly<Record<SquireReason, string>>;
 

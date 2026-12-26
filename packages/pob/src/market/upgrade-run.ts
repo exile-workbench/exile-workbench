@@ -2,7 +2,7 @@
 import type { Result } from '@exile-workbench/contracts';
 import type { Refusal } from '../answers/answer.ts';
 import { numberText } from '../answers/value.ts';
-import type { EquippedItem, Outputs } from '../engine/protocol.ts';
+import type { EquippedItem, Measurement, Outputs } from '../engine/protocol.ts';
 import { guideLines } from '../measure/guide.ts';
 import { endText } from './end-text.ts';
 import { capOf } from './cap.ts';
@@ -83,11 +83,13 @@ type OpenAsk = {
   readonly limits: SpendLimit;
   /** For the guide's item. */
   readonly slots: readonly string[];
+  /** The slots the score goes by, where they are not those of the guide's item. */
+  readonly bySlots?: (base: Measurement) => readonly string[];
 };
 
 export const openRun = async (
   parts: UpgradeParts,
-  { ask, run, scope, purpose, limits, slots }: OpenAsk,
+  { ask, run, scope, purpose, limits, slots, bySlots = () => slots }: OpenAsk,
 ): Promise<Result<Opened, Refusal>> => {
   const { build, by, must, top, later, skipGuide } = ask;
   const { signal } = run;
@@ -106,17 +108,17 @@ export const openRun = async (
   }
   const measured = await parts.measure({
     ...{ build, candidates: [], guide: guide.value.candidates, signal },
-    by: by ?? ((state) => squireBy(state, slots)?.by),
+    by: by ?? ((state) => squireBy(state, bySlots(state))?.by),
   });
   if (!measured.ok) {
     return measured;
   }
   const { base, control, ruler, guide: rows } = measured.value;
-  const noGear = noGearRefusal(base, slots);
+  const noGear = noGearRefusal(base, bySlots(base));
   if (noGear !== null) {
     return { ok: false, error: noGear };
   }
-  const his = by === undefined ? squireBy(base, slots) : null;
+  const his = by === undefined ? squireBy(base, bySlots(base)) : null;
   const chosen = his === null ? ask : { ...ask, by: his.by };
   const { cap, rates, ratesRefused } = priced.value;
   const asker = createAsker({

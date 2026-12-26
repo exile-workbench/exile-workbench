@@ -1,0 +1,265 @@
+// The answer of `outfit` as text and as data: the best set in the first line, then the sets with their items, the order to buy in, and how it was searched. It advises no purchase.
+import type { Divine } from '@exile-workbench/contracts';
+import { numberText } from '../../answers/value.ts';
+import { listOf } from '../../commands/words.ts';
+import { itemTitle } from '../../compare/breaks.ts';
+import { changeText, rowText } from '../../measure/order.ts';
+import type { MeasuredRow } from '../../measure/row.ts';
+import { lookedSlots } from '../gains.ts';
+import { cutText, headLines, lookText, notSearchedLines, type TextParts } from '../head.ts';
+import { askedText } from '../price/answer.ts';
+import { detailLines, indented, listedText, titled, titleOf } from '../rows.ts';
+import { buildLines, unprovenLines } from '../unproven.ts';
+import type { LeftOut } from '../slot-looks.ts';
+import type { LookedSlot } from '../upgrade-types.ts';
+import { CHEAPER_PRICE, MOST_OF_GAIN } from './choose.ts';
+import type { Hold } from './rules.ts';
+import type { Dressed, Outfit, OutfitItem, OutfitSet, OutfitStep } from './types.ts';
+
+const ROLES = {
+  best: 'the best found for the whole budget',
+  cheaper: 'clearly cheaper, and it keeps most of the gain',
+  other: 'another price',
+} as const satisfies Readonly<Record<OutfitSet['role'], string>>;
+
+const divineText = (price: Divine): string => `${numberText(price)} divine`;
+
+const countText = (count: number, one: string): string =>
+  `${String(count)} ${one}${count === 1 ? '' : 's'}`;
+
+const scoreText = ({ score }: MeasuredRow): string =>
+  score === null ? 'no score' : `score ${changeText(score)}`;
+
+const handleText = ({ handle }: OutfitItem): string => {
+  if (handle === null) {
+    return 'no handle yet';
+  }
+  return handle.ok ? `handle ${handle.value}` : `no handle, ${handle.error}`;
+};
+
+const itemLine = (item: OutfitItem, { nowMs }: TextParts): string => {
+  const { slot, listing, worn, look } = item;
+  return `- ${[
+    `${slot}: ${titleOf(item)}`,
+    `asks ${askedText(listing.price)}`,
+    listedText(listing.listedAt, nowMs),
+    handleText(item),
+    `from ${lookText(look)}`,
+    worn === null ? 'the slot is empty now' : `in place of ${itemTitle(worn)}`,
+  ].join('; ')}`;
+};
+
+const dressedLines = (dressed: Dressed | null): readonly string[] => {
+  if (dressed === null) {
+    return [];
+  }
+  const title = 'With the runes and anoints of the worn items moved over';
+  if (dressed.kind === 'not-measured') {
+    return [`${title}: not measured, ${dressed.why}`];
+  }
+  const { row, broken } = dressed;
+  const breaks = broken.length === 0 ? '' : `, but it breaks something: ${broken.join('; ')}`;
+  return [`${title}: ${scoreText(row)}${breaks}. What moving them costs is not in the price`];
+};
+
+const measuredText = (row: MeasuredRow, name: string): string =>
+  rowText({
+    ...{ row: { ...row, name }, part: 'clean', figure: row.score, rank: null, equal: false },
+  }).slice(2);
+
+const setLines = (set: OutfitSet, nth: number, parts: TextParts): readonly string[] => {
+  const { items, price, row, role, dressed } = set;
+  const name = `Set ${String(nth)}, ${ROLES[role]}, ${countText(items.length, 'item')} for ${divineText(price)} in all`;
+  return [
+    '',
+    indented([
+      measuredText(row, name),
+      ...items.map((item) => itemLine(item, parts)),
+      ...detailLines(row),
+      ...dressedLines(dressed),
+    ]),
+  ];
+};
+
+const shortItem = (item: OutfitItem): string =>
+  `${item.slot} ${titleOf(item)}, ${divineText(item.divine)}`;
+
+const stepLine = ({ items, spent, row }: OutfitStep, i: number): string => {
+  const together = items.length === 1 ? '' : 'change these together: ';
+  return `${String(i + 1)}. ${together}${items.map(shortItem).join(' + ')}; ${divineText(spent)} spent by then, ${scoreText(row)}`;
+};
+
+const orderLines = ({ order }: Outfit): readonly string[] => {
+  if (order === null) {
+    return [];
+  }
+  const { steps, isProven } = order;
+  const isGrouped = steps.some(({ items }) => items.length > 1);
+  const why = isProven
+    ? 'No single one of the items changed together holds alone at that step: it would break what is protected'
+    : 'The tries were used up before every order was measured, so one with smaller steps can exist';
+  return titled('The order to buy set 1 in, each step measured with everything before it', [
+    ...steps.map(stepLine),
+    ...(isGrouped ? [why] : ['No step breaks what the build has now']),
+  ]);
+};
+
+const holdText = ({ stat, least }: Hold): string => `${stat} at least ${numberText(least)}`;
+
+const heldLine = ({ capped, squireHeld, hold }: Outfit): string => {
+  const kept = [
+    'what its wearer needs to wear it',
+    'Spirit and the other costs',
+    ...(capped.length === 0 ? [] : [`${capped.join(', ')} resistance at the cap`]),
+    ...[...squireHeld, ...hold].map(holdText),
+  ];
+  return `Every set keeps: ${kept.join('; ')}`;
+};
+
+const countsLine = ({ setsMeasured, counts }: Outfit): string => {
+  const alone = counts.reduce((sum, { measured }) => sum + measured, 0);
+  return `Measured in Path of Building: ${countText(alone, 'item')} alone and ${countText(setsMeasured, 'set')}, each set whole with all its changes at once. Not every combination was, so a better set is possible`;
+};
+
+/** Those with a search that was answered. */
+const searchedSlots = ({ slots }: Outfit['found']): readonly LookedSlot[] =>
+  lookedSlots(slots).filter(({ looks }) => looks.looks.length > 0);
+
+const countOf = ({ slot, measured, tried }: Outfit['counts'][number]): string =>
+  `${slot} ${String(measured)} and ${String(tried)}`;
+
+const slotCounts = ({ counts, found }: Outfit): readonly string[] => {
+  const looked = new Set(searchedSlots(found).map(({ slot }) => slot));
+  const bare = counts.filter(({ slot, measured }) => looked.has(slot) && measured === 0);
+  const tried = counts.filter(({ measured }) => measured > 0);
+  return [
+    ...(tried.length === 0 ? [] : [`Measured and tried in sets: ${listOf(tried.map(countOf))}`]),
+    ...(bare.length === 0
+      ? []
+      : [
+          `Nothing to buy was found, so the worn item stays: ${bare.map(({ slot }) => slot).join(', ')}`,
+        ]),
+  ];
+};
+
+/** What cut the searches short, each reason once with its slots. */
+const cutLines = ({ found, missed }: Outfit): readonly string[] => {
+  const cut = searchedSlots(found).flatMap(({ slot, looks: { leftOut } }) =>
+    leftOut.map((left: LeftOut) => ({
+      slot,
+      why: `${lookText(left.look)}: ${cutText(left.why)}`,
+    })),
+  );
+  const same = [...Map.groupBy(cut, ({ why }) => why)].map(
+    ([why, all]) => `Left out for ${[...new Set(all.map(({ slot }) => slot))].join(', ')}: ${why}`,
+  );
+  return [
+    ...same,
+    ...missed.map(({ what, slots, why }) => `Left out for ${slots.join(', ')}: ${what}, ${why}`),
+  ];
+};
+
+const firstLine = ({ sets, budget, setsMeasured, counts }: Outfit): string => {
+  const [best] = sets;
+  const under = `at most ${divineText(budget)}`;
+  if (best !== undefined) {
+    const { items, price, row } = best;
+    return `The best set measured for ${under}: ${countText(items.length, 'item')} for ${divineText(price)}, ${changeText(row.score ?? 0)} by the score as they read, and it breaks nothing that is protected`;
+  }
+  const alone = counts.reduce((sum, { measured }) => sum + measured, 0);
+  return alone === 0
+    ? `No set for ${under}: no item was measured, so nothing is said of better ones`
+    : `No set for ${under}: of the ${String(alone)} items alone and the ${String(setsMeasured)} sets measured none is better and keeps what the build has now`;
+};
+
+/** A cheaper set is asked for by name: its absence is said too. */
+const cheaperLines = ({ sets }: Outfit): readonly string[] => {
+  const [best] = sets;
+  return best === undefined || sets.some(({ role }) => role === 'cheaper') || sets.length === 0
+    ? []
+    : [
+        `No clearly cheaper set keeps most of the gain: none measured costs at most ${numberText(CHEAPER_PRICE * 100)}% of set 1 and gives more than ${numberText(MOST_OF_GAIN * 100)}% of its gain`,
+      ];
+};
+
+/** Why there is no set: the best by the score, with what stands against it. */
+const brokenLines = ({ broken }: Outfit): readonly string[] =>
+  broken === null
+    ? []
+    : [
+        `The best by the score alone, ${scoreText(broken.row)} for ${divineText(broken.price)}, breaks something: ${broken.why.join('; ')}. It is ${broken.items.map(shortItem).join(' + ')}`,
+      ];
+
+const cutShort = ({ found: { ended }, stopped }: Outfit): readonly string[] => [
+  ...(ended === null
+    ? []
+    : [
+        `Cut short, ${ended}: the best measured until then is below, what was not measured by then is missing`,
+      ]),
+  ...(stopped === null ? [] : [`Path of Building gave no more numbers: ${stopped}`]),
+];
+
+/** The answer as a model reads it, line by line. `stands` says how far a run is that still works. */
+export const outfitRows = (answer: Outfit, parts: TextParts, stands: string): readonly string[] => {
+  const { found, sets } = answer;
+  const kept = notSearchedLines(found);
+  return [
+    firstLine(answer),
+    ...(found.done ? [] : [stands]),
+    ...cutShort(answer),
+    ...sets.flatMap((set, i) => setLines(set, i + 1, parts)),
+    ...brokenLines(answer),
+    ...cheaperLines(answer),
+    ...orderLines(answer),
+    ...titled('What the sets stand on', [
+      heldLine(answer),
+      countsLine(answer),
+      ...slotCounts(answer),
+      ...unprovenLines(found),
+      ...buildLines(found),
+    ]),
+    ...titled('How it was searched', [
+      ...headLines(found, parts),
+      ...cutLines(answer),
+      ...(kept.length === 0 ? [] : ['A slot that was not searched keeps its worn item']),
+    ]),
+  ];
+};
+
+const itemData = (item: OutfitItem): object => ({
+  ...{ slot: item.slot, title: titleOf(item), price: item.listing.price },
+  handle: item.handle?.ok === true ? item.handle.value : null,
+  ...{ listed_at: item.listing.listedAt, found_by: item.look },
+  worn: item.worn === null ? null : itemTitle(item.worn),
+});
+
+/** The answer as data. */
+export const outfitData = (answer: Outfit): object => {
+  const { found, sets, broken, order, counts, missed, setsMeasured, budget, hold } = answer;
+  const { build, spend, rates, ruler, control, ended, done } = found;
+  return {
+    ...{ build: build.id, game: build.game, budget_divine: budget, hold, done, ended },
+    ...{ spend, rates, ruler, control, sets_measured: setsMeasured, stopped: answer.stopped },
+    held: { at_their_cap: answer.capped, squire: answer.squireHeld },
+    sets: sets.map(({ role, price, items, row, dressed }) => ({
+      ...{ role, price_divine: price, items: items.map(itemData), row, with_worn_parts: dressed },
+    })),
+    best_that_breaks:
+      broken === null
+        ? null
+        : {
+            ...{ price_divine: broken.price, items: broken.items.map(itemData) },
+            ...{ row: broken.row, breaks: broken.why },
+          },
+    order:
+      order === null
+        ? null
+        : {
+            every_order_measured: order.isProven,
+            steps: order.steps.map(({ items, spent, row }) => ({
+              ...{ items: items.map(itemData), spent_divine: spent, score: row.score },
+            })),
+          },
+    ...{ slots: counts, not_sent: missed, not_searched: notSearchedLines(found) },
+  };
+};

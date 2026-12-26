@@ -4,9 +4,7 @@ import { z } from 'zod';
 import type { Refusal } from '../answers/answer.ts';
 import { basisOf, type Basis } from '../answers/basis.ts';
 import type { FileNote, PobBuild } from '../builds/build.ts';
-import { lookedSlots } from '../market/gains.ts';
 import { MUST_ASKS } from '../market/head.ts';
-import type { MarketRefusal } from '../market/port.ts';
 import { upgradesData, upgradesRows } from '../market/rows.ts';
 import type { UpgradeAsk, Upgrades } from '../market/upgrade-types.ts';
 import { createUpgrades } from '../market/upgrades.ts';
@@ -22,6 +20,7 @@ import {
   MARKET_LIMIT,
   marketRefused,
   nothingReady,
+  refusedWhole,
   standsText,
   type Context,
 } from './market-run.ts';
@@ -39,15 +38,6 @@ type Asked = {
   readonly ask: UpgradeAsk & { readonly build: PobBuild };
   /** Null = the whole build. */
   readonly place: { readonly slot: string; readonly type: string | null } | null;
-};
-
-/** A market that let no search through is a refusal, never an answer with no rows. */
-const refusedWhole = ({ slots }: Upgrades): MarketRefusal | null => {
-  const looks = lookedSlots(slots).map((slot) => slot.looks);
-  const [refusal] = looks
-    .flatMap(({ leftOut }) => leftOut)
-    .flatMap(({ why }) => (why.kind === 'refused' ? [why.refusal] : []));
-  return looks.some((each) => each.looks.length > 0) ? null : (refusal ?? null);
 };
 
 const searched = async (

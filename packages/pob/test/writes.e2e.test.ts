@@ -65,6 +65,7 @@ describe('every command but save', () => {
           await run('run', z.object({ run_id: z.string() }).parse(late));
           await run('plan', { ...one, points: 1, wait_s: 50 });
           await run('upgrades', { ...one, slot: 'Ring 1' });
+          await run('outfit', { ...one, slots: ['Ring 1'], budget: 1 });
           await run('price', { ...one, slot: 'Ring 1' });
           const found = await stored(pob.market.deps.listings, seenListing());
           await run('listing', { item_id: found });

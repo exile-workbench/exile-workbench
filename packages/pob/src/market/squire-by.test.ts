@@ -22,11 +22,35 @@ describe('a search without `by`', () => {
     ['he deals less', dealing(OWN - 1, OWN), ['Ring 1'], undefined],
     ['he deals nothing', dealing(0, 0), ['Ring 1'], undefined],
     ['he deals less and the slot is his', dealing(1, OWN), ['Squire Gloves'], 'his-slot'],
+    [
+      'a slot is his and another is not',
+      dealing(1, OWN),
+      ['Ring 1', 'Squire Gloves'],
+      'his-and-own',
+    ],
     ['the build has none', STATE, ['Ring 1'], undefined],
     ['the build has none and the slot is his', STATE, ['Squire Gloves'], undefined],
   ] as const)('goes by what fits when %s', (...row) => {
     const [, base, slots, reason] = row;
     expect(squireBy(base, slots)?.reason).toBe(reason);
+  });
+
+  it('keeps the pools of both in the score when both change', () => {
+    const slots = ['Ring 1', 'Squire Boots'];
+    const his = [
+      { stat: 'Squire.CombinedDPS', weight: 1 },
+      { stat: 'Squire.TotalEHP', weight: 0.5 },
+    ];
+
+    expect(squireBy(dealing(OWN + 1, OWN), slots)?.by).toEqual(
+      expect.arrayContaining([...his, { stat: 'TotalEHP', weight: 0.5 }]),
+    );
+    expect(squireBy(dealing(OWN + 1, OWN), slots)?.by).toHaveLength(3);
+    expect(squireBy(dealing(1, OWN), slots)?.by).toEqual([
+      ...his,
+      { stat: 'damage', weight: 1 },
+      { stat: 'TotalEHP', weight: 0.5 },
+    ]);
   });
 
   it('keeps the pool of the one who wears the slot in the score', () => {

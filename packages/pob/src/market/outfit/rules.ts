@@ -1,5 +1,6 @@
 // What a set may not take away from the build: everything a row calls broken, the resistances that are at their cap now, and the floors of the caller. The margins say how far each of the countable ones is from breaking.
 import { numberOf, numberText } from '../../answers/value.ts';
+import { HIS_OUTPUT } from '../../answers/squire.ts';
 import { isChaosInoculated } from '../../compare/breaks.ts';
 import type { Measurement, Outputs } from '../../engine/protocol.ts';
 import type { Loss, Row } from '../../measure/row.ts';
@@ -43,6 +44,18 @@ const cappedIn = (outputs: Outputs): readonly string[] =>
       missing(outputs, type) <= 0 &&
       !(type === 'Chaos' && isChaosInoculated(outputs)),
   );
+
+/**
+ * What a monster's resistance is held to with nothing on it, the Squire's too (`vendor/pob2/src/Data/Misc.lua:392`). PoB is not
+ * asked for his own cap, so what stands over this one is not held.
+ */
+const HIS_CAP = 75;
+
+/** His resistances that are at their cap now. */
+export const squireHolds = ({ outputs }: Measurement): readonly Hold[] =>
+  ELEMENTS.map((type) => `${HIS_OUTPUT}${type}Resist`)
+    .filter((stat) => (numberOf(outputs, stat) ?? 0) >= HIS_CAP)
+    .map((stat) => ({ stat, least: HIS_CAP }));
 
 const lessBy = (outputs: Outputs, name: string, need: string): number =>
   (numberOf(outputs, name) ?? 0) - (numberOf(outputs, need) ?? 0);
@@ -101,7 +114,7 @@ const lossesHeld = (
 
 const holdText = ({ stat, least }: Hold, outputs: Outputs): string => {
   const is = numberOf(outputs, stat);
-  return `${stat} is ${is === null ? 'not computed' : numberText(is)}, asked for ${numberText(least)}`;
+  return `${stat} is ${is === null ? 'not computed' : numberText(is)}, it has to be at least ${numberText(least)}`;
 };
 
 export const setRules = ({ base, hold, later }: RulesAsk): SetRules => {

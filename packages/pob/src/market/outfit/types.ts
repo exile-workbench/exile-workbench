@@ -1,0 +1,100 @@
+// What a run of `outfit` takes and gives, as plain facts with no words.
+import type { Divine, Result } from '@exile-workbench/contracts';
+import type { EquippedItem } from '../../engine/protocol.ts';
+import type { MeasuredRow } from '../../measure/row.ts';
+import type { By } from '../../measure/score.ts';
+import type { LookListing } from '../slot-looks.ts';
+import type { UpgradeBuild, UpgradeRun, Upgrades } from '../upgrade-types.ts';
+import type { ChosenSet } from './choose.ts';
+import type { Hold } from './rules.ts';
+
+export type OutfitAsk = {
+  readonly build: UpgradeBuild;
+  readonly by?: By;
+  /** For the whole set. */
+  readonly budget: Divine;
+  /** Null = those of a whole build. */
+  readonly slots: readonly string[] | null;
+  readonly hold: readonly Hold[];
+  readonly later: boolean;
+  /** How many sets are answered. */
+  readonly top: number;
+};
+
+export type OutfitRun = Omit<UpgradeRun, 'report'> & {
+  /** All that is ready so far, in place of what was told before. */
+  readonly report: (soFar: Outfit) => void;
+};
+
+export type OutfitItem = LookListing & {
+  readonly slot: string;
+  readonly divine: Divine;
+  readonly worn: EquippedItem | null;
+  /** The handle, or why there is none. Null while the run goes on. */
+  readonly handle: Result<string, string> | null;
+};
+
+/** The set once more with the runes and anoints of the worn items on it. */
+export type Dressed =
+  | { readonly kind: 'measured'; readonly row: MeasuredRow; readonly broken: readonly string[] }
+  | { readonly kind: 'not-measured'; readonly why: string };
+
+export type OutfitSet = Pick<ChosenSet, 'role'> & {
+  readonly price: Divine;
+  readonly items: readonly OutfitItem[];
+  readonly row: MeasuredRow;
+  /** Null when no worn item has a rune or an anoint, or it was not reached. */
+  readonly dressed: Dressed | null;
+};
+
+export type OutfitStep = {
+  /** More than one = they are changed together. */
+  readonly items: readonly OutfitItem[];
+  /** With everything before it. */
+  readonly spent: Divine;
+  readonly row: MeasuredRow;
+};
+
+export type OutfitOrder = {
+  readonly steps: readonly OutfitStep[];
+  /** False = the tries were used up, so an order with smaller steps can exist. */
+  readonly isProven: boolean;
+};
+
+/** What came of a slot: how many of its listings were measured, and how many of them went into sets. */
+export type SlotCount = {
+  readonly slot: string;
+  readonly measured: number;
+  readonly tried: number;
+};
+
+/** A round of searches that was not sent for some slots. */
+export type Missed = {
+  readonly what: string;
+  readonly slots: readonly string[];
+  readonly why: string;
+};
+
+export type Outfit = {
+  readonly budget: Divine;
+  readonly hold: readonly Hold[];
+  /** The resistances that are at their cap now, so that they are held. */
+  readonly capped: readonly string[];
+  /** The same of the Squire, by the least that is held. */
+  readonly squireHeld: readonly Hold[];
+  /** The searches: one outcome a slot. */
+  readonly found: Upgrades;
+  readonly counts: readonly SlotCount[];
+  readonly missed: readonly Missed[];
+  /** How many sets of several items were measured, those of the order among them. */
+  readonly setsMeasured: number;
+  /** The best first. */
+  readonly sets: readonly OutfitSet[];
+  /** Without any set: the best one by the score that breaks something. Null when there is a set, or no such one. */
+  readonly broken:
+    (Pick<OutfitSet, 'items' | 'price' | 'row'> & { readonly why: readonly string[] }) | null;
+  /** Of the best set. Null when there is none, or it was not reached. */
+  readonly order: OutfitOrder | null;
+  /** Why Path of Building gave no more numbers. Null when it did. */
+  readonly stopped: string | null;
+};
