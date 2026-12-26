@@ -188,9 +188,14 @@ describe('the basis', () => {
       );
 
     expect(rows({ otherSetSkills: ['Despair', 'Dread Banner'] })).toEqual([
-      'Skills on the other weapon set, counted without what set 2 gives them: Despair, Dread Banner. {"kind":"weapon-sets","skill":"all","sets":[2]} puts every skill that can run there on set 2',
+      'Skills on the other weapon set, counted without what set 2 gives them, and what they reserve is not counted unless they reserve on every set: Despair, Dread Banner. {"kind":"weapon-sets","skill":"all","sets":[2]} puts every skill that can run there on set 2',
     ]);
     expect(rows({})).toEqual([]);
+    // `change` takes sets 1 and 2 alone.
+    const third = mainSkill('Summon Squire', { weaponSet: 3 });
+    expect(rows({ mainSkill: third, otherSetSkills: ['Despair'] })).toEqual([
+      expect.stringMatching(/ on every set: Despair$/u),
+    ]);
   });
 
   it('names no weapon set on a PoE1 build', () => {

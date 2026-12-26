@@ -240,8 +240,9 @@ const otherSetRows = ({ mainSkill, otherSetSkills = [] }: Basis): readonly strin
     return [];
   }
   const names = firstOf(otherSetSkills.map(plainText), SKILLS_SHOWN);
+  const change = set === 1 || set === 2 ? `. ${allSkillsTo(set)}` : '';
   return [
-    `Skills on the other weapon set, counted without what set ${String(set)} gives them: ${names}. ${allSkillsTo(set)} puts every skill that can run there on set ${String(set)}`,
+    `Skills on the other weapon set, counted without what set ${String(set)} gives them, and what they reserve is not counted unless they reserve on every set: ${names}${change}`,
   ];
 };
 

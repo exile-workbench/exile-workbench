@@ -299,7 +299,7 @@ const unchangedAnswer = (read: Read, plan: Plan): Done => {
     `\`stats\` with \`build_id\` ${build.id}, its \`names\` take single numbers`,
     {
       ...{ build_id: build.id, parent_id: null, made: [], already_so: soAlready(plan), file },
-      ...{ moved: [], other_outputs_moved: [], new_warnings: [], basis, ...headline },
+      ...{ told: [], moved: [], other_outputs_moved: [], new_warnings: [], basis, ...headline },
     },
   );
 };
@@ -352,7 +352,13 @@ const changedAnswer = (before: Read, after: Read, plan: Plan): Done => {
     `\`stats\` with \`build_id\` ${build.id}, its \`names\` take single numbers`,
     {
       ...{ build_id: build.id, parent_id: before.build.id, made: made(plan), already_so: already },
-      ...{ file, moved: moves.figures, other_outputs_moved: moves.others, new_warnings: warnings },
+      ...{
+        told: plan.told,
+        file,
+        moved: moves.figures,
+        other_outputs_moved: moves.others,
+        new_warnings: warnings,
+      },
       ...{ basis, ...headline },
       basis_differences: differs,
       before: { basis: before.basis, ...before.headline },

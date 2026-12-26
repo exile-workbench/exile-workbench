@@ -45,7 +45,7 @@ describe('the words for a change', () => {
     },
     {
       change: { kind: 'weapon-sets', skill: 'all', sets: [2] },
-      text: 'every skill in the weapon sets 2',
+      text: 'every skill that can run there, on weapon set 2',
     },
     {
       change: { kind: 'weapon-sets', skill: 'Arc', sets: [1, 2] },

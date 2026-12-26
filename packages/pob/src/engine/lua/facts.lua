@@ -297,7 +297,8 @@ local function otherSetSkills()
 		if group.enabled and here[group] and here[group].runs and not tab:IsSocketGroupWeaponSetLocked(group)
 			and tab:GetSocketGroupWeaponSet(group) ~= env.weaponSet then
 			for _, name in ipairs((groupSkills(group))) do
-				if not seen[name] then
+				-- PoB gives the skill of some effects no name.
+				if name ~= "" and not seen[name] then
 					seen[name], names[#names + 1] = true, name
 				end
 			end

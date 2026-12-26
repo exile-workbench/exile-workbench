@@ -87,20 +87,18 @@ const runsInBoth = ({ weaponSets, skills }: SkillGroup): boolean =>
 /** What the states are read from. */
 type Read = Pick<Imported, 'facts' | 'unusable'>;
 
-const HAND = /^Weapon \d/u;
-const SECOND = / Swap$/u;
+/** The main hand of each set: a shield or a quiver alone is no weapon to fight with. */
+const HANDS = ['Weapon 1', 'Weapon 1 Swap'] as const;
 
 /** He can fight with either, and the JSON does not say with which. */
 const setOfNumbers = ({ mainSkill, items }: BuildFacts): string => {
   const set = mainSkill?.weaponSet ?? null;
-  const hands = items.filter(({ slot }) => HAND.test(slot));
-  const inBoth =
-    hands.some(({ slot }) => SECOND.test(slot)) && hands.some(({ slot }) => !SECOND.test(slot));
+  const inBoth = HANDS.every((hand) => items.some(({ slot }) => slot === hand));
   if (set === null || !inBoth) {
     return '';
   }
   const other = set === 1 ? 2 : 1;
-  return `. Both sets hold a weapon, and the numbers are of set ${String(set)}: if he fights with the other one, make \`change\` with ${allSkillsTo(other)}`;
+  return `. Both sets hold a weapon, and the numbers are of set ${String(set)}: if he fights with the other one, make a \`change\`: ${allSkillsTo(other)}`;
 };
 
 const weaponSetRow = ({ game }: Prepared, { facts, unusable }: Read): string => {

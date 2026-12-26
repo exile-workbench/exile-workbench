@@ -8,17 +8,26 @@ import { sharedPobs, type Opened } from './pob.testkit.ts';
 const GAME_MS = loadScaledMs(90_000);
 const shared = sharedPobs();
 
-// A bow with Lightning Arrow in set 1, a spear with Whirling Slash in set 2, Herald of Thunder and Mirage Deadeye in both.
+const groupOf = (...names: readonly string[]) => ({
+  ...{ kind: 'skill-group', gems: names.map((name) => ({ name })) },
+});
+
+// A bow with Lightning Arrow in set 1, a spear with Whirling Slash in set 2, the others in both. PoB gives the skill that
+// Charged Mark triggers no name, and Eternal Rage reserves in every set: it follows the set in use alone.
 const loaded = async (pob: Opened): Promise<string> =>
-  await pob.made('load', { xml: fileOf('p2-made-two-sets') });
+  await pob.made('change', {
+    build_id: await pob.made('load', { xml: fileOf('p2-made-two-sets') }),
+    changes: [groupOf('Freezing Mark', 'Charged Mark', 'Blasphemy'), groupOf('Eternal Rage')],
+  });
 
 const SPEAR = { kind: 'main-skill', skill: 'Whirling Slash' } as const;
 const ALL = { kind: 'weapon-sets', skill: 'all', sets: [2] } as const;
-const MOVED = /on weapon set 2 now: Herald of Thunder; Mirage Deadeye(?!; Mirage)/u;
+const MOVED =
+  /on weapon set 2 now: Herald of Thunder; Mirage Deadeye; Freezing Mark, Blasphemy; Eternal Rage(?:$|; not on)/mu;
 const STAYS =
   /not on weapon set 2: Lightning Arrow \(Main Hand weapon is not usable with this skill\)/u;
 const APART =
-  'Skills on the other weapon set, counted without what set 2 gives them: Herald of Thunder, Mirage Deadeye. {"kind":"weapon-sets","skill":"all","sets":[2]} puts every skill that can run there on set 2';
+  'Skills on the other weapon set, counted without what set 2 gives them, and what they reserve is not counted unless they reserve on every set: Herald of Thunder, Mirage Deadeye, Freezing Mark, Blasphemy, Eternal Rage. {"kind":"weapon-sets","skill":"all","sets":[2]} puts every skill that can run there on set 2';
 
 describe('all skills on one weapon set', () => {
   it(
@@ -42,6 +51,9 @@ describe('all skills on one weapon set', () => {
         const apart = await pob.answered('stats', { build_id: spear });
         const together = await pob.answered('change', { build_id: spear, changes: [ALL] });
 
+        expect(together.data).toMatchObject({
+          told: [expect.stringMatching(MOVED), expect.stringMatching(STAYS)],
+        });
         for (const { text } of [tried, ranked, together]) {
           expect(text).toMatch(MOVED);
           expect(text).toMatch(STAYS);

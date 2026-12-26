@@ -81,7 +81,7 @@ local function checkSets(group, sets)
 			if runsNowhere(group) then
 				refuse("does-not-fit", name .. " can run in no weapon set of this build: neither holds a weapon it can use")
 			end
-			refuse("not-applied", "PoB counts " .. name .. " in the weapon set " .. set .. " too, whatever is chosen")
+			refuse("not-applied", "PoB keeps " .. name .. " available in the weapon set " .. set .. " too, whatever is chosen")
 		end
 	end
 end
@@ -124,13 +124,14 @@ end
 
 local function namesOf(group)
 	local names, seen = { }, { }
-	for _, skill in ipairs(group.enabled and skillsOf(group) or { }) do
+	local skills = group.enabled and skillsOf(group) or { }
+	for _, skill in ipairs(skills) do
 		local name = nameOf(skill)
-		if not seen[name] then
+		if name ~= "" and not seen[name] then
 			seen[name], names[#names + 1] = true, name
 		end
 	end
-	return names[1] and table.concat(names, "; ")
+	return skills[1] and (names[1] and table.concat(names, ", ") or "a skill with no name")
 end
 
 -- Every group that can run there. One that is off has no skill, so nothing says where it could run.

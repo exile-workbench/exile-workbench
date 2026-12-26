@@ -287,11 +287,13 @@ describe('the text of an import', () => {
       );
 
     expect(told(items, 1)).toContain(
-      '. Both sets hold a weapon, and the numbers are of set 1: if he fights with the other one, make `change` with {"kind":"weapon-sets","skill":"all","sets":[2]}',
+      '. Both sets hold a weapon, and the numbers are of set 1: if he fights with the other one, make a `change`: {"kind":"weapon-sets","skill":"all","sets":[2]}',
     );
     expect(told(items, 2)).toContain('are of set 2');
     expect(told(items, 2)).toContain('"sets":[1]}');
     expect(told(items.slice(0, 1), 1)).not.toContain('numbers are of');
+    const shield = equippedItem({ slot: 'Weapon 2 Swap' });
+    expect(told([...items.slice(0, 1), shield], 1)).not.toContain('numbers are of');
   });
 
   it('begins with what was guessed, then the five states, then what is missing', () => {

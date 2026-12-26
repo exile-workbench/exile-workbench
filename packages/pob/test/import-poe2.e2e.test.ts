@@ -366,7 +366,7 @@ describe('what an import cannot carry', () => {
         `- Config: the level came with it, the resistance penalty is an estimate by his level and his points, -20%: it is 0 to -60 by the level of the area he is in, not by his own, and other in a hideout, \`resistancePenalty\` sets it; 9 quest rewards came with his passives; all else stands at PoB's default, the enemy at the preset "Pinnacle" too`,
         '- Flasks and charms: all off, they give nothing: Thawing Charm, Lesser Life Flask',
         '- Main skill: PoB took the group with the most gems, Lightning Arrow',
-        '- Weapon set of a skill: which one he chose is not known. These can run in both: Fireball. Both sets hold a weapon, and the numbers are of set 1: if he fights with the other one, make `change` with {"kind":"weapon-sets","skill":"all","sets":[2]}',
+        '- Weapon set of a skill: which one he chose is not known. These can run in both: Fireball. Both sets hold a weapon, and the numbers are of set 1: if he fights with the other one, make a `change`: {"kind":"weapon-sets","skill":"all","sets":[2]} puts every skill that can run there on set 2',
         `- Part, stage, minion: PoB's first of each, for the main skill part "Projectile"`,
       ]);
     },
