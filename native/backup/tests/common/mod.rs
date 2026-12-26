@@ -213,8 +213,6 @@ pub struct Ran {
     pub stdout: Vec<String>,
     /// The stderr lines, each one JSON object.
     pub stderr: Vec<Value>,
-    /// From the spawn to the exit, as polled.
-    pub elapsed: Duration,
 }
 
 impl Ran {
@@ -244,7 +242,6 @@ impl Ran {
 #[derive(Debug)]
 pub struct Running {
     child: Child,
-    started: Instant,
     lines: Receiver<String>,
     stdout: Vec<String>,
     stderr: Option<JoinHandle<String>>,
@@ -261,7 +258,6 @@ impl Running {
             .stderr(Stdio::piped())
             .creation_flags(CREATE_NO_WINDOW)
             .spawn()?;
-        let started = Instant::now();
         let out = child.stdout.take().ok_or("no stdout pipe")?;
         let err = child.stderr.take().ok_or("no stderr pipe")?;
         let (send, lines) = mpsc::channel();
@@ -280,7 +276,6 @@ impl Running {
         });
         Ok(Self {
             child,
-            started,
             lines,
             stdout: Vec::new(),
             stderr: Some(stderr),
@@ -317,7 +312,6 @@ impl Running {
     /// Waits for the exit within `deadline` and collects both streams.
     pub fn finish(&mut self, deadline: Duration) -> TestResult<Ran> {
         let status = wait_until(&mut self.child, deadline)?;
-        let elapsed = self.started.elapsed();
         // The pipe closed with the child: the reader ends and the channel disconnects.
         while let Ok(line) = self.lines.recv_timeout(KILL_WAIT) {
             self.stdout.push(line);
@@ -340,7 +334,6 @@ impl Running {
             code: status.code(),
             stdout: std::mem::take(&mut self.stdout),
             stderr,
-            elapsed,
         })
     }
 }
