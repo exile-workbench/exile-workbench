@@ -199,17 +199,13 @@ local function weighed(entry, at)
 	}
 end
 
-local function isSameSkill(a, b)
-	return a.activeEffect.srcInstance == b.activeEffect.srcInstance and a.activeEffect.grantedEffect == b.activeEffect.grantedEffect
-end
-
 -- Runs `act(...)` with `skill` as the build's main one. An item can take a granted group away: the groups are held by themselves, not by their places.
 local function asMain(skill, act, ...)
 	local groups, group = build.skillsTab.socketGroupList, skill.socketGroup
 	local main, chosen = groups[build.mainSocketGroup], group.mainActiveSkill
 	build.mainSocketGroup = isValueInArray(groups, group)
 	for i, one in ipairs(group.displaySkillList) do
-		if isSameSkill(one, skill) then
+		if changes.isSameSkill(one, skill) then
 			group.mainActiveSkill = i
 		end
 	end
@@ -233,7 +229,7 @@ end
 -- already. Only the passes run that a stat of `by` reads. Gives the numbers of the build, and the function for those with an item.
 local function calculatorFor(by, actor)
 	local summons = actor and actor.parent.mainSkill
-	local isMain = summons and isSameSkill(summons, build.calcsTab.mainEnv.player.mainSkill)
+	local isMain = summons and changes.isSameSkill(summons, build.calcsTab.mainEnv.player.mainSkill)
 	local own = reads(by, false)
 	local quick, base = build.calcsTab:GetMiscCalculator()
 	if isMain or not summons or not reads(by, true) then

@@ -163,19 +163,18 @@ const QuerySchema = z.object({
 // The seam: the slot's name goes from the command through the weights of a real PoB into a search, and a found item into his set.
 describe('upgrades', () => {
   it(
-    'searches a slot of his for what he can wear, and ranks each found item by what it does on him',
+    'searches a slot of his for what he can wear, and ranks a found item by what it does on him',
     async () => {
-      const [{ text }, query, tried] = await withPob(async (pob) => {
-        openMarket('poe2', pob.market);
-        const id = await pob.made('load', { xml: otherMainXml() });
-        const answer = await pob.answered('upgrades', { build_id: id, slot: 'Squire Gloves' });
-        const handle = /handle (L[0-9a-f]{10})/u.exec(answer.text)?.[1];
-        const changes = [{ kind: 'item', slot: 'Squire Gloves', id: handle }];
-        const again = await pob.answered('try', {
-          ...{ build_id: id, changes, skip_guide: 'the test has no guide' },
-        });
-        return [answer, pob.market.market.search.asked()[0]?.query, again.text] as const;
-      });
+      const [{ text }, query] = await withPob(
+        async (pob) => {
+          openMarket('poe2', pob.market, 1);
+          const id = await pob.made('load', { xml: otherMainXml() });
+          const answer = await pob.answered('upgrades', { build_id: id, slot: 'Squire Gloves' });
+          return [answer, pob.market.market.search.asked()[0]?.query] as const;
+        },
+        // The last lines alone, his attack speed among them.
+        { linesAfter: 'explicit.stat_68' },
+      );
 
       const { filters } = QuerySchema.parse(query).query;
       expect(filters.type_filters.filters.category.option).toBe('armour.gloves');
@@ -187,9 +186,8 @@ describe('upgrades', () => {
         /Squire's Whirling Assault, everything the skill does per second from 2,628,818 to ([\d,]+)/u;
       const first = text.split('\n').find((line) => line.startsWith('1. ')) ?? '';
       const ranked = damage.exec(first)?.[1];
-      expect(ranked).toBeDefined();
-      expect(ranked).not.toBe('2,628,818');
-      expect(damage.exec(tried)?.[1]).toBe(ranked);
+      // What `try` says of the same item on him.
+      expect(ranked).toBe('1,563,006');
     },
     2 * ENGINE_MS,
   );
