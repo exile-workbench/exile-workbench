@@ -20,6 +20,7 @@ import {
   squireXml,
   summonSquire,
   twoSkillsXml,
+  weakXml,
 } from './squire.testkit.ts';
 import { refusalOf, toldOf } from './try.testkit.ts';
 
@@ -48,6 +49,14 @@ describe('a build with a Squire', () => {
       }
       expect(facts.squire).toEqual({
         ...{ itemSetId: 2, itemSet: 'sq', skill: 'Whirling Assault', disabled: null },
+        level: 95,
+        // Level 20 of his gem gives 120 of each. Two of the gems in it ask for Strength alone, one for Intelligence alone, one for Dexterity and Intelligence.
+        attributes: {
+          str: { total: 846, from: { gem: 120, socketed: 100, gear: 220, rest: 406 } },
+          dex: { total: 160, from: { gem: 120, socketed: 25, gear: 15, rest: 0 } },
+          int: { total: 210, from: { gem: 120, socketed: 75, gear: 15, rest: 0 } },
+        },
+        unmet: [],
         // He is the main skill here, so his pass is the main one.
         read: facts.config.read,
       });
@@ -130,6 +139,36 @@ describe('a build with a Squire', () => {
       ]);
       expect(outputs.get('Test.passes')).toBe(1);
       expect(outputs.get('Test.cacheKept')).toBe(true);
+    },
+    ENGINE_MS,
+  );
+
+  // The staff asks for level 78 and 127 Dexterity, the gloves for level 65, the boots for level 80.
+  it(
+    "names what he wears without the level or the attribute for it, by his own and not the character's",
+    async () => {
+      const { outputs, facts } = await onEngine('pob2', async (ask) => measured(ask, weakXml()), [
+        join(import.meta.dirname, 'squire-cannot-wear.lua'),
+      ]);
+
+      expect(facts.squire?.level).toBe(59);
+      expect(facts.squire?.unmet).toEqual([
+        { slot: 'Squire Weapon 1', what: 'level', need: 78, have: 59 },
+        { slot: 'Squire Weapon 1', what: 'dex', need: 127, have: 124 },
+        { slot: 'Squire Gloves', what: 'level', need: 65, have: 59 },
+        { slot: 'Squire Boots', what: 'level', need: 80, have: 59 },
+      ]);
+      const told = [...outputs].filter(([name]) => name.startsWith('Test.'));
+      expect(new Map(told)).toEqual(
+        new Map([
+          [
+            'Test.Squire Weapon 1',
+            'needs level 78, the Squire has 59; needs 127 Dexterity, the Squire has 124',
+          ],
+          ['Test.Squire Gloves', 'needs level 65, the Squire has 59'],
+          ['Test.Squire Boots', 'needs level 80, the Squire has 59'],
+        ]),
+      );
     },
     ENGINE_MS,
   );
@@ -239,6 +278,7 @@ describe('a Squire the build gives no gear', () => {
 
       expect(facts.squire).toEqual({
         ...{ itemSetId: null, itemSet: null, skill: null, disabled: null, read: [] },
+        ...{ level: null, attributes: null, unmet: [] },
       });
       expect([...outputs.keys()].filter((name) => /^(?:Squire|Minion)\./u.test(name))).toEqual([]);
       expect(facts.items.filter(({ slot }) => slot.startsWith('Squire '))).toEqual([]);

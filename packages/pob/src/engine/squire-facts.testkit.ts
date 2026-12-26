@@ -1,0 +1,13 @@
+// Test kit of what the engine reads of a Squire: one with gear of his own who meets every need. Test code only: nothing in the package imports it.
+import type { SquireFacts } from './squire-facts.ts';
+
+export const HIS_FACTS: SquireFacts = {
+  ...{ itemSetId: 2, itemSet: 'sq', skill: 'Sunder', disabled: null, read: [] },
+  level: 67,
+  attributes: {
+    str: { total: 610, from: { gem: 96, socketed: 50, gear: 17, rest: 447 } },
+    dex: { total: 88, from: { gem: 48, socketed: 25, gear: 15, rest: 0 } },
+    int: { total: 96, from: { gem: 96, socketed: 0, gear: 0, rest: 0 } },
+  },
+  unmet: [],
+} as const;

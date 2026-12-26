@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { corpusState, mainSkill } from '../answers/answers.testkit.ts';
 import { ordinal } from '../builds/build-id.ts';
 import type { BuildFacts, Measurement, PobValue } from '../engine/protocol.ts';
+import { HIS_FACTS } from '../engine/squire-facts.testkit.ts';
 import { BETTER_WHEN_LOWER, isBetterWhenLower } from './better-when-lower.ts';
 import { BySchema, rulerOf, squireRulers } from './score.ts';
 import type { By } from './score.ts';
@@ -257,17 +258,10 @@ describe('the stats that are better when lower', () => {
 });
 
 describe('a change of what the Squire wears', () => {
-  const SQUIRE = {
-    itemSetId: 2,
-    itemSet: 'sq',
-    skill: 'Sunder',
-    disabled: null,
-    read: [],
-  } as const;
   const HIS = { 'Squire.CombinedDPS': 2000, 'Squire.TotalEHP': 100 } as const;
   const withHim = (
     outputs: Moves,
-    squire: NonNullable<BuildFacts['squire']> = SQUIRE,
+    squire: NonNullable<BuildFacts['squire']> = HIS_FACTS,
   ): Measurement => {
     const made = moved(outputs);
     return { ...made, facts: { ...made.facts, squire } };
@@ -294,7 +288,7 @@ describe('a change of what the Squire wears', () => {
   });
 
   it('has no score where he had no gear before, and is no matter of his without him', () => {
-    const bare = { ...SQUIRE, itemSet: null };
+    const bare = { ...HIS_FACTS, itemSet: null };
     const first = squireRulers('poe2', withHim({}, bare))([mace]);
     expect(first?.weigh(withHim(HIS)).score).toBeNull();
     expect(squireRulers('poe2', withHim(HIS))([ring])).toBeNull();
