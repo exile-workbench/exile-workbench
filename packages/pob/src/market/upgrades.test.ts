@@ -206,7 +206,8 @@ describe('a build with a Squire', () => {
       ...{ totalDps: 300, attacksPerSecond: 1, critChance: 5 },
     };
     const lower = {
-      ...{ name: 'Squire.TotalDPS', from: { kind: 'computed', value: 1000 } },
+      name: 'Squire.TotalDPS',
+      from: { kind: 'computed', value: 1000 },
       to: { kind: 'computed', value: 400 },
     } as const;
     const needsWith = async (moved: readonly (typeof lower)[]) => {

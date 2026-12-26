@@ -56,10 +56,10 @@ const DEFAULT_BY = [
 ] as const satisfies By;
 
 /** What a change of the Squire's gear alone is scored by. */
-export const HIS_BY = [
+export const HIS_BY: By = [
   { stat: `${HIS_OUTPUT}CombinedDPS`, weight: 1 },
   { stat: `${HIS_OUTPUT}${POOL}`, weight: 0.5 },
-] as const satisfies By;
+] as const;
 
 /** A stat of the run: what the head of an answer names. */
 type RulerStat = WeightedStat & { readonly label: string; readonly lessIsBetter: boolean };

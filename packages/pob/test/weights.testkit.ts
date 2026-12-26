@@ -4,7 +4,7 @@ import type { Ask } from './corpus.testkit.ts';
 
 type Page = Exclude<Weighed, { readonly refused: unknown }>;
 
-export const weighedOf = async (ask: Ask, request: WeightsRequest): Promise<Weighed> => {
+const weighedOf = async (ask: Ask, request: WeightsRequest): Promise<Weighed> => {
   const answer = await ask(request);
   if (!answer.ok) {
     throw new Error(`${answer.code}: ${answer.message}`);
