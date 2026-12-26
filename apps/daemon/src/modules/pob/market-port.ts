@@ -1,6 +1,6 @@
 // The market's port over the daemon's own parts: the peer `agentDoors`, the item copy writer and
 // the item names. marketPortOf. Nothing here sends: a door does, through the bank.
-import type { Game, Spend } from '@exile-workbench/contracts';
+import type { AgentSearchAnswer, Game, Spend } from '@exile-workbench/contracts';
 import type {
   MarketAnswer,
   MarketCall,
@@ -17,7 +17,10 @@ export type MarketDoors = Pick<
   NonNullable<Peers['agentDoors']>,
   'search' | 'price' | 'rates' | 'ninja' | 'itemFilters'
 >;
-type PortContext = Pick<BaseContext, 'leagueOf' | 'gameData' | 'gameDataOf' | 'daemon'> & {
+type PortContext = Pick<
+  BaseContext,
+  'leagueOf' | 'gameData' | 'gameDataOf' | 'daemon' | 'ownAccounts'
+> & {
   readonly peers: { readonly agentDoors?: MarketDoors };
 };
 type FormRequest = Extract<Parameters<MarketDoors['price']>[0], { readonly form: unknown }>;
@@ -132,6 +135,23 @@ const doorCall =
     return outcome.ok ? outcome.answer : refusalOf(ctx, wanted.game, outcome);
   };
 
+/** The answer without the listings of these accounts, which are not counted either. */
+const withoutSellers = (
+  answer: AgentSearchAnswer,
+  accounts: readonly string[],
+): AgentSearchAnswer => {
+  const { total, idsAvailable } = answer;
+  const listings = answer.listings.filter(
+    ({ seller }) => seller === null || seller === '' || !accounts.includes(seller),
+  );
+  const left = answer.listings.length - listings.length;
+  return {
+    ...answer,
+    ...{ listings, idsAvailable: idsAvailable - left },
+    total: total === null ? null : total - left,
+  };
+};
+
 /** A listing goes as the row it was fetched in, its own id left out of the asks that are counted. */
 const formOf = (form: PriceAsk['form']): Pick<FormRequest, 'form' | 'excludeListingIds'> => {
   if (form.kind === 'text') {
@@ -177,7 +197,12 @@ const itemCopy: MarketPort['itemCopy'] = async (ask, signal) => {
 
 /** The peers are read at each call, so a module that is not there is seen as it is then. */
 export const marketPortOf = (ctx: PortContext): MarketPort => ({
-  search: doorCall(ctx, async (doors, ask, signal) => doors.search(ask, signal)),
+  search: doorCall(ctx, async (doors, { leaveOutOwn, ...ask }, signal) => {
+    const found = await doors.search(ask, signal);
+    return found.ok && leaveOutOwn === true
+      ? { ...found, answer: withoutSellers(found.answer, ctx.ownAccounts()) }
+      : found;
+  }),
   price: doorCall(ctx, async (doors, { form, ...ask }, signal) =>
     doors.price({ ...ask, ...formOf(form) }, signal),
   ),

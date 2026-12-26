@@ -127,6 +127,7 @@ const uniquePrice = (
       listingCount: o.listingCount,
     })),
     ...(line.thin ? { thin: true as const } : {}),
+    ...(line.corrupted === undefined ? {} : { corrupted: line.corrupted }),
   };
 };
 

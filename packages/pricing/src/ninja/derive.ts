@@ -119,7 +119,7 @@ const uniqueLineOf = (
   divineChaos: number,
 ): { readonly name: string; readonly line: NinjaUniqueLine } | null => {
   const byBase = type !== 'UniqueFlasks';
-  const { name, primaryValue: divines, baseType } = line;
+  const { name, primaryValue: divines, baseType, corrupted } = line;
   if (name === undefined || !isPositive(divines) || (byBase && baseType === undefined)) {
     return null;
   }
@@ -133,6 +133,7 @@ const uniqueLineOf = (
       chaos: divines * divineChaos,
       listingCount,
       thin: isThinUniqueLine(listingCount),
+      ...(corrupted === undefined ? {} : { corrupted }),
     },
   };
 };
