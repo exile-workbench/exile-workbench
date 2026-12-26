@@ -192,7 +192,7 @@ describe('agent item filters, PoE2', () => {
     ).toEqual([true]);
     expect(familyView(answer.body).unmapped).toContain(line);
     expect(createHash('sha256').update(JSON.stringify(answer), 'utf8').digest('hex')).toBe(
-      '3bad44733a3cffa614c450300a4c7ff957cb494762d945f2c4ecceeaeb37aadd',
+      '8f5f1969bf1bd51efa2f4b41eed21b4dc79327056f4d6838d54fdb77129139e5',
     );
   });
   // A crest shield (Blacksteel Crest Shield: armour 145, energy shield 40 in
@@ -201,8 +201,10 @@ describe('agent item filters, PoE2', () => {
     const head = `Item Class: Shields\nRarity: Rare\nKraken Guard\nBlacksteel Crest Shield\n--------\nArmour: 205 (augmented)\nEnergy Shield: 90 (augmented)\n--------\nItem Level: 79\n--------\n`;
     const mods = `{ Prefix Modifier "Lacquered" (Tier: 5) — Defences }\n+60(52-73) to Armour\n{ Prefix Modifier "Shining" (Tier: 5) — Defences }\n+50(45-55) to maximum Energy Shield\n{ Prefix Modifier "Vigorous" (Tier: 3) — Life }\n+176(175-189) to maximum Life`;
     const answer = await post(await serve(), askOf(`${head}${mods}`, 'poe2'));
-    // Life and energy shield on their pseudo totals, the armour line on the armour-local id, never 809229260.
-    const ids = `200 pseudo.pseudo_total_life pseudo.pseudo_total_energy_shield explicit.stat_3484657501 unmapped:`;
+    // Life and energy shield on their pseudo totals and their own ids, the armour line on the armour-local id, never 809229260.
+    const sent =
+      'pseudo.pseudo_total_life pseudo.pseudo_total_energy_shield explicit.stat_3484657501';
+    const ids = `200 ${sent} explicit.stat_3299347043 explicit.stat_4052037485 unmapped:`;
     const view = familyView(answer.body);
     expect(
       `${String(answer.status)} ${view.mapped.map((m) => m[1]).join(' ')} unmapped:${view.unmapped.join()}`,

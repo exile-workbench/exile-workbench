@@ -18,6 +18,5 @@ export const presetRows = (deps: BuildDeps, req: BuildRequest): Result<PresetRow
   if (preset === null) {
     return { ok: true, value: [] };
   }
-  // PoE2 only; the PoE1 rows (`poe1/build-input.ts`) take no pseudo source rows.
   return presetRowsWithPseudoSources(preset.presetStats);
 };

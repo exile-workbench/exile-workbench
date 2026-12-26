@@ -8,15 +8,11 @@ import type { AptCore } from '../apt/core.ts';
 import type { BuildRequest, Rung0Outcome } from '../build-input.ts';
 import { ee2Parse } from '../ee2/parse.ts';
 import { copyDoubts, withDoubts } from '../rung0/copy-doubts.ts';
+import { presetRowsWithPseudoSources } from '../rung0/pseudo-source-rows.ts';
 import { ignoredLines, type ItemRefusal } from '../rung0/refusals.ts';
 import { rung0Hash } from '../rung0/rung0-hash.ts';
 import { pricingFilters, searchFiltersOf } from '../rung0/search-filters.ts';
-import {
-  ee2StatsOf,
-  presetRowsOf,
-  selectRung0Stats,
-  type PresetRow,
-} from '../rung0/stat-selection.ts';
+import { ee2StatsOf, selectRung0Stats, type PresetRow } from '../rung0/stat-selection.ts';
 import type { UniqueRecord } from '../rung0/unique-candidates.ts';
 import { cutLines } from './cut-line.ts';
 import type { Poe1ExchangeRecord } from './exchange.ts';
@@ -389,7 +385,7 @@ export const buildPoe1Input = (deps: Poe1BuildDeps, asked: BuildRequest): Outcom
   tracePoe1Input(deps, asked).outcome;
 
 /**
- * The copy's APT active preset rows with a trade id (`presetRowsOf`), a group's members included, for the
+ * The copy's APT active preset rows with a trade id (`presetRowsWithPseudoSources`), a group's members included, for the
  * agent item filters door, off the same trace as the price input. A refused copy and rows that do not read are the
  * error, never an empty list; a route with no preset (exchange, unique candidates) has none.
  */
@@ -401,6 +397,5 @@ export const poe1PresetRows = (
   if (!outcome.ok) {
     return { ok: false, error: outcome.error.error };
   }
-  const rows = ee2StatsOf((presetStats ?? []).flatMap(groupMembers));
-  return rows.ok ? { ok: true, value: presetRowsOf(rows.value) } : rows;
+  return presetRowsWithPseudoSources((presetStats ?? []).flatMap(groupMembers));
 };

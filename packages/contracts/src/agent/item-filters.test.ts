@@ -27,7 +27,7 @@ describe('agent item filters', () => {
       ...casesOf('agent-item-filters.json'),
       ...casesOf('agent-item-filters-poe2.json'),
     ];
-    expect(cases).toHaveLength(17);
+    expect(cases).toHaveLength(19);
     for (const c of cases) {
       expect(AgentItemFiltersRequestSchema.safeParse(c['request']).success).toBe(true);
       expect(AgentItemFiltersAnswerSchema.safeParse(c['response']).success).toBe(true);
