@@ -69,7 +69,7 @@ const NOW_MS = new Date(2026, 10, 1, 14, 7).getTime();
 
 // The fake reads resolve in microtasks: a few ticks settle them with no real timer (unit layer).
 const settle = async (): Promise<void> => {
-  for (let tick = 0; tick < 6; tick += 1) {
+  for (let tick = 0; tick < 12; tick += 1) {
     await nextTick();
   }
 };
@@ -285,7 +285,7 @@ describe('launcher app', () => {
 
   // D-S16-X11: trade off (no contact in the settings answer) makes no leagues read, the field says why.
   const tradeOffHint =
-    'a list to pick from comes here from the trade site once your e-mail is saved';
+    'a list to pick from comes here from the trade site once your e-mail is saved and the daemon has restarted';
   const NO_CONTACT = 'Your e-mail: type it under Trade site, Contact, and press Save.';
   const NO_SESSION = 'Your sign-in to the trade site: sign in on the Path of Exile website';
   const NEEDS = 'To price items Exile Workbench needs';

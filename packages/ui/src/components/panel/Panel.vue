@@ -12,7 +12,7 @@ const props = defineProps<{ title?: string }>();
       <h2 v-if="props.title !== undefined" class="shrink-0 font-medium">
         {{ props.title }}
       </h2>
-      <div class="ml-auto flex flex-wrap items-center justify-end gap-2">
+      <div class="ml-auto flex min-w-0 flex-wrap items-center justify-end gap-2">
         <slot name="actions" />
       </div>
     </header>

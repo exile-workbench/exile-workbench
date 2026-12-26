@@ -12,7 +12,7 @@ const props = defineProps<{
 const model = defineModel<string>({ required: true });
 
 const TRADE_OFF_HINT =
-  'a list to pick from comes here from the trade site once your e-mail is saved';
+  'a list to pick from comes here from the trade site once your e-mail is saved and the daemon has restarted';
 
 const options = computed((): readonly SelectOption[] => {
   const ids = props.leagues === null || props.leagues === 'trade-off' ? [] : props.leagues;

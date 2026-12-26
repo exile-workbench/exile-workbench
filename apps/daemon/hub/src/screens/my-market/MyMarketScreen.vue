@@ -147,7 +147,11 @@ const pickSort = (key: SortKey): void => {
   <TooltipProvider>
     <Panel title="My market" class="w-full">
       <template #actions>
-        <ToggleGroup v-model="group" v-bind="{ ariaLabel: 'triage' }">
+        <ToggleGroup
+          v-model="group"
+          v-bind="{ ariaLabel: 'triage' }"
+          class="h-auto min-h-7 flex-wrap justify-end"
+        >
           <Tooltip v-for="g in GROUPS" :key="g.key">
             <TooltipTrigger as-child>
               <ToggleGroupItem :value="g.key" class="whitespace-nowrap">

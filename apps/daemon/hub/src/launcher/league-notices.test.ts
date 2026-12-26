@@ -60,7 +60,12 @@ const answerOf = (world: World, path: string, init: HubInit | undefined): HubRea
   if (path === '/leagues/switch') {
     return { kind: 'ok', status: 200, value: init?.body };
   }
-  const trade = { name: 'trade', schema: null, value: {}, restartNeeded: true };
+  const trade = {
+    name: 'trade',
+    schema: null,
+    value: { contact: 'you@example.com' },
+    restartNeeded: true,
+  };
   return { kind: 'ok', status: 200, value: { ok: true, sections: [trade] } };
 };
 
@@ -188,9 +193,12 @@ describe('Configure league notices', () => {
     '$state nobody asks for the list, so nothing is said of it; a restart owed: $restart',
     async ({ tradeError, restart }) => {
       const unknown = watch({ list: 'unknown', listed: null, readAtMs: null, unknownSinceMs: 0 });
-      const wrapper = await mountOf({ ...worldOf(unknown), tradeError });
+      const world = { ...worldOf(unknown), tradeError };
+      const wrapper = await mountOf(world);
       expect(wrapper.text()).not.toContain('league list unknown');
       expect(wrapper.text().includes('Your e-mail is saved')).toBe(restart);
+      // The daemon would refuse it: a red line in the console for a state that is expected.
+      expect(world.calls.map(({ path }) => path)).not.toContain('/trade2/data/leagues');
     },
   );
 

@@ -11,8 +11,10 @@ const NOT_TOP_LEVEL = { ok: false, error: 'not a top-level page load' } as const
 const NOT_BUILT = { code: 'not_found', message: 'the Hub is not built' } as const;
 
 const BUS_PATH = '/bus';
-// A document answers text/html, a redirect no body: only the guards' replies and the root's 500 are JSON (TS-MOD-24).
+// A document answers text/html: only the guards' replies and the root's 500 are JSON (TS-MOD-24).
 const ERROR_ONLY = { response: { ...GUARD_REPLIES, 500: ApiErrorSchema } } as const;
+/** A redirect has no body. */
+const RedirectSchema = z.undefined();
 // R4: a document's framed load is refused 403 by refuseFramed, the same status as the Origin guard's.
 const NotTopLevelSchema = z.strictObject({
   ok: z.literal(false),
@@ -53,7 +55,7 @@ const tokenMeta = (token: string): string => `<meta name="ew-token" content="${t
 const registerRoot = (app: FastifyInstance, token: string): void => {
   app.get(
     '/',
-    { schema: { response: { ...ERROR_ONLY.response, 404: ApiErrorSchema } } },
+    { schema: { response: { ...ERROR_ONLY.response, 302: RedirectSchema, 404: ApiErrorSchema } } },
     async (request, reply) => {
       if (request.headers.accept?.includes('text/html') === true) {
         // 302: a browser keeps a permanent redirect for good.
@@ -73,7 +75,11 @@ export const registerDocuments = (
   options: { readonly build: HubBuild | null; readonly token: string },
 ): void => {
   registerRoot(app, options.token);
-  app.get('/hub', { schema: ERROR_ONLY }, async (_request, reply) => reply.redirect('/hub/', 308));
+  app.get(
+    '/hub',
+    { schema: { response: { ...ERROR_ONLY.response, 308: RedirectSchema } } },
+    async (_request, reply) => reply.redirect('/hub/', 308),
+  );
   const build = options.build;
   if (build === null) {
     app.get(

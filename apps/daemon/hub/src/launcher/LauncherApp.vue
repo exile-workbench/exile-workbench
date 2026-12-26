@@ -24,8 +24,6 @@ const deps = useHubDeps();
 const sections = ref<readonly SettingsSection[]>([]);
 
 const listed = ref<readonly string[] | null>(null);
-const tradeOff = ref(false);
-const leagues = computed(() => (tradeOff.value ? 'trade-off' : listed.value));
 const failure = ref<string | null>(null);
 const leaguesAsked = ref(false);
 // S16 R41, R44: the league notices of both games and the session flag, from /status.
@@ -44,8 +42,11 @@ const missing = computed(() =>
       }),
 );
 
-const tradeOnOf = (list: readonly SettingsSection[]): boolean =>
-  hasContact(list.find((section) => section.name === 'trade')?.value);
+// A contact saved since the daemon's start is not used before the next one: until then the list would be refused.
+const tradeOff = computed(
+  () => !hasContact(trade.value?.value) || leagueSwitch.unsent.value !== null,
+);
+const leagues = computed(() => (tradeOff.value ? 'trade-off' : listed.value));
 
 // R19: GGG's ids in GGG's order, null (a plain input) when the list failed; a failure clears the latch so the next reload asks again (B-W1).
 const loadLeagues = async (): Promise<void> => {
@@ -67,16 +68,19 @@ const loadSettings = async (): Promise<void> => {
   }
   sections.value = answer.value.sections;
   failure.value = null;
-  tradeOff.value = !tradeOnOf(answer.value.sections);
+};
+
+// The settings and /status say whether the daemon can ask for the leagues at all: both first.
+const loadAll = async (): Promise<void> => {
+  await Promise.all([loadSettings(), leagueSwitch.load()]);
   if (!tradeOff.value && !leaguesAsked.value) {
     leaguesAsked.value = true;
-    loadLeagues().catch(onFault);
+    await loadLeagues();
   }
 };
 
 const reload = (): void => {
-  loadSettings().catch(onFault);
-  leagueSwitch.load().catch(onFault);
+  loadAll().catch(onFault);
 };
 
 // A switch re-reads the sections itself: a trade form left on the old league would write it back on Save, and the

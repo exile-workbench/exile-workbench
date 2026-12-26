@@ -24,11 +24,12 @@ const TEST_TIMEOUT_MS = loadScaledMs(40_000);
 // A route that reads no body declares none: its answer is the whole contract. Each entry names why: /shutdown and
 // /restart answer in their own onRequest, before Fastify parses a body (lifecycle module).
 const BODYLESS_POST = /^\/(?:shutdown|restart)$/;
-// A route whose success is no JSON declares no 2xx schema, its 500 stays required (S14): GET /hub only redirects
-// (308), GET /hub/ and every other Hub document answer text/html, a Hub asset its bytes, GET /bus upgrades (101), a
-// plugin's overlay file its bytes (S48 R14).
+// A route that answers a success declares its 2xx schema, one that only leads elsewhere its 3xx one.
+const SUCCESS = /^[23]/;
+// A route whose success is no JSON declares neither, its 500 stays required (S14): GET /hub/ and every other Hub
+// document answer text/html, a Hub asset its bytes, GET /bus upgrades (101), a plugin's overlay file its bytes (S48 R14).
 const NON_JSON_SUCCESS =
-  /^GET \/(hub|hub\/|hub\/[\w.-]+\.html|hub\/assets\/[\w.-]+|bus|v1\/plugins\/:name\/overlay\/:hash\/\*)$/;
+  /^GET \/(hub\/|hub\/[\w.-]+\.html|hub\/assets\/[\w.-]+|bus|v1\/plugins\/:name\/overlay\/:hash\/\*)$/;
 const HAS_PARAM = /\/:\w+/;
 const BODY_METHODS = /^(POST|PUT|PATCH)$/;
 // The statuses the onRequest guards answer with on any route: Host 421, Origin 403, X-APT-Token 401.
@@ -96,7 +97,7 @@ const violations = (routes: readonly SeenRoute[]): readonly string[] =>
     if (HAS_PARAM.test(route.url) && !route.params) {
       found.push(`${name}: no params schema`);
     }
-    if (!NON_JSON_SUCCESS.test(name) && !route.response.some((status) => status.startsWith('2'))) {
+    if (!NON_JSON_SUCCESS.test(name) && !route.response.some((status) => SUCCESS.test(status))) {
       found.push(`${name}: no 2xx response schema`);
     }
     // Default-deny (TS-MOD-24): an error status is declared or the route fails, an absent one is never allowed.

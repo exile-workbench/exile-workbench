@@ -200,9 +200,9 @@ const QUEST_POINTS = {
     [1, 0],
     [16, 4],
     [33, 8],
-    [46, 12],
+    [45, 12],
     [54, 16],
-    [61, 20],
+    [60, 20],
     [65, 24],
   ],
 } as const satisfies Readonly<Record<Game, readonly (readonly [level: number, points: number])[]>>;

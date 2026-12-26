@@ -174,6 +174,7 @@ export const REAL_PROGRAMS = [
       'apps/daemon/test/hub-session-refused.e2e.test.ts',
       'apps/daemon/test/hub.e2e.test.ts',
       'apps/daemon/test/import-session.e2e.test.ts',
+      'apps/daemon/test/first-use.e2e.test.ts',
       'apps/daemon/test/launcher-page.e2e.test.ts',
       'apps/daemon/test/plugins.e2e.test.ts',
       'apps/daemon/test/poe1-price.e2e.test.ts',
