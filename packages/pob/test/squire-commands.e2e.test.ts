@@ -43,6 +43,9 @@ describe('load', () => {
         "Conditions assumed for the Squire by the config: a link of the player is on him (linkedToMinion); the banner is planted (bannerPlanted); the player stands in his Presence, where the 'Allies in your Presence' lines of his gear count for the player, likely, not proven in the game (playerInSquirePresence); different skills used in the past 8 seconds (squireSkillsUsed = 1)",
       );
       expect(text).toMatch(/^.*Off for the Squire.*\(squireNotDamagedRecently\)$/mu);
+      expect(text).toContain(
+        'The Squire is level 95 and has Strength 846 (gem 120, gems in it 100, gear 220, else 406), Dexterity 160 (gem 120, gems in it 25, gear 15), Intelligence 210 (gem 120, gems in it 75, gear 15).',
+      );
       expect(text).toContain('Not counted for the Squire: charges his gear shares');
       expect(text).toContain(
         'one Whirling Assault is counted at 9 hits on a target that stays in reach',
