@@ -165,6 +165,19 @@ describe('outfit', () => {
     expect(text).toContain('A slot that was not searched keeps its worn item');
   });
 
+  it('names the found items that stand in no set, with the reason', async () => {
+    const listings = [{ id: 'dear', amount: 3, currency: 'mirror', divine: null }];
+    const { answer } = await outfit({
+      before: ({ market }) => {
+        market.search.standing(() =>
+          madeSearch({ game: 'poe2', queryId: 'q', total: 1, listings }),
+        );
+      },
+    });
+
+    expect(textOf(valueIn(answer))).toMatch(/In no set, the price cannot be compared: \d+ items/u);
+  });
+
   it('answers the best measured so far when it is cut short, and says so', async () => {
     const { answer } = await outfit({
       onReport: ({ setsMeasured }, { run }) => {

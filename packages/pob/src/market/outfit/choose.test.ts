@@ -54,7 +54,7 @@ describe('the candidates of a slot', () => {
     );
     const few = fewOf([
       ...many,
-      item('Belt', 'breaks', { divine: 1, score: 0.9, breaks: true }),
+      item('Belt', 'breaks', { divine: 0.05, score: 0.05, breaks: true }),
       item('Belt', 'repairs', { divine: 0.5, score: -0.1, effects: [40] }),
     ]).map(({ id }) => id);
 

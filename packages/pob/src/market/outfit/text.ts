@@ -5,7 +5,7 @@ import { listOf } from '../../commands/words.ts';
 import { itemTitle } from '../../compare/breaks.ts';
 import { changeText, rowText } from '../../measure/order.ts';
 import type { MeasuredRow } from '../../measure/row.ts';
-import { lookedSlots } from '../gains.ts';
+import { lookedSlots, partsOf } from '../gains.ts';
 import { cutText, headLines, lookText, notSearchedLines, type TextParts } from '../head.ts';
 import { askedText } from '../price/answer.ts';
 import { detailLines, indented, listedText, titled, titleOf } from '../rows.ts';
@@ -142,6 +142,32 @@ const slotCounts = ({ counts, found }: Outfit): readonly string[] => {
   ];
 };
 
+/** The found items that stand in no set, with the reason. */
+const unusedLines = ({ found }: Outfit): readonly string[] => {
+  const parts = searchedSlots(found).map(partsOf);
+  const [notModelled, notComparable, noNumbers] = [
+    parts.flatMap((slot) => slot.notModelled).length,
+    parts.flatMap((slot) => slot.notComparable).length,
+    parts.flatMap((slot) => slot.noNumbers),
+  ];
+  const why = noNumbers[0]?.row.reason?.message ?? '';
+  return [
+    ...(notModelled === 0
+      ? []
+      : [
+          `In no set, Path of Building has no model for what they do: ${countText(notModelled, 'item')}`,
+        ]),
+    ...(notComparable === 0
+      ? []
+      : [`In no set, the price cannot be compared: ${countText(notComparable, 'item')}`]),
+    ...(noNumbers.length === 0
+      ? []
+      : [
+          `In no set, Path of Building gave no numbers: ${countText(noNumbers.length, 'item')}, the first one because ${why}`,
+        ]),
+  ];
+};
+
 /** What cut the searches short, each reason once with its slots. */
 const cutLines = ({ found, missed }: Outfit): readonly string[] => {
   const cut = searchedSlots(found).flatMap(({ slot, looks: { leftOut } }) =>
@@ -215,6 +241,7 @@ export const outfitRows = (answer: Outfit, parts: TextParts, stands: string): re
       heldLine(answer),
       countsLine(answer),
       ...slotCounts(answer),
+      ...unusedLines(answer),
       ...unprovenLines(found),
       ...buildLines(found),
     ]),
