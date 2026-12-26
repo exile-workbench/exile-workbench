@@ -43,6 +43,11 @@ export const slotsOf =
 
 type Places = { readonly places: readonly Place[]; readonly skipped: readonly SlotOutcome[] };
 
+/** A weapon of the set the numbers are not measured on changes none of them. */
+const isIdle = ({ worn }: Place): boolean => worn?.use === 'other-weapon-set';
+
+const IDLE = 'it is on the weapon set that is not in use, so nothing it does is in the numbers';
+
 export const placesOf = async (
   opened: Opened,
   { slots }: Pick<OutfitAsk, 'slots'>,
@@ -57,7 +62,12 @@ export const placesOf = async (
   const { places, skipped } = await chosenSlots(opened);
   const his = hisWorn(base).map((worn): Place => ({ slot: worn.slot, worn }));
   return {
-    places: [...places, ...his],
-    skipped: skipped.filter(({ slot }) => !his.some((place) => place.slot === slot)),
+    places: [...places.filter((place) => !isIdle(place)), ...his],
+    skipped: [
+      ...places
+        .filter(isIdle)
+        .map((place): SlotOutcome => ({ ...place, kind: 'skipped', why: IDLE })),
+      ...skipped.filter(({ slot }) => !his.some((place) => place.slot === slot)),
+    ],
   };
 };

@@ -276,6 +276,23 @@ describe('outfit', () => {
     expect(world.market.calls().search).toBeLessThanOrEqual(36);
   });
 
+  it('searches the weapons of the set in use, the second one too, and names the idle ones', async () => {
+    const idle = ['Weapon 1', 'Weapon 2'].map((slot) => worn(slot, { use: 'other-weapon-set' }));
+    const inUse = ['Weapon 1 Swap', 'Weapon 2 Swap'].map((slot) =>
+      worn(slot, slot.startsWith('Weapon 1') ? { type: 'Sceptre' } : { type: 'Shield' }),
+    );
+    const value = valueIn(
+      (await outfit({ items: [...idle, ...inUse], ask: { slots: null } })).answer,
+    );
+
+    expect(value.counts.map(({ slot }) => slot).slice(0, 3)).toEqual([
+      ...['Weapon 1 Swap', 'Weapon 2 Swap', 'Helmet'],
+    ]);
+    expect(textOf(value)).toContain(
+      'Not searched: Weapon 1, Weapon 2: it is on the weapon set that is not in use',
+    );
+  });
+
   it('takes the Squire’s own slots into a build that lives by him, and scores by both', async () => {
     const items = [...['Gloves', 'Squire Gloves'].map((slot) => worn(slot))];
     const { answer } = await outfit({ items, ask: { slots: null } });
