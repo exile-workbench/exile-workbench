@@ -49,6 +49,7 @@ export const REAL_PROGRAMS = [
     shows:
       "what our Lua and PoB's own code make of a build together, read back from the kept answers",
     files: [
+      'packages/pob/test/all-weapon-sets.e2e.test.ts',
       'packages/pob/test/breaks.e2e.test.ts',
       'packages/pob/test/carry.e2e.test.ts',
       'packages/pob/test/change-kinds-made-s43.e2e.test.ts',
