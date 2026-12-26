@@ -12,6 +12,11 @@ const CASES = {
     { ...on('p2-made-two-sets'), treeOf: 'p2-made-stages' },
     on('p2-made-two-sets', { kind: 'skill-group', gems: [{ name: 'Fireball' }], weapon_sets: [1] }),
     on('p2-made-two-sets', { kind: 'weapon-sets', skill: '#3.1', sets: [2] }),
+    on(
+      'p2-made-two-sets',
+      { kind: 'main-skill', skill: '#2.1' },
+      { kind: 'weapon-sets', skill: 'all', sets: [2] },
+    ),
     on('p2-made-two-sets', { kind: 'skill-choices', skill: '#1.1', part: 'Beam' }),
     on('p2-made-two-sets', {
       ...{ kind: 'custom-mods', title: 'a "b" & <c>', text: '10% increased maximum Life' },

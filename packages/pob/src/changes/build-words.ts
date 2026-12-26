@@ -7,6 +7,13 @@ import type { GemStateWords } from './words.ts';
 /** PoB has no limit: a list of auras in one group holds more than the six links of an item. */
 const MAX_GROUP_GEMS = 30;
 
+/** In place of a skill's name: every skill that can run on the asked weapon sets. */
+export const ALL_SKILLS = 'all';
+
+/** The change that brings every skill to one weapon set, as a caller writes it. */
+export const allSkillsTo = (set: number): string =>
+  JSON.stringify({ kind: 'weapon-sets', skill: ALL_SKILLS, sets: [set] });
+
 type GemWords = { readonly name: string } & GemStateWords;
 
 /** A change of these kinds. Absent = the caller left it open. */
@@ -69,7 +76,9 @@ export const WeaponSetsAsked: AskedSchema<'weapon-sets'> = z
     skill: skill(),
     sets: skillSets().describe('[1], [2] or [1, 2]'),
   })
-  .describe('PoE2: the weapon sets the group of a skill runs on');
+  .describe(
+    'PoE2: the weapon sets the group of a skill runs on. `"skill": "all"` puts every skill that can run there on them',
+  );
 
 export const SkillChoicesAsked: AskedSchema<'skill-choices'> = z
   .strictObject({

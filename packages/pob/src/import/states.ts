@@ -1,6 +1,7 @@
 // The states an import cannot carry: what PoB put in their place for this character, one line each, in both games.
 import type { Game } from '@exile-workbench/contracts';
 import { plainText } from '../answers/value.ts';
+import { allSkillsTo } from '../changes/build-words.ts';
 import { listOf } from '../commands/words.ts';
 import type { BuildFacts, Imported, SkillGroup } from '../engine/protocol.ts';
 import type { Prepared } from './prepare.ts';
@@ -86,6 +87,22 @@ const runsInBoth = ({ weaponSets, skills }: SkillGroup): boolean =>
 /** What the states are read from. */
 type Read = Pick<Imported, 'facts' | 'unusable'>;
 
+const HAND = /^Weapon \d/u;
+const SECOND = / Swap$/u;
+
+/** He can fight with either, and the JSON does not say with which. */
+const setOfNumbers = ({ mainSkill, items }: BuildFacts): string => {
+  const set = mainSkill?.weaponSet ?? null;
+  const hands = items.filter(({ slot }) => HAND.test(slot));
+  const inBoth =
+    hands.some(({ slot }) => SECOND.test(slot)) && hands.some(({ slot }) => !SECOND.test(slot));
+  if (set === null || !inBoth) {
+    return '';
+  }
+  const other = set === 1 ? 2 : 1;
+  return `. Both sets hold a weapon, and the numbers are of set ${String(set)}: if he fights with the other one, make \`change\` with ${allSkillsTo(other)}`;
+};
+
 const weaponSetRow = ({ game }: Prepared, { facts, unusable }: Read): string => {
   if (game === 'poe1') {
     return 'Weapon set of a skill: Path of Exile 1 has none';
@@ -96,9 +113,11 @@ const weaponSetRow = ({ game }: Prepared, { facts, unusable }: Read): string => 
     .flatMap(({ position, skills }) =>
       skills.filter((name) => !unusable.some((o) => o.group === position && o.skill === name)),
     );
-  return both.length === 0
-    ? 'Weapon set of a skill: none was left open, no skill can run in both'
-    : `Weapon set of a skill: which one he chose is not known. These can run in both and count for both: ${listed(both)}`;
+  const open =
+    both.length === 0
+      ? 'none was left open, no skill can run in both'
+      : `which one he chose is not known. These can run in both: ${listed(both)}`;
+  return `Weapon set of a skill: ${open}${setOfNumbers(facts)}`;
 };
 
 const partRow = ({ game }: Prepared, { mainSkill, skillGroups }: BuildFacts): string => {

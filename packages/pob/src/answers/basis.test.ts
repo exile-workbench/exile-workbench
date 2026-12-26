@@ -180,6 +180,19 @@ describe('the basis', () => {
     expect(text).toContain('Flasks and charms: the build holds none');
   });
 
+  it('names the skills that stand on the other weapon set, with the change that puts them together, and is silent when none does', () => {
+    const skill = mainSkill('Summon Squire', { weaponSet: 2 });
+    const rows = (over: Partial<BuildFacts>): readonly string[] =>
+      basisRows(basisWith({ mainSkill: skill, ...over })).filter((row) =>
+        row.startsWith('Skills on the other weapon set'),
+      );
+
+    expect(rows({ otherSetSkills: ['Despair', 'Dread Banner'] })).toEqual([
+      'Skills on the other weapon set, counted without what set 2 gives them: Despair, Dread Banner. {"kind":"weapon-sets","skill":"all","sets":[2]} puts every skill that can run there on set 2',
+    ]);
+    expect(rows({})).toEqual([]);
+  });
+
   it('names no weapon set on a PoE1 build', () => {
     expect(basisText(basisWith({}, 'p1-vortex'))).toContain('Main skill: Vortex\n');
   });
