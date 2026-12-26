@@ -7,6 +7,8 @@ import {
   type Result,
 } from '@exile-workbench/contracts';
 import { buildOf, corpusState } from '../answers/answers.testkit.ts';
+import { isHisSlot } from '../answers/squire.ts';
+import { HIS_FACTS } from '../engine/squire-facts.testkit.ts';
 import type { Change, EquippedItem, Measurement } from '../engine/protocol.ts';
 import { createMeasure } from '../measure/measure.ts';
 import { NO_NOTES } from '../measure/measure.testkit.ts';
@@ -100,11 +102,30 @@ type FakeEngine = {
   readonly hold: () => { readonly letGo: () => void };
 };
 
+const DAMAGE = { own: 'CombinedDPS', his: 'Squire.CombinedDPS' } as const;
+
+/** A build with these items. One with something on the Squire has him, and he deals 20 times the damage of the character. */
+const wearing = (items: readonly EquippedItem[]): Measurement => {
+  const { outputs, facts } = corpusState('p2-flameblast');
+  if (!items.some(({ slot }) => isHisSlot(slot))) {
+    return { outputs, facts: { ...facts, items } };
+  }
+  const his = {
+    ...{ [DAMAGE.his]: 20 * Number(outputs.get(DAMAGE.own)), 'Squire.TotalDPS': 1000 },
+    'Squire.CombinedAvg': 1000,
+    ...{ 'Squire.TotalEHP': 5000, 'Squire.Str': 610, 'Squire.Dex': 88, 'Squire.Int': 96 },
+  };
+  return {
+    outputs: new Map([...outputs, ...Object.entries(his)]),
+    facts: { ...facts, items, squire: HIS_FACTS },
+  };
+};
+
 /** An engine that knows each item by its text. The control row never waits for `hold`. */
 const engine = (worth: (text: string) => Worth, items: readonly EquippedItem[]): FakeEngine => {
-  const state = corpusState('p2-flameblast');
-  const base = { ...state, facts: { ...state.facts, items } };
-  const damage = Number(base.outputs.get('CombinedDPS'));
+  const base = wearing(items);
+  const dealt = base.facts.squire === undefined ? DAMAGE.own : DAMAGE.his;
+  const damage = Number(base.outputs.get(dealt));
   const asked: string[] = [];
   let gate: PromiseWithResolvers<undefined> | null = null;
   const measure = createMeasure({
@@ -122,7 +143,7 @@ const engine = (worth: (text: string) => Worth, items: readonly EquippedItem[]):
       signal.throwIfAborted();
       const gain = isControl ? 0 : worth(text).gain;
       const after: Measurement = {
-        outputs: new Map([...base.outputs, ['CombinedDPS', damage * (1 + gain)]]),
+        outputs: new Map([...base.outputs, [dealt, damage * (1 + gain)]]),
         facts: base.facts,
       };
       return { ok: true, value: { base, after, notes: NOTES } };

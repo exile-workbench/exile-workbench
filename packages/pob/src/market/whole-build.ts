@@ -1,6 +1,7 @@
 // `upgrades` for a whole build: which slots are searched, one page for each, then deeper for the three with the biggest gain, then the loosening of those that found too few.
 import type { Result } from '@exile-workbench/contracts';
 import type { Refusal } from '../answers/answer.ts';
+import { isHisSlot } from '../answers/squire.ts';
 import type { EquippedItem } from '../engine/protocol.ts';
 import type { Candidate } from '../measure/measure.ts';
 import { orderRows } from '../measure/order.ts';
@@ -85,6 +86,9 @@ const chosenSlots = async ({ ask, run, parts, plan }: Opened): Promise<Chosen> =
       ...weapons
         .filter((place) => place.worn === null)
         .map(({ slot }) => skip(slot, 'it is empty: ask for it by its name with a `type`')),
+      ...items
+        .filter(({ slot }) => isHisSlot(slot))
+        .map((item) => skip(item.slot, 'the Squire wears it: ask for it by its name', item)),
       ...(jewels.length === 0 ? [skip('Jewel', 'no jewel is worn in a socket that counts')] : []),
       ...left.map((item) =>
         skip(

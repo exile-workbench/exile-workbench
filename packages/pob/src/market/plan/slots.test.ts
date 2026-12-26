@@ -125,6 +125,51 @@ describe('the slot table', () => {
     },
   );
 
+  /** The lines of each key of QueryMods.lua by its sections, a rune apart: it is no line of the item. */
+  const rolledIn = (game: Game): ReadonlySet<string> => {
+    const sections = readPob(game, 'Data/QueryMods.lua').split(/\n\t(?=\["\w+"\] = \{)/u);
+    const own = sections.filter((section) => !section.startsWith('["Rune"]'));
+    return new Set(
+      own.flatMap((section) =>
+        Array.from(section.matchAll(/\n\t{3}\["(\w+)"\] = \{/gu), ([, key]) => key ?? ''),
+      ),
+    );
+  };
+
+  it('has rolled lines in QueryMods.lua for every row of PoE1, and for all but the shields of PoE2', () => {
+    const without = GAMES.map(({ game }) => {
+      const rolled = rolledIn(game);
+      return Object.entries(tableOf(game).rows)
+        .filter(([, { queryModsKey }]) => !rolled.has(queryModsKey))
+        .map(([name]) => name);
+    });
+
+    expect(without).toEqual([[], ['Tower Shield', 'Targe', 'Crest Shield', 'Buckler']]);
+  });
+
+  // PoB gives a category the lines its bases can roll when it finds them by this name: where it does not, query-lines.lua makes them (`MISSED`).
+  it('names the rows whose bases PoB 2 does not find for its file as query-lines.lua does', () => {
+    const generator = readPob('poe2', 'Classes/TradeQueryGenerator.lua');
+    const names = new Map(
+      Array.from(generator.matchAll(/\n\t\["(\w+)"\] = \{ ("[^}]*") ?\}/gu), ([, key, list]) => [
+        key ?? '',
+        Array.from((list ?? '').matchAll(/"([^"]+)"/gu), ([, name]) => name ?? ''),
+      ]),
+    );
+    const bases = new Set(basesOf('poe2').map(({ type }) => type));
+    const missed = Object.values(slotsPoe2().rows)
+      .map(({ queryModsKey }) => queryModsKey)
+      .filter((key) => !(names.get(key) ?? []).some((name) => bases.has(name)));
+
+    const weights = Buffer.from(
+      bundleReader(new URL('../../engine/lua/', import.meta.url))('query-lines.lua'),
+    ).toString('utf8');
+    const made = /local MISSED = \{([^}]*)\}/u.exec(weights)?.[1] ?? '';
+    const named = made.split(',').map((each) => each.split(' = ')[0]?.trim() ?? '');
+    expect(new Set(missed)).toEqual(new Set(named.filter((name) => name !== '')));
+    expect(missed).toContain('Quarterstaff');
+  });
+
   // Since EE2 66029a3d the site has no armour.shield: PoB's tags name the kind of a shield, a tower shield has none. PoB has a type for each since 4e6c7b154.
   const SHIELD_CATEGORY_OF_TAG = [
     ['buckler', 'armour.buckler'],
@@ -175,6 +220,20 @@ describe('the slot table', () => {
       ok: true,
       row: { game, slot, category, queryModsKey: key },
     });
+  });
+
+  it('searches a slot of the Squire as the slot of the character, in PoE2 alone', () => {
+    const his = (game: Game) =>
+      slotRowOf(game, ask('Squire Weapon 2', { baseType: 'Shield: Armour' }));
+    const row = slotRowOf('poe2', ask('Squire Weapon 2', { baseType: 'Tower Shield: Armour' }));
+
+    expect(row).toMatchObject({ row: { slot: 'Squire Weapon 2', queryModsKey: 'TowerShield' } });
+    expect(said(his('poe1'))).toBe('the slot table has no search of a Shield for Squire Weapon 2');
+    // An empty hand of his goes by what is in his other one.
+    expect(said(slotRowOf('poe2', ask('Squire Weapon 2', { otherHand: 'Two Hand Mace' })))).toBe(
+      'the slot table has nothing for Squire Weapon 2 beside a Two Hand Mace',
+    );
+    expect(said(slotRowOf('poe2', ask('Squire Ring 1')))).toBe('accessory.ring');
   });
 
   it.each([

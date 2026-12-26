@@ -142,7 +142,8 @@ const filtersOf = (
   };
 };
 
-const openMarket = (game: Game, { market }: MarketBench): void => {
+/** The site finds the recorded items of a game from here on. */
+export const openMarket = (game: Game, { market }: MarketBench): void => {
   const found = foundItems(game);
   const lines = siteLines(game);
   market.search.standing((ask) => searchAnswer(ask, found));

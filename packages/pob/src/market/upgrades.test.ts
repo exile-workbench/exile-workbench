@@ -162,6 +162,66 @@ describe('the plan of a slot', () => {
   });
 });
 
+describe('a build with a Squire', () => {
+  const HIS = ['Squire.CombinedDPS', 'Squire.TotalEHP'];
+  const weighedBy = ({ ruler }: Upgrades) => ruler.stats.map(({ stat }) => stat);
+
+  it('has a slot of his searched as the same slot of the character, for what he can wear and by his numbers', async () => {
+    const world = upgradeWorld([worn('Squire Gloves')], (text) => ({
+      gain: text.endsWith('x0') ? 0.5 : 0,
+    }));
+
+    const result = await valueOf(world, { slot: 'Squire Gloves' });
+
+    const { plan, looks } = lookedIn(result);
+    expect(plan.row).toMatchObject({ slot: 'Squire Gloves', category: 'armour.gloves' });
+    expect(plan.limits).toEqual({
+      ...{ kind: 'level-and-attributes', level: 67, str: 610, dex: 88, int: 96 },
+    });
+    const asked = JSON.stringify(world.market.search.asked()[0]?.query);
+    expect(asked).toContain('"category":{"option":"armour.gloves"}');
+    expect(asked).toContain('"lvl":{"max":67}');
+    // The first listing of the site is put on him, and is the best row by his damage.
+    const best = looks.rows.find(({ row }) => row.score === 0.5);
+    expect(best?.row.changes).toMatchObject([{ kind: 'item', slot: 'Squire Gloves' }]);
+    expect([weighedBy(result), result.bySquire]).toEqual([HIS, 'his-slot']);
+  });
+
+  it('has a slot of the character weighed by his damage beside the pool of the character, and what the caller names goes first', async () => {
+    const world = upgradeWorld([worn('Ring 1'), worn('Squire Gloves')]);
+
+    const chosen = await valueOf(world);
+    const named = await valueOf(world, { ask: { by: 'TotalEHP' } });
+
+    expect([weighedBy(chosen), chosen.bySquire]).toEqual([
+      ['TotalEHP', 'Squire.CombinedDPS'],
+      'his-damage',
+    ]);
+    expect([weighedBy(named), named.bySquire]).toEqual([['TotalEHP'], null]);
+  });
+
+  it('keeps the damage of his weapon as the least of another one, when his hits use it', async () => {
+    const weapon = {
+      ...{ physicalDps: 300, elementalDps: 0, chaosDps: 0 },
+      ...{ totalDps: 300, attacksPerSecond: 1, critChance: 5 },
+    };
+    const lower = {
+      ...{ name: 'Squire.TotalDPS', from: { kind: 'computed', value: 1000 } },
+      to: { kind: 'computed', value: 400 },
+    } as const;
+    const needsWith = async (moved: readonly (typeof lower)[]) => {
+      const item = worn('Squire Weapon 1', { type: 'Quarterstaff', weapon });
+      const world = upgradeWorld([item], (text) =>
+        text.includes('Blank') ? { gain: 0, parts: { moved } } : { gain: 0 },
+      );
+      return lookedIn(await valueOf(world, { slot: 'Squire Weapon 1' })).plan.needs;
+    };
+
+    expect(await needsWith([lower])).toEqual([{ kind: 'weapon-dps', min: 300 }]);
+    expect(await needsWith([])).toEqual([]);
+  });
+});
+
 describe('nothing is searched', () => {
   it('for a budget with no rates', async () => {
     const world = upgradeWorld([]);

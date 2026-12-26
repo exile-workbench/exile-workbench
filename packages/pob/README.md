@@ -85,7 +85,9 @@ A table sent out is a record, a list is marked with `encode.list`, "there is non
 
 - `weights.lua` alone may call PoB's quick calculator, and its numbers only make a trade query: none is printed.
 - A line with `understood: false` is one PoB does not read in full. Its gain of 0 is not measured.
-- An empty slot is weighed on the best base the character can wear: `on.types`, without the subtypes in `on.apart`.
+- An empty slot is weighed on the best base its wearer can wear, the character or the Squire: `on.types`, without the subtypes in `on.apart`.
+- A stat `Squire.<name>` takes a second pass with him as the main skill, unless he is it. A slot of his gets the item in his own set.
+- `query-lines.lua` makes the lines of the shields and the quarterstaff, which PoB 2's file does not have.
 - `read-listing` starts no request: PoB's reader gets the stored JSON. `fits` is PoB's rule for the slot, no use is said.
 - `item-text.lua` replaces PoB's `Item:BuildRaw`: one item has one text in every process.
 - `gem-variants.lua` stands before PoB's `SkillsTab:LoadSkill`: a gem saved without its variant is the plain one in every process.
