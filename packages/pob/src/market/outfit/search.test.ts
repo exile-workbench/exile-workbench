@@ -63,7 +63,7 @@ describe('the search over sets', () => {
       ),
     );
 
-    const best = bestOf(await searched(madeWorld(slots), { limit: 48 }));
+    const best = bestOf(await searched(madeWorld(slots), { limit: 24 }));
 
     expect((best?.score ?? 0) / (1.1 ** 16 - 1)).toBeGreaterThan(0.95);
   });

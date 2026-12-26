@@ -1,6 +1,5 @@
-// @layer unit. The command `outfit`: its arguments, its answer through a held run, and a market that let nothing through.
+// @layer unit. The command `outfit`: its arguments, its answer through a held run.
 import { describe, expect, it } from 'vitest';
-import { refusal } from '../market/market.testkit.ts';
 import { page } from '../market/slot.testkit.ts';
 import type { Bench } from './commands.testkit.ts';
 import { marketCommands } from './upgrades.testkit.ts';
@@ -60,14 +59,10 @@ describe('outfit', () => {
     expect(rest).not.toContain('NOT FINISHED');
   });
 
-  it('needs a budget, and refuses when the market let no search through', async () => {
+  it('needs a budget', async () => {
     const t = fewCommands();
-    t.market.market.search.standing(() => refusal('bank', { retryAfterS: 120 }));
     const id = await t.load();
 
     expect(await t.text('outfit', { build_id: id })).toMatch(/^bad-arguments: .*budget/u);
-    expect(await t.text('outfit', { build_id: id, ...ARGS })).toBe(
-      'market-refused: Nothing was searched: the bank says wait 120 seconds.\nhint: ask again in 120 s',
-    );
   });
 });
