@@ -1,112 +1,30 @@
 // The command `outfit`: the best set of found items for one budget, every set measured whole, and the order to buy it in. The work is a held run: the bank and the engines take minutes.
-import { DivineSchema, type Result } from '@exile-workbench/contracts';
+import { DivineSchema } from '@exile-workbench/contracts';
 import { z } from 'zod';
-import type { Refusal } from '../answers/answer.ts';
-import { basisOf, type Basis } from '../answers/basis.ts';
-import type { FileNote, PobBuild } from '../builds/build.ts';
+import type { PobBuild } from '../builds/build.ts';
 import { createOutfit } from '../market/outfit/outfit.ts';
 import { outfitData, outfitRows } from '../market/outfit/text.ts';
 import type { Outfit, OutfitAsk } from '../market/outfit/types.ts';
 import { BySchema } from '../measure/score.ts';
-import { configOptions } from './ask-engine.ts';
 import { buildIdArgument, command, type Call, type Command } from './command.ts';
-import { fileNote, fileNoteRows, heldBuild } from './held-build.ts';
-import { answerOfRun, isOwn, throwDefect, waitArgument, type RunText } from './held-run.ts';
-import { upgradeParts } from './market-parts.ts';
-import {
-  headTeller,
-  marketHead,
-  MARKET_LIMIT,
-  marketRefused,
-  nothingReady,
-  refusedWhole,
-  standsText,
-  type Context,
-} from './market-run.ts';
-import { answerOnBasis } from './measured-answer.ts';
+import { heldBuild } from './held-build.ts';
+import { answerOfRun, waitArgument, type RunText } from './held-run.ts';
+import { marketRunText, searchedFor } from './market-answer.ts';
+import { MARKET_LIMIT } from './market-run.ts';
 
 const TOP = 3;
 const MAX_TOP = 5;
 const MAX_SLOTS = 30;
 const MAX_HOLDS = 20;
 
-/** One look at the run: what is ready, and what its numbers stand on. */
-type Ready = { readonly answer: Outfit; readonly basis: Basis; readonly file: FileNote };
-
 type Asked = OutfitAsk & { readonly build: PobBuild };
 
-const searched = async (
-  ask: Asked,
-  call: Call,
-  { open, report, step }: Context,
-): Promise<Result<Ready, Refusal>> => {
-  const { build } = ask;
-  const options = await configOptions(build, call);
-  if (!options.ok) {
-    return options;
-  }
-  const file = await fileNote(build, call);
-  if (!file.ok) {
-    return file;
-  }
-  const readyOf = (answer: Outfit): Ready => ({
-    answer,
-    basis: basisOf(build, answer.found.base.facts, call.versions[build.game]),
-    file: file.value,
-  });
-  const tell = headTeller<Ready>(open);
-  // A set holds every output that moved: the run keeps the names, the head has what is answered.
-  const onRow = ({ name }: { readonly name: string }): void => {
-    report({ name });
-  };
-  const done = await createOutfit(upgradeParts({ build, options: options.value, onRow }, call))(
-    ask,
-    {
-      ...{ signal: call.signal, step, wait: tell.wait },
-      report: (soFar) => {
-        tell.ready(readyOf(soFar));
-      },
-    },
-  );
-  if (!done.ok) {
-    return done;
-  }
-  const refusal = refusedWhole(done.value.found);
-  return refusal === null
-    ? { ok: true, value: readyOf(done.value) }
-    : { ok: false, error: marketRefused('Nothing was searched', refusal) };
-};
-
 /** A run of `outfit` at any moment of it. */
-export const outfitRunText =
-  ({ market: { site, nowMs }, clock }: Pick<Call, 'market' | 'clock'>): RunText =>
-  (run) => {
-    throwDefect(run);
-    const { ready: soFar, wait } = marketHead<Ready>(run);
-    const end =
-      run.result?.ok === true
-        ? z.custom<Result<Ready, Refusal>>(isOwn, 'the end of outfit').parse(run.result.value)
-        : null;
-    if (end !== null && !end.ok) {
-      return end;
-    }
-    const ready = end?.value ?? soFar;
-    const stands = standsText(run, wait, clock.monoMs());
-    if (ready === null) {
-      return nothingReady(run, stands);
-    }
-    const { answer, basis, file } = ready;
-    const parts = { site, nowMs: nowMs() };
-    return answerOnBasis([...outfitRows(answer, parts, stands), '', ...fileNoteRows(file)], {
-      basis,
-      more: 'ask again with a smaller `top`, or for fewer slots',
-      data: {
-        ...{ run_id: run.runId, state: run.state, steps: run.steps },
-        ...outfitData(answer),
-        ...{ file, basis },
-      },
-    });
-  };
+export const outfitRunText = (call: Pick<Call, 'market' | 'clock'>): RunText =>
+  marketRunText<Outfit>(call, {
+    ...{ rows: outfitRows, data: outfitData },
+    more: 'ask again with a smaller `top`, or for fewer slots',
+  });
 
 export const outfitCommand: Command = command({
   name: 'outfit',
@@ -167,7 +85,17 @@ export const outfitCommand: Command = command({
       {
         ...{ command: 'outfit', args, limit: MARKET_LIMIT },
         work: async (context) =>
-          searched(ask, { ...call, signal: context.signal, runId: context.runId }, context),
+          searchedFor<Outfit>(
+            {
+              build: ask.build,
+              search: async (parts, run) => createOutfit(parts)(ask, run),
+              foundIn: ({ found }) => found,
+              // A set holds every output that moved: the head has what is answered, the run the names.
+              keptOf: ({ name }) => ({ name }),
+            },
+            { ...call, signal: context.signal, runId: context.runId },
+            context,
+          ),
       },
       {
         ...{ waitS, rows: top, text: outfitRunText(call) },

@@ -1,10 +1,8 @@
 // How the held runs of the market are told: what a run stands at while it goes on, and a market that refused as the refusal of the command.
 import { z } from 'zod';
 import type { Refusal } from '../answers/answer.ts';
-import { lookedSlots } from '../market/gains.ts';
 import type { MarketRefusal } from '../market/port.ts';
 import { wantsLogin } from '../market/repairs.ts';
-import type { Upgrades } from '../market/upgrade-types.ts';
 import { waitText, type MarketWait } from '../market/waits.ts';
 import type { HeldRun, Runs } from '../runs/runs.ts';
 import { emptyAnswer, isOwn } from './held-run.ts';
@@ -84,15 +82,6 @@ const HINTS = {
 /** The site lets only an account sort by weights: without one it refuses any such search, and says so in these words. */
 export const LOGIN_HINT =
   'the trade site allows this search only to an account, and the login the daemon holds is missing or expired. The player logs in again: the overlay icon in the tray, Configure Exile Workbench, Trade session, Log in';
-
-/** A market that let no search through is a refusal, never an answer with no rows. */
-export const refusedWhole = ({ slots }: Pick<Upgrades, 'slots'>): MarketRefusal | null => {
-  const looks = lookedSlots(slots).map((slot) => slot.looks);
-  const [refusal] = looks
-    .flatMap(({ leftOut }) => leftOut)
-    .flatMap(({ why }) => (why.kind === 'refused' ? [why.refusal] : []));
-  return looks.some((each) => each.looks.length > 0) ? null : (refusal ?? null);
-};
 
 /** `what` says what was not done. */
 export const marketRefused = (
