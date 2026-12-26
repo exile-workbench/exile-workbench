@@ -66,7 +66,7 @@ const statesIn = async (
 export const outfitCommand: Command = command({
   name: 'outfit',
   purpose:
-    'Finds the best set of items for one budget: it searches the trade site for several slots of a held build, puts the found items together and measures every set whole in Path of Building. Use it for "what do I buy for 10 divine", and `upgrades` for a single slot. It returns the best set and a clearly cheaper one with their items, prices, handles, gains and losses, and the order to buy the best one in. No set breaks what holds now: requirements, Spirit, resistances at their cap and every `hold`, and without `by` no figure of the score falls by more than 1%. The character gets no slower, and a build with a planted banner is held with it down too. It takes minutes: past `wait_s` it answers what is ready with a `run_id` for `run`. It costs at most 36 searches. Not every combination is measured, so a better set is possible, and it advises no purchase.',
+    'Finds the best set of items for one budget: it searches the trade site for several slots of a held build, puts the found items together and measures every set whole in Path of Building. Use it for "what do I buy for 10 divine", and `upgrades` for a single slot. It returns the best set and a clearly cheaper one with their items, prices, handles, gains and losses, and the order to buy the best one in. No set breaks what holds now: requirements, Spirit, resistances at their cap and every `hold`, and without `by` no figure of the score and no hit pool falls by more than 1%. The character gets no slower, and a build with a planted banner is held with it down too. It takes minutes: past `wait_s` it answers what is ready with a `run_id` for `run`. It costs at most 36 searches. Not every combination is measured, so a better set is possible, and it advises no purchase.',
   args: z.strictObject({
     build_id: buildIdArgument(),
     budget: z
@@ -98,7 +98,7 @@ export const outfitCommand: Command = command({
       .max(MAX_HOLDS)
       .optional()
       .describe(
-        'Floors every answered set has to keep, for example {"stat": "Life", "least": 2000}. Resistances at their cap are kept without it, and without `by` 99% of each figure of the score too: a floor for the same stat stands in place of that one, and so does one for EffectiveMovementSpeedMod, the movement speed, which is kept with `by` too',
+        'Floors every answered set has to keep, for example {"stat": "Life", "least": 2000}. Resistances at their cap are kept without it, and without `by` 99% of each figure of the score and of each hit pool too: a floor for the same stat stands in place of that one, and so does one for EffectiveMovementSpeedMod, the movement speed, which is kept with `by` too',
       ),
     later: z
       .literal(true)
@@ -109,7 +109,7 @@ export const outfitCommand: Command = command({
       .max(MAX_STATES)
       .optional()
       .describe(
-        'Other states of the build that every answered set has to hold in too, each a list of the config changes `change` takes, for example [[{"kind":"config","option":"bannerPlanted","value":false}]] for a banner that is not always up. Without it a build that counts a planted banner is held in the state with it down, and an empty list switches that off. The score stays that of the build as given. A floor the build itself is under in a state is held there by its share of what the build has there',
+        'Other states of the build that every answered set has to hold in too, each a list of the config changes `change` takes, for example [[{"kind":"config","option":"bannerPlanted","value":false}]] for a banner that is not always up. Without it a build that counts a planted banner is held in the state with it down, and an empty list switches that off. The score stays that of the build as given. A floor the build itself is under in a state is held there at 99% at least of what the build has there',
       ),
     top: z.int().min(1).max(MAX_TOP).default(TOP).describe('How many sets the answer shows'),
     wait_s: waitArgument(),

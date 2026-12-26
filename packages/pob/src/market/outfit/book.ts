@@ -11,7 +11,7 @@ import { chosenSets } from './choose.ts';
 import { setRules, squireHolds, type Judged, type SetRules } from './rules.ts';
 import { isWithin, priceOf, setKey, type ItemSet, type MeasuredSet, type SetItem } from './sets.ts';
 import type { SetState, StateTold } from './states.ts';
-import type { Outfit, OutfitAsk } from './types.ts';
+import type { OutfitAsk, RefusedThere } from './types.ts';
 
 /** A listing that can stand in a set. */
 type Single = {
@@ -40,6 +40,9 @@ type Pool = { readonly stat: string; readonly weight: number; readonly most: num
 
 /** Over any limit: an endless gain is only a big one. */
 const HUGE = 1e6;
+
+/** What stands against a set that has no numbers. */
+export const BLIND = 'no numbers';
 
 /** Of the sets a guess speaks against, those that are measured in the other states all the same. */
 const MOST_DOUBTED = 8;
@@ -188,7 +191,7 @@ export class SetBook {
       broken:
         row.reason === null
           ? this.rules.brokenBy(row)
-          : [{ what: 'no numbers', text: row.reason.message }],
+          : [{ what: BLIND, text: row.reason.message }],
     };
     this.#sets.set(setKey(items), set);
     if (row.reason === null) {
@@ -256,23 +259,64 @@ export class SetBook {
   tell(set: MeasuredSet, told: readonly StateTold[]): void {
     const key = setKey(set.items);
     this.#told.set(key, told);
-    const broken = told.flatMap(({ name, broken: there }) =>
-      there.map(({ what, text }) => ({ what, text: `${text} with ${name}`, state: name })),
-    );
+    const broken = told.flatMap(({ name, broken: there, noNumbers }) => [
+      ...there.map(({ what, text }) => ({ what, text: `${text} with ${name}`, state: name })),
+      ...(noNumbers === undefined ? [] : [{ what: BLIND, text: noNumbers, state: name }]),
+    ]);
     this.#sets.set(key, { ...set, broken: [...set.broken, ...broken] });
   }
 
-  /** Of the sets measured in the other states, how many broke something there, and what most of them did. Null = none did. */
-  refusedThere(): Outfit['inStates']['refused'] {
-    const all = [...this.#told.values()].map((told) =>
-      told.flatMap(({ name, broken }) => broken.map(({ what }) => ({ state: name, what }))),
+  /** Whether a set that would be answered by its numbers was not measured in the other states: only doubted, over the time or not reached. */
+  isOpen(): boolean {
+    if (this.states.length === 0) {
+      return false;
+    }
+    const open = new Set<string>();
+    const hopeful = this.known().map((set) => {
+      const key = setKey(set.items);
+      const told = this.#told.get(key);
+      if (told === undefined || told.some(({ noNumbers }) => noNumbers !== undefined)) {
+        open.add(key);
+      }
+      return {
+        ...set,
+        broken: set.broken.filter(({ what, state }) => !(what === BLIND && state !== undefined)),
+      };
+    });
+    return chosenSets(hopeful, this.#ask).some(({ set }) => open.has(setKey(set.items)));
+  }
+
+  /** What stood against the sets in the other states: what they broke there, with the most frequent reason, apart from those with no numbers. */
+  refusedThere(): RefusedThere | null {
+    const all = [...this.#told.values()];
+    const reasons = all
+      .map((told) =>
+        told.flatMap(({ name, broken }) => broken.map(({ what }) => ({ state: name, what }))),
+      )
+      .filter((each) => each.length > 0);
+    // One that breaks something in a state is refused, whatever another state would say.
+    const unbroken = all.filter((told) => told.every(({ broken }) => broken.length === 0));
+    const blind = unbroken.flatMap(
+      (told) => told.find(({ noNumbers }) => noNumbers !== undefined) ?? [],
     );
-    const sets = all.filter((reasons) => reasons.length > 0).length;
-    const byReason = Map.groupBy(all.flat(), ({ state, what }) => JSON.stringify([state, what]));
+    const byReason = Map.groupBy(reasons.flat(), ({ state, what }) =>
+      JSON.stringify([state, what]),
+    );
     const [most] = [...byReason.values()].toSorted((a, b) => b.length - a.length);
-    return most?.[0] === undefined
+    const [first] = blind;
+    return most?.[0] === undefined && first === undefined
       ? null
-      : { sets, of: all.length, most: { ...most[0], sets: most.length } };
+      : {
+          measured: all.length - blind.length,
+          broken:
+            most?.[0] === undefined
+              ? null
+              : { sets: reasons.length, most: { ...most[0], sets: most.length } },
+          blind:
+            first === undefined
+              ? null
+              : { sets: blind.length, state: first.name, why: first.noNumbers ?? '' },
+        };
   }
 
   toldOf({ items }: MeasuredSet): readonly StateTold[] {

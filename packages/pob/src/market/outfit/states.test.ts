@@ -37,15 +37,37 @@ describe('a set in another state', () => {
     expect(broken).toEqual([]);
   });
 
-  it('holds a floor the build misses there by the same share of what it has there, and says so', () => {
-    // 1,900 of the 2,000 of the build as given are 95%: of the 1,000 in the state they are 950.
+  it('holds a floor the build misses there at 99% of what it has there at least, and says so', () => {
+    // 1,900 of the 2,000 as given leave 5%: here that would be a loss of 50 nobody asked for.
     const state = stateWith(row([], 1000));
 
-    expect(state.floors).toEqual([{ stat: 'Life', asked: 1900, has: 1000, least: 950 }]);
-    expect(state.told(row([], 951)).broken).toEqual([]);
-    expect(state.told(row([], 940)).broken).toMatchObject([
-      { text: 'Life is 940, it has to be at least 950' },
+    expect(state.floors).toEqual([{ stat: 'Life', asked: 1900, has: 1000, least: 990 }]);
+    expect(state.told(row([], 991)).broken).toEqual([]);
+    expect(state.told(row([], 980)).broken).toMatchObject([
+      { text: 'Life is 980, it has to be at least 990' },
     ]);
+  });
+
+  it('keeps the smaller room a floor leaves as the build is given', () => {
+    expect(stateWith(row([], 1000), 1990).floors).toMatchObject([{ least: 995 }]);
+  });
+
+  it('holds an endless figure where the state leaves it endless, and what is left of it where not', () => {
+    const endless = (there: number): SetState => {
+      const made = { ...base(), outputs: new Map([...base().outputs, ['Life', Infinity]]) };
+      const moved = [{ name: 'Life', from: valueOf(Infinity), to: valueOf(there) }];
+      return new SetState({
+        ...{ state: { name: 'down', changes: [] }, row: { ...row([]), moved }, base: made },
+        ...{ hold: [{ stat: 'Life', least: Infinity }], later: false },
+      });
+    };
+    const same = { ...row([]), moved: [] };
+
+    expect(endless(Infinity).floors).toEqual([]);
+    expect(endless(1000).floors).toMatchObject([{ has: 1000, least: 990 }]);
+    for (const state of [endless(Infinity), endless(1000)]) {
+      expect(state.marginsOf(same).every((margin) => margin >= 0)).toBe(true);
+    }
   });
 
   it('holds a floor over what the build has anywhere by what it has there', () => {

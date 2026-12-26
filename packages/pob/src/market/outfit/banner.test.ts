@@ -62,6 +62,45 @@ describe('a build that counts a planted banner', () => {
     );
   });
 
+  it('says that a set could not be measured there, and not that it breaks something', async () => {
+    const { answer } = await outfit({
+      ...{ ...ASKED, late: (items) => items > 1 },
+      ask: { slots: ['Ring 1'], alsoIn: null },
+    });
+    const text = textOf(valueIn(answer));
+
+    expect(text).toMatch(
+      /^No set for at most 3 divine: \d of \d sets? could not be measured in bannerPlanted = false: over 60 s\n/u,
+    );
+    expect(text).toMatch(
+      /The best by the score alone, .*could not be measured in the other states: over 60 s/u,
+    );
+    expect(text).not.toMatch(/none held|breaks something|sets are held in the state/u);
+  });
+
+  it('does not say that nothing cheaper holds when a cheaper one was only doubted', async () => {
+    const shop = {
+      'accessory.ring': {
+        plain: { divine: 2, gain: 0.3 },
+        cheap: { divine: 1, gain: 0.25, fire: -20 },
+      },
+    } as const satisfies Shop;
+    const { answer } = await outfit({ ...ASKED, shop, ask: { slots: ['Ring 1'], alsoIn: null } });
+    const text = textOf(valueIn(answer));
+
+    expect(text).toContain('of the sets that hold none costs at most 60% of set 1');
+    expect(text).toContain(
+      'Not every finalist was measured in the other states, so a better or a cheaper set can be missing',
+    );
+  });
+
+  it('says nothing of the other states when no set reached them', async () => {
+    const shop = { 'accessory.ring': { bad: { divine: 1, gain: -0.3, pool: 2 } } } as const;
+    const { answer } = await outfit({ ...ASKED, shop, ask: { slots: ['Ring 1'], alsoIn: null } });
+
+    expect(textOf(valueIn(answer))).not.toMatch(/these states|the other states|with it down/u);
+  });
+
   it('has no other state without the banner', async () => {
     const { answer } = await outfit({ shop: RINGS, ask: { slots: ['Ring 1'], alsoIn: null } });
 

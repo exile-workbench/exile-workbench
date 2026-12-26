@@ -9,7 +9,7 @@ import { storeListing } from '../shown.ts';
 import { SPEND_LIMITS } from '../types.ts';
 import { openRun, upgradesOf, type Opened } from '../upgrade-run.ts';
 import type { SlotOutcome, UpgradeParts } from '../upgrade-types.ts';
-import { SetBook } from './book.ts';
+import { BLIND, SetBook } from './book.ts';
 import { SetMarket } from './find.ts';
 import { orderOf, type BuyOrder } from './order.ts';
 import { holdsRefusal, placesOf, slotsOf } from './places.ts';
@@ -66,7 +66,7 @@ class OutfitSearch {
   #order: BuyOrder | null = null;
   #setsMeasured = 0;
   #withoutNumbers: Outfit['withoutNumbers'] = null;
-  #inStates = { measured: 0, isCut: false };
+  #inStates = { asked: 0, measured: 0, isCut: false };
   #stopped: string | null = null;
 
   constructor({ opened, ask, tell, states, floors, speed }: SearchParts) {
@@ -144,7 +144,7 @@ class OutfitSearch {
         return;
       }
       this.#opened.run.step('measuring the best sets in the other states');
-      const room = Math.floor((MOST_IN_STATES - this.#inStates.measured) / states.length);
+      const room = Math.floor((MOST_IN_STATES - this.#inStates.asked) / states.length);
       const sets = waiting.slice(0, room);
       const rows = await this.#rowsOf(
         sets.flatMap(({ items }) => {
@@ -166,9 +166,12 @@ class OutfitSearch {
         }
       }
       this.#countBlind(rows);
-      const told = sets.filter((set) => book.toldOf(set).length > 0).length;
+      const reached = sets.map((set) => book.toldOf(set)).filter((each) => each.length > 0);
+      const told = reached.length;
+      const numbered = reached.flat().filter(({ noNumbers }) => noNumbers === undefined).length;
       this.#inStates = {
-        measured: this.#inStates.measured + told * states.length,
+        asked: this.#inStates.asked + told * states.length,
+        measured: this.#inStates.measured + numbered,
         isCut: told < sets.length || room === 0,
       };
       this.#opened.run.signal.throwIfAborted();
@@ -296,7 +299,9 @@ class OutfitSearch {
         states: book.toldOf(set),
       })),
       inStates: {
-        ...{ ...this.#inStates, names: book.states.map(({ asked }) => asked.name) },
+        measured: this.#inStates.measured,
+        isCut: this.#inStates.isCut || book.isOpen(),
+        names: book.states.map(({ asked }) => asked.name),
         ...{ isWaiting: book.isWaiting(), refused: book.refusedThere() },
         floors: book.states.flatMap(({ asked: { name }, floors }) =>
           floors.length === 0 ? [] : [{ state: name, floors }],
@@ -337,7 +342,12 @@ class OutfitSearch {
 
   #bestBroken(): Outfit['broken'] {
     const best = this.#book.mostScored();
-    return best === null ? null : { ...this.#told(best), why: best.broken.map(({ text }) => text) };
+    if (best === null) {
+      return null;
+    }
+    const why = best.broken.filter(({ what }) => what !== BLIND).map(({ text }) => text);
+    const blind = best.broken.find(({ what }) => what === BLIND);
+    return { ...this.#told(best), why, noNumbers: blind?.text ?? null };
   }
 
   #orderTold(): Outfit['order'] {
@@ -408,8 +418,10 @@ export const createOutfit =
     if (refusal !== null) {
       return { ok: false, error: refusal };
     }
-    const floors = by === undefined ? scoreFloors(opened.value.head.control, ask.hold) : [];
-    const speed = speedFloor(opened.value.head.base.outputs, ask.hold);
+    const { base, control } = opened.value.head;
+    const floors =
+      by === undefined ? scoreFloors(control, { outputs: base.outputs, hold: ask.hold }) : [];
+    const speed = speedFloor(base.outputs, ask.hold);
     const alsoIn = ask.alsoIn ?? (countsBanner(opened.value) ? BANNER_DOWN : []);
     const hold = [...ask.hold, ...floors, ...speed];
     const states = await statesOf(opened.value, { ...ask, alsoIn, hold });

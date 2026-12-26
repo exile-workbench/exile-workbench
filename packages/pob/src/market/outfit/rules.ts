@@ -64,22 +64,26 @@ export const squireHolds = ({ outputs }: Measurement): readonly Hold[] =>
     .map((stat) => ({ stat, least: HIS_CAP }));
 
 /** Of a figure of the default score: less than this share of it is a loss, more is rounding. */
-const KEPT_SHARE = 0.99;
+export const KEPT_SHARE = 0.99;
 
-/** The figures the default score adds up, held at what the build has now. A floor of the caller stands in place of the one for its stat. */
+const POOLS = ['TotalEHP', `${HIS_OUTPUT}TotalEHP`] as const;
+
+/**
+ * The figures the default score adds up and both hit pools, held at what the build has now: which pool the score counts goes by the
+ * slots, and a set for one of the two can still cost the other. A floor of the caller stands in place of the one for its stat.
+ */
 export const scoreFloors = (
   { columns }: Pick<MeasuredRow, 'columns'>,
-  hold: readonly Hold[],
-): readonly Hold[] =>
-  columns.flatMap(({ stat, weight, from }) =>
-    weight > 0 &&
-    from.kind === 'computed' &&
-    typeof from.value === 'number' &&
-    from.value > 0 &&
-    !hold.some((each) => each.stat === stat)
-      ? [{ stat, least: KEPT_SHARE * from.value }]
-      : [],
-  );
+  { outputs, hold }: { readonly outputs: Outputs; readonly hold: readonly Hold[] },
+): readonly Hold[] => {
+  const counted = columns.filter(({ weight }) => weight > 0).map(({ stat }) => stat);
+  return [...new Set([...counted, ...POOLS])].flatMap((stat) => {
+    const now = numberOf(outputs, stat) ?? 0;
+    return now > 0 && !hold.some((each) => each.stat === stat)
+      ? [{ stat, least: KEPT_SHARE * now }]
+      : [];
+  });
+};
 
 const SPEED = 'EffectiveMovementSpeedMod';
 
@@ -92,8 +96,11 @@ export const speedFloor = (outputs: Outputs, hold: readonly Hold[]): readonly Ho
 const lessBy = (outputs: Outputs, name: string, need: string): number =>
   (numberOf(outputs, name) ?? 0) - (numberOf(outputs, need) ?? 0);
 
-const holdMargin = ({ stat, least }: Hold, outputs: Outputs): number =>
-  (numberOf(outputs, stat) ?? -Infinity) - least;
+const holdMargin = ({ stat, least }: Hold, outputs: Outputs): number => {
+  const is = numberOf(outputs, stat) ?? -Infinity;
+  // An endless one that stayed so: Infinity less Infinity is no number.
+  return is === least ? 0 : is - least;
+};
 
 const marginsIn = (
   now: Outputs,
@@ -182,7 +189,9 @@ export const setRules = ({ base, hold, later }: RulesAsk): SetRules => {
             text: `${type} resistance ${numberText(missing(outputs, type))}% under its cap`,
           })),
         ...hold
-          .filter((each) => holdMargin(each, outputs) < -NOISE * Math.abs(each.least))
+          .filter(
+            (each) => holdMargin(each, outputs) < -NOISE * Math.min(ENDLESS, Math.abs(each.least)),
+          )
           .map((each) => ({
             what: `${each.stat} under ${numberText(each.least)}`,
             text: holdText(each, outputs),

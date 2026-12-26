@@ -59,7 +59,7 @@ describe('the floors of the default score', () => {
       /^The best set measured for .*, \+[\d.]+% by the score, damage \+[\d.]+%, and it breaks/u,
     );
     expect(second).toMatch(
-      /^Kept without being asked, at most 1% less of each figure of the score: CombinedDPS at least [\d,.]+; TotalEHP at least [\d,.]+\. /u,
+      /^Kept without being asked, at most 1% less of each figure of the score and of each hit pool: CombinedDPS at least [\d,.]+; TotalEHP at least [\d,.]+\. /u,
     );
     expect(second).toContain('`hold` with a lower `least` for the same stat');
     expect(second).toContain('`by`');
@@ -138,7 +138,7 @@ describe('the floors in another state of the build', () => {
 
     expect(idsIn(value)[0]).toBe('best: two');
     expect(text).toMatch(
-      /In bannerPlanted = false the build itself is under a floor, so there the set is held to its share of what the build has: CombinedDPS at least [\d,.]+ \(asked [\d,.]+, the build has [\d,.]+\)/u,
+      /In bannerPlanted = false the build itself is under a floor, so there the set is held to at least 99% of what the build has there: CombinedDPS at least [\d,.]+ \(asked [\d,.]+, the build has [\d,.]+\)/u,
     );
   });
 

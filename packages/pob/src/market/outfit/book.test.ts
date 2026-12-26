@@ -49,7 +49,7 @@ describe('the sets of a run', () => {
 
     book.tell(set, [{ name: DOWN, figures: [], broken: [] }]);
     expect(book.chosen().map(({ set: { items } }) => items)).toEqual([belt]);
-    expect([book.isWaiting(), book.unproven()]).toEqual([false, []]);
+    expect([book.isWaiting(), book.unproven(), book.isOpen()]).toEqual([false, [], false]);
   });
 
   it('give way to the next one when they break something there, which holds back no step of the order', () => {
@@ -62,6 +62,61 @@ describe('the sets of a run', () => {
     const told = book.known().find(({ items }) => items === belt);
     expect(told?.broken.map(({ text }) => text)).toEqual([`Life is 1 with ${DOWN}`]);
     expect(told === undefined ? null : book.isStep(told)).toBe(true);
+  });
+
+  it('count those with no numbers there apart from those that break something', () => {
+    const book = bookOf([DOWN]);
+    const [best, next] = [book.keep(belt, row(0.5)), book.keep(gloves, row(0.4))];
+    const late = { name: DOWN, figures: [], broken: [], noNumbers: 'over 60 s' };
+
+    book.tell(best, [late]);
+    expect(book.refusedThere()).toEqual({
+      ...{ measured: 0, broken: null, blind: { sets: 1, state: DOWN, why: 'over 60 s' } },
+    });
+    expect([book.chosen(), book.isOpen()]).toEqual([[], true]);
+
+    const what = 'Life under 5';
+    book.tell(next, [{ name: DOWN, figures: [], broken: [{ what, text: 'Life is 1' }] }]);
+    expect(book.refusedThere()).toMatchObject({
+      ...{ measured: 1, broken: { sets: 1, most: { state: DOWN, what, sets: 1 } } },
+      blind: { sets: 1 },
+    });
+  });
+
+  it('are open while a better one that a guess speaks against was not measured there', () => {
+    const [name, slot] = ['FireResistTotal', 'Ring 1'];
+    const fire = (score: number, to: number): MeasuredRow => ({
+      ...row(score),
+      moved: [{ name, from: valueOf(110), to: valueOf(to) }],
+    });
+    const made = wearing([]);
+    const more = Object.entries({ [name]: 110, FireResist: 75, MissingFireResist: 0 });
+    const base = { ...made, outputs: new Map([...made.outputs, ...more]) };
+    const asked = { hold: [], later: false } as const;
+    const book = new SetBook({
+      ask: { ...asked, budget: DivineSchema.parse(3), top: 3 },
+      ...{ base, control: row(0), ruler: { stats: [] } },
+      states: [
+        new SetState({ state: { name: DOWN, changes: [] }, row: fire(0, 85), base, ...asked }),
+      ],
+    });
+    book.keep([item(slot, 'sure')], row(0.05));
+    // Each takes 20 of the 10 to spare there, and 8 of the 12 are measured all the same.
+    for (let i = 0; i < 12; i += 1) {
+      book.keep([item(slot, `doubted${String(i)}`)], fire(0.5 - i / 100, 90));
+    }
+    let measured = 0;
+    for (let next = book.unproven(); next.length > 0; next = book.unproven()) {
+      for (const set of next) {
+        const isSure = set.items[0]?.id === 'sure';
+        measured += 1;
+        const broken = isSure ? [] : [{ what: 'Fire', text: 'Fire' }];
+        book.tell(set, [{ name: DOWN, figures: [], broken }]);
+      }
+    }
+
+    expect([measured, book.chosen()[0]?.set.items[0]?.id]).toEqual([9, 'sure']);
+    expect(book.isOpen()).toBe(true);
   });
 
   it('tell what a hit pool would add without its limit, and the limit', () => {

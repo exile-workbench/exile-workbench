@@ -4,7 +4,7 @@ import { numberOf, valueOf } from '../../answers/value.ts';
 import type { Change, Measurement, Outputs } from '../../engine/protocol.ts';
 import type { MeasuredRow, Row } from '../../measure/row.ts';
 import { outputsAfter } from '../plan/slot-plan.ts';
-import { ELEMENTS, setRules, squireHolds, type Hold, type SetRules } from './rules.ts';
+import { ELEMENTS, KEPT_SHARE, setRules, squireHolds, type Hold, type SetRules } from './rules.ts';
 import type { Broken } from './sets.ts';
 
 /** PoB's config option of both games (`vendor/pob2/src/Modules/ConfigOptions.lua:203`). */
@@ -27,6 +27,8 @@ export type StateTold = {
     readonly after: number | null;
   }[];
   readonly broken: readonly Broken[];
+  /** Why it has no numbers there. Absent = it has. */
+  readonly noNumbers?: string;
 };
 
 type StateAsk = {
@@ -38,12 +40,19 @@ type StateAsk = {
   readonly later: boolean;
 };
 
+const shareKept = (asked: number, now: number | null): number => {
+  if (now === Infinity) {
+    return KEPT_SHARE;
+  }
+  return now === null || now <= 0 ? 1 : Math.min(1, Math.max(KEPT_SHARE, asked / now));
+};
+
 /** A floor the build itself is under in a state: what was asked, what it has there, and what the sets are held to there. */
 export type LowerFloor = Hold & { readonly asked: number; readonly has: number };
 
 /**
- * A floor the build misses in the state is held there by its share of what the build has as it is given: 185,000 asked of 185,131 leaves
- * the same room there. One it does not reach as it is given either is what it has in the state.
+ * A floor the build misses in the state is held there at what the build has there, less the room the floor leaves as the build is given,
+ * and never more than the 1% that is rounding: a floor far under what the build has now would let a set take as much there unsaid.
  */
 const lowerFloors = (
   hold: readonly Hold[],
@@ -54,8 +63,7 @@ const lowerFloors = (
     if (has === null || has >= asked) {
       return [];
     }
-    const share = now !== null && now > 0 && asked > 0 && has > 0 ? Math.min(1, asked / now) : 1;
-    return [{ stat, asked, has, least: has * share }];
+    return [{ stat, asked, has, least: has <= 0 ? has : has * shareKept(asked, now) }];
   });
 
 /** Every output of `after` told against `from`. */
@@ -104,8 +112,7 @@ export class SetState {
     for (const [name, value] of set) {
       const [now, before] = [numberOf(this.#now, name), numberOf(given, name)];
       if (typeof value === 'number' && now !== null && before !== null) {
-        const isShare = this.#shares.has(name) && before > 0;
-        guessed.set(name, isShare ? (now * value) / before : now + value - before);
+        guessed.set(name, this.#guess(name, { now, before, after: value }));
       }
     }
     // What has no size is counted in the state as given, and here only once it is measured.
@@ -113,11 +120,21 @@ export class SetState {
     return this.#rules.marginsOf({ moved, losses: [], wearable: null });
   }
 
+  #guess(
+    name: string,
+    { now, before, after }: Readonly<Record<'now' | 'before' | 'after', number>>,
+  ): number {
+    if (before === Infinity) {
+      return Math.min(now, after);
+    }
+    return this.#shares.has(name) && before > 0 ? (now * after) / before : now + after - before;
+  }
+
   /** `row` = the set and the changes of the state together, told against the build as it is given. */
   told(row: Row): StateTold {
     const { name } = this.asked;
     if (row.reason !== null) {
-      return { name, figures: [], broken: [{ what: 'no numbers', text: row.reason.message }] };
+      return { name, figures: [], broken: [], noNumbers: row.reason.message };
     }
     const after = outputsAfter(this.#base, row);
     const there = { ...row, moved: movedBetween(this.#now, after) };

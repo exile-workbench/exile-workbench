@@ -80,6 +80,19 @@ export type Missed = {
   readonly why: string;
 };
 
+/** What stood against sets in the other states. */
+export type RefusedThere = {
+  /** How many sets have numbers there, or broke something in one of the states. */
+  readonly measured: number;
+  /** Those that broke something, with the most frequent reason. */
+  readonly broken: {
+    readonly sets: number;
+    readonly most: { readonly state: string; readonly what: string; readonly sets: number };
+  } | null;
+  /** Those with no numbers there, and why the first one. */
+  readonly blind: { readonly sets: number; readonly state: string; readonly why: string } | null;
+};
+
 export type Outfit = {
   readonly budget: Divine;
   readonly hold: readonly Hold[];
@@ -103,15 +116,12 @@ export type Outfit = {
   readonly inStates: {
     readonly names: readonly string[];
     readonly measured: number;
+    /** Or one that would be answered was not measured there for another reason. */
     readonly isCut: boolean;
     /** None was measured there yet, and one that holds as the build is given waits for it. */
     readonly isWaiting: boolean;
-    /** Of the sets measured there those that broke something, with the most frequent reason. Null = none did. */
-    readonly refused: {
-      readonly sets: number;
-      readonly of: number;
-      readonly most: { readonly state: string; readonly what: string; readonly sets: number };
-    } | null;
+    /** Null = nothing stood against a set there. */
+    readonly refused: RefusedThere | null;
     /** The floors the build itself is under in a state, so that a set is held to a lower one there. */
     readonly floors: readonly { readonly state: string; readonly floors: readonly LowerFloor[] }[];
   };
@@ -126,7 +136,12 @@ export type Outfit = {
   readonly sets: readonly OutfitSet[];
   /** Without any set: the best one by the score that breaks something. Null when there is a set, or no such one. */
   readonly broken:
-    (Pick<OutfitSet, 'items' | 'price' | 'row'> & { readonly why: readonly string[] }) | null;
+    | (Pick<OutfitSet, 'items' | 'price' | 'row'> & {
+        readonly why: readonly string[];
+        /** Why it has no numbers in another state. Null = it has, or was not measured there. */
+        readonly noNumbers: string | null;
+      })
+    | null;
   /** Of the best set. Null when there is none, or it was not reached. */
   readonly order: OutfitOrder | null;
   /** Why Path of Building gave no more numbers. Null when it did. */
