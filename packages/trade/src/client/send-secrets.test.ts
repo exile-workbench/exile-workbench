@@ -1,4 +1,4 @@
-// @layer unit. ADR-0009 over S3 R20: the own transport (home's or another identity's) answers with the cookie it put on the wire,
+// @layer unit. ADR-0009: the own transport (home's or another identity's) answers with the cookie it put on the wire,
 // its answer's bytes already scrubbed of it, and the record handed to the archive holds no echo of it; an answer, path
 // or body without one is recorded byte for byte.
 import type { Result } from '@exile-workbench/contracts';

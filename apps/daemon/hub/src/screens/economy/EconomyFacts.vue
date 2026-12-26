@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// The Economy panel's one line of facts (S15c R26, R27): the lines loaded or matching the price cap, the rates, the age of the prices, and that the list ended early.
+// The Economy panel's one line of facts: the lines loaded or matching the price cap, the rates, the age of the prices, and that the list ended early.
 import type { EconomyAnswer, HubGame } from '@exile-workbench/contracts';
 import { Badge } from '@exile-workbench/ui/components/badge';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@exile-workbench/ui/components/tooltip';

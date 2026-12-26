@@ -1,10 +1,10 @@
-// The grade math (S18 R24, R25, R33, R34): ln-error buckets, pooled and per-category grades, the worst pairs and the arm names and order.
+// The grade math: ln-error buckets, pooled and per-category grades, the worst pairs and the arm names and order.
 import { beatsChance, chanceOf, shuffledOf, type Chance, type ShuffleRule } from './chance.ts';
 
 /** What pairs of one score share. */
 export type Pooled = {
   readonly arm: string;
-  /** The id of the truth rule that made the pair; absent = truth-rule-v1, as every pair made before rule v2 (R34). */
+  /** The id of the truth rule that made the pair; absent = truth-rule-v1, as every pair made before rule v2. */
   readonly rule?: string;
 };
 
@@ -18,7 +18,7 @@ export type Pair = Pooled & {
   readonly truth: number;
 };
 
-/** The five ln 2 buckets of R24, in report order. */
+/** The five ln 2 buckets, in report order. */
 type Bucket = 'under >4x' | 'under 2-4x' | 'within 2x' | 'over 2-4x' | 'over >4x';
 
 export type Grade =
@@ -31,7 +31,7 @@ export type Grade =
       readonly under2x: number;
       readonly over2x: number;
       readonly buckets: Readonly<Record<Bucket, number>>;
-      /** R33: the share within 2x beside the same share over shuffled truths; absent under rule v1. */
+      /** The share within 2x beside the same share over shuffled truths; absent under rule v1. */
       readonly chance?: Chance;
     };
 
@@ -82,19 +82,19 @@ const share = (xs: readonly number[], keep: (x: number) => boolean): number =>
 
 const RULE_V1 = 'truth-rule-v1';
 
-/** Pairs of two arms (R25) or of two truth rules (R34) in one score are a bug. */
+/** Pairs of two arms or of two truth rules in one score are a bug. */
 export const assertOnePool = (grader: string, pairs: readonly Pooled[]): void => {
   if (new Set(pairs.map((p) => p.arm)).size > 1) {
-    throw new Error(`${grader}: pairs of two arms are never pooled (S18 R25)`);
+    throw new Error(`${grader}: pairs of two arms are never pooled`);
   }
   if (new Set(pairs.map((p) => p.rule ?? RULE_V1)).size > 1) {
-    throw new Error(`${grader}: pairs of two truth rules are never pooled (S18 R34)`);
+    throw new Error(`${grader}: pairs of two truth rules are never pooled`);
   }
 };
 
 const within = (lnErr: number): boolean => Math.abs(lnErr) < LN2;
 
-/** R33: the share within 2x, beside the same share when each low meets a truth of another pair drawn at random. */
+/** The share within 2x, beside the same share when each low meets a truth of another pair drawn at random. */
 const truthChance = (pairs: readonly Pair[], shuffle: ShuffleRule): Chance =>
   chanceOf(
     share(pairs.map(lnErrOf), within),
@@ -217,5 +217,5 @@ const armRank = (arm: string): number => {
   return Number(/^rules-v(\d+)$/.exec(arm)?.[1] ?? Number.MAX_SAFE_INTEGER);
 };
 
-/** R25: old-pricer, rules-v-null, then by version number. */
+/** old-pricer, rules-v-null, then by version number. */
 export const compareArms = (a: string, b: string): number => armRank(a) - armRank(b);

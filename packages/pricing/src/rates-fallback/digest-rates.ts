@@ -1,4 +1,4 @@
-// digestRatesOf (S37 R4): one league's chaos and exalted per divine from GGG's hourly currency-exchange digest, read off the
+// digestRatesOf: one league's chaos and exalted per divine from GGG's hourly currency-exchange digest, read off the
 // volume-weighted ratio of the anchor pairs only; null when the league is absent or too thin to read.
 import type { CxDigest, CxDigestMarket } from '@exile-workbench/contracts';
 
@@ -9,7 +9,7 @@ export const DIGEST_IDS = {
   chaos: 'Metadata/Items/Currency/CurrencyRerollRare',
 } as const;
 
-/** R4: a side of a pair is read only when at least this much of it traded in the hour. */
+/** A side of a pair is read only when at least this much of it traded in the hour. */
 const MIN_PAIR_VOLUME = 2;
 
 export type DigestRates = { readonly chaosPerDivine: number; readonly exaltedPerDivine: number };

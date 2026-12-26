@@ -1,4 +1,4 @@
-// @layer unit. S24 R10, R22, AC16: the switch writes the other game, relaunches with --game=<other> before APT's quit
+// @layer unit. The switch writes the other game, relaunches with --game=<other> before APT's quit
 // hook, and the quit leaves a daemon this overlay started running; the tray line names the other game. Fakes only.
 import { describe, expect, it } from 'vitest';
 import { readChoice } from './choice.ts';

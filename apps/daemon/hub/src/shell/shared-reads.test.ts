@@ -1,4 +1,4 @@
-// @layer unit. S14 HS9, R21: one GET per path for reads asked together and during the load, a fresh one after a bus frame, a write, a later resync or a failure.
+// @layer unit. One GET per path for reads asked together and during the load, a fresh one after a bus frame, a write, a later resync or a failure.
 import { describe, expect, it, vi } from 'vitest';
 import { z } from 'zod';
 import { fakeDaemon, ok, type Reply } from '../hub-daemon.testing.ts';

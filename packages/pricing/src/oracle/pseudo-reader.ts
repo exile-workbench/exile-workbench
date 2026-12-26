@@ -1,4 +1,4 @@
-// S13 R39: the PoE2 pseudo listing reader over plain tables: a foreign trade2 listing's own mods folded into the
+// The PoE2 pseudo listing reader over plain tables: a foreign trade2 listing's own mods folded into the
 // pseudo totals by EE2's pseudo rules (the port of `Ladder/Suggest/Poe2PseudoListingReader.cs`, its behaviour).
 import { z } from 'zod';
 import type { StatFilter } from '../types.ts';
@@ -7,7 +7,7 @@ import { rollOfLine, type ListingLike, type PseudoReader } from './listing-read.
 import type { Element, PseudoRuleData, PseudoStatLine, PseudoTables } from './pseudo-tables.ts';
 
 const TO_ALL_RES = 'to_all_res';
-/** R39: the oracle's arrays plus `runeMods`: trade2's pseudo totals count a socketed rune (pricer wiki trade2.md). */
+/** The oracle's arrays plus `runeMods`: trade2's pseudo totals count a socketed rune (pricer wiki trade2.md). */
 const FOLD_ARRAYS = [
   'explicitMods',
   'implicitMods',
@@ -172,7 +172,7 @@ const linesOf = (
   });
 };
 
-/** R39: the reader of one run's stats over the tables (the old `Of`, `Poe2PseudoListingReader.cs:54-88`). */
+/** The reader of one run's stats over the tables (the old `Of`, `Poe2PseudoListingReader.cs:54-88`). */
 export const pseudoReaderOf = (
   stats: readonly StatFilter[],
   tables: PseudoTables,

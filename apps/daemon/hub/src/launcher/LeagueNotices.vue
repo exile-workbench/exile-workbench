@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// The league notices (S16 R41, amendment of 09.12.2026): one compact block per game that has something to say, with
+// The league notices: one compact block per game that has something to say, with
 // Switch and Dismiss. Shared by the Configure page and the Hub's header.
 import type { Game } from '@exile-workbench/contracts';
 import { GAME_LABEL, leagueNoticeOf } from '@exile-workbench/contracts/league-notice';

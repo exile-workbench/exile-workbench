@@ -1,8 +1,8 @@
-// The history headroom gate (S28 R6, D-S28-3): the two games' jobs share the account's history window, so while both are
-// enabled a tick yields below the old gate's slots, or below all the window has when it has fewer (a cold seed), on the longest window (`old: SalesWatch.cs:153-158`, `:257-276`).
+// The history headroom gate: the two games' jobs share the account's history window, so while both are
+// enabled a tick yields below the old gate's slots, or below all the window has when it has fewer (a cold seed), on the longest window.
 import type { BankStatus } from '@exile-workbench/contracts';
 
-/** `old: SalesWatch.cs:257`: the fewest background slots a tick leaves the other game. */
+/** The fewest background slots a tick leaves the other game. */
 const MIN_HISTORY_HEADROOM = 3;
 
 export type HeadroomVerdict =
@@ -23,7 +23,7 @@ const bindingWindow = (status: BankStatus | null): Binding | null => {
   return binding ?? null;
 };
 
-/** No gate while the other game's job is off: PoE2 alone sends as before S28. */
+/** No gate while the other game's job is off: PoE2 alone needs no headroom. */
 export const headroomGate = (o: {
   readonly otherEnabled: boolean;
   readonly status: () => BankStatus | null;
@@ -36,7 +36,7 @@ export const headroomGate = (o: {
     return { kind: 'yield', headroom: null };
   }
   const { headroom, backgroundMax } = binding;
-  // The unread family's seed window has fewer slots than 3: a whole free window sends, so a first answer is ever read (D14).
+  // The unread family's seed window has fewer slots than 3: a whole free window sends, so a first answer is ever read.
   return headroom < Math.min(MIN_HISTORY_HEADROOM, backgroundMax)
     ? { kind: 'yield', headroom }
     : { kind: 'send' };

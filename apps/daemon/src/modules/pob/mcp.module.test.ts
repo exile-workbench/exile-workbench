@@ -1,4 +1,4 @@
-// @layer module. S40 R24, AC50: the MCP door as the SDK's own client sees it in both protocol eras: the handshake, the tools of the command list, a run, a refusal, a caller that leaves, the daemon's stop, and how a validator takes a path argument.
+// @layer module. The MCP door as the SDK's own client sees it in both protocol eras: the handshake, the tools of the command list, a run, a refusal, a caller that leaves, the daemon's stop, and how a validator takes a path argument.
 import { Client, StreamableHTTPClientTransport } from '@modelcontextprotocol/client';
 import { AjvJsonSchemaValidator } from '@modelcontextprotocol/server/validators/ajv';
 import { LOOPBACK_TIMEOUT_MS } from '@exile-workbench/config/testing';

@@ -1,4 +1,4 @@
-// @layer e2e. R20, TS-DATA-6: no export of the store index references a type declared in generated/db.generated.ts, read with the compiler API from the real store (a whole-program compile) and planted trees.
+// @layer e2e. TS-DATA-6: no export of the store index references a type declared in generated/db.generated.ts, read with the compiler API from the real store (a whole-program compile) and planted trees.
 import { describe, expect, it } from 'vitest';
 import { repoRoot, tree } from './cruise.ts';
 import { generatedLeaks } from './store-api.ts';

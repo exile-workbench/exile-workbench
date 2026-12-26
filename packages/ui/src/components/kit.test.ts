@@ -1,17 +1,12 @@
-// @layer unit. S14 AC31, R28: every HS6 primitive mounts under happy-dom with no Vue warning, no hex colour leaves theme.css, and the theme and recipes keep their shape.
+// @layer unit. The kit's stateful primitives mount under happy-dom with no Vue warning, and no hex colour leaves theme.css.
 // @vitest-environment happy-dom
 import { readdirSync, readFileSync } from 'node:fs'; // eslint-disable-line no-restricted-imports, local/unit-layer-io -- reads only: the package's own sources are the subject, no fixture
 import { join } from 'node:path';
 import { mount } from '@vue/test-utils';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { defineComponent, h, ref } from 'vue';
-import { cn } from '../lib/cn.ts';
-import { Badge, badgeVariants } from './badge/index.ts';
-import { Button, buttonVariants } from './button/index.ts';
 import { Input } from './input/index.ts';
-import { Popover, PopoverContent, PopoverTrigger } from './popover/index.ts';
 import { Select } from './select/index.ts';
-import { Separator } from './separator/index.ts';
 import { Switch } from './switch/index.ts';
 import { ToggleGroup, ToggleGroupItem } from './toggle-group/index.ts';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from './tooltip/index.ts';
@@ -37,7 +32,7 @@ afterEach(() => {
 });
 
 describe('kit', () => {
-  it('every HS6 primitive mounts under happy-dom with no Vue warning, Badge in all six variants and Button in every variant and size mount, no file under packages/ui/src but theme.css holds a hex colour, theme.css holds no @import, no @layer base and one @theme inline block with the three --w-cat tokens, and recipes.ts imports no vue, reka-ui or .vue', async () => {
+  it('the toggle group, input, select, switch and tooltip mount under happy-dom with no Vue warning, and no file under packages/ui/src but theme.css holds a hex colour', async () => {
     const warnings: string[] = [];
     const global = {
       config: {
@@ -46,21 +41,6 @@ describe('kit', () => {
         },
       },
     };
-    const slots = { default: 'x' };
-
-    for (const variant of ['default', 'outline', 'ghost', 'secondary', 'danger'] as const) {
-      for (const size of ['default', 'icon', 'row', 'text'] as const) {
-        const button = mount(Button, { props: { variant, size }, slots, global });
-        expect(button.attributes('class')).toBe(cn(buttonVariants({ variant, size })));
-      }
-    }
-    for (const variant of ['default', 'muted', 'pos', 'warn', 'danger', 'loud'] as const) {
-      const badge = mount(Badge, { props: { variant }, slots, global });
-      expect(badge.attributes('class')).toBe(cn(badgeVariants({ variant })));
-    }
-    expect(mount(Separator, { props: { orientation: 'vertical' }, global }).classes()).toContain(
-      'w-px',
-    );
 
     // The segmented control: the pick is pressed, a press on it keeps it, a press on another moves it.
     const game = ref('poe2');
@@ -130,19 +110,8 @@ describe('kit', () => {
       }),
       { global, attachTo: document.body },
     );
-    mount(
-      defineComponent({
-        setup: () => () =>
-          h(Popover, { defaultOpen: true }, () => [
-            h(PopoverTrigger, null, () => 'open'),
-            h(PopoverContent, null, () => 'the popover'),
-          ]),
-      }),
-      { global, attachTo: document.body },
-    );
     await vi.runOnlyPendingTimersAsync();
     expect(document.body.textContent).toContain('the tip');
-    expect(document.body.textContent).toContain('the popover');
     expect(warnings).toEqual([]);
 
     const files = walk(SRC);
@@ -151,19 +120,5 @@ describe('kit', () => {
       (file) => file !== 'theme.css' && HEX.test(readFileSync(join(SRC, file), 'utf8')),
     );
     expect(hexed).toEqual([]);
-
-    const theme = readFileSync(join(SRC, 'theme.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//gu, '');
-    expect(theme).not.toContain('@import');
-    expect(theme).not.toMatch(/@layer\s+base/u);
-    expect(theme.match(/@theme/gu)).toEqual(['@theme']);
-    expect(theme).toMatch(/@theme inline\s*\{/u);
-    for (const token of ['--w-cat-cyan', '--w-cat-blue', '--w-cat-slate']) {
-      expect(theme).toContain(`${token}:`);
-    }
-
-    const recipes = readFileSync(join(SRC, 'recipes.ts'), 'utf8');
-    const specs = [...recipes.matchAll(/from '([^']+)'/gu)].map((m) => m[1] ?? '');
-    expect(specs).toContain('class-variance-authority');
-    expect(specs.filter((s) => s === 'vue' || s === 'reka-ui' || s.endsWith('.vue'))).toEqual([]);
   });
 });

@@ -1,4 +1,4 @@
-// @layer module. S24 R16, AC10, AC24: under poe1 main's /proxy/ sends APT's four trade routes (an allow-list), its league
+// @layer module. Under poe1 main's /proxy/ sends APT's four trade routes (an allow-list), its league
 // list and poe.ninja's dense overviews to a loopback fake daemon and refuses everything else with nothing sent; under poe2
 // the same requests answer as today's map.
 import { afterEach, describe, expect, it } from 'vitest';
@@ -59,7 +59,7 @@ const startRig = async (answers: Readonly<Record<string, FakeHandler>> = {}): Pr
   };
 };
 
-/** AC10's seven requests, in its order. */
+/** The seven requests, in its order. */
 const SEVEN = [
   { method: 'POST', url: `${GGG}/api/trade/search/Mercenaries`, body: SEARCH_BODY },
   { method: 'GET', url: `${GGG}/api/trade/fetch/${IDS}?query=q` },
@@ -98,7 +98,7 @@ describe('PoE1 proxy map', () => {
       ['POST', '/trade/search/Mercenaries', poe1.fake.token],
       ['GET', `/trade/fetch/${IDS}?query=q`, poe1.fake.token],
       ['GET', '/trade/data/leagues', poe1.fake.token],
-      // S16 R43: the league list answer reads the daemon's configured league (the open /status, no token).
+      // The league list answer reads the daemon's configured league (the open /status, no token).
       ['GET', '/status', undefined],
       ['GET', '/ninja/poe1/dense?league=Mercenaries', poe1.fake.token],
     ]);

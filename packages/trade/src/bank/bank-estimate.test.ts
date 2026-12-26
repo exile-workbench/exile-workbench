@@ -1,4 +1,4 @@
-// @layer unit. S27 R11 / AC7: the bank's estimate equals the wait its own acquire then waits and changes no limiter, and statusOf answers one identity's status.
+// @layer unit. The bank's estimate equals the wait its own acquire then waits and changes no limiter, and statusOf answers one identity's status.
 import type { Family, Priority } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';
 import { createFakeClock, type FakeClock } from '../testing/fake-clock.ts';
@@ -81,7 +81,7 @@ const acquireOver = async (
 
 /** The cold seed's slot (1 per 5000 ms) with the desync pad. */
 const SEED_STEP_MS = 5_500;
-/** Under the background refusal bound (R15), so the next acquire waits instead of being refused. */
+/** Under the background refusal bound, so the next acquire waits instead of being refused. */
 const LEFT_MS = 1_000;
 
 /** Every identity's used slots per window of a family the status shows. */

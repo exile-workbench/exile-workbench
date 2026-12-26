@@ -1,4 +1,4 @@
-// The job engine's start reads and child run (S10 R10, R12, R14, R15, R18): the stand-down and history reads at define, one run from its spawn to its row, the row before the outcome settles.
+// The job engine's start reads and child run: the stand-down and history reads at define, one run from its spawn to its row, the row before the outcome settles.
 import type { Game, ProgressLine, Result } from '@exile-workbench/contracts';
 import { createLineReader, type LineReader, type LineReaderDeps } from './child-lines.ts';
 import { runChild, type ChildCommand, type ChildRun, type Spawn } from './child.ts';
@@ -8,14 +8,14 @@ import { restoreStandDown, STAND_DOWN_KEY } from './durable.ts';
 import { buildRunDraft, type JobRunDraft, type StoppedBy, type Trigger } from './run-record.ts';
 import type { PresencePolicy, PresenceState, TickOutcome } from './schedule.ts';
 
-/** R10, R12, R18: a job's `job_runs` rows keyed by job, newest first. */
+/** A job's `job_runs` rows keyed by job, newest first. */
 export type JobHistoryPort = {
   readonly newest: (job: string, n: number) => Result<readonly JobRunDraft[], unknown>;
   readonly newestChanged: (job: string) => Result<JobRunDraft | null, unknown>;
   readonly append: (row: JobRunDraft) => Promise<Result<unknown, unknown>>;
 };
 
-/** R15, R16: durable job state keyed by job, the registry's `JobStateApi` (a read error is any value). */
+/** Durable job state keyed by job, the registry's `JobStateApi` (a read error is any value). */
 export type JobStatePort = {
   readonly get: (job: string, key: string) => Result<string | null, unknown>;
   readonly put: (job: string, key: string, value: string) => void;
@@ -23,7 +23,7 @@ export type JobStatePort = {
 
 type JobLog = LineReaderDeps['log'];
 
-/** R15: a stored stand-down still ahead of the wall clock, clamped to standDownMs; a failed or unreadable read warns `job.state-unreadable`. */
+/** A stored stand-down still ahead of the wall clock, clamped to standDownMs; a failed or unreadable read warns `job.state-unreadable`. */
 const readStandDown = (o: {
   readonly name: string;
   readonly state: JobStatePort;
@@ -46,7 +46,7 @@ const readStandDown = (o: {
   });
 };
 
-/** The define reads (R3, R12, R15, R18): a failed read reads as none, a failed history read with one `job.history-unread` warn. */
+/** The define reads: a failed read reads as none, a failed history read with one `job.history-unread` warn. */
 export const readJobStart = (o: {
   readonly name: string;
   readonly nowWallMs: number;
@@ -88,7 +88,7 @@ export const readJobStart = (o: {
   return { standDown, child };
 };
 
-/** E-S10-1, E-S10-6: a closed-only job never starts while the game runs or presence is unknown, whatever `force`. */
+/** A closed-only job never starts while the game runs or presence is unknown, whatever `force`. */
 export const closedOnlyRefusal = (
   policy: PresencePolicy,
   read: () => PresenceState,
@@ -103,16 +103,16 @@ export const closedOnlyRefusal = (
   return state === 'unknown' ? 'gated' : null;
 };
 
-const ROW_BOUND_MS = 2000; // R14, the row write after the close
-const NEWEST_ROWS = 2; // R12
+const ROW_BOUND_MS = 2000; // the row write after the close
+const NEWEST_ROWS = 2; // the due rule reads two
 
 type ChildStart = {
   readonly firstWake: { readonly ms: number; readonly trigger: Trigger };
-  /** The age of the newest `changed` run, null without one (R18). */
+  /** The age of the newest `changed` run, null without one. */
   readonly ageMs: number | null;
 };
 
-/** R12 the first wake, R18 the degraded seed: a failed read reads as no rows (R3) and calls `unread`. */
+/** The first wake and the degraded seed: a failed read reads as no rows and calls `unread`. */
 const readChildStart = (o: {
   readonly name: string;
   readonly history: JobHistoryPort;
@@ -184,7 +184,7 @@ export class ChildRunFlow {
   readonly #outcome = Promise.withResolvers<TickOutcome>();
   #ended = false;
   #endedAt = 0;
-  /** Set while the row write is pending: answers the write as not recorded (R14's 2,000 ms). */
+  /** Set while the row write is pending: answers the write as not recorded. */
   #giveUp: (() => void) | null = null;
   #bound: Cancel | null = null;
 
@@ -223,7 +223,7 @@ export class ChildRunFlow {
     return this.#ended ? null : this.#lines.progress();
   }
 
-  // R19: only a child still in its run can be killed by the user.
+  // Only a child still in its run can be killed by the user.
   cancel(): boolean {
     if (this.#ended) {
       return false;
@@ -232,7 +232,7 @@ export class ChildRunFlow {
     return true;
   }
 
-  // R14: the kill takes at most 3,000 ms to a close (Task 12), the row 2,000 ms more.
+  // The kill takes at most 3,000 ms to a close, the row 2,000 ms more.
   async shutdown(): Promise<void> {
     this.#run.cancel('shutdown');
     if (this.#giveUp !== null) {
@@ -241,7 +241,7 @@ export class ChildRunFlow {
     await Promise.all([this.#outcome.promise, this.#run.closed]);
   }
 
-  // R10 (CR6): the row is appended before the outcome settles in memory; a refused append still settles.
+  // The row is appended before the outcome settles in memory; a refused append still settles.
   private async finish(): Promise<TickOutcome> {
     const { spec, deps } = this.#part;
     const result = await this.#run.done;
@@ -289,7 +289,7 @@ export class ChildRunFlow {
     return ok;
   }
 
-  // R14: once the daemon stops, the row write gets 2,000 ms from the close.
+  // Once the daemon stops, the row write gets 2,000 ms from the close.
   private armRowBound(): void {
     if (this.#bound !== null) {
       return;

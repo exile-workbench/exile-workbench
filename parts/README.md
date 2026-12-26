@@ -42,6 +42,19 @@ anything else is refused.
 
 Exit code 0 good, 1 refused or red, 2 did not run.
 
+### Replacing what a repository holds, by hand
+
+`--push` only ever adds a commit. When the published history itself has to go, say because it came from a source that was never public, and
+only while that repository is private, do this in a clean clone of the public Exile Workbench with its submodules filled:
+
+    node scripts/parts/publish.mjs <name> --from origin/main --subject "<line>" --to <empty folder>
+    git -C <empty folder> push --force <repository of the list> main:main
+    node scripts/parts/publish.mjs <name> --from origin/main --subject "<line>" --push
+
+Stop after the first command if it says "rehearsed": the source is not public. The last one is the check: it must answer "nothing new" with
+exit code 0, which says that the repository holds what the publisher makes and that the next `--push` will go on from there. Then start the
+part's CI by hand; a private repository does not run it on a push.
+
 ## After a version moved
 
 `packages/config/fitness/parts.test.ts` names each version of a part that is not this tree's. Write it into the file it names, then

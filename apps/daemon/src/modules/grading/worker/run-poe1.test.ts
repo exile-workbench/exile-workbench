@@ -1,5 +1,5 @@
-// @layer module. S30 R7, R9, R10, AC8, AC11 (the run half): the grading run for PoE1 over a temp data folder, every port injected.
-// eslint-disable-next-line no-restricted-imports -- the run reads and writes a temp data folder and a copy of the rule folder (S18 constraints)
+// @layer module. The grading run for PoE1 over a temp data folder, every port injected.
+// eslint-disable-next-line no-restricted-imports -- the run reads and writes a temp data folder and a copy of the rule folder
 import {
   cpSync,
   existsSync,

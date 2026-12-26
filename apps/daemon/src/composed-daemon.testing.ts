@@ -1,4 +1,4 @@
-// Test kit of the composed-daemon module tests (S15a, S15b, S15d): runMain in process over the real MODULES and a temp
+// Test kit of the composed-daemon module tests: runMain in process over the real MODULES and a temp
 // data folder, a token-carrying caller, and the screen ids screens.ts lists. Outside modules/, so every test may import it. Test code only.
 // eslint-disable-next-line no-restricted-imports -- the kit builds and removes its temp data folders, writes their settings.json, reads the token and the screens.ts text
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
@@ -12,7 +12,7 @@ import { MODULES } from './modules.ts';
 const srcDir = (): string => fileURLToPath(new URL('./', import.meta.url));
 const screensTs = (): string => fileURLToPath(new URL('../hub/src/screens.ts', import.meta.url));
 const READY = /daemon\.ready: 127\.0\.0\.1:(\d+)/;
-// HS2's line form, as the hub e2e reads it.
+// The line form, as the hub e2e reads it.
 const SCREEN_LINE = /^'([a-z][a-z0-9-]*)': \(\) => import\(/u;
 
 export type ComposedDaemon = {

@@ -12,7 +12,6 @@ const EXPECTED_SKIPS = Object.freeze({
   'apps/overlay/sim/sim.e2e.test.ts': 'runs with EW_SIM=1 alone: it opens windows',
   'apps/daemon/src/modules/liquidity/rebuild.module.test.ts': 'its heap test needs --expose-gc',
   'apps/daemon/test/vision-pictures.e2e.test.ts': PRIVATE,
-  'packages/contracts/src/trade2/history-private.test.ts': PRIVATE,
   'packages/trade/src/client/poe1-history-shape.test.ts': PRIVATE,
 });
 

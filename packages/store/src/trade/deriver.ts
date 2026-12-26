@@ -1,4 +1,4 @@
-// The listing_snapshots deriver (S9 R24, R25, S5 R11): a fetch line at 200 and ok gives one row per entry that extracts, the live ingest and the rebuild alike.
+// The listing_snapshots deriver: a fetch line at 200 and ok gives one row per entry that extracts, the live ingest and the rebuild alike.
 import { z } from 'zod';
 import { parseJson } from '@exile-workbench/contracts';
 import type { ArchiveRef } from '../archive/types.ts';
@@ -13,7 +13,7 @@ export type ListingRow = ExtractedListing &
       Record<'query_id', string | null>
   >;
 
-// The fetch record fields the rules read (S3 data), loose so the line's other members pass.
+// The fetch record fields the rules read, loose so the line's other members pass.
 const FetchRecordSchema = z.looseObject({
   kind: z.string(),
   status: z.number().nullable(),
@@ -25,7 +25,7 @@ const FetchRecordSchema = z.looseObject({
   origin: z.string(),
 });
 
-// Loose on purpose: entries stay unknown so unknown `*Mods` arrays survive to extraction (S5 R11).
+// Loose on purpose: entries stay unknown so unknown `*Mods` arrays survive to extraction.
 const FetchBodySchema = z.looseObject({ result: z.array(z.unknown()) });
 
 const resultOf = (body: string): readonly unknown[] | null => {
@@ -33,7 +33,7 @@ const resultOf = (body: string): readonly unknown[] | null => {
   return parsed.ok ? parsed.value.result : null;
 };
 
-/** S5 R11: only a fetch at 200 and `ok` with a parseable body and its league gives rows, a line the schema refuses none. */
+/** Only a fetch at 200 and `ok` with a parseable body and its league gives rows, a line the schema refuses none. */
 const deriveFetch = (input: unknown, ref: ArchiveRef): readonly ListingRow[] => {
   const parsed = FetchRecordSchema.safeParse(input);
   if (!parsed.success) {
@@ -72,14 +72,14 @@ const deriveFetch = (input: unknown, ref: ArchiveRef): readonly ListingRow[] => 
 
 const EXPORT_STREAM = 'export-pg/listing_snapshots';
 
-// S11 R13: an export-pg line of an old listing_snapshots row, loose so the old row's other columns pass.
+// An export-pg line of an old listing_snapshots row, loose so the old row's other columns pass.
 const ExportLineSchema = z.looseObject({
   v: z.literal(1),
   table: z.literal('listing_snapshots'),
   row: z.looseObject({ ts: z.number(), league: z.string(), raw: z.string().nullable() }),
 });
 
-/** S11 R13: the old row's `raw` is one fetch `result[]` entry, extracted at index 0. NULL, unparsable or unextractable gives none. */
+/** The old row's `raw` is one fetch `result[]` entry, extracted at index 0. NULL, unparsable or unextractable gives none. */
 const deriveExport = (input: unknown, ref: ArchiveRef): readonly ListingRow[] => {
   const parsed = ExportLineSchema.safeParse(input);
   const raw = parsed.success ? parsed.data.row.raw : null;
@@ -109,7 +109,7 @@ const derive = (input: unknown, ref: ArchiveRef): readonly ListingRow[] =>
 
 export const listingSnapshotsDeriver: Deriver<ListingRow> = {
   table: 'listing_snapshots',
-  // Both games' fetch streams (S22 R7): a game's archive root holds its own alone, an absent one lists empty.
+  // Both games' fetch streams: a game's archive root holds its own alone, an absent one lists empty.
   streams: ['trade2-fetch', 'trade-fetch', EXPORT_STREAM],
   lineIndexColumn: 'result_index',
   lookup: ['league', 'listing_id', 'ts'],

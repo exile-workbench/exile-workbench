@@ -1,4 +1,4 @@
--- The popups PoB's window opens over the numbers of its side bar (the corpus spec C3), read with no window: the
+-- The popups PoB's window opens over the numbers of its side bar, read with no window: the
 -- line of PoB's own list of numbers, then the two calls a hover makes (`SetDisplayStat`, P1:Modules/Build.lua:1521,
 -- P2: :1488). Written from PoB's files alone: nothing here may come from the pob module, whose lines it judges.
 -- Answers a list of { output name, sections }. Read too where the side bar leaves the line out, as the critical chance

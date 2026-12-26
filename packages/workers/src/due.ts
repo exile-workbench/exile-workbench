@@ -1,4 +1,4 @@
-// The child job's due rule (S10 R12) and its degraded seed (S10 R18): pure functions over plain run rows, no clock.
+// The child job's due rule and its degraded seed: pure functions over plain run rows, no clock.
 
 import { clamp } from '@exile-workbench/contracts';
 
@@ -7,7 +7,7 @@ const COVERING_ROWS = 2;
 const covers = (stoppedBy: 'owner' | 'timeout' | 'shutdown' | 'game' | null): boolean =>
   stoppedBy !== 'shutdown' && stoppedBy !== 'game';
 
-/** R12: the newest 2 rows, newest first. A row neither `shutdown` nor `game` covers, two `shutdown` rows cover by the newest one. */
+/** The newest 2 rows, newest first. A row neither `shutdown` nor `game` covers, two `shutdown` rows cover by the newest one. */
 export const coveredUntil = (
   rows: readonly {
     readonly endedAt: number;
@@ -26,7 +26,7 @@ export const coveredUntil = (
   return null;
 };
 
-/** R12: a due or uncovered job catches up after the warm-up, else it waits the rest of the interval, clamped to [warm-up, interval]. */
+/** A due or uncovered job catches up after the warm-up, else it waits the rest of the interval, clamped to [warm-up, interval]. */
 export const firstWake = (input: {
   readonly coveredUntil: number | null;
   readonly nowWallMs: number;
@@ -40,7 +40,7 @@ export const firstWake = (input: {
   return { ms: clamp(covered + intervalMs - nowWallMs, warmUpMs, intervalMs), trigger: 'schedule' };
 };
 
-/** R18: the age of the newest `changed` run on the wall clock, clamped to [0, degradedAfterMs], null without a row. */
+/** The age of the newest `changed` run on the wall clock, clamped to [0, degradedAfterMs], null without a row. */
 export const seedAgeMs = (input: {
   readonly changedEndedAt: number | null;
   readonly nowWallMs: number;

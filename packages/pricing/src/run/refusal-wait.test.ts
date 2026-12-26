@@ -1,4 +1,4 @@
-// @layer unit. S4 R44, R44a, AC50: the run's one waited refusal, shared by search and fetch.
+// @layer unit. The run's one waited refusal, shared by search and fetch.
 import {
   ListingIdSchema,
   QueryIdSchema,
@@ -175,7 +175,7 @@ describe('refusal wait', () => {
     expect(afterOneSender).toEqual(searchOk());
     expect(oneSender.delay.mock.calls).toEqual([[5000, signal]]);
 
-    // R44a: chunk 1 of a 20-id fetch refused, one wait, only the 10 unasked ids fetched
+    // Chunk 1 of a 20-id fetch refused, one wait, only the 10 unasked ids fetched
     const [head, tail] = [IDS.slice(0, 10), IDS.slice(10)];
     const partial = fakeDeps([
       page(head, { unasked: tail, error: budget(30_000) }),

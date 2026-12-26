@@ -1,4 +1,4 @@
-// Test kit of the PoE2 build input tests (S6 R14): the build deps over the real EE2 core bundle. Test code only. Exports bundledBuildDeps.
+// Test kit of the PoE2 build input tests: the build deps over the real EE2 core bundle. Test code only.
 import { bundleReader } from '@exile-workbench/config/testing';
 import { ensureEe2CoreBundle } from '../build/ensure-bundle.ts';
 import { loadBuildDeps } from './create-game-data.ts';

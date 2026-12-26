@@ -1,4 +1,4 @@
-// @layer unit. The fetch chunk scheduler (R13, R15, R16, R20) over fake bank, transport, archive and clock.
+// @layer unit. The fetch chunk scheduler over fake bank, transport, archive and clock.
 import { flush, readFixture } from '@exile-workbench/config/testing';
 import {
   LeagueIdSchema,
@@ -127,7 +127,7 @@ const byChunk =
 
 const okResponse = (response: TransportResponse) => (): Sent => ({ ok: true, value: response });
 
-/** A grant that waits until its signal aborts, then answers `stopped`, as S2's bank does. */
+/** A grant that waits until its signal aborts, then answers `stopped`, as the bank does. */
 const waitForAbort = async (signal: AbortSignal): Promise<Grant> =>
   new Promise((resolve) => {
     signal.addEventListener('abort', () => {

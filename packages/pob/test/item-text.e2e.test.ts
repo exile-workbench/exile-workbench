@@ -1,4 +1,4 @@
-// @layer e2e. T7.2: what PoB reads in the order of a Lua table is the same in every process: the text of an item that can have several bases, in the facts, in a list and in the saved build, and a gem saved without its variant.
+// @layer e2e. What PoB reads in the order of a Lua table is the same in every process: the text of an item that can have several bases, in the facts, in a list and in the saved build, and a gem saved without its variant.
 import { loadScaledMs } from '@exile-workbench/config/testing';
 import { describe, expect, it } from 'vitest';
 import type { Change } from '../src/engine/protocol.ts';

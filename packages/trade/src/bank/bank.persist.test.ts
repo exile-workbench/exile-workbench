@@ -1,4 +1,4 @@
-// @layer unit. Bank persistence (R6, R22, R24, R33) through createBank over the fake store: AC39 save points, AC40 round trip, AC45 unread start.
+// @layer unit. Bank persistence through createBank over the fake store: save points, round trip, unread start.
 import { parseJson } from '@exile-workbench/contracts';
 import { flush } from '@exile-workbench/config/testing';
 import { describe, expect, it } from 'vitest';
@@ -86,7 +86,7 @@ describe('bank persistence', () => {
     expect(first.at).toBe(100);
 
     // Nothing changed since: neither a pass nor a burn save writes.
-    // The pass saved its held slot at the latest resolution (R6): once settled, the real release is one save.
+    // The pass saved its held slot at the latest resolution: once settled, the real release is one save.
     await h.persistence.settle([]);
     const before = durable(h.store).length;
     expect(before).toBe(2);
@@ -174,7 +174,7 @@ describe('bank persistence', () => {
     const restored = b.bank.status();
     await b.bank.stop();
 
-    // The new bank's stop save writes the saved rows back byte for byte (wall instants, R33).
+    // The new bank's stop save writes the saved rows back byte for byte (wall instants).
     for (const kind of ['snapshot', 'history', 'incidents'] as const) {
       expect(lastJson(b.store, kind)).not.toBe('');
       expect(lastJson(b.store, kind)).toBe(lastJson(a.store, kind));

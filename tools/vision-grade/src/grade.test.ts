@@ -1,4 +1,4 @@
-// @layer unit. S39 AC16: the grade itself: what counts as good, wrong and refused for a glass frame and a list row, and the counts line that names the wrong frames.
+// @layer unit. The grade itself: what counts as good, wrong and refused for a glass frame and a list row, and the counts line that names the wrong frames.
 import type { ItemName } from '@exile-workbench/game-data';
 import { createNameIndex } from '@exile-workbench/vision';
 import { describe, expect, it } from 'vitest';

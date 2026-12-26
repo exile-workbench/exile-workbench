@@ -1,4 +1,4 @@
-// The Hub's hashed assets (S14 R5): one exact GET route per listed file, no token, its listed content type and the immutable headers.
+// The Hub's hashed assets: one exact GET route per listed file, no token, its listed content type and the immutable headers.
 import { ApiErrorSchema } from '@exile-workbench/contracts';
 import type { FastifyInstance } from 'fastify';
 import { GUARD_REPLIES } from '../../http/guards.ts';

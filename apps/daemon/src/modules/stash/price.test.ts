@@ -1,4 +1,4 @@
-// @layer unit. S29 R14, AC11: the stash items' price over a stored PoE1 pass's body.
+// @layer unit. The stash items' price over a stored PoE1 pass's body.
 import type { StashItemDraft } from '@exile-workbench/store';
 import { describe, expect, it } from 'vitest';
 import { priceItems, stashPricesOf, type StashPass } from './price.ts';

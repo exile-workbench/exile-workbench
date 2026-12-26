@@ -1,4 +1,4 @@
-// The heavy-read registry (S9 R17, E19): an explicit map, each entry registered through defineHeavyRead.
+// The heavy-read registry: an explicit map, each entry registered through defineHeavyRead.
 import { UNCONSUMED_RUNS } from '../liquidity/unconsumed.ts';
 import { CHECK_TEXT, REFUSED_CHECKS } from '../pricing/refusal-reads.ts';
 import { countsByFile } from '../rebuild/counts.ts';

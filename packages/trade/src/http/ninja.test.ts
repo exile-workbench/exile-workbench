@@ -1,8 +1,13 @@
-// @layer unit. S8 R7: the poe.ninja transport's one GET, its byte cap and its stall timeout through a fake http and a fake clock.
+// @layer unit. The poe.ninja transport's one GET, its byte cap and its stall timeout through a fake http and a fake clock.
 import { describe, expect, it } from 'vitest';
 import type { TransportIdentity, TransportRequest } from '../bank/types.ts';
 import { createFakeClock } from '../testing/fake-clock.ts';
-import { createNinjaTransport, NINJA_MAX_BODY_BYTES, NINJA_TIMEOUT_MS } from './ninja.ts';
+import {
+  createNinjaTransport,
+  keptNinjaHeaders,
+  NINJA_MAX_BODY_BYTES,
+  NINJA_TIMEOUT_MS,
+} from './ninja.ts';
 import type { HttpFn, HttpInit } from './shared.ts';
 
 const identity = { id: 'own', account: null, exit: 'direct' } as const satisfies TransportIdentity;
@@ -191,5 +196,22 @@ describe('ninja transport on another host (S37 R2)', () => {
     const away = await cdn.send({ method: 'GET', path: '//poe.ninja/x', body: null }, live());
     expect(away.ok ? 'sent' : away.error.cause).toBe('shape');
     expect(ok.calls).toHaveLength(1);
+  });
+});
+
+describe('kept headers', () => {
+  it('the archive keeps four headers, lower-cased, and drops set-cookie', () => {
+    expect(
+      keptNinjaHeaders({
+        'Content-Type': 'application/json',
+        Date: 'Sun, 29 Nov 2026 03:00:00 GMT',
+        'Set-Cookie': 'a=b',
+        'CF-Mitigated': 'challenge',
+      }),
+    ).toEqual({
+      'content-type': 'application/json',
+      date: 'Sun, 29 Nov 2026 03:00:00 GMT',
+      'cf-mitigated': 'challenge',
+    });
   });
 });

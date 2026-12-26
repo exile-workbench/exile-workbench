@@ -1,4 +1,4 @@
-// @layer unit. The facade's history call (S12c R7): one send per call, and the leagues and trade-data caches stay unread.
+// @layer unit. The facade's history call: one send per call, and the leagues and trade-data caches stay unread.
 import { describe, expect, it } from 'vitest';
 import { createFakeClock } from '../testing/fake-clock.ts';
 import { createTrade2Client } from './create.ts';

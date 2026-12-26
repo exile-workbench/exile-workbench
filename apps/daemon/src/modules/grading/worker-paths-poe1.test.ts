@@ -1,5 +1,5 @@
-// @layer module. S30 R9: the PoE1 rule folder is poe1 under PoE2's, in the bundle and in a source run.
-// eslint-disable-next-line no-restricted-imports -- the source run's PoE1 rule folder must exist on disk (S30 R9)
+// @layer module. The PoE1 rule folder is poe1 under PoE2's, in the bundle and in a source run.
+// eslint-disable-next-line no-restricted-imports -- the source run's PoE1 rule folder must exist on disk
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';

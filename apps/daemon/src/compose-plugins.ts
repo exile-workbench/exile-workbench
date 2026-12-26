@@ -1,4 +1,4 @@
-// The plugins in the composition root (S48 D-S48-7, D-S48-8, R21): the enabled set from settings.json, and the plugin step between the modules' register and bind with its contexts and its stops on the close stack.
+// The plugins in the composition root: the enabled set from settings.json, and the plugin step between the modules' register and bind with its contexts and its stops on the close stack.
 import { join } from 'node:path';
 import type { FastifyBaseLogger, FastifyInstance } from 'fastify';
 import {
@@ -38,13 +38,13 @@ import {
 } from './start/plugins-crash.ts';
 import { retireLocalModulesList } from './start/plugins-migration.ts';
 
-/** D-S48-7: the section as the settings module writes it; an unreadable one enables nothing. */
+/** The section as the settings module writes it; an unreadable one enables nothing. */
 const pluginsSectionOf = (doc: SettingsDoc): PluginsSettings => {
   const section = PluginsSettingsSchema.safeParse(doc['plugins'] ?? {});
   return section.success ? section.data : { enabled: {}, safeStart: null, crashed: {} };
 };
 
-/** R21, D-S48-7: `--no-plugins`, a set `safeStart`, else the enabled names with their recorded versions. */
+/** `--no-plugins`, a set `safeStart`, else the enabled names with their recorded versions. */
 export const enabledPluginsOf = (
   doc: SettingsDoc,
   flags: { readonly noPlugins: boolean },
@@ -56,7 +56,7 @@ export const enabledPluginsOf = (
   if (flags.noPlugins) {
     return { mode: 'no-plugins', enabled };
   }
-  // R17: a plugin a crash note named stays off with its reason until its Enable clears the entry.
+  // A plugin a crash note named stays off with its reason until its Enable clears the entry.
   const off = new Map(
     Object.entries(read.crashed).map(([name, { atUtc }]) => [name, crashReason(atUtc)]),
   );
@@ -70,7 +70,7 @@ type StartingDeps = {
   readonly log: Pick<FastifyBaseLogger, 'info' | 'warn'>;
 };
 
-/** R15, R17: the local-modules list retired, the crash note applied to the section, then the enabled set. */
+/** The local-modules list retired, the crash note applied to the section, then the enabled set. */
 export const startingPlugins = async (deps: StartingDeps): Promise<EnabledPlugins> => {
   const fs = createFsAdapter();
   const log = {
@@ -93,7 +93,7 @@ export const startingPlugins = async (deps: StartingDeps): Promise<EnabledPlugin
     : { ...enabled, off: new Map([...(enabled.off ?? []), ...next.off]) };
 };
 
-/** R17: the fatal path's port, attached before any import; it names every plugin whose import had started when it writes. */
+/** The fatal path's port, attached before any import; it names every plugin whose import had started when it writes. */
 export const crashNoteFor =
   (deps: {
     readonly dataDir: string;
@@ -124,21 +124,21 @@ export type PluginStepParts = {
   readonly registry: () => JobRegistry | null;
   readonly families: FamilyTable | null;
   readonly commands: () => CommandRegistry | null;
-  /** R25, R27: the modules' peers once they registered (the bank's acquire and observe, the held league list). */
+  /** The modules' peers once they registered (the bank's acquire and observe, the held league list). */
   readonly peers: () => Peers | null;
-  /** D-S48-13, review C1: the loader's one check of a plugin's own identities. */
+  /** The loader's one check of a plugin's own identities. */
   readonly holds: LoadedPlugins['holds'];
   readonly settings: () => SettingsDoc;
   readonly onStop: (closer: Closer) => void;
-  /** R13: each plugin's hashed Hub page. */
+  /** Each plugin's hashed Hub page. */
   readonly pages: ReadonlyMap<string, string>;
-  /** R31: the hashed URL of a plugin's served file. */
+  /** The hashed URL of a plugin's served file. */
   readonly urlOf: PluginUrlOf;
-  /** R12: the data folder GET /v1/plugins names. */
+  /** The data folder GET /v1/plugins names. */
   readonly dataDir: string;
 };
 
-// R25, R44: the bank as a built-in module reaches it (`peers.bankAcquire` and the rest), null while none registered.
+// The bank as a built-in module reaches it (`peers.bankAcquire` and the rest), null while none registered.
 const bankOf = (peers: Peers | null): PluginBank | null => {
   const acquire = peers?.bankAcquire;
   const observe = peers?.bankObserve;
@@ -157,7 +157,7 @@ const statusOf = (entry: PluginEntry): BaseContext['status'] => ({
   },
 });
 
-/** R11: every row in load order, token required (the root guard). */
+/** Every row in load order, token required (the root guard). */
 const routePluginRows = (
   app: PluginStepParts['app'],
   parts: Pick<PluginStepParts, 'entries' | 'pages' | 'urlOf' | 'dataDir'>,
@@ -178,7 +178,7 @@ const routePluginRows = (
   });
 };
 
-/** R27, R29, R35, R39, R45: what a plugin asks of the peers, at each call: a provider may register later or never. */
+/** What a plugin asks of the peers, at each call: a provider may register later or never. */
 const peerReadsOver = (
   peers: PluginStepParts['peers'],
 ): Pick<PluginContextParts, 'leagues' | 'build' | 'characters' | 'buildSite' | 'uniquePrices'> => ({
@@ -190,7 +190,7 @@ const peerReadsOver = (
     peers()?.uniquePrices?.(game, names) ?? { state: 'off', league: null },
 });
 
-/** D-S48-8: each loaded plugin's register on its own; their stops run before every built-in module's (R10). */
+/** Each loaded plugin's register on its own; their stops run before every built-in module's. */
 export const runPluginStep = async (parts: PluginStepParts): Promise<void> => {
   const { logger, clock } = parts;
   const log = {
@@ -199,7 +199,7 @@ export const runPluginStep = async (parts: PluginStepParts): Promise<void> => {
     },
   };
   routePluginRows(parts.app, parts);
-  // R14: before any plugin registers, so a plugin route that clashes with them fails that plugin alone.
+  // Before any plugin registers, so a plugin route that clashes with them fails that plugin alone.
   registerPluginOverlayFiles(parts.app, { entries: parts.entries, log });
   const stops = await registerPlugins({
     entries: parts.entries,

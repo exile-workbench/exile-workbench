@@ -1,4 +1,4 @@
-// The scanner's read API (S29 R5): a league's vanishes after an instant, oldest first, for the daemon's scannerFor peer.
+// The scanner's read API: a league's vanishes after an instant, oldest first, for the daemon's scannerFor peer.
 import type Database from 'better-sqlite3';
 import type { CompiledQuery } from 'kysely';
 import { z } from 'zod';

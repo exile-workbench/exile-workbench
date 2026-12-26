@@ -1,4 +1,4 @@
-// @layer unit. S15a R13-R15, AC11, AC12, AC14, AC15: the log tail scan over a port of bytes, the line parser and the filter.
+// @layer unit. The log tail scan over a port of bytes, the line parser and the filter.
 import type { LogLine } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';
 import {

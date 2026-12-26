@@ -1,10 +1,10 @@
-// The market-watch queue (S12b R2, R3): the listings R3 leaves in, stably sorted by last_asked_at. Pure: the
+// The market-watch queue: the listings the queue rule leaves in, stably sorted by last_asked_at. Pure: the
 // listings, the reads and now are arguments, no position is kept anywhere.
 
-/** R3: a listing's newest run holds it out of the queue this long, whatever it answered. */
+/** A listing's newest run holds it out of the queue this long, whatever it answered. */
 export const REPRICE_WINDOW_MS = 172_800_000;
 
-/** The members of S12a's OwnListing the queue reads, structurally, so pricing imports no store type. */
+/** The members of OwnListing the queue reads, structurally, so pricing imports no store type. */
 export type QueueListing = {
   readonly listingId: string;
   readonly firstSeenMs: number;

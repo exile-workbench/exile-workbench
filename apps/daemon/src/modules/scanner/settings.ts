@@ -1,4 +1,4 @@
-// The scanner module's settings section (S29 R1): off by default (E3, CR22).
+// The scanner module's settings section: off by default.
 import { z } from 'zod';
 
 export const ScannerSettingsSchema = z.strictObject({

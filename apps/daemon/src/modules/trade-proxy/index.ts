@@ -1,4 +1,4 @@
-// The trade-proxy module (S6 R24, S22 R10): the overlay's /trade2 routes and APT's /trade routes over each game's client. Wiring only: trade logic is S3's.
+// The trade-proxy module: the overlay's /trade2 routes and APT's /trade routes over each game's client. Wiring only: trade logic is the trade client's.
 import { z } from 'zod';
 import { defineModule } from '../../define-module.ts';
 import { registerPoe1TradeRoutes, registerTradeProxyRoutes } from './routes.ts';

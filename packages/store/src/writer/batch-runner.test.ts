@@ -1,4 +1,4 @@
-// @layer unit. S5 R6, R7: a reject-class op leaves the batch with one store-rejected line, a retry-class error commits nothing.
+// @layer unit. A reject-class op leaves the batch with one store-rejected line, a retry-class error commits nothing.
 import type Database from 'better-sqlite3';
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';

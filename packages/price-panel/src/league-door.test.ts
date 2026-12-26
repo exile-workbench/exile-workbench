@@ -1,4 +1,4 @@
-// @layer unit. S16 R41, R42 (amendment of 09.12.2026): the panel's league door: the watch from /ew/status, a Switch done
+// @layer unit. The panel's league door: the watch from /ew/status, a Switch done
 // only once /status names the league, a refused one keeping the old league named. Fake main, no socket.
 import type { LeagueWatch } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';

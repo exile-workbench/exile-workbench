@@ -1,5 +1,5 @@
-// pnpm gate (S7 R18, R19, TS-TOOL-1): one command, exit 0 pass, 1 fail, 2 did not run. It selects by ADR-0008's two layers, runs every leg and never reads a crash as green.
-/* eslint-disable max-lines -- Task 10 owns one gate file; the legs move to scripts/gate/<leg>.mjs when the next leg lands (plans README: a new gate leg) */
+// pnpm gate (TS-TOOL-1): one command, exit 0 pass, 1 fail, 2 did not run. It selects by ADR-0008's two layers, runs every leg and never reads a crash as green.
+/* eslint-disable max-lines -- one gate file; the legs move to scripts/gate/<leg>.mjs when the next leg lands */
 // Usage: node scripts/gate.mjs [--root <repo>] [--affected-ceiling-ms <n>] [--full-ceiling-ms <n>]. It takes no file list (TS-TEST-12).
 // node scripts/gate.mjs --static [--root <repo>] runs the whole repo's checks alone: its verdict is never the gate's.
 // By hand both take --before-install, and --again for a commit already green (landing/before-install.mjs). While you work: pnpm t.
@@ -67,16 +67,14 @@ const TOOLS = Object.freeze({
   vitest: tool('vitest/vitest.mjs'),
 });
 const TAIL_LINES = 60;
-// The whole-repo typed lint in one process held every tsconfig's program: 09.12.2026 it peaked at 4.16 GB without
-// apps/browser-ext (passing at the edge of node's default heap) and died near 4.25 GB with it; at 8192 MB it passed at
-// a 4.82 GB peak in 110 s. Its parts (lint-parts.mjs) hold less each. The built .output/.wxt folders were not the cause (already ignored; moving them out changed nothing).
+// The whole-repo typed lint in one process peaks above 4 GB, past node's default heap. Its parts (lint-parts.mjs) hold less each.
 const ESLINT_HEAP = '--max-old-space-size=8192';
 const TASKKILL = 'C:\\Windows\\System32\\taskkill.exe';
 const DNR = 'DID-NOT-RUN';
 
-// eslint-disable-next-line no-restricted-properties -- the gate's own wall time is what R19's ceiling measures
+// eslint-disable-next-line no-restricted-properties -- the gate's own wall time is what the ceiling measures
 export const nowMs = () => performance.now();
-// eslint-disable-next-line no-restricted-properties -- a vitest child inherits it, CARGO and USERPROFILE name the cargo to run (S9 R46), a run on another machine is marked in it
+// eslint-disable-next-line no-restricted-properties -- a vitest child inherits it, CARGO and USERPROFILE name the cargo to run, a run on another machine is marked in it
 const ENV = process.env;
 
 /** The wall clock, for a record read by another run. */
@@ -293,7 +291,7 @@ const SKIP_DIRS = Object.freeze([
   '.output',
   '.wxt',
 ]);
-// native/: the Rust crate (S9 R47), its target/ holds the build tree. private/: a nested repo with its own gate.
+// native/: the Rust crate, its target/ holds the build tree. private/: a nested repo with its own gate.
 const SKIP_ROOT_DIRS = Object.freeze(['vendor', '.build', 'native', 'private']);
 // Gitignored build output: APT's unpacked tree carries its own tsconfigs (a .vue renderer), never ours to check.
 const SKIP_PATHS = Object.freeze(['packages/game-data/generated']);
@@ -370,7 +368,7 @@ const typecheckConfigs = (root, sel, affected) => {
     : [...rootConfig, ...affected.flatMap((w) => findTsconfigs(root, w.dir))];
 };
 
-// D25: only an explicit `extends` of this repo's vue base goes to vue-tsc (default-deny), every other config stays on tsc.
+// Only an explicit `extends` of this repo's vue base goes to vue-tsc (default-deny), every other config stays on tsc.
 const VUE_BASE_FILE = 'packages/config/tsconfig/vue.json';
 const VUE_BASE_SPECIFIER = '@exile-workbench/config/tsconfig/vue.json';
 /** @param {string} root @param {string} config @param {string} base */
@@ -423,7 +421,7 @@ export const routeTsconfigs = (root, configs) => {
   };
 };
 
-// The whole tree has 19 configs: all at once they stood 6 GB on top of ESLint, six at once still 4 to 5 (25.12.2026).
+// The whole tree has 19 configs: all at once they take 6 GB on top of ESLint, six at once still 4 to 5.
 const CHECKERS_AT_ONCE = 3;
 
 /**
@@ -484,7 +482,7 @@ const vueTscFor = (root, config) => {
 };
 
 /**
- * D25: `vue-tsc --noEmit -p` for each tsconfig that extends tsconfig/vue.json. None = SKIP with a line
+ * `vue-tsc --noEmit -p` for each tsconfig that extends tsconfig/vue.json. None = SKIP with a line
  * (a tree with no Vue app is legitimate). An unresolvable vue-tsc = did not run.
  * @param {string} root @param {readonly string[]} configs @returns {Promise<Leg>}
  */
@@ -548,7 +546,7 @@ const knipLeg = async (root) => {
 };
 
 /**
- * A store leg's status (S5 R4, R5): its exit as `classifyExit` reads it, but only when the script's own
+ * A store leg's status: its exit as `classifyExit` reads it, but only when the script's own
  * summary line names that exit. A crash before the summary (node's own exit 1) is did-not-run.
  * @param {import('./store-legs.mjs').StoreLeg} def @param {Run} r @returns {Status}
  */
@@ -712,13 +710,13 @@ export const vitestEnv = (c, t) => ({
   [CALIBRATION_ENV]: c.ms === undefined ? undefined : String(c.ms),
   [TIMEOUT_FACTOR_ENV]: String(t.factor),
   [POB_ENGINE_ENV]: 'real',
-  // 24.12.2026: the scheduled run came in colour, so its skip count read 0 and no such run could be green.
+  // Coloured output hides the skip count from the reader below.
   NO_COLOR: '1',
   FORCE_COLOR: undefined,
 });
 
 /**
- * S9 R47: the main vitest leg's pick. The budget and native tests leave it (their own legs run them), and every
+ * The main vitest leg's pick. The budget and native tests leave it (their own legs run them), and every
  * reader of a touched fixture folder joins it: a JSON file read at run time is invisible to --changed.
  * @param {readonly { f: string, why: string }[]} picked @param {readonly string[]} touched
  * @returns {{ f: string, why: string }[]}
@@ -743,7 +741,7 @@ const runBudgetTests = async (root, env) =>
   );
 
 /**
- * The main vitest run: the budget tests have their own leg, the native tests theirs (S9 R47). They sit in projects of their own
+ * The main vitest run: the budget tests have their own leg, the native tests theirs. They sit in projects of their own
  * (OWN_LEG_PROJECTS), so the main run leaves those out: a CLI --exclude never reached a project. Negated filters,
  * never a list of names: a config with no projects (the gate's fixture repos) still runs its root project.
  * @param {readonly string[]} [leftOut]
@@ -761,7 +759,7 @@ export const timeoutArgs = (t) => [
   String(t.hookMs),
 ];
 
-/** The main run's command line: the project filter, then the scaled timeouts (R18). @param {TimeoutScale} t @param {readonly string[]} [leftOut] */
+/** The main run's command line: the project filter, then the scaled timeouts. @param {TimeoutScale} t @param {readonly string[]} [leftOut] */
 export const vitestRunArgs = (t, leftOut) => [...mainVitestArgs(leftOut), ...timeoutArgs(t)];
 
 /**
@@ -898,8 +896,8 @@ const skippedTests = (stdout) => {
  */
 
 /**
- * The budget run's verdict, most severe first (R18): a crash, a timeout or no summary is did-not-run whatever
- * it printed; a failed test is FAIL, or SKIP when a game was seen (D1); a failed re-probe is did-not-run; only then a
+ * The budget run's verdict, most severe first: a crash, a timeout or no summary is did-not-run whatever
+ * it printed; a failed test is FAIL, or SKIP when a game was seen; a failed re-probe is did-not-run; only then a
  * game (seen by the re-probe, or named by the guard's refusal line on a skipped test) is SKIP.
  * @param {Run} r @param {GameProbe} after the probe taken once the run ended @returns {BudgetVerdict}
  */
@@ -919,7 +917,7 @@ const budgetVerdict = (r, after) => {
   const refused = skipped > 0 ? refusedGames(`${r.stdout}\n${r.stderr}`) : [];
   const seen = after.ok ? after.names : [];
   if (status === 'FAIL') {
-    // D1: the user's PC use never fails the gate, so a failure with a game seen is SKIP, held.
+    // The user's PC use never fails the gate, so a failure with a game seen is SKIP, held.
     const games = [...new Set([...seen, ...refused])];
     return games.length > 0 ? { kind: 'unclean', names: games } : { kind: 'fail' };
   }
@@ -933,7 +931,7 @@ const budgetVerdict = (r, after) => {
 };
 
 /**
- * R16, R17: only when apps/daemon is affected, and only with the game closed:
+ * Only when apps/daemon is affected, and only with the game closed:
  * a running game is SKIP with the images named, a failed probe is did-not-run. Probed before and after the run.
  * @param {string} root @param {readonly Workspace[]} affected
  * @param {{ probe: (root: string) => Promise<GameProbe>, runBudget: (root: string) => Promise<Run> }} [io]
@@ -1071,13 +1069,13 @@ export const describeBase = (sel) => {
 };
 
 /**
- * S32 R5: the extension's build leg runs when the affected set holds apps/browser-ext or packages/contracts.
+ * The extension's build leg runs when the affected set holds apps/browser-ext or packages/contracts.
  * @param {readonly Workspace[]} affected @returns {boolean}
  */
 export const extensionBuildWanted = (affected) =>
   affected.some((w) => w.dir === 'apps/browser-ext' || w.dir === 'packages/contracts');
 
-/** S32 R5: WXT's build of the extension; a failed build is FAIL. @param {string} root @param {readonly Workspace[]} affected @returns {Promise<Leg>} */
+/** WXT's build of the extension; a failed build is FAIL. @param {string} root @param {readonly Workspace[]} affected @returns {Promise<Leg>} */
 const extensionBuildLeg = async (root, affected) => {
   if (!extensionBuildWanted(affected)) {
     return withDetail(leg('browser-ext build', 'SKIP', 0), [
@@ -1258,13 +1256,13 @@ export const WHOLE_TREE = Object.freeze({
   full: true,
 });
 
-/** The seven checks over the whole tree (S7 R18). @param {string} root */
+/** The seven checks over the whole tree. @param {string} root */
 export const wholeTreeChecks = async (root) => checkLegs(root, WHOLE_TREE, []);
 
 /** The gate's legs over the whole tree that run no vitest: the checks, the extension's build, the store legs. @param {string} root @public */
 export const wholeTreeStatics = async (root) => staticLegs(root, WHOLE_TREE, workspaces(root));
 
-/** The budget leg over the whole tree (S7 R16, R17). @param {string} root @param {Record<string, string | undefined>} env @public */
+/** The budget leg over the whole tree. @param {string} root @param {Record<string, string | undefined>} env @public */
 export const wholeTreeBudget = async (root, env) =>
   budgetLeg(root, workspaces(root), {
     probe: gameProbe,
@@ -1281,7 +1279,7 @@ export const staticRun = async (root, checks = wholeTreeChecks) => {
 };
 
 /**
- * S9 R47: the cargo legs and native-tests, all decided in runCargoLegs (default-deny) over the
+ * The cargo legs and native-tests, all decided in runCargoLegs (default-deny) over the
  * gate's own `run`, the complete change list, the crate's include targets and layer 2's raw pick.
  * native-tests' vitest gets `env`, the gate's vitest environment.
  * @param {string} root @param {Selection} sel
@@ -1360,7 +1358,7 @@ export const finishRun = (legs) => {
   return exitCodeOf(legs) === 0 ? 'record' : 'none';
 };
 
-/** Runs the gate. A throw anywhere in it is did-not-run (R18). @param {readonly string[]} argv @returns {Promise<number>} 0 pass, 1 fail, 2 did not run */
+/** Runs the gate. A throw anywhere in it is did-not-run. @param {readonly string[]} argv @returns {Promise<number>} 0 pass, 1 fail, 2 did not run */
 export const main = async (argv) => {
   try {
     return await gate(argv);
@@ -1408,9 +1406,9 @@ const wholeGate = async (opts) => {
   const names = affected.length === 0 ? 'none' : affected.map((w) => w.dir).join(', ');
   print(`gate: affected workspaces: ${names}`);
   const statics = await staticLegs(root, sel, affected);
-  // After the static legs: R19 times each test file, so the suite never shares the machine with them.
+  // After the static legs: the reporter times each test file, so the suite never shares the machine with them.
   const chosen = await chooseTests(root, sel);
-  // S9 R47: after the static legs and before the vitest legs, one cargo command at a time.
+  // After the static legs and before the vitest legs, one cargo command at a time.
   // One factor for every vitest leg (main, native-tests, budget): the tests' loadScaledMs reads it beside the calibration.
   const timeouts = await scaledTimeouts(calibration.ms, root);
   const env = vitestEnv(calibration, timeouts);

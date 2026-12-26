@@ -1,4 +1,4 @@
-// @layer unit. S6 R6: the one currency-name map, an id it does not know answers the id itself.
+// @layer unit. The one currency-name map, an id it does not know answers the id itself.
 import { describe, expect, it } from 'vitest';
 import { currencyName } from './names.ts';
 

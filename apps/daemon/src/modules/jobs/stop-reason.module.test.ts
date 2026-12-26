@@ -1,4 +1,4 @@
-// @layer module. S27 R17a: the daemon's stop aborts a job's tick with the reason a transport reads as the stop.
+// @layer module. The daemon's stop aborts a job's tick with the reason a transport reads as the stop.
 import { SEND_ABORT } from '@exile-workbench/trade';
 import { describe, expect, it } from 'vitest';
 import { storeWith, testModuleContext } from '../../module-context.testing.ts';

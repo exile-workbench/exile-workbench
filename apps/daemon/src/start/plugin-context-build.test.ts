@@ -1,4 +1,4 @@
-// @layer module. S48 R29, R35, R45 / AC26, AC40, AC49: ctx.build, ctx.characters and ctx.uniquePrices stay callable after the register window and in a job tick, and never throws into the plugin.
+// @layer module. ctx.build, ctx.characters and ctx.uniquePrices stay callable after the register window and in a job tick, and never throws into the plugin.
 import { describe, expect, it } from 'vitest';
 import { tickJob, world } from './plugin-context.testing.ts';
 

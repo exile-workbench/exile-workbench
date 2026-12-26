@@ -1,4 +1,4 @@
-// S12b R26: a trade2 row's item as the advanced item text of the same item (Adapter): listingTextOf. Which class is priced is
+// A trade2 row's item as the advanced item text of the same item (Adapter): listingTextOf. Which class is priced is
 // buildInput's question alone, so a class is written here by a rule, never looked up in a list of the priced ones.
 import type { Result } from '@exile-workbench/contracts';
 import { enchantLines, explicitLines, implicitLines, runeLines, shown } from './listing-mods.ts';

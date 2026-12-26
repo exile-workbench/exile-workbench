@@ -1,4 +1,4 @@
-// @layer module. S38 R1: a step of the ship build that ends with another code stops the build and is named. The seam: a program's exit code.
+// @layer module. A step of the ship build that ends with another code stops the build and is named. The seam: a program's exit code.
 import { cwd, execPath } from 'node:process';
 import { expect, it } from 'vitest';
 import { runStep } from './build.mjs';

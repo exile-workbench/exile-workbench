@@ -1,4 +1,4 @@
-// The screen reader's switch as the overlay reads it (S39 R1, R25): the daemon's settings.json, the file Configure saves: isScreenReaderOn.
+// The screen reader's switch as the overlay reads it: the daemon's settings.json, the file Configure saves: isScreenReaderOn.
 import { parseJson, type Result } from '@exile-workbench/contracts';
 import { z } from 'zod';
 

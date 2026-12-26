@@ -1,4 +1,4 @@
-// S34 R8, R12, R13, R15, R17: one search call carried out on its plan: a stored page, an empty page, a page fetch or a
+// One search call carried out on its plan: a stored page, an empty page, a page fetch or a
 // fresh search, each writing its one `agent_searches` row.
 import {
   parseJson,
@@ -63,7 +63,7 @@ type RowRest = Omit<
   'ts' | 'league' | 'queryHash' | 'shapeHash' | 'query' | 'top' | 'offset' | 'purpose' | 'build'
 >;
 
-/** R17: one row per call, never updated; a failed insert costs the replay, never the answer (R8). */
+/** One row per call, never updated; a failed insert costs the replay, never the answer. */
 const writeRow = async (deps: AgentSearchDeps, ask: Ask, row: RowRest): Promise<void> => {
   const written = await deps.store.insert({
     ts: ask.now,
@@ -137,7 +137,7 @@ const parsedQuery = (text: string): unknown => {
   return parsed.ok ? parsed.value : null;
 };
 
-/** R12: the anchor of (league, key), else R13's near anchor of the same shape. */
+/** The anchor of (league, key), else the near anchor of the same shape. */
 const anchorOf = (deps: AgentSearchDeps, ask: Ask): Result<Anchor | null, StoreError> => {
   if (ask.maxAgeMinutes === 0) {
     return { ok: true, value: null };
@@ -207,7 +207,7 @@ const fetchPage = async (
   if (sent.ok) {
     return { ok: true, entries: sent.value };
   }
-  // Past the deadline the fetch's refusal is the deadline's (R7).
+  // Past the deadline the fetch's refusal is the deadline's.
   const failure =
     sending.withdraw.reason === SEND_ABORT.timeout
       ? DEADLINE
@@ -220,7 +220,7 @@ const unwritableOf = (deps: AgentSearchDeps): SearchOutcome | null => {
   return reason === null ? null : storeClosed(deps, reason);
 };
 
-/** R12: a page fetch over an anchor, no search; a refused fetch answers partial with nothing paid. */
+/** A page fetch over an anchor, no search; a refused fetch answers partial with nothing paid. */
 const replayFetch = async (
   call: Call,
   plan: { readonly anchor: Anchor; readonly ids: readonly string[] },
@@ -280,7 +280,7 @@ const pureReplay = async (
   });
 };
 
-/** R15: one search, then one fetch of `ids[offset, offset + top)`; a refused fetch after the paid search answers partial. */
+/** One search, then one fetch of `ids[offset, offset + top)`; a refused fetch after the paid search answers partial. */
 const freshSearch = async (call: Call): Promise<SearchOutcome> => {
   const { deps, ask, sending } = call;
   const searched = await sendSearch(
@@ -331,7 +331,7 @@ const freshSearch = async (call: Call): Promise<SearchOutcome> => {
   );
 };
 
-/** R12-R15: the call's plan over the archive's rows, carried out. */
+/** The call's plan over the archive's rows, carried out. */
 export const answerPlan = async (call: Call): Promise<SearchOutcome> => {
   const { deps, ask } = call;
   const anchor = anchorOf(deps, ask);
@@ -355,7 +355,7 @@ export const answerPlan = async (call: Call): Promise<SearchOutcome> => {
   if (plan.kind === 'page' && entries !== null) {
     return pureReplay(deps, ask, { ...plan, from: plan.page, entries });
   }
-  // R8: a call that would send answers the store row first while the store is not writable.
+  // A call that would send answers the store row first while the store is not writable.
   const closed = unwritableOf(deps);
   if (closed !== null) {
     return closed;

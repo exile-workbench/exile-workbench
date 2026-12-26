@@ -1,4 +1,4 @@
-// The game choice (S24 R20, R21): the last choice in `<dataDir>\overlay-game.json`, written atomically, and the start
+// The game choice: the last choice in `<dataDir>\overlay-game.json`, written atomically, and the start
 // plan that picks the profile before ready. Exports readChoice, writeChoice, choicePathOf, flagOf, startPlan, nodeDisk.
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -42,10 +42,10 @@ export const nodeDisk = (): ChoiceDisk => ({
   rename: renameSync,
 });
 
-/** `<dataDir>\overlay-game.json`, beside the daemon's files (X11). */
+/** `<dataDir>\overlay-game.json`, beside the daemon's files. */
 export const choicePathOf = (dataDir: string): string => join(dataDir, CHOICE_FILE);
 
-/** The last choice: missing, unreadable, not JSON or an unknown value reads as poe1 (R20). */
+/** The last choice: missing, unreadable, not JSON or an unknown value reads as poe1. */
 export const readChoice = (path: string, disk: ChoiceDisk = nodeDisk()): GameProfile => {
   const text = disk.readText(path);
   const json = text.ok ? parseJsonText(text.value) : text;
@@ -88,7 +88,7 @@ export const flagOf = (argv: readonly string[]): string | null => {
 const isGame = (value: string | null): value is GameProfile => GAMES.some((game) => game === value);
 
 /**
- * R21's order: the flag, else the one game running, else the last choice; an unknown flag refuses the start. With no
+ * the order: the flag, else the one game running, else the last choice; an unknown flag refuses the start. With no
  * choice file (`last` null) the start runs poe1 and asks PoE1 or PoE2 once.
  */
 export const startPlan = (input: {

@@ -1,4 +1,4 @@
-// What the panel says for each refusal (S20 R20): one plain sentence per reason, what happened and what to do, and whether a second try can fix it. From the reason alone (S1 R17), so a sentence holds for every cause of its reason; the daemon's own text stays under it as a small copyable detail. Exports refusalLineOf.
+// What the panel says for each refusal: one plain sentence per reason, what happened and what to do, and whether a second try can fix it. From the reason alone, so a sentence holds for every cause of its reason; the daemon's own text stays under it as a small copyable detail. Exports refusalLineOf.
 import type { PriceRefusalReason } from '@exile-workbench/contracts';
 
 export type RefusalLine = {

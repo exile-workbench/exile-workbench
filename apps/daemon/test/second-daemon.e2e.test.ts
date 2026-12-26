@@ -1,4 +1,4 @@
-// @layer e2e. A second daemon on the same dataDir (S7 R2, AC3): it waits on daemon.lock for 10000 ms, exits daemon.store-locked, and the first keeps answering.
+// @layer e2e. A second daemon on the same dataDir: it waits on daemon.lock for 10000 ms, exits daemon.store-locked, and the first keeps answering.
 // eslint-disable-next-line no-restricted-imports -- the test builds and reads its own temp data folder
 import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';

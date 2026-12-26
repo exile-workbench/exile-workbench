@@ -1,5 +1,5 @@
-// @layer module. S19 R5, R6, AC5, AC7: an unidentified rare or magic copy takes the exact `unidentified` path, an unidentified magic waystone the waystone path, an unknown base refuses.
-// eslint-disable-next-line no-restricted-imports -- the test serves the generated data folder beside the bundle, which is no fixture (S19 R5)
+// @layer module. An unidentified rare or magic copy takes the exact `unidentified` path, an unidentified magic waystone the waystone path, an unknown base refuses.
+// eslint-disable-next-line no-restricted-imports -- the test serves the generated data folder beside the bundle, which is no fixture
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { readFixture } from '@exile-workbench/config/testing';

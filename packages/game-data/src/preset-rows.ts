@@ -10,7 +10,7 @@ const NO_PRESET: readonly string[] = ['exchange', 'wombgift'] as const;
 
 /**
  * The rows with a trade id of the preset a priced copy searched from; none for a refused copy or a path with no
- * preset. Rows that do not read are the error (`ee2StatsOf`'s), never an empty list (TS-ERR-8).
+ * preset. Rows that do not read are the error (`ee2StatsOf`'s), never an empty list.
  */
 export const presetRows = (deps: BuildDeps, req: BuildRequest): Result<PresetRow[], string> => {
   const trace = traceInput(deps, req);

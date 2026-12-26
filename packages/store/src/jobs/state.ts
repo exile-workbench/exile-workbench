@@ -1,4 +1,4 @@
-// job_state writes and reads (S10 R16, AC16b): one upsert per put through the writer's batched path, a get on the read connection. This module holds the jobs module's only UPDATE (an upsert, X49).
+// job_state writes and reads: one upsert per put through the writer's batched path, a get on the read connection. This module holds the jobs module's only UPDATE (an upsert).
 import type Database from 'better-sqlite3';
 import {
   DummyDriver,
@@ -16,18 +16,18 @@ import type { ModuleTables } from '../generated/module-tables.ts';
 import type { SqlOp } from '../writer/ops.ts';
 import type { Writer } from '../writer/writer.ts';
 
-/** The jobs module's tables (S5 R5): every query here compiles only against them. */
+/** The jobs module's tables: every query here compiles only against them. */
 type JobsDb = Pick<DB, ModuleTables['jobs']>;
 
 export type JobStateDeps = {
-  /** Only the batched path: a put never takes the durable one (R16). */
+  /** Only the batched path: a put never takes the durable one. */
   readonly writer: Pick<Writer, 'submit'>;
-  /** The main-thread read connection (S5 R25). */
+  /** The main-thread read connection. */
   readonly readDb: Database.Database;
   /** `nowMs` stamps `updated_at`, read inside the op. */
   readonly clocks: StoreClocks;
   readonly logger: StoreLogger;
-  /** S5 R25: times each read. Untimed when absent. */
+  /** Times each read. Untimed when absent. */
   readonly timed?: <T>(name: string, read: () => T) => T;
 };
 
@@ -38,10 +38,10 @@ export type JobState = {
   readonly put: (job: string, key: string, value: string) => void;
 };
 
-/** A queued op's fixed share of the queue bound beside its text bytes (S5 R20). */
+/** A queued op's fixed share of the queue bound beside its text bytes. */
 const OP_OVERHEAD_BYTES = 64;
 
-// A compile-only Kysely: no driver ever runs a query, the compiled SQL runs on better-sqlite3 (S5 R6).
+// A compile-only Kysely: no driver ever runs a query, the compiled SQL runs on better-sqlite3.
 const jobsDb = (): Kysely<JobsDb> =>
   new Kysely<JobsDb>({
     dialect: {
@@ -73,7 +73,7 @@ const readError = (detail: string): Result<never, StoreReadError> => ({
   error: { code: 'store.read', detail },
 });
 
-/** Insert, or overwrite value and updated_at of the existing row (X49: the job_state entry sets only these). */
+/** Insert, or overwrite value and updated_at of the existing row (the job_state entry sets only these). */
 const upsert = (db: Database.Database, row: StateRow, nowMs: number): void => {
   const compiled = jobsDb()
     .insertInto('job_state')

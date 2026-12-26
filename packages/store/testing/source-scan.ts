@@ -1,5 +1,5 @@
-// The store source scan and the mutable-table schema check (S9 R3): each R3 word judged by its folder's module entries.
-// eslint-disable-next-line no-restricted-imports -- the scan reads every store source file from disk (S9 R3)
+// The store source scan and the mutable-table schema check: each write word judged by its folder's module entries.
+// eslint-disable-next-line no-restricted-imports -- the scan reads every store source file from disk
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type Database from 'better-sqlite3';
@@ -44,7 +44,7 @@ const BUILDER_WORDS: readonly string[] = [
   'orReplace',
   'doUpdateSet',
 ] as const;
-/** S9 R3's words as written in a literal: a bare verb (`'UPDATE'`) or a builder key (`db['deleteFrom']`). */
+/** The words as written in a literal: a bare verb (`'UPDATE'`) or a builder key (`db['deleteFrom']`). */
 const LITERAL_WORD =
   /\b(?:UPDATE|DELETE|REPLACE|updateTable|deleteFrom|replaceInto|orReplace|doUpdateSet)\b/gu;
 /** Tried in order at each offset: SQL comments and string values are skipped, a quoted or bracketed name is one name. */
@@ -58,7 +58,7 @@ const SQL_TOKEN_RULES = [
 ] as const;
 const UPDATE_WORDS: readonly string[] = ['UPDATE', 'updateTable', 'doUpdateSet'] as const;
 const DELETE_WORDS: readonly string[] = ['DELETE', 'deleteFrom'] as const;
-/** R3: these files name the forms they judge, so the scan skips them by name. */
+/** These files name the forms they judge, so the scan skips them by name. */
 const SKIP_BY_NAME: readonly string[] = ['writer/statement-guard.ts', 'mutable-tables.ts'] as const;
 
 const sourceFiles = (root: string): readonly string[] =>
@@ -140,7 +140,7 @@ const afterUpdateTarget = (tokens: readonly SqlToken[], from: number): number =>
   return index;
 };
 
-/** The R3 statement forms in one SQL text, at their offsets in it, keywords in any case. */
+/** The write statement forms in one SQL text, at their offsets in it, keywords in any case. */
 const sqlFinds = (tokens: readonly SqlToken[]): readonly Found[] =>
   tokens.flatMap((token, index): Found[] => {
     const next = tokens[index + 1];
@@ -196,7 +196,7 @@ const fileHits = (root: string, file: string): readonly ScanHit[] => {
     }));
 };
 
-/** S9 R3: every R3 word in the non-test `.ts` files under `root`, each failure naming file, line and folder. */
+/** Every write word in the non-test `.ts` files under `root`, each failure naming file, line and folder. */
 export const scanStoreSource = (options: ScanOptions): ScanResult => {
   const all = sourceFiles(options.root);
   const read = all.filter((file) => !SKIP_BY_NAME.includes(file));
@@ -215,7 +215,7 @@ export const scanStoreSource = (options: ScanOptions): ScanResult => {
   };
 };
 
-/** S9 R3: each entry's table and columns against `PRAGMA table_info`, a failure naming the entry. */
+/** Each entry's table and columns against `PRAGMA table_info`, a failure naming the entry. */
 export const checkMutableTables = (
   db: Database.Database,
   list: readonly MutableTable[],

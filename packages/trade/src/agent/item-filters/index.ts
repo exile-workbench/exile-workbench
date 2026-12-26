@@ -1,7 +1,7 @@
-// S34 R24 (task S34-D): POST /v1/agent/item/filters. The request's mods are rendered as ONE advanced item copy and read
+// POST /v1/agent/item/filters. The request's mods are rendered as ONE advanced item copy and read
 // by the price pipeline's own rung-0 search builder, so the filters are exactly the ones a price check of that item
 // would search with (a stat summed over several mods included). Each named mod header carries `m<i>`, so a stat's
-// source names give back the mods it came from. No request, no grant (R5).
+// source names give back the mods it came from. No request, no grant.
 import { z } from 'zod';
 import { AGENT_PSEUDO_TAG } from '@exile-workbench/contracts';
 import type {
@@ -75,7 +75,7 @@ export type AgentItemFiltersDeps = {
 };
 
 /**
- * The pipeline's refusals that name lines it holds no stat for: those lines are unmapped (R24), never the item refused.
+ * The pipeline's refusals that name lines it holds no stat for: those lines are unmapped, never the item refused.
  * `unmapped-lines` names each line (`<type> line: <text>`), `no-trade-id` each stat text (`#` for a number). The
  * refusal's own code is the lines' unmapped reason.
  */

@@ -1,4 +1,4 @@
-// @layer unit. S16 R9, R25, AC11, AC12, AC27: the first-start fill reads /status and the trade section, fills an empty league from GGG's first league and an absent own account from the session, in one PUT, and logs one line per failure. Fake daemon client.
+// @layer unit. The first-start fill reads /status and the trade section, fills an empty league from GGG's first league and an absent own account from the session, in one PUT, and logs one line per failure. Fake daemon client.
 import { readFixture } from '@exile-workbench/config/testing';
 import { describe, expect, it } from 'vitest';
 import type { DaemonClient } from '../daemon-client/client.ts';

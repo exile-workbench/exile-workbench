@@ -1,4 +1,4 @@
-// S28 R4a: one listing mod as the advanced copy writes it, its `{ ... }` header and its roll ranges, each affix first found
+// One listing mod as the advanced copy writes it, its `{ ... }` header and its roll ranges, each affix first found
 // in the PoE1 table: explicitHeader, implicitHeader, veiledHeader, rangedText.
 import type { Result } from '@exile-workbench/contracts';
 import type { ListedAffix, ModTable, Roll } from './mod-affixes.ts';

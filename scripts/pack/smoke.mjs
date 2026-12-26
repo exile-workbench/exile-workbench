@@ -1,4 +1,4 @@
-// The smoke of the packed program (S38 R8, AC3, AC12): the portable archive unpacked under a path with a space and Cyrillic letters, its native modules loaded, its daemon started by its own node on a temporary data folder and a free port, and its entry run with the main module replaced. Headless: no window, shortcut, registry entry or real data folder. Exports statusNow, smokeFolder, inTemporaryFolder, smoke.
+// The smoke of the packed program: the portable archive unpacked under a path with a space and Cyrillic letters, its native modules loaded, its daemon started by its own node on a temporary data folder and a free port, and its entry run with the main module replaced. Headless: no window, shortcut, registry entry or real data folder. Exports statusNow, smokeFolder, inTemporaryFolder, smoke.
 import { spawn, spawnSync } from 'node:child_process';
 import console from 'node:console';
 import {
@@ -24,10 +24,10 @@ import { smokeVision } from './smoke-vision.mjs';
 /** @typedef {import('../../apps/overlay/src/adapters/clock.ts').Clock} Clock */
 /** @typedef {import('../../apps/overlay/src/main/daemon-client/client.ts').DaemonClient} DaemonClient */
 
-// A friend's Windows user name may be written in Cyrillic: five such letters, a space and a Latin word.
+// A Windows user name may be written in Cyrillic: five such letters, a space and a Latin word.
 const FOLDER = 'Проба pack';
 const READY_WITHIN_MS = 60_000;
-// S7 R8's stop ceiling over two stores.
+// The daemon's stop ceiling over two stores.
 const EXIT_WITHIN_MS = 90_000;
 const POLL_MS = 250;
 const PROBE = fileURLToPath(new URL('native-probe.cjs', import.meta.url));
@@ -179,7 +179,7 @@ app.exit(0);
 `;
 
 /**
- * R11 on the real exe: Velopack's argument must leave the main module unrun; a plain start must run it, outside the
+ * On the real exe: Velopack's argument must leave the main module unrun; a plain start must run it, outside the
  * install folder, under the one version, with the overlay's three addons loading beside it.
  * @param {string} current @param {string} work @param {string} version
  */
@@ -200,7 +200,7 @@ const smokeEntry = (current, work, version) => {
     }
     run('the entry', [exe, profile], { cwd: current });
   } finally {
-    // The user's own copy is installed from this very folder (S38 R20).
+    // The user's own copy is installed from this very folder.
     copyFileSync(kept, mainJs);
   }
   const main = readRecord(seen);

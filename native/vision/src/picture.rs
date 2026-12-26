@@ -1,9 +1,9 @@
-//! The picture and its judge (S39 R7).
+//! The picture and its judge.
 
 /// Bytes per pixel: blue, green, red, alpha.
 pub const PIXEL: usize = 4;
 /// A picture whose 1st and 99th luminance percentiles are closer than this is too flat to read:
-/// an engineering guess until a bad picture is seen (R7).
+/// an engineering guess until a bad picture is seen.
 const MIN_SPREAD: usize = 24;
 
 /// A BGRA picture, rows top to bottom, its size and bytes agreeing.
@@ -55,7 +55,7 @@ impl Picture {
         &self.bgra
     }
 
-    /// R7: too flat to read. A picture of one colour has a spread of 0, so the percentiles cover it.
+    /// Too flat to read. A picture of one colour has a spread of 0, so the percentiles cover it.
     pub fn is_flat(&self) -> bool {
         let mut counts = [0usize; 256];
         for [blue, green, red, _] in self.bgra.as_chunks::<PIXEL>().0 {

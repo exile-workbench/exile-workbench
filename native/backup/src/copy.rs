@@ -1,4 +1,4 @@
-//! The copy jobs of a run (S9 R10, R11, R12, R36): what a job is, why one failed, and the paced
+//! The copy jobs of a run: what a job is, why one failed, and the paced
 //! [`Copier`] every archive, vision and settings copy goes through.
 use crate::output::Event;
 use crate::state::with_suffix;
@@ -11,9 +11,9 @@ use std::path::{Path, PathBuf};
 /// Which copy a [`Job`] is.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Kind {
-    /// A closed archive day file (R10).
+    /// A closed archive day file.
     Archive,
-    /// A vision image (R11).
+    /// A vision image.
     Vision,
 }
 
@@ -67,7 +67,7 @@ pub enum CopyError {
     Fs(FsError),
     /// The paced copy failed.
     Copy(CopyFailure),
-    /// The read-back of the tmp file differs from the bytes read (R10).
+    /// The read-back of the tmp file differs from the bytes read.
     Mismatch(PathBuf),
     /// The copy is whole but its content is refused: a name's hash, a JSON parse.
     Rejected(String),
@@ -110,7 +110,7 @@ impl fmt::Display for CopyError {
 
 impl std::error::Error for CopyError {}
 
-/// Copies files through `<dest>.tmp` under one [`Pace`] for the whole run (R36).
+/// Copies files through `<dest>.tmp` under one [`Pace`] for the whole run.
 #[derive(Debug)]
 pub struct Copier<'a, F, C> {
     fs: &'a F,
@@ -154,7 +154,7 @@ impl<'a, F: Fs, C: Clock> Copier<'a, F, C> {
     }
 
     /// Copies `[0, size)` of `source` into `<dest>.tmp`, checks the read-back and `accept`, and
-    /// only then renames it over `dest` (R16: no final name holds an unverified file).
+    /// only then renames it over `dest` (no final name holds an unverified file).
     pub fn copy_through_tmp(
         &mut self,
         source: &Path,

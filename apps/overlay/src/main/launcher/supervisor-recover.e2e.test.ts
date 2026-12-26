@@ -1,4 +1,4 @@
-// @layer e2e. S16 R28, R29, AC31, AC32 (amended 09.12.2026): kill and recover on real processes: the supervisor spawns the fake bundle through the real spawner, a killed daemon is spawned again after the first backoff and answers ready, and the overlay's quit then stops it with POST /shutdown and spawns nothing more.
+// @layer e2e. Kill and recover on real processes: the supervisor spawns the fake bundle through the real spawner, a killed daemon is spawned again after the first backoff and answers ready, and the overlay's quit then stops it with POST /shutdown and spawns nothing more.
 import { once } from 'node:events';
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -14,7 +14,7 @@ import { createSupervisor } from './supervisor.ts';
 
 const BUNDLE = join(import.meta.dirname, '..', '..', '..', 'test', 'fixtures', 'fake-bundle.ts');
 const WAIT = { timeout: 15_000, interval: 50 } as const;
-// The test takes 2.1 s alone and 4.6 s held to 0.3 of a core (11.12.2026), past half the 5 s default: about 3x that.
+// The test takes 2.1 s alone and 4.6 s held to 0.3 of a core, past half the 5 s default: about 3x that.
 const TEST_TIMEOUT_MS = loadScaledMs(15_000);
 
 const freePort = async (): Promise<number> => {

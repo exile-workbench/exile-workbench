@@ -1,4 +1,4 @@
-// @layer unit. S29 R6: the stash-watch job's schedule, its presence policy and its enabled rule.
+// @layer unit. The stash-watch job's schedule, its presence policy and its enabled rule.
 import { LeagueIdSchema } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';
 import { stashJobSpec } from './job.ts';

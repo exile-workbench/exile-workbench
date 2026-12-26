@@ -1,6 +1,6 @@
-// A plugin's overlay files (S48 D-S48-6, R14): GET /v1/plugin-panels lists the ready plugins' panels with each file's hash,
+// A plugin's overlay files: GET /v1/plugin-panels lists the ready plugins' panels with each file's hash,
 // GET /v1/plugins/<name>/overlay/<hash>/<file> serves only a file the manifest's `overlay` names, of a ready plugin.
-// Both behind the token; overlay main fetches them and checks the hash (it alone holds the token, S6 X33).
+// Both behind the token; overlay main fetches them and checks the hash (it alone holds the token).
 import { createHash } from 'node:crypto';
 import { extname, join } from 'node:path';
 import { ApiErrorSchema, type ApiError } from '@exile-workbench/contracts';
@@ -21,7 +21,7 @@ import { GUARD_REPLIES } from '../http/guards.ts';
 import { attempt } from './attempt.ts';
 import { assetTypeOf } from './hub-build.ts';
 
-/** D-S48-6: the first 12 hex of a file's SHA-256 name it in a URL. */
+/** The first 12 hex of a file's SHA-256 name it in a URL. */
 export const PLUGIN_PANELS_URL = '/v1/plugin-panels';
 
 // The Hub's asset types plus JSON; any other extension is plain bytes.

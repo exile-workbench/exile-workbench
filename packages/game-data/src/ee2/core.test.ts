@@ -1,4 +1,4 @@
-// @layer module. S6 R14, AC11: the EE2 core bundle runs init once on its own module-local fetch and document, leaving the process globals alone.
+// @layer module. The EE2 core bundle runs init once on its own module-local fetch and document, leaving the process globals alone.
 // eslint-disable-next-line no-restricted-imports -- the test serves the generated data folder beside the bundle, which is no fixture
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -44,7 +44,7 @@ describe('ee2 core', () => {
     expect(Reflect.get(globalThis, 'document')).toBe(documentBefore);
     expect(typeof core.parseClipboard).toBe('function');
     expect(typeof core.createPresets).toBe('function');
-    // S13 R39: STAT_BY_REF_V2 is assigned by init, and the loader reads it after: a pseudo feeder ref answers a line.
+    // STAT_BY_REF_V2 is assigned by init, and the loader reads it after: a pseudo feeder ref answers a line.
     expect(core.statByRef('#% to Fire Resistance')).toBeDefined();
     expect(core.statByRef('a ref EE2 does not hold')).toBeUndefined();
     expect(Array.isArray(core.pseudoRules)).toBe(true);

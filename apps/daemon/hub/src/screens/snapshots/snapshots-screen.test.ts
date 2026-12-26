@@ -1,4 +1,4 @@
-// @layer unit. S31 AC8, R7, R8: the Snapshots screen over a fake daemon: the empty states, the list, the items and the diff as painted.
+// @layer unit. The Snapshots screen over a fake daemon: the empty states, the list, the items and the diff as painted.
 // @vitest-environment happy-dom
 import { mount } from '@vue/test-utils';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';

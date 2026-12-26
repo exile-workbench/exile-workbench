@@ -1,7 +1,7 @@
-# ninja-poe1 module (S23)
+# ninja-poe1 module
 
 Keeps the configured PoE1 league's poe.ninja dense overview (`/poe1/api/economy/current/dense/overviews`, APT's request)
-fresh in the PoE1 file and serves it. Behaviour: spec S23 R25, R26, R30. This file holds what
+fresh in the PoE1 file and serves it. This file holds what
 the code cannot show.
 
 ## Who calls what
@@ -10,7 +10,7 @@ the code cannot show.
   `storeFor('poe1')` not Ok it is `off`: no job, no route, no peer.
 - `job.ts` is the job's tick, defined through `ctx.jobs.define` (`ninja-poe1` row, 60000 ms interval). The tick paces
   itself: at most one send per 1800000 ms monotonic, only while presence reports PoE1 running or the `wanted` mark is set.
-- `store-pass.ts` builds the `ninja_passes` row (D-S23P-3) and keeps the newest stored pass per league in memory.
+- `store-pass.ts` builds the `ninja_passes` row and keeps the newest stored pass per league in memory.
 - `route.ts`: `GET /ninja/poe1/dense?league=`, behind the token; it reads memory only and never sends.
 - `provides.ninjaPoe1`: `latest(league)` (a status read, never marks), `asked(league)` (the read of every PoE1 ask: no pass younger than the window marks it wanted), `passAgeMs()`
   (wall ms since the stored row, read by the status module as `ninja.poe1PassAgeMs`).

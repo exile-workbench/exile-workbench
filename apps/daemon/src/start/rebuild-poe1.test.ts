@@ -1,6 +1,6 @@
-// @layer module. S26 R8, AC7, AC8: the rebuild command over PoE1's state file alone, over temp data folders written by the daemon's own store opens.
+// @layer module. The rebuild command over PoE1's state file alone, over temp data folders written by the daemon's own store opens.
 import { createHash } from 'node:crypto';
-// eslint-disable-next-line no-restricted-imports -- AC7, AC8 build temp data folders, hash the state files and put an older state file back (S26 AC7, AC8)
+// eslint-disable-next-line no-restricted-imports -- the tests build temp data folders, hash the state files and put an older state file back
 import {
   copyFileSync,
   existsSync,
@@ -29,7 +29,7 @@ import { createStoreLog, openDaemonStore, openStateStores } from './store.ts';
 const NOON_27 = Date.UTC(2026, 9, 27, 12, 0, 0);
 const NOON_28 = Date.UTC(2026, 9, 28, 12, 0, 0);
 const DAY_27 = 'trade-fetch/2026-10-27.jsonl';
-// The lock's whole retry window (S5 R2): a clock that jumps it per read gives a held lock one try.
+// The lock's whole retry window: a clock that jumps it per read gives a held lock one try.
 const LOCK_WINDOW_MS = 10_000;
 
 /** One PoE1 fetch line of 10 entries, resolved once its rows are committed. */
@@ -194,7 +194,7 @@ describe('rebuild poe1', () => {
       mode: 'verify',
       game: 'poe1',
       exit: 0,
-      // S28 R3: the second deriver (my_listing_asks) counts its own rows per file, none for a non-shop fetch.
+      // The second deriver (my_listing_asks) counts its own rows per file, none for a non-shop fetch.
       files: [{ file: DAY_27, expected: 10, found: 10, state: 'ok' }, NO_ASKS],
       reason: null,
     });

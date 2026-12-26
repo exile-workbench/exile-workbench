@@ -1,4 +1,4 @@
-//! The library of `ew-vision`, the Exile Workbench vision program (S39, ADR-0012).
+//! The library of `ew-vision`, the Exile Workbench vision program (ADR-0012).
 //!
 //! [`run::run`] is the whole program over two ports: [`window::Screen`] for the game window and its
 //! picture, [`reader::Reader`] for the text recognition. The real adapters are

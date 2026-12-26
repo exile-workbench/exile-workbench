@@ -1,7 +1,7 @@
-// R39: the exact path (`src/Ladder/Suggest/ExactSuggest.cs:46-149`, `src/Workers/AgentPricer.cs:279-336`). One search,
+// The exact path (`src/Ladder/Suggest/ExactSuggest.cs:46-149`, `src/Workers/AgentPricer.cs:279-336`). One search,
 // its first `EXACT_PAGE_SIZE` ids through the ladder's tail, no relaxation. With `fallbackWithoutStats` and a stat row
 // sent, a first search that does not end `ok` buys one more search without the stat rows, which answers; the first
-// search's priced stranger asks are its strict anchor (R31, R32, read by `finish`) and `state.tierFallback` says why.
+// search's priced stranger asks are its strict anchor (read by `finish`) and `state.tierFallback` says why.
 import type { Result } from '@exile-workbench/contracts';
 import { excludePage } from '../band/exclusions.ts';
 import { isMine, ownListings } from '../band/own-listings.ts';
@@ -17,7 +17,7 @@ import { NO_MARKET_WARNING, tail, type Finished } from './tail.ts';
 /** The run's state (built by the driver) and the summary context the tail reads. */
 type ExactContext = SummaryContext & { readonly state: RunState };
 
-/** The old exact tape's verdicts (`ExactSuggest.cs:66-72`); a stale page prices (R29, ADR-0011). */
+/** The old exact tape's verdicts (`ExactSuggest.cs:66-72`); a stale page prices (ADR-0011). */
 const verdictOf = (summary: { readonly status: string }): string =>
   summary.status === 'ok' ? 'priced' : 'insufficient';
 
@@ -43,7 +43,7 @@ function* exactSearch(
     factor: null,
   });
   if (answer === 'over-budget') {
-    // Two searches never reach R11's smallest budget, and a currency sweep is not counted against it (R48).
+    // Two searches never reach the smallest budget, and a currency sweep is not counted against it.
     throw new Error('the exact path ran past the search budget');
   }
   if (!answer.ok) {
@@ -85,7 +85,7 @@ function* exactSearch(
   return { ok: true, value: finished };
 }
 
-/** Why a no-market first search falls back (`AgentPricer.cs:311-323`), counted on its page past R36's exclusions. */
+/** Why a no-market first search falls back (`AgentPricer.cs:311-323`), counted on its page past the exclusions. */
 const noMarketReason = (
   finished: Extract<Finished, { kind: 'no-market' }>,
   ctx: ExactContext,
@@ -128,7 +128,7 @@ export function* exactWalk(
     }
     const asks = summary.kept.length + summary.rejected.length;
     state.tierFallback = `other players list ${String(asks)} with these properties, not enough for a price`;
-    // D185-1: the first search's priced strangers anchor the tier's band; its page is held, so no fetch.
+    // The first search's priced strangers anchor the tier's band; its page is held, so no fetch.
     yield* maybeTakeAnchor(state, finished.rung);
   }
   return yield* exactSearch(input, ctx, { sent: [] });

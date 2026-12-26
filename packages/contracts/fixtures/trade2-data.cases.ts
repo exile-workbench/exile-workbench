@@ -1,4 +1,4 @@
-// Mutation table (S1 R25) for Trade2DataAnswer over the hand-written data/stats fixture (not a recording, not in MANIFEST.json).
+// Mutation table for Trade2DataAnswer over the hand-written data/stats fixture (not a recording, not in MANIFEST.json).
 import { parseTrade2Data, Trade2DataAnswerSchema } from '../src/trade2/data.ts';
 import type { SchemaCase } from './mutate.ts';
 
@@ -14,5 +14,5 @@ export const trade2DataAnswerCase: SchemaCase = {
   ],
 } as const;
 
-/** Every trade2 data case, read by the case-coverage test (Task 13). */
+/** Every trade2 data case, read by the case-coverage test. */
 export const trade2DataCases: readonly SchemaCase[] = [trade2DataAnswerCase] as const;

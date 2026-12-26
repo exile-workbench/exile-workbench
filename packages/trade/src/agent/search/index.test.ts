@@ -1,4 +1,4 @@
-// @layer unit. S34 R4, R7, R8, R11-R17, AC7, AC11-AC15, AC17 (door half): the search door over a fake trade client,
+// @layer unit. The search door over a fake trade client,
 // an in-memory row port and a fake clock; no request leaves the process.
 import type { Game } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';

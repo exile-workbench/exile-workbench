@@ -1,4 +1,4 @@
-// S34 R8: the agent doors' archive appender: each door's line goes to its game's `agent/<door>` stream after the answer
+// The agent doors' archive appender: each door's line goes to its game's `agent/<door>` stream after the answer
 // is built; a refused or failed append is counted and logged, never the caller's failure.
 import type { AgentArchiveLine } from '@exile-workbench/trade';
 import type { BaseContext } from '../../define-module.ts';

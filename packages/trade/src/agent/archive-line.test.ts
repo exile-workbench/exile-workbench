@@ -1,4 +1,4 @@
-// @layer unit. S34 data, R8: one archive line per door call, `v: 1`, in its game's `agent/<door>` stream.
+// @layer unit. One archive line per door call, `v: 1`, in its game's `agent/<door>` stream.
 import { describe, expect, it } from 'vitest';
 import { agentLine } from './archive-line.ts';
 

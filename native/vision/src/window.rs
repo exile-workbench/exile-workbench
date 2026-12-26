@@ -1,4 +1,4 @@
-//! The picture of the game window (S39 R5): the [`Screen`] port and the rule over it.
+//! The picture of the game window: the [`Screen`] port and the rule over it.
 use crate::args::Game;
 use crate::output::{ErrorCode, Failure};
 use crate::picture::Picture;
@@ -43,7 +43,7 @@ const GAME_IMAGES: [&str; 6] = [
 ];
 
 impl Front {
-    /// R5: a window of a game client with the game's exact title, not minimised. Another program's
+    /// A window of a game client with the game's exact title, not minimised. Another program's
     /// window of that title, a folder named like the game, is never the game.
     fn shows(&self, game: Game) -> bool {
         let is_client = self

@@ -1,6 +1,6 @@
-// @layer module. S12c R10, R11, R14 / AC11, AC13, AC14, AC17: the ledger op over the writer, its dedup, its stamps of fresh own keys, and its rollback.
+// @layer module. The ledger op over the writer, its dedup, its stamps of fresh own keys, and its rollback.
 // lift-verified 2026-10-31 no-restricted-imports fires on node:fs without it
-// eslint-disable-next-line no-restricted-imports -- AC14 closes and reopens a real database file in a temp folder
+// eslint-disable-next-line no-restricted-imports -- the test closes and reopens a real database file in a temp folder
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';

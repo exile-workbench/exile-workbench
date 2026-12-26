@@ -1,4 +1,4 @@
-// Archive reader (S5 R10): resolves a pointer to its JSON text and scans a day file, skipping fragments and unknown `v`, counting them, never throwing.
+// Archive reader: resolves a pointer to its JSON text and scans a day file, skipping fragments and unknown `v`, counting them, never throwing.
 import { z } from 'zod';
 import { parseJson, type Result } from '@exile-workbench/contracts';
 import type { StoreLogger } from '../deps.ts';
@@ -25,7 +25,7 @@ export type ArchiveReader = {
   readonly read: (ref: ArchiveRef) => Promise<Result<string, ArchiveReadError>>;
   /** Every readable line of `file` in order. Fragments and unknown `v` are skipped and counted. */
   readonly scan: (file: string) => Promise<Result<readonly ArchiveLine[], ArchiveReadError>>;
-  /** Lines skipped by `scan` plus `read` answers of archive.unreadable since the reader was made (R10, StoreHealth.unreadableLines). */
+  /** Lines skipped by `scan` plus `read` answers of archive.unreadable since the reader was made (StoreHealth.unreadableLines). */
   readonly unreadableLines: () => number;
 };
 

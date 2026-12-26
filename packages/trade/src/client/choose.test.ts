@@ -1,4 +1,4 @@
-// @layer unit. S27 R15, R16, R18 / AC8: the candidates of a request, from a chooser's answer and the transports the client holds.
+// @layer unit. The candidates of a request, from a chooser's answer and the transports the client holds.
 import { describe, expect, it } from 'vitest';
 import type { TradeTransport } from '../bank/types.ts';
 import { candidatesFor, type TransportChooser } from './choose.ts';

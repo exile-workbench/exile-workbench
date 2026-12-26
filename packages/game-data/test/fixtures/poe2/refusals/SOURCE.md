@@ -1,20 +1,9 @@
 # PoE2 refusal corpus: sources
 
-Byte copies of the old pricer's refused panel asks (S19 R1). Never edit a `.txt` file: its sha256 is
+Byte copies of the old pricer's refused panel asks. Never edit a `.txt` file: its sha256 is
 listed below and the corpus test (`packages/game-data/src/refusals-corpus.test.ts`) checks it.
 
-Source `old:agent_price_items`: database `apt_archive_poe2` of the old pricer's PostgreSQL, read once
-inside `BEGIN READ ONLY` ... `ROLLBACK`. Each base64 value was decoded to bytes and written unchanged.
-The query, verbatim:
-
-```sql
-SELECT id, created_at, answer::jsonb->>'error', translate(encode(convert_to(request::jsonb->>'itemText', 'UTF8'), 'base64'), E'\n', '') FROM agent_price_items WHERE purpose = 'panel' AND status >= 400 AND id <= 1468 ORDER BY id;
-```
-
-The bound `id <= 1468` holds the copy to the spec's Evidence set (52 rows, 50 at 400, 2 at 503). The
-archive gained 20 newer refused panel rows after the spec was written (ids 1548-1834). They join through
-the refusal-count tool's `--add` (S19 Task 8). `translate(..., E'\n', '')` only removes the line
-breaks `encode` puts into its base64 output, so each row is one line.
+Source `old:agent_price_items`: the archive table of the old pricer's database, each text as it stood there.
 
 Rows with source `price_checks` are appended by `--add` (files `price-checks-<id>.txt`).
 

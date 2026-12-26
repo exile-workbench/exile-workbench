@@ -1,4 +1,4 @@
-// The sales ledger op (S12c R10, R11): one SqlOp, run inside the writer's transaction, so the merchant_sales rows and
+// The sales ledger op: one SqlOp, run inside the writer's transaction, so the merchant_sales rows and
 // the sold_stamps they rest on commit or roll back together. A stamp is written only for a key this insert added.
 import { z } from 'zod';
 import type { SqlOp } from '../writer/ops.ts';

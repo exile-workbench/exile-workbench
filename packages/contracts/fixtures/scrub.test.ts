@@ -1,8 +1,8 @@
-// @layer unit. S1 R10 / AC10: every fixture under packages/contracts/fixtures is scrubbed, and each scrubbed trade2 recording keeps the member paths and JSON types MANIFEST.json took from its original.
+// @layer unit. Every fixture under packages/contracts/fixtures is scrubbed, and each scrubbed trade2 recording keeps the member paths and JSON types MANIFEST.json took from its original.
 // Shape rule (the one MANIFEST.json was generated with): a path starts at `$`, an object member adds `.<key>`, an array
 // element adds `[<index>]` (unfolded, so a member dropped from one element shows), and a member named `body` whose string
 // parses as a JSON object or array also contributes its parsed tree under `<path><json>`. Each path has one type: `object`, `array`, `string`, `number`, `boolean`, `null`.
-import { readdirSync } from 'node:fs'; // eslint-disable-line no-restricted-imports, local/unit-layer-io -- a read only, AC10 scans every file of this folder: the listing needs readdir, every read goes through readFixture
+import { readdirSync } from 'node:fs'; // eslint-disable-line no-restricted-imports, local/unit-layer-io -- a read only, the test scans every file of this folder: the listing needs readdir, every read goes through readFixture
 import { join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { bundleReader, readFixture } from '@exile-workbench/config/testing';
@@ -94,7 +94,7 @@ const shapeOf = (root: unknown): Record<string, string> => {
   return Object.fromEntries([...types].sort(([a], [b]) => ordinal(a, b)));
 };
 
-// R10's scrubbed string members and the value each must hold.
+// The scrubbed string members and the value each must hold.
 const SCRUBBED: readonly (readonly [string, (value: string) => boolean])[] = [
   ['seller', (v) => SELLER.test(v)],
   ['lastCharacterName', (v) => /^Seller\d+Char$/.test(v)],
@@ -103,7 +103,7 @@ const SCRUBBED: readonly (readonly [string, (value: string) => boolean])[] = [
   ['hideout_token', (v) => v === 'fixture-token'],
 ] as const;
 
-// Every `account.name` that is not a Seller<N>#<4 digits> alias and every R10 member off its scrubbed value, with its path.
+// Every `account.name` that is not a Seller<N>#<4 digits> alias and every scrubbed member off its scrubbed value, with its path.
 const unscrubbed = (root: unknown): string[] => {
   const found: string[] = [];
   walk(root, (v, path, key) => {
@@ -131,7 +131,7 @@ const fixtureFiles = (): string[] => {
     .sort(ordinal);
 };
 
-// A picture (S39's) is no UTF-8: its bytes are scanned one to a character, so a text chunk in it is read too.
+// A picture is no UTF-8: its bytes are scanned one to a character, so a text chunk in it is read too.
 const textOf = (file: string): string =>
   file.endsWith('.png')
     ? new TextDecoder('latin1').decode(bundleReader(new URL('.', import.meta.url))(file))

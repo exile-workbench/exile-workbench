@@ -1,11 +1,11 @@
 <script setup lang="ts">
-// The PoE2 league field (S16 R19): a select over GGG's league ids in their order, the stored value added when not listed, a plain input when the list failed.
+// The PoE2 league field: a select over GGG's league ids in their order, the stored value added when not listed, a plain input when the list failed.
 import { Input } from '@exile-workbench/ui/components/input';
 import { Select, type SelectOption } from '@exile-workbench/ui/components/select';
 import { computed } from 'vue';
 
 const props = defineProps<{
-  /** GGG's ids in GGG's order, null when the list failed, 'trade-off' when trade is off and no list was read (D-S16-X11). */
+  /** GGG's ids in GGG's order, null when the list failed, 'trade-off' when trade is off and no list was read. */
   leagues: readonly string[] | null | 'trade-off';
   label: string;
 }>();

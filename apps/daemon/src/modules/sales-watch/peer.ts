@@ -1,5 +1,5 @@
-// The salesWatch peer and the one sold rule (S12c R15, R16): a listing is sold by its newest sold stamp unless its newest
-// ask was indexed after that sale (a relist). S12a's vanished or delisted stamp is never read here: a vanish is no sale.
+// The salesWatch peer and the one sold rule: a listing is sold by its newest sold stamp unless its newest
+// ask was indexed after that sale (a relist). The shop-watch module's vanished or delisted stamp is never read here: a vanish is no sale.
 import type { LeagueId, ListingId, Result } from '@exile-workbench/contracts';
 import type {
   OwnAsk,
@@ -11,7 +11,7 @@ import type {
   StoreReadError,
 } from '@exile-workbench/store';
 
-/** R15: the stamp's sale, or null when there is none or the newest ask was indexed after it. */
+/** The stamp's sale, or null when there is none or the newest ask was indexed after it. */
 export const soldOf = (stamp: SoldStamp | null, ask: OwnAsk | null): Sold | null => {
   if (stamp === null) {
     return null;

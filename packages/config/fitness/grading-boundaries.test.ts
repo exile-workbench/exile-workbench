@@ -1,4 +1,4 @@
-// @layer module. S18 R28, AC27: dependency-cruiser with the real depcruise.cjs keeps DuckDB in the store's duckdb folder, the grading store code in the grading child, and network modules out of the grading folders.
+// @layer module. dependency-cruiser with the real depcruise.cjs keeps DuckDB in the store's duckdb folder, the grading store code in the grading child, and network modules out of the grading folders.
 import { describe, expect, it } from 'vitest';
 import { cruise, repoRoot, tree } from './cruise.ts';
 
@@ -27,13 +27,13 @@ const PLANTED = [
     rule: 'grading-no-network',
     from: 'packages/pricing/src/grading/x.ts',
   },
-  // M2 review C-W5: AC27's node:https case.
+  // The node:https case.
   {
     fixture: 'grading-imports-https',
     rule: 'grading-no-network',
     from: 'apps/daemon/src/modules/grading/worker/x.ts',
   },
-  // M2 review C-W4: R28, never through packages/store/src/index.ts.
+  // Never through packages/store/src/index.ts.
   {
     fixture: 'grading-store-barrel',
     rule: 'grading-store-only-in-grading-worker',
@@ -54,7 +54,7 @@ describe('grading boundaries', () => {
       for (const [index, p] of PLANTED.entries()) {
         const result = planted[index];
         expect(result?.exitCode).not.toBe(0);
-        // An unresolvable bare import also fires that rule beside it: only the S18 rules are counted.
+        // An unresolvable bare import also fires that rule beside it: only the grading rules are counted.
         expect(result?.violations.filter((v) => isGradingRule(v.rule))).toEqual([
           expect.objectContaining({ rule: p.rule, from: p.from }),
         ]);

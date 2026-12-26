@@ -1,9 +1,9 @@
-// The in-memory hits (S5 R15): paid run answers held while their price_checks op waits, so a repeat never pays twice.
+// The in-memory hits: paid run answers held while their price_checks op waits, so a repeat never pays twice.
 import type { CachedHit, CachedQuery, AskRecord } from './queries.ts';
 
-/** R15: at most this many answers are held, the oldest dropped first. */
+/** At most this many answers are held, the oldest dropped first. */
 const MEMORY_HITS_MAX = 50;
-/** R14's future clamp, applied to held answers as to rows. */
+/** The future clamp, applied to held answers as to rows. */
 const FUTURE_CLAMP_MS = 60_000;
 /** One held answer. `row.rowId` is the id its op's last attempt inserted, null before any attempt ran. */
 export type HeldAnswer = {
@@ -16,13 +16,13 @@ export type HeldAnswer = {
   readonly answer: string;
   readonly answerV: number;
   readonly status: 'ok' | 'insufficient_data';
-  /** S21 R7: the held op's origin. */
+  /** The held op's origin. */
   readonly origin: string;
   readonly row: { rowId: number | null };
 };
 
 export type MemoryHits = {
-  /** Holds a paid `run` ask that passes R14's filter, null for any other ask (an unpaid exchange line included). */
+  /** Holds a paid `run` ask that passes the filter, null for any other ask (an unpaid exchange line included). */
   readonly hold: (rec: AskRecord) => HeldAnswer | null;
   /** Drops a held answer: its row committed. */
   readonly drop: (held: HeldAnswer) => void;
@@ -41,7 +41,7 @@ const heldOf = (rec: AskRecord): HeldAnswer | null => {
   if (league === null || rung0Hash === null || answer === null || answerV === null) {
     return null;
   }
-  // S12a R31: a run with no rules version or own-accounts key never serves a hit.
+  // A run with no rules version or own-accounts key never serves a hit.
   if (rulesV === null || ownKey === null) {
     return null;
   }
@@ -105,7 +105,7 @@ export const createMemoryHits = (): MemoryHits => {
         return null;
       }
       const { ts, answer, answerV, status, origin } = best;
-      // No committed row yet (D4): a replay of this hit records replayOf null.
+      // No committed row yet: a replay of this hit records replayOf null.
       return { rowId: null, ts, answer, answerV, status, fromMemory: true, origin };
     },
     size: () => held.length,

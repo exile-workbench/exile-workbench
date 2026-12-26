@@ -1,4 +1,4 @@
-// @layer unit. S29 R16, AC14: the snapshots holding items, a prune in bounded batches that marks the snapshot first, header kept, space reused.
+// @layer unit. The snapshots holding items, a prune in bounded batches that marks the snapshot first, header kept, space reused.
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';
 import { LeagueIdSchema } from '@exile-workbench/contracts';

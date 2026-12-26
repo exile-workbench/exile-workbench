@@ -1,4 +1,4 @@
-// @layer unit. S37 R3, R7, AC6, AC12: the fallback idles while poe.ninja has a table, spaces its digest cycles by
+// @layer unit. The fallback idles while poe.ninja has a table, spaces its digest cycles by
 // 600000 ms, asks the live exchange only while the digest serves nothing and a price check missed within 15 min, and
 // keeps the exchange spacing across a restart through the persisted last refresh.
 import { CurrencyIdSchema, LeagueIdSchema, type CxDigest } from '@exile-workbench/contracts';

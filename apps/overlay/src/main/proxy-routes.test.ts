@@ -1,5 +1,5 @@
-// @layer module. S6 R11, AC9: main's /proxy/ sends trade2 to the daemon with the token and refuses every other host and a foreign page.
-// S17 R24-R27, AC25: the EE2 price host's reads go to the daemon client (X73), no fetch ever names that host.
+// @layer module. main's /proxy/ sends trade2 to the daemon with the token and refuses every other host and a foreign page.
+// The EE2 price host's reads go to the daemon client, no fetch ever names that host.
 import { afterEach, describe, expect, it } from 'vitest';
 import { clientOnFake } from '../../test/fake-daemon-client.ts';
 import { startFakeDaemon, type FakeDaemon, type FakeRequest } from '../../test/fake-daemon.ts';

@@ -1,4 +1,4 @@
-// @layer unit. S5 R4 / AC10: the migration lint refuses every non-additive statement and every table outside the table rules.
+// @layer unit. The migration lint refuses every non-additive statement and every table outside the table rules.
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { lintMigrations, type LintRule } from './migration-lint.ts';

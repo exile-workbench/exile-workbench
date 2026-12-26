@@ -1,4 +1,4 @@
-// @layer module (createServer's guards and inject over fake ports). S12b R21, R22, AC24: GET /my-market.
+// @layer module (createServer's guards and inject over fake ports). GET /my-market.
 import { describe, expect, it } from 'vitest';
 import { pino } from 'pino';
 import {

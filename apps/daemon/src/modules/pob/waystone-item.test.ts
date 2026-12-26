@@ -1,4 +1,4 @@
-// @layer unit. S40 R29 / AC58: the modifier lines of a PoE2 waystone copy, whole, and nothing else of the copy.
+// @layer unit. The modifier lines of a PoE2 waystone copy, whole, and nothing else of the copy.
 import { readFixture } from '@exile-workbench/config/testing';
 import { describe, expect, it } from 'vitest';
 import { modifierLinesOf } from './waystone-item.ts';

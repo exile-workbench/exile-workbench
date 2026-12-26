@@ -1,4 +1,4 @@
-// @layer unit. S12b R26, E-S12b-20: the recorded fetch rows parse by the strict schema, pair with their item texts and carry only scrubbed account members.
+// @layer unit. The recorded fetch rows parse by the strict schema, pair with their item texts and carry only scrubbed account members.
 import { createHash } from 'node:crypto';
 import { readFixture } from '@exile-workbench/config/testing';
 import { parseJsonText } from '@exile-workbench/contracts';
@@ -151,7 +151,7 @@ const stringMembers = (v: unknown, out: [string, string][] = []): [string, strin
   return out;
 };
 
-// S1's recorded fetch answers (scrubbed per S1 R10): live rows of other sellers, `status: any` and online.
+// The contract's recorded fetch answers (scrubbed): live rows of other sellers, `status: any` and online.
 const S1_FETCH = 'packages/contracts/fixtures/trade2/f';
 const BodySchema = z.looseObject({ result: z.array(z.unknown()) });
 const RecordedSchema = z.looseObject({ body: z.union([z.string(), BodySchema]) });

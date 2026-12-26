@@ -69,7 +69,7 @@ const run = async (
 /**
  * Ends a still-running Electron child and every process it started (/T), and waits until it is gone; an exited child is
  * left alone. Under load a killed Electron stays 1 to 15 s, and Windows lists it with no path by then, so a query of the
- * processes cannot tell (measured 13.12.2026).
+ * processes cannot tell.
  */
 export const endElectron = async (child: Ending): Promise<void> => {
   try {

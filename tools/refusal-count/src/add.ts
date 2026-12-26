@@ -1,4 +1,4 @@
-// S19 R15 --add: one check's text copied into the refusal corpus byte for byte, then its SOURCE.md row in Task 1's SOURCE_ROW format.
+// `--add`: one check's text copied into the refusal corpus byte for byte, then its SOURCE.md row in the SOURCE_ROW format.
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 import { NO_REASON, type RefusedCheck } from './group.ts';

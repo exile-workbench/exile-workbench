@@ -1,4 +1,4 @@
-// @layer unit. S18 R6, R7, R31, AC6: the truth rule's strict schema and the pure lock check that picks the rule a run grades under.
+// @layer unit. The truth rule's strict schema and the pure lock check that picks the rule a run grades under.
 import { describe, expect, it } from 'vitest';
 import { checkRule, TruthRuleSchema } from './rule.ts';
 

@@ -1,4 +1,4 @@
-// @layer e2e. S41 AC6, R14: what breaks stands before any number that rose, one candidate a break, through `rank` and `try` on the real PoB.
+// @layer e2e. What breaks stands before any number that rose, one candidate a break, through `rank` and `try` on the real PoB.
 import { loadScaledMs } from '@exile-workbench/config/testing';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { plain } from './kinds-items.testkit.ts';

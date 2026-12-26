@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// ReadFailed (S14 HS5, R31): the one block of a failed read, in the shell and in every screen: what happened, what to do, Retry. It stands in place of the data, so no empty-state text goes beside it.
+// ReadFailed: the one block of a failed read, in the shell and in every screen: what happened, what to do, Retry. It stands in place of the data, so no empty-state text goes beside it.
 import { Button } from '@exile-workbench/ui/components/button';
 import { computed } from 'vue';
 import { DOWN_TEXT } from './api.ts';

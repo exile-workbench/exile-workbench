@@ -1,4 +1,4 @@
-// @layer unit. S34 R23: the ninja prices ask is strict (1..200 items, no PoE2 cluster), and both games' answers parse their fixtures.
+// @layer unit. The ninja prices ask is strict (1..200 items, no PoE2 cluster), and both games' answers parse their fixtures.
 import { readFixture } from '@exile-workbench/config/testing';
 import { describe, expect, it } from 'vitest';
 import { parseJsonText } from '../json.ts';

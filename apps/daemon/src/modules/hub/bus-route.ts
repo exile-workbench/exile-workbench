@@ -1,4 +1,4 @@
-// GET /bus (S14 R11-R14, R17, R18): the Hub's WebSocket over @fastify/websocket, scoped to this plugin. Adapter: each authenticated socket becomes a BusSink of the bus core. The first frame must be the auth frame within 2000 ms; then the socket is push only, pinged every 30000 ms, 8 authenticated and 8 pending at most.
+// GET /bus: the Hub's WebSocket over @fastify/websocket, scoped to this plugin. Adapter: each authenticated socket becomes a BusSink of the bus core. The first frame must be the auth frame within 2000 ms; then the socket is push only, pinged every 30000 ms, 8 authenticated and 8 pending at most.
 import websocket, { type WebSocket } from '@fastify/websocket';
 import { ApiErrorSchema, BusAuthFrameSchema, parseJsonText } from '@exile-workbench/contracts';
 import type { FastifyInstance } from 'fastify';
@@ -50,7 +50,7 @@ const authorized = (
   return frame?.success === true && tokenEquals(frame.data.token, token);
 };
 
-// R17: a ping every 30000 ms; a socket that answered none since the previous one is terminated.
+// A ping every 30000 ms; a socket that answered none since the previous one is terminated.
 const keepAlive = (socket: WebSocket, clock: BusRouteOptions['clock']): (() => void) => {
   const state = { alive: true, cancel: (): void => undefined };
   socket.on('pong', () => {
@@ -135,7 +135,7 @@ const BAD_REQUEST = {
   message: 'GET /bus takes a WebSocket upgrade only',
 } as const;
 
-/** Registers GET /bus; closeAll is the hub module's stop (R18). */
+/** Registers GET /bus; closeAll is the hub module's stop. */
 export const registerBusRoute = (
   app: FastifyInstance,
   options: BusRouteOptions,
@@ -145,7 +145,7 @@ export const registerBusRoute = (
   void app.register(async (scope) => {
     await scope.register(websocket, { options: { maxPayload: MAX_INBOUND } });
     // A root guard that refused the upgrade (Origin 403) ran before the plugin marked the request as an
-    // upgrade, so the plugin leaves its socket open: end it here (R11, no socket after a refusal).
+    // upgrade, so the plugin leaves its socket open: end it here (no socket after a refusal).
     scope.addHook('onResponse', async (request, reply) => {
       if (request.headers.upgrade?.toLowerCase() === 'websocket' && reply.statusCode >= 400) {
         request.raw.socket.destroy();

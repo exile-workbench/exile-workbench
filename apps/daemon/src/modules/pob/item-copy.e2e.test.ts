@@ -1,4 +1,4 @@
-// @layer e2e. S42 R34, R35, AC21: the items of the corpus builds, as the real PoB reads them, written as item copies
+// @layer e2e. The items of the corpus builds, as the real PoB reads them, written as item copies
 // through the port and the real filters door. Nothing is sent: the doors asked here read the item tables alone.
 import { loadScaledMs } from '@exile-workbench/config/testing';
 import { LeagueIdSchema, type Game } from '@exile-workbench/contracts';

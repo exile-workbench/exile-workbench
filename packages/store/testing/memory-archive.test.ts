@@ -1,4 +1,4 @@
-// @layer unit. S5 R26: the memory archive keeps the file archive's port and injects a torn tail, a partial write, ENOSPC, an fsync delay and free bytes.
+// @layer unit. The memory archive keeps the file archive's port and injects a torn tail, a partial write, ENOSPC, an fsync delay and free bytes.
 import { describe, expect, it } from 'vitest';
 import { flush } from '@exile-workbench/config/testing';
 import { FakeMonoClock } from './fake-clocks.ts';

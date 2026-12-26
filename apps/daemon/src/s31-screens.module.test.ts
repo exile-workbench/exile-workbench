@@ -1,4 +1,4 @@
-// @layer module. S31 AC11, R11: the composed daemon's screen registry once My market, Sales, Stash, Snapshots and Economy hold PoE1 data.
+// @layer module. The composed daemon's screen registry once My market, Sales, Stash, Snapshots and Economy hold PoE1 data.
 // eslint-disable-next-line no-restricted-imports -- the test builds and removes its own temp data folder and reads its token
 import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';

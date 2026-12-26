@@ -1,4 +1,4 @@
-// @layer unit. Request paths (S3 R1, R7): the six paths, encodeURIComponent, and the canonical-path refusal.
+// @layer unit. Request paths: the six paths, encodeURIComponent, and the canonical-path refusal.
 import { describe, expect, it } from 'vitest';
 import {
   characterWindowPath,

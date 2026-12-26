@@ -1,4 +1,4 @@
-// @layer module. S48 R45 / AC49: a plugin of the composed daemon reads the stored prices of uniques, marked by the real item table where the lines vary, and nothing is sent for it, with a pass stored or with none.
+// @layer module. A plugin of the composed daemon reads the stored prices of uniques, marked by the real item table where the lines vary, and nothing is sent for it, with a pass stored or with none.
 import { LeagueIdSchema } from '@exile-workbench/contracts';
 import { ensureEe2CoreBundle } from '@exile-workbench/game-data/build';
 import type { PluginContext, PluginDefinition } from '@exile-workbench/plugin-api';

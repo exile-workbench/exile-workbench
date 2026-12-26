@@ -1,4 +1,4 @@
-// @layer unit. S14 AC22, R19: the page reads its token from the meta once, removes the element, and keeps it out of storage and the URL.
+// @layer unit. The page reads its token from the meta once, removes the element, and keeps it out of storage and the URL.
 // @vitest-environment happy-dom
 import { describe, expect, it } from 'vitest';
 import { readToken } from './token.ts';

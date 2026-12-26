@@ -1,4 +1,4 @@
-// Trade-data retry (S6 R7): on a cold start the daemon may not be up when EE2 loads the trade data once, so a failed load retries, first after 5000 ms, each wait x1.5 capped at 60000 ms, at most 20 attempts; ee2/0005 calls this from EE2's loadTradeData.
+// Trade-data retry: on a cold start the daemon may not be up when EE2 loads the trade data once, so a failed load retries, first after 5000 ms, each wait x1.5 capped at 60000 ms, at most 20 attempts; ee2/0005 calls this from EE2's loadTradeData.
 
 /** What the retry needs from EE2: one load that answers whether the lookups are installed, and a timer. */
 type TradeDataRetryPorts = {

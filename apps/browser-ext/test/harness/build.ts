@@ -1,4 +1,4 @@
-// The e2e harness's built extension (S32 R5, R19): the browser-ext-e2e project's globalSetup (packages/config/testing/build-extension.ts) runs wxt build once per run; the harness only reads the folder. Exports builtExtension.
+// The e2e harness's built extension: the browser-ext-e2e project's globalSetup (packages/config/testing/build-extension.ts) runs wxt build once per run; the harness only reads the folder.
 import { access } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';

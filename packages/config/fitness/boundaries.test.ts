@@ -1,4 +1,4 @@
-// @layer module. AC21: dependency-cruiser with the real depcruise.cjs and the registry check fail on planted trees naming the planted file, and pass on a clean tree that was really cruised.
+// @layer module. dependency-cruiser with the real depcruise.cjs and the registry check fail on planted trees naming the planted file, and pass on a clean tree that was really cruised.
 // eslint-disable-next-line no-restricted-imports -- the exclude test builds and removes its own temp tree
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -65,7 +65,7 @@ describe('fitness', () => {
     const planted = await check(tree('store-folder-own-module'));
 
     expect(planted.exitCode).not.toBe(0);
-    // The module's relative import also breaks no-relative-cross-package: only the AC25 rule is read here.
+    // The module's relative import also breaks no-relative-cross-package: only the rule under test is read here.
     expect(planted.violations.filter((v) => v.rule === 'store-folder-own-module')).toEqual([
       {
         rule: 'store-folder-own-module',

@@ -1,4 +1,4 @@
-// @layer module. S23 R37, AC31: the price check's copy doubts over the real readers. A whole PoE1 copy that ends on any
+// @layer module. The price check's copy doubts over the real readers. A whole PoE1 copy that ends on any
 // suffix PoB knows is never called cut, read by APT or not; a line cut inside a text APT knows is; every outcome of both
 // games names the other game's copy, and no whole copy of its own game is doubted.
 import { readFixture } from '@exile-workbench/config/testing';

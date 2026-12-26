@@ -1,4 +1,4 @@
-// @layer unit. S12b R13, R15, AC15, AC16, AC18: a complete same-modVector replay names the source's strangers it no longer saw.
+// @layer unit. A complete same-modVector replay names the source's strangers it no longer saw.
 import { describe, expect, it } from 'vitest';
 import { readFixture } from '@exile-workbench/config/testing';
 import {

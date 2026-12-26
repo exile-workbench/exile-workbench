@@ -1,4 +1,4 @@
-// @layer unit. S13 R21, R40, AC22: the liquidity view and the progress read over the full schema.
+// @layer unit. The liquidity view and the progress read over the full schema.
 import type Database from 'better-sqlite3';
 import { describe, expect, it } from 'vitest';
 import { fullSchemaDb } from '../../testing/full-schema.ts';

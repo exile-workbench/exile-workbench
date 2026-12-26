@@ -1,4 +1,4 @@
-// @layer unit. S25 R12: the archive record carries the call's game, poe2 when the caller names none (every M2 caller).
+// @layer unit. The archive record carries the call's game, poe2 when the caller names none.
 import { LeagueIdSchema } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';
 import { buildRecord, type RecordInput } from './record.ts';

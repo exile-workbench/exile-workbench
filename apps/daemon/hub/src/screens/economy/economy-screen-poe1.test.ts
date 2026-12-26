@@ -1,4 +1,4 @@
-// @layer module. S31 R9, R4 (the screen): Economy under PoE1 sends its game, re-reads on a switch, paints no ex unit, the PoE1 texts and the footer.
+// @layer module. Economy under PoE1 sends its game, re-reads on a switch, paints no ex unit, the PoE1 texts and the footer.
 // @vitest-environment happy-dom
 import type { EconomyAnswer } from '@exile-workbench/contracts';
 import { RangeSlider } from '@exile-workbench/ui/components/range-slider';

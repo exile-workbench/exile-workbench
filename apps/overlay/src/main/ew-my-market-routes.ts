@@ -1,4 +1,4 @@
-// Main's My Market routes (S20 R30): `GET /ew/my-market` and `GET /ew/my-market/items` name the daemon's two stored reads of the user's PoE2 listings. Any other query is refused here, so the widget can reach no route that sends a trade request.
+// Main's My Market routes: `GET /ew/my-market` and `GET /ew/my-market/items` name the daemon's two stored reads of the user's PoE2 listings. Any other query is refused here, so the widget can reach no route that sends a trade request.
 import { LeagueIdSchema } from '@exile-workbench/contracts';
 import { z } from 'zod';
 import type { MyMarketPart } from './daemon-client/client.ts';

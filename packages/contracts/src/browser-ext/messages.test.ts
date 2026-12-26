@@ -1,4 +1,4 @@
-// @layer unit. S32 R9, R14: the content-script message union, strict, with S32's one member, and the worker's strict hello answer.
+// @layer unit. The content-script message union, strict, with the one member, and the worker's strict hello answer.
 import { describe, expect, it } from 'vitest';
 import { ExtMessageSchema, HelloAnswerSchema, SearchAnswerSchema } from './messages.ts';
 

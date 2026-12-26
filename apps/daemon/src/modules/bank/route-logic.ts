@@ -1,4 +1,4 @@
-// The bank routes' logic (S2 R21, S27 R12): priority words, body checks with S1's refusal words, the 413 mapping and the answers.
+// The bank routes' logic: priority words, body checks with the contract's refusal words, the 413 mapping and the answers.
 import {
   FamilySchema,
   parseBankGrantRequest,
@@ -18,7 +18,7 @@ import type { TradeContext } from '../../define-module.ts';
 export type ObserveBody = {
   readonly family: Family;
   readonly origin: string;
-  /** Null when the body has no status member: no HTTP answer learns nothing (R20). */
+  /** Null when the body has no status member: no HTTP answer learns nothing. */
   readonly status: number | null;
   readonly headers: Readonly<Record<string, string>>;
 };
@@ -75,7 +75,7 @@ export const parseObserveBody = (raw: unknown): Result<ObserveBody, BankRouteRef
     return refusal('headers must be an object');
   }
   const { family, origin, status, headers } = parsed.value;
-  // S1's default of 0 would reset strikes: an absent status is decided on the raw body.
+  // The contract's default of 0 would reset strikes: an absent status is decided on the raw body.
   const answered = Object.hasOwn(members, 'status') ? status : null;
   return { ok: true, value: { family, origin, status: answered, headers } };
 };
@@ -103,7 +103,7 @@ export const observeAnswer = (result: ObserveResult): BankObserveAnswer => ({
   burned: result.burned,
 });
 
-/** `waitMs` is omitted on a grant and 0 on a stop (R21). */
+/** `waitMs` is omitted on a grant and 0 on a stop. */
 export const grantAnswer = (grant: Grant): BankGrantAnswer => {
   switch (grant.kind) {
     case 'granted':
@@ -123,7 +123,7 @@ type IdentityReads = {
   readonly statusOf: Bank['statusOf'];
 };
 
-/** GET /bank/identities (S27 R12), from memory: no send, no store read. */
+/** GET /bank/identities, from memory: no send, no store read. */
 export const identitiesAnswer = ({
   identities,
   trade,
@@ -138,7 +138,7 @@ export const identitiesAnswer = ({
   }),
 });
 
-/** The S1 refusal sent with 400 for Fastify's error on a body over `bodyLimit` (AC37), null for every other error. */
+/** The contract refusal sent with 400 for Fastify's error on a body over `bodyLimit`, null for every other error. */
 export const bodyTooLarge = (error: unknown): BankRouteRefusal | null => {
   const parsed = CodedSchema.safeParse(error);
   return parsed.success && parsed.data.code === BODY_TOO_LARGE

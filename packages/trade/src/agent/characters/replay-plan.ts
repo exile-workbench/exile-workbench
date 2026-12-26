@@ -1,12 +1,12 @@
-// S35 R2, R6, R9: what a character call answers from the archive and what it must fetch, and the row it writes. The
+// What a character call answers from the archive and what it must fetch, and the row it writes. The
 // archive is declared here by shape (`packages/trade` may not import the store): `Store.agent.characters` meets it.
 import type { Game, Result } from '@exile-workbench/contracts';
 import type { AgentFailure } from '../refusal.ts';
 
-/** The GGG bodies a row can hold (S35 R2, R6): PoE1's list, items and passives, PoE2's list or character body. */
+/** The GGG bodies a row can hold: PoE1's list, items and passives, PoE2's list or character body. */
 export type CharacterHalf = 'list' | 'items' | 'passives' | 'body';
 
-/** One `agent_characters` row as written (S35 R9): GGG's bytes only when this call fetched them. */
+/** One `agent_characters` row as written: GGG's bytes only when this call fetched them. */
 export type CharacterRowDraft = {
   readonly ts: number;
   readonly game: Game;
@@ -53,7 +53,7 @@ export type HalfText = {
   readonly replayOf: number | null;
 };
 
-/** What a door ran: its outcome and the halves it holds, for the row (S35 R9). */
+/** What a door ran: its outcome and the halves it holds, for the row. */
 export type CharacterRun<A> = {
   readonly outcome:
     | { readonly ok: true; readonly answer: A }
@@ -69,7 +69,7 @@ export const ARCHIVE_UNREACHABLE: AgentFailure = {
 } as const;
 
 /**
- * R2: the newest row of the call's key that fetched `half` inside `maxAgeMinutes`, null when none or the window is 0;
+ * The newest row of the call's key that fetched `half` inside `maxAgeMinutes`, null when none or the window is 0;
  * a failed read is `archive unreachable` (fail closed: an archive that cannot say "already asked" must not buy a call).
  */
 export const freshHalf = (
@@ -101,7 +101,7 @@ export const freshHalf = (
   };
 };
 
-/** R6: `ageMinutes` and `fetchedAt` of the OLDEST half, so a half fetched now never makes a stale one look fresh. */
+/** `ageMinutes` and `fetchedAt` of the OLDEST half, so a half fetched now never makes a stale one look fresh. */
 export const ageOf = (
   halves: readonly HalfText[],
   now: number,
@@ -114,7 +114,7 @@ export const ageOf = (
   };
 };
 
-/** R9: the call's row: a fetched half's bytes, `replay_of` when any half was replayed, the refusal text on a failure. */
+/** The call's row: a fetched half's bytes, `replay_of` when any half was replayed, the refusal text on a failure. */
 export const rowOf = (
   call: CharacterCall,
   run: {

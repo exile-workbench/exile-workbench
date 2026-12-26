@@ -1,4 +1,4 @@
-// The violation ledger (S1 R26): each GGG answer that fails its schema is counted per schema and logged at most once per schema per hour of the monotonic clock, never with its body.
+// The violation ledger: each GGG answer that fails its schema is counted per schema and logged at most once per schema per hour of the monotonic clock, never with its body.
 import type {
   ContractViolation,
   Family,
@@ -8,7 +8,7 @@ import type {
 } from '@exile-workbench/contracts';
 import type { Clock } from '../../adapters/clock.ts';
 
-/** The log throttle per schema (S1 timer table). */
+/** The log throttle per schema. */
 export const VIOLATION_LOG_EVERY_MS = 3_600_000;
 
 /** The one log line of a violation: the schema, the first issue's path and the family. */

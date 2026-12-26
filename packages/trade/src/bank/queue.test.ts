@@ -1,4 +1,4 @@
-// @layer unit. The wait queue (R11): serve order, the jobs ahead (R17), eviction (R14) and removal (R29).
+// @layer unit. The wait queue: serve order, the jobs ahead, eviction and removal.
 import type { Family, Priority } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';
 import { createQueue, rankOf, type QueueJob } from './queue.ts';

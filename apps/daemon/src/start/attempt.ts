@@ -1,4 +1,4 @@
-// A step whose caught error is dropped for a fixed rule (S27 R5, R19): its message may quote what the module or the cookie file holds.
+// A step whose caught error is dropped for a fixed rule: its message may quote what the module or the cookie file holds.
 import type { Result } from '@exile-workbench/contracts';
 
 /** A rule's name, never a caught message. */

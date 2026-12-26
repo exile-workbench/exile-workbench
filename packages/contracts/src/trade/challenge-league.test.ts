@@ -1,4 +1,4 @@
-// @layer unit. S16 A2, A4: the one league chooser and the variant rule.
+// @layer unit. The one league chooser and the variant rule.
 import { describe, expect, it } from 'vitest';
 import { challengeLeagueOf, isLeagueOrVariant, isSsfLeague } from './challenge-league.ts';
 
@@ -35,7 +35,7 @@ describe('challengeLeagueOf', () => {
     expect(challengeLeagueOf(['Standard', 'Hardcore'])).toBeNull();
   });
 
-  // Review C1: with Standard and Hardcore dropped first, their SSF forms read as challenge leagues.
+  // With Standard and Hardcore dropped first, their SSF forms read as challenge leagues.
   it('PoE1 shape: no SSF or Hardcore form of Standard is picked, the challenge league is', () => {
     expect(
       challengeLeagueOf([

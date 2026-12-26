@@ -1,4 +1,4 @@
-// S12b R19: since when the ask has sat at or under the band's low, read from the listing's stored runs.
+// Since when the ask has sat at or under the band's low, read from the listing's stored runs.
 import type { RunLink } from '@exile-workbench/store';
 
 const UNDER_LOW = ['underpriced', 'unsold'] as const;

@@ -1,4 +1,4 @@
-// The end of the kept pictures (S39 R24): the program prunes their folder only while it keeps, so the module drops those past 14 days at each start: dropOldPictures.
+// The end of the kept pictures: the program prunes their folder only while it keeps, so the module drops those past 14 days at each start: dropOldPictures.
 import { join } from 'node:path';
 import type { FsAdapter } from '../../adapters/fs.ts';
 import type { BaseContext } from '../../define-module.ts';

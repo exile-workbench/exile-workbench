@@ -1,4 +1,4 @@
-// The same-game restart for a renamed game window (S24 R19b, 10.12.2026): the overlay host attaches to one exact title,
+// The same-game restart for a renamed game window: the overlay host attaches to one exact title,
 // read once at start, so when the running game's window shows another full title the overlay relaunches itself for the
 // same game. The relaunch carries a record of each restart, so across relaunches a title restarts at most once and all
 // titles together at most RETITLE_CAP times per RETITLE_WINDOW_MS; when unsure, no restart. Exports RETITLE_WINDOW_MS,

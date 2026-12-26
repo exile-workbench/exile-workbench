@@ -1,4 +1,4 @@
-// @layer module. S16 R7, AC9: POST /price reads `price.trade` from the published settings per request, its start value when the section fails the schema, logged once.
+// @layer module. POST /price reads `price.trade` from the published settings per request, its start value when the section fails the schema, logged once.
 import { LeagueIdSchema, parseJson } from '@exile-workbench/contracts';
 import type { BuildRequest, GameData } from '@exile-workbench/game-data';
 import type { FastifyInstance } from 'fastify';

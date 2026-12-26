@@ -1,4 +1,4 @@
-// @layer module. S48 R23 / AC44: in the composed daemon, where the bank reads its rows before a plugin registers, the window a plugin declares now governs over a store saved with an older one.
+// @layer module. In the composed daemon, where the bank reads its rows before a plugin registers, the window a plugin declares now governs over a store saved with an older one.
 import type { PluginContext, PluginDefinition } from '@exile-workbench/plugin-api';
 import { afterEach, describe, expect, it } from 'vitest';
 import { localDaemons } from '../../test/local-daemon.ts';

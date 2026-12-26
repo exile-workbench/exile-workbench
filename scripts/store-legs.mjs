@@ -1,4 +1,4 @@
-// The store's gate legs (S5 R4, R5): the table the gate runs them from, and the migration-lint leg over the daemon's migrationFolders().
+// The store's gate legs: the table the gate runs them from, and the migration-lint leg over the daemon's migrationFolders().
 // Usage: node scripts/store-legs.mjs. Exit 0 clean, 1 a finding, 2 did not run (a folder or file not read, a crash).
 import { resolve } from 'node:path';
 import process from 'node:process';
@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url';
  * @typedef {{ readonly leg: string, readonly script: string, readonly args: readonly string[], readonly needs: string, readonly summary: RegExp }} StoreLeg
  */
 
-/** The store's legs in the gate. kysely-codegen is the gate's one codegen leg (R5). @type {readonly StoreLeg[]} */
+/** The store's legs in the gate. kysely-codegen is the gate's one codegen leg. @type {readonly StoreLeg[]} */
 export const STORE_LEGS = Object.freeze([
   Object.freeze({
     leg: 'kysely-codegen',
@@ -31,7 +31,7 @@ export const STORE_LEGS = Object.freeze([
 ]);
 
 /**
- * R4: lints `folders`, or the daemon's migrationFolders() when none are handed. Loaded on demand, so
+ * Lints `folders`, or the daemon's migrationFolders() when none are handed. Loaded on demand, so
  * the gate reads the table above without loading the store.
  * @param {readonly Folder[] | undefined} folders @returns {Promise<LegOutcome>}
  */

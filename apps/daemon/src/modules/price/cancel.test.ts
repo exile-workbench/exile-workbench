@@ -1,6 +1,6 @@
-// @layer module. S6 R23a, AC22 (D-172a): the last caller's hang-up cancels its run. Its acquires still waiting at the
+// @layer module. The last caller's hang-up cancels its run. Its acquires still waiting at the
 // bank are withdrawn unsent, a granted or in-flight request completes, the run writes no cached answer, a run another
-// caller awaits goes on, and the daemon's stop still ends `stopping`. Real GameData input, S4 and S3's client over a
+// caller awaits goes on, and the daemon's stop still ends `stopping`. Real GameData input, the real run and trade client over a
 // queueing bank and a counting transport.
 import { getEventListeners } from 'node:events';
 import { fileURLToPath } from 'node:url';
@@ -91,7 +91,7 @@ describe('cancelled run', () => {
       ],
     ]);
 
-    // No cached answer: the same item asked again runs S4 again and pays.
+    // No cached answer: the same item asked again runs the pricing run again and pays.
     rig.bank.open();
     const again = await rig.paid(ask());
     expect(again.ok ? again.value.cached : again).toBe(false);
@@ -167,7 +167,7 @@ describe('cancelled run', () => {
     });
     expect(rig.ggg.calls).toHaveLength(1);
     expect(rig.ggg.signals[0]?.aborted).toBe(false);
-    // R23a: the row and the line name the run id S4 drew, though S4 ended the run as a refusal.
+    // The row and the line name the run id the pricing run drew, though the pricing run ended the run as a refusal.
     const runId = '1'.padStart(32, 'a');
     expect(rig.store.rows[0]).toMatchObject({
       kind: 'hung_up',
@@ -219,7 +219,7 @@ describe('cancelled run', () => {
     const rig = rigOf();
     rig.bank.open();
     rig.ggg.hold();
-    // The stop lands while S3 reads the session of the run's second search, which the cancel already withdrew.
+    // The stop lands while the trade client reads the session of the run's second search, which the cancel already withdrew.
     rig.onSession.at = (n) => {
       if (n === 2) {
         rig.stop.abort(new Error('the daemon is stopping'));

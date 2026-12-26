@@ -1,7 +1,7 @@
 # pob-corpus
 
-Measures Path of Building itself and keeps the answers as files: what the pob module (M6) is compared with. The plan, the
-builds and the tolerance: the corpus spec.
+Measures Path of Building itself and keeps the answers as files: what the pob module is compared with. The
+builds are in `src/builds.ts`, the tolerance in `src/measurement.ts`.
 
 - `pnpm pob-corpus write [build id ...]`: loads each build in PoB's own LuaJIT (`vendor/pob1`, `vendor/pob2`), one
   process per build, and writes `expected/<id>.json`.
@@ -19,4 +19,3 @@ lists only what moved: `[before, after]`.
 
 A plain build's file also holds `popups`, the rows PoB's own window shows over a number (`src/lua/popups.lua`): one modifier per
 row as value, type, stat, source, source name, flags, tags. `still` holds the lines put on an empty ring to see which numbers stay.
-Both are described in C3 of the plan.

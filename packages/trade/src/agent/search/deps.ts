@@ -1,4 +1,4 @@
-// S34 R8, R9, R12-R14: the search door's collaborators (ports declared by shape, ADR-0003) and one call's ask.
+// The search door's collaborators (ports declared by shape, ADR-0003) and one call's ask.
 import type {
   AgentSearchAnswer,
   AgentSearchRequest,
@@ -36,17 +36,17 @@ export type AgentSearchRows = {
 /** The door's collaborators for one game; the module builds one per game and owns `inFlight`. */
 export type AgentSearchDeps = {
   readonly game: Game;
-  /** `leagueOf(game)`: null = unset (R4). */
+  /** `leagueOf(game)`: null = unset. */
   readonly league: LeagueId | null;
   readonly trade: SearchSender;
   readonly store: AgentSearchRows;
-  /** R8: null while the game's store is writable, else the reason it is not. */
+  /** Null while the game's store is writable, else the reason it is not. */
   readonly unwritable: () => string | null;
-  /** The game's current rates (PoE1 S23's, PoE2 S8's); null = none. */
+  /** The game's current rates; null = none. */
   readonly rates: () => Rates | null;
-  /** R9: both games share one pair. */
+  /** Both games share one pair. */
   readonly counters: { readonly search: HourCounter; readonly fetch: HourCounter };
-  /** R8: appends the call's line; an append failure is the caller's to log and count, never thrown here. */
+  /** Appends the call's line; an append failure is the caller's to log and count, never thrown here. */
   readonly archive: (line: AgentArchiveLine) => void;
   readonly clock: { readonly mono: MonotonicClock; readonly wall: WallClock };
   readonly gateMs: FailureContext['gateMs'];
@@ -54,7 +54,7 @@ export type AgentSearchDeps = {
   readonly secrets: () => readonly string[];
   /** The daemon's stop: a sent request completes unless the daemon stops. */
   readonly stop: AbortSignal;
-  /** R14: one promise per (league, key) in flight, owned by the module instance. */
+  /** One promise per (league, key) in flight, owned by the module instance. */
   readonly inFlight: Map<string, Promise<unknown>>;
   readonly log: Pick<BankLog, 'warn'>;
 };
@@ -75,7 +75,7 @@ export type Ask = {
   readonly now: number;
 };
 
-/** What one call has sent so far: the deadline's answer reads it (R7). */
+/** What one call has sent so far: the deadline's answer reads it. */
 export type Progress = {
   readonly searchSent: () => void;
   readonly fetchSent: () => void;

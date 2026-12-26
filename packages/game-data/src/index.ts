@@ -1,4 +1,4 @@
-// @exile-workbench/game-data: the public surface of S6 X36 and S23 X84, createGameData, createPoe1GameData and the GameData types, and S48 R35's characters out of the client log.
+// @exile-workbench/game-data: the public surface: createGameData, createPoe1GameData, the GameData types, and the characters of the game's client log.
 export type { BuildRequest, Rung0Outcome } from './build-input.ts';
 export { createGameData, type GameData } from './create-game-data.ts';
 export { charactersOf } from './characters/merge.ts';

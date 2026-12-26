@@ -1,4 +1,4 @@
-// POST /bank/observe and POST /bank/grant (S2 R21): body cap, the 413 mapped to 400. GET /bank/identities (S27 R12).
+// POST /bank/observe and POST /bank/grant: body cap, the 413 mapped to 400. GET /bank/identities.
 import {
   BANK_ROUTE_BODY_CAP_BYTES,
   createFamilyTable,
@@ -33,13 +33,13 @@ import {
 
 export type BankRouteDeps = {
   readonly bank: Pick<CoreBank, 'observe' | 'acquire' | 'keepsBackgroundSearch'>;
-  /** S48 R23: the bank's families, plugin ones included; absent = the built-in ones only. */
+  /** The bank's families, plugin ones included; absent = the built-in ones only. */
   readonly families?: Pick<FamilyTable, 'has'>;
-  /** The default identity both routes act on (R21). */
+  /** The default identity both routes act on. */
   readonly identity: TransportIdentity;
 };
 
-// The job of a caller that hung up before its answer ends with it (R29).
+// The job of a caller that hung up before its answer ends with it.
 const signalOf = (reply: FastifyReply): AbortSignal => {
   const controller = new AbortController();
   reply.raw.on('close', () => {
@@ -51,10 +51,10 @@ const signalOf = (reply: FastifyReply): AbortSignal => {
 };
 
 const RESERVED_ORIGIN: BankRouteRefusal = { ok: false, error: 'reserved origin' } as const;
-// S48 R23: a plugin family is a family only once a plugin declared it at start.
+// A plugin family is a family only once a plugin declared it at start.
 const UNKNOWN_FAMILY: BankRouteRefusal = { ok: false, error: 'unknown family' } as const;
 
-// A body schema that runs the S1 body check: its refusal word rides the issue message to the error handler.
+// A body schema that runs the contract body check: its refusal word rides the issue message to the error handler.
 const bodyOf = <T>(parse: (raw: unknown) => Result<T, BankRouteRefusal>): z.ZodType<T> =>
   z.unknown().transform((raw, ctx) => {
     const parsed = parse(raw);
@@ -77,7 +77,7 @@ const bodyResponses = {
   500: ApiErrorSchema,
 } as const;
 
-// A body the schema refused answers the refusal word its check raised, a too-large one answers AC37's word.
+// A body the schema refused answers the refusal word its check raised, a too-large one answers the word.
 const refusalOf = (error: unknown): BankRouteRefusal | null => {
   const tooLarge = bodyTooLarge(error);
   if (tooLarge !== null) {
@@ -142,7 +142,7 @@ const routes =
         if (!families.has(req.family)) {
           return reply.code(400).send(UNKNOWN_FAMILY);
         }
-        // Review S2: the reserved background search is its owner's; an outside caller naming its origin is refused.
+        // The reserved background search is its owner's; an outside caller naming its origin is refused.
         if (deps.bank.keepsBackgroundSearch(req.identity, req.origin)) {
           return reply.code(400).send(RESERVED_ORIGIN);
         }
@@ -160,7 +160,7 @@ export const registerBankRoutes = async (
   await app.register(routes(deps));
 };
 
-/** Registers GET /bank/identities (S27 R12): the token guard covers it as every route but /status. */
+/** Registers GET /bank/identities: the token guard covers it as every route but /status. */
 export const registerBankIdentitiesRoute = (
   app: FastifyInstance,
   deps: { readonly identities: () => BankIdentitiesAnswer },

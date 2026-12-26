@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// PluginsScreen (S48 R12, R21): every found plugin with its state, why, its data folder and an Enable or Disable control that writes the `plugins` section; an Enable shows the trust text first; a written change offers the restart, a POST /restart the overlay's supervisor answers by starting the daemon again; a safe start says why with the control that clears it.
+// PluginsScreen: every found plugin with its state, why, its data folder and an Enable or Disable control that writes the `plugins` section; an Enable shows the trust text first; a written change offers the restart, a POST /restart the overlay's supervisor answers by starting the daemon again; a safe start says why with the control that clears it.
 import { SettingsAnswerSchema, SettingsPutAnswerSchema } from '@exile-workbench/contracts';
 import {
   PluginsAnswerSchema,
@@ -97,7 +97,7 @@ const confirm = (): void => {
     write(withEnabled(section.value, row)).catch(onFault);
   }
 };
-// R2, AC19: a changed version loads with its notice until the user confirms it.
+// A changed version loads with its notice until the user confirms it.
 const confirmVersion = (row: PluginRow): void => {
   write(withEnabled(section.value, row)).catch(onFault);
 };

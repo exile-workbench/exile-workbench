@@ -1,4 +1,4 @@
-// @layer module. S6 R49, R50, AC49-AC51: POST /price over the real PoE2 game data names poe.ninja's stored prices of the
+// @layer module. POST /price over the real PoE2 game data names poe.ninja's stored prices of the
 // uniques an unidentified copy can be and, once a search found no market, of an identified unique; never as the price, in
 // no stored row, and in no PoE1 answer. The composed daemon at the end counts what is sent: nothing.
 import { readFixture } from '@exile-workbench/config/testing';
@@ -73,7 +73,7 @@ const ready = (prices: Readonly<Record<string, Row>>): Read => ({
   prices,
 });
 
-/** S4's run of a search that found nothing. */
+/** The pricing run's run of a search that found nothing. */
 const emptyRun = (): ReturnType<typeof pricedRun> => {
   const priced = pricedRun();
   return priced.ok
@@ -243,7 +243,7 @@ describe("poe.ninja's prices of uniques on a price answer", () => {
       ...{ status: 'no-market', price: null, divine: null, band: null },
       shown: { price: null, band: null, info: null },
     });
-    // The grading reads the stored run, which holds S4's own warnings only.
+    // The grading reads the stored run, which holds the pricing run's own warnings only.
     expect(rows.map((r) => r.answer?.includes('poe.ninja'))).toEqual([false]);
 
     const last = async (price: Row) => (await quiver(price)).answer.warnings.slice(1);

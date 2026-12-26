@@ -1,4 +1,4 @@
-// @layer unit. S16 R41 (amendment of 09.12.2026), review W4, W6, W7: the league notice's texts and actions per watch
+// @layer unit. The league notice's texts and actions per watch
 // state and switch phase, the dated unknown-since time, and the one read-back after a switch.
 import { describe, expect, it } from 'vitest';
 import {

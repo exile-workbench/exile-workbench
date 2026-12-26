@@ -1,4 +1,4 @@
-// @layer module. S2 R34 / AC69: the registered shop-watch over the registered bank module keeps one background search of the default identity for its enabled jobs.
+// @layer module. The registered shop-watch over the registered bank module keeps one background search of the default identity for its enabled jobs.
 import { LeagueIdSchema } from '@exile-workbench/contracts';
 import { createTestStore, type TestStore } from '@exile-workbench/store/testing';
 import type { TradeTransport } from '@exile-workbench/trade';

@@ -1,4 +1,4 @@
-// @layer unit. shop-watch reads (S12a R15, R22, R26, AC24) over the full schema in memory, polls written through pollOp.
+// @layer unit. shop-watch reads over the full schema in memory, polls written through pollOp.
 import type Database from 'better-sqlite3';
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';

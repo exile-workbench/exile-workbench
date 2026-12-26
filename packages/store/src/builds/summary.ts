@@ -1,4 +1,4 @@
-// R14's summary: the league's newest ok run (`snapshot`), its newest run in any state, else the newest run of any league
+// The summary: the league's newest ok run (`snapshot`), its newest run in any state, else the newest run of any league
 // (`latestRun`, its `league` naming it), and the class and main-skill counts over `snapshot`'s sightings, each character once.
 import type Database from 'better-sqlite3';
 import { sql, type CompiledQuery } from 'kysely';

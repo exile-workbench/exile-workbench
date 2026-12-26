@@ -1,4 +1,4 @@
-// E2E harness: what the pobb.in search tests read and do: the bank grants the temp daemon received (through the recording proxy), the toast's two live regions as a screen reader reads them, a binding click repeated until the content script answers, and the browser's tabs through chrome.tabs. Exports grants, toastRegions, regionsLine, clickUntilToast, tabsOf.
+// E2E harness: what the pobb.in search tests read and do: the bank grants the temp daemon received (through the recording proxy), the toast's two live regions as a screen reader reads them, a binding click repeated until the content script answers, and the browser's tabs through chrome.tabs.
 import { BankGrantRequestSchema, parseJsonText } from '@exile-workbench/contracts';
 import type { Locator, Page } from 'playwright';
 import { expect } from 'vitest';

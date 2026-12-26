@@ -1,4 +1,4 @@
-// Test double (S30 AC4): the old ladder's recorded `oracle-agreed` case as a run's stats, game data and trade client.
+// Test double: the old ladder's recorded `oracle-agreed` case as a run's stats, game data and trade client.
 import { readFixture } from '@exile-workbench/config/testing';
 import {
   CurrencyIdSchema,

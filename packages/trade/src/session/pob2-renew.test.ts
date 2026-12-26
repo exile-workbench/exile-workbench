@@ -1,4 +1,4 @@
-// @layer unit. S46 R2-R6, AC1-AC6: PoB2's pass renewed through a fake token host and an in-memory Settings.xml, never the
+// @layer unit. PoB2's pass renewed through a fake token host and an in-memory Settings.xml, never the
 // machine's file or GGG; a failure before GGG's 200 writes nothing, after it the new pass is never lost, and no token
 // reaches an answer, a row or a line.
 import { describe, expect, it, vi } from 'vitest';
@@ -131,7 +131,7 @@ describe("the renewal of PoB2's pass", () => {
     );
   });
 
-  // Review C1 supersedes the spec's AC5 restore: after GGG's 200 the old pass is dead, so text someone else wrote stays.
+  // After GGG's 200 the old pass is dead, so text someone else wrote stays.
   it('keeps the new pass in a copy and writes over nobody when the read-back differs', async () => {
     const after = world({ mem: { afterRename: () => OTHERS } });
     const before = world({ mem: { beforeRename: () => OTHERS } });

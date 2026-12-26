@@ -1,4 +1,4 @@
-// @layer unit. S31 AC4, R4: a game switch on the mounted Sales screen drops the held rows and every late answer of the old game; PoE1's totals in chaos, a null rate never a 0.
+// @layer unit. A game switch on the mounted Sales screen drops the held rows and every late answer of the old game; PoE1's totals in chaos, a null rate never a 0.
 // @vitest-environment happy-dom
 import { mount } from '@vue/test-utils';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';

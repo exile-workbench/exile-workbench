@@ -1,5 +1,5 @@
-// @layer unit. S4 R16: a thin rung 0 on the empty path lowers its rolls before it gives a stat away, each step
-// under R14.
+// @layer unit. A thin rung 0 on the empty path lowers its rolls before it gives a stat away, each step
+// under the memo rule.
 import { describe, expect, it } from 'vitest';
 import { drive } from '../testing/drive.ts';
 import { inputOf, scriptedMarket, searchOf } from '../testing/market.ts';

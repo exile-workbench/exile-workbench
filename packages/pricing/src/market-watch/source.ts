@@ -1,4 +1,4 @@
-// The market-watch source pick (S12b R4): the newest stored run a replay may resend byte for byte, else a cold start.
+// The market-watch source pick: the newest stored run a replay may resend byte for byte, else a cold start.
 import {
   parseJson,
   PRICE_RUN_VERSION,
@@ -25,11 +25,11 @@ export type SourcePick =
   | { readonly kind: 'replay'; readonly row: SourceRow; readonly run: PriceRun }
   | { readonly kind: 'cold-start' };
 
-/** `run` is S4's ladder (cold start), `reprice` a replay this module wrote. A cache hit `replay` holds no new market. */
+/** `run` is the ladder (cold start), `reprice` a replay this module wrote. A cache hit `replay` holds no new market. */
 const SOURCE_KINDS: readonly string[] = ['run', 'reprice'] as const;
 
 /**
- * From here a fractured line is searched by its own id (S6 R18): an older run of a fractured item
+ * From here a fractured line is searched by its own id: an older run of a fractured item
  * asked for ordinary ones, and a replay would keep asking that. The day after the install, so none slips through.
  */
 const FRACTURED_SEARCHED_FROM_MS = 1_798_070_400_000; // 24.12.2026 00:00 UTC
@@ -38,7 +38,7 @@ const isBeforeFractured = (row: SourceRow): boolean =>
   row.ts < FRACTURED_SEARCHED_FROM_MS && /\bfractured\b/iu.test(row.itemText);
 
 /**
- * From here a run holds a small whole roll itself or names what it asked for in `lowerRolls` (S6 R18, S4 R13). An older one
+ * From here a run holds a small whole roll itself or names what it asked for in `lowerRolls`. An older one
  * asked +2 from +1 and did not say so, and a replay would keep asking that. The day after the install, as above.
  */
 const LOWER_ROLLS_SAID_FROM_MS = 1_798_243_200_000; // 26.12.2026 00:00 UTC
@@ -58,7 +58,7 @@ const runOf = (row: SourceRow): PriceRun | null => {
   ) {
     return null;
   }
-  // An unreadable answer is no source (failure matrix).
+  // An unreadable answer is no source.
   const parsed = parseJson(row.answer, PriceRunSchema, 'PriceRun');
   if (!parsed.ok) {
     return null;
@@ -67,7 +67,7 @@ const runOf = (row: SourceRow): PriceRun | null => {
   if (run.queryBody === null || (run.status !== 'ok' && run.status !== 'insufficient_data')) {
     return null;
   }
-  // A floor answer or an applied strict anchor priced another request than the stored body (mk row 38).
+  // A floor answer or an applied strict anchor priced another request than the stored body.
   if (run.floor !== null || run.strictAnchor?.applied === true) {
     return null;
   }

@@ -1,4 +1,4 @@
-// @layer unit. S4 R20: floor mode starts with nothing droppable, no identity roll left to relax, a total
+// @layer unit. Floor mode starts with nothing droppable, no identity roll left to relax, a total
 // under MIN_COMPARABLES and no stranger on the anchor page. A floor rung records its label, no rungs row.
 import { QueryIdSchema, type Trade2SearchBody } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';

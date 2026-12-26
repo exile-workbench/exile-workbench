@@ -1,7 +1,6 @@
-//! `ew-vision`: one picture of the game window, read by Windows' text recognition (S39 R5-R8).
+//! `ew-vision`: one picture of the game window, read by Windows' text recognition.
 //!
-//! The command line, the stdout lines and the exit codes are the spec's section "The program's
-//! contract". The picture never leaves the program (R23).
+//! The picture never leaves the program.
 #![deny(unsafe_code)]
 #![warn(missing_docs, missing_debug_implementations)]
 #![warn(clippy::unwrap_used, clippy::expect_used)]

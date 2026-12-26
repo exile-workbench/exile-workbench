@@ -1,15 +1,15 @@
-// The overlay's plugin panels (S48 D-S48-6, R14): the ready panels of this game read from main's `/ew/plugins`, a panel's
+// The overlay's plugin panels: the ready panels of this game read from main's `/ew/plugins`, a panel's
 // module mounted with its `overlayApi`, every call on main's own origin. Main adds the token; nothing here holds it.
 import { parseJson, type Result } from '@exile-workbench/contracts';
 import { PluginPanelsAnswerSchema, type PluginPanel } from '@exile-workbench/contracts/plugins';
 import type { DoorFetch } from '@exile-workbench/price-panel/adapter';
 
-/** S48 Timers: the panel's fetch from the overlay. */
+/** The panel's fetch from the overlay. */
 const PANEL_FETCH_MS = 3000;
 
 export type PanelGame = 'poe1' | 'poe2';
 
-/** What a plugin's panel module is handed (D-S48-6). */
+/** What a plugin's panel module is handed. */
 export type OverlayApi = {
   /** A call to the plugin's own routes, `path` relative to `/v1/plugins/<name>/`. */
   readonly fetch: (path: string, init: Parameters<DoorFetch>[1]) => ReturnType<DoorFetch>;
@@ -102,7 +102,7 @@ const isGone = async (left: AbortSignal): Promise<void> => {
 
 /**
  * Imports the panel's module from main's origin and calls its default `mount(element, overlayApi)`. A function the mount
- * answers is called once when the panel is gone (`left`), as a Hub view's is (R31, R32); its fault is its own by then.
+ * answers is called once when the panel is gone (`left`), as a Hub view's is; its fault is its own by then.
  */
 export const mountPanel = async (
   element: HTMLElement,

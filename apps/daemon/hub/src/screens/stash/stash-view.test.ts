@@ -1,4 +1,4 @@
-// @layer unit. S31 AC8, R5, R6, R8: the Stash view's empty states, total, chart points, tab types and refusal texts.
+// @layer unit. The Stash view's empty states, total, chart points, tab types and refusal texts.
 import { describe, expect, it } from 'vitest';
 import { statusOf } from '../../hub-daemon.testing.ts';
 import {

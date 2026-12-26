@@ -6,13 +6,13 @@ import type { BuildSiteTransportOf, TradeContext } from './define-module.ts';
 export type TradeInputs = {
   readonly transports: readonly TradeTransport[];
   readonly ninja: TradeTransport | null;
-  /** S37 R2: the transport to GGG's CDN, null or absent = none built. */
+  /** The transport to GGG's CDN, null or absent = none built. */
   readonly cdn?: TradeTransport | null;
-  /** S27 R8: each ready local module's transports. Absent = none. */
+  /** Each ready local module's transports. Absent = none. */
   readonly local?: readonly LocalGroup[];
-  /** S35 R3: the OAuth transport of one call (home's identity), null or absent when no own transport was built. */
+  /** The OAuth transport of one call (home's identity), null or absent when no own transport was built. */
   readonly oauth?: ((call: OAuthCall) => TradeTransport) | null;
-  /** S43 R22: the transport of one link to a build site, null or absent = none built. */
+  /** The transport of one link to a build site, null or absent = none built. */
   readonly buildSite?: BuildSiteTransportOf | null;
 };
 
@@ -31,15 +31,15 @@ export const createTradeContext = (
     ),
   );
   return {
-    // S27 R8: the default identity's transport stays first.
+    // The default identity's transport stays first.
     transports: [...trade.transports, ...groups.flatMap(({ transports }) => transports)],
-    // S8 R3: never in `transports` (`transports[0]` is the bank's default identity).
+    // Never in `transports` (`transports[0]` is the bank's default identity).
     ninja: trade.ninja,
     cdn: trade.cdn ?? null,
     oauth: trade.oauth ?? null,
     buildSite: trade.buildSite ?? null,
     families: createFamilyTable(),
-    // The root adds the loaded modules' rows and chooser (S27 Task 12).
+    // The root adds the loaded modules' rows and chooser.
     local: { rows: () => [], moduleOf: (id) => modules.get(id) ?? null, chooser: null },
   };
 };

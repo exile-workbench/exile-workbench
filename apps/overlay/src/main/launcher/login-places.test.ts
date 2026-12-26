@@ -1,4 +1,4 @@
-// @layer unit. S16 R52, AC54: which addresses the login window's top frame and its pop-ups may open, which page counts as past the login, and that only a host is ever named.
+// @layer unit. Which addresses the login window's top frame and its pop-ups may open, which page counts as past the login, and that only a host is ever named.
 import { describe, expect, it } from 'vitest';
 import {
   hostOf,

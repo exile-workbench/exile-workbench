@@ -1,5 +1,5 @@
-// @layer unit. S13 R4, R5, R7, R8, R12: the whole learning path, the real learner over the daemon's own migrated
-// schema through store.liquidity.learn (AC4, AC5, AC8, AC13).
+// @layer unit. The whole learning path, the real learner over the daemon's own migrated
+// schema through store.liquidity.learn.
 import { describe, expect, it } from 'vitest';
 import { PRICE_RUN_VERSION } from '@exile-workbench/contracts';
 import type { LearnReport, LearnRungRow, UnconsumedRun } from '@exile-workbench/store';
@@ -108,7 +108,7 @@ describe('learning', () => {
       ok: true,
       value: new Map([['a', { ewma: 12, samples: 3 }]]),
     });
-    // The rebase rows themselves are the store op's (learn-op.test.ts R8): here the event and the three run samples.
+    // The rebase rows themselves are the store op's (learn-op.test.ts): here the event and the three run samples.
     expect(report).toMatchObject({
       samples: 3,
       outliers: [

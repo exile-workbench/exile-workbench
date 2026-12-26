@@ -1,4 +1,4 @@
-// The lines of a copy its price does not read (S19 R7, D18), one collector for a trial coin's search and an exchange
+// The lines of a copy its price does not read, one collector for a trial coin's search and an exchange
 // price: every modifier line by its header's kind, and the lines `typeOf` names: unsearchedLines, plainLineType.
 import type { UnknownModifier } from './refusals.ts';
 

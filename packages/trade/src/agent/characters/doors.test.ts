@@ -1,4 +1,4 @@
-// @layer module (the fixtures read from disk). S35 R6 (AC6), R2 (AC2), R7, R9 (AC9), R10 (AC10) through the doors'
+// @layer module (the fixtures read from disk). The rules through the doors'
 // entries over the test rig.
 import {
   AgentCharacterAnswerSchema,

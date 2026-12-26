@@ -1,4 +1,4 @@
-// MemoryArchive (S5 R26): the archive port over in-memory bytes, with injected faults (torn tail, partial write, ENOSPC, fsync delay, free bytes) and call counters.
+// MemoryArchive: the archive port over in-memory bytes, with injected faults (torn tail, partial write, ENOSPC, fsync delay, free bytes) and call counters.
 import type { ArchiveFs, ArchiveStat } from '../src/archive/port.ts';
 import type { FakeMonoClock } from './fake-clocks.ts';
 
@@ -143,7 +143,7 @@ export class MemoryArchive implements ArchiveFs {
     return this.files.get(file)?.slice();
   }
 
-  /** Deletes `file`, as a hand deletion does (S5 edges: a pointer into it answers archive.missing). */
+  /** Deletes `file`, as a hand deletion does. */
   public remove(file: string): void {
     this.files.delete(file);
   }

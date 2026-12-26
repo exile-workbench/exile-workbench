@@ -1,4 +1,4 @@
-// R17: the quorum rung (`src/Ladder/Suggest/SuggestLadder.Interactive.cs:21-63`). A rung of
+// The quorum rung (`src/Ladder/Suggest/SuggestLadder.Interactive.cs:21-63`). A rung of
 // MIN_COMPARABLES..TARGET_COMPARABLES-1 is fetched once at 0 searches; STOP_COMPARABLES stranger asks
 // left after the MAD filter make it the answer and stop the walk.
 import {
@@ -15,7 +15,7 @@ import type { RunState } from './state.ts';
 
 /**
  * `quorum`: the rung is the answer and the walk stops. `fetch-failed`: no quorum, and the caller counts
- * it in `fetchFailures` (the driver owns the count, R40). `go-on`: no quorum.
+ * it in `fetchFailures` (the driver owns the count). `go-on`: no quorum.
  */
 type QuorumOutcome = 'quorum' | 'go-on' | 'fetch-failed';
 
@@ -39,7 +39,7 @@ export function* quorumCheck(
     return 'fetch-failed';
   }
   state.pages.set(rung.queryId, [...page]);
-  // `summarise` leaves own asks out (R36) and counts the MAD survivors as comparables.
+  // `summarise` leaves own asks out and counts the MAD survivors as comparables.
   if (summarise(page, ctx).comparables < STOP_COMPARABLES) {
     return 'go-on';
   }

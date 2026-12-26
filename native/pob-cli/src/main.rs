@@ -1,4 +1,4 @@
-//! `ew-pob`: the command line of the daemon's pob module (S40 R25, R26, D-S40-7).
+//! `ew-pob`: the command line of the daemon's pob module.
 //!
 //! It knows no command: the list, each command's arguments and every answer come from the daemon.
 //! Exit codes: 0 answered, 1 refused, 2 did not run.

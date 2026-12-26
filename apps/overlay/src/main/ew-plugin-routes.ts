@@ -1,4 +1,4 @@
-// Main's plugin routes (S48 D-S48-6, R14): `/ew/plugins` (the panels of a game), `/ew/plugins/<name>/<hash>/<file>`
+// Main's plugin routes: `/ew/plugins` (the panels of a game), `/ew/plugins/<name>/<hash>/<file>`
 // (a panel file, refused 502 unless its SHA-256 starts with <hash>), `/ew/plugins/<name>/api/<path>` (forwarded to the
 // plugin's own `/v1/plugins/<name>/` prefix, the token added by the daemon client) and `/ew/plugins/<name>/open` (an
 // `https:` URL to the default browser). A name failing LOCAL_ID is refused before any daemon path is built.
@@ -149,7 +149,7 @@ const apiOf = async (
 
 const OpenSchema = z.strictObject({ url: z.string().min(1).max(2048) });
 
-// D-S48-6: main opens an `https:` URL only; the page's own check is not trusted.
+// Main opens an `https:` URL only; the page's own check is not trusted.
 const httpsOf = (body: string): string | null => {
   const parsed = parseJson(body, OpenSchema, 'PluginOpen');
   const url = parsed.ok && URL.canParse(parsed.value.url) ? new URL(parsed.value.url) : null;

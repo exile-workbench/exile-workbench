@@ -1,4 +1,4 @@
-// The composition root (ADR-0003, S7 R2, R3, R7-R9): the start steps in their binding order, the module registry run, the stop path and the fatal path.
+// The composition root (ADR-0003): the start steps in their binding order, the module registry run, the stop path and the fatal path.
 import type { FastifyInstance } from 'fastify';
 import type { Pricing, Store } from '@exile-workbench/store';
 import type { JobRegistry } from '@exile-workbench/workers';
@@ -48,27 +48,27 @@ import { createLife, messageOf, type Io, type Life } from './compose-life.ts';
 import { liveTradeReadsOf, type ComposedTradeOptions } from './start/trade.ts';
 import type { TradeInputs } from './trade-context.ts';
 
-/** The fetch-shaped function the own transport sends through (S3 R24): the global fetch in main.ts. */
+/** The fetch-shaped function the own transport sends through: the global fetch in main.ts. */
 type HttpFn = ReturnType<typeof createGlobalHttp>;
 
 export type RunOptions = {
   readonly argv: readonly string[];
   readonly localAppData: string | undefined;
-  /** The entry file's folder: the repo root is looked up from here (R1). */
+  /** The entry file's folder: the repo root is looked up from here. */
   readonly mainDir: string;
   readonly modules: readonly DaemonModule[];
   readonly build: { readonly version: string; readonly revision: string };
   readonly io: Io;
-  /** S2 R28: the transports the root starts with. */
+  /** The transports the root starts with. */
   readonly trade: Omit<TradeInputs, 'ninja' | 'local'>;
-  /** S3: the http the own transport sends through. */
+  /** The http the own transport sends through. */
   readonly http: HttpFn;
   readonly gameData: GameDataFiles;
-  /** S9 R18, R33: the read worker entry handed to the store; none = reads in-thread. */
+  /** The read worker entry handed to the store; none = reads in-thread. */
   readonly readWorkerUrl?: URL;
-  /** S14 R2: the Hub build folder, `<mainDir>/hub/` in the bundle, `apps/daemon/hub/dist/` in a source run. */
+  /** The Hub build folder, `<mainDir>/hub/` in the bundle, `apps/daemon/hub/dist/` in a source run. */
   readonly hubDir: string;
-  /** S48, test seams: how a plugin's entry is imported, and the DPAPI of the session stores. Absent = the runtime's own. */
+  /** The plugin contract, test seams: how a plugin's entry is imported, and the DPAPI of the session stores. Absent = the runtime's own. */
   readonly plugins?: { readonly importModule?: (url: string) => Promise<unknown> };
   readonly dpapi?: () => Dpapi;
 };
@@ -106,9 +106,9 @@ export const moduleStoreOf = (
 type Opened = {
   readonly options: RunOptions;
   readonly dataDir: string;
-  /** S5: the opened store, its close already on the close stack. */
+  /** The opened store, its close already on the close stack. */
   readonly store: Store;
-  /** S25 R6: state-poe1.db on the PoE2 store's lock, its close after PoE2's on the stack; null when its open failed. */
+  /** state-poe1.db on the PoE2 store's lock, its close after PoE2's on the stack; null when its open failed. */
   readonly poe1: Store | null;
   readonly life: Life;
   readonly clock: Clock;
@@ -117,7 +117,7 @@ type Opened = {
   readonly log: DaemonLog;
   readonly settings: Settings;
   readonly port: number;
-  /** S48 R21: --no-plugins on the command line. */
+  /** --no-plugins on the command line. */
   readonly noPlugins: boolean;
 };
 
@@ -153,16 +153,16 @@ const sharedParts = async (opened: Opened, local: ComposedTradeOptions['local'])
     store,
     storeFor: storeForOf(store, opened.poe1 === null ? null : moduleStoreOf(opened.poe1)),
     ...(await loadGamesData(opened.options.gameData, opened.log.logger)),
-    // S25 R8a: the leagues read the published section per call, so a switch applies with no restart.
+    // The leagues read the published section per call, so a switch applies with no restart.
     ...liveTradeReadsOf(() => opened.store.settings.read()['trade'], opened.log.logger),
   };
 };
 
-// S14 R2, R6: the Hub's listing first, then the server whose guards take its open set, on the close stack with its traffic.
+// The Hub's listing first, then the server whose guards take its open set, on the close stack with its traffic.
 const openServer = async (opened: Opened, assets: PluginAssets) => {
   const { options, life, clock, log } = opened;
   const { hubBuild, hub } = await prepareHub(options.hubDir, clock, log.logger);
-  // S48 D-S48-8: the plugins' Hub files join the open set before the guards take it.
+  // The plugins' Hub files join the open set before the guards take it.
   const open = new Set([...openPaths(hubBuild.ok ? hubBuild.value : null), ...assets.files.keys()]);
   const app = createServer({
     port: opened.port,
@@ -176,7 +176,7 @@ const openServer = async (opened: Opened, assets: PluginAssets) => {
   return { app, hubBuild, hub };
 };
 
-// S48 R4, S27 R6: before the trade context, the transports' stop on the close stack under every module's and the server's.
+// Before the trade context, the transports' stop on the close stack under every module's and the server's.
 const loadPlugins = async (opened: Opened, found: readonly FoundPlugin[]) => {
   const { options, life, clock, log, dataDir, settings, store, noPlugins } = opened;
   const enabled = await startingPlugins({
@@ -185,7 +185,7 @@ const loadPlugins = async (opened: Opened, found: readonly FoundPlugin[]) => {
     noPlugins,
     log: log.logger,
   });
-  // R17: attached before the first import, so a fault inside the load window names the plugins it reached.
+  // Attached before the first import, so a fault inside the load window names the plugins it reached.
   const started: string[] = [];
   life.attach({
     crashNote: crashNoteFor({
@@ -228,7 +228,7 @@ type ContextParts = {
 const moduleContextOf = (opened: Opened, parts: ContextParts) => {
   const { options, clock, log, life } = opened;
   const { app, shared, hubBuild, hub, view } = parts;
-  // S16 R2: one reader over the published file for every module, S5's update only for `settings`.
+  // One reader over the published file for every module, the store's update only for `settings`.
   const settingsFile = {
     read: opened.store.settings.read,
     schemas: settingsSchemasOf(options.modules),
@@ -240,10 +240,10 @@ const moduleContextOf = (opened: Opened, parts: ContextParts) => {
     logger: log.logger.child({ module: name }),
     clock,
     dataDir: opened.dataDir,
-    binDir: options.mainDir, // S10 R5, S9 R46: `dist/` in the bundle, ew-backup.exe beside daemon.mjs
+    binDir: options.mainDir, // `dist/` in the bundle, ew-backup.exe beside daemon.mjs
     ...shared,
     hubBuild,
-    // D-S14-X3: only the hub module reads the token and the root bus.
+    // Only the hub module reads the token and the root bus.
     hubHost: name === 'hub' ? { token: opened.token, bus: hub.bus } : null,
     settingsFile: name === 'settings' ? writer : settingsFile,
     daemon: { view, stop: life.stop },
@@ -252,7 +252,7 @@ const moduleContextOf = (opened: Opened, parts: ContextParts) => {
 
 type After = { registry: () => JobRegistry | null; peers: Peers | null };
 
-// D-S48-8: the plugin step between the modules' register and bind, over what the modules handed back.
+// The plugin step between the modules' register and bind, over what the modules handed back.
 const runPlugins = async (
   { clock, log, life, store, dataDir }: Opened,
   parts: Pick<ContextParts, 'app' | 'shared' | 'hub'> & {
@@ -285,10 +285,10 @@ const runPlugins = async (
 const startingRows = (modules: readonly DaemonModule[]): RegistryRow[] =>
   modules.map((m) => ({ name: m.name, state: 'starting', error: null }));
 
-// Modules' register, bind, ready (R2, R7).
+// Modules' register, bind, ready.
 const serve = async (opened: Opened): Promise<StartStep<undefined>> => {
   const { options, life, clock, log } = opened;
-  // D-S48-8: the manifests are read once, before the server exists.
+  // The manifests are read once, before the server exists.
   const found = await discoverPlugins(opened.dataDir, new Set(options.modules.map((m) => m.name)));
   const plugins = await loadPlugins(opened, found);
   const assets = await readHubAssets(plugins.entries, log.logger);
@@ -330,7 +330,7 @@ const serve = async (opened: Opened): Promise<StartStep<undefined>> => {
     pages: assets.pages,
     logger: log.logger,
   });
-  // S14 R8, D-S48-8: no screen after this point.
+  // No screen after this point.
   hub.registry.close();
   const bound = await bind(app, opened.port);
   if (!bound.ok) {
@@ -345,7 +345,7 @@ const serve = async (opened: Opened): Promise<StartStep<undefined>> => {
 
 type StartDeps = { readonly clock: Clock; readonly life: Life; readonly startedMono: number };
 
-// Flags, dataDir, settings read, store open (its lock first), token, then serve (R2).
+// Flags, dataDir, settings read, store open (its lock first), token, then serve.
 const start = async (options: RunOptions, deps: StartDeps): Promise<StartStep<undefined>> => {
   const fs = createFsAdapter();
   const repoRoot = await findRepoRoot(options.mainDir, fs);
@@ -362,9 +362,9 @@ const start = async (options: RunOptions, deps: StartDeps): Promise<StartStep<un
   if (!dataDir.ok) {
     return failed(dataDir.error);
   }
-  // S5 R22: the store reads settings.json inside its open, after daemon.lock (S5 R2).
+  // The store reads settings.json inside its open, after daemon.lock.
   const storeLog = createStoreLog();
-  // S25 R6, R9: PoE2's file, then PoE1's on its lock, each close on the stack as it opens (so PoE1 closes first).
+  // PoE2's file, then PoE1's on its lock, each close on the stack as it opens (so PoE1 closes first).
   const stores = await openStateStores(
     {
       dataDir: dataDir.value,

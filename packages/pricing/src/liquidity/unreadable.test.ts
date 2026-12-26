@@ -1,5 +1,5 @@
-// @layer unit. S13 R23, AC25 (driver): `runPricing` with an unreadable liquidity read ranks by the prior and the walk's
-// own `assembleRun` call adds R23's warning.
+// @layer unit. `runPricing` with an unreadable liquidity read ranks by the prior and the walk's
+// own `assembleRun` call adds the warning.
 import {
   LeagueIdSchema,
   ListingIdSchema,

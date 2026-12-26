@@ -1,4 +1,4 @@
-// One build's measurement: its schema, the file text (one output per line, for a readable diff) and the comparison (the corpus spec C4).
+// One build's measurement: its schema, the file text (one output per line, for a readable diff) and the comparison.
 import { z } from 'zod';
 
 // Infinity and not-a-number are the texts "inf", "-inf", "nan": JSON has neither.

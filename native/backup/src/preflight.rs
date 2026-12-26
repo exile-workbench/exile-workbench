@@ -1,4 +1,4 @@
-//! The preflight (S9 R8): leftover tmp files go from the folders the program writes, then a run
+//! The preflight: leftover tmp files go from the folders the program writes, then a run
 //! stops when the state file is missing or the backup volume lacks the room for it.
 use crate::archive;
 use crate::args::{Args, Game};
@@ -86,7 +86,7 @@ fn leftovers(
         state::dir(backup_dir, game),
         vision::dest_dir(backup_dir, game),
     ];
-    // A PoE2 run beside this one may hold a settings copy in flight (S26 R4).
+    // A PoE2 run beside this one may hold a settings copy in flight.
     if settings::copied_by(game) {
         dirs.push(settings::dest_dir(backup_dir));
     }
@@ -176,8 +176,8 @@ fn room(platform: &impl Platform, backup_dir: &Path, bytes: u64) -> Result<(), S
     Ok(())
 }
 
-/// Every run's space check before the snapshot (R38, R48): the snapshot plus the copies this run
-/// makes (after the cap, the last whole file included; files R10 and R11 skip are not listed,
+/// Every run's space check before the snapshot: the snapshot plus the copies this run
+/// makes (after the cap, the last whole file included; files already copied are not listed,
 /// so a resumed run needs only what is left) plus the floor.
 pub fn room_for_copies(
     platform: &impl Platform,

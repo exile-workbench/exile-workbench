@@ -1,4 +1,4 @@
-// @layer e2e. S6 R49, R50, AC52: the built PoE2 overlay, hidden on the fake daemon, draws the uniques an unidentified copy
+// @layer e2e. The built PoE2 overlay, hidden on the fake daemon, draws the uniques an unidentified copy
 // can be with their prices, and the line of a unique nobody lists, in the quick widget and in the price window at 1080p
 // scaled 100, 150 and 225 %: each name and price whole, the buttons on further rows, nothing past the card.
 // Only the real page shows a cut; the words and the order of the candidates: packages/price-panel/src/price-panel.test.ts.

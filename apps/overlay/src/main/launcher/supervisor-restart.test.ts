@@ -1,4 +1,4 @@
-// @layer unit. S16 R29a (amended 19.12.2026, review W2): a started daemon that ends itself with the restart exit code is started again at once, never as a crash; more than 3 such restarts within 300000 ms of the last ready stop the restarts with one alert, as R28's crash bound does.
+// @layer unit. A started daemon that ends itself with the restart exit code is started again at once, never as a crash; more than 3 such restarts within 300000 ms of the last ready stop the restarts with one alert, as the crash bound does.
 import { DAEMON_RESTART_EXIT_CODE } from '@exile-workbench/contracts/daemon-place';
 import { describe, expect, it } from 'vitest';
 import { exitOf, readyAfter, world, type World } from './supervisor.testkit.ts';

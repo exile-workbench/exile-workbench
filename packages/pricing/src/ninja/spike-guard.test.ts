@@ -1,4 +1,4 @@
-// @layer unit. S8 Task 5 (R13, AC14): the spike guard over the 6 newest earlier rows' price tables.
+// @layer unit. The spike guard over the 6 newest earlier rows' price tables.
 import {
   NinjaPriceTableSchema,
   type NinjaExchangeType,
@@ -14,7 +14,7 @@ const DIVINE_CHAOS = 10.67;
 const NAME = 'Omen of Light';
 const TYPE: NinjaExchangeType = 'Ritual';
 
-// R11's derivation, in its order: chaos = divines * divineChaos.
+// In the operation order of derive.ts: chaos = divines * divineChaos.
 const chaosOf = (divines: number, divineChaos: number): number => divines * divineChaos;
 
 const line = (divines: number, type: NinjaExchangeType = TYPE): Lines[string] => ({
@@ -106,7 +106,7 @@ describe('spike guard', () => {
 
   it('a history point is the earlier spike.raw when present, of the same type and name, and the dearest point wins', () => {
     const rawRow = table({ [NAME]: { ...line(3), spike: { raw: 31, dearest: 3 } } });
-    // History holds the earlier raw 31, so 31 now passes (AC40's second pass).
+    // History holds the earlier raw 31, so 31 now passes (the second pass).
     expect(
       applySpikeGuard({ [NAME]: line(31) }, [rawRow, rowAt(3), rowAt(3)], DIVINE_CHAOS)[NAME],
     ).toEqual(line(31));

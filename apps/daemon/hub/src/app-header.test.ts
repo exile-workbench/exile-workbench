@@ -1,4 +1,4 @@
-// @layer unit. S31 AC1, R1: the mounted shell's header names the league of the picked game. S14 R21: its Configure link opens the settings page for that game.
+// @layer unit. The mounted shell's header names the league of the picked game. Its Configure link opens the settings page for that game.
 // @vitest-environment happy-dom
 import { mount } from '@vue/test-utils';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';

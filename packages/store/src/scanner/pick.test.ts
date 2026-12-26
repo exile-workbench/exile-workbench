@@ -1,4 +1,4 @@
-// @layer unit. S29 R2: the pick over the full schema, its window, origins, order and listings, and its query plan.
+// @layer unit. The pick over the full schema, its window, origins, order and listings, and its query plan.
 import type Database from 'better-sqlite3';
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';

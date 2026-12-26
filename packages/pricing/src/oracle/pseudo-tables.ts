@@ -1,4 +1,4 @@
-// S13 R39: the plain tables the PoE2 pseudo reader folds over. Their own file, so `RunContext` names them with no cycle.
+// The plain tables the PoE2 pseudo reader folds over. Their own file, so `RunContext` names them with no cycle.
 
 export type Element = 'fire' | 'cold' | 'lightning';
 

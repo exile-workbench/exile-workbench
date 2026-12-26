@@ -1,5 +1,5 @@
-// Reads PoB2's generated Lua for gen-poe2-tiers.mjs (S6 R21): the one-line Lua literal reader, the mod table rows and the Bases files. Exports parseLua, readModFile, readBasesFile, BASE_KEYS.
-// A PoB2 export in another layout is named in `errors`, never thins a table. Port of the old pricer's build-poe2-mod-tiers.mjs and build-poe2-bases.mjs readers.
+// Reads PoB2's generated Lua for gen-poe2-tiers.mjs: the one-line Lua literal reader, the mod table rows and the Bases files. Exports parseLua, readModFile, readBasesFile, BASE_KEYS.
+// A PoB2 export in another layout is named in `errors`, never thins a table.
 
 /** @type {Readonly<Record<string, string>>} */
 const KINDS = Object.freeze({

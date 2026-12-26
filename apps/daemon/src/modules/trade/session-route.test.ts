@@ -1,5 +1,5 @@
-// @layer module. AC31: POST /trade/session over the real DPAPI in a temp dataDir, with every log line captured.
-// eslint-disable-next-line no-restricted-imports -- the test builds and reads its own temp data folder (S3 R27, AC31)
+// @layer module. POST /trade/session over the real DPAPI in a temp dataDir, with every log line captured.
+// eslint-disable-next-line no-restricted-imports -- the test builds and reads its own temp data folder
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -81,7 +81,7 @@ describe('session route', () => {
       status: 400,
       json: { ok: false, rule: 'empty' },
     });
-    // Review W2: not the POESESSID's form is rule format, nothing written; a pasted prefix is taken off.
+    // Not the POESESSID's form is rule format, nothing written; a pasted prefix is taken off.
     expect(await save(r.app, { poesessid: 'feedface0bad' })).toEqual({
       status: 400,
       json: { ok: false, rule: 'format' },

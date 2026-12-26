@@ -1,4 +1,4 @@
-// @layer module. S5 R18, S7 R8: the daemon's stop bound cuts a store close by ending the process; every committed write survives the cut, only what the close had not yet written is lost.
+// @layer module. The daemon's stop bound cuts a store close by ending the process; every committed write survives the cut, only what the close had not yet written is lost.
 import { randomUUID } from 'node:crypto';
 import { once } from 'node:events';
 import { tmpdir } from 'node:os';

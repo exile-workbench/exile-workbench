@@ -1,7 +1,7 @@
-// The old-arm candidate queries (S18 R19-R21): the exported old checks loaded into o_checks, one row per id by the newest exportedAt (o_latest), and the old-note and harvest picks.
+// The old-arm candidate queries: the exported old checks loaded into o_checks, one row per id by the newest exportedAt (o_latest), and the old-note and harvest picks.
 import type { DbCell, GradingDb } from './open.ts';
 
-/** The members of pricing's OldCheck the queries read (a structural copy, D-S18P-3). */
+/** The members of pricing's OldCheck the queries read (a structural copy). */
 export type OldCheckRow = {
   readonly id: number;
   readonly ts: number;
@@ -67,7 +67,7 @@ const COLUMNS = [
   ['offset', 'BIGINT'],
 ] as const;
 
-/** Creates o_checks and the o_latest view (one row per id: the newest exportedAt, then the later file and offset, S11 R18). */
+/** Creates o_checks and the o_latest view (one row per id: the newest exportedAt, then the later file and offset). */
 export const createOldChecks = async (db: GradingDb): Promise<void> => {
   const ddl = COLUMNS.map(([n, t]) => [`"${n}"`, t].join(' ')).join(', ');
   await db.run(`CREATE TABLE o_checks (${ddl})`);
@@ -113,13 +113,13 @@ export const loadOldChecks = async (
   );
 };
 
-// R19: only the run's league, an answered row (status 200 with an answer_status), never a replay.
+// Only the run's league, an answered row (status 200 with an answer_status), never a replay.
 const TAKES_PART = 'league = $1 AND http_status = 200 AND status IS NOT NULL AND NOT replay';
 
 const CANDIDATE = `id, ts, category, key, item, listing_id AS "listingId", note, low,
   rate_divine AS "rateDivine", rate_exalted AS "rateExalted"`;
 
-/** R19: the replay rows of the league among o_latest, counted and never graded. */
+/** The replay rows of the league among o_latest, counted and never graded. */
 export const oldReplays = async (db: GradingDb, league: string): Promise<number> => {
   const rows = await db.all<{ n: number }>(
     'SELECT count(*) AS n FROM o_latest WHERE league = $1 AND replay',
@@ -128,7 +128,7 @@ export const oldReplays = async (db: GradingDb, league: string): Promise<number>
   return rows[0]?.n ?? 0;
 };
 
-/** R20: per old item key the largest id with a note and a low; a check with no key is its own row. */
+/** Per old item key the largest id with a note and a low; a check with no key is its own row. */
 export const oldNoteCandidates = async (
   db: GradingDb,
   league: string,
@@ -140,7 +140,7 @@ export const oldNoteCandidates = async (
     [league],
   );
 
-/** R21: per listing the latest harvest check (by ts, then id) and the latest priced snapshot of that listing at or before it. */
+/** Per listing the latest harvest check (by ts, then id) and the latest priced snapshot of that listing at or before it. */
 export const harvestCandidates = async (
   db: GradingDb,
   league: string,

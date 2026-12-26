@@ -1,4 +1,4 @@
-// @layer e2e. S20 R29-R31, AC22, AC24: the built PoE2 overlay, every window hidden, on the fake daemon: My Market opens from EE2's menu over the daemon's stored rows, stands inside the window with nothing cut, and says in one sentence that nothing is listed or that the price service does not answer.
+// @layer e2e. The built PoE2 overlay, every window hidden, on the fake daemon: My Market opens from EE2's menu over the daemon's stored rows, stands inside the window with nothing cut, and says in one sentence that nothing is listed or that the price service does not answer.
 import { loadScaledMs } from '@exile-workbench/config/testing';
 import { describe, expect, it, vi } from 'vitest';
 import { z } from 'zod';

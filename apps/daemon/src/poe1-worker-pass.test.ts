@@ -1,4 +1,4 @@
-// @layer unit. S29 R14 (D19): the stored PoE1 pass a worker prices by, read as an ask (the ninja-poe1 peer's `asked`,
+// @layer unit. The stored PoE1 pass a worker prices by, read as an ask (the ninja-poe1 peer's `asked`,
 // whose age mark its job.test.ts pins), never through the status read.
 import { LeagueIdSchema, type LeagueId } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';

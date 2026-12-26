@@ -1,4 +1,4 @@
-// @layer module. S30 R6, AC7: the grading module over the real jobs registry: one child job per open store, each run started with its own game's arguments, both killed at the stop.
+// @layer module. The grading module over the real jobs registry: one child job per open store, each run started with its own game's arguments, both killed at the stop.
 import { LeagueIdSchema } from '@exile-workbench/contracts';
 import { createJobRegistry, type Spawn } from '@exile-workbench/workers';
 import { afterEach, describe, expect, it } from 'vitest';

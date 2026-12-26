@@ -1,4 +1,4 @@
-// @layer module. S6 R15, R16, R17, AC14, AC15, AC16: buildInput refuses the old door's refused kinds, routes the exact paths and answers an unidentified unique's candidates; S19 D18: a copy with no exchange tag takes its pass line.
+// @layer module. buildInput refuses the old door's refused kinds, routes the exact paths and answers an unidentified unique's candidates; a copy with no exchange tag takes its pass line.
 // eslint-disable-next-line no-restricted-imports -- the test serves the generated data folder beside the bundle, which is no fixture
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -12,7 +12,7 @@ import { createGameData, type GameData } from './create-game-data.ts';
 
 const TFX = 'packages/game-data/test/fixtures/poe2/tfx';
 const AGENT = 'packages/contracts/fixtures/agent/agent-price-item-poe2.json';
-// The old door's prefix before S1's refusal text (`AgentPriceRoutes.cs` Poe2Door).
+// The old door's prefix before the contract's refusal text (`AgentPriceRoutes.cs` Poe2Door).
 const DOOR = 'bad agent price: /v1/agent/price/item game poe2: ';
 const LINEAGE = readFixture(`${TFX}/exchange-lineage-gem.txt`);
 const LOGBOOK = readFixture(`${TFX}/logbook-normal.txt`);
@@ -54,7 +54,7 @@ const agentErrors = () => {
   return read.value.errors;
 };
 
-// The parser test's two plain copies gain one advanced modifier section: R15 refuses a plain copy not-advanced first.
+// The parser test's two plain copies gain one advanced modifier section: a plain copy is refused not-advanced first.
 const ADVANCED = '--------\n{ Unique Modifier — Attribute }\n+20(10-30) to Dexterity\n';
 
 // `Poe2ParserTests.cs` A_ring_state_the_port_does_not_read_is_refused_by_its_kind: the text and its kind.
@@ -74,7 +74,7 @@ const REFUSED_KINDS: readonly [string, string][] = [
     'Unidentified Tier 5 Ring',
   ],
   [`${RING_HEAD}--------\n{ Desecrated Suffix Modifier }\nDesecrated Suffix\n`, 'Veiled Ring'],
-  // S19 R8: an identified waystone takes its tier only from a `Revives Available:` section (EE2 Parser.ts:391-395).
+  // An identified waystone takes its tier only from a `Revives Available:` section (EE2 Parser.ts:391-395).
   [
     'Item Class: Waystones\nRarity: Normal\nWaystone (Tier 3)\n--------\nItem Level: 68\n--------\nCan be used in a Map Device, allowing you to enter a Map. Waystones can only be used once.\n',
     'Map without a tier',
@@ -124,7 +124,7 @@ describe('buildInput refusals', () => {
       }
       return built.value.input;
     };
-    // S19 R5, R16: the old door's unidentified-rare and Unidentified Magic Ring copies are priced by one exact search.
+    // The old door's unidentified-rare and Unidentified Magic Ring copies are priced by one exact search.
     const unidentifiedCopies: readonly [string, string, string][] = [
       ['Prismatic Ring', agentErrors().unidentified.request.itemText ?? '', 'rare'],
       [
@@ -224,7 +224,7 @@ describe('buildInput refusals', () => {
     );
   });
 
-  // S6 R15, S8 R20, S19 D18 (13.12.2026): the copy is priced by the line of its name in the league's poe.ninja pass.
+  // The copy is priced by the line of its name in the league's poe.ninja pass.
   describe('a pass line with no exchange tag', () => {
     type PassLine = ReturnType<NonNullable<BuildRequest['passLine']>>;
     /** The copy built against a pass holding `lines` and `other` for any other name; no `lines` = no pass read. */

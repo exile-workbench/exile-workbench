@@ -1,4 +1,4 @@
-// The Sales loader (S15b R20, R21, D-S15b-10): /status then /sales pages of 500 up to 20, a poll merging page 1 by key, no vue (D-S15bP-1).
+// The Sales loader: /status then /sales pages of 500 up to 20, a poll merging page 1 by key, no vue.
 import {
   LeagueIdSchema,
   SalesAnswerSchema,
@@ -16,10 +16,10 @@ import { inWindow } from './sales-view.ts';
 const PAGE_SIZE = 500;
 const MAX_PAGES = 20;
 const DEFAULT_WINDOW_MS = 30 * 86_400_000;
-/** The widest KPI cell (R21): paging reads at least this far back under any bounded window. */
+/** The widest KPI cell: paging reads at least this far back under any bounded window. */
 const KPI_REACH_MS = 30 * 86_400_000;
 
-// The paging reach: the longer of the window and the 30 d cell, All unbounded (R20, B-C1).
+// The paging reach: the longer of the window and the 30 d cell, All unbounded.
 const reachOf = (windowMs: number | null): number | null =>
   windowMs === null ? null : Math.max(windowMs, KPI_REACH_MS);
 
@@ -44,7 +44,7 @@ export type SalesLoaderDeps = {
   readonly read: typeof hubRead;
   readonly readErrorText: (r: HubRead<unknown>) => string;
   readonly nowMs: () => number;
-  /** S31 R2: the screen's game, sent on every ledger path. Absent: PoE2, its paths without `game` (D-S31P-1). */
+  /** The screen's game, sent on every ledger path. Absent: PoE2, its paths without `game`. */
   readonly game?: HubGame;
 };
 
@@ -58,7 +58,7 @@ export type SalesLoader = {
   readonly onChange: (listener: () => void) => () => void;
 };
 
-// One loader's memory: no module-level state (the spec's runtime lifecycle).
+// One loader's memory: no module-level state.
 type Mem = {
   readonly current: SalesState;
   readonly windowMs: number | null;
@@ -81,13 +81,13 @@ type Step<T> =
 
 const keyOf = (row: SalesRow): string => `${row.listingId}:${String(row.soldAt)}`;
 
-/** The worker Badges: the game's sales-watch absent from /status or disabled (D-S15b-11). */
+/** The worker Badges: the game's sales-watch absent from /status or disabled. */
 const offOf = (status: Status, game: HubGame): readonly string[] =>
   status.workers.some((w) => w.name === `sales-watch-${game}` && w.enabled) ? [] : ['sales-watch'];
 
 const gameOf = (deps: SalesLoaderDeps): HubGame => deps.game ?? 'poe2';
 
-// Only the newest request of a live loader writes state (R15, R16).
+// Only the newest request of a live loader writes state.
 const live = (box: Box, mine: number): boolean => {
   const { disposed, seq } = box.get();
   return !disposed && mine === seq;
@@ -189,7 +189,7 @@ const fullRead = async (box: Box, mine: number): Promise<void> => {
   await readPages(box, mine, { at: parsed.data, first: null });
 };
 
-// Page 1 merged on top by key, or a re-read from it when it shares no key with the held rows (R20).
+// Page 1 merged on top by key, or a re-read from it when it shares no key with the held rows.
 const pollRead = async (box: Box, mine: number, held: Ready): Promise<void> => {
   const step = await readPage(box.deps, held.league, null);
   if (!live(box, mine)) {

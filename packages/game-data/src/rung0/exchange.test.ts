@@ -1,4 +1,4 @@
-// @layer unit. S6 R19: the exchange record the name line names, looked up by the rarity line's namespace, with the stack size, and the trade tag map's later record winning.
+// @layer unit. The exchange record the name line names, looked up by the rarity line's namespace, with the stack size, and the trade tag map's later record winning.
 import { readFixture } from '@exile-workbench/config/testing';
 import { describe, expect, it } from 'vitest';
 import { exchangeRecordOf } from './exchange.ts';

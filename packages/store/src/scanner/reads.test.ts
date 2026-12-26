@@ -1,4 +1,4 @@
-// @layer unit. S29 R5: the vanishes of a league after an instant, oldest first, as a SEARCH of their index.
+// @layer unit. The vanishes of a league after an instant, oldest first, as a SEARCH of their index.
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';
 import { LeagueIdSchema, ListingIdSchema, type ListingId } from '@exile-workbench/contracts';

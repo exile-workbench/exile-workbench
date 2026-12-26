@@ -1,4 +1,4 @@
-// @layer module. S23 R11: an advanced copy's fractured line keeps a " (fractured)" mark (vendor/ee2 advanced-mod-desc.ts
+// @layer module. An advanced copy's fractured line keeps a " (fractured)" mark (vendor/ee2 advanced-mod-desc.ts
 // FRACTURED_LINE; APT cuts only scourge, enchant and implicit), and APT's parser read the line as no stat. The mark is cut
 // before the parse: the corpus copy searches the line in its life total (vendor/apt en/stats.ndjson) and warns of nothing.
 import { readFixture } from '@exile-workbench/config/testing';

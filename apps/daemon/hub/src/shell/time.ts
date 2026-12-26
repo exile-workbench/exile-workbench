@@ -1,4 +1,4 @@
-// The Hub's one home of painted dates (S14 HS10, R35): the machine's local time, DD.MM.YYYY and the 24-hour clock. The bodies are the contracts' time-text, which the overlay's My Market widget reads too (S15b R27).
+// The Hub's one home of painted dates: the machine's local time, DD.MM.YYYY and the 24-hour clock. The bodies are the contracts' time-text, which the overlay's My Market widget reads too.
 import * as time from '@exile-workbench/contracts/time-text';
 
 export const fmtClock = time.fmtClock;

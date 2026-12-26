@@ -1,4 +1,4 @@
-// @layer module. S27 R3, R11a / AC15, AC16: the host a local module is handed, over a temp folder, a fake DPAPI, a fake bank and guarded fake transports.
+// @layer module. The host a local module is handed, over a temp folder, a fake DPAPI, a fake bank and guarded fake transports.
 // eslint-disable-next-line no-restricted-imports -- the test builds and removes its own temp data folder
 import { readdir } from 'node:fs/promises';
 import { join } from 'node:path';

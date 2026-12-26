@@ -1,4 +1,4 @@
-//! What the program tests share (S9 Task 28): a temp data folder and the built binary as a
+//! What the program tests share: a temp data folder and the built binary as a
 //! windowless child that every wait bounds by a deadline.
 use rusqlite::Connection;
 use serde_json::Value;
@@ -22,7 +22,7 @@ const CREATE_NO_WINDOW: u32 = 0x0800_0000;
 const POLL: Duration = Duration::from_millis(10);
 /// The wait for a killed child to end.
 const KILL_WAIT: Duration = Duration::from_secs(10);
-/// A closed archive day: any day before today's UTC date is closed (R10).
+/// A closed archive day: any day before today's UTC date is closed.
 pub const CLOSED_DAY: &str = "2020-01-02";
 /// The archive stream the tests write.
 const STREAM: &str = "trade2-fetch";

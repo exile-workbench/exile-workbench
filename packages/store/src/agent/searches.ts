@@ -1,5 +1,5 @@
-// The agent_searches statements (S34 R12, R13, R17): append-only, one INSERT per call, and the replay reads
-// on the read connection, each answering Err(store.read) on any failure (S5 R14).
+// The agent_searches statements: append-only, one INSERT per call, and the replay reads
+// on the read connection, each answering Err(store.read) on any failure.
 import type Database from 'better-sqlite3';
 import {
   DummyDriver,
@@ -20,7 +20,7 @@ import type { AgentSearchDraft, AgentSearchRow, AgentSearchesStore } from './typ
 
 type AgentDb = Pick<DB, ModuleTables['agent']>;
 
-/** A queued op's fixed share of the queue bound beside its text bytes (S5 R20). */
+/** A queued op's fixed share of the queue bound beside its text bytes. */
 const OP_OVERHEAD_BYTES = 64;
 
 // A compile-only Kysely: no driver ever runs a query, the compiled SQL runs on better-sqlite3 (pricing/queries.ts).
@@ -38,7 +38,7 @@ export type AgentStoreDeps = {
   readonly writer: Pick<Writer, 'submit'>;
   /** Sees committed rows only (the read-only connection in the daemon). */
   readonly readDb: Database.Database;
-  /** S5 R25: times each read. */
+  /** Times each read. */
   readonly timed: <T>(name: string, read: () => T) => T;
 };
 
@@ -47,7 +47,7 @@ const readError = (error: unknown): Result<never, StoreReadError> => ({
   error: { code: 'store.read', detail: error instanceof Error ? error.message : String(error) },
 });
 
-/** Runs `read`, answering Err(store.read) on any failure, never an empty answer (S5 R14). */
+/** Runs `read`, answering Err(store.read) on any failure, never an empty answer. */
 export const attempt = <T>(read: () => T): Result<T, StoreReadError> => {
   try {
     return { ok: true, value: read() };
@@ -150,7 +150,7 @@ const rowsOf = (db: Database.Database, query: CompiledQuery): AgentSearchRow[] =
     fetches: row.fetches,
   }));
 
-// R12: an anchor is a row holding the search's ids; page fetches and pure replays hold none.
+// An anchor is a row holding the search's ids; page fetches and pure replays hold none.
 const anchorsQuery = (
   key: { readonly league: string; readonly sinceTs: number; readonly limit: number } & (
     | { readonly column: 'query_hash'; readonly hash: string }

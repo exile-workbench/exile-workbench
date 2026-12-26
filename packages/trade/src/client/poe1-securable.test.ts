@@ -1,4 +1,4 @@
-// @layer unit. S22 R4, AC4: a PoE1 search or exchange that is not instant buyout is refused not-securable before any grant, never rewritten.
+// @layer unit. A PoE1 search or exchange that is not instant buyout is refused not-securable before any grant, never rewritten.
 import { describe, expect, it } from 'vitest';
 import { always, clickCall, gameHarness, tapeAnswer } from './games.testing.ts';
 import type { ClientResult } from './types.ts';

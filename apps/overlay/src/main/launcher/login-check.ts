@@ -1,4 +1,4 @@
-// createLoginCheck (S16 R53 to R56): after a navigation past the login page it asks the site who is signed in, holds the account against Configure's own accounts and only then hands the daemon the session cookie, the same before the question and at the save. Every outcome is words; none holds the value.
+// createLoginCheck: after a navigation past the login page it asks the site who is signed in, holds the account against Configure's own accounts and only then hands the daemon the session cookie, the same before the question and at the save. Every outcome is words; none holds the value.
 import { parseJson, SettingsAnswerSchema, type Result } from '@exile-workbench/contracts';
 import { foldedAccount, sameAccount } from '@exile-workbench/contracts/account-name';
 import { accountOf } from '@exile-workbench/contracts/account-page';
@@ -12,17 +12,17 @@ const LOAD_MS = 30_000;
 const ASK_MS = 15_000;
 export const PASTE_INSTEAD =
   'You can paste the POESESSID cookie in Configure, under Trade session, instead.';
-/** S16 R57: an identity's window has no paste field. */
+/** An identity's window has no paste field. */
 const ASK_AGAIN = 'Close this window and open it again to try once more.';
 
-/** S48 R42: the plugin's answer to the save of its identity's session. */
+/** The plugin's answer to the save of its identity's session. */
 export type IdentitySaved =
   | { readonly kind: 'saved' }
   | { readonly kind: 'refused'; readonly why: string }
   /** No answer came, or none that could be read: the end is not known. */
   | { readonly kind: 'not-known' };
 
-/** S16 R57: the sign-in of a plugin's identity: the one account it must name, and the plugin's save. */
+/** The sign-in of a plugin's identity: the one account it must name, and the plugin's save. */
 export type IdentityOwner = {
   readonly account: string;
   readonly save: (value: string) => Promise<IdentitySaved>;
@@ -38,7 +38,7 @@ const OwnAccountsSchema = z.looseObject({ ownAccounts: z.array(z.string()).defau
 
 export type LoginCheckDeps = {
   readonly client: Pick<DaemonClient, 'settings' | 'saveSession'>;
-  /** S16 R57: present = the sign-in of a plugin's identity; `client` is then never asked. */
+  /** Present = the sign-in of a plugin's identity; `client` is then never asked. */
   readonly identity?: IdentityOwner;
   /** Settles once the page stopped loading: no question runs in it before that. */
   readonly loaded: () => Promise<void>;
@@ -141,7 +141,7 @@ type Held = {
 
 const NOT_KNOWN = 'the daemon gave no answer to the save';
 
-// S48 R42: the plugin stores it; its refusal is its own words.
+// The plugin stores it; its refusal is its own words.
 const identitySave = async (owner: IdentityOwner, value: string, held: Held): Promise<Outcome> => {
   const answer = await owner.save(value);
   switch (answer.kind) {
@@ -195,7 +195,7 @@ const save = async (deps: LoginCheckDeps, held: Held): Promise<Outcome> => {
   );
 };
 
-// S16 R57: the one account the plugin named, or nothing is saved.
+// The one account the plugin named, or nothing is saved.
 const checkIdentity = async (
   deps: LoginCheckDeps,
   owner: IdentityOwner,

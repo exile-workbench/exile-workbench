@@ -1,4 +1,4 @@
-// The child line reader (S10 R7): stdout lines to progress, stderr lines to the daemon log and a tail ring, every line bounded.
+// The child line reader: stdout lines to progress, stderr lines to the daemon log and a tail ring, every line bounded.
 import { parseJsonText, parseProgressLine, type ProgressLine } from '@exile-workbench/contracts';
 
 /** The fields of one log call. */
@@ -105,7 +105,7 @@ const createProgress = (
         return;
       }
       bad += 1;
-      // R7: one job.protocol warn per run, the first bad line.
+      // One job.protocol warn per run, the first bad line.
       if (bad === 1) {
         deps.log.warn({ job: deps.job, code: 'job.protocol', line });
       }
@@ -137,7 +137,7 @@ const createStderr = (
   };
 };
 
-/** Builds the reader for one run of a child (S10 R7). */
+/** Builds the reader for one run of a child. */
 export const createLineReader = (deps: LineReaderDeps): LineReader => {
   const progress = createProgress(deps);
   const stderr = createStderr(deps);

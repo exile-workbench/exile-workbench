@@ -1,4 +1,4 @@
-// @layer unit. S5 R6, R19, R20: batches of at most 500 on the next macrotask, each op resolved after its commit, durable ops ahead of the queue, halt.
+// @layer unit. Batches of at most 500 on the next macrotask, each op resolved after its commit, durable ops ahead of the queue, halt.
 import type Database from 'better-sqlite3';
 import { describe, expect, it, vi } from 'vitest';
 import { FakeMonoClock, FakeWallClock, fakeStoreClocks } from '../../testing/fake-clocks.ts';

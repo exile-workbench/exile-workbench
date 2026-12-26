@@ -54,7 +54,7 @@ export const runNode = async (step: {
 const WITHOUT_DAEMON = ['pob-e2e'] as const;
 
 /**
- * Builds the EE2 core bundle when its key changed (S6 R14), then the daemon from the tree under test into daemonDistFolder(),
+ * Builds the EE2 core bundle when its key changed, then the daemon from the tree under test into daemonDistFolder(),
  * failing the run with the failing step's output, and tells the tests it is there.
  */
 export const setup = async (project: Pick<TestProject, 'provide' | 'vitest'>): Promise<void> => {

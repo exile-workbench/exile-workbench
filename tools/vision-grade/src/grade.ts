@@ -1,4 +1,4 @@
-// The grade of the vision rule over labelled frames (S39 AC16): one verdict per glass frame and per list row, and their counts per set: gradeFrame, countsOf, TargetsSchema, LinesSchema. Pure.
+// The grade of the vision rule over labelled frames: one verdict per glass frame and per list row, and their counts per set: gradeFrame, countsOf, TargetsSchema, LinesSchema. Pure.
 import { decideScreen, type createNameIndex } from '@exile-workbench/vision';
 import { z } from 'zod';
 

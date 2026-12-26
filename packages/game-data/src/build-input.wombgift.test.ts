@@ -1,5 +1,5 @@
-// @layer module. S19 R7, AC8: a Wombgift is routed before the nameplate refusal to its own exact search, and a copy with no item level refuses; S19 AC14 (amended 11.12.2026): so is a gem with no exchange record, a lineage support included, to EE2's gem search; S19 R7 (amended 13.12.2026): so is a Test of Time Barya, to its type and area level.
-// eslint-disable-next-line no-restricted-imports -- the test serves the generated data folder beside the bundle, which is no fixture (S19 R7)
+// @layer module. A Wombgift is routed before the nameplate refusal to its own exact search, and a copy with no item level refuses; so is a gem with no exchange record, a lineage support included, to EE2's gem search, and a Test of Time Barya, to its type and area level.
+// eslint-disable-next-line no-restricted-imports -- the test serves the generated data folder beside the bundle, which is no fixture
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { readFixture } from '@exile-workbench/config/testing';

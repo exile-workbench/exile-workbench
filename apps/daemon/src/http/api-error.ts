@@ -1,5 +1,5 @@
 // The daemon's one error handler (TS-MOD-24): every error reply is the contracts ApiError, built from the status and,
-// for a RouteRefusal only, its details (S10 R21).
+// for a RouteRefusal only, its details.
 // The Error's own message and stack never reach the caller: they go to the log. A failure while building the body
 // answers the fixed minimal 500.
 import { ApiErrorSchema, type ApiError, type ApiErrorCode } from '@exile-workbench/contracts';
@@ -39,7 +39,7 @@ type RouteRefusalOptions = {
 };
 
 /**
- * A route's refusal (S10 R21): the one thrown value whose `details` reach the caller, still through ApiErrorSchema.
+ * A route's refusal: the one thrown value whose `details` reach the caller, still through ApiErrorSchema.
  * Its message is fixed per status, never a caller's text.
  */
 export class RouteRefusal extends Error {

@@ -1,4 +1,4 @@
-// The local-module seam (S27 R2-R4): what a local module's file exports, the host it is handed and the parts it answers with. Types and the one id rule, no wiring.
+// The local-module seam: the host a plugin with transports of its own is handed and the parts it answers with. Types and the one id rule, no wiring.
 import type { Result } from '@exile-workbench/contracts';
 import { OWN_ID } from './bank/constants.ts';
 import type { Bank, Cancel, TradeTransport, TransportIdentity } from './bank/types.ts';
@@ -7,19 +7,19 @@ import type { HttpFn } from './http/shared.ts';
 import type { SessionStore } from './session/store.ts';
 import type { Dpapi } from './session/types.ts';
 
-/** A module's name and an identity's id (R2, R4). */
+/** A module's name and an identity's id. */
 export const LOCAL_ID: RegExp = /^[a-z][a-z0-9-]{0,31}$/;
 
-/** R4: an id of `LOCAL_ID` other than `own`, the daemon's own identity. */
+/** An id of `LOCAL_ID` other than `own`, the daemon's own identity. */
 export const isLocalIdentityId = (id: string): boolean => id !== OWN_ID && LOCAL_ID.test(id);
 
-/** R3: every line carries the module's name. */
+/** Every line carries the module's name. */
 type LocalModuleLog = {
   readonly info: (fields: Readonly<Record<string, unknown>>) => void;
   readonly warn: (fields: Readonly<Record<string, unknown>>) => void;
 };
 
-/** R3: everything of the daemon a local module reaches, and nothing else. */
+/** Everything of the daemon a local module reaches, and nothing else. */
 export type LocalModuleHost = {
   /** The module's own folder `<dataDir>\local\<name>\`, created. */
   readonly dataDir: string;
@@ -36,7 +36,7 @@ export type LocalModuleHost = {
    * stored. Rejects with a fixed text while a stored one cannot be read: unknown is never `false`.
    */
   readonly sameAsOwnSession: (value: string) => Promise<boolean>;
-  /** S3's transport factory: the module brings its HTTP function, the factory keeps the host, the cookie header and the User-Agent rule. */
+  /** The transport factory: the module brings its HTTP function, the factory keeps the host, the cookie header and the User-Agent rule. */
   readonly ownTransport: (o: {
     readonly identity: TransportIdentity;
     readonly session: () => Promise<Result<string, unknown>>;
@@ -45,12 +45,12 @@ export type LocalModuleHost = {
   }) => TradeTransport;
   /** The default identity's account. */
   readonly ownAccount: () => string | null;
-  /** R11a: the exit address GGG's edge sees on that identity, null on any refusal or failure and before the bank registered. */
+  /** The exit address GGG's edge sees on that identity, null on any refusal or failure and before the bank registered. */
   readonly probeExit: (identity: string) => Promise<string | null>;
-  /** R11b: the account GGG's own page names for one of this module's identities, null on any refusal or failure, for any other identity and before the bank registered. */
+  /** The account GGG's own page names for one of this module's identities, null on any refusal or failure, for any other identity and before the bank registered. */
   readonly accountOf: (identity: string) => Promise<string | null>;
   /**
-   * S2 R35: true once GGG refused that identity's credential on an account read (401, 403, or the bank's
+   * True once GGG refused that identity's credential on an account read (401, 403, or the bank's
    * `identity-refused`), until a session is saved for that same identity: a timer asks `accountOf` again only after that.
    */
   readonly accountRefused: (identity: string) => boolean;
@@ -61,17 +61,11 @@ export type LocalModuleHost = {
   };
 };
 
-/** R4: what `start` answers with, at once: its own transports. */
+/** What `start` answers with, at once: its own transports. */
 export type LocalModuleParts = {
   readonly transports: readonly TradeTransport[];
-  /** Taken and never asked: a plugin built before 26.12.2026 hands the policy of the guard that is gone (R9). */
+  /** Taken and never asked: a plugin built before 26.12.2026 hands the policy of the guard that is gone. */
   readonly policy?: unknown;
   readonly chooser?: TransportChooser;
   readonly stop: () => Promise<void>;
-};
-
-/** R2: a listed file's default export. */
-export type LocalModule = {
-  readonly name: string;
-  readonly start: (host: LocalModuleHost) => Promise<LocalModuleParts>;
 };

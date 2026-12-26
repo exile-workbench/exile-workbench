@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// The Status screen (S15a R2, R3, R6-R10): GET /status at mount, per 5000 ms and on resync, one read at a time, five panels over the last good answer, a failed read as a banner with the as-of Badge.
+// The Status screen: GET /status at mount, per 5000 ms and on resync, one read at a time, five panels over the last good answer, a failed read as a banner with the as-of Badge.
 import type { HubGame } from '@exile-workbench/contracts';
 import { Badge } from '@exile-workbench/ui/components/badge';
 import { Panel } from '@exile-workbench/ui/components/panel';

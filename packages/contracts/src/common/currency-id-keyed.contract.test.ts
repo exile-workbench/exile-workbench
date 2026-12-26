@@ -1,4 +1,4 @@
-// @layer unit. S19 R12 / AC12 (branch W): every CurrencyId-keyed schema parses its committed passing fixture with only the currency member replaced by an accented id, and byTradeId's ordinal refine still runs.
+// @layer unit. Every CurrencyId-keyed schema parses its committed passing fixture with only the currency member replaced by an accented id, and byTradeId's ordinal refine still runs.
 import { readFixture } from '@exile-workbench/config/testing';
 import { describe, expect, it } from 'vitest';
 import type { z } from 'zod';
@@ -12,7 +12,7 @@ import { Trade2FetchAnswerSchema } from '../trade2/fetch.ts';
 
 // A \u escape, so no editor normalisation can change it.
 const ACCENTED = 'm\u00f3rrigans-insight';
-// The first result key of r9-E2 (trade2-exchange.cases.ts).
+// The first result key of the recorded exchange answer (trade2-exchange.cases.ts).
 const KEY = '845088dce0a8372112d69a3938df014a4c2ffb666b3b06e7307715';
 
 type PathKey = string | number;

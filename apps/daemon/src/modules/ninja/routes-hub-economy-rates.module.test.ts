@@ -1,4 +1,4 @@
-// @layer module. S31 R9, D-S31P-6: a ready PoE2 answer still holds both rates, the promise the schema no longer makes alone.
+// @layer module. A ready PoE2 answer still holds both rates, the promise the schema no longer makes alone.
 import { EconomyAnswerSchema, LeagueIdSchema, parseJson } from '@exile-workbench/contracts';
 import { NinjaPriceTableSchema } from '@exile-workbench/contracts';
 import type { NinjaPassRow } from '@exile-workbench/store';
@@ -48,7 +48,7 @@ describe('economy rates', () => {
     await Promise.all(apps.splice(0).map(async (app) => app.close()));
   });
 
-  /** The route over the one stored row, with the given league epoch (S16 A16). */
+  /** The route over the one stored row, with the given league epoch. */
   const appWith = async (epoch: number | null): Promise<FastifyInstance> => {
     const app = createServer({ port: PORT, token: TOKEN, logger: pino({ level: 'silent' }) });
     apps.push(app);
@@ -81,7 +81,7 @@ describe('economy rates', () => {
     expect(bodies[1]).toBe(bodies[0]);
   });
 
-  // S16 A16, review W2: the rates shown as the league's now never come from a pass downloaded before the league epoch.
+  // The rates shown as the league's now never come from a pass downloaded before the league epoch.
   it('A16: a newest pass from before the league epoch shows no current rates (no-pass); one at the epoch is ready', async () => {
     const states: unknown[] = [];
     for (const [i, epoch] of [T0 + 1, T0, null].entries()) {

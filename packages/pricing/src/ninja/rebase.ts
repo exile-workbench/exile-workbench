@@ -1,4 +1,4 @@
-// The exalted re-base (S37 R11): an overview poe.ninja quotes in exalted is read in divines at its own pass's
+// The exalted re-base: an overview poe.ninja quotes in exalted is read in divines at its own pass's
 // exalted per divine (the Currency overview's divine row), never another pass's rate. A divine overview is returned as is.
 import {
   isUniqueType,
@@ -14,14 +14,14 @@ const EXALTED = 'exalted';
 
 /**
  * An exalted is always worth less than a divine, so a divine row of 1 or less is another unit (divines per exalted, 0.0025
- * for 400) read the wrong way round (review C2).
+ * for 400) read the wrong way round.
  */
 const MIN_EXALTED_PER_DIVINE = 1;
 
 /**
  * The recorded divine-quoted answer (Forbidden Rites, 11.10.2026) holds 761.1 exalted per divine. A first pass has no
  * history for the core guard, so a row more than three orders of magnitude above it (761.1 x 1000 ~ 761100, rounded up
- * to 1000000) is refused as a broken row rather than priced (review C2). Known limit (review NW2, S37 Live checks owed):
+ * to 1000000) is refused as a broken row rather than priced. Known limit:
  * below it, a self-consistent extreme row passes until the core guard has 3 history points.
  */
 const MAX_EXALTED_PER_DIVINE = 1_000_000;
@@ -29,7 +29,7 @@ const MAX_EXALTED_PER_DIVINE = 1_000_000;
 /**
  * The divine row (exalted per divine) and `core.rates.divine` (divines per exalted) are one snapshot's two sides: in the
  * recorded divine-quoted answer the exalted line times `rates.exalted` is 0.001314 x 761.1 = 1.0001. 5 % leaves room for
- * rounding and a slightly stale row; a unit mix-up is off by the square of the rate and never passes (review C2).
+ * rounding and a slightly stale row; a unit mix-up is off by the square of the rate and never passes.
  */
 const INVERSE_TOLERANCE = 0.05;
 
@@ -69,7 +69,7 @@ const divineRowOf = (currency: NinjaExchangeOverview): number | null => {
 
 /**
  * `core.rates.exalted` of a divine-quoted Currency, inside the bounds and, when the answer has an exalted line (divines
- * per exalted), agreeing with it the way the divine row agrees with `rates.divine` (review W1). No exalted line: the rate
+ * per exalted), agreeing with it the way the divine row agrees with `rates.divine`. No exalted line: the rate
  * is read on its bounds alone.
  */
 const divineQuotedRateOf = (currency: NinjaExchangeOverview): number | null => {
@@ -180,9 +180,9 @@ export const passesText = (n: number): string =>
   n === 1 ? '1 earlier update' : `${String(n)} earlier updates`;
 
 /**
- * S37 R11: the lines a price off a poe.ninja table carries: its re-base or refused re-base, and (10.12.2026) a new
+ * The lines a price off a poe.ninja table carries: its re-base or refused re-base, and a new
  * league's exalted per divine no independent rate confirmed; none for a settled table poe.ninja quoted in divines. A
- * re-base that left Currency alone touches no rate a price converts with, so only the table names it (13.12.2026).
+ * re-base that left Currency alone touches no rate a price converts with, so only the table names it.
  */
 export const rebasedWarning = (
   table: Pick<NinjaPriceTable, 'rebased' | 'rebaseRefused' | 'unconfirmed' | 'exaltedPerDivine'>,

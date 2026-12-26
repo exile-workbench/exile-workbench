@@ -1,4 +1,4 @@
-// The daemon wait (S16 R35, amended 09.12.2026): after an ask main answered "the daemon is starting", one `/ew/status` read a second on the renderer's clock until it answers 200 (ready: the door re-asks once), the daemon fails, 180 reads pass, or the door stops it. One read in flight at a time. Exports createDaemonWait.
+// The daemon wait: after an ask main answered "the daemon is starting", one `/ew/status` read a second on the renderer's clock until it answers 200 (ready: the door re-asks once), the daemon fails, 180 reads pass, or the door stops it. One read in flight at a time. Exports createDaemonWait.
 import type { Clock } from './limits.ts';
 import { daemonDownOf, type PriceReply } from './panel-state.ts';
 
@@ -7,7 +7,7 @@ export const detach = (promise: Promise<unknown>, onError: (e: unknown) => void)
   promise.catch(onError);
 };
 
-/** S16 R26's ready bound, in the clock's one-second ticks. */
+/** The ready bound, in the clock's one-second ticks. */
 const MAX_READS = 180;
 const HTTP_OK = 200;
 

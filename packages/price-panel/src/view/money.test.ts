@@ -1,4 +1,4 @@
-// @layer unit. S20 R33, AC30, AC31: the amounts of a card: the largest unit a price reaches with the smaller ones after it, by the run's own rates; with no conversion and for a frame without chaos amounts as the shown block has them.
+// @layer unit. The amounts of a card: the largest unit a price reaches with the smaller ones after it, by the run's own rates; with no conversion and for a frame without chaos amounts as the shown block has them.
 import { ChaosSchema, type PriceAnswer, type Rates, type Shown } from '@exile-workbench/contracts';
 import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';

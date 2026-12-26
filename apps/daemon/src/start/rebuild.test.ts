@@ -1,5 +1,5 @@
-// @layer module. The daemon rebuild command (S9 R26, R28, R31, AC42, AC51) over temp data folders written by openDaemonStore, the copy made by snapshotStateFile.
-// eslint-disable-next-line no-restricted-imports -- AC42, AC51 build temp data folders and run the restore procedure's copy and deletes (S9 constraints)
+// @layer module. The daemon rebuild command over temp data folders written by openDaemonStore, the copy made by snapshotStateFile.
+// eslint-disable-next-line no-restricted-imports -- the tests build temp data folders and run the restore procedure's copy and deletes
 import { copyFileSync, cpSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -119,7 +119,7 @@ describe('daemon rebuild', () => {
     return dest;
   };
 
-  /** R31 with the daemon stopped: the copy over the state file, then its -wal and -shm deleted. */
+  /** A restore with the daemon stopped: the copy over the state file, then its -wal and -shm deleted. */
   const restoreCopy = (dataDir: string, copy: string): void => {
     copyFileSync(copy, join(dataDir, 'state-poe2.db'));
     rmSync(join(dataDir, 'state-poe2.db-wal'), { force: true });
@@ -152,7 +152,7 @@ describe('daemon rebuild', () => {
     expect(intact.report).toEqual({
       mode: 'verify',
       exit: 0,
-      // S12a R35: the second deriver (my_listing_asks) counts its own rows per file, none for a non-shop fetch.
+      // The second deriver (my_listing_asks) counts its own rows per file, none for a non-shop fetch.
       files: [
         { file: DAY_27, expected: 14, found: 14, state: 'ok' },
         { file: DAY_27, expected: 0, found: 0, state: 'ok' },

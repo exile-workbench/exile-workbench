@@ -1,4 +1,4 @@
-// Test kit of the status tests: the M1 Status fixture, a still clock and the skeleton context over a route app (S1, S17).
+// Test kit of the status tests: a Status fixture, a still clock and the skeleton context over a route app.
 // Test code only: nothing in the module imports it.
 import { readFixture } from '@exile-workbench/config/testing';
 import { parseJson, StatusSchema, type Status } from '@exile-workbench/contracts';
@@ -12,7 +12,7 @@ import { testSettingsReader } from '../../settings-file.testing.ts';
 
 type Checked = { readonly statusCode: number; readonly status: Status };
 
-// R27: the route test's response check. A member the strict schema lacks fails the test, named.
+// The route test's response check. A member the strict schema lacks fails the test, named.
 export const getStatus = async (app: FastifyInstance): Promise<Checked> => {
   const answer = await app.inject({ method: 'GET', url: '/status' });
   const parsed = parseJson(answer.body, StatusSchema, 'Status');

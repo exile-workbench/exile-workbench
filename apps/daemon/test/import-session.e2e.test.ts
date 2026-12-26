@@ -1,4 +1,4 @@
-// @layer e2e. S27 R20, AC11: the cookie import beside the composed daemon, over one temp data folder, a fake GGG and a fake DPAPI.
+// @layer e2e. The cookie import beside the composed daemon, over one temp data folder, a fake GGG and a fake DPAPI.
 // eslint-disable-next-line no-restricted-imports -- the test writes and lists its own temp data folder
 import { readdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -14,7 +14,7 @@ const TEST_TIMEOUT_MS = 40_000;
 const FIRST = 'first0session0value';
 const IMPORTED = 'imported0session0value';
 const REPLACING = { value: IMPORTED, replace: true } as const;
-// The route's value is of the cookie's form (32 hex, S16 R44); the import takes any R4 value.
+// The route's value is of the cookie's form (32 hex); the import takes any cookie value.
 const POSTED = 'feedc0de0123456789abcdef01234567';
 const LEAGUE = 'Rise of the Abyssal';
 const QUERY = '{"query":{"status":{"option":"securable"},"stats":[]},"sort":{"price":"asc"}}';

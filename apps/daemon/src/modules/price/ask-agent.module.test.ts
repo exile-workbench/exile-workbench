@@ -1,4 +1,4 @@
-// @layer module. S34 R19, AC19: the agent door's ask runs the overlay's own paid ask: one flight with the overlay, its
+// @layer module. The agent door's ask runs the overlay's own paid ask: one flight with the overlay, its
 // cache window maxAgeMinutes, its rows origin agent, its trade calls at priority agent and origin agent-price.
 import { readFixture } from '@exile-workbench/config/testing';
 import {
@@ -43,7 +43,7 @@ type Grant = {
   readonly origin: string;
 };
 
-/** S3's facade as the bank sees it: each call's priority and origin, every call refused (nothing leaves). */
+/** The trade client's facade as the bank sees it: each call's priority and origin, every call refused (nothing leaves). */
 const spyTrade2 = (): { readonly client: Trade2Client; readonly grants: Grant[] } => {
   const grants: Grant[] = [];
   const refused = { kind: 'refused', reason: 'budget', retryAfterMs: null, detail: 'spy' } as const;
@@ -61,7 +61,7 @@ const spyTrade2 = (): { readonly client: Trade2Client; readonly grants: Grant[] 
   return { client, grants };
 };
 
-/** S4 faked: one search and one fetch through the run's trade deps, then the ring run held until `release`. */
+/** The pricing run faked: one search and one fetch through the run's trade deps, then the ring run held until `release`. */
 const fakeS4 = (ratesFrom?: PriceRun['ratesFrom']) => {
   const { promise: opened, resolve } = Promise.withResolvers<undefined>();
   const runs = { n: 0 };
@@ -180,7 +180,7 @@ describe('agent asks', () => {
     await stale.ask(agentAsk(600));
     stale.now.ms = late;
     const miss = await stale.ask(agentAsk(600));
-    // Then the fresh one is a replay at spend 0; the stale one pays a second run (S37 W3), the window notwithstanding.
+    // Then the fresh one is a replay at spend 0; the stale one pays a second run, the window notwithstanding.
     expect(hit.ok && hit.value.cached).toBe(true);
     expect(fresh.s4.runs.n).toBe(1);
     expect(miss.ok && miss.value.cached).toBe(false);

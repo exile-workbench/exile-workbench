@@ -1,4 +1,4 @@
-// @layer unit. S14 HS6, R27: a rail is one tab stop on its current item, up and down arrows move inside it, and its focus ring is drawn inside the row.
+// @layer unit. A rail is one tab stop on its current item, up and down arrows move inside it, and its focus ring is drawn inside the row.
 // @vitest-environment happy-dom
 import { mount } from '@vue/test-utils';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';

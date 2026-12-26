@@ -1,4 +1,4 @@
-// @layer unit. S31 AC10, R10: the Budget screen's rows of the other bank identities, in both games (D25).
+// @layer unit. The Budget screen's rows of the other bank identities, in both games.
 // @vitest-environment happy-dom
 import type { BankIdentitiesAnswer, BankStatus } from '@exile-workbench/contracts';
 import { mount } from '@vue/test-utils';

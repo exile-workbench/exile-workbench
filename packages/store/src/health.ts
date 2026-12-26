@@ -1,4 +1,4 @@
-// Store health (S5 R21): health() from memory only, bytes refreshed on a monotonic timer and after checkpoints, and S3's writable check.
+// Store health: health() from memory only, bytes refreshed on a monotonic timer and after checkpoints, and the writable check.
 import type { Result, StoreHealth } from '@exile-workbench/contracts';
 import type { Appender } from './archive/appender.ts';
 import type { ArchiveFs } from './archive/port.ts';
@@ -8,9 +8,9 @@ import type { MetaCounters } from './meta/meta.ts';
 import type { ReadConnection } from './read-conn.ts';
 import type { Writer } from './writer/writer.ts';
 
-// S5 timers table: health().bytes refreshes every 30000 ms of monotonic time.
+// Health().bytes refreshes every 30000 ms of monotonic time.
 const BYTES_REFRESH_MS = 30_000;
-// S5 R21: the dataDir volume needs 64 MiB free before the store calls itself writable again.
+// The dataDir volume needs 64 MiB free before the store calls itself writable again.
 const MIN_FREE_BYTES = 67_108_864;
 const PROBE_STREAM = 'store-probe';
 
@@ -32,9 +32,9 @@ export type HealthDeps = {
 };
 
 export type Health = {
-  /** From memory only (R21): no disk read, no statBytes call. */
+  /** From memory only: no disk read, no statBytes call. */
   readonly health: () => StoreHealth;
-  /** S3's ArchiveWritable (R21). */
+  /** ArchiveWritable. */
   readonly writableCheck: (signal: AbortSignal) => Promise<boolean>;
   /** Re-reads bytes now (after a checkpoint). */
   readonly refreshBytes: () => Promise<void>;
@@ -111,7 +111,7 @@ const readFree = async (fs: HealthDeps['fs']): Promise<Result<number, string>> =
   }
 };
 
-/** R21: one probe line, its success clears the append outage through the writer. */
+/** One probe line, its success clears the append outage through the writer. */
 const probe = async (deps: HealthDeps, signal: AbortSignal): Promise<boolean> => {
   const line = JSON.stringify({ v: 1, ts: deps.clocks.nowMs(), probe: true });
   const appended = await deps.appender.append(PROBE_STREAM, line, signal);
@@ -123,7 +123,7 @@ const probe = async (deps: HealthDeps, signal: AbortSignal): Promise<boolean> =>
   return true;
 };
 
-/** R21: true at once when writable, else a batch retry, the free-space floor and one probe append. */
+/** True at once when writable, else a batch retry, the free-space floor and one probe append. */
 const checkWritable = async (deps: HealthDeps, signal: AbortSignal): Promise<boolean> => {
   const { writer, logger } = deps;
   if (writer.state().writable) {

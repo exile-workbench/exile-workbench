@@ -1,5 +1,5 @@
-// The Sales route's query and cursor (S12c R18). The answer schema lives in contracts (S15b R1, D-S15b-1).
-// The cursor is the text `<soldAt>:<listingId>` (D-S12cP-5), `next` the same text of the page's last row.
+// The Sales route's query and cursor. The answer schema lives in contracts.
+// The cursor is the text `<soldAt>:<listingId>`, `next` the same text of the page's last row.
 import {
   ID_MAX_LENGTH,
   GameSchema,
@@ -17,7 +17,7 @@ const SALES_CURSOR_MAX = SOLD_AT_MAX_DIGITS + 1 + ID_MAX_LENGTH.listingId;
 
 export const SalesQuerySchema = z.strictObject({
   league: LeagueIdSchema,
-  /** S28 R12: absent = poe2. */
+  /** Absent = poe2. */
   game: GameSchema.optional(),
   before: z.string().max(SALES_CURSOR_MAX).optional(),
   limit: z.coerce.number().int().min(1).max(SALES_MAX_LIMIT).default(100),

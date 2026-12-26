@@ -1,4 +1,4 @@
-// The smoke of the packed screen reader (S39 R25): the exe is the file its hash names, as the daemon's own check sees it, and it reads the drawn list from a picture file, no window pictured. A PC without the English recogniser did not run it. Exports smokeVision, DidNotRun.
+// The smoke of the packed screen reader: the exe is the file its hash names, as the daemon's own check sees it, and it reads the drawn list from a picture file, no window pictured. A PC without the English recogniser did not run it. Exports smokeVision, DidNotRun.
 import { spawnSync } from 'node:child_process';
 import console from 'node:console';
 import { readFileSync } from 'node:fs';

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// The price block (S21 R22-R30, moved from panel/PricePanel.vue): draws the door's outcome in one ew-ui card, in this
+// The price block (moved from panel/PricePanel.vue): draws the door's outcome in one ew-ui card, in this
 // order: status, progress, shown, band, strip, details, steps, limits. The view comes from panel-state, never from the
 // words of `error`; chips, strip, steps and the progress line come from the view model. A click on an amount copies it.
 import type { ShownUnit } from '@exile-workbench/contracts';
@@ -27,7 +27,7 @@ import { countText } from './view/units.ts';
 import { warningsOf } from './view/warnings.ts';
 
 // `autoCopied`: the text the check's auto-copy wrote for this outcome. `limitsFetch`: main's fetch for the limit
-// strip's `/ew/status` reads; absent = no strip. `converts`: the adapter's (S20 R33).
+// strip's `/ew/status` reads; absent = no strip. `converts`: the adapter's.
 const props = defineProps<{
   outcome: DoorOutcome;
   autoCopied?: string | null;
@@ -47,7 +47,7 @@ const REFRESH_TITLE = 'refresh: price this item again (spends searches)';
 // The panel sheet is @scope (.ew-ui), whose rules skip the scope root itself: the card sits on a child of the root.
 const CARD =
   'w-full bg-card text-card-foreground border border-border rounded-lg flex flex-col gap-2 text-sm [overflow-wrap:anywhere]';
-// S20 R22: the details scroll in their own limit, so the headline and the reason stay in a low window.
+// The details scroll in their own limit, so the headline and the reason stay in a low window.
 const MORE = 'max-h-[25vh] overflow-y-auto';
 // Why there is no price: the second thing read, so it stands out from the details under it.
 const WHY = 'text-card-foreground';
@@ -61,7 +61,7 @@ const chips = computed(() =>
     restarting: restartingOf(props.outcome.reply),
   }),
 );
-/** S20 R33: the amounts of the price's rows. */
+/** The amounts of the price's rows. */
 const money = computed(() => {
   const from = props.converts ? { answer: answer.value, progress: progress.value } : null;
   return shown.value === null ? null : moneyOf(shown.value, from);
@@ -71,7 +71,7 @@ const strip = computed(() =>
 );
 const steps = computed(() => (props.compact ? [] : (answer.value?.steps ?? [])));
 const atLeast = computed(() => isFloor({ answer: answer.value, progress: progress.value }));
-/** S20 R26: the price comes first, the facts about it under it. */
+/** The price comes first, the facts about it under it. */
 const factChips = computed(() => chips.value.filter((chip) => !isStatusChip(chip)));
 
 const refusal = computed<Refusal | null>(() => {
@@ -91,7 +91,7 @@ const warnings = computed(() => (answer.value === null ? [] : warningsOf(answer.
 
 const showRefused = computed(() => props.outcome.view === 'refused' && refusal.value !== null);
 
-/** The details block renders only when one of its lines does (S20 R8). */
+/** The details block renders only when one of its lines does. */
 const hasDetails = computed(
   () =>
     (answer.value?.shown.info ?? null) !== null ||
@@ -104,7 +104,7 @@ const hasDetails = computed(
 type CopyMark = { readonly kind: 'copied' | 'failed'; readonly text: string };
 /** A click's mark; it belongs to the outcome it was made on and clears when a new one arrives. */
 const clickMark = ref<CopyMark | null>(null);
-// R28: the countdown counts its own 1000 ms ticks since the event arrived (the renderer's clock, D-S21-9); one interval
+// The countdown counts its own 1000 ms ticks since the event arrived (the renderer's clock); one interval
 // of the limits' clock runs only while a wait is drawn (the progress's, or a 429's until its retryAfterSec), cleared by
 // the next event, a new outcome or unmount. Watched before the limits, so a 429's last tick precedes their read.
 const ticks = ref(0);
@@ -124,7 +124,7 @@ const progressLine = computed(() =>
 /** A 429's wait counts down to the end of its retryAfterSec, then it is gone. */
 const waitLeft = computed(() => Math.max(0, (waitSec.value ?? 0) - ticks.value));
 const refusalWaits = (): boolean => waitLeft.value > 0;
-/** S20 R20: a second ask can answer, and no wait is left before it. */
+/** A second ask can answer, and no wait is left before it. */
 const canRetry = computed(() => {
   const { view } = props.outcome;
   const helps = view === 'fault' || (view === 'refused' && refusal.value?.line.retry === true);
@@ -149,7 +149,7 @@ watch(
 );
 onBeforeUnmount(stopTick);
 
-// R29: the limit strip while running, or after a 429 until its retryAfterSec has passed: EE2 hides the window without
+// The limit strip while running, or after a 429 until its retryAfterSec has passed: EE2 hides the window without
 // unmounting it, so an open-ended 429 would read on behind a hidden window. Read once at once and once a second.
 const limitsShown = (): boolean =>
   props.limitsFetch !== undefined && (props.outcome.view === 'running' || refusalWaits());
@@ -179,7 +179,7 @@ const copyMarkClass = computed(() =>
       ),
 );
 
-/** `unit`: the amount's own unit when it is not the shown block's (one in brackets, the similar items' band, D-173). */
+/** `unit`: the amount's own unit when it is not the shown block's (one in brackets, the similar items' band). */
 const copy = (amount: number, unit?: ShownUnit): void => {
   const named = unit ?? shown.value?.unit;
   const text = `${String(amount)} ${named === undefined ? '' : props.unitName(named)}`;
@@ -268,7 +268,7 @@ const copy = (amount: number, unit?: ShownUnit): void => {
           v-if="answer !== null && answer.shown.info !== null"
           class="ew-info flex flex-col gap-0.5"
         >
-          <!-- D-173: a thin anchor names its identical listings and the similar items' market, never a range of the asks. -->
+          <!-- A thin anchor names its identical listings and the similar items' market, never a range of the asks. -->
           <template v-if="answer.shown.info.asks !== undefined">
             <div class="ew-info-asks tabular-nums">
               {{ `${countText(answer.shown.info.asks.length, 'identical listing')}:` }}

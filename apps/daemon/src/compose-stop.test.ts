@@ -1,4 +1,4 @@
-// @layer module. S7 R8, R9, AC7, AC27-AC29: the stop drains in-flight requests for at most DRAIN_MS on the injected sleep, then runs every closer under its own bound and exits 0, or 1 when one threw or overran; a finished run leaves no process hook behind.
+// @layer module. The stop drains in-flight requests for at most DRAIN_MS on the injected sleep, then runs every closer under its own bound and exits 0, or 1 when one threw or overran; a finished run leaves no process hook behind.
 import { fileURLToPath } from 'node:url';
 import { fastify } from 'fastify';
 import { pino } from 'pino';
@@ -9,13 +9,13 @@ import { fakeClock } from './job-clock.testing.ts';
 import { installTraffic } from './start/traffic.ts';
 
 const DRAIN_MS = 5000;
-/** S7 R8 (amended 10.12.2026): every closer above the stores. */
+/** Every closer above the stores. */
 const CLOSER_BOUND_MS = 10_000;
-/** S7 R8 (amended 10.12.2026): each store's close, a hang guard. */
+/** Each store's close, a hang guard. */
 const STORE_BOUND_MS = 30_000;
-/** S7 R8 (amended 10.12.2026): the one budget every closer above the stores shares. */
+/** The one budget every closer above the stores shares. */
 const STOP_BUDGET_MS = 20_000;
-/** S7 R9: the fatal path's bound on the close. */
+/** The fatal path's bound on the close. */
 const FATAL_BOUND_MS = 3000;
 const BANK_SAVE_MS = 3000;
 const STORE_FLUSH_SHORT_MS = 2000;
@@ -174,7 +174,7 @@ describe('compose stop', () => {
         rig.closed.push('store');
       },
     });
-    // The bank's stop-time save (X18): slow, inside its own bound, and it must reach an open store.
+    // The bank's stop-time save: slow, inside its own bound, and it must reach an open store.
     rig.life.push({
       what: 'module bank',
       close: async () => {
@@ -247,7 +247,7 @@ describe('compose stop', () => {
     rig.life.stop('shutdown');
     rig.life.stop('signal');
     await rig.hand.advance(0);
-    // R9 during a stop: the fatal path waits for the close already running (at most 3000 ms), never a second one.
+    // During a stop: the fatal path waits for the close already running (at most 3000 ms), never a second one.
     rig.life.fatal(new Error('late fault'));
     await rig.hand.advance(STORE_FLUSH_SHORT_MS - 1);
     expect(await Promise.race([rig.life.exited, Promise.resolve('running')])).toBe('running');

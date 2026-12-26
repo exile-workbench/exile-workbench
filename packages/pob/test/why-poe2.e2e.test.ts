@@ -1,4 +1,4 @@
-// @layer e2e. S44 AC1, AC6, AC13: every formula of PoE2 against the numbers of a real PoB, on each build of the corpus and on the same builds changed.
+// @layer e2e. Every formula of PoE2 against the numbers of a real PoB, on each build of the corpus and on the same builds changed.
 import { loadScaledMs } from '@exile-workbench/config/testing';
 import { describe, expect, it } from 'vitest';
 import { ordinal } from '../src/builds/build-id.ts';

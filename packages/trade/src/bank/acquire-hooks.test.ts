@@ -1,4 +1,4 @@
-// @layer unit. S21 R12, AC11: acquire's onAdmitted runs once at admission with the projected wait and onGranted once at
+// @layer unit. acquire's onAdmitted runs once at admission with the projected wait and onGranted once at
 // the grant, neither on a refused, withdrawn or stopped request, and a throwing hook changes nothing but one log line.
 import { describe, expect, it } from 'vitest';
 import { flush } from '@exile-workbench/config/testing';

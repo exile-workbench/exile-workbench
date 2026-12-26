@@ -1,4 +1,4 @@
-// @layer unit. S8 Task 9 (R25, R26, AC31): the warnings of a priced exchange line, in their fixed order. S17 R13, AC14: the core-rate line.
+// @layer unit. The warnings of a priced exchange line, in their fixed order. The core-rate line.
 import { readFixture } from '@exile-workbench/config/testing';
 import {
   NinjaExchangeOverviewSchema,

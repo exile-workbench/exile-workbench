@@ -1,4 +1,4 @@
-// @layer module. S12c R19, R21 / AC10, AC14, AC22: the sales-watch spec run through S10's engine on a fake monotonic
+// @layer module. The sales-watch spec run through the jobs module's engine on a fake monotonic
 // clock with a scripted tick, the rng at 0.5 so no wait carries jitter.
 import type { PresenceState, TickOutcome } from '@exile-workbench/workers';
 import { createJob } from '@exile-workbench/workers';
@@ -42,7 +42,7 @@ describe('sales-watch job', () => {
   it('the section enabled false or an empty league read disabled and the tick never runs, and presence running or unknown still ticks an enabled job', async () => {
     const section = { enabled: false };
     const league: { value: string | null } = { value: 'Fate of the Vaal' };
-    // D-S12cP-10: the module composes enabled as the section's switch and a non-empty league.
+    // The module composes enabled as the section's switch and a non-empty league.
     const off = run({ outcomes: [], enabled: () => section.enabled && league.value !== null });
     await off.advance(10 * 3_600_000);
     expect(off.ticks).toEqual([]);

@@ -1,4 +1,4 @@
-// `ctx.jobs` of the plugin context (S48 R9, R34): a tick that throws logged with the plugin's name, and a job defined but not started by the close of the register window named in one warning.
+// `ctx.jobs` of the plugin context: a tick that throws logged with the plugin's name, and a job defined but not started by the close of the register window named in one warning.
 import type { PluginJobs } from '@exile-workbench/plugin-api';
 import type { JobSpec, M2Job } from '@exile-workbench/workers';
 import type { FastifyBaseLogger } from 'fastify';
@@ -9,7 +9,7 @@ type JobParts = {
   readonly logger: Pick<FastifyBaseLogger, 'warn'>;
 };
 
-// R9: a job's failed tick logged with the plugin's name; the registry still counts it.
+// A job's failed tick logged with the plugin's name; the registry still counts it.
 const namedSpec = (spec: JobSpec, { logger }: JobParts, at: At): JobSpec => {
   if (spec.kind === 'child') {
     return spec;

@@ -1,4 +1,4 @@
-// The words and the places of the labels an Alt+G press draws (S39 R13-R19): one label per row of the game's list beside its text, the summary over them, and the box by the cursor for one item or no answer. Pure: places are CSS pixels made from client pixels.
+// The words and the places of the labels an Alt+G press draws: one label per row of the game's list beside its text, the summary over them, and the box by the cursor for one item or no answer. Pure: places are CSS pixels made from client pixels.
 import { clamp } from '@exile-workbench/contracts';
 import type {
   VisionAnswer,
@@ -40,11 +40,11 @@ type NamedLabel = {
   readonly main: string;
   /** The count and the price of one, null for a single one. */
   readonly each: string | null;
-  /** R19: the name as matched, or the text of a row nobody could name (R10). */
+  /** The name as matched, or the text of a row nobody could name. */
   readonly name: string;
   readonly notes: readonly string[];
 };
-/** `mark`: the words of the dearest row's mark (R18), null on any other row. */
+/** `mark`: the words of the dearest row's mark, null on any other row. */
 export type ScreenLabel = NamedLabel & { readonly mark: string | null };
 
 const namedLabel = (item: VisionNamed, unit: ScreenUnit): NamedLabel => {
@@ -79,7 +79,7 @@ export const rowLabels = ({ rows, best }: ListAnswer, unit: ScreenUnit): readonl
     mark: best?.row === i ? best.mark : null,
   }));
 
-/** R18, R26: how many rows still wait for the trade site and how many have no price, null when every row has one. */
+/** How many rows still wait for the trade site and how many have no price, null when every row has one. */
 export const summaryOf = ({ rows, unpriced }: ListAnswer): string | null => {
   const waiting = rows.filter(({ item }) => item?.ask !== undefined).length;
   const without = unpriced - waiting;
@@ -91,7 +91,7 @@ export const summaryOf = ({ rows, unpriced }: ListAnswer): string | null => {
   return parts.length === 0 ? null : parts.join(', ');
 };
 
-/** What an item that can be copied is priced with, as the screen key copies nothing (R2). */
+/** What an item that can be copied is priced with, as the screen key copies nothing. */
 const copyLine = (keys: readonly string[]): readonly string[] =>
   keys.length === 0 ? [] : [`If the game copies this item, press ${keys.join(' or ')} on it.`];
 
@@ -183,7 +183,7 @@ const inCss = ({ x, y, w, h }: VisionBox, scale: number): VisionBox => ({
 
 /**
  * A label per row in one column beside the rows' text, right of it where there is room, else left, else under each row:
- * never over a text of the list and never outside the page. The rows end at one edge (R13), so the column starts there.
+ * never over a text of the list and never outside the page. The rows end at one edge, so the column starts there.
  */
 export const placeLabels = (rows: readonly VisionBox[], view: Viewport): ListPlaces => {
   const boxes = rows.map((box) => inCss(box, view.scale));

@@ -1,4 +1,4 @@
-// S34 R3, S35 R1, R13: the strict reading of a GET door's query from the raw string, where a member given twice is still visible.
+// The strict reading of a GET door's query from the raw string, where a member given twice is still visible.
 import type { z } from 'zod';
 import { badRequest, readStrict, type AgentDoor, type StrictRead } from './strict-body.ts';
 

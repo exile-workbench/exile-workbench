@@ -82,7 +82,7 @@ describe('guards', () => {
     expect(res.statusCode).toBe(421);
   });
 
-  // S14 R6 opened the list to the two Hub origins on the bound port (the origin guard case below).
+  // The list also holds the two Hub origins on the bound port (the origin guard case below).
   it.each(['null', '', 'http://127.0.0.1:17861', 'http://evil.example'])(
     'Origin %j is 403, even with the token',
     async (origin) => {

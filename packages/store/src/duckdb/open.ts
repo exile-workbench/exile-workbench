@@ -1,4 +1,4 @@
-// The grading child's DuckDB (S18 R4): one in-memory instance capped at 2 threads and 1 GB, no extension installed or loaded. The only importer of @duckdb/node-api.
+// The grading child's DuckDB: one in-memory instance capped at 2 threads and 1 GB, no extension installed or loaded. The only importer of @duckdb/node-api.
 import {
   DuckDBInstance,
   jsToDuckDBValue,
@@ -26,7 +26,7 @@ export type GradingDb = {
 
 export type DuckDbError = { readonly kind: 'duckdb'; readonly detail: string };
 
-// R4: the game shares the PC, and an offline friend install cannot download an extension (ADR-0002:95).
+// The game shares the PC, and an offline friend install cannot download an extension (ADR-0002:95).
 const settingsOf = (tempDir: string): Record<string, string> => ({
   threads: '2',
   memory_limit: '1GB',
@@ -108,7 +108,7 @@ const refused = (error: unknown): Result<never, DuckDbError> => ({
   error: { kind: 'duckdb', detail: error instanceof Error ? error.message : String(error) },
 });
 
-/** Opens the in-memory instance with R4's settings. Parquet is built into the binding: nothing is installed. */
+/** Opens the in-memory instance with the settings. Parquet is built into the binding: nothing is installed. */
 export const openDuckDb = async (opts: {
   readonly tempDir: string;
 }): Promise<Result<GradingDb, DuckDbError>> => {

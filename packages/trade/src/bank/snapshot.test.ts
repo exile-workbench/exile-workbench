@@ -1,4 +1,4 @@
-// @layer unit. The saved rows (R22, R33): wall encoding of the monotonic state and its round trip through restore.
+// @layer unit. The saved rows: wall encoding of the monotonic state and its round trip through restore.
 import type { Family } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';
 import { createFakeLog } from '../testing/fake-log.ts';

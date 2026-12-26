@@ -1,4 +1,4 @@
-// The My Market widget in EE2's config (S20 R29): its fresh config, the upgrade ee2/0003 runs on every load of a stored PoE2 config, and the registration that hands the widget its host. PoE1 shares `upgradeQuick` (S24 R6), so this upgrade is called beside it, never from it.
+// The My Market widget in EE2's config: its fresh config, the upgrade ee2/0003 runs on every load of a stored PoE2 config, and the registration that hands the widget its host. PoE1 shares `upgradeQuick`, so this upgrade is called beside it, never from it.
 import { defineComponent, h, type Component, type DefineComponent, type PropType } from 'vue';
 import { nextWmId } from '../next-wm-id.ts';
 import type { QuickHost, QuickWidgetConfig } from '../quick/quick-config.ts';

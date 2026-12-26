@@ -1,4 +1,4 @@
-// @layer unit. S24 R28, AC23 (X88): the chip table's two ladder rows, soften with its factor and refused with the
+// @layer unit. The chip table's two ladder rows, soften with its factor and refused with the
 // swap-refused step's total, the rolls row standing aside beside a soften chip, every other row as before.
 import { readFixture } from '@exile-workbench/config/testing';
 import { parseJson, PriceAnswerSchema, type PriceAnswer } from '@exile-workbench/contracts';

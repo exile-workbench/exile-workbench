@@ -1,4 +1,4 @@
-// Answer classification (S3 R10, R11, R12): a transport answer becomes the parsed S1 answer, a TradeError or a failure, with its archive outcome.
+// Answer classification: a transport answer becomes the parsed answer, a TradeError or a failure, with its archive outcome.
 import {
   parseJson,
   parseTradeErrorBody,
@@ -21,10 +21,10 @@ import type { TransportFailure, TransportResponse } from '../bank/types.ts';
 import { exactUtf8 } from './record.ts';
 import type { CharacterWindowKind, Parsed, RecordOutcome, SendKind } from './types.ts';
 
-// R10 step 2: a bare 429 carries the first 200 bytes of its body as the message.
+// A bare 429 carries the first 200 bytes of its body as the message.
 const BARE_429_MESSAGE_BYTES = 200;
 
-/** The classified answer and the `outcome` label of its archive record (R20), for any parsed answer type. */
+/** The classified answer and the `outcome` label of its archive record, for any parsed answer type. */
 export type ClassifiedAs<A> = {
   readonly result: Result<A, TradeError | TransportFailure>;
   readonly outcome: RecordOutcome;
@@ -48,7 +48,7 @@ const failure = (
 const isHtml = (response: TransportResponse): boolean =>
   header(response.headers, 'content-type')?.trim().toLowerCase().startsWith('text/html') ?? false;
 
-// R10 step 1: Cloudflare's challenge, never a session refusal.
+// Cloudflare's challenge, never a session refusal.
 const challengeDetail = (response: TransportResponse): string | null => {
   if (header(response.headers, 'cf-mitigated') !== undefined) {
     return 'a cf-mitigated header';
@@ -57,13 +57,13 @@ const challengeDetail = (response: TransportResponse): string | null => {
 };
 
 /**
- * S27 R17: an answer on another identity that is not GGG's (`old: TradeEgressPolicy.cs:55-86`): R10's challenge, or an
+ * An answer on another identity that is not GGG's (`old: TradeEgressPolicy.cs:55-86`): the challenge, or an
  * HTML 503, which on home stays GGG's outage page.
  */
 export const isForeignAnswer = (response: TransportResponse): boolean =>
   challengeDetail(response) !== null || (response.status === 503 && isHtml(response));
 
-// R11: first match wins.
+// First match wins.
 const errorClass = (status: number, code: number | null): TradeError['class'] => {
   if (status === 401 || status === 403) {
     return 'session';
@@ -125,7 +125,7 @@ const schemaFor = <K extends JsonKind>(kind: K): z.ZodType<Parsed<K>> => {
   return schemas[kind];
 };
 
-// R10 steps 3 to 5, after the error body: a status but 200 is http, a 200 that does not match is shape.
+// After the error body: a status but 200 is http, a 200 that does not match is shape.
 const parseSuccess = <A>(
   schema: { readonly schema: z.ZodType<A>; readonly name: string },
   response: TransportResponse,
@@ -135,7 +135,7 @@ const parseSuccess = <A>(
     return failure('http', response.status, `HTTP ${String(response.status)}`);
   }
   if (!json.ok) {
-    // Spec edges: an HTML login page on 200 is a shape failure that names its content type.
+    // An HTML login page on 200 is a shape failure that names its content type.
     const contentType = header(response.headers, 'content-type') ?? 'none';
     return failure('shape', response.status, `content-type ${contentType}: ${json.error}`);
   }
@@ -145,7 +145,7 @@ const parseSuccess = <A>(
     : failure('shape', response.status, violationText(parsed.error));
 };
 
-/** R10 steps 2 to 5 for an answer that is GGG's JSON, parsed by `schema` on a 200. */
+/** The steps after Cloudflare's for an answer that is GGG's JSON, parsed by `schema` on a 200. */
 const classifyJson = <A>(
   schema: { readonly schema: z.ZodType<A>; readonly name: string },
   response: TransportResponse,
@@ -167,7 +167,7 @@ const jsonOf =
   (response: TransportResponse): Classified<K> =>
     classifyJson({ schema: schemaFor(kind), name: `Trade2 ${kind} answer` }, response);
 
-/** S35 R2, R6: a character-window answer is checked (the list an array, a half an object) and relayed as GGG's text. */
+/** A character-window answer is checked (the list an array, a half an object) and relayed as GGG's text. */
 const verbatimOf =
   (kind: CharacterWindowKind) =>
   (response: TransportResponse): Classified<CharacterWindowKind> => {
@@ -179,7 +179,7 @@ const verbatimOf =
       : { result: checked.result, outcome: checked.outcome };
   };
 
-/** S16 R24: the account page passes through as text on a 200; any other status (a 302 to login included) is http. */
+/** The account page passes through as text on a 200; any other status (a 302 to login included) is http. */
 const classifyPage = (response: TransportResponse): Classified<'account'> => {
   if (response.status !== 200) {
     return failure('http', response.status, `HTTP ${String(response.status)}`);
@@ -191,7 +191,7 @@ const classifyPage = (response: TransportResponse): Classified<'account'> => {
 };
 
 /**
- * Classifies one answer in R10's order: challenge, TradeError (an `error` object at any status, or a
+ * Classifies one answer in the order: challenge, TradeError (an `error` object at any status, or a
  * bare 429), http, shape, the parsed answer. A TradeError is never an `Ok`.
  */
 export const classify = <K extends SendKind>(
@@ -222,7 +222,7 @@ export const classify = <K extends SendKind>(
 };
 
 /**
- * S22 R6: PoE1's leagues list (`GET /api/leagues`) in R10's order, parsed by `PoeLeaguesAnswer`; every
+ * PoE1's leagues list (`GET /api/leagues`) in the order, parsed by `PoeLeaguesAnswer`; every
  * other PoE1 answer is the trade2 shape and goes through `classify`.
  */
 export const classifyPoe1Leagues = (

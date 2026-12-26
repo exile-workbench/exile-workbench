@@ -1,4 +1,4 @@
-// S13 R22: the blended drop key, the learned EWMA over S4's class prior with the read clamped at 20.
+// The blended drop key, the learned EWMA over the class prior with the read clamped at 20.
 import type { KeyedStat, LiquidityRow, LiquidityView, StatFilter } from '../types.ts';
 import { valueKeyOf } from './value-key.ts';
 
@@ -20,7 +20,7 @@ export const blendedKey = (prior: number, row: LiquidityRow | null): KeyedStat =
   };
 };
 
-/** R22's lookup: the value key's row first, else the first trade id's row, else the prior. */
+/** The value key's row first, else the first trade id's row, else the prior. */
 export const keyedStat = (
   stat: Pick<StatFilter, 'tradeIds' | 'sourceTiers' | 'sourceNames'>,
   ctx: { readonly prior: number; readonly view: LiquidityView },

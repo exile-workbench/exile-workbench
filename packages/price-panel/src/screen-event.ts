@@ -1,4 +1,4 @@
-// What main tells the overlay's page about an Alt+G press (S39 R2-R4): draw an answer or a plain failure at the press's cursor, or take the labels off and confirm it by number: the two event names, screenEventOf, clearedSeqOf.
+// What main tells the overlay's page about an Alt+G press: draw an answer or a plain failure at the press's cursor, or take the labels off and confirm it by number: the two event names, screenEventOf, clearedSeqOf.
 import { VisionAnswerSchema, type VisionAnswer } from '@exile-workbench/contracts/vision';
 import { z } from 'zod';
 

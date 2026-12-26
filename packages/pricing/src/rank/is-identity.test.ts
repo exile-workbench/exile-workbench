@@ -1,4 +1,4 @@
-// @layer unit. S4 R8 / AC11: the PoE2 identity list, each kind of stat answered true or false.
+// @layer unit. The PoE2 identity list, each kind of stat answered true or false.
 import { describe, expect, it } from 'vitest';
 import type { StatFilter } from '../types.ts';
 import { isIdentity } from './is-identity.ts';

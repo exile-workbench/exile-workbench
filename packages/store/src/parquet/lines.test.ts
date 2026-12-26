@@ -1,5 +1,5 @@
-// @layer module. S18 R11, AC12: a stream's lines in day order from fresh Parquet days or the JSONL, each with its JSONL pointer, in bounded batches.
-// eslint-disable-next-line no-restricted-imports -- AC12 builds a temp archive folder with Parquet days beside the JSONL (S18 constraints)
+// @layer module. A stream's lines in day order from fresh Parquet days or the JSONL, each with its JSONL pointer, in bounded batches.
+// eslint-disable-next-line no-restricted-imports -- the test builds a temp archive folder with Parquet days beside the JSONL
 import { appendFileSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';

@@ -1,4 +1,4 @@
-// @layer unit. S5 R13, R14, R16: price_checks rows commit as handed, the 48 h cache reads exactly R14's filter.
+// @layer unit. price_checks rows commit as handed, the 48 h cache reads exactly the filter.
 import type Database from 'better-sqlite3';
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';

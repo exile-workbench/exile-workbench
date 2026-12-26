@@ -1,4 +1,4 @@
-// @layer unit. S29 R1: the scanner job's schedule, its presence policy and its enabled rule.
+// @layer unit. The scanner job's schedule, its presence policy and its enabled rule.
 import { LeagueIdSchema, type LeagueId } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';
 import { scannerJobSpec } from './job.ts';

@@ -1,4 +1,4 @@
-// @layer module. S30 R1, AC1, AC2: one drain per open store through the module registry. A PoE1 run of the recorded PoE1
+// @layer module. One drain per open store through the module registry. A PoE1 run of the recorded PoE1
 // market learns into the PoE1 store only, a PoE2 run into PoE2's only, and a PoE1 read error stays in the PoE1 status.
 // eslint-disable-next-line no-restricted-imports -- the drain yields real macrotasks between its chunks, the test yields with it
 import { setImmediate as nextMacrotask } from 'node:timers/promises';
@@ -31,7 +31,7 @@ const LEAGUES = {
 const CATEGORY = 'One-Handed Sword';
 const MAX_TURNS = 400;
 
-/** The rungs the old ladder recorded on its PoE1 sword market (S23's fixture): five drops of five stats. */
+/** The rungs the old ladder recorded on its PoE1 sword market (the PoE1 pricing run's fixture): five drops of five stats. */
 const recordedRungs = (): readonly PriceRung[] => {
   const file = parseJson(
     readFixture('packages/pricing/test/fixtures/old-pricer/full-ladder.json'),

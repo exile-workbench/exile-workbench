@@ -1,4 +1,4 @@
-// @layer unit. S48 R33, D-S48-18 / AC28: who fills a slot of a built-in Hub screen: the first ready plugin by name whose files were served, the others told who took it.
+// @layer unit. Who fills a slot of a built-in Hub screen: the first ready plugin by name whose files were served, the others told who took it.
 import type { PluginManifest, PluginState } from '@exile-workbench/contracts/plugins';
 import { describe, expect, it } from 'vitest';
 import { slotRowsOf } from './plugin-slots.ts';

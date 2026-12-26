@@ -1,5 +1,5 @@
-// @layer module. S30 R9, AC10, D-S30P-7: step 4 for PoE1 over a migrated state file through real DuckDB: one listing once across both vanish tables, and the state M3b ships.
-// eslint-disable-next-line no-restricted-imports -- the step reads a temp data folder the test builds (S18 constraints)
+// @layer module. Step 4 for PoE1 over a migrated state file through real DuckDB: one listing once across both vanish tables, and a state file without them.
+// eslint-disable-next-line no-restricted-imports -- the step reads a temp data folder the test builds
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';

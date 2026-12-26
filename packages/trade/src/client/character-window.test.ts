@@ -1,4 +1,4 @@
-// @layer module. S35 R2, R5, R8, A1: the PoE1 character window through the client: paths on the stash call's host, the
+// @layer module. The PoE1 character window through the client: paths on the stash call's host, the
 // families, home only, GGG's text verbatim, the record's stream kind; and the door's adapter over the client's errors.
 import { describe, expect, it } from 'vitest';
 import { callResultOf, poe1CharacterDepsOf } from '../agent/characters/poe1-calls.ts';

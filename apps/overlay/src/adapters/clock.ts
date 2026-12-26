@@ -7,9 +7,9 @@ export type Clock = {
   readonly wait: (ms: number) => Promise<void>;
   /** Runs `tick` every `ms` until the returned stop is called. */
   readonly every: (ms: number, tick: () => void) => () => void;
-  /** Runs `run` once after `ms` unless the returned cancel is called first (S21 R16's reconnect). */
+  /** Runs `run` once after `ms` unless the returned cancel is called first (the bus client's reconnect). */
   readonly after: (ms: number, run: () => void) => () => void;
-  /** A number in [0, 1): the bus reconnect's jitter (S21 R16). */
+  /** A number in [0, 1): the bus reconnect's jitter. */
   readonly random: () => number;
 };
 

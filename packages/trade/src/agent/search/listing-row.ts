@@ -1,4 +1,4 @@
-// S34 R16 (S1:219): one fetched trade entry as the agent's listing row, its price in divine at the game's rates.
+// One fetched trade entry as the agent's listing row, its price in divine at the game's rates.
 import type { AgentSearchListing, Rates, Trade2Listing } from '@exile-workbench/contracts';
 
 /** Chaos per unit of the currency, chaos itself 1; null when the rates name none. */
@@ -23,7 +23,7 @@ const divineOf = (
   return chaos === null || rates === null ? null : (price.amount * chaos) / rates.divine;
 };
 
-/** S1:219: a `fee` present and not null, or `account.online` truthy by JavaScript's rule; null when no account. */
+/** A `fee` present and not null, or `account.online` truthy by JavaScript's rule; null when no account. */
 const onlineOf = (listing: Trade2Listing['listing']): boolean | null => {
   if (listing.fee !== undefined) {
     return true;

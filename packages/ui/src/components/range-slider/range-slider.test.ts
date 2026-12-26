@@ -1,4 +1,4 @@
-// @layer module. S15c Task 11 (R33, AC45): the typed fields commit on Enter or blur, and an out-of-range value is marked and clamped.
+// @layer module. The typed fields commit on Enter or blur, and an out-of-range value is marked and clamped.
 // @vitest-environment happy-dom
 import { mount } from '@vue/test-utils';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';

@@ -1,4 +1,4 @@
-// The third-party licence texts of the package (S38 R7, AC13): the vendored upstreams, Node, every npm package a bundle or an addon can hold and every crate of ew-backup.exe. A package with neither a licence text nor a licence id is refused. Exports STARTS, EXTENSION_START, npmClosure, crates, vendorLicence, licenceOf, bundledPackages, writeLicences.
+// The third-party licence texts of the package: the vendored upstreams, Node, every npm package a bundle or an addon can hold and every crate of ew-backup.exe. A package with neither a licence text nor a licence id is refused. Exports STARTS, EXTENSION_START, npmClosure, crates, vendorLicence, licenceOf, bundledPackages, writeLicences.
 import { spawnSync } from 'node:child_process';
 import {
   existsSync,
@@ -242,7 +242,7 @@ export const writeLicences = ({ root, out, cargo, bundles }) => {
     ...keptTexts(root),
     { name: 'npm-packages.txt', text: joined(npm) },
     { name: 'rust-crates.txt', text: joined(crates(root, cargo)) },
-    // R26: our own licence and the list of the parts, both the repository's files.
+    // Our own licence and the list of the parts, both the repository's files.
     ...['LICENSE', 'THIRD_PARTY.md'].map((name) => ({
       name,
       text: readFileSync(join(root, name), 'utf8'),

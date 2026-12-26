@@ -1,4 +1,4 @@
-// The pass under way (S8 R5, R6, S17 R1): which type to download next and how failures count, an immutable value. A pass
+// The pass under way: which type to download next and how failures count, an immutable value. A pass
 // holds its type list: the 21 NINJA_TYPES at background, the 14 exchange types at click.
 import { NINJA_TYPES, type NinjaType } from '@exile-workbench/contracts';
 
@@ -19,7 +19,7 @@ type PassState = {
   /** The types this pass downloads, in NINJA_TYPES order. */
   readonly types: readonly NinjaType[];
   readonly answered: TypeMap<Answered>;
-  /** Failures that counted against their type (R6). */
+  /** Failures that counted against their type. */
   readonly counted: TypeMap<number>;
   /** Types that failed in this pass, counted or not. */
   readonly failedOnce: readonly NinjaType[];

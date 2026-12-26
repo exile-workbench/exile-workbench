@@ -1,4 +1,4 @@
-// The meta.put coalescing map (S5 R17, timers table): one pending value per key, the newest wins, one queued op per key.
+// The meta.put coalescing map: one pending value per key, the newest wins, one queued op per key.
 
 export type Pending = {
   readonly value: string;

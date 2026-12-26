@@ -1,4 +1,4 @@
-// @layer e2e. S42 AC6, AC30 in PoE1: the rows of `upgrades` on a real PoB against `try` on their handles, and the queries of two engines. The market is recorded: no request leaves.
+// @layer e2e. PoE1: the rows of `upgrades` on a real PoB against `try` on their handles, and the queries of two engines. The market is recorded: no request leaves.
 import { describe, expect, it } from 'vitest';
 import { onMarket, worthOf } from './market-parts.testkit.ts';
 

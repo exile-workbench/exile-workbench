@@ -1,4 +1,4 @@
-// @layer unit. S6 R24's table: each client error's status, code, message and Retry-After.
+// @layer unit. Each client error's status, code, message and Retry-After.
 import { bankRefusalReason } from '@exile-workbench/trade';
 import { describe, expect, it } from 'vitest';
 import {

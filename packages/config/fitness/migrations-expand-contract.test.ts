@@ -1,4 +1,4 @@
-// @layer module. R20, TS-DATA-12: a release migration only expands, read from the repo's migration folders and planted trees.
+// @layer module. TS-DATA-12: a release migration only expands, read from the repo's migration folders and planted trees.
 import { describe, expect, it } from 'vitest';
 import { repoRoot, tree } from './cruise.ts';
 import { expandContractViolations, readMigrations } from './migration-files.ts';

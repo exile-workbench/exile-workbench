@@ -1,4 +1,4 @@
-// The job registry (S10 R1-R5, R16, R20): Registry of every job by name and owner, its presence, exe, state rule and rows.
+// The job registry: Registry of every job by name and owner, its presence, exe, state rule and rows.
 import { win32 } from 'node:path';
 import type { Game, JobRunRow, Result, WorkerRow } from '@exile-workbench/contracts';
 import type { JobHistoryPort, JobStatePort } from './child-job.ts';
@@ -18,13 +18,13 @@ import {
 import type { JobRunDraft } from './run-record.ts';
 import type { PresenceState } from './schedule.ts';
 
-/** A worker row: the engine's status, the job kind and the running child's last valid line (R1). */
+/** A worker row: the engine's status, the job kind and the running child's last valid line. */
 export type JobRow = JobStatus & Pick<WorkerRow, 'kind' | 'progress'>;
 
-/** `ctx.jobs.state` (R16): the durable state of the calling module's jobs, keys checked before any port call. */
+/** `ctx.jobs.state`: the durable state of the calling module's jobs, keys checked before any port call. */
 export type JobStateApi = JobStatePort;
 
-/** The `job_runs` port of the registry: rows read carry their id, an append answers it (R20). */
+/** The `job_runs` port of the registry: rows read carry their id, an append answers it. */
 type RegistryHistoryPort = {
   readonly newest: (job: string, n: number) => Result<readonly JobRunRow[], unknown>;
   readonly newestChanged: (job: string) => Result<JobRunRow | null, unknown>;
@@ -35,10 +35,10 @@ export type JobRegistryDeps = {
   readonly clock: MonotonicClock;
   readonly wallMs: () => number;
   readonly rng: () => number;
-  /** `peers.game()` (R4): `running`, and the report's `game` for `pause-while-other-game` only (S28 R7). */
+  /** `peers.game()`: `running`, and the report's `game` for `pause-while-other-game` only. */
   readonly game: () => { readonly running: boolean | null; readonly game?: Game };
   readonly spawn: Spawn;
-  /** The folder of the running bundle, from the composition root (R5). */
+  /** The folder of the running bundle, from the composition root. */
   readonly binDir: string;
   readonly history: RegistryHistoryPort;
   readonly state: JobStatePort;
@@ -50,7 +50,7 @@ export type JobRegistryDeps = {
 type FoundJob = {
   readonly job: M2Job;
   readonly owner: string;
-  /** The newest row read at define or written since (R20). */
+  /** The newest row read at define or written since. */
   readonly last: () => JobRunRow | null;
 };
 
@@ -64,7 +64,7 @@ export type JobRegistry = {
 
 type Entry = FoundJob & { readonly name: string };
 
-// R4: whatever the report's `game`, only `running` decides.
+// Whatever the report's `game`, only `running` decides.
 const presenceOf = (running: boolean | null): PresenceState => {
   if (running === null) {
     return 'unknown';
@@ -74,7 +74,7 @@ const presenceOf = (running: boolean | null): PresenceState => {
 
 type Report = ReturnType<JobRegistryDeps['game']>;
 
-/** S28 R7: one overlay runs one game, so a report speaks only of the game it names. */
+/** One overlay runs one game, so a report speaks only of the game it names. */
 const otherGamePresence = (game: Game | null, report: Report): PresenceState => {
   if (game === null || report.game === undefined || report.running === null) {
     return 'unknown';
@@ -92,7 +92,7 @@ const presenceFor = (spec: Pick<JobSpec, 'game' | 'presence'>, report: Report): 
     ? otherGamePresence(spec.game, report)
     : presenceOf(report.running);
 
-// R5: a bare name is a file in binDir, an absolute path runs as given, any other relative path is a caller's bug.
+// A bare name is a file in binDir, an absolute path runs as given, any other relative path is a caller's bug.
 const resolveExe = (binDir: string, exe: string): string => {
   if (win32.isAbsolute(exe)) {
     return exe;
@@ -103,7 +103,7 @@ const resolveExe = (binDir: string, exe: string): string => {
   return win32.join(binDir, exe);
 };
 
-/** The history port one job's engine reads at define and appends to: it keeps the newest row, no read of its own (R20). */
+/** The history port one job's engine reads at define and appends to: it keeps the newest row, no read of its own. */
 const trackedHistory = (
   history: RegistryHistoryPort,
 ): { readonly port: JobHistoryPort; readonly last: () => JobRunRow | null } => {
@@ -119,7 +119,7 @@ const trackedHistory = (
     newestChanged: (job) => history.newestChanged(job),
     append: async (row) => {
       const answer = await history.append(row);
-      // A given-up run's append can land after a newer run's (R14): only a newer id replaces `last`.
+      // A given-up run's append can land after a newer run's: only a newer id replaces `last`.
       if (answer.ok && answer.value.id > (last?.id ?? -1)) {
         last = { id: answer.value.id, ...row };
       }
@@ -162,7 +162,7 @@ const childJob = (spec: ChildSpec, deps: JobRegistryDeps, history: JobHistoryPor
     exe: resolveExe(deps.binDir, spec.command.exe),
   });
 
-/** R16, R3: the rule on the owning module, then the key rule, both before the port sees the call. */
+/** The rule on the owning module, then the key rule, both before the port sees the call. */
 const ownedState = (o: {
   readonly module: string;
   readonly owner: (job: string) => string | null;
@@ -192,7 +192,7 @@ const rowOf = (job: M2Job): JobRow => ({
   progress: job.kind === 'child' ? job.progress() : null,
 });
 
-/** One registry per daemon (R2): jobs in definition order, each under the module that defined it. */
+/** One registry per daemon: jobs in definition order, each under the module that defined it. */
 export const createJobRegistry = (deps: JobRegistryDeps): JobRegistry => {
   const entries = new Map<string, Entry>();
   const define = (module: string, spec: JobSpec): M2Job => {

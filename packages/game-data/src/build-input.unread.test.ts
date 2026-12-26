@@ -1,4 +1,4 @@
-// @layer module. S6 R15: a copy with a section EE2 did not read is line-not-read naming its first line, and no section EE2 reads or skips by design (note, flavour, help, state, requirements) refuses a copy that prices.
+// @layer module. A copy with a section EE2 did not read is line-not-read naming its first line, and no section EE2 reads or skips by design (note, flavour, help, state, requirements) refuses a copy that prices.
 // eslint-disable-next-line no-restricted-imports -- the test serves the generated data folder beside the bundle and lists the corpus folder, which readFixture cannot
 import { readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -15,7 +15,7 @@ const HEAD = 'Item Class: Rings\nRarity: Rare\nDoom Knot\nRuby Ring\n--------\nI
 const EXPLICIT =
   '--------\n{ Prefix Modifier "Sanguine" (Tier: 3) — Life }\n+64(60-69) to maximum Life\n';
 // The copies EE2 answers a parse error for today (item.unknown): line-not-read before this check existed. EE2
-// aa52f640 (D-EE2-11) drops the bases Wyrm Quarterstaff, Ultra Greatsword and Armoured Cap and the gem Elemental
+// aa52f640 drops the bases Wyrm Quarterstaff, Ultra Greatsword and Armoured Cap and the gem Elemental
 // Armament III from its items table, so the four pre-1.0 copies on them join.
 const PARSE_ERRORS = [
   'items/spec-hand-quarterstaff-physical.txt',
@@ -97,7 +97,7 @@ describe('buildInput unread lines', () => {
     expect(input?.stats.map((s) => s.tradeIds.join('+'))).toContain('explicit.stat_1366840608');
   });
 
-  // S6 R14 amendment (11.12.2026): a crest shield (Blacksteel Crest Shield: armour 145, energy shield 40 in
+  // A crest shield (Blacksteel Crest Shield: armour 145, energy shield 40 in
   // en/items.ndjson) is a CrestShield, priced, and its defence lines are armour-local (folded into item.armour and
   // item.energy_shield), never the global twins. Since EE2 66029a3d the category enum spells it as the data does (no
   // ee2/0011 mapping needed).
@@ -132,7 +132,7 @@ describe('buildInput unread lines', () => {
     expect(JSON.stringify(input)).toContain('"CrestShield"');
   });
 
-  // S6 R15 (13.12.2026): a trap is priced as a weapon. EE2's own rows spell its category TrapTool (275b5aa1), so the
+  // A trap is priced as a weapon. EE2's own rows spell its category TrapTool (275b5aa1), so the
   // kind PORTED holds is that spelling: a trap was "item kind not ported: TrapTool" while the list said Trap.
   it('a rare Lead Trap is a priced TrapTool and its search asks the category of a trap', () => {
     const text = [
@@ -180,7 +180,7 @@ describe('buildInput unread lines', () => {
     }
   });
 
-  // helmet-unique-unidentified-no-implicit.txt left this list: its base Armoured Cap is gone at EE2 aa52f640 (D-EE2-11).
+  // helmet-unique-unidentified-no-implicit.txt is not here: EE2 aa52f640 has no Armoured Cap, its base.
   it('an unidentified waystone prices as before', () => {
     for (const name of ['waystone-rare-unidentified.txt']) {
       expect(reasonOf(readFixture(`${FOLDER}/tfx/${name}`)), name).toBe('input');
@@ -203,12 +203,11 @@ describe('buildInput unread lines', () => {
     expect(reasonOf(`${ring}--------\n+10% to Fire Resistance (added rune)\n`)).toBe('input');
   });
 
-  // Release-day rehearsal (PoE2 1.0, our EE2 data pinned before it): synthetic copies, since no 1.0 copy exists yet.
+  // Synthetic copies with a line of a newer game version than the EE2 data.
   describe('a copy from a client newer than our data', () => {
     const NEW_SUFFIX =
       '{ Suffix Modifier "of Conquest" (Tier: 1) — Attribute }\n+3 to Level of all Conquest Skills';
 
-    // (S6 R15): priced on the known lines, the line named.
     it('one unknown modifier line beside known ones prices partial, naming the line and its type', () => {
       const ring = readFixture(RING);
       const text = ring.replace(
@@ -234,7 +233,7 @@ describe('buildInput unread lines', () => {
       expect(built.value.rung0Hash).not.toBe(plain.value.rung0Hash);
     });
 
-    // Review C1, C2: only the caller that opts in (the user's price check) gets a partial; every other refuses as on main.
+    // Only the caller that opts in (the user's price check) gets a partial; every other refuses as on main.
     it('without allowPartial the same copy refuses unmapped-lines exactly as before, and so does a listing with such a line (market watch)', () => {
       const ring = readFixture(RING);
       const refused = {
@@ -274,7 +273,7 @@ describe('buildInput unread lines', () => {
       expect(fromListing.ok ? 'priced' : fromListing.error.reason).toBe('unmapped-lines');
     });
 
-    // Review W2: one known stat is too thin a search to price on; two are the least.
+    // One known stat is too thin a search to price on; two are the least.
     it('with allowPartial a copy whose ladder keeps one known stat refuses unmapped-lines, one that keeps two prices partial', () => {
       const head =
         'Item Class: Rings\nRarity: Rare\nRune Loop\nPrismatic Ring\n--------\nItem Level: 79\n--------\n';

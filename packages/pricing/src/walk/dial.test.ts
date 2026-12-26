@@ -1,4 +1,4 @@
-// @layer unit. S4 R12, R13, R14: the zero-market dial after rung 0, each step measured from the original min,
+// @layer unit. The zero-market dial after rung 0, each step measured from the original min,
 // and a rung that moves no bound buys no search.
 import { describe, expect, it } from 'vitest';
 import { drive } from '../testing/drive.ts';

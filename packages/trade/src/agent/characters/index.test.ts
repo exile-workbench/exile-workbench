@@ -1,5 +1,5 @@
-// @layer module (the fixtures read from disk). S35 R1, R4, R5, R8 through the doors' entries over the test rig: the
-// strict query (AC1), the refusals and their scrub (AC8), PoB2's login before any grant (AC4), 401 and 403 (AC5).
+// @layer module (the fixtures read from disk). The rules through the doors' entries over the test rig: the
+// strict query, the refusals and their scrub, PoB2's login before any grant, 401 and 403.
 import { AgentCharacterQuerySchema, AgentCharactersQuerySchema } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';
 import { readAgentQuery } from '../strict-query.ts';
@@ -150,7 +150,7 @@ describe('refusals', () => {
     ).toEqual([
       [503, "PoB2's settings path is not set: set agent.pob2Settings to PoB2's Settings.xml", 0, 1],
       [503, fixtureError(poe2, 'loginMissing'), 0, 1],
-      // S46 R2: an expired pass with a refresh token is renewed first; the rig's token host answers 500.
+      // An expired pass with a refresh token is renewed first; the rig's token host answers 500.
       [503, POB2_RENEW_TEXT.failed, 0, 1],
       [503, POB2_RENEW_TEXT.failed, 0, 1],
     ]);

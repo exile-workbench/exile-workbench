@@ -1,4 +1,4 @@
-// @layer module. S3 R13, AC13a: a click's two chunks over the real bank. A stop answer of chunk 0 reaches chunk 1's waiting acquire before the bank releases it.
+// @layer module. A click's two chunks over the real bank. A stop answer of chunk 0 reaches chunk 1's waiting acquire before the bank releases it.
 import { flush } from '@exile-workbench/config/testing';
 import { LeagueIdSchema, ListingIdSchema, QueryIdSchema } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';

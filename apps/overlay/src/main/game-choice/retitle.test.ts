@@ -1,4 +1,4 @@
-// @layer unit. S24 R19b, AC13c, AC13d: the same-game restart's decision, its cap, and the restart records the relaunch
+// @layer unit. The same-game restart's decision, its cap, and the restart records the relaunch
 // carries (retitleArgs in switch.ts builds them).
 import { describe, expect, it } from 'vitest';
 import { flagOf } from './choice.ts';

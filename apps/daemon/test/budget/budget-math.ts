@@ -1,7 +1,7 @@
-// The budget tests' pure math (S7 R16, R17): the start median and p100, the WorkingSet64 parse and the memory verdict.
+// The budget tests' pure math: the start median and p100, the WorkingSet64 parse and the memory verdict.
 // Tested in game-closed.test.ts, outside the budget leg, so they run while the game runs.
 
-// R17's MB is the binary megabyte (MiB, owner decision): 150 MB = 150 * 1024 * 1024 = 157286400 bytes.
+// A budget's MB is the binary megabyte (MiB): 150 MB = 150 * 1024 * 1024 = 157286400 bytes.
 export const MB = 1024 * 1024;
 
 export type Budget = {

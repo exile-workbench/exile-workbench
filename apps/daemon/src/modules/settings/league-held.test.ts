@@ -1,4 +1,4 @@
-// @layer unit. S48 R27, D-S48-14 / AC22: the held list with each league's dates as GGG sent them, over the recorded PoE1 list; no site.
+// @layer unit. The held list with each league's dates as GGG sent them, over the recorded PoE1 list; no site.
 import { readFixture } from '@exile-workbench/config/testing';
 import {
   PoeLeaguesAnswerSchema,

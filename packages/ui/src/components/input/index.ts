@@ -1,2 +1,2 @@
-// The kit's text field (S14 HS6).
+// The kit's text field.
 export { default as Input } from './Input.vue';

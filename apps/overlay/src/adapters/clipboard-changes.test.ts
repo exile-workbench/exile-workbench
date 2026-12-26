@@ -1,4 +1,4 @@
-// @layer module. S6 R55, AC65: Windows' own count of clipboard changes, read in process through koffi. No content is read and nothing is written.
+// @layer module. Windows' own count of clipboard changes, read in process through koffi. No content is read and nothing is written.
 import { createRequire } from 'node:module';
 import { describe, expect, it } from 'vitest';
 import { createClipboardChanges } from './clipboard-changes.ts';

@@ -1,4 +1,4 @@
-// @layer unit. S14 AC23, AC33, R20, R31: hubFetch sends with the token and answers each outcome, hubRead parses by its schema, readErrorText answers one line per kind.
+// @layer unit. hubFetch sends with the token and answers each outcome, hubRead parses by its schema, readErrorText answers one line per kind.
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';
 import {

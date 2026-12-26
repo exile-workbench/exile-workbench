@@ -1,5 +1,5 @@
-// @layer module. S3 R24, AC24: fetch, node:https and undici live only in packages/trade/src/http, the GGG host only in the own transport, and the transport module is reached only through the trade barrel.
-// S17 R27: apps/overlay/src/main/ee2-prices is no HTTP folder.
+// @layer module. fetch, node:https and undici live only in packages/trade/src/http, the GGG host only in the own transport, and the transport module is reached only through the trade barrel.
+// apps/overlay/src/main/ee2-prices is no HTTP folder.
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Linter } from 'eslint';
@@ -13,7 +13,7 @@ const repoRoot = fileURLToPath(new URL('../../../', import.meta.url));
 const FIXTURES = 'packages/config/fitness/fixtures/http-boundary/lint';
 const OWN = 'packages/trade/src/http/own.ts';
 
-// The four rules R24 names, each block of the real config kept with its files and ignores. The rules are
+// The four boundary rules, each block of the real config kept with its files and ignores. The rules are
 // syntax-only, so the untyped parser does: no plugin, no type program.
 const BOUNDARY_RULES = [
   'no-restricted-globals',
@@ -65,7 +65,7 @@ const OUTSIDE = [
 const GGG = /GGG host is reached only through the trade transport/;
 
 describe('http boundary', () => {
-  // S6: the overlay main and build lift only the fs and child_process bans, so network code there stays refused.
+  // The overlay main and build lift only the fs and child_process bans, so network code there stays refused.
   it.each(['apps/overlay/src/main/x.ts', 'apps/overlay/build/x.ts'])(
     'a node:http import and a fetch call in %s fail ESLint',
     (path) => {
@@ -78,7 +78,7 @@ describe('http boundary', () => {
     },
   );
 
-  // eslint-disable-next-line no-restricted-syntax -- the plan's test name (AC24) names the host the rule is about
+  // eslint-disable-next-line no-restricted-syntax -- the test name names the host the rule is about
   it('a fixture calling fetch or globalThis.fetch or importing node:https or undici outside packages/trade/src/http fails ESLint, a non-transport file inside it naming pathofexile.com fails, a module outside packages/trade importing the transport fails dependency-cruiser, and the transport file and the named overlay paths pass', async () => {
     for (const name of NETWORK) {
       for (const path of OUTSIDE) {
@@ -113,7 +113,7 @@ describe('http boundary', () => {
     ]);
     expect(planted.violations.map((v) => v.from)).not.toContain('packages/trade/src/index.ts');
 
-    // R24 names the overlay paths (X34) that may call fetch, the exclusion lives in eslint/index.js. S17 R27 took ee2-prices out.
+    // The overlay paths that may call fetch: the exclusion lives in eslint/index.js.
     for (const path of [
       'apps/overlay/src/main/daemon-client/client.ts',
       'apps/overlay/src/poe2-panel/poe2-adapter.ts',
@@ -151,7 +151,7 @@ describe('http boundary', () => {
     ]);
   });
 
-  // S17 R27: the overlay's EE2 reads reach the daemon through its client, so a fetch in ee2-prices is refused.
+  // The overlay's EE2 reads reach the daemon through its client, so a fetch in ee2-prices is refused.
   it('apps/overlay/src/main/ee2-prices is no HTTP folder and a planted fetch there fails the rule', () => {
     for (const name of NETWORK) {
       const path = 'apps/overlay/src/main/ee2-prices/planted.ts';

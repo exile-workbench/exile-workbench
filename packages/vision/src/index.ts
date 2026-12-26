@@ -1,4 +1,4 @@
-// @exile-workbench/vision: what a read screen says (S39): the name index, the lines and the decision, no price, no store, no Windows (R22).
+// @exile-workbench/vision: what a read screen says: the name index, the lines and the decision, no price, no store, no Windows.
 export { decideScreen } from './decide.ts';
 export type { ItemDecision, ListDecision, ListRow } from './decision.ts';
 export { createNameIndex } from './name-index.ts';

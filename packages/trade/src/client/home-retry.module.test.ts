@@ -1,4 +1,4 @@
-// @layer module. S27 R17 / AC9: the one retry on home after a granted non-home identity sent nothing, lost its transport or met an answer that is not GGG's, over fake transports, a fake bank and a fake archive.
+// @layer module. The one retry on home after a granted non-home identity sent nothing, lost its transport or met an answer that is not GGG's, over fake transports, a fake bank and a fake archive.
 import type { Result } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';
 import type {

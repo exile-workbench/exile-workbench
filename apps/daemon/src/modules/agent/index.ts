@@ -1,5 +1,5 @@
-// The agent module (S34 R1, R2, R10; S35; S43 R15): the old PoB client's doors under /v1 in one scope behind the root's guards, the hour
-// counters /status and /v1/status read, and the door routes wave 1 fills.
+// The agent module: the doors for an outside agent under /v1 in one scope behind the root's guards, the hour
+// counters /status and /v1/status read, and the door routes.
 import { isAbsolute } from 'node:path';
 import { createCharacterAllowance, createHourCounter } from '@exile-workbench/trade';
 import { z } from 'zod';
@@ -22,7 +22,7 @@ const HOUR_MS = 3_600_000;
 // The instants one counter keeps: far above any hour the bank allows, a bound on memory only.
 const COUNTER_MAX = 10_000;
 
-/** Every door's parts over the module context; absent `storeFor` and `gameDataOf` read as PoE2 only (D-S25-4). */
+/** Every door's parts over the module context; absent `storeFor` and `gameDataOf` read as PoE2 only. */
 const routePartsOf = (
   ctx: BaseContext,
   own: Pick<AgentRouteParts, 'searches' | 'fetches' | 'signal'>,
@@ -60,11 +60,11 @@ const routePartsOf = (
 
 export const agentModule = defineModule({
   name: 'agent',
-  // R1: after every door's peer module; each is read as an optional peer or its /status row, never required.
+  // After every door's peer module; each is read as an optional peer or its /status row, never required.
   dependsOn: ['trade', 'ninja', 'ninja-poe1', 'price', 'builds'],
-  // R1: the module never fails the daemon's start.
+  // The module never fails the daemon's start.
   optional: true,
-  // S35 R4, D-S35-2: PoB2's Settings.xml, an absolute path, no default (the old default named the user's machine).
+  // PoB2's Settings.xml, an absolute path, no default (the old default named the user's machine).
   settings: z.strictObject({
     pob2Settings: z
       .string()
@@ -84,7 +84,7 @@ export const agentModule = defineModule({
     const fetches = counter();
     const stopping = new AbortController();
     const parts = routePartsOf(ctx, { searches, fetches, signal: stopping.signal });
-    // S35 R7: the one character allowance of the daemon, both games' doors.
+    // The one character allowance of the daemon, both games' doors.
     const allowance = createCharacterAllowance(ctx.clock.monoMs);
     const characters = charactersDoorsOf(ctx, {
       allowance,
@@ -103,7 +103,7 @@ export const agentModule = defineModule({
       nowMs: ctx.clock.nowMs,
       archive: parts.archive,
     };
-    // S42 R2: each door once, so a route and the peer share one flight and one cache.
+    // Each door once, so a route and the peer share one flight and one cache.
     const doors = {
       search: searchDoorOf(parts),
       price: priceDoorOf(parts, priceDeps),

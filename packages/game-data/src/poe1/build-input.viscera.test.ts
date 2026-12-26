@@ -1,4 +1,4 @@
-// @layer module. S23 R10a, AC8a (09.12.2026): a copied Viscera (3.30, rarity-less, one modifier) is searched as APT
+// @layer module. A copied Viscera (3.30, rarity-less, one modifier) is searched as APT
 // searches it, by its slot's trade category and its modifier, at 0 poe.ninja reads; before 3.30's APT support it
 // refused not-ported.
 import { LeagueIdSchema } from '@exile-workbench/contracts';

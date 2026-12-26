@@ -1,4 +1,4 @@
-// @layer unit. The family limiter (R5, R6): a slot held across a resync that creates windows is counted in them.
+// @layer unit. The family limiter: a slot held across a resync that creates windows is counted in them.
 import { describe, expect, it } from 'vitest';
 import { createFamilyLimiter } from './family-limiter.ts';
 import { parseRateHeaders } from './headers.ts';

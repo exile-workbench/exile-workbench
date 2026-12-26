@@ -1,4 +1,4 @@
-// The overlay's /trade2/* routes (S6 R24, X35) and APT's /trade/* routes (S22 R10-R12): search, fetch, exchange, leagues and trade data through each game's client at priority click.
+// The overlay's /trade2/* routes and APT's /trade/* routes: search, fetch, exchange, leagues and trade data through each game's client at priority click.
 import {
   ID_MAX_LENGTH,
   ApiErrorSchema,
@@ -26,19 +26,19 @@ import {
 } from './error-map.ts';
 
 /**
- * R24: a body over this many bytes is 413. TS-MOD-26: the bound on what is forwarded to
+ * A body over this many bytes is 413. TS-MOD-26: the bound on what is forwarded to
  * the trade site, the largest legitimate body the repository holds (2730 bytes, a search in the browser extension's
- * golden fixtures) times twenty-four, down from the 1 MiB S3's client still checks.
+ * golden fixtures) times twenty-four.
  */
 export const PROXY_BODY_CAP_BYTES = 65_536;
 /**
  * EE2 fetches 10 ids at a time: up to 10 pass (one GGG fetch), more is 400 before any grant. Two chunks in a row
- * could outlast the overlay's trade hop, TRADE2_CLICK_CALL_BOUND_MS plus 5 s (in-game 01.11 D4).
+ * could outlast the overlay's trade hop, TRADE2_CLICK_CALL_BOUND_MS plus 5 s.
  */
 const FETCH_MAX_IDS = 10;
 const ORIGIN = 'overlay';
 const DATA_NAMES = ['stats', 'items'] as const;
-// S3's client names the same two (packages/trade client/types.ts), its barrel does not export the type.
+// The trade client names the same two (packages/trade client/types.ts), its barrel does not export the type.
 type TradeDataName = (typeof DATA_NAMES)[number];
 
 export type TradeProxyDeps = {
@@ -50,7 +50,7 @@ export type TradeProxyDeps = {
   readonly rateHeaders: (family: Family) => Readonly<Record<string, string>>;
 };
 
-/** S22 R10: APT's PoE1 routes, the configured league `ctx.leagueOf('poe1')`. */
+/** APT's PoE1 routes, the configured league `ctx.leagueOf('poe1')`. */
 export type Poe1ProxyDeps = {
   readonly client: () => Poe1TradeClient | undefined;
   readonly league: () => string | null;
@@ -70,16 +70,16 @@ const LeagueParams = z.strictObject({ league: z.string() });
 // The cap does not reach a wildcard (TS-MOD-26): at most ten of the longest ListingIds and their nine commas.
 const FETCH_MAX_IDS_TEXT = FETCH_MAX_IDS * (ID_MAX_LENGTH.listingId + 1) - 1;
 const FetchParams = z.strictObject({ '*': z.string().max(FETCH_MAX_IDS_TEXT) });
-// EE2 builds the query string: other keys pass, `query` is the search id, bounded as S3's QueryId.
+// EE2 builds the query string: other keys pass, `query` is the search id, bounded as the trade client's QueryId.
 const FetchQuery = z.looseObject({ query: z.string().max(ID_MAX_LENGTH.queryId).default('') });
 const DataParams = z.strictObject({ name: z.string() });
-// The raw text S3 validates itself (R5, R6): absent passes as '' as before. A character is at least one byte, so the
+// The raw text the trade client validates itself: absent passes as '' as before. A character is at least one byte, so the
 // parser's byte cap answers 413 before this bound can refuse.
 const ProxyBody = z.string().max(PROXY_BODY_CAP_BYTES).optional();
 const FastifyErrorSchema = z.looseObject({ code: z.string() });
 
 // Answers are sent as JSON text, so these schemas declare the contract and never re-serialize it.
-// The 200 bodies are GGG's JSON, passed through (R24): loose, we do not own them.
+// The 200 bodies are GGG's JSON, passed through: loose, we do not own them.
 const GggAnswer = z.looseObject({});
 const FetchAnswer = z.looseObject({ result: z.array(z.unknown()) });
 const RefusalBody = z.strictObject({
@@ -138,7 +138,7 @@ const ROUTE_FAMILY: Readonly<Record<string, Family>> = {
   '/trade2/fetch/*': 'fetch',
   '/trade2/data/leagues': 'trade-data',
   '/trade2/data/:name': 'trade-data',
-  // S22 R12: the one limiter, so a PoE1 answer carries the same family's headers.
+  // The one limiter, so a PoE1 answer carries the same family's headers.
   '/trade/search/:league': 'search',
   '/trade/exchange/:league': 'exchange',
   '/trade/fetch/*': 'fetch',
@@ -162,7 +162,7 @@ const sendRateHeaders = (
 const call = (reply: FastifyReply) =>
   ({ priority: 'click', origin: ORIGIN, signal: signalOf(reply) }) as const;
 
-// The body passes byte for byte: S3 validates the text itself (R5, R6). Over the cap is 413.
+// The body passes byte for byte: the trade client validates the text itself. Over the cap is 413.
 const keepBodyText = (scope: FastifyInstance): void => {
   scope.addContentTypeParser(
     ['application/json', 'text/plain'],
@@ -297,7 +297,7 @@ export const registerTradeProxyRoutes = async (
   await app.register(routes(deps));
 };
 
-// S22 R11: the leagues list answers with no PoE1 league set, so APT can show it.
+// The leagues list answers with no PoE1 league set, so APT can show it.
 const poe1LeaguesRoute = (scope: Scope, deps: Poe1ProxyDeps) =>
   scope.get(
     '/trade/data/leagues',
@@ -324,7 +324,7 @@ const poe1Routes =
     done();
   };
 
-/** S22 R10: registers APT's four /trade routes over the PoE1 client in their own scope. Await it before the server listens. */
+/** Registers APT's four /trade routes over the PoE1 client in their own scope. Await it before the server listens. */
 export const registerPoe1TradeRoutes = async (
   app: FastifyInstance,
   deps: Poe1ProxyDeps,

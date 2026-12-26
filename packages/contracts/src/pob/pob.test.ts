@@ -1,4 +1,4 @@
-// @layer unit. S40 R22, R23, R27, S41 R27, R34: the pob request, answer and status over fixtures/pob/run.json: what a command name may be, what stays open, what a refusal carries, what a status may leave out, and that GET /status has no pob.
+// @layer unit. The pob request, answer and status over fixtures/pob/run.json: what a command name may be, what stays open, what a refusal carries, what a status may leave out, and that GET /status has no pob.
 import { readFixture } from '@exile-workbench/config/testing';
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';

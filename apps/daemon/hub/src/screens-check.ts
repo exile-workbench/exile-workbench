@@ -1,4 +1,4 @@
-// checkScreens (S14 R10): the registered screen ids and the SCREENS keys must be one set; each id on one side only is named.
+// checkScreens: the registered screen ids and the SCREENS keys must be one set; each id on one side only is named.
 import type { Result } from '@exile-workbench/contracts';
 
 export const checkScreens = (

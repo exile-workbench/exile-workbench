@@ -1,4 +1,4 @@
-// Error classes in a batch (S5 R7): reject drops only the failing op, retry keeps the whole batch queued.
+// Error classes in a batch: reject drops only the failing op, retry keeps the whole batch queued.
 
 type ErrorClass = 'reject' | 'retry';
 

@@ -1,4 +1,4 @@
-// The text of a caught value, for a log line or a refused Result: one copy for the overlay's main (S24 review W2).
+// The text of a caught value, for a log line or a refused Result: one copy for the overlay's main.
 // Exports messageOf, failureOf.
 import type { Result } from '@exile-workbench/contracts';
 

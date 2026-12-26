@@ -1,4 +1,4 @@
-// @layer unit. S13 R11, R12, AC12: a stored run row as the learner reads it.
+// @layer unit. A stored run row as the learner reads it.
 import { describe, expect, it } from 'vitest';
 import { PRICE_RUN_VERSION } from '@exile-workbench/contracts';
 import type { UnconsumedRun } from '@exile-workbench/store';

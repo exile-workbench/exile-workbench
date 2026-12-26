@@ -1,4 +1,4 @@
-// policyOf (S23 R17): the run's LadderPolicy by `PricingInput.game`, a lookup, never a branch in the walk.
+// policyOf: the run's LadderPolicy by `PricingInput.game`, a lookup, never a branch in the walk.
 import type { Game } from '@exile-workbench/contracts';
 import { poe1Policy } from './poe1.ts';
 import { poe2Policy } from './poe2.ts';

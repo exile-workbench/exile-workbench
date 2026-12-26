@@ -1,4 +1,4 @@
-//! Files: the [`Fs`] port and its std adapter [`StdFs`], with the path guard of S9 R15 and R43.
+//! Files: the [`Fs`] port and its std adapter [`StdFs`], with the path guard.
 //!
 //! Every path is absolute. Paths compare as real paths (junctions resolved) through
 //! [`path::real_path`], then as [`path::path_key`]s: no `\\?\` prefix, no trailing separator, lower case.
@@ -15,7 +15,7 @@ pub mod path;
 /// A failed file operation. Every variant names the path it failed on.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum FsError {
-    /// The guard refused the path: outside both folders, or a write outside the backup folder (R15).
+    /// The guard refused the path: outside both folders, or a write outside the backup folder.
     Refused(PathBuf),
     /// The guard cannot judge the path: a name holds a stream (`:`), or a link on the way points
     /// at an absent target. It names that path or link.
@@ -143,9 +143,9 @@ pub trait Fs {
     /// Judges `path` as a write without opening it, for a writer outside this port (the lock,
     /// SQLite's `VACUUM INTO`), right before that writer opens it.
     fn admit_write(&self, path: &Path) -> Result<(), FsError>;
-    /// The real path R43 compares: see [`real_path`].
+    /// The real path the guards compare: see [`real_path`].
     fn canonicalize(&self, path: &Path) -> Result<PathBuf, FsError>;
-    /// The identity of the file or folder `path`, `None` when it does not exist (R43).
+    /// The identity of the file or folder `path`, `None` when it does not exist.
     fn identity(&self, path: &Path) -> Result<Option<FileId>, FsError>;
 }
 
@@ -156,7 +156,7 @@ enum Access {
     Write,
 }
 
-/// The std adapter of [`Fs`], bound to the two folders it may touch (R15): inside the backup
+/// The std adapter of [`Fs`], bound to the two folders it may touch: inside the backup
 /// folder it creates, writes, renames and removes, else inside the data folder it only reads,
 /// else it refuses. The backup folder is judged first, since the default one lies inside the data
 /// folder.
@@ -183,7 +183,7 @@ impl StdFs {
             return Err(FsError::Refused(path.to_path_buf()));
         }
         // `canonicalize`, never bare `real_path`: a link to an absent target would read as the
-        // lexical path and admit a write that lands where it points (C1).
+        // lexical path and admit a write that lands where it points.
         let key = path_key(&self.canonicalize(path)?);
         let allowed = key_contains(&self.backup_key, &key)
             || (access == Access::Read && key_contains(&self.data_key, &key));
@@ -454,7 +454,7 @@ mod tests {
         let root = tempfile::tempdir()?;
         let fs = StdFs::new(root.path(), root.path())?;
         let id = fs.identity(root.path())?.ok_or("no identity")?;
-        // An NTFS volume's serial is never 0: a dropped volume half would read 0 (M3).
+        // An NTFS volume's serial is never 0: a dropped volume half would read 0.
         assert_ne!(id.volume, 0);
         let upper = PathBuf::from(root.path().to_string_lossy().to_uppercase());
         assert_eq!(fs.identity(&upper)?, Some(id));

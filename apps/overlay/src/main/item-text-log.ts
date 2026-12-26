@@ -1,4 +1,4 @@
-// The item-text log (F3b, Decorator over APT main's event pipe): each `MAIN->CLIENT::item-text` APT main sends
+// The item-text log (Decorator over APT main's event pipe): each `MAIN->CLIENT::item-text` APT main sends
 // is written to the main log with its target and the item's class and name, then sent unchanged. It tells a stale
 // clipboard (main sent the earlier item) from a renderer that asked again.
 import { itemHead } from './ew-routes.ts';
@@ -9,7 +9,7 @@ type PipeEvent = { readonly name: string; readonly payload?: unknown };
 
 /** APT main's `eventPipe`, the member the log wraps (its `ServerEvents`, written out: the type lives in the vendor tree). */
 export type EventPipe = {
-  /** `except`: the page a broadcast skips (patch apt/0005, S6 R51). */
+  /** `except`: the page a broadcast skips (patch apt/0005). */
   sendEventTo: (
     target: 'last-active' | 'any' | 'broadcast',
     event: PipeEvent,

@@ -1,4 +1,4 @@
-// @layer unit. S34 R24, AC24 (the door's part): the mods become ONE advanced copy read by the price pipeline's search
+// @layer unit. The mods become ONE advanced copy read by the price pipeline's search
 // builder (a fake here; the real one and its parity are the route module test's); a stat's mods come back by name or
 // by text; lines the pipeline names unmapped are dropped and the rest read again; a PoE2 call never reads PoE1's builder.
 import { describe, expect, it, vi } from 'vitest';

@@ -1,4 +1,4 @@
-// @layer e2e. S41 AC29, AC45, AC47, R33, R36: every command on the real PoB, with what it writes, what it connects to and how its engines run.
+// @layer e2e. Every command on the real PoB, with what it writes, what it connects to and how its engines run.
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { constants, getPriority, setPriority } from 'node:os';
 import { join, relative, sep } from 'node:path';

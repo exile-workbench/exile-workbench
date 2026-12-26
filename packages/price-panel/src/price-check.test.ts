@@ -1,4 +1,4 @@
-// @layer unit. S21 R2, R4, R21, AC3: a second, fake game adapter proves the seam game-agnostic: its requestOf body is
+// @layer unit. A second, fake game adapter proves the seam game-agnostic: its requestOf body is
 // sent as it is, refresh the only member the package adds, a fresh x-ew-ask per send, and every drawn unit its unitName's.
 // @vitest-environment happy-dom
 import { parseJson, type PriceRequest } from '@exile-workbench/contracts';

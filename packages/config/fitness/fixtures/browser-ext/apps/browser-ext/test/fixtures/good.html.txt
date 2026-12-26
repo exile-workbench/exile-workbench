@@ -1,4 +1,4 @@
-<!-- provenance: https://www.pathofexile.com/trade/search/Standard, 09.12.2026, the markup around the toggle trimmed by hand (planted clean case, S32 AC20) -->
+<!-- provenance: https://www.pathofexile.com/trade/search/Standard, 09.12.2026, the markup around the toggle trimmed by hand (planted clean case) -->
 <!doctype html>
 <p style="color: #1234">&#1234;</p>
 <button class="toggle-search-btn">Show Filters</button>

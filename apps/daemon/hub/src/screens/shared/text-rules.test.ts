@@ -1,4 +1,4 @@
-// @layer unit. S15a R5 (amended 20.12.2026): no screen file, nor the shared My market words (S15b R27), paints a middle dot, a text arrow or a glyph for an icon, writes a game's name another way, or gives a Badge the accent fill of a button.
+// @layer unit. No screen file, nor the shared My market words, paints a middle dot, a text arrow or a glyph for an icon, writes a game's name another way, or gives a Badge the accent fill of a button.
 import { describe, expect, it } from 'vitest';
 
 const FORBIDDEN = [

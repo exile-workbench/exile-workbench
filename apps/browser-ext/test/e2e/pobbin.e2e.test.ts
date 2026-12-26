@@ -1,4 +1,4 @@
-// @layer e2e. S33 R6 (end to end), AC5: a middle click on an item of the recorded pobb.in page, with the recorded /raw, asks the temp daemon's bank for one click search and opens one inactive tab at the golden URL right after the pobb.in tab; with the bank refusing, nothing opens and the toast says so.
+// @layer e2e. A middle click on an item of the recorded pobb.in page, with the recorded /raw, asks the temp daemon's bank for one click search and opens one inactive tab at the golden URL right after the pobb.in tab; with the bank refusing, nothing opens and the toast says so.
 import {
   loadScaledMs,
   LOOPBACK_TIMEOUT_MS,
@@ -69,7 +69,7 @@ afterAll(async () => {
   await Promise.all([run.pobbin?.close(), run.trade?.close()]);
 });
 
-// The old extension's frozen URL of the clicked target (fixtures/golden/build1.golden.json).
+// The frozen URL of the clicked target (fixtures/golden/build1.golden.json).
 const goldenUrl = (): string => {
   const parsed = parseJsonText(
     readFixture('apps/browser-ext/test/fixtures/golden/build1.golden.json'),
@@ -81,7 +81,7 @@ const goldenUrl = (): string => {
   return str(field(entry, 'url'));
 };
 
-// The recorded 429 observe (S2's observe-429 case): a search answered 429 with retry-after 60.
+// The recorded observe-429 answer: a search answered 429 with retry-after 60.
 const rateLimitedObserve = (): unknown => {
   const tape = parseJsonText(readFixture('packages/contracts/fixtures/bank/observe-429.json'));
   return field(tape.ok ? tape.value : null, 'request');

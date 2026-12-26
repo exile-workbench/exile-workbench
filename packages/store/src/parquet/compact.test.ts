@@ -1,6 +1,6 @@
-// @layer module. S18 R9, R10, AC9-AC11: closed days compact into a Parquet line store beside the JSONL, paced, capped, checked before the rename.
+// @layer module. Closed days compact into a Parquet line store beside the JSONL, paced, capped, checked before the rename.
 import { createHash } from 'node:crypto';
-// eslint-disable-next-line no-restricted-imports -- AC9-AC11 build a temp archive folder and read its files back (S18 constraints)
+// eslint-disable-next-line no-restricted-imports -- the test builds a temp archive folder and read its files back
 import {
   appendFileSync,
   existsSync,
@@ -23,7 +23,7 @@ import { CAP_BYTES, compactArchive, parquetSourceBytes, sqlPath } from './compac
 const NOW = Date.UTC(2026, 9, 5, 12);
 const STREAM = 'export-pg/agent_price_items';
 
-/** The paced reader's 100 ms pause fires at once: the pause is S9's, not under test here. */
+/** The paced reader's 100 ms pause fires at once: the pause is not under test here. */
 const clocks = {
   nowMs: () => NOW,
   monoMs: () => 0,
@@ -196,7 +196,7 @@ describe('compactArchive', () => {
   });
 
   it('three closed days of 150000000 bytes compact two and defer one, and the next run compacts the third with two upToDate', async () => {
-    // Scaled by 10^5: days of 1,500 bytes under a cap of 2,684 bytes keep R10's proportions (two days fit, the third starts past the cap).
+    // Scaled by 10^5: days of 1,500 bytes under a cap of 2,684 bytes keep the proportions (two days fit, the third starts past the cap).
     await withArchive(async ({ write, compact }) => {
       const day =
         line('a') +

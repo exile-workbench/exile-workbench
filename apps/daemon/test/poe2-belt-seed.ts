@@ -1,4 +1,4 @@
-// Test-only seeding of a PoE2 cached run (S25 AC4, S23 W6): the rare belt's rung 0 as the route builds it, and S5 R14's
+// Test-only seeding of a PoE2 cached run: the rare belt's rung 0 as the route builds it, and the
 // fresh `run` row of the recorded ring run under that rung 0, so a PoE2 POST /price of the belt answers cached.
 import { fileURLToPath } from 'node:url';
 import {
@@ -26,7 +26,7 @@ const TRADE_DEFAULT = { collapse: 'app', currency: null, listed: null } as const
 
 export type BeltRung0 = { readonly rung0Hash: string; readonly category: string | null };
 
-/** The rare belt's rung 0, as the route builds it for `league` (S6 R22). */
+/** The rare belt's rung 0, as the route builds it for `league`. */
 export const beltRung0 = async (league: LeagueId): Promise<BeltRung0> => {
   const bundleUrl = await ensureEe2CoreBundle();
   const gameData = await openGameData({ dir: gameDataDir(), bundleUrl }, () => undefined);
@@ -45,7 +45,7 @@ export const beltRung0 = async (league: LeagueId): Promise<BeltRung0> => {
   return { rung0Hash: built.value.rung0Hash, category: built.value.input.item.category };
 };
 
-/** S5 R14's cache row of a paid belt run, on the daemon's wall clock: the route's cachedAnswer hits it for `league`. */
+/** The cache row of a paid belt run, on the daemon's wall clock: the route's cachedAnswer hits it for `league`. */
 export const seedBeltRun = async (
   recordAsk: Pricing['recordAsk'],
   // The route's own-accounts key of an empty list (price/index.ts ownAccountsKey), passed by the test that imports it.

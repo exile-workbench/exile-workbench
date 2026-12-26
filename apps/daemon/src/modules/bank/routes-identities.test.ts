@@ -1,4 +1,4 @@
-// @layer module. GET /bank/identities (S27 R10, R12): AC1 with no local module, AC2 with two, over a real bank and the real trade context.
+// @layer module. GET /bank/identities with no local module and with two, over a real bank and the real trade context.
 import { BankIdentitiesAnswerSchema, parseJson } from '@exile-workbench/contracts';
 import { createBank, type TradeTransport } from '@exile-workbench/trade';
 import type { FastifyInstance } from 'fastify';

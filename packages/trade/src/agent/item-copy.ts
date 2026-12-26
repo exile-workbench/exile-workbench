@@ -1,4 +1,4 @@
-// S42 R34, S34 R24: an item as one advanced item copy, the text both games' parsers read: itemCopyOf, and copyOf, the
+// An item as one advanced item copy, the text both games' parsers read: itemCopyOf, and copyOf, the
 // filters door's numbered copy of its ask.
 import { AGENT_ITEM_KINDS } from '@exile-workbench/contracts';
 import type {
@@ -231,7 +231,7 @@ const STATES: Readonly<Record<Game, readonly Partial<Record<CopyState, string>>[
 } as const;
 
 /** A PoE1 socket; neighbours of one `group` are linked. */
-export type CopySocket = { readonly colour: string; readonly group: number };
+type CopySocket = { readonly colour: string; readonly group: number };
 
 /**
  * An item as its copy needs it: the filters door's ask, widened. The runes are the lines of `mods.rune`, for the game

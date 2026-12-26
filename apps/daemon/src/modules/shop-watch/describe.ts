@@ -1,14 +1,14 @@
-// Describe and the account check (S12a R13, R14): the enumerated ids with no own ask, then the oldest asked ones, are
+// Describe and the account check: the enumerated ids with no own ask, then the oldest asked ones, are
 // fetched under the first page's query id, and every fetched listing must name the watched account.
 import type { LeagueId, ListingId, Trade2Listing } from '@exile-workbench/contracts';
 import type { OwnAsk, ShopWatchStore, StoreReadError } from '@exile-workbench/store';
 import type { Trade2Client } from '@exile-workbench/trade';
 import { chunksSent, SHOP_ORIGIN } from './walk.ts';
 
-/** R13: at most 50 ids with no ask, then the 10 oldest asked. */
+/** At most 50 ids with no ask, then the 10 oldest asked. */
 const UNASKED_PICKS = 50;
 const OLDEST_PICKS = 10;
-/** S3 R13: a fetch asks at most 10 ids. */
+/** A fetch asks at most 10 ids. */
 const CHUNK_IDS = 10;
 
 export type DescribeVerdict =
@@ -26,7 +26,7 @@ const oldestFirst = (a: Asked, b: Asked): number => {
   return a.id < b.id ? -1 : Number(a.id > b.id);
 };
 
-/** R13 (E-S12a-10): picked by the newest asks read, never by a stored position (X50). */
+/** Picked by the newest asks read, never by a stored position. */
 export const pickDescribe = (
   ids: readonly ListingId[],
   asks: ReadonlyMap<ListingId, OwnAsk>,
@@ -45,7 +45,7 @@ export const pickDescribe = (
 
 export type DescribeDeps = {
   readonly trade2: Pick<Trade2Client, 'fetch'>;
-  /** S28 R3: the job's origin, absent = PoE2's. */
+  /** The job's origin, absent = PoE2's. */
   readonly origin?: string;
   readonly newestAsks: ShopWatchStore['newestAsks'];
 };
@@ -56,7 +56,7 @@ export type DescribeInput = {
   readonly ids: readonly ListingId[];
   readonly queryId: string;
   readonly parentId: string | null;
-  /** The boundary and sweep fetches' listings, checked with these (R14). */
+  /** The boundary and sweep fetches' listings, checked with these. */
   readonly boundary: readonly Trade2Listing[];
   readonly signal: AbortSignal;
 };
@@ -72,7 +72,7 @@ const chunksOf = (ids: readonly ListingId[]): ListingId[][] =>
     ids.slice(i * CHUNK_IDS, (i + 1) * CHUNK_IDS),
   );
 
-/** One fetch per chunk of 10, one at a time, under the first page's query id (R12). */
+/** One fetch per chunk of 10, one at a time, under the first page's query id. */
 const fetchPicks = async (
   deps: DescribeDeps,
   input: DescribeInput,
@@ -106,11 +106,11 @@ const fetchPicks = async (
   return { listings, fetches, refused };
 };
 
-/** R14: a listing whose account is missing or another's counts foreign, compared ordinal. */
+/** A listing whose account is missing or another's counts foreign, compared ordinal. */
 const foreignCount = (listings: readonly Trade2Listing[], account: string): number =>
   listings.filter((l) => l.listing.account?.name !== account).length;
 
-/** R13, R14: the describe fetches, then the account check over every listing the tick fetched. */
+/** The describe fetches, then the account check over every listing the tick fetched. */
 export const describeAndCheck = async (
   deps: DescribeDeps,
   input: DescribeInput,

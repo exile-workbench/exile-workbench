@@ -1,4 +1,4 @@
-// @layer unit. S4 R39 (AC43, AC44): the exact path, one search and its first 10 ids, and the stat-less fallback that
+// @layer unit. The exact path, one search and its first 10 ids, and the stat-less fallback that
 // takes the first search's priced strangers as its strict anchor.
 import { QueryIdSchema, type ListingId, type Trade2Listing } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';
@@ -257,7 +257,7 @@ describe('exact fixture', () => {
         throw new Error(`${c.name}: the exact walk failed`);
       }
       const done = finish(result.value, state, ctx);
-      // R48: the old pricer never swept. The one page with more matches than it holds, asks from 10 chaos, can hide a
+      // The old pricer never swept. The one page with more matches than it holds, asks from 10 chaos, can hide a
       // 1 exalted ask (2 chaos), so one search more asks for them; the market has none and the answer stays the old one.
       const swept = commands.filter((command) => command.sweep === true);
       expect(swept, c.name).toHaveLength(c.total > c.page.length ? 1 : 0);
@@ -267,7 +267,7 @@ describe('exact fixture', () => {
         c.name,
       ).toStrictEqual(c.fetched.map((ids) => ids.map((id) => idOf(id))));
       if (c.result === null) {
-        // The old door's line as it was, or R37's count of the page in our words.
+        // The old door's line as it was, or the count of the page in our words.
         expect(done.status, c.name).toBe('no-market');
         const count = /\d+/u.exec(c.error ?? '')?.[0];
         expect(done.warnings.at(-1), c.name).toContain(
@@ -275,7 +275,7 @@ describe('exact fixture', () => {
         );
         continue;
       }
-      // R29 departs from the old pricer (ADR-0011): its stale page answered insufficient_data, ours stays ok.
+      // This departs from the old pricer (ADR-0011): its stale page answered insufficient_data, ours stays ok.
       expect(done.status, c.name).toBe(c.result.stale ? 'ok' : c.result.status);
       expect(done.summary?.stale, c.name).toBe(c.result.stale);
       expect(done.summary?.band ?? null, c.name).toStrictEqual(c.result.band);

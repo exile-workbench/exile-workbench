@@ -1,4 +1,4 @@
-// S21 R12: a caller's admission hooks run inside the bank's flow, so each is guarded here: a throw is logged once and changes no grant.
+// A caller's admission hooks run inside the bank's flow, so each is guarded here: a throw is logged once and changes no grant.
 import type { AcquireHooks, BankLog, BankRequest } from './types.ts';
 
 export type GuardedHooks = {

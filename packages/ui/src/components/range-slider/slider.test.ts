@@ -1,8 +1,7 @@
-// @layer unit. S15c Task 11 (R33, AC44): the range slider's arithmetic.
+// @layer unit. The range slider's arithmetic.
 import { describe, expect, it } from 'vitest';
 import {
   ceilingFor,
-  clampRange,
   dragThumb,
   keyMove,
   moveHi,
@@ -28,8 +27,6 @@ describe('range slider arithmetic', () => {
 
     expect(moveLo([80, 50], TRACK)).toEqual([50, 50]);
     expect(moveHi([50, 20], TRACK)).toEqual([50, 50]);
-    expect(clampRange([120, -5], TRACK)).toEqual([0, 100]);
-    expect(clampRange([70, 30], TRACK)).toEqual([30, 70]);
     expect(thumbMove([40, 40], [40, 41], { active: 0, ...TRACK })).toEqual([40, 40]);
     expect(thumbMove([10, 40], [10, 39], { active: 1, ...TRACK })).toEqual([10, 39]);
 

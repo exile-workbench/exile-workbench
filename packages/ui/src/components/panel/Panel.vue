@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// Panel (S14 HS6, R34): a block on the panel fill, a head with the title and the actions slot, the body below.
+// Panel: a block on the panel fill, a head with the title and the actions slot, the body below.
 // A head too narrow for its actions wraps them onto a taller head; the title keeps its own width.
 const props = defineProps<{ title?: string }>();
 </script>

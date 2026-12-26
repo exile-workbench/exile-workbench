@@ -1,4 +1,4 @@
-// @layer module. The violation ledger (S1 R26, AC26): counts per GGG schema, logs once per schema per 3600000 ms of the monotonic clock, never the body.
+// @layer module. The violation ledger: counts per GGG schema, logs once per schema per 3600000 ms of the monotonic clock, never the body.
 import { describe, expect, it } from 'vitest';
 import type { ContractViolation, ViolationCount } from '@exile-workbench/contracts';
 import {

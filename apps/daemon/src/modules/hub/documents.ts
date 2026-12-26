@@ -1,4 +1,4 @@
-// The Hub's documents (S14 R3, R4, R6): GET / leads a browser to /hub/, GET /hub answers 308 to it, each document is served with the token written into its placeholder, only for a top-level page load. openPaths names the exact routes the guards open without a token.
+// The Hub's documents: GET / leads a browser to /hub/, GET /hub answers 308 to it, each document is served with the token written into its placeholder, only for a top-level page load. openPaths names the exact routes the guards open without a token.
 import { ApiErrorSchema } from '@exile-workbench/contracts';
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
 import { z } from 'zod';
@@ -15,7 +15,7 @@ const BUS_PATH = '/bus';
 const ERROR_ONLY = { response: { ...GUARD_REPLIES, 500: ApiErrorSchema } } as const;
 /** A redirect has no body. */
 const RedirectSchema = z.undefined();
-// R4: a document's framed load is refused 403 by refuseFramed, the same status as the Origin guard's.
+// A document's framed load is refused 403 by refuseFramed, the same status as the Origin guard's.
 const NotTopLevelSchema = z.strictObject({
   ok: z.literal(false),
   error: z.literal(NOT_TOP_LEVEL.error),
@@ -24,7 +24,7 @@ const DOCUMENT = {
   response: { ...ERROR_ONLY.response, 403: z.union([GuardRefusalSchema, NotTopLevelSchema]) },
 } as const;
 
-/** R6: the Hub routes the guards pass without a token, by exact route url (GET only). */
+/** The Hub routes the guards pass without a token, by exact route url (GET only). */
 export const openPaths = (build: HubBuild | null): ReadonlySet<string> =>
   new Set([
     '/',
@@ -35,7 +35,7 @@ export const openPaths = (build: HubBuild | null): ReadonlySet<string> =>
     ...(build?.assets.keys() ?? []),
   ]);
 
-// R4: absent fetch metadata (an old browser, curl) passes; a cross-site, framed or scripted load does not.
+// Absent fetch metadata (an old browser, curl) passes; a cross-site, framed or scripted load does not.
 const topLevel = (request: FastifyRequest): boolean => {
   const site = request.headers['sec-fetch-site'];
   const dest = request.headers['sec-fetch-dest'];

@@ -1,4 +1,4 @@
-// @layer unit. S12b R4, AC3: the source is the newest priced run a replay can resend, else a cold start.
+// @layer unit. The source is the newest priced run a replay can resend, else a cold start.
 import { describe, expect, it } from 'vitest';
 import { readFixture } from '@exile-workbench/config/testing';
 import { parseJson, PriceRunSchema, type PriceRun } from '@exile-workbench/contracts';

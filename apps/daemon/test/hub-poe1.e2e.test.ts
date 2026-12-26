@@ -1,4 +1,4 @@
-// @layer e2e. S31 AC1, R1: the Hub's PoE1 data in a real browser: the built daemon over a fresh folder and over a seeded one, every screen S31 changes at the user's sizes and a narrow one, headless on a temp profile.
+// @layer e2e. The Hub's PoE1 data in a real browser: the built daemon over a fresh folder and over a seeded one, every screen with PoE1 data at the usual sizes and a narrow one, headless on a temp profile.
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { loadScaledMs, readFixture, slotPerTest } from '@exile-workbench/config/testing';
@@ -22,7 +22,7 @@ const SIZES: readonly Size[] = [
   { width: 1920, height: 1080 },
   { width: 1280, height: 800 },
 ] as const;
-// The checkpoint reads the screenshots here after the run (D-S31P-5): kept, overwritten per run.
+// The checkpoint reads the screenshots here after the run: kept, overwritten per run.
 const LEAGUES = { poe1: POE1_LEAGUE, poe2: POE2_LEAGUE } as const;
 const SHOTS = join(tmpdir(), 'ew-hub-render-poe1');
 
@@ -110,7 +110,7 @@ const markerOf = (screen: Screen, game: Game, state: State): string => {
   if (state === 'filled') {
     return screen.filled[game];
   }
-  // PoE2's empty text is named for PoE2 alone (D9).
+  // PoE2's empty text is named for PoE2 alone.
   return game === 'poe1'
     ? screen.empty
     : screen.empty.replace('PoE1', 'PoE2').replace(POE1_LEAGUE, POE2_LEAGUE);

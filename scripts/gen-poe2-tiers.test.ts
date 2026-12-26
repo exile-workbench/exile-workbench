@@ -1,4 +1,4 @@
-// @layer module. S6 R21, AC19: gen-poe2-tiers writes what its --check accepts, names a file that differs from a rebuild (exit 1) and does not run without a committed file or the pinned trees (exit 2).
+// @layer module. gen-poe2-tiers writes what its --check accepts, names a file that differs from a rebuild (exit 1) and does not run without a committed file or the pinned trees (exit 2).
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { afterEach, describe, expect, it } from 'vitest';

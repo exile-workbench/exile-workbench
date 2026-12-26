@@ -1,5 +1,5 @@
-// The builds folder's compile-only Kysely and read guard (S35 R11-R15): no driver runs a query, the compiled SQL runs on
-// better-sqlite3 (pricing/queries.ts), and every read answers Err(store.read) on any failure, never an empty answer (S5 R14).
+// The builds folder's compile-only Kysely and read guard: no driver runs a query, the compiled SQL runs on
+// better-sqlite3 (pricing/queries.ts), and every read answers Err(store.read) on any failure, never an empty answer.
 import type Database from 'better-sqlite3';
 import {
   DummyDriver,

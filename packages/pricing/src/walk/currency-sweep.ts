@@ -1,4 +1,4 @@
-// R48: the currency sweep. The trade site sorts listings of different currencies by its own ratio, so a page that holds
+// The currency sweep. The trade site sorts listings of different currencies by its own ratio, so a page that holds
 // only the first matches can hide a cheaper ask of another currency. Each main currency whose cheapest hidden ask could
 // cost clearly less than the page's price is asked for alone and its cheapest listings are merged into the page.
 import { CurrencyIdSchema, type Trade2Listing } from '@exile-workbench/contracts';
@@ -16,7 +16,7 @@ import { searchCap } from './budget.ts';
 import { fetchPage, sendSearch, type CallState, type SearchRequest } from './commands.ts';
 import type { RunState } from './state.ts';
 
-/** What a sweep reads and writes of the run; a market-watch replay builds one of its own (S12b R25). */
+/** What a sweep reads and writes of the run; a market-watch replay builds one of its own. */
 export type SweepState = CallState &
   Pick<RunState, 'sweep'> &
   Partial<Pick<RunState, 'maxSearches' | 'heldSearches' | 'background'>>;
@@ -24,7 +24,7 @@ export type SweepState = CallState &
 /** A fetched page and the search it came from. */
 type SweepPage = {
   readonly request: SearchRequest;
-  /** The search's total with the excluded ids out (R36). */
+  /** The search's total with the excluded ids out. */
   readonly total: number;
   /** How many ids of the search were asked for: fewer than `total` and the page may hide an ask. */
   readonly asked: number;
@@ -38,7 +38,7 @@ type SweepPage = {
 export type SweepContext = SummaryContext & {
   /** The policy's main currencies, empty: no sweep. */
   readonly currencies: readonly SweepCurrency[];
-  /** R39: a page that does not price ok is followed by another one, and one sweep is kept for that one. */
+  /** A page that does not price ok is followed by another one, and one sweep is kept for that one. */
   readonly fallbackPending?: true;
 };
 
@@ -105,7 +105,7 @@ const suspectsOf = (swept: Swept, ctx: SweepContext): Suspect[] => {
 
 /**
  * Both pages, a listing once, cheapest by our chaos value first, unpriced asks last. Cut to the page size in strangers:
- * own asks stay beside them, counted as own (R36), and never push a stranger out.
+ * own asks stay beside them, counted as own, and never push a stranger out.
  */
 const mergeFound = (
   page: readonly Trade2Listing[],
@@ -121,7 +121,7 @@ const mergeFound = (
   return [...strangers.slice(0, over.size), ...mine];
 };
 
-/** A failed call: its row says so, and a call the bank never sent is no spend (R44). */
+/** A failed call: its row says so, and a call the bank never sent is no spend. */
 const failed = (state: SweepState, answer: Answer, family: Command['kind']): null => {
   const row = state.steps.at(-1);
   if (row !== undefined) {
@@ -166,7 +166,7 @@ function* askCurrency(
   return completePage(fetched) ?? failed(state, fetched, 'fetch');
 }
 
-/** R48: the page with the cheapest asks of its suspicious currencies merged in, or the page as it was; once per search. */
+/** The page with the cheapest asks of its suspicious currencies merged in, or the page as it was; once per search. */
 export function* sweepCurrencies(
   state: SweepState,
   page: SweepPage,
@@ -216,7 +216,7 @@ export function* sweepCurrencies(
   return swept.listings;
 }
 
-/** R48 over a ladder or exact rung's fetched page: the first `size` ids of its search. */
+/** The sweep over a ladder or exact rung's fetched page: the first `size` ids of its search. */
 export function* sweepRung(
   state: RunState,
   held: {

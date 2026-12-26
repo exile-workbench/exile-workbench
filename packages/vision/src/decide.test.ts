@@ -1,4 +1,4 @@
-// @layer unit. S39 R8, R14: the order of the two finders per game, the reason when neither finds anything, and two cards the engine read as one line.
+// @layer unit. The order of the two finders per game, the reason when neither finds anything, and two cards the engine read as one line.
 import { describe, expect, it } from 'vitest';
 import { decideScreen } from './decide.ts';
 import { createNameIndex } from './name-index.ts';

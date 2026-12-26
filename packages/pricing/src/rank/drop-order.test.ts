@@ -1,4 +1,4 @@
-// @layer unit. S4 R9, R10 / AC13: the drop key, drop and relax order (fast-check) and the droppable set.
+// @layer unit. The drop key, drop and relax order (fast-check) and the droppable set.
 import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { CLASS_PRIOR } from '../constants.ts';
@@ -46,7 +46,7 @@ const arbSpec = (): fc.Arbitrary<StatSpec> =>
     depth: fc.constantFrom(null, 1, 2, 4, 8, 12),
   });
 
-/** S13 R22: the M1 key, the prior with no learned row. */
+/** The key without liquidity, the prior with no learned row. */
 const priorOf =
   (depth: (stat: StatFilter) => number | null) =>
   (stat: StatFilter): KeyedStat => ({ key: dropKey(stat, depth(stat)), source: 'prior' });

@@ -1,4 +1,4 @@
-// @layer module. S25 R11, AC5: /status reads the PoE1 league through leagueOf and the PoE1 store's health from the daemon view, always sending both members.
+// @layer module. /status reads the PoE1 league through leagueOf and the PoE1 store's health from the daemon view, always sending both members.
 import { LeagueIdSchema, type Game, type LeagueId } from '@exile-workbench/contracts';
 import { fastify } from 'fastify';
 import { describe, expect, it } from 'vitest';

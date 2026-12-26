@@ -1,4 +1,4 @@
-// GET /trade2/account (S16 R24): the session's account from GGG's /my-account page, read once per daemon run through the trade client and the bank. Token required (the root guard).
+// GET /trade2/account: the session's account from GGG's /my-account page, read once per daemon run through the trade client and the bank. Token required (the root guard).
 import {
   ApiErrorSchema,
   TradeAccountAnswerSchema,
@@ -20,7 +20,7 @@ export type AccountRouteDeps = {
   readonly logger: Pick<FastifyBaseLogger, 'warn'>;
 };
 
-/** A bank refusal answers as GET /trade2/data/leagues answers one (S6 R24's table): GGG's error shape. */
+/** A bank refusal answers as GET /trade2/data/leagues answers one: GGG's error shape. */
 const RefusalBody = z.strictObject({
   error: z.strictObject({ code: z.number().int(), message: z.string() }),
 });
@@ -82,7 +82,7 @@ const fetchAccount = async (
 
 /** One read per call: the held account, else GGG's page, a null account logging one line with its cause. */
 const accountReader = (deps: AccountRouteDeps): AccountRead => {
-  // R24: the first success is held for the run, so a second call sends nothing.
+  // The first success is held for the run, so a second call sends nothing.
   const held: { account: string | null } = { account: null };
   return async (signal) => {
     if (held.account !== null) {

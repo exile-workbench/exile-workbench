@@ -1,4 +1,4 @@
-// The waystone card's ask (S20 R32): one POST /ew/waystone per copy, apart from the price's, and again while his character is imported anew; a newer copy or the unmount ends it and its answer is dropped. Exports useWaystone.
+// The waystone card's ask: one POST /ew/waystone per copy, apart from the price's, and again while his character is imported anew; a newer copy or the unmount ends it and its answer is dropped. Exports useWaystone.
 import { WaystoneDangerSchema, type WaystoneDanger } from '@exile-workbench/contracts/pob';
 import type { DoorFetch, PanelItem } from '@exile-workbench/price-panel/adapter';
 import { onUnmounted, shallowRef, watch, type Ref } from 'vue';
@@ -7,7 +7,7 @@ import { readReply } from '../../adapters/my-market-read.ts';
 import { isFollowed } from './waystone-view.ts';
 
 const PATH = '/ew/waystone';
-/** Until the next ask while the daemon imports the character he plays (S40 R31). */
+/** Until the next ask while the daemon imports the character he plays. */
 const AGAIN_MS = 3000;
 const NO_ANSWER = 'It could not be measured. Copy the waystone again.';
 

@@ -1,4 +1,4 @@
-// @layer unit. S1 R14, AC14: toPriceAnswer copies run-ring into ringExalted and replayed, and 1000 generated runs into a valid PriceAnswer.
+// @layer unit. toPriceAnswer copies run-ring into ringExalted and replayed, and 1000 generated runs into a valid PriceAnswer.
 import { readFixture } from '@exile-workbench/config/testing';
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';
@@ -38,7 +38,7 @@ const pageAnswer = (label: string): PriceAnswer => {
 const same = (a: unknown, b: unknown): boolean =>
   Object.is(a, b) || JSON.stringify(a) === JSON.stringify(b);
 
-// The members toPriceAnswer copies from the run unchanged (R14); floor, spend and the ctx members are checked apart.
+// The members toPriceAnswer copies from the run unchanged; floor, spend and the ctx members are checked apart.
 const COPIED = [
   'league',
   'game',
@@ -60,7 +60,7 @@ const COPIED = [
   'uniqueCandidates',
 ] as const;
 
-// A chaos-unit stand-in for S4's showPrice: enough to build a ctx the answer rules accept.
+// A chaos-unit stand-in for showPrice: enough to build a ctx the answer rules accept.
 const chaosShown = (run: PriceRun): Shown => ({
   unit: 'chaos',
   price: run.price === null ? null : run.price.amount,
@@ -100,7 +100,7 @@ const mismatches = (run: PriceRun, answer: PriceAnswer, ctx: PriceAnswerContext)
   return wrong;
 };
 
-// S21 R5: the facts toPriceAnswer derives from the run, written out from its members.
+// The facts toPriceAnswer derives from the run, written out from its members.
 const factsOf = (run: PriceRun): PriceAnswer['facts'] => ({
   droppedMods: run.droppedMods,
   loweredMins: run.loweredMins,
@@ -119,7 +119,7 @@ const factsOf = (run: PriceRun): PriceAnswer['facts'] => ({
         },
 });
 
-// The S21 members toPriceAnswer adds beside the S1 ones.
+// The members toPriceAnswer adds.
 const S21_MEMBERS: readonly string[] = ['facts', 'marketAsks', 'steps', 'cachedFrom'] as const;
 const withoutS21 = (answer: PriceAnswer): Readonly<Record<string, unknown>> =>
   Object.fromEntries(Object.entries(answer).filter(([key]) => !S21_MEMBERS.includes(key)));

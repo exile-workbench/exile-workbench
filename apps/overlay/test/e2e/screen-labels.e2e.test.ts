@@ -1,4 +1,4 @@
-// @layer e2e. S39 R2, R13-R19: over a drawn reward list in each game's built overlay, every window hidden, a press's
+// @layer e2e. Over a drawn reward list in each game's built overlay, every window hidden, a press's
 // labels stand beside the rows' text and inside the window at 100, 125 and 150 % scaling and in a narrow window, take no
 // mouse, and the page confirms to main once they are off the screen. A press of the key itself asks for one read and
 // copies nothing.
@@ -44,7 +44,7 @@ const recorded = () =>
     'vision-priced.json',
   );
 
-/** The trade site's prices of the nine gems in exalted on 25.12.2026, one of them refused. */
+/** The trade site's prices of the nine gems in exalted, one of them refused. */
 const GEM_PRICES = [null, 1, 3, 13.05, 'refused', 1, 13, 1, 7.4, 1] as const;
 
 /** The gem list once every ask was answered. */
@@ -188,7 +188,7 @@ const meets = (a: Plate, b: Plate): boolean =>
 
 const SIZES = [
   { name: 'wide-100', width: 2560, height: 1440, scale: 1, right: 1500, list: 'filled' },
-  // R26: the user's panel, its gems asked for, then answered.
+  // The user's panel, its gems asked for, then answered.
   { name: 'gems-asked', width: 2560, height: 1440, scale: 1, right: 715, list: 'gems' },
   { name: 'gems-priced', width: 2560, height: 1440, scale: 1, right: 715, list: 'answeredGems' },
   { name: 'wide-125', width: 2560, height: 1440, scale: 1.25, right: 1500, list: 'gaps' },
@@ -242,7 +242,7 @@ describe.concurrent('screen price labels, every window hidden', () => {
               left < 0 || top < 0 || right > layout.width || bottom > layout.height,
           ),
         ).toEqual([]);
-        // R19: a row says its name whole, and a note a player weighs the price by; never the price window's sentences.
+        // A row says its name whole, and a note a player weighs the price by; never the price window's sentences.
         expect(plates.filter(({ text }) => text.includes('poe.ninja'))).toEqual([]);
         expect(plates.filter(({ text }) => text.includes('thin market'))).toHaveLength(
           rows.filter(({ item }) => item !== null && item.warnings.includes('thin market')).length,

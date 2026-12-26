@@ -1,4 +1,4 @@
-// R22: the presence-only fallback (`src/Ladder/Suggest/SuggestLadder.Floor.cs:192-259`). When no subset
+// The presence-only fallback (`src/Ladder/Suggest/SuggestLadder.Floor.cs:192-259`). When no subset
 // priced, one search drops the head candidate with every remaining identity stat presence-only. A priced
 // answer is the floor with `presenceOnly: true`; an unpriced one restores the whole pre-sweep state.
 import type { Trade2Listing } from '@exile-workbench/contracts';
@@ -31,7 +31,7 @@ const presenceOnly = (state: RunState, stat: StatFilter): StatFilter => {
   return { ...stat, roll: { ...stat.roll, min: null, max: null } };
 };
 
-/** The fallback's page: one held already, else its first `FETCH_LIMIT` ids; null for a failed fetch (R40). */
+/** The fallback's page: one held already, else its first `FETCH_LIMIT` ids; null for a failed fetch. */
 function* fallbackPage(
   state: RunState,
   rung: FloorRung,

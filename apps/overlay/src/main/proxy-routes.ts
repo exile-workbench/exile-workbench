@@ -1,6 +1,6 @@
-// Main's `/proxy/` (S6 R11, R27, X33, X41, X73; S24 R16): the map follows the process's profile. Under poe2 EE2's trade
+// Main's `/proxy/`: the map follows the process's profile. Under poe2 EE2's trade
 // calls go to the daemon client, its price host's three reads to ee2-reads (the daemon's stored pass, the host never
-// contacted). Under poe1 APT's four trade routes (an allow-list, D-S24-7), its league list and its poe.ninja dense
+// contacted). Under poe1 APT's four trade routes (an allow-list), its league list and its poe.ninja dense
 // overviews go to the daemon client. Every other host is refused. Patch apt/0002 hands APT's requests here.
 import type { DaemonClient } from './daemon-client/client.ts';
 import { ee2Read } from './ee2-prices/ee2-reads.ts';
@@ -19,7 +19,7 @@ const DENSE_PATH = '/poe1/api/economy/current/dense/overviews';
 const BODY_CAP = 1_048_576;
 const JSON_TYPE = 'application/json';
 const BASE = 'http://127.0.0.1';
-// D-S24-7: the four trade routes S22 serves, matched on the normalised path; `session` and every other path stay out.
+// The four trade routes the PoE1 trade client serves, matched on the normalised path; `session` and every other path stay out.
 const POE1_TRADE = /^\/trade\/(?:(?:search|exchange|fetch)\/[^/]+|data\/leagues)$/u;
 
 /** What main writes back: status, headers and the body as received. */
@@ -34,7 +34,7 @@ type TradeRoute = 'trade2' | 'trade';
 type DaemonReply = Awaited<ReturnType<DaemonClient['trade2']>>;
 
 type ProxyDeps = {
-  /** mountEw's `daemon()` (Task 20). */
+  /** mountEw's `daemon()`. */
   readonly daemon: () => Promise<EwDaemon>;
 };
 
@@ -146,7 +146,7 @@ const dense = async (league: string, { req, deps }: Ask): Promise<ProxyAnswer> =
   return use.ok ? answerOf(await use.client.ninjaPoe1Dense(league)) : use.answer;
 };
 
-/** S16 R43: a 200 league list answered with only the daemon's configured league (the body unchanged otherwise). */
+/** A 200 league list answered with only the daemon's configured league (the body unchanged otherwise). */
 const followed = async (game: FollowGame, answer: ProxyAnswer, ask: Ask): Promise<ProxyAnswer> => {
   if (answer.status !== 200 || typeof answer.body !== 'string') {
     return answer;
@@ -163,7 +163,7 @@ const followed = async (game: FollowGame, answer: ProxyAnswer, ask: Ask): Promis
   return { ...answer, body: followLeague(answer.body, game, league) };
 };
 
-/** S24 R16: APT's trade routes, its league list and poe.ninja's dense overviews; nothing else. */
+/** APT's trade routes, its league list and poe.ninja's dense overviews; nothing else. */
 const poe1Map = async (host: string, rest: string, ask: Ask): Promise<ProxyAnswer> => {
   if (host === GGG_HOST && rest.startsWith(TRADE)) {
     return forward('trade', rest.slice(TRADE.length), ask);

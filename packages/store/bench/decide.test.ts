@@ -1,4 +1,4 @@
-// @layer unit. The durability decision (S9 R39, AC59): the true arm's numbers against S5's 60 ms putDurable bound, S2's 250 ms race and S5's 50 ms batch budget.
+// @layer unit. The durability decision: the true arm's numbers against the 60 ms putDurable bound, the bank's 250 ms race and the 50 ms batch budget.
 import { describe, expect, it } from 'vitest';
 import { decide, percentile, type DurabilityNumbers } from './decide.ts';
 

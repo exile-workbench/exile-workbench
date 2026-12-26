@@ -1,4 +1,4 @@
-// @layer unit. The contracts' click-call bound the overlay times its /trade2/* hop by is the bank's and the client's own sum (in-game 01.11 D4).
+// @layer unit. The contracts' click-call bound the overlay times its /trade2/* hop by is the bank's and the client's own sum.
 import { TRADE2_CLICK_CALL_BOUND_MS } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';
 import { PASS_RESOLUTION_BOUND_MS, WAIT_BOUND_MS } from '../bank/constants.ts';

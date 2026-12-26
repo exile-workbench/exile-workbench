@@ -1,4 +1,4 @@
-// The login window's e2e entry (S16 R50 to R56): an Electron main that opens createTradeLogin on a stub site, in the product's own partition, with the real daemon client and main log, keeps every window hidden, writes what it saw to a state file and takes the test's commands from a file. Bundled and started by login-app.ts; test code only. Exports startLoginMain.
+// The login window's e2e entry: an Electron main that opens createTradeLogin on a stub site, in the product's own partition, with the real daemon client and main log, keeps every window hidden, writes what it saw to a state file and takes the test's commands from a file. Bundled and started by login-app.ts; test code only. Exports startLoginMain.
 import { existsSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import electron from 'electron';
@@ -170,7 +170,7 @@ const openLogin = (config: LoginRun, seen: Seen): void => {
   });
   const client = createDaemonClient({ dataDir: config.home, port: config.port, log, readText });
   const { identity } = config;
-  // S16 R57: the product's own partition and save of an identity, its proxy the stub's.
+  // The product's own partition and save of an identity, its proxy the stub's.
   const partition = identity === undefined ? HOME_PARTITION : signInPartition(identity);
   const login = createTradeLogin(electron, {
     places: config.places,

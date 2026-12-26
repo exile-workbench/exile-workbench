@@ -1,4 +1,4 @@
-// @layer e2e. S41 AC10, AC58: a new item without what the worn one carries, through `try`, `rank`, `change` and `stats` on the real PoB.
+// @layer e2e. A new item without what the worn one carries, through `try`, `rank`, `change` and `stats` on the real PoB.
 import { loadScaledMs } from '@exile-workbench/config/testing';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { valueOf, type AnswerValue } from '../src/answers/value.ts';

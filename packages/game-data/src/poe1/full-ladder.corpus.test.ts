@@ -1,4 +1,4 @@
-// @layer module. S23 R24, AC19: every case of the old ladder's full-ladder.json with an item text replays under the PoE1
+// @layer module. Every case of the old ladder's full-ladder.json with an item text replays under the PoE1
 // policy over APT's builder and the case's recorded market, and sends the old searches in order with the old status,
 // price and band, except the cases of poe1-deviations.json; a planted changed search fails naming its case.
 import { readFixture } from '@exile-workbench/config/testing';
@@ -31,7 +31,7 @@ const OLD = 'packages/pricing/test/fixtures/old-pricer';
 const RUN_ID = 'b'.repeat(32);
 // A walk yields at most a few dozen commands: past this the generator is looping, not walking.
 const MAX_COMMANDS = 1000;
-// A trade `error` body on a search is an HTTP 400 `query` error (S3 `TradeError`).
+// A trade `error` body on a search is an HTTP 400 `query` error (the trade client's `TradeError`).
 const QUERY_ERROR_STATUS = 400;
 
 const OldListingSchema = z.looseObject({
@@ -106,7 +106,7 @@ const read = <T>(file: string, schema: z.ZodType<T>): T => {
   return parsed.value;
 };
 
-/** The old case's rates by name as the run's table: chaos per Divine Orb, the one rate a PoE1 run needs (R19). */
+/** The old case's rates by name as the run's table: chaos per Divine Orb, the one rate a PoE1 run needs. */
 const ratesOf = (input: CaseInput): RateTable => {
   const divine = input.rates.byRefName['Divine Orb'] ?? null;
   return {
@@ -124,7 +124,7 @@ const ninjaView = (input: CaseInput): NinjaView => ({
   storeReason: null,
 });
 
-/** S30 R3: the case's learned rows as the run's view, the old stat ids being PoE1's trade ids already. */
+/** The case's learned rows as the run's view, the old stat ids being PoE1's trade ids already. */
 const liquidityOf = ({ liquidity }: CaseInput): { readonly liquidity?: LiquidityView } =>
   liquidity === undefined
     ? {}
@@ -182,7 +182,7 @@ const searchAnswer = (entry: ScriptEntry, n: number, text: string): Answer =>
 
 /**
  * The case's market: the n-th search answers the script's n-th entry (then `rest`, then 0), a fetch its listings. An id
- * the old run fetched with no row in `listings` came back as a bare listing (the oracle's count pages, S13 AC30).
+ * the old run fetched with no row in `listings` came back as a bare listing (the oracle's count pages).
  */
 const marketOf = (c: Case, input: CaseInput): ((command: Command) => Answer) => {
   const pool = new Map<ListingId, Trade2Listing>([
@@ -239,7 +239,7 @@ const walkOf = (
   return { texts, result: step.value };
 };
 
-// R11's `searchStatRange` 10 widens every rolled bound; the old runs were recorded at 0 (D-S23X-26, D-S23X-37).
+// The `searchStatRange` 10 widens every rolled bound; the old runs were recorded at 0.
 const RANGED = ['weapon_filters', 'armour_filters'] as const;
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -254,7 +254,7 @@ const unbound = (value: unknown): unknown =>
       )
     : value;
 
-/** The query with the bounds R11's range moves blanked: each stat row's value and the weapon and armour filters. */
+/** The query with the bounds the range moves blanked: each stat row's value and the weapon and armour filters. */
 const unranged = (body: unknown): unknown => {
   if (!isRecord(body) || !isRecord(body['query'])) {
     return body;
@@ -284,7 +284,7 @@ const unranged = (body: unknown): unknown => {
   return { ...body, query: { ...query, stats: rows, filters: ranged } };
 };
 
-/** One search body in a comparable form: its JSON with R11's bounds blanked, the text itself when it is no JSON. */
+/** One search body in a comparable form: its JSON with the bounds blanked, the text itself when it is no JSON. */
 const canonical = (text: string): string => {
   const parsed = parseJsonText(text);
   return parsed.ok ? JSON.stringify(unranged(parsed.value)) : text;
@@ -315,7 +315,7 @@ const mismatchesOf = (gameData: GameData, c: Case): readonly Mismatch[] => {
   const ports = {
     ...liquidityOf(input),
     tierTable: null,
-    // S30 R3: the paid ask hands the oracle's pseudo tables, so the replay does.
+    // The paid ask hands the oracle's pseudo tables, so the replay does.
     ...(pseudoTables === null ? {} : { pseudoTables }),
     poe1TierTable: poe1?.tierTable() ?? null,
     ...(poe1 === undefined ? {} : { poe1Request: poe1.request }),
@@ -378,7 +378,7 @@ const mismatchesOf = (gameData: GameData, c: Case): readonly Mismatch[] => {
 const keyOf = (m: { readonly case: string; readonly aspect: Aspect }): string =>
   `${m.case} ${m.aspect}`;
 
-/** A deviation with what differs: the list pins each detail, not only its case and aspect (W4). */
+/** A deviation with what differs: the list pins each detail, not only its case and aspect. */
 const detailOf = (m: { readonly case: string; readonly aspect: Aspect; readonly detail: string }) =>
   `${keyOf(m)}: ${m.detail}`;
 

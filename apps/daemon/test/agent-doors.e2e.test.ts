@@ -1,4 +1,4 @@
-// @layer e2e. M3d Task 10 (S34 AC1 composed, AC26; S35 AC6 composed; CR33): the composed daemon (every registry module,
+// @layer e2e. The composed daemon (every registry module,
 // both games' game data) over the seeded data folder, a fake GGG and a fake OAuth host: every
 // agent door of both games answers, no socket leaves loopback, /v1/status is /status plus the agent part, and the
 // cookie and token canaries GGG echoes appear in no answer, no captured line and no file of the data folder.
@@ -414,7 +414,7 @@ describe('agent doors composed', () => {
         .filter(([, bytes]) => bytes.includes(canary))
         .map(([file]) => relative(w.dataDir, file).replaceAll('\\', '/'));
     expect(texts.filter((t) => t.includes(COOKIE_CANARY) || t.includes(TOKEN_CANARY))).toEqual([]);
-    // No file of the data folder holds either canary: the trade client's raw record is scrubbed too (CR32).
+    // No file of the data folder holds either canary: the trade client's raw record is scrubbed too.
     expect([...holding(TOKEN_CANARY), ...holding(COOKIE_CANARY)]).toEqual([]);
     expect(w.files.length).toBeGreaterThan(0);
   });

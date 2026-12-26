@@ -1,4 +1,4 @@
-// What a plugin's transports answer is checked against (S27 R4, kept by S48 R4): strict shapes, each failed check a fixed rule, the checked identity frozen.
+// What a plugin's transports answer is checked against: strict shapes, each failed check a fixed rule, the checked identity frozen.
 import {
   isLocalIdentityId,
   type LocalModuleParts,
@@ -24,7 +24,7 @@ const hasSend = (value: unknown): boolean =>
 
 const StopSchema = z.object({ stop: z.custom<LocalModuleParts['stop']>(isFunction, 'stop') });
 
-// R4: each failed check is named by what it broke.
+// Each failed check is named by what it broke.
 const IdentitySchema = z.strictObject(
   {
     id: z.string('identity id').refine(isLocalIdentityId, 'identity id'),
@@ -40,7 +40,7 @@ const PartsSchema = z.strictObject(
     transports: z
       .array(z.custom<TradeTransport>(hasSend, 'transport shape'), 'transports')
       .max(MAX_TRANSPORTS, 'more than 8 transports'),
-    // Taken and never asked: a plugin built before 26.12.2026 hands the policy of the guard that is gone.
+    // Taken and never asked: an older plugin still hands one.
     policy: z.unknown().optional(),
     chooser: z.custom<TransportChooser>(isFunction, 'chooser').optional(),
     stop: StopSchema.shape.stop,
@@ -86,7 +86,7 @@ export const checkedParts = (name: string, value: unknown): Step<ReadyModule> =>
   return { ok: true, value: { name, transports, chooser: chooser ?? null, stop } };
 };
 
-/** S48 D-S48-13 (review C1): the one ownership check, whether an identity is one a plugin's `transports` handed. */
+/** The one ownership check, whether an identity is one a plugin's `transports` handed. */
 export const holdsIn =
   (held: ReadonlyMap<string, readonly string[]>) =>
   (plugin: string) =>
@@ -104,7 +104,7 @@ export const dropped = (run: () => unknown): void => {
   );
 };
 
-// R5: parts that arrived of a module that is not ready are stopped once; nothing waits for it.
+// Parts that arrived of a module that is not ready are stopped once; nothing waits for it.
 export const stopArrived = (value: unknown): void => {
   dropped(async () => {
     const parts = StopSchema.safeParse(value);

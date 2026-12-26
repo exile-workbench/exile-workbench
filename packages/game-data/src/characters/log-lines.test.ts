@@ -1,4 +1,4 @@
-// @layer unit. S48 R37, D-S48-20 / AC37: no chat line gives a fact, whatever its sender and text are, and no line without the log's own stamp and tag.
+// @layer unit. No chat line gives a fact, whatever its sender and text are, and no line without the log's own stamp and tag.
 import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { factsOf } from './log-lines.ts';

@@ -1,4 +1,4 @@
-// @layer unit. S13 R32, R33, R37, AC32, AC33, AC36: the oracle's one search and one fetch, driven with `drive`.
+// @layer unit. The oracle's one search and one fetch, driven with `drive`.
 import {
   ListingIdSchema,
   QueryIdSchema,
@@ -163,7 +163,7 @@ describe('ask oracle', () => {
         total: 37,
         page: 10,
         votes: {},
-        // Every listing misses every fill term: the vote's any-missing fallback names the first (Task 4).
+        // Every listing misses every fill term: the vote's any-missing fallback names the first.
         basis: 'any-missing',
         abstained: 10,
         named: 'explicit.stat_1',

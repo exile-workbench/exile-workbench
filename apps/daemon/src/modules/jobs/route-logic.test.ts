@@ -1,4 +1,4 @@
-// @layer unit. The job route logic (S10 R20, R21, R22): views from memory, the run and stop reasons, the 404 and 409 refusals.
+// @layer unit. The job route logic: views from memory, the run and stop reasons, the 404 and 409 refusals.
 import type { JobRunRow } from '@exile-workbench/contracts';
 import type { JobRow, M2Job, RunRequest } from '@exile-workbench/workers';
 import { describe, expect, it } from 'vitest';

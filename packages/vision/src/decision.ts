@@ -1,4 +1,4 @@
-// What the rule says of one screen (S39 R11-R14): an item under the cursor, a reward list or "not sure" with its reason; names only, the prices are the module's (R22).
+// What the rule says of one screen: an item under the cursor, a reward list or "not sure" with its reason; names only, the prices are the module's.
 import type { VisionNotSureReason } from '@exile-workbench/contracts/vision';
 import type { NameEntry, NameMatch } from './name-index.ts';
 import type { ScreenLine } from './screen-lines.ts';
@@ -43,7 +43,7 @@ export type ListRow = {
 export type ListDecision = {
   readonly kind: 'list';
   readonly rows: readonly ListRow[];
-  /** R18: false when a place between the rows was not read, or the panel is full and may be scrolled. */
+  /** False when a place between the rows was not read, or the panel is full and may be scrolled. */
   readonly isWhole: boolean;
 };
 

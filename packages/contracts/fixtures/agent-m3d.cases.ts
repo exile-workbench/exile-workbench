@@ -1,4 +1,4 @@
-// The M3d agent doors' schema cases (S34 R25, S35 R6, R13, R14): the scrubbed copies of the old PoB client's apt-agent-*.json,
+// The schema cases of the character, builds, ninja and item filter doors: the scrubbed copies of the old PoB client's apt-agent-*.json,
 // each schema over its asks, answers and error bodies, with its mutation rows.
 import {
   AgentBuildsAnswerPartialSchema,
@@ -73,7 +73,7 @@ import {
 } from './agent-m3d-parse.ts';
 import type { SchemaCase } from './mutate.ts';
 
-/** The M3d agent cases: each schema over its scrubbed fixture's asks, answers and error bodies, and its mutation rows. */
+/** Those cases: each schema over its scrubbed fixture's asks, answers and error bodies, and its mutation rows. */
 export const agentM3dCases: readonly SchemaCase[] = [
   membersCase({
     name: 'AgentPriceItemRequest',

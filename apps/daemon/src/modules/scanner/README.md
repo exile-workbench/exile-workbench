@@ -1,4 +1,4 @@
-# scanner (S29)
+# scanner
 
 Re-fetches the stranger listings of recent PoE1 searches and records which of them vanished.
 

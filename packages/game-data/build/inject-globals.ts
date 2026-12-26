@@ -1,8 +1,8 @@
-// The esbuild inject file of the EE2 core bundle (S6 R14): the bundle's fetch, document and BASE_URL, module-local, so the daemon's globals stay untouched.
+// The esbuild inject file of the EE2 core bundle: the bundle's fetch, document and BASE_URL, module-local, so the daemon's globals stay untouched.
 type ReadBytes = (relPath: string) => Uint8Array | null;
 
 // The bundle is one module instance per process: the loader binds the reader once, before init.
-// eslint-disable-next-line no-restricted-syntax -- the bundle's one data reader slot (R14), bound by bindData
+// eslint-disable-next-line no-restricted-syntax -- the bundle's one data reader slot, bound by bindData
 const reader: { read: ReadBytes | null } = { read: null };
 
 /** The data folder: the folder holding the bundle, so the bundle and its data move together. */

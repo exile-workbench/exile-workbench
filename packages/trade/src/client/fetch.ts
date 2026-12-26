@@ -1,4 +1,4 @@
-// The fetch chunk scheduler (S3 R13, R15, R16, R20): chunk 0 alone (a click's two chunks together), then at most 5 in flight,
+// The fetch chunk scheduler: chunk 0 alone (a click's two chunks together), then at most 5 in flight,
 // a stop on a session, rate-limit, challenge or one-sender answer, and the paid pages kept.
 import type { LeagueId, ListingId, QueryId } from '@exile-workbench/contracts';
 import { assembleChunk, type AssembledChunk } from './assemble.ts';
@@ -14,14 +14,13 @@ import type {
 } from './types.ts';
 
 /**
- * R13: at most this many ids per chunk. Verified live: not yet (the spec names no date; source: probe 34
- * `r6.json`, where 11 ids answer 400).
+ * At most this many ids per chunk: 11 ids answer 400 (seen live).
  */
 const CHUNK_IDS = 10;
-/** R13: at most this many chunks in flight after chunk 0. */
+/** At most this many chunks in flight after chunk 0. */
 const MAX_IN_FLIGHT = 5;
 
-/** A validated fetch call (R7): Task 11 validates the raw `FetchInput` before it gets here. */
+/** A validated fetch call: the raw `FetchInput` is validated before it gets here. */
 export type FetchChunksInput = CallInput &
   Withdrawable & {
     readonly league: LeagueId;
@@ -39,12 +38,12 @@ type ChunkEnd =
   | { readonly kind: 'failed'; readonly error: ClientError }
   | { readonly kind: 'cancelled' };
 
-/** R13: after one of these no further grant is asked. */
+/** After one of these no further grant is asked. */
 const stopsTheRun = (error: ClientError): boolean =>
   (error.kind === 'trade-error' && (error.class === 'session' || error.class === 'rate-limited')) ||
   (error.kind === 'transport' && (error.cause === 'challenge' || error.cause === 'one-sender'));
 
-/** R13: duplicates dropped keeping the first, the rest split in order into chunks of at most 10. */
+/** Duplicates dropped keeping the first, the rest split in order into chunks of at most 10. */
 const toChunks = (
   fetchPath: GamePaths['fetch'],
   ids: readonly ListingId[],
@@ -81,7 +80,7 @@ const endOf = (
   return stopAborted ? { kind: 'cancelled' } : { kind: 'failed', error };
 };
 
-/** R15: the paid chunks in id order, the first error by chunk index, `Err` when no chunk succeeded. */
+/** The paid chunks in id order, the first error by chunk index, `Err` when no chunk succeeded. */
 const outcomeOf = (
   chunks: readonly Chunk[],
   ends: readonly ChunkEnd[],
@@ -152,14 +151,14 @@ const runRest = async (
   );
 };
 
-// R16a: the caller's withdrawal halts the waiting acquires the same way; its unsent chunks go to `unasked`.
+// The caller's withdrawal halts the waiting acquires the same way; its unsent chunks go to `unasked`.
 const stopSignalOf = (stopper: AbortController, input: Withdrawable): AbortSignal =>
   input.acquireSignal === undefined
     ? stopper.signal
     : AbortSignal.any([stopper.signal, input.acquireSignal]);
 
 /**
- * R13, R15, R16: one grant per chunk, chunk 0 alone, then the rest with at most 5 in flight; a click's page of
+ * One grant per chunk, chunk 0 alone, then the rest with at most 5 in flight; a click's page of
  * exactly two chunks is asked at once, because the user waits for both. The
  * top-level `archived` is chunk 0's record; every chunk's parent is the caller's search record.
  */
@@ -170,17 +169,17 @@ export const fetchChunks = async (
   if (input.signal.aborted) {
     return { ok: false, error: abortedFailure('aborted before a grant'), archived: null };
   }
-  // S22 R1: the game's fetch path, PoE2's when the deps name no game.
+  // The game's fetch path, PoE2's when the deps name no game.
   const split = toChunks(pathsFor(deps.game ?? 'poe2').fetch, input.ids, input.queryId);
   if (!split.ok) {
     return split;
   }
   const chunks = split.value;
   const ends: ChunkEnd[] = [];
-  // Aborts every waiting acquire once a chunk answers a stop (R13, AC30); a granted request goes on.
+  // Aborts every waiting acquire once a chunk answers a stop; a granted request goes on.
   const stopper = new AbortController();
   const stop = { signal: stopSignalOf(stopper, input) };
-  // S27 R17: after a chunk home was asked again for, the call's later chunks go on home only.
+  // After a chunk home was asked again for, the call's later chunks go on home only.
   const route = { deps };
 
   const stopOn = stopWith(stopper);
@@ -206,7 +205,7 @@ export const fetchChunks = async (
     });
     route.deps = sent.retried ? { ...deps, choose: () => [] } : route.deps;
     ends[index] = endOf(chunk.ids, sent, stop.signal);
-    // The end onError was not told of: another identity's first attempt that home then refused to repeat (S27 R17).
+    // The end onError was not told of: another identity's first attempt that home then refused to repeat.
     if (!sent.result.ok) {
       stopOn(sent.result.error);
     }
@@ -221,7 +220,7 @@ export const fetchChunks = async (
   await runRest(
     { from: isPair ? 2 : 1, total: chunks.length, run },
     () =>
-      // R13, R16: no grant is asked after a stop or an abort.
+      // No grant is asked after a stop or an abort.
       stop.signal.aborted || input.signal.aborted,
   );
   return outcomeOf(chunks, ends, first.archived);

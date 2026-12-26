@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// StopButton (S14 R26, X63): it ends the whole daemon, and says so. The first click arms it for 3000 ms in the danger colour, the second inside that window, 400 ms on and no part of a double click or a held key, sends one POST /shutdown with the token. `{ ok: true }` emits stopped, any other outcome emits failed with its reason.
+// StopButton: it ends the whole daemon, and says so. The first click arms it for 3000 ms in the danger colour, the second inside that window, 400 ms on and no part of a double click or a held key, sends one POST /shutdown with the token. `{ ok: true }` emits stopped, any other outcome emits failed with its reason.
 import { Button } from '@exile-workbench/ui/components/button';
 import { onUnmounted, ref, shallowRef } from 'vue';
 import { nowMs } from '../adapters/clock.ts';

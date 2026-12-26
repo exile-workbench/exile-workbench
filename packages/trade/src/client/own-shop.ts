@@ -1,5 +1,5 @@
-// The own-shop search (S12a R4-R7, X67): the one search body packages/trade builds, `status: any` with the
-// account filter, sent on S3's single-request path without the securable rule `search` keeps.
+// The own-shop search: the one search body packages/trade builds, `status: any` with the
+// account filter, sent on the single-request path without the securable rule `search` keeps.
 import { pathsFor } from './game-paths.ts';
 import { sendOne, type SendDeps } from './send.ts';
 import type {
@@ -12,11 +12,11 @@ import type {
 import { validateAccountName, validateLeague } from './validate.ts';
 
 /**
- * R5: the body bytes, one template in the wire order (the write order is the wire order, `SQ:11-17`),
+ * The body bytes, one template in the wire order (the write order is the wire order, `SQ:11-17`),
  * the account and the currency through `JSON.stringify`, the amount as JavaScript writes a number.
  */
 export const ownShopBody = (account: string, page: OwnShopPage): QueryBody => {
-  // R6: the cursor is inclusive (`min`), the boundary listing's own currency and amount.
+  // The cursor is inclusive (`min`), the boundary listing's own currency and amount.
   const price =
     page.kind === 'after'
       ? `,"price":{"option":${JSON.stringify(page.currency)},"min":${String(page.amount)}}`
@@ -25,7 +25,7 @@ export const ownShopBody = (account: string, page: OwnShopPage): QueryBody => {
   return `{"query":{"status":{"option":"any"},"stats":[{"type":"and","filters":[]}],"filters":{"trade_filters":{"filters":{"account":{"input":${JSON.stringify(account)}}${price}}}}},"sort":{"price":"${sort}"}}`;
 };
 
-/** R4, R7: validates the account and league, then one `search` grant and one archive record, as `search`. */
+/** Validates the account and league, then one `search` grant and one archive record, as `search`. */
 export const createOwnShopSearch =
   (deps: SendDeps): ((input: OwnShopSearchInput) => Promise<ClientResult<Trade2SearchResult>>) =>
   async (input) => {

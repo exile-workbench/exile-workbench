@@ -1,4 +1,4 @@
-// @layer unit. S21 R12, AC11: the client hands a call's onAdmitted and onGranted to acquire for a search and for each fetch chunk.
+// @layer unit. The client hands a call's onAdmitted and onGranted to acquire for a search and for each fetch chunk.
 import { readFixture } from '@exile-workbench/config/testing';
 import { parseJson, PriceRunSchema } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';

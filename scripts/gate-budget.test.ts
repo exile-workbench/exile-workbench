@@ -1,4 +1,4 @@
-// @layer unit. S7 R16-R18: the budget leg is SKIP with the reason while a game process runs, runs as before with the game closed, is did-not-run when the process probe fails, and never reads a refusal, a crash or a timeout as a pass.
+// @layer unit. The budget leg is SKIP with the reason while a game process runs, runs as before with the game closed, is did-not-run when the process probe fails, and never reads a refusal, a crash or a timeout as a pass.
 import { fileURLToPath, URL } from 'node:url';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { refuseWhileGameRuns } from '../packages/config/testing/game-processes.ts';

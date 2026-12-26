@@ -1,4 +1,4 @@
-// @layer module. S35 R12 (AC12's store half): the export-pg build streams upserted by old id, the newer line of one character
+// @layer module. The export-pg build streams upserted by old id, the newer line of one character
 // id winning, a line it cannot map skipped and counted, and a second run changing no row.
 import { describe, expect, it, vi } from 'vitest';
 import { LeagueIdSchema } from '@exile-workbench/contracts';

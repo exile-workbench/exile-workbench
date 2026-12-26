@@ -1,10 +1,10 @@
 // The whole tree's ESLint in parts that run side by side. A typed lint loads the types of each package it meets and ran in one process, 3 to 8 minutes of
-// one core (24.12.2026); worker threads (--concurrency) would each load the types of every package. Exports lintParts, lintRunOf.
+// one core; worker threads (--concurrency) would each load the types of every package. Exports lintParts, lintRunOf.
 import { join } from 'node:path';
 
 /** @typedef {import('./gate.mjs').Run} Run */
 
-// By weight, 1.7 to 2.7 GB each (25.12.2026). A seventh part saved 5 s and took what they hold together past the 13.9 GB of five. A folder named by
+// By weight, 1.7 to 2.7 GB each. A seventh part saved 5 s and took what they hold together past the 13.9 GB of five. A folder named by
 // its inner part leaves the rest of it to the last part.
 const PARTS = Object.freeze([
   Object.freeze(['apps/daemon/src']),

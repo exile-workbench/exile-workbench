@@ -1,4 +1,4 @@
-// S34 R19 (Adapter): the agent price door's ask over the price module's own paid asks, one per game: the form built
+// The agent price door's ask over the price module's own paid asks, one per game: the form built
 // by the game's data as POST /price builds it, then the SAME paid ask (one cache, one flight with the overlay) with the
 // agent's call options; a refusal before the run is recorded as the overlay's is. agentPriceAsk.
 import type { Game, LeagueId, PriceAnswer, Result } from '@exile-workbench/contracts';
@@ -21,7 +21,7 @@ type AgentPriceGame = {
   readonly trade: () => TradeOptions;
   readonly record: Recorder | null;
   readonly paid: (ask: PaidAsk) => Promise<Result<PriceAnswer, RefusalReply | typeof HUNG_UP>>;
-  /** S19 D18: the PoE2 pass an untagged item is priced off; absent = PoE1, whose table tags its own. */
+  /** The PoE2 pass an untagged item is priced off; absent = PoE1, whose table tags its own. */
   readonly ninja?: PriceRouteDeps['ninja'];
   /** The unit the run's `shown` is in; the agent answer drops `shown`, so any unit of the game. */
   readonly unit: PaidAsk['unit'];
@@ -94,7 +94,7 @@ const optionsOf = ({ maxAgeMinutes, maxSearches }: AgentAskOf): AgentAsk => ({
   ...(maxSearches === undefined ? {} : { maxSearches }),
 });
 
-/** S34 R19: the door's `ask` over the games' paid asks. */
+/** The door's `ask` over the games' paid asks. */
 const agentPriceAsk =
   (games: Readonly<Record<Game, AgentPriceGame>>): AgentPriceDeps['ask'] =>
   async (ask, signal): Promise<Ran> => {

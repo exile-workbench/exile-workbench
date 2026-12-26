@@ -1,4 +1,4 @@
-// @layer unit. S12c R1, R2 / AC1, AC2: the PoE1-shape history answer passes, a bad record refuses the whole answer at its index and member, and the error body is a TradeError body.
+// @layer unit. The PoE1-shape history answer passes, a bad record refuses the whole answer at its index and member, and the error body is a TradeError body.
 import { readFixture } from '@exile-workbench/config/testing';
 import { describe, expect, it } from 'vitest';
 import { trade2HistoryAnswerCase } from '../../fixtures/trade2-history.cases.ts';

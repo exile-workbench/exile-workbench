@@ -1,4 +1,4 @@
-//! Hashing: the [`Hasher`] port with sha2 behind it (S9 R42).
+//! Hashing: the [`Hasher`] port with sha2 behind it.
 use sha2::{Digest, Sha256};
 
 /// A running hash fed in chunks.

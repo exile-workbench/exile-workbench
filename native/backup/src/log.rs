@@ -1,4 +1,4 @@
-//! The log: one JSON object per line (S9 R44), `level`, `time`, `event`, `msg` and the event's
+//! The log: one JSON object per line, `level`, `time`, `event`, `msg` and the event's
 //! own members, written through `serde_json` into any [`Write`].
 use crate::clock::Clock;
 use serde_json::{Map, Value};

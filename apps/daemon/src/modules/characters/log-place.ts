@@ -1,4 +1,4 @@
-// Where a game's client log stands when no setting names it (S48 D-S48-22): the folder Windows holds for the game's Steam install.
+// Where a game's client log stands when no setting names it: the folder Windows holds for the game's Steam install.
 import { win32 } from 'node:path';
 import type { Game } from '@exile-workbench/contracts';
 import type { FsAdapter } from '../../adapters/fs.ts';

@@ -1,4 +1,4 @@
-// @layer module. R27: the real DPAPI of this Windows user through koffi (S7 SP2).
+// @layer module. The real DPAPI of this Windows user through koffi.
 import { describe, expect, it } from 'vitest';
 import { createKoffiDpapi } from './dpapi.ts';
 

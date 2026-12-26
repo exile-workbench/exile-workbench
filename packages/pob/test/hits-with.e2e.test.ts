@@ -1,4 +1,4 @@
-// @layer e2e. S42 R8: the slots of the weapons the main skill hits with, as each Path of Building marks them: an attack of one weapon, of two, and a spell.
+// @layer e2e. The slots of the weapons the main skill hits with, as each Path of Building marks them: an attack of one weapon, of two, and a spell.
 import { loadScaledMs } from '@exile-workbench/config/testing';
 import { describe, expect, it } from 'vitest';
 import { measuredOf, withEngine, xmlOf, type Vendor } from './corpus.testkit.ts';

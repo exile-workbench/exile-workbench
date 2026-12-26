@@ -1,4 +1,4 @@
-// @layer unit. S4 R22: when no subset priced, one fallback search drops the head candidate with every remaining
+// @layer unit. When no subset priced, one fallback search drops the head candidate with every remaining
 // identity stat presence-only and fetches FETCH_LIMIT ids. Priced, it is the floor with presenceOnly; unpriced,
 // the whole pre-sweep state comes back.
 import { ListingIdSchema, QueryIdSchema, type Trade2Listing } from '@exile-workbench/contracts';

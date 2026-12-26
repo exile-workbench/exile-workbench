@@ -1,4 +1,4 @@
-// The integrity check of a copy (S9 R5): its own read-only connection, one PRAGMA integrity_check, exempt from S5 R25's long-read mark.
+// The integrity check of a copy: its own read-only connection, one PRAGMA integrity_check, exempt from the long-read mark.
 import Database from 'better-sqlite3';
 import type { Result } from '@exile-workbench/contracts';
 
@@ -17,7 +17,7 @@ const failed = (lines: readonly string[]): Result<never, IntegrityError> => ({
 
 /** `Ok` only when SQLite answers exactly one row `ok`, else `Err` with at most the first 20 lines. */
 export const checkIntegrity = async (path: string): Promise<Result<true, IntegrityError>> => {
-  // The check is synchronous: the await keeps the seam async for an injected fake (S9 Task 9).
+  // The check is synchronous: the await keeps the seam async for an injected fake.
   await Promise.resolve();
   let db: Database.Database | null = null;
   try {

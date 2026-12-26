@@ -1,4 +1,4 @@
-// @layer unit. S7 R5, S32 R7 R8: one shape for the daemon's token (64 lower-case hex) and one for the origin a client calls (http://127.0.0.1:<port>), read by the bus, the pair message, the stored pairing and the extension's client.
+// @layer unit. One shape for the daemon's token (64 lower-case hex) and one for the origin a client calls (http://127.0.0.1:<port>), read by the bus, the pair message, the stored pairing and the extension's client.
 import { describe, expect, it } from 'vitest';
 import { PairMessageSchema } from '../browser-ext/pair.ts';
 import { StoredPairingSchema } from '../browser-ext/storage.ts';

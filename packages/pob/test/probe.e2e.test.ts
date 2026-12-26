@@ -1,4 +1,4 @@
-// @layer e2e. S40 R19: a probe loads the build once per row, the first row on the load the base was read from, and each row is its corpus case.
+// @layer e2e. A probe loads the build once per row, the first row on the load the base was read from, and each row is its corpus case.
 import { loadScaledMs } from '@exile-workbench/config/testing';
 import { describe, expect, it } from 'vitest';
 import { expectedOutputs, outputDifferences, withEngine, xmlOf } from './corpus.testkit.ts';

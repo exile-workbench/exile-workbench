@@ -1,4 +1,4 @@
-// @layer unit. S14 AC24, R21: the nav of each game in section order and SCREENS line order, a screen of another game and one with no SCREENS entry hidden.
+// @layer unit. The nav of each game in section order and SCREENS line order, a screen of another game and one with no SCREENS entry hidden.
 import { describe, expect, it } from 'vitest';
 import { navOf, type RegisteredScreen } from './nav.ts';
 

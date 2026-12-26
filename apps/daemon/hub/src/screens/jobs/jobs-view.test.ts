@@ -1,4 +1,4 @@
-// @layer unit. S15a AC22, AC23, R21-R24: the Jobs table rows, the state Badge, the refusal sentences and the run rows from one /jobs answer and its read time.
+// @layer unit. The Jobs table rows, the state Badge, the refusal sentences and the run rows from one /jobs answer and its read time.
 import type { JobRunRow, JobsAnswer, JobView, WorkerRow } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';
 import { fmtAgo, fmtClock, fmtDateTime, fmtDuration, fmtIn } from '../../shell/time.ts';

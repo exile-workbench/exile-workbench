@@ -1,4 +1,4 @@
-// Whether the daemon still lives while an ask waits (S20 R27). A run has no deadline (S4 R46), so silence alone ends nothing:
+// Whether the daemon still lives while an ask waits. A run has no deadline, so silence alone ends nothing:
 // after 15 s with no progress the daemon's status is read, and only one that does not answer it twice in a row is hung: watchSilence.
 import { detach } from './daemon-wait.ts';
 import type { Clock } from './limits.ts';

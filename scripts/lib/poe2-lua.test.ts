@@ -1,4 +1,4 @@
-// @layer unit. S6 R21: readBasesFile reads a PoB2 Bases entry keyed by its name and one keyed by its metadata path with a `name` field (PoB2 875a23c7).
+// @layer unit. readBasesFile reads a PoB2 Bases entry keyed by its name and one keyed by its metadata path with a `name` field (PoB2 875a23c7).
 import { describe, expect, it } from 'vitest';
 import { readBasesFile } from './poe2-lua.mjs';
 

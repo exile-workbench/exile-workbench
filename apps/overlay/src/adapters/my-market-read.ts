@@ -1,4 +1,4 @@
-// Reads over main's `/ew/` routes: readReply, main's answer in the loader's `MarketRead` (a waystone's too, S20 R32), and readOver, My Market's daemon path sent as main's route (S20 R30).
+// Reads over main's `/ew/` routes: readReply, main's answer in the loader's `MarketRead` (a waystone's too), and readOver, My Market's daemon path sent as main's route.
 import {
   ApiErrorSchema,
   DaemonUnavailableSchema,

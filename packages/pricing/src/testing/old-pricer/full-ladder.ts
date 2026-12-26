@@ -1,4 +1,4 @@
-// full-ladder.json: the old ladder's searches, fetches and result per archived and synthetic case (AC29, AC40, AC44).
+// full-ladder.json: the old ladder's searches, fetches and result per archived and synthetic case.
 import { z } from 'zod';
 import {
   bandSchema,

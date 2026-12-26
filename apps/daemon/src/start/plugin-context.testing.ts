@@ -1,4 +1,4 @@
-// The issued context's test world (S48 R7-R27): one plugin `acme` over a real Fastify instance and fake parts, its log lines, jobs, listeners, writes and failures recorded.
+// The issued context's test world: one plugin `acme` over a real Fastify instance and fake parts, its log lines, jobs, listeners, writes and failures recorded.
 import { parseJsonText, type BusFrame } from '@exile-workbench/contracts';
 import { createCommandRegistry } from '@exile-workbench/pob';
 import type { OpenedPluginStore } from '@exile-workbench/store';

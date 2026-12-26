@@ -1,4 +1,4 @@
-// @layer module. S16 R47, AC49: which changed files make a build stale, and the record a build writes from its modules, copies, program and manifests, over a planted repo.
+// @layer module. Which changed files make a build stale, and the record a build writes from its modules, copies, program and manifests, over a planted repo.
 import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';

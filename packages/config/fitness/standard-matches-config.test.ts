@@ -1,4 +1,4 @@
-// @layer e2e. R20, TS-TOOL-3: every tsc, eslint, depcruise and knip enforcer of docs/standard is on in the config as stated, read from the real config (ESLint resolved per file) and planted trees.
+// @layer e2e. TS-TOOL-3: every tsc, eslint, depcruise and knip enforcer of docs/standard is on in the config as stated, read from the real config (ESLint resolved per file) and planted trees.
 import { describe, expect, it } from 'vitest';
 import { repoRoot, tree } from './cruise.ts';
 import { configProblems, readRows } from './standard-config.ts';

@@ -1,4 +1,4 @@
-// @layer e2e. S43 R29, R29a, R29b, AC36, AC41, AC61 on the real file system: a replace whose process is killed before every disk call, a file another program holds open, and one it writes meanwhile. Each order of two faults is src/save/replace.model.test.ts.
+// @layer e2e. On the real file system: a replace whose process is killed before every disk call, a file another program holds open, and one it writes meanwhile. Each order of two faults is src/save/replace.model.test.ts.
 import { once } from 'node:events';
 import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';

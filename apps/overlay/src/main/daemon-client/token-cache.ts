@@ -1,4 +1,4 @@
-// The daemon token cache (S6 R26, X42): overlay main's one copy of <dataDir>\daemon-token, read on first use, cleared on a 401.
+// The daemon token cache: overlay main's one copy of <dataDir>\daemon-token, read on first use, cleared on a 401.
 import { join } from 'node:path';
 import type { Result } from '@exile-workbench/contracts';
 

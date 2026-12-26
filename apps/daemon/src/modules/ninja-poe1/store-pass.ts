@@ -1,4 +1,4 @@
-// The PoE1 pass store (S23 R26, D-S23P-3): one ninja_passes row per stored dense overview in the PoE1 file only, PoE2's
+// The PoE1 pass store: one ninja_passes row per stored dense overview in the PoE1 file only, PoE2's
 // NOT NULL columns filled neutral, and the newest row per league kept in memory: poe1PassRow, createPoe1PassStore.
 import { CurrencyIdSchema, type LeagueId } from '@exile-workbench/contracts';
 import { poe1RatesOf, splitDense } from '@exile-workbench/pricing';
@@ -9,7 +9,7 @@ type NinjaPassInsert = Omit<NinjaPassRow, 'id'>;
 
 type Log = { readonly warn: (fields: Readonly<Record<string, unknown>>) => void };
 
-/** D-S23P-3: the dense body as payload, R27's divine or 0, every PoE2-only column neutral. */
+/** The dense body as payload, the divine or 0, every PoE2-only column neutral. */
 export const poe1PassRow = (o: {
   readonly league: LeagueId;
   readonly body: string;
@@ -95,8 +95,8 @@ export const createPoe1PassStore = (deps: {
     latest.set(row.league, storedOf({ ...row, id: inserted.value.id }));
     return true;
   };
-  // S34 R23: the bodies of the `n` passes before the newest, newest first, for the agent index's spike guard; a pruned
-  // payload (`''` past the newest 7, S17 R15) is no prior.
+  // The bodies of the `n` passes before the newest, newest first, for the agent index's spike guard; a pruned
+  // payload (`''` past the newest 7) is no prior.
   const priors = (league: LeagueId, n: number): readonly string[] => {
     const rows = deps.store.newest(league, n + 1);
     if (!rows.ok) {

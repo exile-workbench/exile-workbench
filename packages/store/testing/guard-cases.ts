@@ -1,4 +1,4 @@
-// The statement guard's fixture suite (S9 R2, R3): one row per admitted and refused form plus the evasion rows, judged against MUTABLE_TABLES.
+// The statement guard's fixture suite: one row per admitted and refused form plus the evasion rows, judged against MUTABLE_TABLES.
 
 type GuardCase = { readonly form: string; readonly sql: string; readonly admitted: boolean };
 
@@ -51,7 +51,7 @@ export const GUARD_CASES: readonly GuardCase[] = [
   { form: 'savepoint', sql: 'SAVEPOINT sp1', admitted: true },
   { form: 'release', sql: 'RELEASE sp1', admitted: true },
   { form: 'one trailing semicolon', sql: 'SELECT 1;', admitted: true },
-  // Admitted PRAGMA forms (R2).
+  // Admitted PRAGMA forms.
   { form: 'pragma read synchronous', sql: 'PRAGMA synchronous', admitted: true },
   { form: 'pragma read journal_mode', sql: 'PRAGMA journal_mode', admitted: true },
   { form: 'pragma read user_version', sql: 'PRAGMA user_version', admitted: true },
@@ -71,7 +71,7 @@ export const GUARD_CASES: readonly GuardCase[] = [
     sql: 'PRAGMA wal_checkpoint(TRUNCATE)',
     admitted: true,
   },
-  // Refused PRAGMA forms (R2), the ones that change the database first.
+  // Refused PRAGMA forms, the ones that change the database first.
   { form: 'pragma writable_schema', sql: 'PRAGMA writable_schema = ON', admitted: false },
   { form: 'pragma user_version set', sql: 'PRAGMA user_version = 5', admitted: false },
   { form: 'pragma schema_version', sql: 'PRAGMA schema_version', admitted: false },
@@ -91,7 +91,7 @@ export const GUARD_CASES: readonly GuardCase[] = [
   },
   { form: 'pragma schema-qualified', sql: 'PRAGMA main.synchronous', admitted: false },
   { form: 'pragma unlisted', sql: 'PRAGMA cache_size = 1', admitted: false },
-  // Refused mutations (R2).
+  // Refused mutations.
   {
     form: 'update of an unlisted table',
     sql: 'UPDATE "price_checks" SET "status" = ?',

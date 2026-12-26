@@ -65,7 +65,7 @@ const sourceRows = (
 /**
  * The preset's rows with a trade id (`presetRowsOf`), each hidden pseudo total followed by its sources' rows: the
  * total folds its lines away (`ee2: filters/pseudo/index.ts filterPseudo`), so no other row names them. A source of
- * another shape is the error, never a row left out in silence (TS-ERR-8).
+ * another shape is the error, never a row left out in silence.
  */
 export const presetRowsWithPseudoSources = (
   raw: readonly unknown[],

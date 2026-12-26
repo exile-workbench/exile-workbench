@@ -1,4 +1,4 @@
-// @layer e2e. S41 AC2, AC3: every PoE2 case of the corpus in a caller's words, from the names to the row, on the real PoB.
+// @layer e2e. Every PoE2 case of the corpus in a caller's words, from the names to the row, on the real PoB.
 import { loadScaledMs } from '@exile-workbench/config/testing';
 import { describe, expect, it } from 'vitest';
 import { sharedPobs } from './pob.testkit.ts';
@@ -18,7 +18,7 @@ describe('the PoE2 cases', () => {
             ...{ 'remove-passive': 4, 'add-passive': 5 },
             ...{ config: 5, 'main-skill': 3, flask: 2, stage: 2, sets: 2 },
           },
-          // S43 has the kind `custom-mods`, S40 the refusal of a file.
+          // What `askedOf` in the test kit has no change for.
           leftOut: { 'custom-mods': 2, refused: 3 },
           wrong: [],
           enginesRefused: [],

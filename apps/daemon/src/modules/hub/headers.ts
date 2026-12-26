@@ -1,6 +1,6 @@
-// The Hub's answer headers (S14 R3, R5): one table for the documents, one for the hashed assets.
+// The Hub's answer headers: one table for the documents, one for the hashed assets.
 
-/** R3: a document carries the token, so it is never cached, framed, sniffed or shared. */
+/** A document carries the token, so it is never cached, framed, sniffed or shared. */
 export const DOCUMENT_HEADERS = {
   'content-type': 'text/html; charset=utf-8',
   'cache-control': 'no-store',
@@ -13,7 +13,7 @@ export const DOCUMENT_HEADERS = {
   'cross-origin-resource-policy': 'same-origin',
 } as const;
 
-/** R5: a hashed asset is cached for good; its content type comes from the listing. */
+/** A hashed asset is cached for good; its content type comes from the listing. */
 export const ASSET_HEADERS = {
   'cache-control': 'public, max-age=31536000, immutable',
   'x-content-type-options': 'nosniff',

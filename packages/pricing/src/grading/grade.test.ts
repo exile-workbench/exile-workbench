@@ -1,4 +1,4 @@
-// @layer unit. S18 R24, R25, R33, R34, AC24, AC25, AC31, AC33: the bar, the buckets, the median, the category order, the worst list and the arms.
+// @layer unit. The bar, the buckets, the median, the category order, the worst list and the arms.
 import { describe, expect, it } from 'vitest';
 import { armOf, categoryGrades, compareArms, gradeOf, worstOf, type Pair } from './grade.ts';
 

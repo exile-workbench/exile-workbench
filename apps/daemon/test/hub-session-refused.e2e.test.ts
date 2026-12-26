@@ -1,4 +1,4 @@
-// @layer e2e. PROPOSED 11.12.2026: the Status screen's Session row and the Configure page's Trade session field in a real browser over the built daemon, its /status answer faked in the page as a refused stored cookie, no cookie, and a saved one; the refused text fits its row and badge at the user's size and the narrow one, and each state's PNG lands in .build/ for the user.
+// @layer e2e. The Status screen's Session row and the Configure page's Trade session field in a real browser over the built daemon, its /status answer faked in the page as a refused stored cookie, no cookie, and a saved one; the refused text fits its row and badge at the user's size and the narrow one, and each state's PNG lands in .build/ for the user.
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadScaledMs, slotPerTest } from '@exile-workbench/config/testing';

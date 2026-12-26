@@ -1,4 +1,4 @@
-// The APT core loader (S23 R4, R6, R7): loads the generated APT bundle by its injected URL, binds its data door and runs
+// The APT core loader: loads the generated APT bundle by its injected URL, binds its data door and runs
 // APT's data init for `en` and its config once per loader: createAptCoreLoader. The twin of `ee2/core.ts`.
 
 /** APT's members past the bundle edge, untyped: the PoE1 rung 0 and request builder narrow what they read. */
@@ -48,7 +48,7 @@ const isIterable = (value: unknown): value is Iterable<unknown> =>
   typeof value === 'object' && value !== null && Symbol.iterator in value;
 
 /**
- * R6: a fresh install's members (`apt: web/Config.ts:117-118`, `:163-164`): `en` on `pc-ggg` and one price-check widget
+ * A fresh install's members (`apt: web/Config.ts:117-118`, `:163-164`): `en` on `pc-ggg` and one price-check widget
  * with the defaults of its `initInstance` (`apt: web/price-check/PriceCheckWindow.vue:96-119`). APT's own
  * `defaultConfig` walks the widget registry, whose `.vue` modules the bundle loads empty.
  */
@@ -96,7 +96,7 @@ const callLive = (mod: object, name: string, args: readonly unknown[]): unknown 
 type Deps = { readonly readBytes: ReadBytes; readonly bundleUrl: URL };
 
 const load = async (deps: Deps): Promise<AptCore> => {
-  // eslint-disable-next-line no-restricted-syntax -- R4: the bundle is generated and gitignored, its URL is injected, never a literal path
+  // eslint-disable-next-line no-restricted-syntax -- the bundle is generated and gitignored, its URL is injected, never a literal path
   const mod: unknown = await import(deps.bundleUrl.href);
   if (!isAptCoreModule(mod)) {
     throw new Error(
@@ -125,7 +125,7 @@ const load = async (deps: Deps): Promise<AptCore> => {
 
 /**
  * A loader that loads the bundle and runs its init on the first call and answers the same core on every later call
- * (R6: init once); a failed load is retried on the next call.
+ * (init once); a failed load is retried on the next call.
  */
 export const createAptCoreLoader = (deps: Deps): (() => Promise<AptCore>) => {
   let pending: Promise<AptCore> | null = null;

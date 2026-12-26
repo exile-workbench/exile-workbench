@@ -1,4 +1,4 @@
-// @layer unit. S8 Task 4 (R5, R6, AC5): the pass under way, its download order and how failures count. S17 R1, R5: over the 21 types.
+// @layer unit. The pass under way, its download order and how failures count. Over the 21 types.
 import { NINJA_EXCHANGE_TYPES, NINJA_TYPES, type NinjaType } from '@exile-workbench/contracts';
 import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';

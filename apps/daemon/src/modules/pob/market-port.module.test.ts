@@ -1,4 +1,4 @@
-// @layer module. S42 R1, R3, R4, R34, R36: the market's port over played doors: what each door is asked, how a refusal
+// @layer module. The market's port over played doors: what each door is asked, how a refusal
 // reads, what a call paid when its caller left, the item names and the copies no corpus item shows. Nothing is sent.
 import {
   LeagueIdSchema,

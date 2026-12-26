@@ -1,4 +1,4 @@
-// @layer unit. S9 R44 / AC65 and R43: the backup program's output cases and its target cases, the fixtures the Rust program and S10 share.
+// @layer unit. The backup program's output cases and its target cases, the fixtures the Rust program and the job engine share.
 import { readFixture } from '@exile-workbench/config/testing';
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';

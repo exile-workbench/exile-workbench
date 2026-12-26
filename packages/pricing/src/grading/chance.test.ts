@@ -1,4 +1,4 @@
-// @layer unit. S18 R33: the score of the shuffles beside the real one.
+// @layer unit. The score of the shuffles beside the real one.
 import { describe, expect, it } from 'vitest';
 import { chanceOf } from './chance.ts';
 

@@ -1,4 +1,4 @@
-// @layer e2e. S48 R1, R2, R4, R11 with S27's kept R6-R8, R13, R15: the composed daemon with a plugin folder in its temp data folder, enabled in settings.json, imported through the spy importer.
+// @layer e2e. The composed daemon with a plugin folder in its temp data folder, enabled in settings.json, imported through the spy importer.
 // eslint-disable-next-line no-restricted-imports -- the test writes and reads its own temp data folders
 import { access, mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -200,7 +200,7 @@ describe('plugins composed', () => {
         LOCAL_AGENT,
         LOCAL_AGENT,
       ]);
-      // R15, R17: the client's search went where the chooser named, with no cookie stored at home.
+      // The client's search went where the chooser named, with no cookie stored at home.
       const searched = await peers.trade2?.search({
         league: LEAGUE,
         body: QUERY,

@@ -1,5 +1,4 @@
-// @layer module. S23 R10, R13, AC8: one fixture per R10 route answers its route in order, the exchange record on routes 1
-// and 2, and the quest item refuses not-ported naming its kind.
+// @layer module. One fixture per route answers its route in order, the exchange record on routes 1 and 2, and the quest item refuses not-ported naming its kind.
 import { beforeAll, describe, expect, it } from 'vitest';
 import type { AptCore } from '../apt/core.ts';
 import { itemText, loadAptCore } from './apt-core.testkit.ts';
@@ -30,7 +29,7 @@ describe('PoE1 routes', () => {
     core = await loadAptCore();
   }, 120_000);
 
-  it('the fourteen fixtures answer their R10 route in order with the exchange record for routes 1 and 2, and the quest item refuses not-ported naming its kind', () => {
+  it('the fourteen fixtures answer their route in order with the exchange record for routes 1 and 2, and the quest item refuses not-ported naming its kind', () => {
     if (core === null) {
       throw new Error('no APT core');
     }

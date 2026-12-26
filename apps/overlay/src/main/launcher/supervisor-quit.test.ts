@@ -1,4 +1,4 @@
-// @layer unit. S6 R25, AC25 (amended 23.12.2026): the overlay's quit stops the daemon it uses, started or reused, asks again until it is heard, waits for its process and ends one that outlives the stop ceiling; what it leaves running it says in the log; settings.json's keepRunning and a daemon of another data folder are left alone. Fake process, network and clock.
+// @layer unit. The overlay's quit stops the daemon it uses, started or reused, asks again until it is heard, waits for its process and ends one that outlives the stop ceiling; what it leaves running it says in the log; settings.json's keepRunning and a daemon of another data folder are left alone. Fake process, network and clock.
 import { describe, expect, it } from 'vitest';
 import { firstRunning } from './daemon-door.ts';
 import {

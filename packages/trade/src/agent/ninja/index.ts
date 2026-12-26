@@ -1,6 +1,6 @@
-// S34 R23 (task S34-D): POST /v1/agent/ninja/prices, one price per item in request order off the newest servable pass,
-// through the index the game's price check reads (PoE2: S8's table and S17's unique quote; PoE1: the stored dense pass
-// through the pricing package's PoE1 rules, `quotePoe1Ninja`). No request, no grant (R5).
+// POST /v1/agent/ninja/prices, one price per item in request order off the newest servable pass,
+// through the index the game's price check reads (PoE2: the table and the unique quote; PoE1: the stored dense pass
+// through the pricing package's PoE1 rules, `quotePoe1Ninja`). No request, no grant.
 import type {
   AgentNinjaItem,
   AgentNinjaMatch,
@@ -25,7 +25,7 @@ const PATH = '/v1/agent/ninja/prices';
 /** An item's prose (`text` plus every `mutated` line) is bounded as a whole (fixture comment, the old `MaxProse`). */
 const MAX_PROSE = 4000;
 
-/** S17's `uniqueQuote`: the name's lines of the base, cheapest first. */
+/** `uniqueQuote`: the name's lines of the base, cheapest first. */
 export type AgentUniqueQuote = (
   table: NinjaPriceTable,
   query: { readonly name: string; readonly base: string },
@@ -37,7 +37,7 @@ export type AgentUniqueQuote = (
     }
   | { readonly match: 'none' };
 
-/** The PoE2 pass the price check reads: S8's table and its download time. */
+/** The PoE2 pass the price check reads: the table and its download time. */
 type AgentPoe2Pass = { readonly table: NinjaPriceTable; readonly downloadedMs: number };
 
 /** The PoE1 index's answer for one item (`quotePoe1Ninja`): the answered line, null with `none`, and the lines it beat. */
@@ -58,9 +58,9 @@ export type AgentPoe1Pass = {
 /** The door's collaborators. A missing reader = its module is off. */
 export type AgentNinjaDeps = {
   readonly leagueOf: (game: Game) => LeagueId | null;
-  /** S23: the newest stored PoE1 pass of the league, null with none stored or one that does not read. */
+  /** The newest stored PoE1 pass of the league, null with none stored or one that does not read. */
   readonly poe1?: (league: LeagueId) => AgentPoe1Pass | null;
-  /** S8: the ninja peer's `view(league)` when ready, else why not (`refusalOfMissingView`). */
+  /** The ninja peer's `view(league)` when ready, else why not (`refusalOfMissingView`). */
   readonly poe2?: {
     readonly pass: (league: LeagueId) => Result<AgentPoe2Pass, AgentRatesMiss>;
     readonly uniqueQuote: AgentUniqueQuote;
@@ -169,7 +169,7 @@ const gemPrice = (item: AgentNinjaItem, pass: AgentPoe2Pass): AgentNinjaPricePoe
     ...amountsOf(line.divines, pass.table),
     variant: null,
     listingCount: null,
-    // The spike guard stored the dearest prior price in place of the downloaded one (S8 R13): an approximation.
+    // The spike guard stored the dearest prior price in place of the downloaded one: an approximation.
     match: line.spike === undefined ? 'exact' : 'approx',
     candidates: [],
     ...(line.thin ? { thin: true as const } : {}),

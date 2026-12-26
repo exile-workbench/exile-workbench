@@ -1,4 +1,4 @@
-// S21 R11: the provisional price of one fetched page, by S4's own rule: the page's summary, the band's low as the
+// The provisional price of one fetched page, by the run's own rule: the page's summary, the band's low as the
 // headline iff the status is ok (`walk/finish.ts` headlineOf), shown by showPrice with `info` null. Pure.
 import {
   ChaosSchema,

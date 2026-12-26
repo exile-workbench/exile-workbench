@@ -1,5 +1,5 @@
-// @layer module. S18 R1, AC2: the grading module among presence, status, jobs and backup, as modules-*.test.ts compose several modules; the start succeeds and /status.workers holds its child job.
-// eslint-disable-next-line no-restricted-imports -- AC2 builds and removes its own temp data folder (S18 R1)
+// @layer module. The grading module among presence, status, jobs and backup, as modules-*.test.ts compose several modules; the start succeeds and /status.workers holds its child job.
+// eslint-disable-next-line no-restricted-imports -- builds and removes its own temp data folder
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';

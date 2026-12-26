@@ -1,5 +1,5 @@
 // Test kit of the ninja-poe1 tests: a hand-set monotonic clock, a scripted poe.ninja transport and bank, a recording
-// archive and a scripted PoE1 ninja store (S23). Test code only: nothing in the module imports it.
+// archive and a scripted PoE1 ninja store. Test code only: nothing in the module imports it.
 import { createHash } from 'node:crypto';
 import { readFixture } from '@exile-workbench/config/testing';
 import { LeagueIdSchema, parseJsonText, type LeagueId } from '@exile-workbench/contracts';
@@ -20,7 +20,7 @@ export const leagueOf = (): LeagueId => LeagueIdSchema.parse('Mercenaries');
 
 export const WALL_MS = 1_800_000_000_000;
 
-/** The recorded overview in poe.ninja's compact wire form: the fixture is stored pretty-printed (D-S23X-4). */
+/** The recorded overview in poe.ninja's compact wire form: the fixture is stored pretty-printed. */
 export const denseOf = (): string => {
   const parsed = parseJsonText(
     readFixture('packages/contracts/fixtures/ninja-poe1/dense-overview.json'),

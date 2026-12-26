@@ -1,5 +1,5 @@
-// The M3d agent cases' parts (S34 R25, S35 R6, R13, R14): the fixture list, mutation rows, and the parses that read
-// a pricer contract with its comment removed (S1 R28), a builds query string, the PoE2 character's body pointer and
+// The parts of the cases in agent-m3d.cases.ts: the fixture list, mutation rows, and the parses that read
+// a pricer contract with its comment removed, a builds query string, the PoE2 character's body pointer and
 // GET /v1/status over status/m1.json.
 import type { z } from 'zod';
 import { AgentBuildsQuerySchema } from '../src/agent/builds.ts';
@@ -14,7 +14,7 @@ const isRecord = (value: unknown): value is Readonly<Record<string, unknown>> =>
 
 export const AGENT: string = `${FIXTURES}/agent`;
 
-/** The agent fixtures M3d copied from the old PoB client (S35 R18's map), each read by agentM3dCases. */
+/** The agent fixtures copied from the old PoB client, each read by agentM3dCases. */
 export const AGENT_M3D_FILES = [
   'agent-price-item.json',
   'agent-ninja-prices.json',
@@ -46,7 +46,7 @@ export const dropAt = (fixture: string, path: readonly PathKey[]): MutationRow =
   op: 'delete',
 });
 
-/** S1 R28: a contract case parses with its `comment` removed. */
+/** A contract case parses with its `comment` removed. */
 export const commentFree =
   (schema: z.ZodType, name: string): SchemaCase['parse'] =>
   (raw) =>
@@ -230,7 +230,7 @@ export const isAnswer = (value: unknown): boolean => isRecord(value) && value['o
 export const isRefusal = (value: unknown): boolean => isRecord(value) && value['ok'] === false;
 
 /**
- * One fixture ref per file, every picked member parsed under the schema with its `comment` removed (S1 R28), issues at
+ * One fixture ref per file, every picked member parsed under the schema with its `comment` removed, issues at
  * the member's path in the file: a file is decoded once per row, not once per member.
  */
 const membersParse =

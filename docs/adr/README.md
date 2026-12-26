@@ -1,8 +1,7 @@
 # Architecture decisions of Exile Workbench
 
 Each file is one decision, its reason and the strongest argument against it. A deviation is a new ADR, never a silent change.
-The code also cites specs (`S38 R7`, `D-S12-4`): working papers that are not published. A citation marks lines that
-belong to one requirement; the comment beside it says what it asks.
+Ids like `S38 R7` in test names are requirements of working papers that are not published: the name itself says what is required.
 
 | ADR | Decision |
 |---|---|
@@ -24,8 +23,7 @@ belong to one requirement; the comment beside it says what it asks.
 
 - **APT** = upstream Awakened PoE Trade (`SnosMe/awakened-poe-trade`), the git submodule `vendor/apt`.
 - **EE2** = upstream Exiled Exchange 2 (`Kvan7/Exiled-Exchange-2`), a PoE2 fork of APT, the git submodule `vendor/ee2`.
-- **The old pricer**, `old:` and `pts:` in comments = the tools this program replaced. Their code is not published; the
-  comments say where a rule came from.
+- **The old pricer** = the tool this program replaced. Its code is not published.
 - `X-APT-Token` is only a header name, kept from the old pricer's contract (ADR-0004). It names neither app.
 
 ## Smaller decisions

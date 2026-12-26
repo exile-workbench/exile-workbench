@@ -1,5 +1,5 @@
-// The sales-watch job spec per game (S12c R19, S28 R5): in-process, twice an hour, doubling toward 2 h on an unknown shape,
-// PoE2's presence ignored, PoE1's paused while PoE2 runs (S28 R7). Jitter, stand-down and degraded-after take shop-watch's rule (Q-S12cP-3): 0.1, 1 h, three ceilings.
+// The sales-watch job spec per game: in-process, twice an hour, doubling toward 2 h on an unknown shape,
+// PoE2's presence ignored, PoE1's paused while PoE2 runs. Jitter, stand-down and degraded-after take shop-watch's rule: 0.1, 1 h, three ceilings.
 import type { Game } from '@exile-workbench/contracts';
 import type { InProcessSpec, TickOutcome } from '@exile-workbench/workers';
 import { SALES_ORIGIN, SALES_ORIGIN_POE1 } from './tick.ts';

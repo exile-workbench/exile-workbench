@@ -1,4 +1,4 @@
-// @layer unit. S13 R17, AC19: the seed read from the export-pg archive streams.
+// @layer unit. The seed read from the export-pg archive streams.
 import { describe, expect, it } from 'vitest';
 import { FakeMonoClock } from '../../testing/fake-clocks.ts';
 import { MemoryArchive } from '../../testing/memory-archive.ts';

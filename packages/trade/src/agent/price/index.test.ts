@@ -1,5 +1,5 @@
-// @layer unit. S34 R18-R21, AC20, AC21 (the door's share): the game splits the ask, the answer is the run's PriceAnswer
-// without shown (PoE1 without game, rates, ratesFrom), each refusal maps to R6's row with the spend the run paid.
+// @layer unit. The game splits the ask, the answer is the run's PriceAnswer
+// without shown (PoE1 without game, rates, ratesFrom), each refusal maps to the row with the spend the run paid.
 import { readFixture } from '@exile-workbench/config/testing';
 import {
   AgentPriceItemAnswerPoe1Schema,
@@ -143,7 +143,7 @@ describe('price answers', () => {
     expect(poe1.asks.map((a) => [a.game, a.league, a.maxAgeMinutes])).toEqual([
       ['poe1', LEAGUE, 60],
     ]);
-    // R9: the run's spend lands in the hour counters.
+    // The run's spend lands in the hour counters.
     const spend = runOf('poe1').spend;
     expect([poe1.counters.search.count(), poe1.counters.fetch.count()]).toEqual([
       spend.searches,

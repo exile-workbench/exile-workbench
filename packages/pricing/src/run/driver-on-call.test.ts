@@ -1,4 +1,4 @@
-// @layer unit. S21 R10, R35, AC9: `onCall` runs once before each walk command, in command order, with the searches asked
+// @layer unit. `onCall` runs once before each walk command, in command order, with the searches asked
 // so far and the budget in force, and a run without it is the same run.
 import {
   ListingIdSchema,

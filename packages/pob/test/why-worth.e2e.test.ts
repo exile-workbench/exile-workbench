@@ -1,4 +1,4 @@
-// @layer e2e. S44 AC9, AC12: the worth of a source is the difference `try` answers without it, and what feeds the gem level is measured too.
+// @layer e2e. The worth of a source is the difference `try` answers without it, and what feeds the gem level is measured too.
 import { loadScaledMs } from '@exile-workbench/config/testing';
 import { describe, expect, it } from 'vitest';
 import { valueOf } from '../src/answers/value.ts';

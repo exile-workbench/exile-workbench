@@ -1,6 +1,6 @@
-// @layer e2e. S13 AC18: `--rebuild liquidity` while a real child holds daemon.lock exits 2 store.locked with the state
+// @layer e2e. `--rebuild liquidity` while a real child holds daemon.lock exits 2 store.locked with the state
 // file unchanged, and a rebuild op that throws mid-transaction leaves generation 1 current.
-// eslint-disable-next-line no-restricted-imports -- the test builds and reads its own temp data folder (S13 constraints: AC18)
+// eslint-disable-next-line no-restricted-imports -- the test builds and reads its own temp data folder
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';

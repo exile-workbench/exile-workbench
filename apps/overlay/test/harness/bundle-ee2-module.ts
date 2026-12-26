@@ -1,4 +1,4 @@
-// Bundles one module of a patched EE2 tree for Node and loads it (S6 R4 and the later patch tests): bundleFrom resolves EE2's @/ and @ipc/ paths in the tree, swaps in the caller's aliases (stubs) and runs EE2 on game-data's module-local fetch and document.
+// Bundles one module of a patched EE2 tree for Node and loads it: bundleFrom resolves EE2's @/ and @ipc/ paths in the tree, swaps in the caller's aliases (stubs) and runs EE2 on game-data's module-local fetch and document.
 import { createRequire } from 'node:module';
 import { basename, extname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -13,7 +13,6 @@ export type BundledModule = Readonly<Record<string, unknown>>;
 
 const repoRoot = (): string => fileURLToPath(new URL('../../../../', import.meta.url));
 
-/** EE2's import.meta.env members on the inject file's ee2Env, as the game-data core bundle maps them (S6 R14). */
 /** Our modules the patched APT main imports from its shortcuts folder (apt/0004): every bundle of it needs them. */
 export const OWN_MAIN_ALIASES = {
   '../../../../../../apps/overlay/src/adapters/clipboard-changes': join(
@@ -42,6 +41,7 @@ export const OWN_MAIN_ALIASES = {
   ),
 } as const satisfies Aliases;
 
+/** EE2's import.meta.env members on the inject file's ee2Env, as the game-data core bundle maps them. */
 const ENV_DEFINES = {
   'import.meta.env.BASE_URL': 'ee2Env.baseUrl',
   'import.meta.env.DEV': 'false',

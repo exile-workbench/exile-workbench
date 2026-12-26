@@ -1,4 +1,4 @@
-// @layer unit. S1 Status.store: the store part re-reads S5's health() on its timer, a failed read is logged and leaves it null, stop ends the timer.
+// @layer unit. The contract Status.store: the store part re-reads the store's health() on its timer, a failed read is logged and leaves it null, stop ends the timer.
 import type { StoreHealth } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';
 import { storeHealth } from './ladder-ask.testing.ts';

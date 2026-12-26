@@ -1,4 +1,4 @@
-// @layer module. S43 R2, R15, R19 to R23, AC10: his characters, a build link and a ladder build, each asked over its route and through
+// @layer module. His characters, a build link and a ladder build, each asked over its route and through
 // `agentDoors`, over the daemon's real server, a fake GGG, a fake build site, the recorded ladder and a hand-driven clock. No request leaves.
 import { readFixture } from '@exile-workbench/config/testing';
 import {

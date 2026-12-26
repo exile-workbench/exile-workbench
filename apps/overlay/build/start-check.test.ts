@@ -1,4 +1,4 @@
-// @layer unit. S16 R33, R47, AC35, AC49, AC63, AC64: the start check over fake git, bundles, input records and builds: a build no later commit changed an input of starts, a stale or missing one rebuilds saying why and how long, a build that did not finish is rebuilt, a running daemon is stopped before its build, a dirty tree is reported and started, a failed rebuild refuses.
+// @layer unit. The start check over fake git, bundles, input records and builds: a build no later commit changed an input of starts, a stale or missing one rebuilds saying why and how long, a build that did not finish is rebuilt, a running daemon is stopped before its build, a dirty tree is reported and started, a failed rebuild refuses.
 import { describe, expect, it } from 'vitest';
 import type { Stopped } from './running-daemon.mjs';
 import { embeddedRevision, formatRevision, parts, runStartCheck } from './start-check.mjs';

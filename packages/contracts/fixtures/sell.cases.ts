@@ -1,4 +1,4 @@
-// The sell family's schema cases (S15b R1, R3): the hand-written sell/sales.json and sell/my-market-items.json, one passing fixture per schema and the mutations each must refuse.
+// The sell family's schema cases: the hand-written sell/sales.json and sell/my-market-items.json, one passing fixture per schema and the mutations each must refuse.
 import { parseWith } from '../src/common/parse.ts';
 import { ItemSummarySchema } from '../src/sell/item-summary.ts';
 import { MyMarketItemsAnswerSchema } from '../src/sell/my-market-items.ts';

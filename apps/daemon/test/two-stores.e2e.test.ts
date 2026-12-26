@@ -1,4 +1,4 @@
-// @layer e2e. S25 R6, R7, R9, AC4: the daemon as a real process opens state-poe1.db beside state-poe2.db; a PoE1 file stamped poe2 degrades to storePoe1 null and one warn line, while PoE2 answers as before; PoE2's backup job runs alone in both (D11).
+// @layer e2e. The daemon as a real process opens state-poe1.db beside state-poe2.db; a PoE1 file stamped poe2 degrades to storePoe1 null and one warn line, while PoE2 answers as before; PoE2's backup job runs alone in both.
 // eslint-disable-next-line no-restricted-imports -- the test builds and reads its own temp data folders
 import { copyFile, mkdir, mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -202,7 +202,7 @@ describe('two state files', () => {
       // The poe2-stamped file of a clean stop under the PoE1 name.
       await withLeague(planted);
       await copyFile(join(fresh, 'state-poe2.db'), join(planted, 'state-poe1.db'));
-      // PoE2's own file of the planted folder holds the same cached run (AC4).
+      // PoE2's own file of the planted folder holds the same cached run.
       await seedCachedRun(planted, rung0);
 
       const second = spawnMainDaemon(planted);
@@ -215,7 +215,7 @@ describe('two state files', () => {
 
       expect(healthy.storePoe1?.path).toBe(join(fresh, 'state-poe1.db'));
       expect(healthy.config.poe1League).toBe('');
-      // S26 R5: PoE1's backup job exists exactly while its store is open.
+      // PoE1's backup job exists exactly while its store is open.
       expect(backupsOf(healthy)).toEqual([
         ['backup', 'poe2'],
         ['backup-poe1', 'poe1'],
@@ -227,7 +227,7 @@ describe('two state files', () => {
         'store.wrong_game',
       ]);
       expect(await logLines(fresh, 'store.poe1-open-failed')).toEqual([]);
-      // S23 R34: the PoE1 answer follows its own store, so only the PoE2 answers compare across the two starts.
+      // The PoE1 answer follows its own store, so only the PoE2 answers compare across the two starts.
       const { poe1: degradedPoe1, ...degradedPoe2 } = withoutAge(degradedAnswers);
       const { poe1: healthyPoe1, ...healthyPoe2 } = withoutAge(healthyAnswers);
       expect(degradedPoe2).toEqual(healthyPoe2);

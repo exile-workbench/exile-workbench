@@ -1,4 +1,4 @@
-// S42 R2, S43 R2 (Adapter): the agent doors as the functions other modules of the daemon ask (`peers.agentDoors`). A door is the
+// The agent doors as the functions other modules of the daemon ask (`peers.agentDoors`). A door is the
 // very object its route serves, behind the route's checks in the route's order, and answers its outcome before HTTP.
 import { AgentBuildSiteQuerySchema } from '@exile-workbench/contracts';
 import {
@@ -108,7 +108,7 @@ const wireOf = ({
   game: 'poe2',
 });
 
-/** The price door also takes a built form (S42 R36): read by the wire's bounds, then handed on as it is. */
+/** The price door also takes a built form: read by the wire's bounds, then handed on as it is. */
 const priceDoor = (parts: AgentRouteParts, door: AgentDoors['price']) =>
   asked(parts, door, (request: PriceRequest): StrictRead<PriceRequest> => {
     const read = (body: object) => readAgentBody(JSON.stringify(body), door.schema, door.door);

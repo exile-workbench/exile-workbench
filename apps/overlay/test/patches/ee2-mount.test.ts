@@ -1,5 +1,5 @@
 // @layer budget (one copy of the EE2 tree per file, its pin committed, then an esbuild bundle of it: over the module cap however shared).
-// S6 R3, AC3 (ee2/0001 mounts the panel and touches only its three files, adding only; S48 R14: and the plugin panel host beside it), R4 (ee2/0002 makes a bulk check securable), R8 (ee2/0006 loads a stored language as en) and R9 (ee2/0007 selects the first league GGG lists) on patched EE2 trees.
+// ee2/0001 mounts the panel and the plugin panel host and touches only its three files, adding only; ee2/0002 makes a bulk check securable, ee2/0006 loads a stored language as en, ee2/0007 selects the first league GGG lists: on patched EE2 trees.
 import { readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -14,7 +14,7 @@ const PANEL_DIR = fileURLToPath(new URL('../../src/poe2-panel/', import.meta.url
 const PLUGIN_PANEL_DIR = fileURLToPath(new URL('../../src/plugin-panel/', import.meta.url));
 const CHECKED_ITEM = 'renderer/src/web/price-check/CheckedItem.vue';
 
-/** The trade2 league list in GGG's order: the newest challenge league first (pricer probe r1.json). */
+/** The trade2 league list in GGG's order: the newest challenge league first. */
 const LEAGUES = [
   'Forbidden Rites',
   'HC Forbidden Rites',
@@ -254,10 +254,10 @@ describe('ee2 patches on one tree', { shuffle: false }, () => {
       expect(vue).toMatch(
         /import \{[^}]*\buseBankLimits\b[^}]*\} from "@ew\/poe2-panel\/bank-limits";/u,
       );
-      // Visible, not only the saved flag: EE2 keeps the window mounted while hidden (review C1).
+      // Visible, not only the saved flag: EE2 keeps the window mounted while hidden.
       expect(vue).toContain('useBankLimits(() => bankPopupShown(widget.value))');
       expect(vue).not.toContain('useBankLimits(() => showRateLimitState.value)');
-      // The button's red from EE2's own queue has its line (review W4).
+      // The button's red from EE2's own queue has its line.
       expect(template).toContain('{{ ee2Queue }}');
       expect(template).toContain('v-for="family in bank.families"');
       expect(template).toContain('{{ family.nextSlot }}');

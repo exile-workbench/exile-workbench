@@ -24,9 +24,8 @@ import { tempFolders } from './fake-vendor.ts';
 const REPO = fileURLToPath(new URL('../../../', import.meta.url));
 const PINNED_NODE = join(REPO, 'tools', 'node', 'node.exe');
 
-// Each test copies, hashes and rewrites the 94 MB pinned node several times: 1.7 s alone at most, 6 s with the run
-// held to 0.3 of a core, past vitest's 5 s default, which the gate's single-thread calibration does not stretch for a
-// parallel run's load (11.12.2026, a whole run timed out at 5200 ms). So each test states its bound on that real work.
+// Each test copies, hashes and rewrites the 94 MB pinned node several times: under load past vitest's 5 s default. So each
+// states its bound on that real work.
 const BRAND_MAX_MS = loadScaledMs(20_000);
 
 /** A root with fetch-node.mjs, the pinned node and its pin, the brand icons and a stand-in Electron dist (the pinned node renamed). */

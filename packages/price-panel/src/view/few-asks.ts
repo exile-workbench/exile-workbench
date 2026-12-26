@@ -1,4 +1,4 @@
-// What the sellers of too few similar items ask, as one line (S20 R34): words only, never a price of the card. Pure: no Vue.
+// What the sellers of too few similar items ask, as one line: words only, never a price of the card. Pure: no Vue.
 import type { PriceAnswer, ShownUnit } from '@exile-workbench/contracts';
 import { priceAmount } from '@exile-workbench/contracts/number-text';
 

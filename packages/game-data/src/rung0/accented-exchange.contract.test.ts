@@ -1,4 +1,4 @@
-// @layer module. S19 AC14 (R13, E6, branch W): an accented lineage-gem record prices at 0 searches off a poe.ninja view whose lines hold its refName.
+// @layer module. An accented lineage-gem record prices at 0 searches off a poe.ninja view whose lines hold its refName.
 import { readFixture } from '@exile-workbench/config/testing';
 import {
   CurrencyIdSchema,
@@ -21,7 +21,7 @@ const REF_NAME = "M\u00f3rrigan's Insight";
 const WALL_MS = 1_791_756_000_000;
 
 // The record verbatim from vendor/ee2 renderer/public/data/en/items.ndjson at 42a2b79f (icon dropped): EE2 aa52f640
-// ("data update for 1.0") drops every GEM tradeTag, so the pinned table holds no accented trade tag any more (D-EE2-11).
+// drops every GEM tradeTag, so the pinned table holds no accented trade tag.
 const ITEMS =
   '{"name": "M\u00f3rrigan\'s Insight", "refName": "M\u00f3rrigan\'s Insight", "namespace": "GEM", "tags": [], "tradeTag": "m\u00f3rrigans-insight", "craftable": {"category": "Support Skill Gem"}, "w": 1, "h": 1, "gem": {"awakened": false, "transfigured": false}}';
 

@@ -1,4 +1,4 @@
-// The jobs module's store adapter (S10 R10, R12, R16, R21): JobsStore as the registry's history and state ports and the runs page, rows mapped between the job_runs columns and the contracts JobRunRow.
+// The jobs module's store adapter: JobsStore as the registry's history and state ports and the runs page, rows mapped between the job_runs columns and the contracts JobRunRow.
 import { JobRunRowSchema, type JobRunRow, type Result } from '@exile-workbench/contracts';
 import type {
   JobRunInsert,
@@ -9,14 +9,14 @@ import type {
 } from '@exile-workbench/store';
 import type { JobRunDraft, JobStatePort } from '@exile-workbench/workers';
 
-/** The registry's `job_runs` port (R10, R12, R20): rows read carry their id, an append answers the new id. */
+/** The registry's `job_runs` port: rows read carry their id, an append answers the new id. */
 type JobsHistory = {
   readonly newest: (job: string, n: number) => Result<readonly JobRunRow[], StoreReadError>;
   readonly newestChanged: (job: string) => Result<JobRunRow | null, StoreReadError>;
   readonly append: (row: JobRunDraft) => Promise<Result<{ readonly id: number }, StoreWriteError>>;
 };
 
-/** One page of a job's runs, newest first by id (R21). */
+/** One page of a job's runs, newest first by id. */
 type JobRunsPage = (
   job: string,
   page: { readonly limit: number; readonly before?: number },

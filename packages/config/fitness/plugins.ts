@@ -1,7 +1,7 @@
-// S48 R18, R20 (ADR-0013): exactly three files hold a computed import(), one file names the plugins folder, and only the plugins section's own files name its members. Rules over { path, text } files, run on the walk of apps/ and packages/.
+// Exactly three files hold a computed import(), one file names the plugins folder, and only the plugins section's own files name its members. Rules over { path, text } files, run on the walk of apps/ and packages/.
 import { linesWith, type Finding, type TreeFile } from './local-modules.ts';
 
-/** R18 (amended 19.12.2026): the three plugin loader files, plus the S10 core-bundle loaders of packages/game-data, which predate it. */
+/** The three plugin loader files, plus the core-bundle loaders of packages/game-data. */
 const IMPORT_HOSTS = [
   'apps/daemon/src/start/plugins.ts',
   'apps/daemon/hub/src/screens/plugin/plugin-host.ts',
@@ -13,10 +13,10 @@ const IMPORT_HOSTS = [
 /** This rule's own patterns name what they look for. */
 const SELF = 'packages/config/fitness/plugins.ts';
 
-/** R18: the one reader of `<dataDir>\plugins\`. */
+/** The one reader of `<dataDir>\plugins\`. */
 const FOLDER_OWNER = 'apps/daemon/src/start/plugins.ts';
 
-/** R20: the plugins section's schema, its reader, the crash note, the Hub's Plugins screen and labels, overlay main's plugin routes. */
+/** The plugins section's schema, its reader, the crash note, the Hub's Plugins screen and labels, overlay main's plugin routes. */
 const SECTION_FILES = [
   'apps/daemon/src/start/plugins.ts',
   'apps/daemon/src/compose-plugins.ts',
@@ -53,7 +53,7 @@ const codeOf = (file: TreeFile): TreeFile => ({
   text: file.text.replace(/^[ \t]*(?:\/\/|\/\*|\*).*$/gmu, ''),
 });
 
-/** R18, R20 over non-test sources. */
+/** The findings over non-test sources. */
 export const pluginFindings = (files: readonly TreeFile[]): readonly Finding[] =>
   files
     .filter((file) => file.path !== SELF)

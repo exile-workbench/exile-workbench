@@ -1,4 +1,4 @@
-// @layer module. S5 R4, R5: the store's gate legs, the migration lint's three exits over planted and real folders, the one kysely-codegen leg, and the gate reading a leg's exit only beside its own summary line.
+// @layer module. The store's gate legs, the migration lint's three exits over planted and real folders, the one kysely-codegen leg, and the gate reading a leg's exit only beside its own summary line.
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { storeLegStatus } from './gate.mjs';

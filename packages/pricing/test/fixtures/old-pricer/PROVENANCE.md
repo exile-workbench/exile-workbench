@@ -1,6 +1,6 @@
 # Provenance of the old-pricer fixtures
 
-Copies from the old repo `old-pricer/` at commit `6348fa10` (source paths are relative to its root), copied 28.10.2026. They are data: never regenerated, the old generator never runs here. `scrubbed: yes` = seller names, character names, whispers and tokens replaced as S1 R10 says (`Seller<N>#<NNNN>`, `Seller<N>Char`, `fixture whisper`, `fixture-token`) by a text substitution on string values, every other byte as copied. The sha256 is of the committed bytes. `old-pricer.test.ts` checks every row.
+Copies from the old repo `old-pricer/` at commit `6348fa10` (source paths are relative to its root), copied 28.10.2026. They are data: never regenerated, the old generator never runs here. `scrubbed: yes` = seller names, character names, whispers and tokens replaced (`Seller<N>#<NNNN>`, `Seller<N>Char`, `fixture whisper`, `fixture-token`) by a text substitution on string values, every other byte as copied. The sha256 is of the committed bytes. `old-pricer.test.ts` checks every row.
 
 | Fixture | Source | sha256 | scrubbed | generator | source member |
 | --- | --- | --- | --- | --- | --- |

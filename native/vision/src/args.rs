@@ -1,4 +1,4 @@
-//! The command line (S39, "The program's contract"): `--game poe1|poe2` or `--image <abs png>`, each
+//! The command line: `--game poe1|poe2` or `--image <abs png>`, each
 //! with an optional `--keep-unsure <abs data dir>`, or `--check` alone.
 use crate::output::{ErrorCode, Failure};
 use std::ffi::OsString;
@@ -9,7 +9,7 @@ const IMAGE: &str = "--image";
 const KEEP_UNSURE: &str = "--keep-unsure";
 const CHECK: &str = "--check";
 
-/// A game whose window the program may picture (R5).
+/// A game whose window the program may picture.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Game {
     /// Path of Exile 1.
@@ -46,7 +46,7 @@ pub enum Command {
     Read {
         /// The picture's source.
         source: Source,
-        /// The data folder of `--keep-unsure`, absolute (R24).
+        /// The data folder of `--keep-unsure`, absolute.
         keep_unsure: Option<PathBuf>,
     },
 }
@@ -155,7 +155,7 @@ mod tests {
             &["--check", "--check"],
             &["--check", "--game", "poe1"],
             &["--check", "--keep-unsure", r"D:\ew"],
-            // No rectangle and no window from the caller (R5).
+            // No rectangle and no window from the caller.
             &["--game", "poe1", "--rect", "0,0,1,1"],
             &["poe1"],
         ];

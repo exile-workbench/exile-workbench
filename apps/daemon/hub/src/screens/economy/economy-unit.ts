@@ -1,4 +1,4 @@
-// useEconomyUnit (S15c R25, S31 R9): the unit the Economy screen prints in: the address's, so a link shows what its sender saw, else this browser's own pick for the game.
+// useEconomyUnit: the unit the Economy screen prints in: the address's, so a link shows what its sender saw, else this browser's own pick for the game.
 import type { HubGame, Result } from '@exile-workbench/contracts';
 import {
   computed,
@@ -21,7 +21,7 @@ const refusedRead = (cause: unknown): Result<never, { readonly cause: unknown }>
   ok: false,
   error: { cause },
 });
-// R25: the storage's answer, a refusal when it throws (a locked-down profile).
+// The storage's answer, a refusal when it throws (a locked-down profile).
 const storedText = (key: string): Result<string | null, { readonly cause: unknown }> => {
   try {
     return { ok: true, value: window.localStorage.getItem(key) };
@@ -29,7 +29,7 @@ const storedText = (key: string): Result<string | null, { readonly cause: unknow
     return refusedRead(cause);
   }
 };
-// R25: `div` when the key is absent, unknown or the storage refuses.
+// `div` when the key is absent, unknown or the storage refuses.
 const storedUnit = (game: HubGame): Poe2Unit => {
   const read = storedText(UNIT_KEY[game]);
   return (read.ok ? UNITS_OF[game].find((u) => u === read.value) : undefined) ?? 'div';

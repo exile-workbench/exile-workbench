@@ -1,4 +1,4 @@
-// The page's scroll position per history entry (S14 R22). Factory: createScrollMemory(page) over a small port; useScrollMemory wires it to the window. A step Back or a reload returns to where the entry was left once the screen's data made the page tall enough again, a new entry starts at the top.
+// The page's scroll position per history entry. Factory: createScrollMemory(page) over a small port; useScrollMemory wires it to the window. A step Back or a reload returns to where the entry was left once the screen's data made the page tall enough again, a new entry starts at the top.
 import { nextTick, onMounted, onUnmounted } from 'vue';
 
 /** What the memory needs of the page. */

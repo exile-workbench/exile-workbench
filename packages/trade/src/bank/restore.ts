@@ -1,4 +1,4 @@
-// Restore (R23, R33): reads one identity's saved rows defensively, converts wall to monotonic instants and clamps them.
+// Restore: reads one identity's saved rows defensively, converts wall to monotonic instants and clamps them.
 import {
   FamilySchema,
   MAX_BANK_INCIDENTS,
@@ -21,7 +21,7 @@ import type { FamilyState, ForeignBurnState, IncidentState, WindowState } from '
 import type { BankLog } from './types.ts';
 import { padOf } from './window.ts';
 
-/** One identity's raw rows, `null` = absent. `history` is the row of `account` (R9). */
+/** One identity's raw rows, `null` = absent. `history` is the row of `account`. */
 export type RestoreRows = {
   readonly identity: string;
   readonly account: string | null;
@@ -36,13 +36,13 @@ export type RestoreClocks = {
   readonly log: BankLog;
 };
 
-/** Monotonic instants. A family absent from `families` (or `history` null) seeds per R7. */
+/** Monotonic instants. A family absent from `families` (or `history` null) seeds its windows. */
 export type RestoredState = {
   readonly families: ReadonlyMap<Family, FamilyState>;
   readonly history: FamilyState | null;
   readonly backgroundSearchesMs: readonly number[];
   readonly incidents: readonly IncidentState[];
-  /** R23: each rejected row, to be written under its rejected key before the first save. */
+  /** Each rejected row, to be written under its rejected key before the first save. */
   readonly rejectedCopies: readonly SaveRow[];
 };
 
@@ -86,11 +86,11 @@ const numbersOf = (v: unknown): readonly number[] | null => {
 
 const clampSpan = (ms: number): number => Math.min(Math.max(ms, 0), MAX_RESTORED_SPAN_MS);
 
-// R33 conversion, then R23's bound `now + (instant - savedAt)` against a backward wall step.
+// To monotonic time, then the bound `now + (instant - savedAt)` against a backward wall step.
 const toMono = (ctx: Ctx, wallMs: number): number =>
   Math.min(ctx.monoNow + (wallMs - ctx.wallNow), ctx.monoNow + (wallMs - ctx.savedAtMs));
 
-/** R23: a version other than 1, an unparsable row or a non-object root is rejected whole. */
+/** A version other than 1, an unparsable row or a non-object root is rejected whole. */
 const readRoot = (text: string): Root | Rejected => {
   const parsed = parseText(text);
   if (!parsed.ok) {
@@ -111,8 +111,8 @@ const readRoot = (text: string): Root | Rejected => {
 };
 
 /**
- * R23: a release clamps to now + period + pad, releases at or before now are dropped, the rest sorted. A plugin
- * family keeps the passed ones: under a longer declared period they may still hold a slot (S48 R23, `redeclared`).
+ * A release clamps to now + period + pad, releases at or before now are dropped, the rest sorted. A plugin
+ * family keeps the passed ones: under a longer declared period they may still hold a slot (`redeclared`).
  */
 const readWindow = (raw: unknown, name: Family, ctx: Ctx): WindowState | null => {
   if (!isFields(raw)) {
@@ -141,7 +141,7 @@ const readWindow = (raw: unknown, name: Family, ctx: Ctx): WindowState | null =>
   return { rule, max, periodMs: period, timeoutMs: clampSpan(timeoutMs), releasesMs };
 };
 
-/** R23: a gate past now + 21600000 ms is trimmed with a log line. 0 = no gate. */
+/** A gate past now + 21600000 ms is trimmed with a log line. 0 = no gate. */
 const readGate = (gateWallMs: number, name: Family, ctx: Ctx): number => {
   if (gateWallMs <= 0) {
     return 0;
@@ -164,7 +164,7 @@ const readGate = (gateWallMs: number, name: Family, ctx: Ctx): number => {
   return gate;
 };
 
-/** R23: a burn in the future or with requests <= 0 is skipped, burns older than the foreign hour pruned. */
+/** A burn in the future or with requests <= 0 is skipped, burns older than the foreign hour pruned. */
 const readBurns = (raw: readonly unknown[], ctx: Ctx): ForeignBurnState[] => {
   const burns: ForeignBurnState[] = [];
   for (const b of raw) {
@@ -193,7 +193,7 @@ const readWindows = (raw: readonly unknown[], name: Family, ctx: Ctx): WindowSta
   return windows;
 };
 
-/** R23: an unknown family is skipped, a family with an unreadable window or field is malformed. */
+/** An unknown family is skipped, a family with an unreadable window or field is malformed. */
 const readFamily = (raw: unknown, ctx: Ctx): FamilyRead => {
   if (!isFields(raw)) {
     return { kind: 'skip' };
@@ -217,7 +217,7 @@ const readFamily = (raw: unknown, ctx: Ctx): FamilyRead => {
       why: 'a window lacks a whole max of 1 or more, a numeric periodMs or timeoutMs',
     };
   }
-  // S48 R23: every plugin family has a declared window, a row with none would restore with no pacing at all.
+  // Every plugin family has a declared window, a row with none would restore with no pacing at all.
   if (windows.length === 0 && isPluginFamily(name)) {
     return { kind: 'malformed', name, why: 'a plugin family with no window' };
   }
@@ -245,7 +245,7 @@ type SnapshotRead = {
   readonly backgroundSearchesMs: readonly number[];
 };
 
-/** R23: background entries ahead of now clamp to now, entries out of the rolling hour are dropped. */
+/** Background entries ahead of now clamp to now, entries out of the rolling hour are dropped. */
 const readBackground = (raw: readonly number[], ctx: Ctx): number[] =>
   raw
     .map((x) => Math.min(toMono(ctx, x), ctx.monoNow))
@@ -274,7 +274,7 @@ type Base = Omit<Ctx, 'savedAtMs'>;
 
 const ctxOf = (base: Base, savedAtMs: number): Ctx => ({ ...base, savedAtMs });
 
-// R23 (model ADV D1): a rejected or unreadable row seeds the background ceiling closed.
+// A rejected or unreadable row seeds the background ceiling closed.
 const closedCeiling = (monoNow: number): number[] =>
   Array.from({ length: BACKGROUND_SEARCHES_PER_HOUR }, () => monoNow);
 
@@ -322,7 +322,7 @@ const restoreHistory = (
   return { family: null, rejected: null };
 };
 
-/** R23 (AC44): one unreadable entry restores the whole ring empty with one warning. */
+/** One unreadable entry restores the whole ring empty with one warning. */
 const restoreIncidents = (text: string | null, base: Base): IncidentState[] => {
   if (text === null) {
     return [];
@@ -342,7 +342,7 @@ const restoreIncidents = (text: string | null, base: Base): IncidentState[] => {
   return ring.slice(-MAX_BANK_INCIDENTS);
 };
 
-/** R23, R33: one identity's rows to monotonic state. Never throws: every defect seeds and warns. */
+/** One identity's rows to monotonic state. Never throws: every defect seeds and warns. */
 export const restore = (rows: RestoreRows, clocks: RestoreClocks): RestoredState => {
   const base: Base = {
     identity: rows.identity,

@@ -1,4 +1,4 @@
-// @layer unit. S16 AC43, S25 R8a (amendment of 09.12.2026): the 48 h price cache across a league switch: a run written
+// @layer unit. The 48 h price cache across a league switch: a run written
 // under league A answers A, never B, and answers A again after switching back.
 import { describe, expect, it } from 'vitest';
 import { itemHash, LeagueIdSchema, type LeagueId } from '@exile-workbench/contracts';
@@ -76,7 +76,7 @@ const hitOf = (pricing: Pricing, league: LeagueId): unknown => {
 };
 
 describe('the 48 h price cache across a league switch', () => {
-  // Review W5: a run still held in memory (its batch not yet committed) answers its own league only.
+  // A run still held in memory (its batch not yet committed) answers its own league only.
   it('a held run of the old league never answers the new one before its row is written', async () => {
     const rig = pricingOf();
     const written = rig.pricing.recordAsk(runIn(OLD));

@@ -1,4 +1,4 @@
-// @layer unit. S30 R9, D-S30P-2: PoE1's pairs: a check with no exalted rate, the echo rule by the divine rate, and the vanish truth over both tables.
+// @layer unit. PoE1's pairs: a check with no exalted rate, the echo rule by the divine rate, and the vanish truth over both tables.
 import { describe, expect, it } from 'vitest';
 import { toChaos } from './convert.ts';
 import {

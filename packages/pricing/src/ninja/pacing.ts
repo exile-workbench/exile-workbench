@@ -1,4 +1,4 @@
-// The job's own pacing of poe.ninja downloads (S8 R4): it never asks the bank for a refusal known in advance.
+// The job's own pacing of poe.ninja downloads: it never asks the bank for a refusal known in advance.
 
 /** Background downloads: the bank's 60000 ms window plus its pad, so the next ask lands in an empty window. */
 export const BACKGROUND_SPACING_MS = 61000;

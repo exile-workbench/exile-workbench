@@ -1,4 +1,4 @@
-// @layer unit (fake ports and stand-in passes). S12b R1, R2, R6, R7, R17, R24, AC8, AC9, AC10, AC20, AC33, AC34.
+// @layer unit (fake ports and stand-in passes). One tick of the market-watch job.
 import { describe, expect, it } from 'vitest';
 import type { ListingId } from '@exile-workbench/contracts';
 import { LISTING_INPUT_VERSION } from '@exile-workbench/game-data';
@@ -248,7 +248,7 @@ describe('tick', () => {
   });
 
   it('a deferred listing whose next pass writes a row writes no deferral', async () => {
-    // The reset to misses 0 and deferred_until 0 is the pass's own transaction (R7, R14, passTail).
+    // The reset to misses 0 and deferred_until 0 is the pass's own transaction (passTail).
     const r = rig({ count: 1, misses: 3 });
     expect(await tick(r.deps)).toBe('unchanged');
     expect(r.defers).toEqual([]);

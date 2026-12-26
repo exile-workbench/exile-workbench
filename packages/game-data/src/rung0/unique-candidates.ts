@@ -1,4 +1,4 @@
-// The uniques an unidentified unique can be (S6 R17), as EE2's UnidentifiedResolver lists them from items.ndjson: readUniqueRecords, uniqueCandidates.
+// The uniques an unidentified unique can be, as EE2's UnidentifiedResolver lists them from items.ndjson: readUniqueRecords, uniqueCandidates.
 import { parseJson, type Result } from '@exile-workbench/contracts';
 import { z } from 'zod';
 import type { ItemRefusal } from './refusals.ts';
@@ -99,7 +99,7 @@ export type CandidatesOutcome =
 
 /**
  * The uniques of the base in table order, one per refName, at most 20. One is taken whatever the pick
- * (R15's `names no unique this copy can be` judges a pick against the taken unique), several answer
+ * (the `names no unique this copy can be` judges a pick against the taken unique), several answer
  * unique-candidates without a pick, a pick among them is taken, any other pick is bad-request; none is not-ported.
  */
 export const uniqueCandidates = (

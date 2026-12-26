@@ -1,4 +1,4 @@
-// S34 R24: POST /v1/agent/item/filters. A mod's filters are the price pipeline's own: the game's `GameData.buildInput`
+// POST /v1/agent/item/filters. A mod's filters are the price pipeline's own: the game's `GameData.buildInput`
 // over the door's item copy, then the game's body builder over its rung-0 stats, the body a price check would send.
 import {
   AgentItemFiltersAnswerSchema,

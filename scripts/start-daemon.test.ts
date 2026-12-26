@@ -1,4 +1,4 @@
-// @layer module. S16 R48 (amended 23.12.2026), AC65: start-daemon.ps1 with stand-ins for the port's answer, the process list and the start: with no overlay open it starts nothing and says so, exit 3, unless settings.json keeps the daemon running or -Alone is given. S38 AC25: stop-daemon.ps1 asks only this checkout's daemon to stop. No process of the real daemon is asked or started.
+// @layer module. start-daemon.ps1 with stand-ins for the port's answer, the process list and the start: with no overlay open it starts nothing and says so, exit 3, unless settings.json keeps the daemon running or -Alone is given. stop-daemon.ps1 asks only this checkout's daemon to stop. No process of the real daemon is asked or started.
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';

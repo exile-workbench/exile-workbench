@@ -1,4 +1,4 @@
-// The stash searches of the waystones that kill his build and of those that do not (S6 R53), out of the daemon's dangers: the modifiers from the mark `deadly` up, worst first, as many as the search box takes, else the fixed list with the reason. Pure: no Vue. Exports buildSearchesOf, readySideOf, FIXED_SEARCHES.
+// The stash searches of the waystones that kill his build and of those that do not, out of the daemon's dangers: the modifiers from the mark `deadly` up, worst first, as many as the search box takes, else the fixed list with the reason. Pure: no Vue. Exports buildSearchesOf, readySideOf, FIXED_SEARCHES.
 import type { WaystoneDangers } from '@exile-workbench/contracts/pob';
 import { buildOf, DEADLY_FROM } from '../quick/waystone-view.ts';
 import {

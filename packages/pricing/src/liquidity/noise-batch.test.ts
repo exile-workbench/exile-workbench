@@ -1,4 +1,4 @@
-// @layer unit. S13 R25, AC29: the noise batch buys one search only on a thin opening with more than 2 stats, no quorum
+// @layer unit. The noise batch buys one search only on a thin opening with more than 2 stats, no quorum
 // and a learned droppable key under 1.3, and takes at most active minus 2 stats in drop order.
 import { QueryIdSchema } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';

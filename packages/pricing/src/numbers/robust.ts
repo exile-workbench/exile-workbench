@@ -1,4 +1,4 @@
-// R26, R27: the interpolated median, the R type 7 quantile and the MAD outlier filter.
+// The interpolated median, the R type 7 quantile and the MAD outlier filter.
 import { MAD_SCALE, MODIFIED_Z_CUTOFF } from '../constants.ts';
 
 /** An ask the MAD filter reads: its listing id and its chaos value. */
@@ -25,7 +25,7 @@ export const median = (sorted: readonly number[]): number => {
 };
 
 /**
- * The R type 7 quantile of a non-empty ascending list, in R27's operation order:
+ * The R type 7 quantile of a non-empty ascending list, in the operation order:
  * `pos = (n - 1) * p`, `lo = floor(pos)`, `hi = min(n - 1, lo + 1)`, `v[lo] + (pos - lo) * (v[hi] - v[lo])`.
  */
 export const quantile = (sorted: readonly number[], p: number): number => {
@@ -43,7 +43,7 @@ export const quantile = (sorted: readonly number[], p: number): number => {
 
 /**
  * Keeps every ask when the MAD is exactly 0, else an ask iff
- * `Math.abs((MAD_SCALE * (x - median)) / MAD) <= MODIFIED_Z_CUTOFF` (R26). Kept keeps input order.
+ * `Math.abs((MAD_SCALE * (x - median)) / MAD) <= MODIFIED_Z_CUTOFF`. Kept keeps input order.
  * Rejected is every ask whose listing id is not a kept id, in input order.
  */
 export const madFilter = <T extends RobustAsk>(

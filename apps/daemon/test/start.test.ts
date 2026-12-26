@@ -1,4 +1,4 @@
-// @layer e2e. The daemon start as a real process (S7 R2, R3, R7, AC1, AC4, AC9): files made, the strict /status, the port order, module failures, settings refusals.
+// @layer e2e. The daemon start as a real process: files made, the strict /status, the port order, module failures, settings refusals.
 // eslint-disable-next-line no-restricted-imports -- the test builds and reads its own temp data folders
 import { mkdir, mkdtemp, readdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -16,8 +16,8 @@ const NOT_RUN = { lastOutcome: null, lastTick: null } as const;
 const DAEMON_DIR = fileURLToPath(new URL('../', import.meta.url));
 const SRC = fileURLToPath(new URL('../src/', import.meta.url));
 const MAIN = join(SRC, 'main.ts');
-// The slowest test (a held port, two daemon starts) takes 4.9 s alone and 21.4 s held to 0.3 of a core (11.12.2026),
-// within 2x of the old 40 s: about 3x that, stretched by the gate's load factor.
+// The slowest test (a held port, two daemon starts) takes 4.9 s alone and 21.4 s held to 0.3 of a core,
+// about 3x that, stretched by the gate's load factor.
 const TEST_TIMEOUT_MS = loadScaledMs(65_000);
 // One cold daemon start (a node child that strips TS, opens the store, inits EE2) and its stop under gate load.
 const START_STOP_MS = 25_000;
@@ -177,36 +177,36 @@ describe.concurrent('start', () => {
         ready: true,
         protocol: 1,
         session: false,
-        // S8 Q9: the ninja job's row; no league yet, so no tick has run. S10 R2: then the backup job's,
+        // The ninja job's row; no league yet, so no tick has run. Then the backup job's,
         // paused while presence is unknown.
         workers: [
           { name: 'ninja-poe2', game: 'poe2', enabled: true, lastOutcome: null, lastTick: null },
-          // S23 R25: the PoE1 dense job, no PoE1 league on a fresh folder, so its tick sends nothing.
+          // The PoE1 dense job, no PoE1 league on a fresh folder, so its tick sends nothing.
           { name: 'ninja-poe1', game: 'poe1', enabled: true, lastOutcome: null, lastTick: null },
-          // S37 R7: the rates-fallback job, no PoE2 league on a fresh folder, so it reads disabled.
+          // The rates-fallback job, no PoE2 league on a fresh folder, so it reads disabled.
           { name: 'rates-fallback', game: 'poe2', enabled: false, ...NOT_RUN },
           { name: 'backup', game: 'poe2', enabled: true, lastOutcome: null, lastTick: null },
-          // S26 R5: the PoE1 file opens on a fresh folder.
+          // The PoE1 file opens on a fresh folder.
           { name: 'backup-poe1', game: 'poe1', enabled: true, lastOutcome: null, lastTick: null },
-          // S18 R1: no league on a fresh folder, so the grading job reads disabled.
+          // No league on a fresh folder, so the grading job reads disabled.
           { name: 'grading-poe2', game: 'poe2', enabled: false, lastTick: null },
           { name: 'grading-poe1', game: 'poe1', enabled: false, lastTick: null },
-          // S12a R2: the shop-watch job, no account listed, so its first tick will skip.
+          // The shop-watch job, no account listed, so its first tick will skip.
           { name: 'shop-watch-poe2', game: 'poe2', enabled: false, ...NOT_RUN },
-          // S28 R8: every PoE1 worker ships off.
+          // Every PoE1 worker ships off.
           { name: 'shop-watch-poe1', game: 'poe1', enabled: false, ...NOT_RUN },
-          // S12b R16: no league and no account on a fresh folder, so the market-watch job reads disabled.
+          // No league and no account on a fresh folder, so the market-watch job reads disabled.
           { name: 'market-watch-poe2', game: 'poe2', enabled: false, ...NOT_RUN },
           { name: 'market-watch-poe1', game: 'poe1', enabled: false, ...NOT_RUN },
-          // S29 R1, R6: the scanner and stash-watch ship off.
+          // The scanner and stash-watch ship off.
           { name: 'scanner-poe1', game: 'poe1', enabled: false, ...NOT_RUN },
-          // S12c R20: the sales-watch job, off until the user's live check.
+          // The sales-watch job, off by default.
           { name: 'sales-watch-poe2', game: 'poe2', enabled: false, ...NOT_RUN },
           { name: 'sales-watch-poe1', game: 'poe1', enabled: false, ...NOT_RUN },
-          // S48 R37: on by itself, so its first look may have come.
+          // On by itself, so its first look may have come.
           { name: 'characters', game: null, enabled: true },
           { name: 'stash-watch-poe1', game: 'poe1', enabled: false, ...NOT_RUN },
-          // S29 R16: the retention holds whether the watch is on or off.
+          // The retention holds whether the watch is on or off.
           { name: 'stash-prune-poe1', game: 'poe1', enabled: true, ...NOT_RUN },
         ],
         config: { port, poe2League: '', accountName: '' },
@@ -219,50 +219,50 @@ describe.concurrent('start', () => {
         { name: 'status', state: 'ready', error: null },
         { name: 'jobs', state: 'ready', error: null },
         { name: 'bank', state: 'ready', error: null },
-        // S3 R3: a fresh dataDir has no contact in settings.json, so the trade module is off and says why.
+        // A fresh dataDir has no contact in settings.json, so the trade module is off and says why.
         { name: 'trade', state: 'off', error: 'Add your e-mail in Configure' },
-        // S8 Task 18: the real ninja module starts (optional, enabled by default).
+        // The real ninja module starts (optional, enabled by default).
         { name: 'ninja', state: 'ready', error: null },
-        // S23 R25: after ninja, before price; the PoE1 file opens on a fresh folder.
+        // After ninja, before price; the PoE1 file opens on a fresh folder.
         { name: 'ninja-poe1', state: 'ready', error: null },
-        // S37 R1: the rates-fallback module, after both ninja modules.
+        // The rates-fallback module, after both ninja modules.
         { name: 'rates-fallback', state: 'ready', error: null },
-        // S10 R23: the default <dataDir>\backups passes the guard.
+        // The default <dataDir>\backups passes the guard.
         { name: 'backup', state: 'ready', error: null },
-        // S18 R1: the grading module defines its child job (no league set: the job reads disabled).
+        // The grading module defines its child job (no league set: the job reads disabled).
         { name: 'grading', state: 'ready', error: null },
-        // S6 Task 30: the stubs of Tasks 24 and 25 register in their final order.
+        // The two proxy modules, in the registry's order.
         { name: 'trade-proxy', state: 'ready', error: null },
-        // S13: the liquidity module registers before price, whose dependsOn names it.
+        // The liquidity module registers before price, whose dependsOn names it.
         { name: 'liquidity', state: 'ready', error: null },
         { name: 'price', state: 'ready', error: null },
-        // S39 R20: the screen reader ships switched off.
+        // The screen reader ships switched off.
         { name: 'vision', state: 'off', error: 'switched off in Configure' },
         { name: 'shop-watch', state: 'ready', error: null },
         { name: 'market-watch', state: 'ready', error: null },
-        // S29 R1: the PoE1 file opens on a fresh folder.
+        // The PoE1 file opens on a fresh folder.
         { name: 'scanner', state: 'ready', error: null },
         { name: 'sales-watch', state: 'ready', error: null },
-        // S35 R11, S34 R1: builds, then agent after every door's peer module, before settings (D-S15d-X1).
+        // builds, then agent after every door's peer module, before settings.
         { name: 'builds', state: 'ready', error: null },
         { name: 'agent', state: 'ready', error: null },
-        // S40 R2: a source run has no pob-place.json, which only a build writes.
+        // A source run has no pob-place.json, which only a build writes.
         {
           name: 'pob',
           state: 'off',
           error: 'this copy has no Path of Building: pob-place.json is missing',
         },
-        // S48 R35: optional, right after pob.
+        // optional, right after pob.
         { name: 'characters', state: 'ready', error: null },
-        // S16 R1: the settings module registers before lifecycle.
+        // The settings module registers before lifecycle.
         { name: 'settings', state: 'ready', error: null },
         { name: 'lifecycle', state: 'ready', error: null },
-        // S15d R5: the stash module registers after lifecycle and before hub (D-S15d-X1).
+        // The stash module registers after lifecycle and before hub.
         { name: 'stash', state: 'ready', error: null },
-        // S14 R1: the hub module registers last, ready over the source run's apps/daemon/hub/dist.
+        // The hub module registers last, ready over the source run's apps/daemon/hub/dist.
         { name: 'hub', state: 'ready', error: null },
       ]);
-      // S5's health of the opened store, read from memory by the status part (X32).
+      // The store's health of the opened store, read from memory by the status part.
       expect(parsed.store).toMatchObject({ writable: true, reachable: true });
       expect(parsed.store?.path).toMatch(/state-poe2\.db$/);
     },
@@ -274,7 +274,7 @@ describe.concurrent('start', () => {
     ({ expect }) => {
       const status = StatusSchema.parse(fresh().status.body);
       const names = status.modules.map((row) => row.name);
-      // S10 R3: the required jobs module registers right after status, before every module with a job.
+      // The required jobs module registers right after status, before every module with a job.
       expect(names.slice(0, 3)).toEqual(['presence', 'status', 'jobs']);
       expect(status.modules[2]).toEqual({ name: 'jobs', state: 'ready', error: null });
     },
@@ -285,13 +285,13 @@ describe.concurrent('start', () => {
     'a fresh data folder lists the workers ninja-poe2 kind in-process and backup kind child, and the modules jobs, ninja then backup ready',
     ({ expect }) => {
       const status = StatusSchema.parse(fresh().status.body);
-      // S10 R2: one workers peer, the jobs module's, in definition order. Presence unknown pauses the backup run.
+      // One workers peer, the jobs module's, in definition order. Presence unknown pauses the backup run.
       expect(status.workers.map((row) => [row.name, row.kind, row.progress])).toEqual([
         ['ninja-poe2', 'in-process', null],
         ['ninja-poe1', 'in-process', null],
         ['rates-fallback', 'in-process', null],
         ['backup', 'child', null],
-        // S26 R5: the PoE1 file opens on a fresh folder.
+        // The PoE1 file opens on a fresh folder.
         ['backup-poe1', 'child', null],
         ['grading-poe2', 'child', null],
         ['grading-poe1', 'child', null],
@@ -374,7 +374,7 @@ describe.concurrent('start', () => {
         JSON.stringify({ daemon: { port: heldPort } }),
       );
 
-      // No --port: settings.daemon.port names the held port (R3: flag, else settings, else 17860).
+      // No --port: settings.daemon.port names the held port (flag, else settings, else 17860).
       const second = track(launch([MAIN, '--data-dir', dataDir]));
 
       expect(await second.exited).toBe(1);

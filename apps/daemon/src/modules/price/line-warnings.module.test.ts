@@ -1,8 +1,8 @@
 // @layer module. Never silent, never guess: the lines game data left out of the search reach the price answer as one
 // warning naming each line verbatim, through POST /price in both games and the agent door, on a fresh run, a cached one
-// and a shared flight, with a price and without one; the stored run keeps S4's own warnings only (the rung-0 hash leaves
+// and a shared flight, with a price and without one; the stored run keeps the pricing run's own warnings only (the rung-0 hash leaves
 // the ignored lines out, so another copy's lines never ride on a hit). The copies are built by the real game data of
-// each game, which computes their rung-0 hashes and warnings; S4's run is the paid ask's fake.
+// each game, which computes their rung-0 hashes and warnings; the pricing run's run is the paid ask's fake.
 import { fileURLToPath } from 'node:url';
 import { readFixture } from '@exile-workbench/config/testing';
 import {
@@ -70,7 +70,7 @@ const COPIES = {
   },
 } as const;
 
-/** S4's run without a price: insufficient_data names why in its own warning. */
+/** The pricing run's run without a price: insufficient_data names why in its own warning. */
 const insufficientRun = (): Awaited<ReturnType<typeof runPricing>> => {
   const priced = pricedRun();
   if (!priced.ok) {
@@ -187,7 +187,7 @@ describe('lines left out of the search reach the price answer', () => {
         [linesA],
         [linesB],
       ]);
-      // The stored run keeps S4's own warnings: the lines are the asking copy's, added to each answer.
+      // The stored run keeps the pricing run's own warnings: the lines are the asking copy's, added to each answer.
       const row = rows.find((r) => r.kind === 'run')?.answer ?? '';
       const stored = parseJson(row, PriceRunSchema, 'PriceRun');
       expect(stored.ok && stored.value.warnings).toEqual([]);

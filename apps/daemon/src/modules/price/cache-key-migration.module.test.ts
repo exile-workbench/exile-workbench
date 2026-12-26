@@ -1,6 +1,6 @@
-// @layer module. The price cache key migration (S12a R30, AC31): 0002 adds rules_v and own_key to M1 rows, NULL in both, and leaves 0001 as locked.
+// @layer module. The price cache key migration: 0002 adds rules_v and own_key to old rows, NULL in both, and leaves 0001 as locked.
 import { createHash } from 'node:crypto';
-// eslint-disable-next-line no-restricted-imports -- the test plants an M1-only price folder and reads 0001's bytes
+// eslint-disable-next-line no-restricted-imports -- the test plants a price folder of 0001 alone and reads 0001's bytes
 import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
@@ -89,7 +89,7 @@ describe('price cache key migration', () => {
     copyFileSync(join(PRICE_DIR, FIRST), join(m1Price, FIRST));
     const dbPath = join(dir, 'state.db');
 
-    // M1: the price folder's 0001 alone, then two rows as M1 wrote them.
+    // The price folder's 0001 alone, then two rows.
     expect(
       buildSchemaFile(dbPath, [storeMigrationFolder, { module: 'price', dir: m1Price }], () => 0)
         .ok,
@@ -103,7 +103,7 @@ describe('price cache key migration', () => {
     }
     m1.close();
 
-    // S12a: the real price folder, so 0002 applies on top.
+    // The real price folder, so 0002 applies on top.
     expect(
       buildSchemaFile(dbPath, [storeMigrationFolder, { module: 'price', dir: PRICE_DIR }], () => 0)
         .ok,

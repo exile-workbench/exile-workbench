@@ -1,4 +1,4 @@
-// Every SchemaCase of S1 (R25): the concatenation of every fixtures/*.cases.ts, plus the member cases of the exported
+// Every SchemaCase: the concatenation of every fixtures/*.cases.ts, plus the member cases of the exported
 // building-block schemas (ids, amounts, enums, shared price members) that no family table names.
 // A member case reads one member of a recorded fixture (from its parent object, so a scalar member has a mutable path)
 // and parses it with its schema. Its issue paths are re-rooted under the member, so a row is checked at the fixture path.
@@ -78,7 +78,7 @@ const SEARCH_STATUS = `${FIXTURES}/trade2/f/search-securable.json#/requestBody/q
 const NINJA_PASS_OVERVIEW = `${FIXTURES}/ninja/pass.json#/overviews/0`;
 const PROGRESS = `${FIXTURES}/price-progress/frames.json`;
 
-/** The valid PriceProgress frames of S21 AC7, by label. */
+/** The valid PriceProgress frames, by label. */
 export const PRICE_PROGRESS_FRAMES = ['searching', 'waiting', 'noSearch', 'largest'] as const;
 
 const waiting = (row: Omit<MutationRow, 'fixture'>): MutationRow => ({
@@ -86,7 +86,7 @@ const waiting = (row: Omit<MutationRow, 'fixture'>): MutationRow => ({
   ...row,
 });
 
-/** S21 AC7: the frames PriceProgressSchema accepts and the rows it refuses at their paths. */
+/** The frames PriceProgressSchema accepts and the rows it refuses at their paths. */
 export const priceProgressCases: readonly SchemaCase[] = [
   {
     name: 'PriceProgress',

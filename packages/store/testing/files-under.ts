@@ -1,4 +1,4 @@
-// Test helper (S22 fix round W6): the archive files a store test wrote, read back from its temp data dir.
+// Test helper: the archive files a store test wrote, read back from its temp data dir.
 // eslint-disable-next-line no-restricted-imports -- a test reads its own temp data dir back
 import { existsSync, readdirSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';

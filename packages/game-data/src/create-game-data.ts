@@ -1,4 +1,4 @@
-// S6 X36: the one GameData of a process, over the EE2 core loader, EE2's items table and the tier table: createGameData, loadBuildDeps (Factory).
+// The one GameData of a process, over the EE2 core loader, EE2's items table and the tier table: createGameData, loadBuildDeps (Factory).
 import { parseJson, parseJsonText, type CurrencyId, type Result } from '@exile-workbench/contracts';
 import type {
   Poe1RequestBuilder,
@@ -25,17 +25,17 @@ const UNIQUE_MEMBER = '"unique":';
 
 export type GameData = {
   readonly buildInput: (req: BuildRequest) => Result<Rung0Outcome, ItemRefusal>;
-  /** S12b R26: a trade2 fetch row's rung-0 input, its own listing id excluded. */
+  /** A trade2 fetch row's rung-0 input, its own listing id excluded. */
   readonly buildListingInput: (req: ListingRequest) => Result<Rung0Outcome, ListingRefusal>;
   readonly tradeTagToRefName: () => ReadonlyMap<CurrencyId, string>;
-  /** S39 R10: every name a screen can show, for one name index per process. Optional in the type only, as `presetRows`. */
+  /** Every name a screen can show, for one name index per process. Optional in the type only, as `presetRows`. */
   readonly itemNames?: () => readonly ItemName[];
   readonly tierTable: () => Poe2TierTable | null;
-  /** S13 R39: EE2's pseudo rules and stat lines for the run's pseudo reader, null when they did not narrow. */
+  /** EE2's pseudo rules and stat lines for the run's pseudo reader, null when they did not narrow. */
   readonly pseudoTables: () => PseudoTables | null;
   /** The copy's active preset rows with a trade id, hidden ones included; the agent door's read, no search's. */
   readonly presetRows?: (req: BuildRequest) => Result<readonly PresetRow[], string>;
-  /** S23 R3, R20 (D-S23X-27): a PoE1 GameData's tier tables and APT body builder, the run's `poe1TierTable` and `poe1Request`. */
+  /** A PoE1 GameData's tier tables and APT body builder, the run's `poe1TierTable` and `poe1Request`. */
   readonly poe1?: {
     readonly tierTable: () => Poe1TierTable | null;
     readonly request: Poe1RequestBuilder;
@@ -110,7 +110,7 @@ export const loadBuildDeps = async (
   };
 };
 
-/** The process's GameData (X36): every read happens here, once; the tier table on its first ask. */
+/** The process's GameData: every read happens here, once; the tier table on its first ask. */
 export const createGameData = async (deps: Deps): Promise<GameData> => {
   const build = await loadBuildDeps(deps);
   const tags = tradeTagToRefName(build.tradeTags);

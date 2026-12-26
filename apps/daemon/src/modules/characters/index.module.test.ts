@@ -1,4 +1,4 @@
-// @layer module. S48 R35, R37, R38, D-S48-22 / AC39: the registered module over a real log file: its restart, a log that is absent or busy, the place of the log, the switch.
+// @layer module. The registered module over a real log file: its restart, a log that is absent or busy, the place of the log, the switch.
 import { join } from 'node:path';
 import type { Game } from '@exile-workbench/contracts';
 import type { LoadedCharacter } from '@exile-workbench/contracts/pob';

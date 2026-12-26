@@ -1,9 +1,9 @@
-// S46 R2-R7 (D-S46-1..4, review C1, W1, W2): PoB2's expired GGG pass renewed as PoB2 renews it (vendor/pob2
+// PoB2's expired GGG pass renewed as PoB2 renews it (vendor/pob2
 // src/Classes/PoEAPI.lua:34-53) and written back into its Settings.xml. Before the request: no PoB2 running, the in-place
 // check, a copy and a temp file beside Settings.xml. After GGG's 200 the used refresh token is dead, so nothing may lose
 // the new pass: held files are tried again, text someone else wrote is never written over, and a pass that cannot be
 // saved stays in a copy and in the temp file while the current call goes on with it. One renewal at a time; a saved one
-// prunes the Settings copies to the newest three (R7).
+// prunes the Settings copies to the newest three.
 import { createHash, randomUUID } from 'node:crypto';
 import { win32 } from 'node:path';
 import { parseJsonText, type Result } from '@exile-workbench/contracts';
@@ -20,7 +20,7 @@ import {
   type Pob2Pass,
 } from './pob2-login.ts';
 
-/** D-S46-2, D-S46-4, review C1, W1: what the door answers when the pass is not renewed. No text carries a token. */
+/** What the door answers when the pass is not renewed. No text carries a token. */
 export const POB2_RENEW_TEXT = {
   open: 'PoB2 is open: press Import in it once, it renews the pass itself',
   ended: "PoB2's GGG login ended: open Path of Building 2, Import tab, log in once",
@@ -32,13 +32,13 @@ export const POB2_RENEW_TEXT = {
 
 type RenewText = (typeof POB2_RENEW_TEXT)[keyof typeof POB2_RENEW_TEXT];
 
-/** The spec's timer: the token request's deadline. */
+/** The token request's deadline. */
 const TOKEN_TIMEOUT_MS = 10_000;
-/** Review W2: after a failure no request and no copy for this long (monotonic). */
+/** After a failure no request and no copy for this long (monotonic). */
 const HOLD_MS = 60_000;
-/** R7: the Settings copies kept after a saved renewal, the one it just wrote among them. */
+/** The Settings copies kept after a saved renewal, the one it just wrote among them. */
 const KEEP_COPIES = 3;
-/** R7, review W3: the prune's deadline; what is not removed by then stays for the next renewal. */
+/** The prune's deadline; what is not removed by then stays for the next renewal. */
 const PRUNE_TIMEOUT_MS = 5000;
 
 // At least the scrub's 8 characters (session/scrub.ts), so a token GGG echoes is always redacted; printable, no space.
@@ -60,7 +60,7 @@ export type Pob2RenewFiles = Pob2Files & {
   readonly replaceFile: (from: string, to: string) => Promise<void>;
 };
 
-/** R7: which old copies of Settings.xml go (the pob module's `pruneCopiesIn` takes this shape). */
+/** Which old copies of Settings.xml go (the pob module's `pruneCopiesIn` takes this shape). */
 export type Pob2PruneAsk = {
   readonly target: string;
   /** The copy this renewal wrote: never removed. */
@@ -76,11 +76,11 @@ export type Pob2PruneAsk = {
 
 export type Pob2RenewDeps = {
   readonly files: Pob2RenewFiles;
-  /** D-S46-2: whether a PoB2 process runs for the Settings.xml at this path. A throw = not known: nothing is renewed. */
+  /** Whether a PoB2 process runs for the Settings.xml at this path. A throw = not known: nothing is renewed. */
   readonly pob2Running: (settingsPath: string) => Promise<boolean>;
-  /** D-S46-3: bytes kept beside the pob module's copies (its naming). A throw = no copy. */
+  /** Bytes kept beside the pob module's copies (its naming). A throw = no copy. */
   readonly keepCopy: (target: string, bytes: Uint8Array) => Promise<{ readonly path: string }>;
-  /** R7: removes the older copies and never rejects: what it could not remove is logged by the daemon's port. */
+  /** Removes the older copies and never rejects: what it could not remove is logged by the daemon's port. */
   readonly pruneCopies: (ask: Pob2PruneAsk) => Promise<void>;
   /** The guarded OAuth transport; its call's token is the refresh token for the renewal. */
   readonly transportFor: (call: OAuthCall) => TradeTransport;
@@ -156,7 +156,7 @@ const prepare = async (
 
 type Answered = Result<z.infer<typeof TokenAnswerSchema>, 'refused' | 'failed' | 'timeout'>;
 
-/** One request under the 10 s deadline, never retried; 400 and 401 = the refresh token is dead (D-S46-4). */
+/** One request under the 10 s deadline, never retried; 400 and 401 = the refresh token is dead. */
 const requestPass = async (deps: Pob2RenewDeps, ask: Pob2RenewAsk): Promise<Answered> => {
   const deadline = new AbortController();
   const cancel = deps.setTimer(TOKEN_TIMEOUT_MS, () => {
@@ -166,7 +166,7 @@ const requestPass = async (deps: Pob2RenewDeps, ask: Pob2RenewAsk): Promise<Answ
     const call = { token: ask.refreshToken, version: ask.version };
     const sent = await deps.transportFor(call).send(OAUTH_TOKEN_REQUEST, deadline.signal);
     if (!sent.ok) {
-      // Review C1: aborted by the deadline after the send, GGG may have rotated the pass.
+      // Aborted by the deadline after the send, GGG may have rotated the pass.
       return refused(deadline.signal.aborted ? 'timeout' : 'failed');
     }
     if (sent.value.status === 400 || sent.value.status === 401) {
@@ -195,7 +195,7 @@ const samePass = (text: string | null, pass: Pob2Pass): boolean => {
 type Saved = Result<null, 'unsaved' | 'opened'>;
 
 /**
- * Review C1, W1: the new text into the temp file, PoB2 checked again, Settings.xml read again (still the old text), one
+ * The new text into the temp file, PoB2 checked again, Settings.xml read again (still the old text), one
  * rename, a read-back. Held files are tried again; text someone else wrote is never written over, and nothing is restored.
  */
 const save = async (
@@ -223,7 +223,7 @@ const save = async (
   }
 };
 
-/** What one renewal answers, and what the renewer keeps from it (review W2, C1). */
+/** What one renewal answers, and what the renewer keeps from it. */
 type Outcome = {
   readonly answer: Pob2Renewed;
   /** The asked refresh token is spent: later calls with it get this text and send nothing. */
@@ -237,7 +237,7 @@ const answered = (answer: Pob2Renewed, o: Partial<Omit<Outcome, 'answer'>> = {})
   hold: o.hold ?? false,
 });
 
-/** R7, review W3: the prune of old copies under its own deadline, so a hung folder never holds the load. */
+/** The prune of old copies under its own deadline, so a hung folder never holds the load. */
 const pruneAfterSave = async (
   deps: Pob2RenewDeps,
   target: string,
@@ -290,7 +290,7 @@ const renewOnce = async (deps: Pob2RenewDeps, ask: Pob2RenewAsk): Promise<Outcom
   const next = withPob2Pass(prepared.value.old, pass) ?? prepared.value.old;
   const saved = await save(deps, ask.settingsPath, { ...prepared.value, next, pass });
   if (saved.ok) {
-    // R7: only once Settings.xml holds the new pass; a copy that holds the only live pass is never pruned by its renewal.
+    // Only once Settings.xml holds the new pass; a copy that holds the only live pass is never pruned by its renewal.
     await pruneAfterSave(deps, ask.settingsPath, prepared.value.copy);
     return answered(renewed);
   }
@@ -305,9 +305,9 @@ const renewOnce = async (deps: Pob2RenewDeps, ask: Pob2RenewAsk): Promise<Outcom
 };
 
 /**
- * D-S46-4: one renewer per daemon. A call during a renewal waits for its result. A refresh token GGG refused, or one spent
+ * One renewer per daemon. A call during a renewal waits for its result. A refresh token GGG refused, or one spent
  * on a pass that could not be saved, is kept by its sha256 only and answered with no request. After a failure the renewer
- * answers the failed text for 60 s with no request and no copy (review W2).
+ * answers the failed text for 60 s with no request and no copy.
  */
 export const createPob2Renewer = (deps: Pob2RenewDeps): Pob2Renewer => {
   const spent = new Map<string, RenewText>();

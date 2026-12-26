@@ -1,4 +1,4 @@
-// @layer unit. S1 R24 / AC24: every exported schema's JSON Schema equals its committed snapshot byte for byte, a schema
+// @layer unit. Every exported schema's JSON Schema equals its committed snapshot byte for byte, a schema
 // without a snapshot fails by name, and a narrowed PriceRun with an unchanged PRICE_RUN_VERSION fails the version test.
 // The changed and missing cases run on in-memory copies, never on the committed files.
 import { readFixture } from '@exile-workbench/config/testing';
@@ -270,7 +270,7 @@ describe('snapshots', () => {
       expect(narrowings(old, now, 'T'), name).toEqual(want);
     }
 
-    // The review's M7: spend.searches max 14 -> 9 on the real PriceRun with an unchanged version.
+    // spend.searches max 14 -> 9 on the real PriceRun with an unchanged version.
     const current = currentVersionFile();
     const run = record(structuredClone(current.priceRun), 'PriceRun schema');
     const spend = record(record(run['properties'], 'properties')['spend'], 'spend');

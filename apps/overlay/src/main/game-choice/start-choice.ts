@@ -1,4 +1,4 @@
-// The start's game choice (S24 R3, R20-R23), run by mount.ts's afterLock once APT's single-instance lock is held: the
+// The start's game choice, run by mount.ts's afterLock once APT's single-instance lock is held: the
 // profile from the flag, the running game or the last choice, the choice written, the profile fixed, a PoE1 start's
 // own user-data folder, and the tray's switch; a first start with no choice file and no single game asks PoE1 or PoE2 once
 // after ready. Exports takeProfile, createLineSink, gameOfAnswer, gameQuestion, StartPorts, ChoiceHost.
@@ -28,7 +28,7 @@ export type StartPorts = {
   /** The open windows: the start's choice reads them before ready, the auto-switch every 5000 ms after it. */
   readonly windows: OpenWindows;
   readonly disk: ChoiceDisk;
-  /** The old-overlay check's process list (S6 R28). */
+  /** The old-overlay check's process list. */
   readonly processes: () => Promise<Result<string, string>>;
   /** The PoE1 or PoE2 question, asked after ready (Electron's dialog refuses before it); null = closed. */
   readonly askGame: () => Promise<GameProfile | null>;
@@ -87,7 +87,7 @@ export type LineSink = ReturnType<typeof createLineSink>;
 
 type GameSwitch = ReturnType<typeof createGameSwitch>;
 
-/** The choice written now; a failed write is logged, the start goes on (R20). */
+/** The choice written now; a failed write is logged, the start goes on. */
 const recordChoice = (
   at: {
     readonly choicePath: string;
@@ -123,7 +123,7 @@ const askOnce = async (deps: {
       (e: unknown): Result<GameProfile | null, string> => ({ ok: false, error: messageOf(e) }),
     );
   if (!answer.ok) {
-    // Review W2: a question that never showed is no answer; the next start asks again.
+    // A question that never showed is no answer; the next start asks again.
     deps.log(
       `game-choice: the PoE1 or PoE2 question failed, poe1 for this start, nothing written so the next start asks again: ${answer.error}`,
     );
@@ -183,7 +183,7 @@ export const takeProfile = ({
   readonly ports: StartPorts;
   readonly dataDir: string;
   readonly sink: LineSink;
-  /** Review W1: the overlay's quit began, so the question's PoE2 answer switches nothing. */
+  /** The overlay's quit began, so the question's PoE2 answer switches nothing. */
   readonly quitting: () => boolean;
 }): {
   readonly gameSwitch: GameSwitch;

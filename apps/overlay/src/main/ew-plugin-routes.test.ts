@@ -1,4 +1,4 @@
-// @layer unit. S48 D-S48-6, R14 / AC7 (main half): main's /ew/plugins routes over APT's server with a recording daemon hop: the hash check, the forward to the plugin's own prefix, LOCAL_ID and path checks before any daemon call, https-only opens.
+// @layer unit. main's /ew/plugins routes over APT's server with a recording daemon hop: the hash check, the forward to the plugin's own prefix, LOCAL_ID and path checks before any daemon call, https-only opens.
 import { createHash } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
 import { aptServer, MAIN_PORT, type Ask } from '../../test/apt-server.ts';

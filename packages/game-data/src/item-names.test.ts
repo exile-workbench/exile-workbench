@@ -1,4 +1,4 @@
-// @layer unit. S39 R10: the names of an items table: one entry per kind and name, a unique's bases together, no area and no nameless record.
+// @layer unit. The names of an items table: one entry per kind and name, a unique's bases together, no area and no nameless record.
 import { describe, expect, it } from 'vitest';
 import { itemNamesOf } from './item-names.ts';
 

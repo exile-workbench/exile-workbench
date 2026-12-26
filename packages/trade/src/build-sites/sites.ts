@@ -1,4 +1,4 @@
-// The build sites the link door reads (S43 R16): per game the links of a site and its raw address, in the words of PoB's own two lists.
+// The build sites the link door reads: per game the links of a site and its raw address, in the words of PoB's own two lists.
 import type { Game } from '@exile-workbench/contracts';
 
 export type SiteName =

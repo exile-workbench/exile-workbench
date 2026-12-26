@@ -1,4 +1,4 @@
-// @layer module. S15c Task 8 (R19 to R28, R30, R32; AC27, AC29, AC30, AC31, AC34, AC36, AC37, AC42): the Economy screen over a fake HUB_DEPS.
+// @layer module. The Economy screen over a fake HUB_DEPS.
 // @vitest-environment happy-dom
 import { ToggleGroup } from '@exile-workbench/ui/components/toggle-group';
 import { flushPromises } from '@vue/test-utils';

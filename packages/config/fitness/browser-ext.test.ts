@@ -1,4 +1,4 @@
-// @layer module. S32 R18, R20, AC18 (the source part), AC20: the extension's tests launch only headless Playwright Chromium through launchPersistentContext with channel chromium, nothing runs WXT's dev server, wxt.config.ts keeps webExt disabled, and every fixture of the extension carries a provenance line and no cookie or account name.
+// @layer module. The extension's tests launch only headless Playwright Chromium through launchPersistentContext with channel chromium, nothing runs WXT's dev server, wxt.config.ts keeps webExt disabled, and every fixture of the extension carries a provenance line and no cookie or account name.
 import { describe, expect, it } from 'vitest';
 import { browserExtFindings, extensionFiles, RULES } from './browser-ext.ts';
 import type { Finding } from './local-modules.ts';
@@ -16,8 +16,8 @@ describe('browser-ext fitness', () => {
   it('the tree passes', () => {
     const files = extensionFiles(repoRoot());
     // A walk that read nothing would pass for the wrong reason.
-    const probe = files.find((f) => f.path === 'apps/browser-ext/test/probe/platform.e2e.test.ts');
-    expect(probe?.text).toContain('launchPersistentContext(');
+    const launch = files.find((f) => f.path === 'apps/browser-ext/test/harness/launch.ts');
+    expect(launch?.text).toContain('launchPersistentContext(');
     expect(files.map((f) => f.path)).toContain('scripts/gate.mjs');
     expect(files.find((f) => f.path === 'apps/browser-ext/wxt.config.ts')?.text).toContain(
       'webExt',
@@ -42,11 +42,11 @@ describe('browser-ext fitness', () => {
         { rule: RULES.wxtDev, at: 'apps/browser-ext/package.json#dev' },
         { rule: RULES.wxtDev, at: 'apps/browser-ext/package.json#start' },
         { rule: RULES.webExt, at: 'apps/browser-ext/wxt.config.ts' },
-        // R20 reads scripts/ as well as the extension's tests.
+        // The rule reads scripts/ as well as the extension's tests.
         { rule: RULES.headed, at: 'scripts/headed-launch.mjs:3' },
       ]),
     );
-    // The allowed forms (wxt build, zip and prepare, the bin path, the imports, the R19 launch, a spy) pass.
+    // The allowed forms (wxt build, zip and prepare, the bin path, the imports, the persistent-context launch, a spy) pass.
     expect(planted().filter((f) => f.at.includes('/clean.ts'))).toEqual([]);
   });
 

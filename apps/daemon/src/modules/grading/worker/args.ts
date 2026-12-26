@@ -1,4 +1,4 @@
-// The grading worker's arguments (S18 R3, S30 R7): each flag once, `--game` poe1 or poe2, `--league` S3's LeagueId, all four required, and the paths a run reads and writes.
+// The grading worker's arguments: each flag once, `--game` poe1 or poe2, `--league` the trade client's LeagueId, all four required, and the paths a run reads and writes.
 import { join } from 'node:path';
 import {
   GameSchema,
@@ -16,8 +16,8 @@ export type GradingArgs = {
 };
 
 /**
- * S30 R7, R8: the one state file, archive, scratch folder and report folder of a game's run. PoE1's scratch folder is
- * its own, so two runs at once never sweep each other's; every PoE2 path is S18's.
+ * The one state file, archive, scratch folder and report folder of a game's run. PoE1's scratch folder is
+ * its own, so two runs at once never sweep each other's.
  */
 export const pathsOf = ({ dataDir, game }: Pick<GradingArgs, 'dataDir' | 'game'>) => {
   const reports = join(dataDir, 'grading', game);

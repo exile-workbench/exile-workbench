@@ -1,9 +1,9 @@
-// @layer unit. S21 R22-R30, R33, AC17-AC24: the block's DOM order and hook classes, the chips and the cached source,
+// @layer unit. The block's DOM order and hook classes, the chips and the cached source,
 // the provisional and its auto-copy, the other unit, the market strip, the steps, the progress row and its countdown,
 // and the limit strip, over hand-built outcomes and a fake adapter on fake time.
 // @vitest-environment happy-dom
 // lift-verified 2026-11-28 max-lines fires without it (the eight AC cases share one answer, one status and one host)
-/* eslint-disable max-lines -- AC17-AC24 are one block's cases over one written-out answer; a second file would copy it */
+/* eslint-disable max-lines -- these are one block's cases over one written-out answer; a second file would copy it */
 import type { PriceProgress, PriceRequest, PriceStep, Status } from '@exile-workbench/contracts';
 import { badgeVariants } from '@exile-workbench/ui/recipes';
 import { mount, type DOMWrapper } from '@vue/test-utils';
@@ -36,7 +36,7 @@ const STEPS = [
   step(3, { kind: 'search', total: 22 }),
 ] as const;
 
-/** The ring with every S21 member set. */
+/** The ring with every optional member set. */
 const FULL = {
   ...RING,
   cached: true,
@@ -193,13 +193,13 @@ describe('block order', () => {
       'ew-strip',
       'ew-steps',
     ]);
-    // S20 R17's hooks stay on their elements.
+    // The hooks stay on their elements.
     expect(full.get('.ew-status .ew-view').element.tagName).toBe('SPAN');
     expect(full.get('.ew-shown button.ew-amount.ew-headline.ew-price').text()).toBe('40');
     expect(full.get('.ew-shown .ew-unit').text()).toBe('exalted');
     expect(full.get('.ew-band button.ew-band-low').text()).toBe('38');
     expect(full.get('.ew-band button.ew-band-high').text()).toBe('44');
-    // S20 R25: what the check paid is a detail of its opened steps.
+    // What the check paid is a detail of its opened steps.
     expect(full.find('.ew-spend').exists()).toBe(false);
     for (const absent of ['.ew-strip', '.ew-steps', '.ew-alt', '.ew-fact', '.ew-progress']) {
       expect(plain.find(absent).exists()).toBe(false);

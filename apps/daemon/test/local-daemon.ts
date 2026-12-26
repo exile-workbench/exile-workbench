@@ -1,4 +1,4 @@
-// The composed daemon of the S27 e2e tests: runMain in process over a temp data folder, a fake GGG and a fake DPAPI, with a planted module that keeps its context. Test code only.
+// The composed daemon of the bank e2e tests: runMain in process over a temp data folder, a fake GGG and a fake DPAPI, with a planted module that keeps its context. Test code only.
 // eslint-disable-next-line no-restricted-imports -- the tests build and remove their own temp data folders
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -29,7 +29,7 @@ export const fakeDpapi = (): Dpapi => ({
 
 type LocalDaemonOptions = Pick<RunOptions, 'http' | 'plugins'> & {
   readonly dataDir: string;
-  /** The registry's modules the daemon runs beside the planted one; absent = the S27 tests' few. */
+  /** The registry's modules the daemon runs beside the planted one; absent = the bank tests' few. */
   readonly modules?: readonly DaemonModule[];
   /** The game data files; absent = no EE2 core. */
   readonly gameData?: RunOptions['gameData'];

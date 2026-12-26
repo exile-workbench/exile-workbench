@@ -1,4 +1,4 @@
-// @layer unit. S15a R27: over the mounted Jobs screen, the switches of one owner are held from a press until a read begun after its write lands.
+// @layer unit. Over the mounted Jobs screen, the switches of one owner are held from a press until a read begun after its write lands.
 // @vitest-environment happy-dom
 import type { JobView, WorkerRow } from '@exile-workbench/contracts';
 import type { VueWrapper } from '@vue/test-utils';

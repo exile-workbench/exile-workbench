@@ -1,4 +1,4 @@
-// The one presence record of the daemon (S1 R21): the last accepted report with its receipt on both clocks.
+// The one presence record of the daemon: the last accepted report with its receipt on both clocks.
 import type { GamePresenceReport, Status } from '@exile-workbench/contracts';
 import type { Clock } from '../../adapters/clock.ts';
 

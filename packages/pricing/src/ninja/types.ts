@@ -1,4 +1,4 @@
-// The view S4 reads (S8 interfaces): NinjaView, RateTable, ExchangePart and ExchangeRefusal as the spec's types block.
+// The view the pipeline reads: NinjaView, RateTable, ExchangePart and ExchangeRefusal.
 import type {
   CurrencyId,
   LeagueId,
@@ -22,13 +22,13 @@ export type NinjaView =
       readonly league: LeagueId | null;
       readonly reason:
         'no-league' | 'no-pass' | 'too-old' | 'unreadable' | 'store-unavailable' | 'disabled';
-      /** `unlisted` (amendment 11.12.2026): poe.ninja does not list the league yet, the job asks again every 5 min. */
+      /** `unlisted`: poe.ninja does not list the league yet, the job asks again every 5 min. */
       readonly fill: 'idle' | 'under-way' | 'standing-down' | 'unlisted';
       readonly fillWaitMs: number | null;
       readonly storeReason: string | null;
     };
 
-/** S4's input: chaos per unit of a currency, `null` when unpriced. */
+/** Chaos per unit of a currency, `null` when unpriced. */
 export type RateTable = {
   readonly rateOf: (currency: CurrencyId) => number | null;
   readonly from: RatesFrom;
@@ -49,7 +49,7 @@ export type ExchangePart = {
   readonly comparables: 0;
 };
 
-/** The three reasons are S1 R17's `PriceRefusalReason` values. */
+/** The three reasons are the `PriceRefusalReason` values. */
 export type ExchangeRefusal =
   | {
       readonly reason: 'no-rates';

@@ -1,4 +1,4 @@
-// @layer unit. S4 R40, R45: every row of the deps-answer mapping, search and fetch.
+// @layer unit. Every row of the deps-answer mapping, search and fetch.
 import {
   ListingIdSchema,
   QueryIdSchema,
@@ -83,7 +83,7 @@ describe('classify', () => {
     });
   });
 
-  // R40 bullet 1 and R45: a search or fetch Err(TradeError).
+  // A search or fetch Err(TradeError).
   it.each<{
     readonly name: string;
     readonly error: TradeError;
@@ -141,7 +141,7 @@ describe('classify', () => {
     expect(outcome).toEqual({ kind: 'rate-limited', retryAfterMs: 1000, partial: null });
   });
 
-  // R40 bullet 2: Refused reasons.
+  // Refused reasons.
   it.each<[Refused['reason'], Outcome['kind']]>([
     ['budget', 'wait'],
     ['stopped', 'stopping'],
@@ -159,7 +159,7 @@ describe('classify', () => {
     }
   });
 
-  // R40 bullet 2: TransportFailure causes.
+  // TransportFailure causes.
   it.each<[TransportFailure['cause'], Outcome['kind']]>([
     ['one-sender', 'wait'],
     ['aborted', 'stopping'],
@@ -179,7 +179,7 @@ describe('classify', () => {
     }
   });
 
-  // R40 bullet 3, R44a, R45: a fetch Ok{complete:false}.
+  // A fetch Ok{complete:false}.
   it('reads a partial fetch with a budget refusal as a wait carrying the partial page', () => {
     const partial = fetchOutcome('partial', refused('budget', 30_000));
     expect(classify({ ok: true, value: partial }, 'fetch', gateMs)).toEqual({

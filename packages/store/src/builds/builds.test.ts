@@ -1,4 +1,4 @@
-// @layer module. S35 R12, R13: the three upserts by old id (a second run changes nothing, ops of at most 500 rows), and the list over
+// @layer module. The three upserts by old id (a second run changes nothing, ops of at most 500 rows), and the list over
 // the builds fixture's archive: each character once at its newest row, every filter on that row, the fixture's order and pages.
 import { readFixture } from '@exile-workbench/config/testing';
 import type Database from 'better-sqlite3';

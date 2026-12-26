@@ -1,4 +1,4 @@
-// useStatusRead (S15a R2-R4): GET /status at mount, on resync and, with a period, on a poll, one read at a time; the last good answer stays while a failed read is named.
+// useStatusRead: GET /status at mount, on resync and, with a period, on a poll, one read at a time; the last good answer stays while a failed read is named.
 import { StatusSchema, type Status } from '@exile-workbench/contracts';
 import { computed, onMounted, ref, type ComputedRef, type Ref } from 'vue';
 import { nowMs } from '../../adapters/clock.ts';

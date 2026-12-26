@@ -1,4 +1,4 @@
-// @layer unit. S4 R19, AC23: with the droppable set empty, identity rolls relax to presence only before any
+// @layer unit. With the droppable set empty, identity rolls relax to presence only before any
 // identity stat drops, one per search in relax order while the anchor page holds a stranger, all in one
 // search otherwise.
 import { QueryIdSchema } from '@exile-workbench/contracts';

@@ -1,5 +1,4 @@
-//! SQLite: the [`Sqlite`] port and its adapter [`Rusqlite`] over the bundled build (S9 R4, R5,
-//! R9, R41).
+//! SQLite: the [`Sqlite`] port and its adapter [`Rusqlite`] over the bundled build.
 //!
 //! The snapshot is one `VACUUM INTO` on its own read-only connection, the copy then set to
 //! `journal_mode = delete` so it is one self-contained file.
@@ -7,10 +6,10 @@ use rusqlite::{Connection, ErrorCode, OpenFlags};
 use std::fmt;
 use std::path::{Path, PathBuf};
 
-/// The most `integrity_check` lines an `Err` carries (R5).
+/// The most `integrity_check` lines an `Err` carries.
 pub const INTEGRITY_LINES: usize = 20;
 
-/// Which connection the snapshot ran on (R4's fallback, Q1). The log line `backup.snapshot_path`
+/// Which connection the snapshot ran on (the fallback). The log line `backup.snapshot_path`
 /// names it.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum SnapshotPath {
@@ -30,7 +29,7 @@ impl SnapshotPath {
     }
 }
 
-/// Why a snapshot failed, in R4's classes.
+/// Why a snapshot failed, in the classes.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum SqliteError {
     /// `dest` exists: `VACUUM INTO` needs a new file.
@@ -62,7 +61,7 @@ pub trait Sqlite {
     fn version(&self) -> String;
     /// `PRAGMA compile_options`, without the `SQLITE_` prefix.
     fn compile_options(&self) -> Result<Vec<String>, SqliteError>;
-    /// Snapshots `source` into the new file `dest` (R9) and answers which path ran.
+    /// Snapshots `source` into the new file `dest` and answers which path ran.
     fn vacuum_into(&self, source: &Path, dest: &Path) -> Result<SnapshotPath, SqliteError>;
     /// `PRAGMA integrity_check` on a fresh read-only connection: `Ok` only for exactly one row
     /// `ok`, else at most the first [`INTEGRITY_LINES`] lines.
@@ -73,7 +72,7 @@ pub trait Sqlite {
 #[derive(Debug, Clone, Copy, Default)]
 pub struct Rusqlite;
 
-/// Where an error happened, for R4's classes.
+/// Where an error happened, for the classes.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 enum Stage {
     Source,
@@ -102,7 +101,7 @@ fn close(connection: Connection, stage: Stage) -> Result<(), SqliteError> {
 type Failed = (Stage, rusqlite::Error);
 
 /// Opens `source` with `flags` and runs the snapshot statement, `synchronous=FULL` first on the
-/// read-only path (the fallback runs only the statement, R9).
+/// read-only path (the fallback runs only the statement).
 fn vacuum(source: &Path, dest: &str, path: SnapshotPath) -> Result<(), Failed> {
     let flags = match path {
         SnapshotPath::ReadOnly => OpenFlags::SQLITE_OPEN_READ_ONLY,
@@ -191,7 +190,7 @@ impl Sqlite for Rusqlite {
                 .query_map([], |row| row.get::<_, String>(0))?
                 .collect()
         };
-        // SQLite may answer several problems in one row, joined by newlines: R5 counts lines.
+        // SQLite may answer several problems in one row, joined by newlines: lines are counted.
         match read() {
             Ok(rows) if rows == ["ok"] => Ok(()),
             Ok(rows) => Err(rows

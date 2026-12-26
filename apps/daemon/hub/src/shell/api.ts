@@ -1,4 +1,4 @@
-// The Hub page's reads (S14 HS8, R20, R31): hubFetch sends with the token and answers HubAnswer, hubRead parses the answer by its contracts schema. Factory: createHubApi(deps) takes fetch, the timer and the token; the free functions are the page's client.
+// The Hub page's reads: hubFetch sends with the token and answers HubAnswer, hubRead parses the answer by its contracts schema. Factory: createHubApi(deps) takes fetch, the timer and the token; the free functions are the page's client.
 import { ApiErrorSchema, parseJsonText, type ApiError } from '@exile-workbench/contracts';
 import type { MarketRead } from '@exile-workbench/contracts/my-market-load';
 import { ref } from 'vue';
@@ -11,12 +11,12 @@ export type HubAnswer =
       readonly kind: 'refused';
       readonly status: number;
       readonly error: ApiError | null;
-      /** A `{ ok: false, rule }` refusal's rule (S3 R27's session route), when the body is one. */
+      /** A `{ ok: false, rule }` refusal's rule (the session route's), when the body is one. */
       readonly rule?: string;
     }
   | { readonly kind: 'down'; readonly cause: string };
 
-/** The one read type the shared My market loader takes too (S15b R27). */
+/** The one read type the shared My market loader takes too. */
 export type HubRead<T> = MarketRead<T>;
 
 export type HubInit = { readonly method?: 'GET' | 'POST' | 'PUT'; readonly body?: unknown };
@@ -32,7 +32,7 @@ export type HubApiDeps = {
 
 const DEADLINE_MS = 10000;
 
-/** The shell's banner state: set by a 401 on any read (R20). */
+/** The shell's banner state: set by a 401 on any read. */
 export const staleToken = ref(false);
 export const STALE_TEXT = "the page's token is stale: reload the page";
 
@@ -161,10 +161,10 @@ export const createHubApi = (
   },
 });
 
-/** R31's line for a read the daemon did not answer; ReadFailed names what to do about it. */
+/** The line for a read the daemon did not answer; ReadFailed names what to do about it. */
 export const DOWN_TEXT = 'the daemon does not answer';
 
-/** One English line per outcome (R31). */
+/** One English line per outcome. */
 export const readErrorText = (r: HubRead<unknown>): string => {
   switch (r.kind) {
     case 'ok':
@@ -192,11 +192,11 @@ const pageApi = (): ReturnType<typeof createHubApi> =>
     },
   });
 
-/** The page's hubFetch (HS8): the default `fetch` of HUB_DEPS. */
+/** The page's hubFetch: the default `fetch` of HUB_DEPS. */
 export const hubFetch = async (path: string, init?: HubInit): Promise<HubAnswer> =>
   pageApi().hubFetch(path, init);
 
-/** The page's hubRead (HS8): the default `read` of HUB_DEPS. */
+/** The page's hubRead: the default `read` of HUB_DEPS. */
 export const hubRead = async <T>(
   path: string,
   schema: z.ZodType<T>,

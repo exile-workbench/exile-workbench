@@ -1,11 +1,11 @@
-// S6 R15's unread line: EE2's parseClipboard drops a section no parser took without an error, so a modifier section whose removal leaves EE2's parse unchanged was not read: firstUnreadLine.
+// The unread line of a copy: EE2's parseClipboard drops a section no parser took without an error, so a modifier section whose removal leaves EE2's parse unchanged was not read: firstUnreadLine.
 
 const SEPARATOR = '--------';
 // EE2 runs five modifier passes and the corpus copies carry at most 4 modifier sections: a copy past 8 is refused
 // on the 9th without a reparse each, which bounds the work inside the 1 MiB text cap.
 const MAX_MOD_SECTIONS = 8;
 // EE2's modifier-line endings (`advanced-mod-desc.ts`): a section with one is a modifier section. ` (added rune)` is
-// left out: parseModifiers does not recognise it, and R15 makes a rune line a warning, never a refusal.
+// left out: parseModifiers does not recognise it, and a rune line is a warning, never a refusal.
 const MOD_ENDINGS = [
   ' (implicit)',
   ' (enchant)',

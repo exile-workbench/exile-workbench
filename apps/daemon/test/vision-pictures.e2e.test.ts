@@ -1,4 +1,4 @@
-// @layer e2e. S39 AC11: the built ew-vision.exe reads the fixture pictures and the rule over the real item tables gives each its recorded decision: the drawn ones always, the captures of the game where private/ holds them (ADR-0009). A PC without the English recogniser fails here naming it, never a pass.
+// @layer e2e. The built ew-vision.exe reads the fixture pictures and the rule over the real item tables gives each its recorded decision: the drawn ones always, the captures of the game where private/ holds them (ADR-0009). A PC without the English recogniser fails here naming it, never a pass.
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadScaledMs, readFixture, spawnTracked } from '@exile-workbench/config/testing';
@@ -95,7 +95,7 @@ const decider = async (exe: string) => {
   };
 };
 
-/** The user's panel of 25.12.2026: the one row that names no item, then nine gems. */
+/** A panel of the game: the one row that names no item, then nine gems. */
 const GEM_ROWS = [
   [null, undefined],
   [1, 'Rain of Blades'],

@@ -1,5 +1,5 @@
-// S4's per-run state (spec data section, `RunState`): built by `newRunState` for one click and dropped
-// at its end. Nothing here lives at module level (R3: the caches die with the run).
+// The per-run state: built by `newRunState` for one click and dropped
+// at its end. Nothing here lives at module level (the caches die with the run).
 import type {
   CountOracle,
   Game,
@@ -33,7 +33,7 @@ export type Step = { -readonly [K in keyof PriceStep]: PriceStep[K] };
 
 export type Rung = PriceRung;
 
-/** The strict anchor (R15): what the run froze on its first rung with a market. */
+/** The strict anchor: what the run froze on its first rung with a market. */
 type AnchorSnapshot = {
   readonly text: string;
   readonly body: Trade2SearchBody;
@@ -44,11 +44,11 @@ type AnchorSnapshot = {
   readonly total: number;
   /** 0 for rung 0, -1 for the dial's last rung, else the relaxation count when taken. */
   readonly rung: number;
-  /** Its thin page would not fetch (R15, R40): it holds no stranger. */
+  /** Its thin page would not fetch: it holds no stranger. */
   failed: boolean;
 };
 
-/** R48: what the run's currency sweeps asked and left unasked. */
+/** What the run's currency sweeps asked and left unasked. */
 export type SweepRecord = {
   /** The sweeps' own searches, counted in `spend.searches` too and never against the search budget. */
   searches: number;
@@ -85,13 +85,13 @@ export type RunState = {
   anchorStep: number;
   readonly pages: Map<QueryId, Trade2Listing[]>;
   readonly quorumVerdicts: Map<QueryId, boolean>;
-  /** Keyed by the exact body text (R3). */
+  /** Keyed by the exact body text. */
   readonly answered: Map<string, Trade2SearchResult>;
-  /** Keyed by the requested ids in order (R3). */
+  /** Keyed by the requested ids in order. */
   readonly fetched: Map<string, Trade2Listing[]>;
   readonly spend: { searches: number; fetches: number };
   readonly sweep: SweepRecord;
-  /** S4 R13: the held rolls' own retry, counted in `spend.searches` too and never against the search budget. */
+  /** The held rolls' own retry, counted in `spend.searches` too and never against the search budget. */
   heldSearches: 0 | 1;
   /** The caller's limit, sweeps included, read through `searchCap`; Infinity for a click. */
   readonly maxSearches: number;
@@ -105,36 +105,36 @@ export type RunState = {
   lastDropUnconstrained: boolean;
   relaxations: number;
   tierFallback: string | null;
-  /** R36: the run's `excludeListingIds`, out of every search's ids and total as it is answered. */
+  /** The run's `excludeListingIds`, out of every search's ids and total as it is answered. */
   readonly excluded: PricingInput['excludeListingIds'];
   /** The tier depth of a stat for the drop key: null without a tier table. */
   readonly depthOf: (stat: StatFilter) => number | null;
-  /** S13 R22: the stat's drop key for this run, computed once and read by every order and the preview. */
+  /** The stat's drop key for this run, computed once and read by every order and the preview. */
   readonly keyOf: (stat: StatFilter) => KeyedStat;
-  /** S13 R27, R38: the run's one oracle observation, null until it is asked. */
+  /** The run's one oracle observation, null until it is asked. */
   countOracle: CountOracle | CountVote | null;
-  /** S13 R32: keyed by the count body's text. */
+  /** Keyed by the count body's text. */
   readonly oracleAnswered: Map<string, CountOracle | CountVote>;
-  /** S13 R39: null without the run's pseudo tables. */
+  /** Null without the run's pseudo tables. */
   readonly pseudoReader: PseudoReader | null;
-  /** S13 R30: the run's priority is background. */
+  /** The run's priority is background. */
   readonly background: boolean;
-  /** S23 R17: the game facts of this run; the walk reads none elsewhere. */
+  /** The game facts of this run; the walk reads none elsewhere. */
   readonly policy: LadderPolicy;
-  /** The policy's body builder with the run's ports bound (S23 R20). */
+  /** The policy's body builder with the run's ports bound. */
   readonly buildRung: (input: PricingInput, activeStats: readonly StatFilter[]) => BuiltQuery;
 };
 
-/** The M1 path and an unreadable read (R23) both rank by the prior. */
+/** No liquidity read and an unreadable read both rank by the prior. */
 const emptyView = (): LiquidityView => new Map();
 
 type StateInput = {
-  /** Absent reads as PoE2 (S4's callers). */
+  /** Absent reads as PoE2. */
   readonly game?: Game;
   readonly stats: PricingInput['stats'];
   readonly item: Pick<PricingInput['item'], 'baseType'> &
     Partial<Pick<PricingInput['item'], 'category'>>;
-  /** R36: the one source of the run's exclusions, read by every search and the final page. */
+  /** The one source of the run's exclusions, read by every search and the final page. */
   readonly excludeListingIds: PricingInput['excludeListingIds'];
 };
 
@@ -149,7 +149,7 @@ type StateContext = Pick<
   | 'poe1Request'
 >;
 
-/** The run's tier depth and its one drop key per stat, both over the policy's facts (S23 R17). */
+/** The run's tier depth and its one drop key per stat, both over the policy's facts. */
 const rankersOf = (
   input: StateInput,
   ctx: StateContext,

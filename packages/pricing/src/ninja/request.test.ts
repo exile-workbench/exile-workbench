@@ -1,4 +1,4 @@
-// @layer unit. S8 Task 3: the poe.ninja PoE2 exchange path of one league and one type (R1). S17 R1: the unique types' stash path.
+// @layer unit. The poe.ninja PoE2 exchange path of one league and one type. The unique types' stash path.
 import {
   LeagueIdSchema,
   NINJA_EXCHANGE_TYPES,

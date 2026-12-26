@@ -1,4 +1,4 @@
-// @layer module. S27 R19 / AC10: the cookie import over a temp data folder and a reversible fake DPAPI, its exit codes, its one line and no value anywhere.
+// @layer module. The cookie import over a temp data folder and a reversible fake DPAPI, its exit codes, its one line and no value anywhere.
 // eslint-disable-next-line no-restricted-imports -- the test builds and reads its own temp data folder
 import { mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';

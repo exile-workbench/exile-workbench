@@ -1,4 +1,4 @@
-// @layer unit. Answer classification over the recorded and synthetic tapes: AC10 the order, AC11 the TradeError, AC12 the search answer.
+// @layer unit. Answer classification over the recorded and synthetic tapes: the order, the TradeError, the search answer.
 import { readFixture } from '@exile-workbench/config/testing';
 import { parseJson } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';

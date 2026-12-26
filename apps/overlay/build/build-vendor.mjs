@@ -1,4 +1,4 @@
-// The patched vendor trees (S6 R1, ADR-0005): checks out vendor/apt and vendor/ee2 at the pins the superproject records, copies each to .build/vendor/<name>/ and applies patches/<name>/*.patch in name order, the submodules left untouched.
+// The patched vendor trees (ADR-0005): checks out vendor/apt and vendor/ee2 at the pins the superproject records, copies each to .build/vendor/<name>/ and applies patches/<name>/*.patch in name order, the submodules left untouched.
 // Usage: node apps/overlay/build/build-vendor.mjs [--root <dir>]. Exit 0 built, 1 a patch does not apply (named), 2 did not run.
 import { spawnSync } from 'node:child_process';
 import { cpSync, existsSync, mkdirSync, readdirSync, rmSync } from 'node:fs';

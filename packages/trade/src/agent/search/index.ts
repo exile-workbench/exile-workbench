@@ -1,4 +1,4 @@
-// S34 R4, R5, R7, R8, R11-R17 (task S34-B): the trade search door's entry. Refusals before any read or grant, then the
+// The trade search door's entry. Refusals before any read or grant, then the
 // call's plan under the deadline and single flight; one archive line per call.
 import type { AgentSearchRequest, LeagueId } from '@exile-workbench/contracts';
 import { agentLine, type AgentArchiveLine } from '../archive-line.ts';
@@ -27,7 +27,7 @@ const isSecurable = (query: AgentSearchRequest['query']): boolean => {
   );
 };
 
-/** R14: a second call of one key waits for the first, then answers from its row. */
+/** A second call of one key waits for the first, then answers from its row. */
 const singleFlight = async (
   deps: AgentSearchDeps,
   ask: Ask,
@@ -50,7 +50,7 @@ const singleFlight = async (
   }
 };
 
-/** R7: past the deadline after a paid search, the partial 200 its ids allow; a search in flight, its spend. */
+/** Past the deadline after a paid search, the partial 200 its ids allow; a search in flight, its spend. */
 const atDeadline = (ask: Ask, progress: Progress): SearchOutcome | null => {
   const { searchSent, fetchSent, searched } = progress.read();
   const spend = { searches: searchSent ? 1 : 0, fetches: fetchSent ? 1 : 0 };
@@ -91,7 +91,7 @@ const decide = async (
   request: AgentSearchRequest,
   o: { readonly signal: AbortSignal; readonly arrivedAt: number },
 ): Promise<SearchOutcome> => {
-  // R11, R4: refused before any read or grant.
+  // Refused before any read or grant.
   if (!isSecurable(request.query)) {
     return fail({ kind: 'bad-request', text: NOT_SECURABLE });
   }
@@ -133,7 +133,7 @@ const lineOf = (
   });
 };
 
-/** The door's entry: the answer or failure for `toAgentAnswer`, its archive line appended before it returns (R8). */
+/** The door's entry: the answer or failure for `toAgentAnswer`, its archive line appended before it returns. */
 export const runAgentSearch = async (
   deps: AgentSearchDeps,
   request: AgentSearchRequest,

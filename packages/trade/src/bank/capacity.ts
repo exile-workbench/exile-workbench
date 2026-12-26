@@ -1,4 +1,4 @@
-// Window capacity per priority (R10), a port of `Limiter.EffectiveMax` (`Limiter.cs:330-432`) with the burst floor of ADR-0004 as amended.
+// Window capacity per priority, a port of `Limiter.EffectiveMax` (`Limiter.cs:330-432`) with the burst floor of ADR-0004 as amended.
 import type { Priority } from '@exile-workbench/contracts';
 import {
   FOREIGN_BURST_WINDOW_MS,
@@ -10,7 +10,7 @@ import {
 } from './constants.ts';
 import type { WindowSpec } from './window.ts';
 
-/** Server-counted spend we never granted, in requests, at the monotonic instant we learned of it (R5). */
+/** Server-counted spend we never granted, in requests, at the monotonic instant we learned of it. */
 export type ForeignBurn = { readonly at: number; readonly requests: number };
 
 export type CapacityInput = {

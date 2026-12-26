@@ -1,4 +1,4 @@
-//! Path keys and real paths (S9 R15, R43): what the guards compare, `\\?\` stripped, junctions resolved.
+//! Path keys and real paths: what the guards compare, `\\?\` stripped, junctions resolved.
 use super::FsError;
 use std::io;
 use std::path::{Path, PathBuf};
@@ -17,7 +17,7 @@ pub fn strip_verbatim(path: &Path) -> PathBuf {
     }
 }
 
-/// The real path of `path` (R43): the canonical path of its nearest existing ancestor with the
+/// The real path of `path`: the canonical path of its nearest existing ancestor with the
 /// rest appended, or `path` itself when no ancestor exists (an absent volume).
 pub fn real_path(path: &Path) -> Result<PathBuf, FsError> {
     let mut existing = path;

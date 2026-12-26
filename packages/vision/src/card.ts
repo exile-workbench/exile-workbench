@@ -1,4 +1,4 @@
-// The card finder and the name rule of PoE1's glass (S39 R11, R12): the cards of the screen, the one under the cursor and the name two agreeing lines give it: decideCard. Every length is measured at 1440 lines of height and scaled with the window.
+// The card finder and the name rule of PoE1's glass: the cards of the screen, the one under the cursor and the name two agreeing lines give it: decideCard. Every length is measured at 1440 lines of height and scaled with the window.
 import { notSure, type ItemDecision, type NotSure } from './decision.ts';
 import {
   foldName,
@@ -18,7 +18,7 @@ const MIN_HEADER = 75;
 const MIN_BASE = 75;
 const STACK = 'stacksize';
 const MIN_STACK = 80;
-/** R12: what a unique's base may carry in front of its name. */
+/** What a unique's base may carry in front of its name. */
 const BASE_PREFIXES = ['vestigial', 'superior', 'foulborn'] as const;
 
 const AXIS = 45; // a card's lines share its axis
@@ -138,7 +138,7 @@ const isProvenBy = (match: NameMatch, second: ScreenLine): boolean =>
     ? baseOf(second, match.entry) !== null
     : isAccepted(match) && isStack(second);
 
-/** R11: a card with no readable header, found by its name and the line under it. */
+/** A card with no readable header, found by its name and the line under it. */
 const headlessCard = (name: ScreenLine, screen: Screen, { index, px }: Rule): Card | null => {
   const match = index.best(name.text);
   if (match === null || match.score < MIN_SCORE) {
@@ -172,7 +172,7 @@ const cardsOf = (screen: Screen, rule: Rule): readonly Card[] => {
   return cards;
 };
 
-/** R11: the cards holding the cursor, by the width of their text first, then by the display's usual width. */
+/** The cards holding the cursor, by the width of their text first, then by the display's usual width. */
 const underCursor = (cards: readonly Card[], cursor: Screen['cursor']): readonly Card[] => {
   const holding = (half: 'textHalf' | 'usualHalf'): readonly Card[] =>
     cards.filter(
@@ -236,7 +236,7 @@ const cutNameOf = (card: Card, screen: Screen, { index, px }: Rule): ScreenLine 
   });
 };
 
-/** R12: the name of one card, from its first line and the one that agrees with it. */
+/** The name of one card, from its first line and the one that agrees with it. */
 const nameOf = (card: Card, screen: Screen, rule: Rule): ItemDecision | NotSure => {
   const { index, px } = rule;
   const cut = cutNameOf(card, screen, rule);

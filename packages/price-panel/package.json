@@ -12,7 +12,6 @@
     "./panel-style": "./src/panel-style.ts",
     "./screen-event": "./src/screen-event.ts",
     "./ScreenLabels.vue": "./src/ScreenLabels.vue",
-    "./auto-copy": "./src/auto-copy.ts",
     "./panel.css": "./src/panel.css"
   },
   "peerDependencies": {

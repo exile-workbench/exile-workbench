@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// A run of chips (S21 R22), one per fact the view model names. S20 R24: a chip with no border starts where the lines under it do.
+// A run of chips, one per fact the view model names. A chip with no border starts where the lines under it do.
 import { badgeVariants, cn } from '@exile-workbench/ui/recipes';
 import type { Chip } from './view/chips.ts';
 

@@ -1,4 +1,4 @@
-// Archive day file (S5 R9, R10): a stream's file is the UTC day, never older than the newest file in its folder or the last day written, opened with the torn-tail check.
+// Archive day file: a stream's file is the UTC day, never older than the newest file in its folder or the last day written, opened with the torn-tail check.
 import type { StoreLogger } from '../deps.ts';
 import type { ArchiveFs } from './port.ts';
 import { repairTail } from './torn-tail.ts';
@@ -33,7 +33,7 @@ export type DayFileDeps = {
   readonly fs: ArchiveFs;
   readonly logger: StoreLogger;
   readonly stream: string;
-  /** Called once per LF that closed a torn tail (R10 `tornTails`). */
+  /** Called once per LF that closed a torn tail (`tornTails`). */
   readonly onTornTail: () => void;
 };
 
@@ -50,7 +50,7 @@ export class DayFileCursor {
     this.deps = deps;
   }
 
-  /** R9's file for a write at wall time `nowMs` and its offset. A new file is closed over the old one and checked (R10). */
+  /** The file for a write at wall time `nowMs` and its offset. A new file is closed over the old one and checked. */
   public async next(nowMs: number): Promise<{ readonly file: string; readonly offset: number }> {
     if (!this.listed) {
       const names = await this.deps.fs.list(this.deps.stream);
@@ -74,7 +74,7 @@ export class DayFileCursor {
     }
   }
 
-  /** R10: stat `file`, one LF when torn, the next offset from stat. A rejection leaves it to check again. */
+  /** Stat `file`, one LF when torn, the next offset from stat. A rejection leaves it to check again. */
   public async recheck(file: string): Promise<void> {
     this.open = null;
     const fixed = await repairTail(this.deps.fs, this.deps.logger, file);

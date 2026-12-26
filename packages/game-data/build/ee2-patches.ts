@@ -1,6 +1,6 @@
-// S6 R14 amendment (11.12.2026): every patches/ee2 file classified. The daemon's EE2 core bundle applies the parser
+// Every patches/ee2 file classified. The daemon's EE2 core bundle applies the parser
 // patches; the overlay-only ones change the overlay's UI, settings or trade window and stay out of the daemon (its own
-// query builder, league and config: S4, S6 R14). A patch in neither list fails ee2-patches.test.ts.
+// query builder, league and config). A patch in neither list fails ee2-patches.test.ts.
 
 /** Patches the daemon's parse and presets take, in apply order. */
 export const EE2_DAEMON_PATCHES = [
@@ -17,8 +17,8 @@ export const EE2_OVERLAY_ONLY_PATCHES = {
     "EE2's own trade window bodies and listing radios; the daemon writes its own body (S4)",
   '0003-quick-price.patch': 'the quick-price widget, its settings and hotkey (UI)',
   '0004-currency-titles.patch': 'currency titles on icons (UI)',
-  '0005-trade-data-retry.patch': 'the trade-data retry; the daemon stubs TradeData (S6 R14)',
-  '0006-english-only.patch': "the overlay's stored language; the daemon runs init('en') (S6 R14)",
+  '0005-trade-data-retry.patch': 'the trade-data retry; the daemon stubs TradeData',
+  '0006-english-only.patch': "the overlay's stored language; the daemon runs init('en')",
   '0007-first-league.patch': "the overlay's league pick; the daemon reads its own league",
   '0008-search-on-click.patch': "the trade window's search on click (UI)",
   '0009-bank-rate-limits.patch': 'the rate-limit popup (UI)',

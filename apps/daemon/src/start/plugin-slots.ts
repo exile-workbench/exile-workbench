@@ -1,4 +1,4 @@
-// Who fills a slot of a built-in Hub screen (S48 R33, D-S48-18): asked at each read of the rows, so a plugin that goes off gives its slot to the next one.
+// Who fills a slot of a built-in Hub screen: asked at each read of the rows, so a plugin that goes off gives its slot to the next one.
 import type { PluginManifest, PluginSlotRow } from '@exile-workbench/contracts/plugins';
 import type { PluginRowState } from './plugin-rows.ts';
 
@@ -27,7 +27,7 @@ const viewsOf = ({ name, found, row }: SlotSource, urlOf: PluginUrlOf): readonly
 
 const placeOf = ({ slot, game }: Pick<View, 'slot' | 'game'>): string => `${slot} ${game}`;
 
-/** R33: one plugin's `slots`, undefined when its manifest declares none; `entries` is every plugin in load order. */
+/** One plugin's `slots`, undefined when its manifest declares none; `entries` is every plugin in load order. */
 export const slotRowsOf = (
   entry: SlotSource,
   entries: readonly SlotSource[],

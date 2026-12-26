@@ -1,4 +1,4 @@
-// @layer module. S42 R5, R6a, AC34, AC53: the slot table against PoB's own bases and QueryMods.lua, and against the categories of the trade site that APT (PoE1), EE2 (PoE2) and PoB's helper hold.
+// @layer module. The slot table against PoB's own bases and QueryMods.lua, and against the categories of the trade site that APT (PoE1), EE2 (PoE2) and PoB's helper hold.
 import { bundleReader } from '@exile-workbench/config/testing';
 import type { Game } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';

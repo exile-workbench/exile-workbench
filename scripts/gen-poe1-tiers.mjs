@@ -1,6 +1,5 @@
-// Writes packages/game-data/data/poe1/mod-weights.json, bases.json and mod-affixes.json (S28 R4a) from the pinned vendor/pob1 tree and APT's en stats.ndjson (S23 R1, R2, AC1); --check rebuilds both and compares.
+// Writes packages/game-data/data/poe1/mod-weights.json, bases.json and mod-affixes.json from the pinned vendor/pob1 tree and APT's en stats.ndjson; --check rebuilds both and compares.
 // Usage: node scripts/gen-poe1-tiers.mjs [--check] [--root <dir>] [--out <dir>]. Exit 0 written or equal, 1 a defect or a differing file (its first differing key named), 2 did not run (an input or a committed file missing).
-// Port of the old pricer's scripts/build-mod-weights.mjs (gear rows cut after `default`, the jewel class tables) with its stat key read through APT's matchers; the layout: spec S23 R2.
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import console from 'node:console';
 import { join, resolve } from 'node:path';
@@ -22,7 +21,7 @@ const LEAST_BASES = 900;
 
 class DidNotRun extends Error {}
 
-// old: build-mod-weights.mjs:37-79, the jewel tables and their per-base tag sets.
+// The jewel tables and their per-base tag sets.
 const ABYSS_KINDS = Object.freeze(['melee', 'ranged', 'caster', 'summoner', 'special']);
 const CLUSTER_SIZES = Object.freeze(['small', 'medium', 'large']);
 const PLAIN_JEWELS = Object.freeze({
@@ -57,7 +56,7 @@ const JEWEL_TABLES = Object.freeze([
   },
   {
     file: 'ModJewelCluster',
-    // old: build-mod-weights.mjs:67-73, an enchant-gated notable counts as matched; the second-notable multiplier does not.
+    // An enchant-gated notable counts as matched; the second-notable multiplier does not.
     matchAny: (key) => key.includes('affliction_') && !key.startsWith('has_affliction'),
     classes: {
       cluster_jewel: CLUSTER_SIZES.map(clusterBase),
@@ -65,9 +64,9 @@ const JEWEL_TABLES = Object.freeze([
     },
   },
 ]);
-/** The class tag of each jewel table, the one every jewel item carries (old JEWEL_CLASS_TAGS). */
+/** The class tag of each jewel table, the one every jewel item carries. */
 const JEWEL_CLASS_TAGS = JEWEL_TABLES.map((t) => Object.keys(t.classes)[0] ?? '');
-/** APT select labels a ranked item meets; null is the fallback (old RANKED_LABELS). */
+/** APT select labels a ranked item meets; null is the fallback. */
 const RANKED_LABELS = Object.freeze([null, 'WEAPON', 'ARMOUR']);
 
 /** @param {string} text */
@@ -180,7 +179,7 @@ const firstMatch = ([keys, vals], has, absent) => {
   return i === -1 ? absent : (vals[i] ?? absent);
 };
 
-/** old gearEntryOf: `[level, keys, vals]` cut after `default`, jewel class tags fenced at 0 ahead of a default weight. */
+/** `[level, keys, vals]` cut after `default`, jewel class tags fenced at 0 ahead of a default weight. */
 const gearEntryOf = (/** @type {ReturnType<typeof readEntries>[number]} */ e) => {
   const cut = e.weightKey.indexOf('default');
   const keys = cut === -1 ? e.weightKey : e.weightKey.slice(0, cut + 1);
@@ -194,7 +193,7 @@ const gearEntryOf = (/** @type {ReturnType<typeof readEntries>[number]} */ e) =>
   return [e.level, keys, vals];
 };
 
-/** old jewelRows: per key the rows of the base that rolls the most tiers, weights resolved per base. */
+/** Per key the rows of the base that rolls the most tiers, weights resolved per base. */
 const jewelRows = (
   /** @type {ReturnType<typeof readEntries>} */ entries,
   /** @type {Set<string>[]} */ bases,
@@ -226,7 +225,7 @@ const jewelRows = (
 };
 
 /**
- * The jewel tables' rows under each class tag, a union row fencing its per-base tags at 0 (old jewelEntryOf).
+ * The jewel tables' rows under each class tag, a union row fencing its per-base tags at 0.
  * @param {Inputs} inputs @param {Map<string, Set<string>>} index @param {{ errors: string[], unkeyed: Set<string>, push: (k: string, row: unknown[]) => void }} out
  */
 const addJewelRows = (inputs, index, out) => {

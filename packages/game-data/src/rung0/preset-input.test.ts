@@ -1,4 +1,4 @@
-// @layer unit. S6 R18: the active preset's filters from createPresets with S4's trade options, and the rung-0 stats it carries.
+// @layer unit. The active preset's filters from createPresets with the pricing run's trade options, and the rung-0 stats it carries.
 import { CurrencyIdSchema, LeagueIdSchema } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';
 import { presetInput, type TradeOptions } from './preset-input.ts';
@@ -32,7 +32,7 @@ const presetsOf = () => {
 };
 
 describe('preset input', () => {
-  it('filters from createPresets with searchStatRange 10, defaultAllSelected false, activateStockFilter false, useEn true, and stats empty on the D564 and waystone paths', () => {
+  it('filters from createPresets with searchStatRange 10, defaultAllSelected false, activateStockFilter false, useEn true, and stats empty on the plain base and waystone paths', () => {
     const { calls, createPresets } = presetsOf();
     const rare = presetInput(createPresets, {
       item: { rarity: 'Rare', category: 'Ring' },

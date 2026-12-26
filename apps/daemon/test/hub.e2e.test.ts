@@ -1,4 +1,4 @@
-// @layer e2e. The Hub as a real process (S14 AC12, AC21, AC30, AC32): the bundle the vitest global setup builds serves /hub/screens matching SCREENS, closes the bus with 1001 on stop, renders the shell in a headless browser, ships a Hub build R2 accepts, keeps the classes plugin pages may rely on (R29), and lays out with one scroll, a full-width panel and the header and nav in view (R21, R27, S15b R19, S15c R24).
+// @layer e2e. The Hub as a real process: the bundle the vitest global setup builds serves /hub/screens matching SCREENS, closes the bus with 1001 on stop, renders the shell in a headless browser, ships a Hub build the daemon accepts, keeps the classes plugin pages may rely on, and lays out with one scroll, a full-width panel and the header and nav in view.
 // eslint-disable-next-line no-restricted-imports -- the test reads the built dist/hub, the SCREENS source text and its own temp data folders
 import { mkdir, mkdtemp, readdir, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -21,22 +21,21 @@ import { openHubBrowser, seenIn, type HubBrowser } from './hub-browser.ts';
 
 const DIST = testDaemonDist();
 const SCREENS_TS = fileURLToPath(new URL('../hub/src/screens.ts', import.meta.url));
-// HS2's line form `^\s*'<id>': () => import(`, matched on each line with its indent trimmed.
+// The line form `^\s*'<id>': () => import(`, matched on each line with its indent trimmed.
 const SCREEN_LINE = /^'([a-z][a-z0-9-]*)': \(\) => import\(/u;
 const PLACEHOLDER = '<meta name="ew-token" content="">';
 const R2_EXTENSIONS = ['.js', '.css', '.woff2', '.svg', '.png'] as const;
 const TEST_TIMEOUT_MS = loadScaledMs(60_000);
-// S14 AC21's 1500 ms, the healthy path with no request in flight; S7 R8's closer bounds are the enforced ceiling
-// past it (src/compose-stop.test.ts). This assert is the spec's bound at factor 1
+// The healthy path with no request in flight; the enforced ceiling past it: src/compose-stop.test.ts. The bound at factor 1
 // (outside the gate) and a hang guard under the gate's load factor. The hub's own 1000 ms socket bound
-// is asserted unscaled in src/modules/hub/bus-route.test.ts, AC21 with a 400 ms store close in src/compose-hub.test.ts.
+// is asserted unscaled in src/modules/hub/bus-route.test.ts, with a 400 ms store close in src/compose-hub.test.ts.
 const STOP_BOUND_MS = loadScaledMs(1500);
 const LIVE_MS = 10_000;
 const SIZES = [
   { width: 2560, height: 1440 },
   { width: 1920, height: 1080 },
 ] as const;
-// The checkpoint reads the screenshots here after the run (the plan's AC30 checkpoint): kept, overwritten per run.
+// The checkpoint reads the screenshots here after the run: kept, overwritten per run.
 const SHOTS = join(tmpdir(), 'ew-hub-render');
 
 const tokenOf = async (dataDir: string): Promise<string> =>
@@ -209,7 +208,7 @@ describe('hub', () => {
             ...size,
           });
           if (browser.kind === 'no-browser') {
-            // AC30: no browser on the machine is 'did not run', a skip naming the paths searched, never a pass
+            // No browser on the machine is 'did not run', a skip naming the paths searched, never a pass
             skip(`did not run: no Chromium-family browser at ${browser.searched.join(', ')}`);
             return;
           }

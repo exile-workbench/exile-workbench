@@ -1,4 +1,4 @@
-// @layer unit. S39 R13, AC1, AC2: PoE2's reward list: its rows, counts and levels, the `?` rows, and the lines that are no list.
+// @layer unit. PoE2's reward list: its rows, counts and levels, the `?` rows, and the lines that are no list.
 import { describe, expect, it } from 'vitest';
 import type { ListDecision } from './decision.ts';
 import { decideScreen } from './decide.ts';

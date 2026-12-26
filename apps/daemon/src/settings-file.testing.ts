@@ -1,4 +1,4 @@
-// testSettingsFile, testSettingsReader (S16 Task 3): the settingsFile member of a hand-built module context, in memory, no file.
+// testSettingsFile, testSettingsReader: the settingsFile member of a hand-built module context, in memory, no file.
 import type { z } from 'zod';
 import type { SettingsDoc } from '@exile-workbench/store';
 import type { SettingsFile, SettingsFileReader } from './define-module.ts';

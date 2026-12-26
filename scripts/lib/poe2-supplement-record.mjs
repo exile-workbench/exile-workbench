@@ -1,4 +1,4 @@
-// The recorded inputs of the PoE2 data supplement (S6 R14, amended 13.12.2026): what the trade site's lists name and EE2's tables lack, with the game data each row needs. Exports recordOf, readEe2, answeredIds, recordText.
+// The recorded inputs of the PoE2 data supplement: what the trade site's lists name and EE2's tables lack, with the game data each row needs. Exports recordOf, readEe2, answeredIds, recordText.
 import { jsonOf } from '../../packages/game-data/build/supplement.ts';
 import { ordinal } from '../poe1-affixes.mjs';
 import { describedStats } from './poe2-stat-lines.mjs';

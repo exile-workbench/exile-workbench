@@ -1,4 +1,4 @@
-// @layer unit. S41 R29, R30: the game is looked at by the clock, and the setting is read as the file has it now.
+// @layer unit. The game is looked at by the clock, and the setting is read as the file has it now.
 import { fakeClock } from '@exile-workbench/config/testing';
 import { describe, expect, it } from 'vitest';
 import { testModuleContext } from '../../module-context.testing.ts';

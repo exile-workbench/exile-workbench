@@ -1,5 +1,5 @@
-// @layer module. S18 R4, AC4: the grading DuckDB opens capped, with no extension installed, and writes and reads Parquet with what the binding ships.
-// eslint-disable-next-line no-restricted-imports -- AC4 writes a Parquet file into its own temp folder (S18 constraints)
+// @layer module. The grading DuckDB opens capped, with no extension installed, and writes and reads Parquet with what the binding ships.
+// eslint-disable-next-line no-restricted-imports -- the test writes a Parquet file into its own temp folder
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';

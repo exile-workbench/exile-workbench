@@ -1,4 +1,4 @@
-// readHubBuild (S14 R2, HS7): the Hub's Vite build read once at start. Documents are the *.html files at its root, each split at its one token placeholder; assets the files directly under assets/ by an extension allow-list, 32 MiB in all. Any other shape refuses with the file named.
+// readHubBuild: the Hub's Vite build read once at start. Documents are the *.html files at its root, each split at its one token placeholder; assets the files directly under assets/ by an extension allow-list, 32 MiB in all. Any other shape refuses with the file named.
 import { Buffer } from 'node:buffer';
 import { extname, join } from 'node:path';
 import type { Result } from '@exile-workbench/contracts';
@@ -132,7 +132,7 @@ export type PreparedHub = {
   readonly hub: { readonly registry: ScreenRegistry; readonly bus: Bus };
 };
 
-/** S14 R2, R6: the listing (read before the server, whose guards need its open set at construction), the screen registry and the root bus. */
+/** The listing (read before the server, whose guards need its open set at construction), the screen registry and the root bus. */
 export const prepareHub = async (
   hubDir: string,
   clock: Pick<Clock, 'nowMs'>,

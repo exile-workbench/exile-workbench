@@ -1,9 +1,9 @@
-// The close stack (S7 R2, R8): what the start opened, closed in reverse order, each closer awaited at most its own bound.
+// The close stack: what the start opened, closed in reverse order, each closer awaited at most its own bound.
 import type { Clock } from '../adapters/clock.ts';
 
-/** S7 R8 (amended 10.12.2026): a closer's bound when it names none, each module's stop among them. */
+/** A closer's bound when it names none, each module's stop among them. */
 export const CLOSER_BOUND_MS = 10_000;
-/** S7 R8 (amended 10.12.2026): the one budget every closer above the stores shares. */
+/** The one budget every closer above the stores shares. */
 const STOP_BUDGET_MS = 20_000;
 
 export type Closer = {

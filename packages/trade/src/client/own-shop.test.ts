@@ -1,4 +1,4 @@
-// @layer unit. The own-shop body and search (S12a R4-R8, AC1, AC3) over a fake bank, transport and archive.
+// @layer unit. The own-shop body and search over a fake bank, transport and archive.
 import { readFixture } from '@exile-workbench/config/testing';
 import { CurrencyIdSchema, parseJson } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';

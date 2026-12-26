@@ -1,5 +1,5 @@
-// @layer module. S16 AC45 (amendment of 09.12.2026, component): the Configure page's league notices and session field
-// over a fake HUB_DEPS (HS9): the offer, Switch until /status names the league, a refused switch keeping the old league,
+// @layer module. The Configure page's league notices and session field
+// over a fake HUB_DEPS: the offer, Switch until /status names the league, a refused switch keeping the old league,
 // Dismiss, and the session value sent once and cleared.
 // @vitest-environment happy-dom
 import type { LeagueWatch } from '@exile-workbench/contracts';
@@ -169,7 +169,7 @@ describe('Configure league notices', () => {
     const wrapper = await mountOf(world);
     expect(wrapper.text()).toContain('Your PoE2 league Forbidden Rites is no longer listed');
 
-    // Review W4: the loud notice's button names the league it moves to.
+    // The loud notice's button names the league it moves to.
     await buttonOf(wrapper, 'Switch to Conquerors of Wraeclast').trigger('click');
     await settle();
     expect(wrapper.text()).toContain(
@@ -246,7 +246,7 @@ describe('Configure league notices', () => {
     const input = wrapper.find('input[type="password"]');
     await input.setValue(`POESESSID=${CANARY}`);
     world.session = true;
-    // Review S1: no <form> (Chrome's save-password bubble); Enter in the field sends.
+    // No <form> (Chrome's save-password bubble); Enter in the field sends.
     expect(wrapper.find('form').exists()).toBe(false);
     await input.trigger('keydown', { key: 'Enter' });
     await settle();
@@ -264,13 +264,13 @@ describe('Configure league notices', () => {
 
     expect(wrapper.text()).toContain('refused by the trade site');
     expect(wrapper.text()).not.toContain('no session');
-    // The panel's tooltip check, reachable by keyboard here (review): a stored cookie means the trade module is on.
+    // The panel's tooltip check, reachable by keyboard here: a stored cookie means the trade module is on.
     expect(wrapper.text()).toContain(
       'If a search works on the trade site in your browser, paste a fresh POESESSID here. If it does not, it is maintenance: wait.',
     );
   });
 
-  // Review W2: the field checks the form itself and names the daemon's rule in plain words, never the value.
+  // The field checks the form itself and names the daemon's rule in plain words, never the value.
   it('a value not of the POESESSID form is refused in the page with nothing sent; a daemon rule shows in plain words', async () => {
     const world = worldOf(watch({}));
     const wrapper = await mountOf(world);

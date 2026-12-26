@@ -1,4 +1,4 @@
-// @layer module. S27 R16, AC8: through the clients of both games, a search whose body carries the account filter leaves from home only; a market search follows the chooser.
+// @layer module. Through the clients of both games, a search whose body carries the account filter leaves from home only; a market search follows the chooser.
 import { describe, expect, it } from 'vitest';
 import { createFakeClock } from '../testing/fake-clock.ts';
 import { createTradeClient, type Trade2ClientDeps } from './create.ts';

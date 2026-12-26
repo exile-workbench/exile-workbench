@@ -1,8 +1,8 @@
-// @layer module (reads the adapter folder's sources). S24 R13, R14, AC8: the PoE1 adapter imports no game-data, pricing, daemon or routing table (it decides
+// @layer module (reads the adapter folder's sources). The PoE1 adapter imports no game-data, pricing, daemon or routing table (it decides
 // nothing about which items price), and its panel mounts for a quest item, asking the daemon, which answers a refusal.
 // @vitest-environment happy-dom
 // lift-verified 2026-11-29 no-restricted-imports fires without it (node:fs outside apps/overlay/test)
-// eslint-disable-next-line no-restricted-imports -- the R14 scan reads this folder's own sources, as packages/price-panel's adapter-boundary test reads poe2-panel's
+// eslint-disable-next-line no-restricted-imports -- the scan reads this folder's own sources, as packages/price-panel's adapter-boundary test reads poe2-panel's
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseJsonText } from '@exile-workbench/contracts';
@@ -12,7 +12,7 @@ import Poe1PricePanel from './Poe1PricePanel.vue';
 
 const DIR = import.meta.dirname;
 const IMPORT = /(?:\bfrom\s+|\bimport\s+|\bimport\()['"]([^'"]+)['"]/gu;
-// R14 and the routing rule (D-S24-2): the daemon decides what prices, never a table in the mount.
+// The daemon decides what prices, never a table in the mount.
 const FORBIDDEN = [
   /(?:^|\/)packages\/game-data(?:\/|$)|^@exile-workbench\/game-data/u,
   /(?:^|\/)packages\/pricing(?:\/|$)|^@exile-workbench\/pricing/u,

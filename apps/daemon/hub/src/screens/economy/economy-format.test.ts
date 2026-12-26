@@ -1,4 +1,4 @@
-// @layer unit. S15c Task 6 (R24, R25, R26, R29; AC32, AC33, AC35, AC38): the Economy screen's labels, hues, amounts and percentages.
+// @layer unit. The Economy screen's labels, hues, amounts and percentages.
 import type { EconomyAnswer } from '@exile-workbench/contracts';
 import { NINJA_EXCHANGE_TYPES, NINJA_UNIQUE_TYPES } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';

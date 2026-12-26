@@ -1,4 +1,4 @@
-// @layer unit. S9 R28, R29, AC52: the tail repair over MemoryArchive, a memory database, a fake submit and the fake monotonic clock.
+// @layer unit. The tail repair over MemoryArchive, a memory database, a fake submit and the fake monotonic clock.
 import Database from 'better-sqlite3';
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';

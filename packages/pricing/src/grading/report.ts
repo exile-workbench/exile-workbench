@@ -1,4 +1,4 @@
-// The grading report (S18 R26, R33): its strict schema, its assembly from the pairs of each arm and source, and the run stamp of its file name.
+// The grading report: its strict schema, its assembly from the pairs of each arm and source, and the run stamp of its file name.
 import { z } from 'zod';
 import { GameSchema, type Game } from '@exile-workbench/contracts';
 import type { Chance, ShuffleRule } from './chance.ts';
@@ -27,7 +27,7 @@ type TruthSourceGrade = SourceHead & {
   readonly worst: readonly WorstRow[];
 };
 
-/** Rule v2's vanish source (R32): a comparison of vanish rates, so its pairs hold no truth price. */
+/** Rule v2's vanish source: a comparison of vanish rates, so its pairs hold no truth price. */
 type PageSourceGrade = SourceHead & {
   readonly truth: 'vanish-rate';
   readonly pooled: PageGrade;
@@ -229,7 +229,7 @@ const gradeSource = (input: SourcePairs, { bar, worst, shuffle }: GradeRule): So
   };
 };
 
-/** D-S18-8: only the rule file's sources are graded, in its order. */
+/** Only the rule file's sources are graded, in its order. */
 const armsOf = (
   sources: readonly SourcePairs[],
   rule: GradeRule & { readonly ruleSources: readonly string[] },
@@ -245,7 +245,7 @@ const armsOf = (
   }));
 };
 
-/** R26: the pooled grades only: each category is one more chance for noise to pass R33. */
+/** The pooled grades only: each category is one more chance for noise to pass the bar. */
 const decided = (arms: readonly ArmGrade[]): boolean =>
   arms.some((a) => a.sources.some((s) => s.pooled.decided));
 
@@ -284,7 +284,7 @@ export const buildReport = (
 
 const pad = (n: number): string => String(n).padStart(2, '0');
 
-/** `YYYYMMDDTHHmmssZ-<first 8 hex of the run id>` of the run's start, UTC (R26). */
+/** `YYYYMMDDTHHmmssZ-<first 8 hex of the run id>` of the run's start, UTC. */
 export const runStamp = (atMs: number, runId: string): string => {
   const d = new Date(atMs);
   const day = `${String(d.getUTCFullYear())}${pad(d.getUTCMonth() + 1)}${pad(d.getUTCDate())}`;

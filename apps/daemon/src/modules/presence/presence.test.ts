@@ -1,4 +1,4 @@
-// @layer module. The presence module (S1 R21, AC21): the age of a report on the monotonic clock, the out-of-order window, reportedAtMs from the daemon wall clock, the strict body, and each answer by its strict schema (R27).
+// @layer module. The presence module: the age of a report on the monotonic clock, the out-of-order window, reportedAtMs from the daemon wall clock, the strict body, and each answer by its strict schema.
 import {
   GamePresenceAnswerSchema,
   GamePresenceRefusalSchema,
@@ -119,7 +119,7 @@ const startPresence = async (
   return { app, game };
 };
 
-// Every answer parses with its strict contract (R27): GamePresenceAnswer on 200, GamePresenceRefusal on 400.
+// Every answer parses with its strict contract: GamePresenceAnswer on 200, GamePresenceRefusal on 400.
 const post = async (app: FastifyInstance, payload: Record<string, unknown>): Promise<number> => {
   const answer = await app.inject({ method: 'POST', url: '/game/presence', payload });
   const parsed =

@@ -1,8 +1,8 @@
-// D1 (10.12.2026, PoE2 1.0 eve): a stat id the trade site no longer lists makes it answer the whole search 400 (GGG code
+// A stat id the trade site no longer lists makes it answer the whole search 400 (GGG code
 // 2), so one dead line would fail the price. Before a paid PoE2 run, a line whose ids the client's held stats list
 // lacks is unticked and named in a warning; the run is then the one of that line unticked by the user. The list is
 // read from the client's memory only (no request on the click path); no list, a failed read or a short one drops
-// nothing: liveListOf, heldLiveStatIds, withLiveStats, withLiveStatsRun (Decorator over S4's driver).
+// nothing: liveListOf, heldLiveStatIds, withLiveStats, withLiveStatsRun (Decorator over the pricing run's driver).
 import type { PricingInput, runPricing } from '@exile-workbench/pricing';
 import type { Trade2Client } from '@exile-workbench/trade';
 import { z } from 'zod';
@@ -12,7 +12,7 @@ type StatFilter = PricingInput['stats'][number];
 
 /**
  * A held list under this many ids is no list (a cut or emptied answer): a tenth of the 8 237 distinct ids (8 317
- * entries, 3 655 of them `id|option`) of the live `/api/trade2/data/stats` read on 10.12.2026 through the daemon's proxy.
+ * entries, 3 655 of them `id|option`) of the live `/api/trade2/data/stats` read through the daemon's proxy.
  */
 export const MIN_LIVE_STAT_IDS = 823;
 
@@ -29,9 +29,9 @@ export type LiveList = {
 /** The PoE2 client's live list as last held, null when none is. */
 export type LiveStatIds = () => Promise<LiveList | null>;
 
-// The rows S4 writes into `query.filters` (property, waystone, empty modifier): never in the stats list.
+// The rows the pricing run writes into `query.filters` (property, waystone, empty modifier): never in the stats list.
 const INTERNAL_PREFIX = 'item.';
-// trade2 writes an option into the id (`Poe2TradeRequest.cs:369-372`); the list names such a stat the same way.
+// trade2 writes an option into the id; the list names such a stat the same way.
 const OPTION_SEPARATOR = '|';
 
 const StatsListSchema = z.array(
@@ -73,7 +73,7 @@ export const liveListOf = (result: readonly unknown[]): LiveList | null => {
 
 /**
  * The client's stats list as held in its memory: a read under an aborted signal answers a held list younger than
- * `MEMO_FRESH_MS` on the client's monotonic clock and never asks a grant or sends (S3 R16, R26). Nothing is kept here:
+ * `MEMO_FRESH_MS` on the client's monotonic clock and never asks a grant or sends. Nothing is kept here:
  * a list read before a patch must not outlive that window, or stats new in the patch would be dropped as dead.
  */
 export const heldLiveStatIds =
@@ -98,7 +98,7 @@ export const heldLiveStatIds =
   };
 
 /**
- * A sent id is live when listed bare (a plain stat, or the `option.options` shape), or, as S4 sends an option-valued
+ * A sent id is live when listed bare (a plain stat, or the `option.options` shape), or, as the pricing run sends an option-valued
  * stat (`id|option`, `stat-rows.ts` entryOf), when that split entry is listed. A line with no option on a stat listed
  * only split is live: the guard never drops what it cannot prove gone.
  */
@@ -145,7 +145,7 @@ export const withLiveStats = (
 };
 
 /**
- * The seam: S4's driver over the input with its dead lines unticked, so every rung of the run (rung 0, the oracle, each
+ * The seam: the pricing run's driver over the input with its dead lines unticked, so every rung of the run (rung 0, the oracle, each
  * relaxed search) sends the same set; their warnings go before the market's, which the paid ask appends after.
  */
 export const withLiveStatsRun =

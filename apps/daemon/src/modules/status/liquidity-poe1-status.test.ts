@@ -1,4 +1,4 @@
-// @layer module. S30 R1, AC2 (the /status half): /status carries PoE2's drain as today and PoE1's, with its read error, from liquidityFor.
+// @layer module. /status carries PoE2's drain as today and PoE1's, with its read error, from liquidityFor.
 import type { Status } from '@exile-workbench/contracts';
 import { fastify } from 'fastify';
 import { describe, expect, it } from 'vitest';

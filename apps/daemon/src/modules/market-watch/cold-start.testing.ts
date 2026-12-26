@@ -1,4 +1,4 @@
-// Test support: a cold start's deps over a test store and a fake S3 client, and the user's listing in its archive line.
+// Test support: a cold start's deps over a test store and a fake trade client, and the user's listing in its archive line.
 import { runPricing } from '@exile-workbench/pricing';
 import type { OwnListing, Store } from '@exile-workbench/store';
 import type { Trade2Client } from '@exile-workbench/trade';
@@ -30,7 +30,7 @@ export const listingOf = (listingId = id(1), resultIndex = 1): OwnListing => {
 
 export type Seen = { readonly priority: string; readonly origin: string };
 
-/** A fake S3 client: every search answers no listing, each call's priority and origin recorded. */
+/** A fake trade client: every search answers no listing, each call's priority and origin recorded. */
 const fakeClient = (seen: Seen[]): Pick<Trade2Client, 'search' | 'fetch'> => ({
   search: async (input) => {
     seen.push({ priority: input.priority, origin: input.origin });

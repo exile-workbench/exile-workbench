@@ -1,4 +1,4 @@
-// TS-MOD-16: a module's store folder names only its own tables (module-tables.ts, S5 R5); a read of another module's table is an exact, reasoned entry.
+// TS-MOD-16: a module's store folder names only its own tables (module-tables.ts); a read of another module's table is an exact, reasoned entry.
 // The store is the one place a query lives (TS-DATA-4, TS-DATA-5). Its module folders are read; its shared folders (writer,
 // archive, exports, snapshots) serve every module and are listed by name with a reason, and an unlisted folder fails.
 // Every string and template text of a non-test source file is split into words, so a Kysely `selectFrom('x as y')` and a raw
@@ -9,7 +9,7 @@ import ts from 'typescript';
 const MODULE_TABLES_FILE = 'packages/store/src/generated/module-tables.ts';
 const STORE_SRC = 'packages/store/src';
 
-/** Store folders named otherwise than their module (S5's first folders); every other module folder carries its module's name. */
+/** Store folders named otherwise than their module (the first folders); every other module folder carries its module's name. */
 const FOLDER_OWNER = { pricing: 'price', meta: 'store' } as const;
 
 const renamedOwner = (folder: string): string | undefined =>
@@ -18,7 +18,7 @@ const renamedOwner = (folder: string): string | undefined =>
 /** A store folder no module owns (the writer, the archive, the exports), and why it serves every module. */
 export type SharedFolder = { readonly folder: string; readonly reason: string };
 
-/** One reasoned read of another module's table: the file, the table and why (a spec line). */
+/** One reasoned read of another module's table: the file, the table and why. */
 export type ForeignRead = {
   readonly file: string;
   readonly table: string;

@@ -1,4 +1,4 @@
-// The stale-build check behind scripts/start-overlay.ps1 (S16 R33, R47): a daemon bundle or APT main's build whose inputs changed between the commit it was built from and the checkout's HEAD, that is missing or whose build did not finish, is rebuilt, a daemon running from it stopped first, saying why before and how long after; a failed rebuild refuses the start. Exports embeddedRevision, formatRevision, parts, runStartCheck, gitState.
+// The stale-build check behind scripts/start-overlay.ps1: a daemon bundle or APT main's build whose inputs changed between the commit it was built from and the checkout's HEAD, that is missing or whose build did not finish, is rebuilt, a daemon running from it stopped first, saying why before and how long after; a failed rebuild refuses the start. Exports embeddedRevision, formatRevision, parts, runStartCheck, gitState.
 // Usage: node apps/overlay/build/start-check.mjs. Exit 0 start, 1 refused (a rebuild failed), 2 did not run (git unreadable).
 import { execFileSync, spawnSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
@@ -73,7 +73,7 @@ const short = (revision) => revision.slice(0, 8) + (revision.endsWith(DIRTY) ? D
 /** The files changed between a build's commit and HEAD, null when git cannot compare them. @typedef {(commit: string) => readonly string[] | null} ChangedSince */
 
 /**
- * Why a build of another commit is stale, null when nothing it reads changed since (S16 R47). Uncommitted changes it
+ * Why a build of another commit is stale, null when nothing it reads changed since. Uncommitted changes it
  * was built from count as changed: HEAD may not hold them.
  * @param {string} commit @param {Built} built @param {ChangedSince} changedSince
  */
@@ -91,13 +91,13 @@ const staleBecause = (commit, { record }, changedSince) => {
 };
 
 /**
- * The native programs' state once the start ensured them (scripts/cargo-legs.mjs, S9 R46).
+ * The native programs' state once the start ensured them (scripts/cargo-legs.mjs).
  * @typedef {{ readonly status: string; readonly detail: readonly string[] }} Natives
  */
 
 /**
  * Why the daemon's dist/ needs the native programs copied again, null when it holds them or they are not fresh. The dev
- * build copies them only while their stamp is fresh (S9 E26), so a dist built after a native/ change lacks them and the
+ * build copies them only while their stamp is fresh, so a dist built after a native/ change lacks them and the
  * vision module is off until a build after the programs are rebuilt.
  * @param {Natives} natives @param {(file: string) => boolean} exists
  */
@@ -146,7 +146,7 @@ const judge = (part, { head, built: read, changedSince }) => {
 
 /**
  * What the start does: the parts to rebuild with why, and the lines to print. A missing build, one that left no record (the
- * last thing a build writes, so it did not finish) or one an input of which changed rebuilds; a dirty tree or a dirty build at the same commit is reported and started (A13). A daemon whose dist
+ * last thing a build writes, so it did not finish) or one an input of which changed rebuilds; a dirty tree or a dirty build at the same commit is reported and started. A daemon whose dist
  * lacks the fresh native programs rebuilds too.
  * @param {StartState} state
  */
@@ -211,7 +211,7 @@ const NOT_STOPPED = Object.freeze({
 });
 
 /**
- * Stops the daemon that holds the native files the daemon's build replaces (R33, amended 23.12.2026), true when none does
+ * Stops the daemon that holds the native files the daemon's build replaces, true when none does
  * any more.
  * @param {Pick<Ports, 'runningDaemon' | 'say'>} ports
  */
@@ -297,7 +297,7 @@ export const runStartCheck = async (ports) => {
   return 0;
 };
 
-// W8: a child that hangs (a git lock prompt, a stuck build) ends the start with its error instead of holding it.
+// A child that hangs (a git lock prompt, a stuck build) ends the start with its error instead of holding it.
 const GIT_MS = 30_000;
 const BUILD_MS = 600_000;
 
@@ -351,7 +351,7 @@ const realPorts = (/** @type {string} */ root, /** @type {Natives} */ natives) =
 });
 
 if (process.argv[1] !== undefined && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  // A stale stamp builds the native programs here: the daemon build copies only fresh ones and never runs cargo (S9 E26).
+  // A stale stamp builds the native programs here: the daemon build copies only fresh ones and never runs cargo.
   const natives = await ensureBackupExe({ build: true });
   process.exitCode = await runStartCheck(
     realPorts(fileURLToPath(new URL('../../..', import.meta.url)), natives),

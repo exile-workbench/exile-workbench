@@ -1,4 +1,4 @@
-// @layer unit. S13 R6, AC6: the outlier verdict against the old ArchiveMath and PgWritesTests cases.
+// @layer unit. The outlier verdict against the old ArchiveMath and PgWritesTests cases.
 import { describe, expect, it } from 'vitest';
 import { median, outlierVerdict } from './outlier.ts';
 

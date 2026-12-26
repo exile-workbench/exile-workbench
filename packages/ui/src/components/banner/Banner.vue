@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// Banner (S14 HS6, R34): one line of state, a link to its fix in the slot, role status for info and alert for warn and error.
+// Banner: one line of state, a link to its fix in the slot, role status for info and alert for warn and error.
 import { computed } from 'vue';
 import { cn } from '../../lib/cn.ts';
 

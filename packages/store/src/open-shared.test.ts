@@ -1,5 +1,5 @@
-// @layer module. S25 R3-R5, R9 (AC2, AC3, AC12): a second openStore shares the first one's daemon.lock and settings, closes first, and a failed shared open never holds the holder's close.
-// eslint-disable-next-line no-restricted-imports -- the test builds temp data dirs and spies on the settings file's fs calls (AC2)
+// @layer module. A second openStore shares the first one's daemon.lock and settings, closes first, and a failed shared open never holds the holder's close.
+// eslint-disable-next-line no-restricted-imports -- the test builds temp data dirs and spies on the settings file's fs calls
 import fs, { mkdtempSync, rmSync } from 'node:fs';
 import { syncBuiltinESMExports } from 'node:module';
 import { tmpdir } from 'node:os';
@@ -262,7 +262,7 @@ describe('shared open during the holder close', () => {
     const holder = holderOpen.value;
     const close = vi.spyOn(Database.prototype, 'close');
 
-    // W1: a signal's stop lands while the start's PoE1 open runs, before its close joins the stack.
+    // A signal's stop lands while the start's PoE1 open runs, before its close joins the stack.
     const sharedOpening = openStore({ ...optionsFor(dataDir, 'poe1'), shared: sharedFrom(holder) });
     const holderClosing = holder.close();
     const answered = await sharedOpening;

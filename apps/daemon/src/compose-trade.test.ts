@@ -1,4 +1,4 @@
-// @layer module. S3 R3, R27: the composition root's trade part (own transport, session store, ownError) and the bank's acquire and observe peers.
+// @layer module. The composition root's trade part (own transport, session store, ownError) and the bank's acquire and observe peers.
 // eslint-disable-next-line no-restricted-imports -- the test builds and removes its own temp data folder
 import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -160,7 +160,7 @@ describe('compose trade', () => {
     const missing = composeTrade(harness(dataDir).options({ section: undefined }));
     expect(missing.transports).toHaveLength(0);
     expect(missing.ownError).toBe('Add your e-mail in Configure');
-    // M1: a section that fails its schema names the parse failure, not a missing contact.
+    // A section that fails its schema names the parse failure, not a missing contact.
     const invalid = composeTrade(harness(dataDir).options({ section: { contact: 42 } }));
     expect(invalid.transports).toHaveLength(0);
     expect(invalid.ownError).toMatch(/^trade section invalid in settings\.json: .*contact/su);

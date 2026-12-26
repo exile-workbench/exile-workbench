@@ -1,6 +1,6 @@
-// @layer module. S16 AC8, R2: `settingsFile.update` is called only under modules/settings, the one writer of settings.json; a planted call elsewhere fails naming its file.
-import { readdirSync, readFileSync } from 'node:fs'; // eslint-disable-line no-restricted-imports -- AC8 scans the daemon's own sources, no fixture
-import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises'; // eslint-disable-line no-restricted-imports -- AC8 plants a call in a temp tree
+// @layer module. `settingsFile.update` is called only under modules/settings, the one writer of settings.json; a planted call elsewhere fails naming its file.
+import { readdirSync, readFileSync } from 'node:fs'; // eslint-disable-line no-restricted-imports -- scans the daemon's own sources, no fixture
+import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises'; // eslint-disable-line no-restricted-imports -- plants a call in a temp tree
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';

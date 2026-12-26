@@ -1,4 +1,4 @@
-// @layer unit. S8 Task 18 (R9, R33, AC38): passAgeMs sums the interest spans and the ninja-poe2 job's status is built from memory alone.
+// @layer unit. passAgeMs sums the interest spans and the ninja-poe2 job's status is built from memory alone.
 import {
   LeagueIdSchema,
   NINJA_EXCHANGE_TYPES,
@@ -40,7 +40,7 @@ const storedRow = (): NinjaPassRow => ({
   currency_sha256: SHA,
   divine_chaos: 10,
   exalted_per_divine: 500,
-  // S17 R1: a row that asked the unique types stays fresh, so every tick idles.
+  // A row that asked the unique types stays fresh, so every tick idles.
   types: JSON.stringify(NINJA_TYPES),
   missing: '[]',
   parts: '{}',
@@ -116,7 +116,7 @@ describe('status', () => {
 
     const before = calls.length;
     expect(status.passAgeMs()).toBe(2 * SPAN_MS);
-    // S10 R2: the workers row is the jobs module's, built from the job's own status.
+    // The workers row is the jobs module's, built from the job's own status.
     const row = job.status();
     expect(calls).toHaveLength(before);
     expect(calls).toStrictEqual([`newest ${LEAGUE} 1`]);

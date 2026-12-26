@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// The My market screen (S15b R8-R18, R23, R25): binds the loader's state, the triage, the filter and the table, read once at mount, polled every 60 s, re-read on a bus resync.
+// The My market screen: binds the loader's state, the triage, the filter and the table, read once at mount, polled every 60 s, re-read on a bus resync.
 import type { HubGame } from '@exile-workbench/contracts';
 import {
   createMyMarketLoader,
@@ -57,12 +57,12 @@ const deps = useHubDeps();
 const state = shallowRef<MyMarketState>({ kind: 'loading' });
 // From a pressed Retry to the answer it brings.
 const retrying = ref(false);
-// One loader per game (S31 R4): a disposed one paints nothing, so no row of one game shows under the other.
+// One loader per game: a disposed one paints nothing, so no row of one game shows under the other.
 const loaderOf = (game: HubGame): MyMarketLoader => {
   const made = createMyMarketLoader({
     read: deps.read,
     readErrorText,
-    // eslint-disable-next-line no-restricted-properties -- the cells' "now" (R18); HUB_DEPS has no clock (D-S15a-X1)
+    // eslint-disable-next-line no-restricted-properties -- the cells' "now"; HUB_DEPS has no clock
     nowMs: () => Date.now(),
     game,
   });

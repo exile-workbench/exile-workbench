@@ -1,5 +1,5 @@
-// @layer unit. S6 R23a (D-172a): the withdrawn-call count of a cancelled run's trade calls. S4 counts one fetch per
-// command, an R44a resend included, so a resend withdrawn after the first send paid chunk 0 is no withdrawn fetch.
+// @layer unit. The withdrawn-call count of a cancelled run's trade calls. The pricing run counts one fetch per
+// command, a resend included, so a resend withdrawn after the first send paid chunk 0 is no withdrawn fetch.
 import {
   LeagueIdSchema,
   ListingIdSchema,

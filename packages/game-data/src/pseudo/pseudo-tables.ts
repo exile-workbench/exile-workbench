@@ -1,4 +1,4 @@
-// S13 R39: EE2's pseudo rules and stat lines narrowed into the pricing pseudo reader's plain tables: pseudoTablesOf.
+// EE2's pseudo rules and stat lines narrowed into the pricing pseudo reader's plain tables: pseudoTablesOf.
 import type { Result } from '@exile-workbench/contracts';
 import type { PseudoRuleData, PseudoStatLine, PseudoTables } from '@exile-workbench/pricing';
 import { z } from 'zod';

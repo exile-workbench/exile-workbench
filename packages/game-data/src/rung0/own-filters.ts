@@ -1,4 +1,4 @@
-// S19 R7 (amended 13.12.2026): the kinds searched by game-data's own exact filters, EE2's preset of them failing for want of a
+// The kinds searched by game-data's own exact filters, EE2's preset of them failing for want of a
 // rarity: a Wombgift, a trial coin by its type and area level, a soul core or a rune by its name: ownFilters.
 import type { Result } from '@exile-workbench/contracts';
 import type { PricingInput } from '@exile-workbench/pricing';
@@ -10,7 +10,7 @@ import { levelAfter, wombgiftFilters } from './wombgift.ts';
 
 type Filters = PricingInput['filters'];
 
-// EE2's ItemCategory of a Wombgift (S19 R7).
+// EE2's ItemCategory of a Wombgift.
 const WOMBGIFT = 'BrequelFruit';
 // EE2's craftable category of a soul core, a rune and an idol.
 const SOCKETABLE = 'SoulCore';

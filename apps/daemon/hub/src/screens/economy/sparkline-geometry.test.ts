@@ -1,4 +1,4 @@
-// @layer unit. S15c Task 6 (R31, AC41): the sparkline's runs, area and zero line.
+// @layer unit. The sparkline's runs, area and zero line.
 import { describe, expect, it } from 'vitest';
 import { sparklineGeometry, type SparklineGeometry } from './sparkline-geometry.ts';
 

@@ -1,4 +1,4 @@
-// Stub for APT's @/web/background/IPC in the core bundle (S23 R4): the daemon has no host process, and no request
+// Stub for APT's @/web/background/IPC in the core bundle: the daemon has no host process, and no request
 // may leave it through APT.
 type AptHost = {
   readonly proxy: () => Promise<never>;

@@ -1,4 +1,4 @@
-// @layer unit (in-memory SQLite migrated with every module's folders). S12b R2, R21: the queue view joins the newest run and the deferral per listing.
+// @layer unit (in-memory SQLite migrated with every module's folders). The queue view joins the newest run and the deferral per listing.
 import { describe, expect, it, vi } from 'vitest';
 import { LeagueIdSchema, ListingIdSchema } from '@exile-workbench/contracts';
 import { fullSchemaFolders } from '../../testing/full-schema.ts';

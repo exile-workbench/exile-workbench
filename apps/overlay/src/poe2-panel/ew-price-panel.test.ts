@@ -1,4 +1,4 @@
-// @layer unit. S6 R3, R29, S21 R3: the ew-price-panel wrapper asks /ew/price once per item, unit or unique pick, with EE2's resolved unique, and the package's PriceCheck draws the answer.
+// @layer unit. The ew-price-panel wrapper asks /ew/price once per item, unit or unique pick, with EE2's resolved unique, and the package's PriceCheck draws the answer.
 // @vitest-environment happy-dom
 import { mount } from '@vue/test-utils';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -56,7 +56,7 @@ const CANDIDATES_ANSWER = {
 
 type Init = { readonly method: string; readonly body?: string };
 
-/** Every price call the panel made: `<path> <body>`, the body as the door sent it (S21 R29's limit reads left out). */
+/** Every price call the panel made: `<path> <body>`, the body as the door sent it (the limit reads left out). */
 const stubFetch = (answer: object) => {
   const calls: string[] = [];
   const fetch = vi.fn(async (path: string, init: Init) => {
@@ -70,7 +70,7 @@ const stubFetch = (answer: object) => {
   return calls;
 };
 
-/** S21 R29: the block reads /ew/status for its limit strip while an ask runs; the tests count the price asks. */
+/** The block reads /ew/status for its limit strip while an ask runs; the tests count the price asks. */
 const record = (calls: string[], path: string, body: string | undefined): void => {
   if (path === '/ew/price') {
     calls.push(`${path} ${body ?? ''}`);
@@ -232,7 +232,7 @@ describe('ew-price-panel', () => {
       }),
     );
     mount(EwPricePanel, { props: { item: rare } });
-    // S21 R29: the limit strip reads once a second while a 429 is shown, so time advances by a bound, never drained.
+    // The limit strip reads once a second while a 429 is shown, so time advances by a bound, never drained.
     await vi.advanceTimersByTimeAsync(2000);
     const asks = calls.filter((c) => c.startsWith('/ew/price')).length;
     expect(asks).toBe(1);

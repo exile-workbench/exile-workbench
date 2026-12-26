@@ -1,4 +1,4 @@
-// @layer unit. The family table (R1) and each family's starting windows: AC10 the cold and measured seeds replaced by the first answer (R7), AC11 the static ninja window (R8).
+// @layer unit. The family table and each family's starting windows: the cold and measured seeds replaced by the first answer, the static ninja window.
 import { FamilySchema } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';
 import { acquireNow, advance, makeBank, request } from '../testing/fake-bank.ts';
@@ -144,7 +144,7 @@ describe('bank families', () => {
     const first = await acquireNow(h, request('plugin.acme.feed'));
     const second = await acquireNow(h, request('plugin.acme.feed'));
     const waiting = second.grant;
-    // The window's period plus the bank's desync pad (R4).
+    // The window's period plus the bank's desync pad.
     await advance(h, 1000 + DESYNC_PAD_MS);
 
     expect(first.grant).toEqual({ kind: 'granted' });

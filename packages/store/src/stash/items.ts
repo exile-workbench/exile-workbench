@@ -1,4 +1,4 @@
-// The stash_snapshot_items append (S29 R9): one tab's items as one statement, so all of them commit or none.
+// The stash_snapshot_items append: one tab's items as one statement, so all of them commit or none.
 import { sql, type CompiledQuery } from 'kysely';
 import type { SqlOp } from '../writer/ops.ts';
 import { OP_OVERHEAD_BYTES, runOf, stashDb } from './tabs.ts';

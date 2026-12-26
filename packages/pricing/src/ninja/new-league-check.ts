@@ -1,4 +1,4 @@
-// checkNewLeagueRate (S37 R11, 10.12.2026): while the core guard has fewer than 3 earlier passes of a league, a pass's
+// checkNewLeagueRate: while the core guard has fewer than 3 earlier passes of a league, a pass's
 // exalted per divine is checked against the rates fallback's exalted per divine of the same league (its digest or
 // exchange read, which `fallbackRatesOf` already serves per league): more than 2x off either way refuses the pass, no
 // usable independent rate stores it unconfirmed.
@@ -11,7 +11,7 @@ import { isPositive, passesText } from './rebase.ts';
 const FACTOR = 2;
 
 export type NewLeagueCheck =
-  /** 3 or more earlier passes: the core guard (S17 R11) owns the pass, this check does not run. */
+  /** 3 or more earlier passes: the core guard owns the pass, this check does not run. */
   | { readonly kind: 'settled' }
   | { readonly kind: 'agrees' }
   /** No usable independent rate: stored, the table marked so a run warns. */

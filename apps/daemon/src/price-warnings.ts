@@ -1,4 +1,4 @@
-// A priced run's or answer's warnings with more after them (S23 R29, AC24: the market's after S4's own; an answer's: the
+// A priced run's or answer's warnings with more after them (the market's after the pricing run's own; an answer's: the
 // lines its copy's search left out): withWarningsAfter, read by the price module and market-watch's PoE1 cold start.
 import type { PriceRun, Result } from '@exile-workbench/contracts';
 

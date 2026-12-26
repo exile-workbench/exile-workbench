@@ -1,4 +1,4 @@
-// @layer unit. S14 HS6: cn joins classes and lets the later of two conflicting Tailwind classes win.
+// @layer unit. cn joins classes and lets the later of two conflicting Tailwind classes win.
 import { describe, expect, it } from 'vitest';
 import { cn } from './cn.ts';
 

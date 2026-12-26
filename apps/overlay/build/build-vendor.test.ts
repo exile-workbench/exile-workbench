@@ -1,5 +1,5 @@
 // @layer budget (clones throwaway superprojects with submodules and runs build-vendor on them through git: over the module cap by the git processes).
-// S6 R1, AC1: the patched vendor trees are built from the pins on a fresh clone, every patch applied in name order, the submodules left clean, a broken patch named, all on throwaway repos.
+// The patched vendor trees are built from the pins on a fresh clone, every patch applied in name order, the submodules left clean, a broken patch named, all on throwaway repos.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';

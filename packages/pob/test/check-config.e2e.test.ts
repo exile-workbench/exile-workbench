@@ -1,4 +1,4 @@
-// @layer e2e. S40 AC17, AC47, AC48: what `check-config` says the numbers are without an assumption, against PoB's own.
+// @layer e2e. What `check-config` says the numbers are without an assumption, against PoB's own.
 import { loadScaledMs } from '@exile-workbench/config/testing';
 import { describe, expect, it } from 'vitest';
 import { xmlOf } from './corpus.testkit.ts';

@@ -1,6 +1,6 @@
-// @layer module. S12c R10, R14 / AC14, AC17: the SalesWatchStore over the real Store and over a database file, its refusal and its read errors.
+// @layer module. The SalesWatchStore over the real Store and over a database file, its refusal and its read errors.
 // lift-verified 2026-10-31 no-restricted-imports fires on node:fs without it
-// eslint-disable-next-line no-restricted-imports -- AC14 closes and reopens a real database file in a temp folder
+// eslint-disable-next-line no-restricted-imports -- the test closes and reopens a real database file in a temp folder
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';

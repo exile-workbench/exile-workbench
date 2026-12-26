@@ -1,5 +1,5 @@
-// S4 R35: the run's chaos numbers in the unit the page shows, converted by the run's own rates
-// (`src/Store/ShownPrice.cs:36-39, 44-114`). S23 R21: PoE1 shows divine from the divine rate up, else chaos, never
+// The run's chaos numbers in the unit the page shows, converted by the run's own rates
+// (`src/Store/ShownPrice.cs:36-39, 44-114`). PoE1 shows divine from the divine rate up, else chaos, never
 // exalted (`old: Poe1LadderPolicy.cs:9` "chaos with the divine rate beside it").
 import type {
   Game,
@@ -27,7 +27,7 @@ export type ShowPriceRun = Pick<
   | 'droppedMine'
 >;
 
-/** The unit a request asks: PoE2's `exalted` or `chaos`, PoE1's `chaos` or `divine` (S25 R10). */
+/** The unit a request asks: PoE2's `exalted` or `chaos`, PoE1's `chaos` or `divine`. */
 type UnitAsked = 'exalted' | 'chaos' | 'divine';
 
 /** The run's game and the unit it falls back to below the divine rate. */
@@ -35,7 +35,7 @@ type UnitRule = { readonly game: Game; readonly unitAsked: UnitAsked };
 
 /**
  * Below the divine rate: a game whose policy unit is chaos (PoE1) always chaos, else the asked unit (a PoE2 `divine`
- * ask reads as exalted). S23 R17: the policy's `unitCurrency`, never a branch on the game.
+ * ask reads as exalted). The policy's `unitCurrency`, never a branch on the game.
  */
 const lowUnitOf = ({ game, unitAsked }: UnitRule): 'exalted' | 'chaos' => {
   if (policyOf(game).unitCurrency === 'chaos') {
@@ -44,7 +44,7 @@ const lowUnitOf = ({ game, unitAsked }: UnitRule): 'exalted' | 'chaos' => {
   return unitAsked === 'divine' ? 'exalted' : unitAsked;
 };
 
-/** R35's unit rule over one headline in chaos: the band's high end never decides. */
+/** The unit rule over one headline in chaos: the band's high end never decides. */
 const unitOf = (headline: number | null, run: ShowPriceRun, rule: UnitRule): ShownUnit => {
   const low = lowUnitOf(rule);
   if (headline === null) {
@@ -62,7 +62,7 @@ const unitOf = (headline: number | null, run: ShowPriceRun, rule: UnitRule): Sho
 const rateOf = (unit: ShownUnit, run: ShowPriceRun): number => {
   const rate = { divine: run.rates.divine, exalted: run.rates.exalted, chaos: 1 }[unit];
   if (rate === undefined) {
-    // R21: PoE1, the one game whose run may lack the rate, never shows exalted.
+    // PoE1, the one game whose run may lack the rate, never shows exalted.
     throw new Error('showPrice: the exalted unit needs an exalted rate');
   }
   return rate;
@@ -75,8 +75,8 @@ const inUnitOf =
     shownAmount(unit, chaos / rateOf(unit, run));
 
 /**
- * S21 R6: the chaos headline in the other unit, divine unless the headline is divine, then the asked unit; null below
- * the smallest step shown (Q8): rounded up to it, 1 chaos read as 0.1 divine.
+ * The chaos headline in the other unit, divine unless the headline is divine, then the asked unit; null below
+ * the smallest step shown: rounded up to it, 1 chaos read as 0.1 divine.
  */
 const altOf = (
   headline: number,
@@ -89,7 +89,7 @@ const altOf = (
     : { amount: inUnitOf(unit, ctx.run)(headline), unit };
 };
 
-/** S21 R6: the market strip, present exactly when the run kept comparables; tau* in the shown unit. */
+/** The market strip, present exactly when the run kept comparables; tau* in the shown unit. */
 const marketOf = (run: ShowPriceRun, inUnit: (chaos: number) => number): ShownMarket | null =>
   run.comparables > 0
     ? {
@@ -100,11 +100,11 @@ const marketOf = (run: ShowPriceRun, inUnit: (chaos: number) => number): ShownMa
       }
     : null;
 
-/** The `shown` block S1's `toPriceAnswer` copies onto the wire answer. */
+/** The `shown` block `toPriceAnswer` copies onto the wire answer. */
 export const showPrice = (run: ShowPriceRun, unitAsked: UnitAsked, game: Game = 'poe2'): Shown => {
   const rule = { game, unitAsked };
-  // On a thin anchor (D-173) the cheapest identical ask stands for the headline, and the similar items' band
-  // picks its own unit by its low: R31 puts it at or under half the cheapest ask.
+  // On a thin anchor the cheapest identical ask stands for the headline, and the similar items' band
+  // picks its own unit by its low: the anchor rule puts it at or under half the cheapest ask.
   const asks = run.info?.asks;
   const headline = run.price?.amount ?? asks?.[0]?.chaos ?? run.info?.low ?? null;
   const unit = unitOf(headline, run, rule);
@@ -137,7 +137,7 @@ export const showPrice = (run: ShowPriceRun, unitAsked: UnitAsked, game: Game = 
   };
 };
 
-/** S6 R49, R50: a PoE2 unique's poe.ninja price as shown: in divines from the smallest step up, in exalted below it. */
+/** A PoE2 unique's poe.ninja price as shown: in divines from the smallest step up, in exalted below it. */
 export const showUniquePrice = (price: {
   readonly divines: number;
   readonly exalted: number;
@@ -145,7 +145,3 @@ export const showUniquePrice = (price: {
   const unit = price.divines >= MINIMUM_STEP ? 'divine' : 'exalted';
   return { amount: shownAmount(unit, unit === 'divine' ? price.divines : price.exalted), unit };
 };
-
-/** The clipboard value `<price> <unit>`, none when the run shows no price (S6 copies it). */
-export const clipboardOf = (shown: Shown): string | null =>
-  shown.price === null ? null : `${String(shown.price)} ${shown.unit}`;

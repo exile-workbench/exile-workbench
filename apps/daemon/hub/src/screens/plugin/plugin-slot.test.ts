@@ -1,4 +1,4 @@
-// @layer unit. S48 R31, R32 / AC27: a ready plugin's view in the slot of a built-in screen: mounted with its view, left once, nothing late in a later screen, and the screen's own note without one.
+// @layer unit. A ready plugin's view in the slot of a built-in screen: mounted with its view, left once, nothing late in a later screen, and the screen's own note without one.
 // @vitest-environment happy-dom
 import type { HubGame } from '@exile-workbench/contracts';
 import type { PluginRow, PluginsAnswer } from '@exile-workbench/contracts/plugins';

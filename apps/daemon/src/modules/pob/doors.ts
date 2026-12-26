@@ -1,4 +1,4 @@
-// The pob module's way to characters, links and ladder builds (S43 R2, R53; Adapter: the peer `agentDoors` to the package's `DoorsPort`). Read at each call, so the agent module may be off or start later.
+// The pob module's way to characters, links and ladder builds (Adapter: the peer `agentDoors` to the package's `DoorsPort`). Read at each call, so the agent module may be off or start later.
 import type { DoorRefusal, DoorsPort } from '@exile-workbench/pob';
 import { type AgentAnswer, type AgentFailure, toAgentAnswer } from '@exile-workbench/trade';
 import type { Peers } from '../../define-module.ts';

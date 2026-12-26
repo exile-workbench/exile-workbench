@@ -1,4 +1,4 @@
-// uniqueQuote (S17 R10, R29, D-S17-11): the identified unique's poe.ninja line for a name and a base, the old service's
+// uniqueQuote: the identified unique's poe.ninja line for a name and a base, the old service's
 // `Quote` without the gem path. The query holds no identified state: a unique line is always the identified item's price.
 import type { NinjaPriceTable, NinjaUniqueLine } from '@exile-workbench/contracts';
 

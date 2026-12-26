@@ -1,6 +1,6 @@
-// The market-watch tick (S12b R1-R3, R6, R7, R17, R24): the queue's first 3 listings, one pass each, a cold start
+// The market-watch tick: the queue's first 3 listings, one pass each, a cold start
 // only as the first pass and the tick's last, a bank refusal ending the passes, each miss deferred. A pass starts only
-// while the bank has room for its searches (R18).
+// while the bank has room for its searches.
 import type { LeagueId } from '@exile-workbench/contracts';
 import { deferredUntilOf, pickSource, queueOf, type SourcePick } from '@exile-workbench/pricing';
 import type { OwnListing, QueueView } from '@exile-workbench/store';
@@ -11,7 +11,7 @@ import { currentRunOf } from './refused.ts';
 import { queueReadsOf, type MarketWatchPorts } from './store-adapter.ts';
 import { underLowSinceOf } from './under-low.ts';
 
-/** D-S12bP-13: at most 3 passes a tick. */
+/** At most 3 passes a tick. */
 const PASSES_PER_TICK = 3;
 
 const PASS_INCOMPLETE: MissClass = 'pass-incomplete';
@@ -25,16 +25,16 @@ export type TickDeps = {
   >;
   readonly league: () => LeagueId | null;
   readonly nowMs: () => number;
-  /** R18: true while the bank has room for every search one replay may send. */
+  /** True while the bank has room for every search one replay may send. */
   readonly replayFits: () => boolean;
-  /** R18: true while the bank has room for a cold start's normal budget. */
+  /** True while the bank has room for a cold start's normal budget. */
   readonly coldStartFits: () => boolean;
   readonly replay: (
     listing: OwnListing,
     source: Pick<SourceOf, 'row' | 'run'>,
     underLowSinceMs: number | null,
   ) => Promise<PassResult>;
-  /** R19: `underLowSinceMs` is read from the tick's view, before this pass; so are the misses on an incomplete pass. */
+  /** `underLowSinceMs` is read from the tick's view, before this pass; so are the misses on an incomplete pass. */
   readonly coldStart: (
     listing: OwnListing,
     underLowSinceMs: number | null,
@@ -43,7 +43,7 @@ export type TickDeps = {
   readonly log: { readonly info: (line: string) => void };
 };
 
-/** R17: one pass's outcome against the listing's previous verdict. */
+/** One pass's outcome against the listing's previous verdict. */
 export const outcomeOf = (result: PassResult, previous: string | null): TickOutcome => {
   switch (result.kind) {
     case 'wrote':
@@ -60,7 +60,7 @@ export const outcomeOf = (result: PassResult, previous: string | null): TickOutc
 
 const RANK: readonly TickOutcome[] = ['failed', 'changed', 'yielded', 'unchanged'] as const;
 
-/** R17: the first of failed, changed, yielded, unchanged any pass answered, unchanged for none. */
+/** The first of failed, changed, yielded, unchanged any pass answered, unchanged for none. */
 export const tickOutcomeOf = (outcomes: readonly TickOutcome[]): TickOutcome =>
   RANK.find((o) => outcomes.includes(o)) ?? 'unchanged';
 
@@ -81,7 +81,7 @@ const planOf = (run: TickRun, listing: OwnListing): Planned => {
   return pick.kind === 'replay' ? { kind: 'replay', source: pick } : { kind: 'cold-start' };
 };
 
-/** R6, R7: a miss of a deferring class writes the next deferral, a refused deferral write answers failed. */
+/** A miss of a deferring class writes the next deferral, a refused deferral write answers failed. */
 const settle = async (
   run: TickRun,
   listing: OwnListing,
@@ -102,7 +102,7 @@ const settle = async (
   return written.ok ? outcomeOf(result, null) : 'failed';
 };
 
-/** S19 D18: the listing's misses while its last one waited for a complete poe.ninja pass, else 0. */
+/** The listing's misses while its last one waited for a complete poe.ninja pass, else 0. */
 const passMissesOf = (run: TickRun, listing: OwnListing): number => {
   const deferral = run.view.deferral(listing.listingId);
   return deferral?.reason === PASS_INCOMPLETE ? deferral.misses : 0;
@@ -164,8 +164,8 @@ const step = async (
 };
 
 /**
- * What ends the tick before this pass, null when it runs. R2: a cold start past the first position, adding no outcome.
- * R18: a pass the bank has no room for, since one refused half-way pays searches for nothing; the listing stays first
+ * What ends the tick before this pass, null when it runs. A cold start past the first position, adding no outcome.
+ * A pass the bank has no room for, since one refused half-way pays searches for nothing; the listing stays first
  * and undeferred, so this job spends nothing until the room is there.
  */
 const stopBefore = (
@@ -219,7 +219,7 @@ export const tick = async (deps: TickDeps): Promise<TickOutcome> => {
     deps.log.info(lineOf(league, NO_PASS));
     return 'failed';
   }
-  // S12c R17: a sold listing never heads the queue, a relist after the sale reads unsold (soldMap).
+  // A sold listing never heads the queue, a relist after the sale reads unsold (soldMap).
   const unsold = listings.value.filter((l) => !sold.value.has(l.listingId));
   const reads = queueReadsOf(view.value, currentRunOf(view.value, deps.ports));
   const queue = queueOf(unsold, reads, deps.nowMs());

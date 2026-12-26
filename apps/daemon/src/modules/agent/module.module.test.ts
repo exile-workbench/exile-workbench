@@ -1,4 +1,4 @@
-// @layer module. S34 R1 (AC1): a door whose peer module is off answers not served while the others serve, and an agent
+// @layer module. A door whose peer module is off answers not served while the others serve, and an agent
 // module that throws at register leaves the run started with agent failed.
 import { z } from 'zod';
 import { describe, expect, it } from 'vitest';
@@ -24,7 +24,7 @@ describe('agent module', () => {
     ]);
     expect([search.statusCode, search.json()]).toEqual([
       503,
-      // Built (task S34-B): it answers, here without a trade client to send through.
+      // It answers, here without a trade client to send through.
       { ok: false, error: '/v1/agent/trade/search is not served: trade is off' },
     ]);
     await served.app.close();

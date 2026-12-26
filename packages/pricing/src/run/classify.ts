@@ -1,5 +1,5 @@
-// R40, R45: one `deps` answer read with S3's types into what the driver does next. The driver owns
-// the consequences (the one wait of R44, the fetch-failure count, the refusal), this file only names them.
+// One `deps` answer read with the types into what the driver does next. The driver owns
+// the consequences (the one wait, the fetch-failure count, the refusal), this file only names them.
 import type { TradeError } from '@exile-workbench/contracts';
 import type {
   Answer,
@@ -11,14 +11,14 @@ import type {
 
 type Family = 'search' | 'fetch';
 
-/** R45: a 429's retry is never under this, whatever S2's gate answers. */
+/** A 429's retry is never under this, whatever the gate answers. */
 const RATE_LIMIT_FLOOR_MS = 1000;
 
 export type Outcome =
   | { readonly kind: 'ok'; readonly value: Trade2SearchResult | Trade2FetchOutcome }
-  /** R40: a partial fetch: it prices nothing and `onPage` is not told. */
+  /** A partial fetch: it prices nothing and `onPage` is not told. */
   | { readonly kind: 'failed-fetch'; readonly outcome: Trade2FetchOutcome }
-  /** R44, R44a: `partial` is the fetch that stopped on the refusal, null for a whole-call refusal. */
+  /** `partial` is the fetch that stopped on the refusal, null for a whole-call refusal. */
   | {
       readonly kind: 'wait';
       readonly cause: 'budget' | 'one-sender';
@@ -38,7 +38,7 @@ export type Outcome =
 const isRateLimited = (error: TradeError): boolean =>
   error.status === 429 || error.class === 'rate-limited';
 
-/** The wait, 429, stop or ended login a partial fetch's error asks for, else null (R44a, R45, R40). */
+/** The wait, 429, stop or ended login a partial fetch's error asks for, else null. */
 const partialOutcome = (
   outcome: Trade2FetchOutcome,
   family: Family,
@@ -87,7 +87,7 @@ function readError(error: CallError, family: Family, gateMs: PricingDeps['gateMs
   }
 }
 
-/** Reads one answer of `family`; `gateMs` is S2's gate after a GGG 429 (R45). */
+/** Reads one answer of `family`; `gateMs` is the gate after a GGG 429. */
 export const classify = (
   answer: Answer,
   family: Family,

@@ -1,4 +1,4 @@
-// Test kit of the download step tests: the bank, the transport, the archive and the clock as fakes that record every call (S8, S17).
+// Test kit of the download step tests: the bank, the transport, the archive and the clock as fakes that record every call.
 // Test code only: nothing in the module imports it.
 import type { NinjaPriceTable, Result } from '@exile-workbench/contracts';
 import type { ArchiveAnswer, ArchiveFailure, ArchiveRef } from '@exile-workbench/store';
@@ -46,7 +46,7 @@ type Script = {
   readonly transport?: 'none';
   /** The archive's answer to an append; default a durable line. */
   readonly archive?: () => Result<ArchiveRef, ArchiveFailure>;
-  /** S17 R14: the memo row's table the step reads for type drift; default none. */
+  /** The memo row's table the step reads for type drift; default none. */
   readonly newestTable?: NinjaPriceTable | null;
 };
 

@@ -1,4 +1,4 @@
-// The screen price's layer on the overlay's page (S39 R2, R13-R19): its own small Vue app over every widget, drawn from main's events, and the confirmation to main once the labels are off the screen. Both games mount it: ee2/0003 and the PoE1 registration. Exports mountScreenLabels.
+// The screen price's layer on the overlay's page: its own small Vue app over every widget, drawn from main's events, and the confirmation to main once the labels are off the screen. Both games mount it: ee2/0003 and the PoE1 registration. Exports mountScreenLabels.
 import { createApp, h, nextTick, shallowRef } from 'vue';
 import {
   SCREEN_CLEARED_EVENT,

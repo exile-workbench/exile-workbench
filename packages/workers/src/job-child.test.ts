@@ -1,4 +1,4 @@
-// @layer unit. The M2 job engine's child kind (S10 R8, R10, R12-R14, R18, R19, R25): AC3, AC10, AC13, AC13b, AC14, AC18, AC19, AC25 on a fake Spawn and a fake clock.
+// @layer unit. The job engine's child kind, on a fake Spawn and a fake clock.
 import { describe, expect, it, vi } from 'vitest';
 import { fakeClock } from '@exile-workbench/config/testing';
 import type { LineFields } from './child-lines.ts';

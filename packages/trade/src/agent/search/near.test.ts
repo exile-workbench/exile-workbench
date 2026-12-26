@@ -1,4 +1,4 @@
-// @layer unit. S34 R12, R13, AC13: the canonical key and the near rule (cases of the old AgentQueryNearTests).
+// @layer unit. The canonical key and the near rule (cases of the old AgentQueryNearTests).
 import { parseJsonText } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';
 import { canonicalOf, hashOf, shapeHashOf } from './canonical.ts';

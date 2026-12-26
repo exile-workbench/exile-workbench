@@ -1,4 +1,4 @@
-// @layer unit. S28 R3, R7, AC3: the shop-watch job spec of each game.
+// @layer unit. The shop-watch job spec of each game.
 import type { TickOutcome } from '@exile-workbench/workers';
 import { describe, expect, it } from 'vitest';
 import { ShopWatchSettingsSchema } from './settings.ts';

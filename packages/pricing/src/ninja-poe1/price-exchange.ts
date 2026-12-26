@@ -1,6 +1,6 @@
-// priceExchangePoe1 (S23 R28, X25): an exchange-mode PoE1 input priced at 0 searches off the stored pass, never from
-// the trade ladder (`oldr: can-suggest.ts:73-83`). The answer is S8's ExchangePart: price per unit, the stack's total
-// beside it (D-S23X-7).
+// priceExchangePoe1: an exchange-mode PoE1 input priced at 0 searches off the stored pass, never from
+// the trade ladder (`old: can-suggest.ts:73-83`). The answer is ExchangePart: price per unit, the stack's total
+// beside it.
 import {
   CurrencyIdSchema,
   type CurrencyId,
@@ -42,8 +42,8 @@ export const priceExchangePoe1 = (
 ): Result<ExchangePart, ExchangeRefusal> => {
   const age = poe1PassAge(pass?.downloadedMs ?? null, ctx);
   if (pass === null || age.kind === 'none') {
-    // D-S23X-8: S8's no-market part carries rates S1 requires above 0; with no pass there are none, so the market
-    // gap is S1's `no-exchange-prices` refusal with R29's text.
+    // The no-market part carries rates the contract requires above 0; with no pass there are none, so the market
+    // gap is a `no-exchange-prices` refusal with the text.
     const text = age.kind === 'none' ? age.exchange : '';
     return {
       ok: false,

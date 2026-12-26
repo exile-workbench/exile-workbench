@@ -1,4 +1,4 @@
-// exchangeWarnings (S8 R25, R26, S17 R13): the warnings of a priced exchange line, in the order EXCHANGE_WARNING_ORDER names.
+// exchangeWarnings: the warnings of a priced exchange line, in the order EXCHANGE_WARNING_ORDER names.
 import { stackWarning, type NinjaPriceTable } from '@exile-workbench/contracts';
 
 type Spike = NonNullable<NinjaPriceTable['lines'][string]['spike']>;
@@ -6,25 +6,25 @@ type Core = NonNullable<NinjaPriceTable['core']>;
 
 type WarningsInput = {
   readonly refName: string;
-  /** The line's price in divines (R25). */
+  /** The line's price in divines. */
   readonly divine: number;
   readonly thin: boolean;
   readonly spike?: Spike;
-  /** S17 R13: the table's guarded core rates, absent when none was guarded. */
+  /** The table's guarded core rates, absent when none was guarded. */
   readonly core?: Core;
   readonly stackSize: number | null;
 };
 
-/** R25, R26 and S17 R13: the exchange line, the thin line, the spike guard line, the core-rate lines, the stack line. */
+/** The exchange line, the thin line, the spike guard line, the core-rate lines, the stack line. */
 export const EXCHANGE_WARNING_ORDER = ['exchange', 'thin', 'spike', 'core', 'stack'] as const;
 
 type WarningKind = (typeof EXCHANGE_WARNING_ORDER)[number];
 
-/** A stack size of 1, null, 0, negative or not finite is no stack (R25). */
+/** A stack size of 1, null, 0, negative or not finite is no stack. */
 export const isStack = (size: number | null): size is number =>
   size !== null && Number.isFinite(size) && size > 1;
 
-/** S17 R13: one line per guarded rate, chaos before exalted. */
+/** One line per guarded rate, chaos before exalted. */
 const coreWarnings = (core: Core | undefined): string[] =>
   (['chaos', 'exalted'] as const).flatMap((rate) => {
     const guard = core?.[rate];

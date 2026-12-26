@@ -1,4 +1,4 @@
-// createScreenRegistry (S14 HS1, R8): the run's Hub screens in registration order, each with its module. A module registers inside its register; the root closes the list after the register loop.
+// createScreenRegistry: the run's Hub screens in registration order, each with its module. A module registers inside its register; the root closes the list after the register loop.
 import { HubScreenSchema, type HubScreen } from '@exile-workbench/contracts';
 
 export type RegisteredScreen = HubScreen & { readonly module: string };

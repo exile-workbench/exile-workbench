@@ -1,4 +1,4 @@
-// The bank's persistence port (R22, R23, R24, R33): the start read and its retry, restore, and every save through the saver.
+// The bank's persistence port: the start read and its retry, restore, and every save through the saver.
 import type { BankPersistence, BankStateAccess, BankStateRead } from './bank.ts';
 import { SNAPSHOT_UNREAD_RETRY_MS } from './constants.ts';
 import { restore } from './restore.ts';
@@ -36,13 +36,13 @@ const originalOf = (copy: SaveRow['row']): SaveRow['row'] =>
     ? { kind: 'history', id: copy.id.slice(HISTORY_COPY_PREFIX.length) }
     : { kind: 'snapshot', id: copy.id };
 
-// `savedAtMs` changes on every encode, so the skip compares the row without it (R22 "byte-identical").
+// `savedAtMs` changes on every encode, so the skip compares the row without it (byte-identical).
 const encodeRow = (value: { readonly savedAtMs: number }): Encoded => ({
   content: JSON.stringify({ ...value, savedAtMs: 0 }),
   json: JSON.stringify(value),
 });
 
-/** R23: each identity's rows restored; a rejected row shared by identities (a history row) is copied once. */
+/** Each identity's rows restored; a rejected row shared by identities (a history row) is copied once. */
 const restoreAll = (
   deps: BankPersistenceDeps,
   access: BankStateAccess,
@@ -70,7 +70,7 @@ const restoreAll = (
 
 type RowEncoder = (state: BankStateRead, opts: SaveOpts) => SaveRow[];
 
-// Snapshot and history rows for the saver. Incidents go through the coalesced put when they changed (R22).
+// Snapshot and history rows for the saver. Incidents go through the coalesced put when they changed.
 const createRowEncoder = (
   deps: Pick<BankPersistenceDeps, 'store' | 'mono' | 'wall'>,
 ): RowEncoder => {
@@ -116,13 +116,13 @@ const createRowEncoder = (
 };
 
 type CopyKeeper = {
-  /** The rejected rows of a read; the first save after it carries them (R23). */
+  /** The rejected rows of a read; the first save after it carries them. */
   readonly set: (rows: readonly SaveRow[]) => void;
   /** The copies a save starting at `nowMs` carries: the pending ones, at most once per read retry period. */
   readonly take: (nowMs: number) => readonly SaveRow[];
   /** A save that carried `sent` ended: stored copies are done, failed ones stay pending. */
   readonly settle: (sent: readonly SaveRow[], outcome: { readonly ok: boolean }) => void;
-  /** Keys of the rows whose copy is not stored: they are not overwritten meanwhile (R23). */
+  /** Keys of the rows whose copy is not stored: they are not overwritten meanwhile. */
   readonly held: () => ReadonlySet<string>;
 };
 
@@ -134,7 +134,7 @@ const createCopyKeeper = (log: BankLog): CopyKeeper => {
       copies = rows;
       triedAtMs = null;
     },
-    // A dead store fails every copy: retrying it with every save would double each pass (R24's 500 ms).
+    // A dead store fails every copy: retrying it with every save would double each pass (500 ms).
     take: (nowMs) => {
       if (
         copies.length === 0 ||
@@ -159,7 +159,7 @@ const createCopyKeeper = (log: BankLog): CopyKeeper => {
   };
 };
 
-// R23: the rejected rows are the saver's first save. One that fails rides a later save, once per retry period.
+// The rejected rows are the saver's first save. One that fails rides a later save, once per retry period.
 const saveCopiesFirst = (first: {
   readonly saver: Saver;
   readonly copies: CopyKeeper;
@@ -189,7 +189,7 @@ export const createBankPersistence = (deps: BankPersistenceDeps): BankPersistenc
   let unread = false;
   let retry: Cancel | null = null;
 
-  // R24: nothing is saved before the rows were read. Rows encode when the saver starts them (R6), a
+  // Nothing is saved before the rows were read. Rows encode when the saver starts them, a
   // pending copy rides in the same save, so one save stays within 500 ms.
   const save = async (opts: SaveOpts): Promise<number> => {
     if (access === null || unread) {
@@ -206,7 +206,7 @@ export const createBankPersistence = (deps: BankPersistenceDeps): BankPersistenc
     return outcome.atMs;
   };
 
-  // R24: a read error refuses `snapshot-unread` and reads again every 5000 ms until it succeeds.
+  // A read error refuses `snapshot-unread` and reads again every 5000 ms until it succeeds.
   const read = (target: BankStateAccess): void => {
     retry = null;
     const rows = store.readRows();
@@ -231,7 +231,7 @@ export const createBankPersistence = (deps: BankPersistenceDeps): BankPersistenc
     },
     unread: () => unread,
     settle: async () => await save({ force: false }),
-    // R22: a gate and stop save even byte-identical rows, a burn only changed ones. Never rejects.
+    // A gate and stop save even byte-identical rows, a burn only changed ones. Never rejects.
     saveOn: async (point) => {
       try {
         await save({ force: point !== 'burn' });

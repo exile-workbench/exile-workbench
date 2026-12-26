@@ -1,4 +1,4 @@
-// @layer module. S6 R14 (amended 13.12.2026): the committed PoE2 supplement is what gen-poe2-supplement builds from its recorded sources and the pinned vendor/ee2, a row EE2 caught up on drops out, and a missing input does not run (exit 2).
+// @layer module. The committed PoE2 supplement is what gen-poe2-supplement builds from its recorded sources and the pinned vendor/ee2, a row EE2 caught up on drops out, and a missing input does not run (exit 2).
 import { fileURLToPath } from 'node:url';
 import { afterEach, describe, expect, it } from 'vitest';
 import { runScript, tempFolders } from '../apps/overlay/build/fake-vendor.ts';

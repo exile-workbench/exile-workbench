@@ -1,4 +1,4 @@
-// @layer budget (one real build-overlay.mjs run, shared with the e2e files through their build lock). S24 R1, AC1:
+// @layer budget (one real build-overlay.mjs run, shared with the e2e files through their build lock).
 // APT's renderer builds into main/dist/poe1 beside EE2's main/dist/poe2 in the same build call, and a failing APT
 // renderer build exits 1 naming the step.
 import { createHash } from 'node:crypto';

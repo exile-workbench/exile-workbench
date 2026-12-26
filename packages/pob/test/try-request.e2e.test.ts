@@ -1,4 +1,4 @@
-// @layer e2e. S41 R1, R2, R4, R23, R33: the engine's `try`, `list` and `names` on a real PoB, with S40's kinds.
+// @layer e2e. The engine's `try`, `list` and `names` on a real PoB.
 import { constants, getPriority } from 'node:os';
 import { loadScaledMs } from '@exile-workbench/config/testing';
 import { describe, expect, it } from 'vitest';
@@ -122,7 +122,7 @@ describe('try', () => {
           const { base } = toldOf(await ask({ op: 'try', xml, changes: [] }));
           expect(outputDifferences(expectedOutputs(TWO_SETS), base.outputs)).toEqual([]);
 
-          // The engine is spent after these two: the one that asks ends it (S40 R6).
+          // The engine is spent after these two: the one that asks ends it.
           expect(await askRaw({ op: 'try', xml, changes: [{ kind: 'break' }] })).toEqual(
             failed('refused-by-pob', "In 'OnFrame'"),
           );

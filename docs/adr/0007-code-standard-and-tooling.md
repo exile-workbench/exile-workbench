@@ -33,7 +33,7 @@ Status: accepted.
 - **Code.**
   - zod at every boundary (HTTP, files, GGG answers, settings), never `any`.
   - Branded types (`Chaos`, `Divine`, `LeagueId`, `QueryId`, `ListingId`, `CurrencyId`, `ItemHash`).
-    `Game` is a literal union (the list of spec S1).
+    `Game` is a literal union.
   - Discriminated unions with exhaustive switches. `readonly` by default.
   - Named exports, no re-export chains.
   - Classes only for state owners, inheritance at most one level.
@@ -69,7 +69,7 @@ Status: accepted.
      - no module touches another module's tables;
      - the patch budget holds.
   6. One gate command. Red never commits or deploys.
-  7. A review of every change against `docs/standard` and the ADRs its spec cites, for what no tool
+  7. A review of every change against `docs/standard` and the ADRs, for what no tool
      checks: deep modules, YAGNI, one way per task.
   8. A deviation from an ADR is a new ADR, never a silent change.
   9. A scheduled drift scan (jscpd, knip, dependency-cruiser) and an architecture review at every milestone.

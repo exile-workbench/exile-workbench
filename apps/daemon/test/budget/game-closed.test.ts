@@ -1,4 +1,4 @@
-// @layer unit. The budget tests' pure helpers (S7 R16, R17): the game guard's reading of a probe, the start median and the memory
+// @layer unit. The budget tests' pure helpers: the game guard's reading of a probe, the start median and the memory
 // verdict. Outside *.budget.test.ts on purpose: the main run checks them while the game runs and the budget leg skips.
 import { gameProcesses } from '@exile-workbench/config/testing';
 import { describe, expect, it } from 'vitest';

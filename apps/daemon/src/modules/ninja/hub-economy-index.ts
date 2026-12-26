@@ -1,4 +1,4 @@
-// The Economy index (S15c R4 to R11): the stored passes' lines, their 7-day series and one page of them. Pure: no clock, no store.
+// The Economy index: the stored passes' lines, their 7-day series and one page of them. Pure: no clock, no store.
 import type {
   EconomyAnswer,
   EconomyCategory,
@@ -8,7 +8,7 @@ import type {
   NinjaPriceTable,
 } from '@exile-workbench/contracts';
 
-/** R5: the window reaches 7 days back from the newest pass. */
+/** The window reaches 7 days back from the newest pass. */
 export const ECONOMY_WINDOW_MS = 604_800_000;
 
 export type EconomyLine = {
@@ -49,7 +49,7 @@ type EconomyPage = {
 export const keyOf = (l: EconomyLine): string =>
   `${l.category}\u0000${l.name}\u0000${l.variant ?? ''}`;
 
-/** R4: the exchange lines in key order, then each unique name's lines in order. The first line of a key wins. */
+/** The exchange lines in key order, then each unique name's lines in order. The first line of a key wins. */
 export const economyLinesOf = (table: NinjaPriceTable): EconomyLine[] => {
   const seen = new Set<string>();
   const out: EconomyLine[] = [];
@@ -86,7 +86,7 @@ export const economyLinesOf = (table: NinjaPriceTable): EconomyLine[] => {
   return out;
 };
 
-/** R5: the ids of the window, oldest first, from rows newest first. */
+/** The ids of the window, oldest first, from rows newest first. */
 export const windowOf = (
   rows: readonly { readonly id: number; readonly ts: number }[],
 ): number[] => {
@@ -104,7 +104,7 @@ export const windowOf = (
 const divinesByKey = (table: NinjaPriceTable | null): ReadonlyMap<string, number> | null =>
   table === null ? null : new Map(economyLinesOf(table).map((l) => [keyOf(l), l.divines]));
 
-// R6: one point per window pass against the first pass that priced the key.
+// One point per window pass against the first pass that priced the key.
 const seriesOf = (
   key: string,
   passes: readonly (ReadonlyMap<string, number> | null)[],
@@ -120,13 +120,13 @@ const seriesOf = (
   });
 };
 
-// R7: the last known point once two are known.
+// The last known point once two are known.
 export const last7Of = (series: readonly (number | null)[]): number | null => {
   const known = series.filter((p): p is number => p !== null);
   return known.length >= 2 ? (known.at(-1) ?? null) : null;
 };
 
-// R8: each category of the newest lines once, in first-appearance order.
+// Each category of the newest lines once, in first-appearance order.
 export const categoriesOf = (lines: readonly EconomyLine[]): EconomyCategory[] => {
   const counts = new Map<string, { lines: number; thin: number }>();
   for (const l of lines) {
@@ -136,7 +136,7 @@ export const categoriesOf = (lines: readonly EconomyLine[]): EconomyCategory[] =
   return [...counts].map(([category, c]) => ({ category, lines: c.lines, thin: c.thin }));
 };
 
-/** R6 to R8, R11: the window oldest first; null when the newest table is null or the window is empty. */
+/** The window oldest first; null when the newest table is null or the window is empty. */
 export const buildEconomyIndex = (window: readonly PassTable[]): EconomyIndex | null => {
   const newest = window.at(-1)?.table ?? null;
   if (newest === null) {
@@ -182,7 +182,7 @@ const compareText = (a: string, b: string): number => {
   return x < y ? -1 : 1;
 };
 
-// R10: a null or non-finite number sorts after every known one in both directions.
+// A null or non-finite number sorts after every known one in both directions.
 const compareNumber = (a: number | null, b: number | null, sign: number): number => {
   const knownA = a !== null && Number.isFinite(a);
   const knownB = b !== null && Number.isFinite(b);
@@ -217,7 +217,7 @@ const rowOf = (l: IndexedLine): EconomyRow => ({
   thin: l.thin,
 });
 
-/** R9, R10: the kept lines, sorted stably, then one page of them. */
+/** The kept lines, sorted stably, then one page of them. */
 export const fillEconomy = (
   index: Pick<EconomyIndex, 'lines' | 'categories'>,
   query: EconomyQuery,

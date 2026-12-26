@@ -1,4 +1,4 @@
-// @layer module. A trade-error refusal names a configured league the trade site no longer lists (live 09.12.2026: every
+// @layer module. A trade-error refusal names a configured league the trade site no longer lists (seen live: every
 // search in an ended league answered 400 `Invalid query`, whatever the body).
 import { fileURLToPath } from 'node:url';
 import { readFixture } from '@exile-workbench/config/testing';
@@ -21,7 +21,7 @@ const BELT = readFixture('packages/game-data/test/fixtures/poe2/tfx/belt-rare.tx
 const LEAGUE = LeagueIdSchema.parse('Forbidden Rites');
 const NOW_MS = 1_800_000_000_000;
 const INVALID = 'trade2 answered 400: Invalid query';
-/** The site's answer to every search in an ended league (live 09.12.2026). */
+/** The site's answer to every search in an ended league. */
 const SITE_400 = {
   kind: 'trade-error',
   status: 400,
@@ -43,7 +43,7 @@ const unused = (): never => {
 
 const ninjaOf = () => ninjaWith(RATES);
 
-/** S4 faked: rung 0 refused as the live site refused it, one search spent. */
+/** The pricing run faked: rung 0 refused as the live site refused it, one search spent. */
 const refusedS4 =
   (kind: 'trade-error' | 'upstream'): typeof runPricing =>
   async () =>

@@ -1,4 +1,4 @@
-// The child runner (S10 R6, R8, R11, R14, R19, R25): one spawned child, one ending, every wait on the injected monotonic clock.
+// The child runner: one spawned child, one ending, every wait on the injected monotonic clock.
 import type { ProgressLine } from '@exile-workbench/contracts';
 import type { LineReader, LineReaderDeps } from './child-lines.ts';
 import type { Cancel, MonotonicClock } from './clock.ts';
@@ -38,7 +38,7 @@ export type ChildHandle = {
   readonly say?: (text: string) => void;
 };
 
-/** The spawn port (R26): the node adapter in production, a fake in unit tests. */
+/** The spawn port: the node adapter in production, a fake in unit tests. */
 export type Spawn = (req: SpawnRequest) => ChildHandle;
 
 type ChildResult = {
@@ -50,7 +50,7 @@ type ChildResult = {
 };
 
 export type ChildRun = {
-  /** S39 R24: the one answer a running child waits for on a piped stdin; nothing once it ended or is being ended. */
+  /** The one answer a running child waits for on a piped stdin; nothing once it ended or is being ended. */
   readonly say: (text: string) => void;
   readonly cancel: (by: 'owner' | 'shutdown') => void;
   readonly done: Promise<ChildResult>;
@@ -62,7 +62,7 @@ export type ChildRun = {
 type ChildRunDeps = {
   readonly spawn: Spawn;
   readonly command: ChildCommand;
-  /** The resolved exe (R5). */
+  /** The resolved exe. */
   readonly exe: string;
   readonly job: string;
   readonly clock: MonotonicClock;
@@ -81,11 +81,11 @@ const SPAWN_OPTIONS: SpawnOptions = {
   shell: false,
 } as const;
 
-const GAME_POLL_MS = 5000; // R11
-const KILL_GRACE_MS = 10_000; // R8, a kill while the daemon runs
-const STOP_BOUND_MS = 3000; // R14, a kill at the daemon's stop
+const GAME_POLL_MS = 5000; // between two looks at the game's presence
+const KILL_GRACE_MS = 10_000; // a kill while the daemon runs
+const STOP_BOUND_MS = 3000; // a kill at the daemon's stop
 
-// A close without an exit code that the runner did not ask for (a kill from outside): failed, never a pass (R9).
+// A close without an exit code that the runner did not ask for (a kill from outside): failed, never a pass.
 const NO_CODE = -1;
 
 type Phase = 'running' | 'killing' | 'ended';
@@ -190,7 +190,7 @@ class ChildRunner {
       if (this.#phase !== 'running') {
         return;
       }
-      // R11: only `running` kills, `unknown` mid-run keeps the child running.
+      // Only `running` kills, `unknown` mid-run keeps the child running.
       if (this.#deps.presence() === 'running') {
         this.kill('game');
       } else {
@@ -234,7 +234,7 @@ class ChildRunner {
     };
   }
 
-  // R14: the daemon's stop waits at most 3,000 ms for a close, whatever wait or linger was running.
+  // The daemon's stop waits at most 3,000 ms for a close, whatever wait or linger was running.
   private boundForShutdown(): void {
     const now = this.#deps.clock.now();
     if (this.#phase === 'killing' && this.#wait !== null && this.#wait.at - now > STOP_BOUND_MS) {
@@ -252,7 +252,7 @@ class ChildRunner {
     this.#deps.log.warn({ job: this.#deps.job, code: 'job.slow-to-end', by });
     this.#lingering = true;
     this.end({ kind: 'killed', by });
-    // R14: after a shutdown the engine waits no longer for the close, the wait already ran inside its 3,000 ms.
+    // After a shutdown the engine waits no longer for the close, the wait already ran inside its 3,000 ms.
     if (this.#shutdownAsked) {
       this.settleClosed();
     }
@@ -272,7 +272,7 @@ class ChildRunner {
       // The row then stores -1, a code no process returned: it marks a close without one.
       this.end({ kind: 'exited', code: code ?? NO_CODE });
     } else if (this.#phase === 'killing') {
-      // R8: stopped_by is the runner's reason, the killed child's exit code is never read.
+      // stopped_by is the runner's reason, the killed child's exit code is never read.
       this.end({ kind: 'killed', by: this.#killedBy ?? 'owner' });
     }
     this.markClosed();
@@ -307,7 +307,7 @@ class ChildRunner {
     this.#poll = null;
   }
 
-  // R8: the first ending wins, a later close, error, timer or cancel never changes `done`.
+  // The first ending wins, a later close, error, timer or cancel never changes `done`.
   private end(ending: Ending): void {
     if (this.#phase === 'ended') {
       return;
@@ -327,7 +327,7 @@ class ChildRunner {
   }
 }
 
-/** Spawns the child and answers its run (R6): no priority call, no preload, the child owns both (E-S10-10, E-S10-11). */
+/** Spawns the child and answers its run: no priority call, no preload, the child owns both. */
 export const runChild = (deps: ChildRunDeps): ChildRun => {
   const runner = new ChildRunner(deps);
   runner.start();

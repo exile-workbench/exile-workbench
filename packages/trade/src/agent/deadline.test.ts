@@ -1,4 +1,4 @@
-// @layer unit. S34 R7, AC7: a door's run is bounded on the monotonic clock; at the deadline its signal aborts and the answer is the deadline row.
+// @layer unit. A door's run is bounded on the monotonic clock; at the deadline its signal aborts and the answer is the deadline row.
 import { describe, expect, it } from 'vitest';
 import { SEND_ABORT } from '../client/send-timed.ts';
 import { createFakeClock } from '../testing/fake-clock.ts';

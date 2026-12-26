@@ -1,4 +1,4 @@
-// @layer module. S15d AC1, R1, R2, R4, S29 R6, R10, AC8: the stash module's screens, its register over a PoE1 store and without one.
+// @layer module. The stash module's screens, its register over a PoE1 store and without one.
 import type { Game, HubScreen } from '@exile-workbench/contracts';
 import type { StashStore } from '@exile-workbench/store';
 import { createTestStore, type TestStore } from '@exile-workbench/store/testing';
@@ -59,7 +59,7 @@ const storeForOf = (test: TestStore): BaseContext['storeFor'] => {
   return () => ({ ok: true, value: { ...test.store, stash: settled } });
 };
 
-/** S29 R16: on whatever the section says. */
+/** On whatever the section says. */
 const PRUNE = ['stash-prune-poe1', true] as const;
 
 describe('stash module', () => {

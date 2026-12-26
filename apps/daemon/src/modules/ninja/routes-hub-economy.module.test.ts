@@ -1,6 +1,5 @@
-// @layer module. S15c Task 4 (R5, R12 to R16; AC14 to AC21, AC43): GET /hub/data/economy/lines through createServer's guards and inject,
+// @layer module. GET /hub/data/economy/lines through createServer's guards and inject,
 // over the real test store with every newest read and every prices read counted.
-// S15c AC14, S15c AC15, S15c AC16, S15c AC17, S15c AC18, S15c AC19, S15c AC20 (R12 to R15).
 import {
   ApiErrorSchema,
   EconomyAnswerSchema,

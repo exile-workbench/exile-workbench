@@ -1,4 +1,4 @@
-// The daemon token (S7 R4, data `daemon-token`): kept while it reads as 64 hex, created once with a user-only ACL; one that others may read is written anew with the same value. No message here carries the token.
+// The daemon token (data `daemon-token`): kept while it reads as 64 hex, created once with a user-only ACL; one that others may read is written anew with the same value. No message here carries the token.
 import { randomBytes } from 'node:crypto';
 import { join } from 'node:path';
 import { userInfo } from 'node:os';
@@ -118,8 +118,8 @@ const keepExisting = async (paths: Paths, deps: TokenDeps): Promise<StartStep<st
 };
 
 /**
- * Reads `<dataDir>\daemon-token`, or creates it when absent. Any refusal is `token` (S7 R4). Another per-install secret
- * (S2 R35's `bank-refused-key`) takes the same path under its own file name.
+ * Reads `<dataDir>\daemon-token`, or creates it when absent. Any refusal is `token`. Another per-install secret
+ * (`bank-refused-key`) takes the same path under its own file name.
  */
 export const loadOrCreateToken = async (
   dataDir: string,

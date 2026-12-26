@@ -1,4 +1,4 @@
-// @layer unit. S6 R14 (amended 13.12.2026): the merge of our rows under EE2's: an EE2 row, trade id or matcher always wins, a name's rows stay one run, a matcher text stays on one line.
+// @layer unit. The merge of our rows under EE2's: an EE2 row, trade id or matcher always wins, a name's rows stay one run, a matcher text stays on one line.
 import { parseJsonText } from '@exile-workbench/contracts';
 import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';

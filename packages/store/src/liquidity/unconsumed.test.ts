@@ -1,4 +1,4 @@
-// @layer unit. S13 R14, AC15: the unconsumed-runs heavy read selects the rungs only and reads by the rowid range.
+// @layer unit. The unconsumed-runs heavy read selects the rungs only and reads by the rowid range.
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';
 import { itemHash, LeagueIdSchema } from '@exile-workbench/contracts';
@@ -27,7 +27,7 @@ const ask = (n: number): AskRecord => {
     replayOf: null,
     league: LEAGUE,
     origin: n % 8 === 2 ? 'background' : 'panel',
-    // Each row its own copy (a rune line on the even ones): no item identity reaches the learner (S13 R14).
+    // Each row its own copy (a rune line on the even ones): no item identity reaches the learner.
     itemHash: itemHash(copyOf(n)),
     itemText: copyOf(n),
     rung0Hash: run ? 'rung0-ring' : null,

@@ -1,7 +1,7 @@
-# stash (S15d, S29)
+# stash
 
 Walks the user's tracked PoE1 stash tabs into snapshots with a wealth total, and registers the Hub's Wealth screens
-`stash` and `snapshots` for PoE1 with no empty-state reason (`noData: {}`, S31). Optional: a failed register marks its row `failed`
+`stash` and `snapshots` for PoE1 with no empty-state reason (`noData: {}`). Optional: a failed register marks its row `failed`
 and the start goes on.
 
 - Job `stash-watch-poe1`, defined while the PoE1 store is open: every 10 min, paused while PoE2 runs, off until the
@@ -23,7 +23,7 @@ and the start goes on.
 - Prices (`price.ts`) come off the raw blocks of the stored poe.ninja pass, whose download instant the snapshot keeps.
   A unique with several lines left takes the cheapest as `approx`. An unpriced item is `none` with no price, and the total
   is over the priced ones. Magic and rare items, and lines with a variant (bases, gems), match nothing, except a 3.30
-  Viscera: its name and the one `Viscera` variant its listed modifier line reads as (numbers as `#`, S29 R14a); none or
+  Viscera: its name and the one `Viscera` variant its listed modifier line reads as (numbers as `#`); none or
   two variants matched leave it `none`. The modifier lines are read for the price and never stored.
 - A pass over 30 min old is asked anew, one over 24 h old counts as none: the items stay `none`, the total is null.
 - `PUT /stash/tabs/:id` is the only route that writes. Rows and log lines never hold the account.

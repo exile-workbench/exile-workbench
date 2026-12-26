@@ -1,4 +1,4 @@
-// Status rows (S15a R6-R10): the Daemon, Modules, Workers, Store and Trade and data panels from one /status answer and its read time. Pure: no Vue, no clock.
+// Status rows: the Daemon, Modules, Workers, Store and Trade and data panels from one /status answer and its read time. Pure: no Vue, no clock.
 import {
   GGG_SCHEMA_NAMES,
   type BankStatus,
@@ -45,7 +45,7 @@ const chip = (label: string, value: string, variant: Tone): StatusRow => ({
 });
 const orMissing = (value: string): string => (value === '' ? MISSING : value);
 
-/** PROPOSED 11.12.2026: a stored cookie the trade site refused, apart from no cookie at all. */
+/** A stored cookie the trade site refused, apart from no cookie at all. */
 export const SESSION_REFUSED_TEXT = 'refused by the trade site';
 
 const sessionRow = (s: Status): StatusRow => {
@@ -77,7 +77,7 @@ const gameRow = (game: Status['game'], readAt: number): StatusRow => {
     : row;
 };
 
-/** The Daemon panel (R6): the league is the selected game's. */
+/** The Daemon panel: the league is the selected game's. */
 export const statusRows = (s: Status, readAt: number, game: HubGame): readonly StatusRow[] => [
   text('Version', s.version),
   { ...text('Revision', shortRevision(s.revision)), whole: s.revision },
@@ -100,7 +100,7 @@ const MODULE_TONE: Readonly<Record<ModuleState, Tone>> = {
   off: 'muted',
 } as const;
 
-/** The Modules panel (R7): rows in wire order and the head's `<n> failed`, null when none failed. */
+/** The Modules panel: rows in wire order and the head's `<n> failed`, null when none failed. */
 export const moduleRows = (
   s: Status,
 ): { readonly rows: readonly ModuleRow[]; readonly head: string | null } => {
@@ -134,13 +134,13 @@ const healthChip = (w: WorkerRow, readAt: number): WordChip => {
   if (w.standDownUntilMs !== null && w.standDownUntilMs > readAt) {
     return { text: pausedText(w.standDownUntilMs), variant: 'warn' };
   }
-  // Review W3: a job's own warning (a refused new-league rate) is not ok.
+  // A job's own warning (a refused new-league rate) is not ok.
   return w.warning === undefined
     ? { text: 'ok', variant: 'muted' }
     : { text: w.warning, variant: 'warn' };
 };
 
-/** The Workers panel (R8), in wire order. */
+/** The Workers panel, in wire order. */
 export const workerRows = (s: Status, readAt: number): readonly WorkerViewRow[] =>
   s.workers.map((w) => ({
     id: w.name,
@@ -177,7 +177,7 @@ const counter = (label: string, n: number): StatusRow => ({
   variant: n > 0 ? 'warn' : null,
 });
 
-/** The Store panel (R9). */
+/** The Store panel. */
 export const storeRows = (s: Status, game: HubGame): Pane<StatusRow> => {
   const st = game === 'poe1' ? (s.storePoe1 ?? null) : s.store;
   if (st === null) {
@@ -260,7 +260,7 @@ const violationPane = (s: Status, readAt: number): Pane<ViolationRow> => {
     : { kind: 'rows', rows };
 };
 
-// PoE1's one dense pass holds its uniques: the overviews' own age is PoE2's alone (S17 R28).
+// PoE1's one dense pass holds its uniques: the overviews' own age is PoE2's alone.
 const ninjaAges = (ninja: Status['ninja'], game: HubGame): readonly StatusRow[] =>
   game === 'poe1'
     ? [text('poe.ninja pass', ageOf(ninja?.poe1PassAgeMs))]
@@ -269,7 +269,7 @@ const ninjaAges = (ninja: Status['ninja'], game: HubGame): readonly StatusRow[] 
         text('Unique overviews', ageOf(ninja?.uniquesAgeMs)),
       ];
 
-/** The Trade and data panel (R10): the bank's part, the selected game's poe.ninja ages and the contract violations in schema-name order. */
+/** The Trade and data panel: the bank's part, the selected game's poe.ninja ages and the contract violations in schema-name order. */
 export const tradeRows = (
   s: Status,
   readAt: number,

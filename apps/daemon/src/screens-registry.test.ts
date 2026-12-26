@@ -1,4 +1,4 @@
-// @layer unit. S14 AC10, R8: the run's screen list: a valid screen is listed with its module, a bad, duplicate or late one throws.
+// @layer unit. The run's screen list: a valid screen is listed with its module, a bad, duplicate or late one throws.
 import type { HubScreen } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';
 import { createScreenRegistry } from './screens-registry.ts';

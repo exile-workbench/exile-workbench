@@ -1,4 +1,4 @@
-// @layer unit. S48 R11, R15 / AC12: Status.plugins is counts only and exact-optional, Status.localModules is gone, and the snapshots the writer demands are the stored ones.
+// @layer unit. Status.plugins is counts only and exact-optional, Status.localModules is gone, and the snapshots the writer demands are the stored ones.
 import { describe, expect, it } from 'vitest';
 import { m1Status } from '../../fixtures/m1-status.ts';
 import {
@@ -30,7 +30,7 @@ describe('Status.plugins', () => {
     const holding = (member: string) =>
       [...demanded].filter(([, text]) => text.includes(`"${member}"`)).map(([file]) => file);
     expect(holding('localModules')).toEqual([]);
-    // GET /v1/status (S34 R10) is Status widened, so its two snapshots hold the member too; GET /v1/plugins names its list.
+    // GET /v1/status is Status widened, so its two snapshots hold the member too; GET /v1/plugins names its list.
     expect(holding('plugins')).toEqual([
       'AgentStatusV1.json',
       'AgentStatusV1Partial.json',

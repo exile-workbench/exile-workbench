@@ -1,4 +1,4 @@
-// The bank's store port over S5's meta (S2 R22, R24, X26): row kinds to meta keys, a read error kept as an error.
+// The bank's store port over the store's meta: row kinds to meta keys, a read error kept as an error.
 import type { Result } from '@exile-workbench/contracts';
 import type { Meta, StoreReadError } from '@exile-workbench/store';
 import type {
@@ -16,10 +16,10 @@ const KEY_PREFIX = {
   rejected: 'bank_snapshot_rejected:',
 } as const satisfies Readonly<Record<RowKey['kind'], string>>;
 
-/** The meta key of one bank row (S5 owns the spelling, X26). */
+/** The meta key of one bank row (the store owns the spelling). */
 const bankKey = (row: RowKey): string => `${KEY_PREFIX[row.kind]}${row.id}`;
 
-/** S5's read error in the bank's terms: the bank never names the store. */
+/** The store's read error in the bank's terms: the bank never names the store. */
 const toBankReadError = (error: StoreReadError): BankStoreReadError => ({
   code: error.code,
   detail: error.detail,
@@ -42,7 +42,7 @@ const rowsToRead = (identities: readonly TransportIdentity[]): readonly ReadKey[
   return reads;
 };
 
-/** A `meta.get` error ends the read as that error, never as an absent row (R24). */
+/** A `meta.get` error ends the read as that error, never as an absent row. */
 export const createBankStoreAdapter = (
   meta: Pick<Meta, 'get' | 'put' | 'putDurable'>,
   identities: readonly TransportIdentity[],
@@ -65,7 +65,7 @@ export const createBankStoreAdapter = (
       value: { snapshots: found.snapshot, histories: found.history, incidents: found.incidents },
     };
   },
-  // A rejection is S5's MetaWriteError carrying the StoreWriteError: the saver counts it as a failed attempt.
+  // A rejection is the store's MetaWriteError carrying the StoreWriteError: the saver counts it as a failed attempt.
   putDurable: async (row, json) => meta.putDurable(bankKey(row), json),
   put: (row, json) => {
     meta.put(bankKey(row), json);

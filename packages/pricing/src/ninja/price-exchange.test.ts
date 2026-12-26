@@ -1,4 +1,4 @@
-// @layer unit. S8 Task 9 (R20, R25, R26, AC22, AC27-AC30): the 0-search price of an exchange record off the view.
+// @layer unit. The 0-search price of an exchange record off the view.
 import { readFixture } from '@exile-workbench/config/testing';
 import { CurrencyIdSchema, LeagueIdSchema } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';
@@ -18,7 +18,7 @@ const CURRENCY_SHA256 = 'e36aedc27fe80e8dd151923d12b4422ad8a89b23d4938d9cf3e097f
 const OVERVIEW_ID = 41;
 const DOWNLOADED_MS = 1_791_756_000_000;
 
-/** Every member an ExchangePart may carry, the ones AC27-AC29 compare. */
+/** Every member an ExchangePart may carry, the ones the cases compare. */
 const PART_MEMBERS = [
   'status',
   'price',
@@ -33,7 +33,7 @@ const PART_MEMBERS = [
   'comparables',
 ] as const;
 
-/** The members agent-price-item-poe2.json uncutGemText names that the part carries (AC30). */
+/** The members agent-price-item-poe2.json uncutGemText names that the part carries. */
 const AGENT_MEMBERS = ['status', 'price', 'divine', 'basis', 'comparables', 'spend'] as const;
 
 /** The recorded pass, plus `extra` bodies a case adds. */
@@ -206,7 +206,7 @@ describe('price exchange', () => {
   });
 
   it('a name in no line is no-market with the lookup warning, and a missing view refuses', () => {
-    // The recorded pass has no Verisium and no Forgemarks overview: each read as a valid empty one (R7), every type is read.
+    // The recorded pass has no Verisium and no Forgemarks overview: each read as a valid empty one, every type is read.
     const view = fixtureView([
       { type: 'Verisium', overview: { lines: [] } },
       { type: 'Forgemarks', overview: { lines: [] } },

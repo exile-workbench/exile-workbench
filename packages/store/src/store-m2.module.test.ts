@@ -1,5 +1,5 @@
-// @layer module. S9 R22, R29, R30, AC30, AC39, AC40: the assembled store over temp data folders, its read pool on real worker threads, the tail repair after an unclean open.
-// eslint-disable-next-line no-restricted-imports -- the tests build temp data folders, copy a state file and remove them (S9 constraints)
+// @layer module. The assembled store over temp data folders, its read pool on real worker threads, the tail repair after an unclean open.
+// eslint-disable-next-line no-restricted-imports -- the tests build temp data folders, copy a state file and remove them
 import {
   cpSync,
   copyFileSync,
@@ -297,7 +297,7 @@ describe('store m2', { timeout: TEST_TIMEOUT_MS }, () => {
       clocks: testClocks(),
       logger: log.logger,
       quickCheck: passingCheck,
-      // S9's listing deriver alone: the case counts listing_snapshots rows (S12a AC37 covers my_listing_asks).
+      // The listing deriver alone: the case counts listing_snapshots rows.
       derivers: [listingSnapshotsDeriver],
     });
     // Ready: openStore answered before the repair inserted anything.
@@ -405,7 +405,7 @@ describe('store m2', { timeout: TEST_TIMEOUT_MS }, () => {
     opened.splice(0);
     const closing = store.close();
     const late = await store.reads.run('rebuild.countsByFile', params);
-    // Close may run on meanwhile: R22 holds its checkpoint until the read ended.
+    // Close may run on meanwhile: the read pool holds its checkpoint until the read ended.
     await settleTurns();
     // The drain's 2000 ms pass on the monotonic clock: the worker is terminated if it has not answered.
     clocks.advance(2000);

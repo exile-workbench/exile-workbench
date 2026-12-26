@@ -1,6 +1,6 @@
-// @layer module. S18 R6, R7, AC7, S30 R9, R10, AC11: each game's rule folder's lock names every rule file by the sha256 of its bytes, the committed v1 holds the spec's values, and PoE1's prereg file names its hash.
+// @layer module. Each game's rule folder's lock names every rule file by the sha256 of its bytes, the committed v1 holds its values, and PoE1's prereg file names its hash.
 import { createHash } from 'node:crypto';
-// eslint-disable-next-line no-restricted-imports -- AC7 and AC11 read the committed rule folders and edit temp copies of them (S18 R7, S30 R9)
+// eslint-disable-next-line no-restricted-imports -- the tests read the committed rule folders and edit temp copies of them
 import { cpSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';

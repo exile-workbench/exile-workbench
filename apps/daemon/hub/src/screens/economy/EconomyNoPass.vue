@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// No stored pass (S15c R28): what is missing, and whether the price job is off or when it runs next.
+// No stored pass: what is missing, and whether the price job is off or when it runs next.
 import type { HubGame } from '@exile-workbench/contracts';
 import { computed } from 'vue';
 import { fmtIn } from '../../shell/time.ts';

@@ -1,4 +1,4 @@
-// @layer module. S16 R11, AC14, S24 R10, AC16: APT's AppTray patched with 0001 and 0006 holds, right after its title and separator, Configure Exile Workbench..., Open Hub and the switch line trayActions().switchLabel() names, whose clicks call trayActions(); the patch changes at most 30 lines and stands in the patch set. Real AppTray.ts, Electron and the actions faked.
+// @layer module. APT's AppTray patched with 0001 and 0006 holds, right after its title and separator, Configure Exile Workbench..., Open Hub and the switch line trayActions().switchLabel() names, whose clicks call trayActions(); the patch changes at most 30 lines and stands in the patch set. Real AppTray.ts, Electron and the actions faked.
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';

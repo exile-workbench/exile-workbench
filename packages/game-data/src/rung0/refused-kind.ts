@@ -1,4 +1,4 @@
-// The kinds S6 R15 refuses, by the nameplate and by the base (moved out of build-input.ts to keep it under its line budget): refusedKind, refused.
+// The kinds that are refused, by the nameplate and by the base: refusedKind, refused.
 import { GEARED_RARITIES, ITEM_CLASS, lineAfter, MAP, RARITY, type Item } from './parsed-item.ts';
 import { PORTED } from './ported.ts';
 import type { ItemRefusal } from './refusals.ts';
@@ -41,7 +41,7 @@ const refusedByBase = (item: Item, itemClass: string): Kind | null => {
     return { kind: `${rarity ?? 'Unknown-rarity'} ${category}`, tradeable: true };
   }
   const identifiedUnique = rarity === 'Unique' && !item.isUnidentified;
-  // S19 R5: an unidentified rare or magic copy is priced; EE2's parse refuses one whose base it does not know.
+  // An unidentified rare or magic copy is priced; EE2's parse refuses one whose base it does not know.
   if (item.isUnidentified && rarity === 'Normal') {
     return { kind: `Unidentified ${rarity} ${category}`, tradeable: true };
   }

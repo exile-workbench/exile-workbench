@@ -1,4 +1,4 @@
-// @layer unit. S15a AC27, R3, R25: the About screen asks only /status, once at mount and once per resync, over a fake HUB_DEPS.
+// @layer unit. The About screen asks only /status, once at mount and once per resync, over a fake HUB_DEPS.
 // @vitest-environment happy-dom
 import type { Status } from '@exile-workbench/contracts';
 import { mount } from '@vue/test-utils';

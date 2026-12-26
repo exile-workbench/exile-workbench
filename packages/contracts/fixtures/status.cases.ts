@@ -1,5 +1,5 @@
-// The status family's schema cases (S1 R25): the hand-written status/m1.json (a Status, a presence report and its two
-// answers) and their mutation tables, plus status/m1-paused.json (m1 with a non-null paused). Every required R19
+// The status family's schema cases: the hand-written status/m1.json (a Status, a presence report and its two
+// answers) and their mutation tables, plus status/m1-paused.json (m1 with a non-null paused). Every required status
 // member and every StoreHealth member has a delete row, and each strict level an unknown one.
 import { parseWith } from '../src/common/parse.ts';
 import {
@@ -31,7 +31,7 @@ const unknownRow = (fixture: string, path: readonly PathKey[]): MutationRow => (
   value: 1,
 });
 
-/** Every required member R19 lists, by its path in m1's status. */
+/** Every required member, by its path in m1's status. */
 const requiredStatusPaths: readonly (readonly PathKey[])[] = [
   ['ok'],
   ['version'],
@@ -235,7 +235,7 @@ export const gamePresenceRefusalCase: SchemaCase = {
   ],
 } as const;
 
-// S48 R11: GET /v1/plugins' rows, whose counts /status.plugins carries.
+// GET /v1/plugins' rows, whose counts /status.plugins carries.
 export const statusCases: readonly SchemaCase[] = [
   ...pluginsCases,
   statusCase,

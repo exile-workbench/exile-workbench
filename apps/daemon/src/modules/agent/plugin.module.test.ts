@@ -1,5 +1,5 @@
-// @layer module. S34 R2, R3 (AC2, AC3): every agent route sits behind the root's guards, which answer before any body
-// is read; the scope's parser and error handler answer R3's texts and stay inside the scope.
+// @layer module. Every agent route sits behind the root's guards, which answer before any body
+// is read; the scope's parser and error handler answer the texts and stay inside the scope.
 import { z } from 'zod';
 import { describe, expect, it } from 'vitest';
 import type { ZodTypeProvider } from '@fastify/type-provider-zod';

@@ -1,5 +1,5 @@
-// @layer unit. S8 Task 15 (R3, R10, R28): one poe.ninja download through the bank, the transport and the archive, on a fake clock.
-// S17 R1, R6, R14 (AC1, AC6, AC15): the 23 types, a unique answer archived before it joins, type drift once per type per pass.
+// @layer unit. One poe.ninja download through the bank, the transport and the archive, on a fake clock.
+// The 23 types, a unique answer archived before it joins, type drift once per type per pass.
 import { createHash } from 'node:crypto';
 import {
   LeagueIdSchema,
@@ -91,7 +91,7 @@ describe('download step', () => {
     expect(h.acquires.every((a) => a.priority === 'background')).toBe(true);
   });
   it('click without a servable pass and background with an old one, each of the 7 refusals sends nothing and yields, retryAfterMs 120000 blocks acquire for 120000 ms, observe runs once with family ninja, spender own and the status (null on timeout) before the check', async () => {
-    // R3: the priority the job asks at comes from what is due.
+    // The priority the job asks at comes from what is due.
     for (const [ageMs, expected] of [
       [null, 'click'],
       [HOUR_MS + 1, 'background'],
@@ -135,7 +135,7 @@ describe('download step', () => {
     expect(await run()).toBe('changed');
     expect(blocked.acquires).toHaveLength(2);
 
-    // Spec Q12: no ninja transport built is an absent peer: no acquire, nothing sent, yielded.
+    // No ninja transport built is an absent peer: no acquire, nothing sent, yielded.
     const none = harness({ transport: 'none' });
     const noTransport = await none.step.run(
       { league: LEAGUE, priority: 'click', pass: newPass() },

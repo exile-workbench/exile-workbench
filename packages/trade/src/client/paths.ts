@@ -1,32 +1,31 @@
-// Request paths (S3 R1, R7): the trade2 paths, each segment encodeURIComponent-encoded, each checked against its canonical form.
+// Request paths: the trade2 paths, each segment encodeURIComponent-encoded, each checked against its canonical form.
 import type { Result } from '@exile-workbench/contracts';
 import type { Refused, TradeDataName } from './types.ts';
 import { invalidInput } from './validate.ts';
 
 /**
- * The paths of R1, verified live 11.10.2026 (probe 34 `r1.json`, `r3.json`, `r5.json`) and the exchange
- * 25.10.2026 (`r9-E2.json`). No `realm` parameter is sent.
+ * The paths, verified live 11.10.2026, the exchange 25.10.2026. No `realm` parameter is sent.
  */
 const SEARCH = '/api/trade2/search/poe2/';
 const FETCH = '/api/trade2/fetch/';
 const EXCHANGE = '/api/trade2/exchange/';
 const DATA = '/api/trade2/data/';
-// S12c R3, R5: the merchant history, verified live 2026-10-17 (`old: TradeEgressClient.cs:384-390`, probe 42): no realm segment.
+// The merchant history, verified live 2026-10-17 (`old: TradeEgressClient.cs:384-390`): no realm segment.
 const HISTORY = '/api/trade2/history/';
 
-/** R1: a fetch asks 1 to 10 ids (verified live 11.10.2026: 11 ids answer 400, probe 34 `r6.json`). */
+/** A fetch asks 1 to 10 ids (verified live 11.10.2026: 11 ids answer 400). */
 const MAX_FETCH_IDS = 10;
 
-// S29 R7: the legacy stash endpoint, PoE1 only (`old: TradeEgressClient.cs:505-516`), so no member of `pathsFor`.
+// The legacy stash endpoint, PoE1 only (`old: TradeEgressClient.cs:505-516`), so no member of `pathsFor`.
 const STASH_ITEMS = '/character-window/get-stash-items';
 
-// Any base resolves a path the same way: the GGG host stays in the transport (R24).
+// Any base resolves a path the same way: the GGG host stays in the transport.
 const CANONICAL_BASE = 'https://canonical.invalid';
 
-// An encoded slash or backslash, or an empty segment, could reach another endpoint behind a proxy (R7).
+// An encoded slash or backslash, or an empty segment, could reach another endpoint behind a proxy.
 const UNSAFE = /\/\/|%2f|%5c/i;
 
-/** R7: the path part must equal `new URL(path, host).pathname`, so `.`/`..` never move the request. */
+/** The path part must equal `new URL(path, host).pathname`, so `.`/`..` never move the request. */
 export const canonical = (pathname: string, query: string): Result<string, Refused> => {
   if (UNSAFE.test(pathname) || new URL(pathname, CANONICAL_BASE).pathname !== pathname) {
     return { ok: false, error: invalidInput('path', 'not in canonical form') };
@@ -42,11 +41,11 @@ export const searchPath = (league: string): Result<string, Refused> =>
 export const exchangePath = (league: string): Result<string, Refused> =>
   canonical(EXCHANGE + encodeURIComponent(league), '');
 
-/** `GET /api/trade2/history/{league}` (S12c R3). */
+/** `GET /api/trade2/history/{league}`. */
 export const historyPath = (league: string): Result<string, Refused> =>
   canonical(HISTORY + encodeURIComponent(league), '');
 
-/** `GET {prefix}{id1,...,idN}?query={queryId}`, 1 <= N <= 10, ids joined by an unencoded `,` (S22 R1: one rule for both games). */
+/** `GET {prefix}{id1,...,idN}?query={queryId}`, 1 <= N <= 10, ids joined by an unencoded `,` (one rule for both games). */
 export const fetchPathUnder =
   (prefix: string) =>
   (ids: readonly string[], queryId: string): Result<string, Refused> => {
@@ -82,7 +81,7 @@ export const stashItemsPath = (o: {
   );
 };
 
-// S35 R2 (A1): the character window on the stash call's host (TRADE_HOST, `old: TradeEgressPolicy.cs:91`, `:188-205`),
+// The character window on the stash call's host (TRADE_HOST, `old: TradeEgressPolicy.cs:91`, `:188-205`),
 // the account RAW and percent-encoded (`old: TradeEgressClient.cs:592-597`: the dash form names another account).
 const CHARACTER_WINDOW = {
   'character-list': '/character-window/get-characters',
@@ -101,11 +100,11 @@ export const characterWindowPath = (o: {
   return canonical(CHARACTER_WINDOW[o.kind], `?${account}${character}`);
 };
 
-/** `GET /api/trade2/data/leagues` (R26). */
+/** `GET /api/trade2/data/leagues`. */
 export const leaguesPath = (): string => `${DATA}leagues`;
 
-/** S16 R24: `GET /my-account`, the session's own page (an HTML answer). */
+/** `GET /my-account`, the session's own page (an HTML answer). */
 export const myAccountPath = (): string => '/my-account';
 
-/** `GET /api/trade2/data/{stats|items}` (R26). */
+/** `GET /api/trade2/data/{stats|items}`. */
 export const tradeDataPath = (name: TradeDataName): string => DATA + name;

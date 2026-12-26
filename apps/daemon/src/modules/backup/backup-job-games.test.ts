@@ -1,4 +1,4 @@
-// @layer unit. S26 R5, AC5: the backup child job's spec per game, PoE2's as S10 R24 wrote it.
+// @layer unit. The backup child job's spec per game.
 import { describe, expect, it } from 'vitest';
 import { backupJobSpec } from './backup-job.ts';
 

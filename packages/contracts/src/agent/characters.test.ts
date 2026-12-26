@@ -1,4 +1,4 @@
-// @layer unit. S35 R1, R6: the character queries are strict, and the PoE1 and PoE2 answers parse their scrubbed fixtures.
+// @layer unit. The character queries are strict, and the PoE1 and PoE2 answers parse their scrubbed fixtures.
 import { readFixture } from '@exile-workbench/config/testing';
 import { describe, expect, it } from 'vitest';
 import { parseJsonText } from '../json.ts';
@@ -34,7 +34,7 @@ describe('agent characters', () => {
     expect(AgentCharactersQuerySchema.safeParse({ maxAgeMinutes: '1441' }).success).toBe(false);
     expect(AgentCharactersQuerySchema.safeParse({ maxAgeMinutes: '-1' }).success).toBe(false);
     expect(AgentCharacterQuerySchema.safeParse({}).success).toBe(false);
-    // S35 AC1, fixture errors.badRequest: an absent name reads `name is required`, as an empty one does.
+    // Fixture errors.badRequest: an absent name reads `name is required`, as an empty one does.
     expect(AgentCharacterQuerySchema.safeParse({}).error?.issues[0]?.message).toBe(
       'name is required',
     );

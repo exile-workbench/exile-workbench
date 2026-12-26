@@ -1,4 +1,4 @@
-// @layer unit. S4 "Fixture tests": every old-pricer copy matches its PROVENANCE.md sha256 and its zod schema, and no seller name or token survived the scrub.
+// @layer unit. Every old-pricer copy matches its PROVENANCE.md sha256 and its zod schema, and no seller name or token survived the scrub.
 import { parseJson } from '@exile-workbench/contracts';
 import { readFixture } from '@exile-workbench/config/testing';
 import { describe, expect, it } from 'vitest';

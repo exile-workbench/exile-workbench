@@ -1,4 +1,4 @@
-// @layer unit. S20 R4, R8-R14, AC5-AC8 (moved with the block, S21 AC29): PriceBlock draws one ew-ui card (status row, headline, details), its chips from
+// @layer unit. PriceBlock draws one ew-ui card (status row, headline, details), its chips from
 // structured members only, the price large, the refresh control and the details on the kit's recipes.
 // @vitest-environment happy-dom
 import { badgeVariants, buttonVariants } from '@exile-workbench/ui/recipes';
@@ -48,7 +48,7 @@ const EXCHANGE = {
   shown: { unit: 'exalted', price: 2.2, band: null, info: null },
 } as const;
 
-/** S21 R2: the PoE2 adapter's unitName, the unit word itself. */
+/** The PoE2 adapter's unitName, the unit word itself. */
 const same = (unit: string): string => unit;
 
 const NO_PRICE = { price: null, divine: null, basis: null, band: null } as const;
@@ -214,7 +214,7 @@ describe('panel layout', () => {
     );
     const cached = flagged.get('.ew-status .ew-cached');
     expect(cached.text()).toBe('checked 30 min ago');
-    // S20 R24: a borderless chip keeps the muted recipe without its border and side padding.
+    // A borderless chip keeps the muted recipe without its border and side padding.
     expect(cached.classes()).toEqual(expect.arrayContaining(['text-ew-2', 'border-0', 'px-0']));
     const thin = flagged.get('.ew-facts .ew-thin');
     expect(thin.text()).toBe('rarely traded');
@@ -324,7 +324,7 @@ describe('controls', () => {
     const list = candidates.get('.ew-details .ew-candidates');
     expect(list.classes()).toEqual(expect.arrayContaining(['flex', 'flex-wrap']));
     for (const button of list.findAll('.ew-candidate')) {
-      // Its height grows when the price takes a second line (S6 R49); one line is as high as every button.
+      // Its height grows when the price takes a second line; one line is as high as every button.
       const recipe = buttonVariants({ variant: 'outline', size: 'default' });
       const grown = recipe
         .replace('h-7', 'h-auto min-h-7 max-w-full flex-wrap')

@@ -1,4 +1,4 @@
-// @layer unit. S1 R23: the bank route bodies read the old record defaults and refuse bad members at their paths, the answers are strict.
+// @layer unit. The bank route bodies read the old record defaults and refuse bad members at their paths, the answers are strict.
 import { describe, expect, it } from 'vitest';
 import {
   bankGrantAnswerCase,

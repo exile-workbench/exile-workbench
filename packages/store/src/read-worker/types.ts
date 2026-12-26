@@ -1,4 +1,4 @@
-// Heavy-read types (S9 R17, R18, R23): a read is defined with its params schema and a sample, then registered under one erased shape.
+// Heavy-read types: a read is defined with its params schema and a sample, then registered under one erased shape.
 import type Database from 'better-sqlite3';
 import type { z } from 'zod';
 import type { Result } from '@exile-workbench/contracts';
@@ -25,7 +25,7 @@ export type ReadOpts = {
   readonly deadlineMs?: number;
 };
 
-/** The explicit map of every heavy read by name (E19). */
+/** The explicit map of every heavy read by name. */
 export type HeavyReadRegistry = Readonly<Record<string, RegisteredRead>>;
 
 /** The caller parses the value with the read's own result schema. */

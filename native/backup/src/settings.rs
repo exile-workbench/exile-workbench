@@ -1,6 +1,6 @@
-//! The settings copy (S9 R12): `settings.json`, when present, is copied to
+//! The settings copy: `settings.json`, when present, is copied to
 //! `settings\settings-<day>.json` and renamed only when the copy parses as JSON. One file serves both
-//! games, so only the PoE2 run copies it and sweeps its folder (S26 R4).
+//! games, so only the PoE2 run copies it and sweeps its folder.
 use crate::args::Game;
 use crate::copy::{Copier, CopyError};
 use ew_backup::clock::Clock;

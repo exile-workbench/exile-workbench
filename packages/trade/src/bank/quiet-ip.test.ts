@@ -1,4 +1,4 @@
-// @layer budget. AC59: 6 h of a quiet IP on the trade2 search and fetch tiers through the whole bank, against a server that counts every request.
+// @layer budget. 6 h of a quiet IP on the trade2 search and fetch tiers through the whole bank, against a server that counts every request.
 import type { Family, Priority } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';
 import { flush } from '@exile-workbench/config/testing';
@@ -21,7 +21,7 @@ const SLOW_SAVE_SHARE = 0.02;
 
 const OWN: TransportIdentity = { id: 'own', account: 'acc', exit: 'direct' } as const;
 
-// The recorded trade2 tiers, 10.10.2026 (spec Evidence, the trade2 notes).
+// The recorded trade2 tiers, 10.10.2026.
 const TIERS = [
   {
     family: 'search',

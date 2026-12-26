@@ -1,4 +1,4 @@
-// @layer unit. S4 R1, R11, R15, R18: `priceWalk` composes preflight, rung 0, the dial, the strict anchor, the thin
+// @layer unit. `priceWalk` composes preflight, rung 0, the dial, the strict anchor, the thin
 // schedule, the drop loop, the tail, `finish` and `assembleRun` into one pure generator.
 import {
   LeagueIdSchema,
@@ -159,7 +159,7 @@ describe('priceWalk', () => {
       ['drop', 6, 0],
       ['drop', 2, 7],
     ]);
-    // A 0-total answer names no query id (S1 R6): the drop loop still runs over the opening rung (R18).
+    // A 0-total answer names no query id: the drop loop still runs over the opening rung.
     expect(run.status).toBe('ok');
     expect(run.steps[3]?.dropped).toStrictEqual([CHAOS.text, FIRE.text]);
     expect(run.steps[4]?.dropped).toStrictEqual([COLD.text, STR.text, LIFE.text, RARITY.text]);

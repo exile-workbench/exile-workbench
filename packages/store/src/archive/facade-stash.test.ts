@@ -1,4 +1,4 @@
-// @layer module. S29 R7: a poe1 stash record appended through the test store pair lands in archive\poe1\trade-stash and submits no ingest op.
+// @layer module. A poe1 stash record appended through the test store pair lands in archive\poe1\trade-stash and submits no ingest op.
 // eslint-disable-next-line no-restricted-imports -- the test owns a temp data dir and reads the archive files back
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';

@@ -93,7 +93,7 @@ describe('brand icons', () => {
     );
     expect(same).toEqual([false, false, false, true, true, true, true]);
 
-    // A small source that does not render is named, not icon.svg (review W3).
+    // A small source that does not render is named, not icon.svg.
     const broken = join(own, 'broken-small.svg');
     writeFileSync(broken, '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 0 0">');
     expect(() => {

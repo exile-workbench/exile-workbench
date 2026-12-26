@@ -1,4 +1,4 @@
-// Listing extraction (S5 R11, data listing_snapshots): one fetch answer entry read member by member into its row's scalars.
+// Listing extraction (listing_snapshots): one fetch answer entry read member by member into its row's scalars.
 import type { Insertable } from 'kysely';
 import type { TradeDb } from './listings.ts';
 
@@ -19,7 +19,7 @@ export type ExtractedListing = Required<
 
 type JsonObject = Readonly<Record<string, unknown>>;
 
-// R11: S1 owns this order, other `*Mods` arrays follow in key order.
+// The contract owns this order, other `*Mods` arrays follow in key order.
 const KNOWN_MOD_KEYS: readonly string[] = [
   'explicitMods',
   'implicitMods',
@@ -27,7 +27,7 @@ const KNOWN_MOD_KEYS: readonly string[] = [
   'runeMods',
 ] as const;
 const MODS_SUFFIX = 'Mods';
-// data: `flags` leaves out the two members every listed item carries.
+// `flags` leaves out the two members every listed item carries.
 const NOT_FLAGS: readonly string[] = ['identified', 'verified'] as const;
 
 const isObject = (value: unknown): value is JsonObject =>
@@ -58,7 +58,7 @@ const numberAt = (from: JsonObject | null, key: string): number | null => {
   return typeof value === 'number' && Number.isFinite(value) ? value : null;
 };
 
-/** STRICT INTEGER columns refuse a fraction: one would cost the whole fetch op its rows (R7). */
+/** STRICT INTEGER columns refuse a fraction: one would cost the whole fetch op its rows. */
 const integerAt = (from: JsonObject | null, key: string): number | null => {
   const value = numberAt(from, key);
   return value !== null && Number.isSafeInteger(value) ? value : null;
@@ -72,7 +72,7 @@ const booleanAt = (from: JsonObject | null, key: string): number | null => {
   return value ? 1 : 0;
 };
 
-/** data: 1 for an object, 0 for null or false, NULL when absent (or any other value). */
+/** 1 for an object, 0 for null or false, NULL when absent (or any other value). */
 const sellerOnline = (account: JsonObject | null): number | null => {
   if (account === null || !('online' in account)) {
     return null;
@@ -141,8 +141,8 @@ const modLinesOf = (item: JsonObject | null): string => {
 };
 
 /**
- * The row values of `result[i]`, or null when the entry gives no row: a `null` entry (edges) or one
- * without a string `id`, whose NOT NULL `listing_id` would refuse the fetch op's every row (R7).
+ * The row values of `result[i]`, or null when the entry gives no row: a `null` entry or one
+ * without a string `id`, whose NOT NULL `listing_id` would refuse the fetch op's every row.
  */
 export const extractListing = (entry: unknown, i: number): ExtractedListing | null => {
   if (!isObject(entry)) {

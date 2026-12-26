@@ -1,5 +1,5 @@
-// @layer e2e (it spawns the kysely-codegen CLI and tsc as real child processes). The store types generator (S5 R5, AC11, AC12): --verify refuses stale types or module tables, and a price query cannot read trade's table.
-// eslint-disable-next-line no-restricted-imports -- the test copies the migration folders into its own temp root (S5 AC11)
+// @layer e2e (it spawns the kysely-codegen CLI and tsc as real child processes). The store types generator: --verify refuses stale types or module tables, and a price query cannot read trade's table.
+// eslint-disable-next-line no-restricted-imports -- the test copies the migration folders into its own temp root
 import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';

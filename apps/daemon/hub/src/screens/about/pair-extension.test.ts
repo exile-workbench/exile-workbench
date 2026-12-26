@@ -1,4 +1,4 @@
-// @layer unit. S32 R6, AC5 (the Hub part): the pair row sends kind pair with the held token to EXTENSION_ID, shows the extension's answer, and never shows or logs the token.
+// @layer unit. The pair row sends kind pair with the held token to EXTENSION_ID, shows the extension's answer, and never shows or logs the token.
 // @vitest-environment happy-dom
 import { EXTENSION_ID, type PairMessage } from '@exile-workbench/contracts/browser-ext';
 import { mount } from '@vue/test-utils';

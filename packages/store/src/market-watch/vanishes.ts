@@ -1,4 +1,4 @@
-// The market_vanishes append (S12b R13): a step of the replay's one transaction (R14). One row per
+// The market_vanishes append: a step of the replay's one transaction. One row per
 // (league, listing_id, mod_vector): an id whose row exists, or a repeat inside one call, is skipped.
 import { sql } from 'kysely';
 import type { LeagueId, ListingId } from '@exile-workbench/contracts';

@@ -1,4 +1,4 @@
-// @layer e2e. S43 AC38: every command on a real PoB, and what stands on the disk around the module's own folder after it.
+// @layer e2e. Every command on a real PoB, and what stands on the disk around the module's own folder after it.
 import { mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { loadScaledMs } from '@exile-workbench/config/testing';

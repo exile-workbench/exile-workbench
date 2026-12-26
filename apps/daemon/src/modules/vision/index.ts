@@ -1,4 +1,4 @@
-// The vision module (S39 R15-R23): POST /vision/read reads the game's window with ew-vision.exe, names what stands there and prices it by name from poe.ninja; off with its reason, it answers "not sure" and stops nothing else.
+// The vision module: POST /vision/read reads the game's window with ew-vision.exe, names what stands there and prices it by name from poe.ninja; off with its reason, it answers "not sure" and stops nothing else.
 import { z } from 'zod';
 import type { Game, Result } from '@exile-workbench/contracts';
 import type { VisionAnswer, VisionRequest } from '@exile-workbench/contracts/vision';
@@ -20,7 +20,7 @@ import { createPriceByName, type PriceByName } from './prices.ts';
 import { createReader, type Reader } from './reader.ts';
 import { registerVisionRoute } from './route.ts';
 
-/** R25: the installer ships the program always, `enabled` turns it on. `keepUnsure` (R24): the program may keep the picture of a "not sure". */
+/** The installer ships the program always, `enabled` turns it on. `keepUnsure`: the program may keep the picture of a "not sure". */
 const VisionSettingsSchema = z.strictObject({
   enabled: z.boolean().default(false),
   keepUnsure: z.boolean().default(false),
@@ -56,7 +56,7 @@ type ReadParts = {
   readonly reader: Reader;
   readonly names: (game: Game) => Result<NameIndex, string>;
   readonly price: PriceByName;
-  /** R24: the data folder while pictures may be kept, else null. */
+  /** The data folder while pictures may be kept, else null. */
   readonly keepIn: string | null;
 };
 
@@ -89,7 +89,7 @@ const readScreen = async (
   });
 };
 
-/** R20: why no program runs, null when it may. */
+/** Why no program runs, null when it may. */
 const refusalOf = ({ enabled }: VisionSettings, program: Result<string, string>): string | null => {
   if (!enabled) {
     return 'switched off in Configure';
@@ -150,7 +150,7 @@ export const visionDefinition = (seam: VisionSeam = {}): ModuleDefinition<Vision
       state.off = why;
       ctx.status.off(why);
     };
-    // R8: the recogniser is asked for beside the start, never before it.
+    // The recogniser is asked for beside the start, never before it.
     parts.reader.check().then(
       (refused) => {
         // A check ended by a read or the stop, or slow beside the rest of the start, says nothing about the program.

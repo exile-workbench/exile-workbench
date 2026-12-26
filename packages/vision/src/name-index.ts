@@ -1,9 +1,9 @@
-// The name index of one game (S39 R9, R10): every item name folded to letters and digits, the nearest name of a read text and how far it leads the next different one: foldName, createNameIndex, isAccepted.
+// The name index of one game: every item name folded to letters and digits, the nearest name of a read text and how far it leads the next different one: foldName, createNameIndex, isAccepted.
 import type { GemKind, ItemName } from '@exile-workbench/game-data';
 import { ratio } from './similarity.ts';
 import { foldText, isSameWords } from './words.ts';
 
-/** R9: below this a name is never accepted. At 80 a name missing from the data was answered with a neighbour's (the probe). */
+/** Below this a name is never accepted. At 80 a name missing from the data was answered with a neighbour's (the probe). */
 export const MIN_SCORE = 85;
 const MIN_LEAD = 6;
 /** From this score the read text is the name itself, however near its neighbours are. */
@@ -46,7 +46,7 @@ export type NameIndex = Lookup & {
   readonly gems: Readonly<Record<GemKind, Lookup>>;
 };
 
-/** R9's rule: the name itself, or one near it alone and the same word for word. */
+/** the rule: the name itself, or one near it alone and the same word for word. */
 export const isAccepted = ({ score, lead, sameWords }: NameMatch): boolean =>
   score >= SAME_SCORE || (score >= MIN_SCORE && lead >= MIN_LEAD && sameWords);
 

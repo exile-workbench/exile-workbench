@@ -1,4 +1,4 @@
-// Test support (S4 D1): drives the walk's pure generator synchronously over scripted answers.
+// Test support: drives the walk's pure generator synchronously over scripted answers.
 import type { Answer, Command } from '../types.ts';
 
 /** A walk yields at most a few dozen commands: past this the generator is looping, not walking. */

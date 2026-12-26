@@ -1,4 +1,4 @@
-//! The reading port (D-S39-2): another recogniser replaces Windows' behind [`Reader`].
+//! The reading port: another recogniser replaces Windows' behind [`Reader`].
 use crate::output::Failure;
 use crate::picture::Picture;
 

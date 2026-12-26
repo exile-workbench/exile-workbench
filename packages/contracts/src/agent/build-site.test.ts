@@ -1,4 +1,4 @@
-// @layer unit. S43 R15, R20, R52: the build-site door's query, answer and refusals over the hand-written fixture, and each of its codes is one a command can answer.
+// @layer unit. The build-site door's query, answer and refusals over the hand-written fixture, and each of its codes is one a command can answer.
 import { describe, expect, it } from 'vitest';
 import { agentBuildSiteCases, BUILD_SITE_CODES } from '../../fixtures/agent-build-site.cases.ts';
 import { runCase } from '../../fixtures/mutate.ts';

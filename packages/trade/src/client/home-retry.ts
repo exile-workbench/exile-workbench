@@ -1,4 +1,4 @@
-// Which end of a send on a non-home identity is asked once more on home (S27 R17). Pure.
+// Which end of a send on a non-home identity is asked once more on home. Pure.
 import { isForeignAnswer } from './classify.ts';
 import type { Sent } from './send-timed.ts';
 

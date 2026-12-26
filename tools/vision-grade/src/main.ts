@@ -1,4 +1,4 @@
-// vision-grade (S39 AC16): the composition root. Reads the labelled frames and the recorded OCR lines, decides each with the daemon's own rule over the real item tables and prints counts; --frames prints every frame's verdict. Read-only, names and numbers only.
+// vision-grade: the composition root. Reads the labelled frames and the recorded OCR lines, decides each with the daemon's own rule over the real item tables and prints counts; --frames prints every frame's verdict. Read-only, names and numbers only.
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';

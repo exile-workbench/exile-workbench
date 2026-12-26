@@ -1,4 +1,4 @@
-// @layer unit. S12b R23, AC26: the section's defaults and its range.
+// @layer unit. The section's defaults and its range.
 import { describe, expect, it } from 'vitest';
 import { MarketWatchSettingsSchema } from './settings.ts';
 

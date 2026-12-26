@@ -1,4 +1,4 @@
-// Test kit of the PoE1 listing input (S28 R4a): the captured rows of `test/fixtures/poe1/listings/` by name, a row's
+// Test kit of the PoE1 listing input: the captured rows of `test/fixtures/poe1/listings/` by name, a row's
 // rebuilt text and its plain copy. Test code only: nothing in the package imports it.
 import { readFixture } from '@exile-workbench/config/testing';
 import { parseJson, parseJsonText } from '@exile-workbench/contracts';

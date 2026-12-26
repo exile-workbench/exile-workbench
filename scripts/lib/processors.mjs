@@ -5,9 +5,9 @@ import { availableParallelism, constants, freemem, setPriority } from 'node:os';
 import { URL } from 'node:url';
 import { Worker } from 'node:worker_threads';
 
-// 24.12.2026: six workers of the PoB leg and their engines held 5.4 GB.
+// Six workers of the PoB leg and their engines held 5.4 GB.
 const WORKER_BYTES = 1_000_000_000;
-/** One worker of the PoB leg with its real engine. 25.12.2026: 22 of them left 0.1 to 0.7 GB of 32 free, and the leg took 524 s against 435 s with 16. */
+/** One worker of the PoB leg with its real engine. With 22 of them 32 GB ran out and the leg took longer than with 16. */
 export const POB_WORKER_BYTES = 1_400_000_000;
 
 /** Workers share the processors with each other and with the engines and browsers the tests start: this much slower, at least. */
@@ -15,7 +15,7 @@ export const CROWD = 2;
 /** The hang guard of one vitest run over many files. */
 export const SUITE_LIMIT_MS = 3_600_000;
 
-/** The memory in GB of a run whose job has a cap: with-timeout.exe has one, and Windows shows it to no node API (25.12.2026). */
+/** The memory in GB of a run whose job has a cap: with-timeout.exe has one, and Windows shows it to no node API. */
 const MEMORY_ENV = 'EW_MEMORY_GB';
 // Past the cap the whole run is killed, and vitest's own process is no worker.
 const SPARE_GB = 2;
@@ -53,7 +53,7 @@ export const freeWorkers = (
   return { workers, line: `${String(workers)} of ${String(threads)} threads${why}` };
 };
 
-/** This process and all it starts from now on run below his game and his desktop: Windows hands the class down. */
+/** This process and all it starts from now on run below the game and the desktop: Windows hands the class down. */
 export const giveWay = () => {
   setPriority(constants.priority.PRIORITY_BELOW_NORMAL);
 };

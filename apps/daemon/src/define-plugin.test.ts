@@ -1,4 +1,4 @@
-// @layer unit. S48 D-S48-1, R4 (`shape`), R8: a plugin's default export is defineModule's shape with S48's changes, checked before any register runs.
+// @layer unit. A plugin's default export is a module definition under the plugin contract, checked before any register runs.
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';
 import { definePlugin } from './define-plugin.ts';

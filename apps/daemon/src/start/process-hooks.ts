@@ -1,4 +1,4 @@
-// The daemon's process hooks (S7 R8, R9): SIGINT and SIGTERM take the stop path, an uncaught exception or unhandled rejection the fatal path; all four leave when the daemon has exited.
+// The daemon's process hooks: SIGINT and SIGTERM take the stop path, an uncaught exception or unhandled rejection the fatal path; all four leave when the daemon has exited.
 import type { StopReason } from '../define-module.ts';
 
 type HookEvent = 'SIGINT' | 'SIGTERM' | 'uncaughtException' | 'unhandledRejection';

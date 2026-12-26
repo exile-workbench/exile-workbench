@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// The wealth chart (S31 R5): the known totals as a line over time, one hover zone per snapshot labelled with its time and total.
+// The wealth chart: the known totals as a line over time, one hover zone per snapshot labelled with its time and total.
 import { computed } from 'vue';
 import { fmtDateTime } from '../../shell/time.ts';
 import { chaosText, type ChartPoint } from './stash-view.ts';

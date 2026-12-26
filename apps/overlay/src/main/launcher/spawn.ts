@@ -1,4 +1,4 @@
-// The daemon spawner (S6 R25, X43), an Adapter over child_process: the pinned node.exe runs the bundle windowless and detached, stdin and stdout ignored, the first 4096 characters of stderr kept.
+// The daemon spawner, an Adapter over child_process: the pinned node.exe runs the bundle windowless and detached, stdin and stdout ignored, the first 4096 characters of stderr kept.
 import { execFile, spawn, type ChildProcess, type SpawnOptions } from 'node:child_process';
 import { messageOf } from '../error-text.ts';
 
@@ -28,7 +28,7 @@ type SpawnedDaemon = {
   readonly exited: Promise<DaemonExit>;
   /** Lets the overlay quit without waiting on a daemon that outlives it. */
   readonly release: () => void;
-  /** S6 R25: ends a child the overlay's quit could not stop by POST /shutdown (it was not listening yet). */
+  /** Ends a child the overlay's quit could not stop by POST /shutdown (it was not listening yet). */
   readonly kill: () => void;
 };
 
@@ -79,7 +79,7 @@ const listDaemons = async (signal: AbortSignal): Promise<readonly DaemonProcess[
     );
   });
 
-/** Ends a process at once; its own children end with it (S10 R6b's job). Null, or why it was not ended. */
+/** Ends a process at once; its own children end with it. Null, or why it was not ended. */
 const killProcess = (pid: number): string | null => {
   try {
     process.kill(pid);

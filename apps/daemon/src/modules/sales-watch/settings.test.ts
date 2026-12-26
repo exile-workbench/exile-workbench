@@ -1,4 +1,4 @@
-// @layer unit. S12c R20 / AC22: the sales-watch section is off when absent and refuses an unknown key.
+// @layer unit. The sales-watch section is off when absent and refuses an unknown key.
 import { describe, expect, it } from 'vitest';
 import { SalesWatchSettingsSchema } from './settings.ts';
 

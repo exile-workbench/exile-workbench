@@ -1,4 +1,4 @@
-// @layer unit. S31 AC7, R7: the Snapshots loader's pages, the items read to their last page, the pick rules and the late answers.
+// @layer unit. The Snapshots loader's pages, the items read to their last page, the pick rules and the late answers.
 import { describe, expect, it } from 'vitest';
 import { fakeDaemon, ok, statusOf, type Reply } from '../../hub-daemon.testing.ts';
 import { readErrorText } from '../../shell/api.ts';

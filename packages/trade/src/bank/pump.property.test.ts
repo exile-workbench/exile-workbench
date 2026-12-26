@@ -1,4 +1,4 @@
-// @layer unit. Pump properties over the fake clock (R16, R17): AC29 the grant-time background ceiling, AC30 I2 and I4 over any sequence of grants, observations and clock steps.
+// @layer unit. Pump properties over the fake clock: the grant-time background ceiling, the pacing invariants over any sequence of grants, observations and clock steps.
 import type { Family, Priority } from '@exile-workbench/contracts';
 import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
@@ -92,7 +92,7 @@ const scriptedSettle = (clock: SteppedClock, latencies: readonly number[]) => {
 type Row = readonly [number, number, number];
 type Tier = { readonly account: readonly Row[]; readonly ip: readonly Row[] };
 
-// The recorded trade2 tiers (spec Evidence, the trade2 notes, 10.10.2026): max:period:timeout.
+// The recorded trade2 tiers: max:period:timeout.
 const TIERS = {
   search: {
     account: [[3, 5, 60]],
@@ -112,7 +112,7 @@ const TIERS = {
       [1000, 10800, 1800],
     ],
   },
-  // Not recorded: a wide synthetic tier, so background admissions come fast enough to reach the ceiling (I2).
+  // Not recorded: a wide synthetic tier, so background admissions come fast enough to reach the ceiling.
   wide: {
     account: [],
     ip: [
@@ -197,7 +197,7 @@ const stepArb: fc.Arbitrary<Step> = fc.oneof(
     }),
   },
   {
-    // Background searches in bursts, so the hourly ceiling is met and refused often enough to prove I2.
+    // Background searches in bursts, so the hourly ceiling is met and refused often enough to prove it holds.
     weight: 3,
     arbitrary: fc.record({
       kind: fc.constant('enqueue' as const),
@@ -384,8 +384,8 @@ describe('pump properties', () => {
     await fc.assert(
       fc.asyncProperty(
         fc.array(stepArb, { minLength: 20, maxLength: 80 }),
-        // Save latencies within the R24 bound (500 ms) and past it up to AC62's 3000 ms: whatever the
-        // persistence port answers, the pump alone must keep I4 by refusing a pass that resolves late.
+        // Save latencies within the bound (500 ms) and past it up to 3000 ms: whatever the
+        // persistence port answers, the pump alone must keep the wait bound by refusing a pass that resolves late.
         fc.array(
           fc.oneof(
             fc.integer({ min: 5, max: PASS_RESOLUTION_BOUND_MS }),
@@ -400,7 +400,7 @@ describe('pump properties', () => {
             (o) => o.grant.kind === 'refused' && o.grant.reason === 'background-ceiling',
           ).length;
           for (const identity of IDENTITIES) {
-            // I2: the ceiling counts at the pass, so any 9 background search passes span a full hour.
+            // The ceiling counts at the pass, so any 9 background search passes span a full hour.
             const at = granted
               .filter(
                 (o) =>
@@ -420,7 +420,7 @@ describe('pump properties', () => {
               }
             });
           }
-          // I4: a click or agent grant resolves at most 30000 ms after its admission.
+          // A click or agent grant resolves at most 30000 ms after its admission.
           for (const o of granted.filter((g) => g.req.priority !== 'background')) {
             stats.interactiveGrants += 1;
             const resolvedAt = passes.get(o.req)?.resolvedAt ?? Number.NaN;

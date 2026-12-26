@@ -1,8 +1,8 @@
-// poe1PassAge (S23 R29, ADR-0011): an old PoE1 pass still answers with a warning naming its age; no pass refuses a
+// poe1PassAge (ADR-0011): an old PoE1 pass still answers with a warning naming its age; no pass refuses a
 // ladder or exact input `no-rates` and answers an exchange input `no-market`.
 import type { LeagueId } from '@exile-workbench/contracts';
 
-/** A pass older than this still answers, with the old-market warning (spec timer table). */
+/** A pass older than this still answers, with the old-market warning. */
 const POE1_PASS_OLD_MS = 86_400_000;
 
 const HOUR_MS = 3_600_000;

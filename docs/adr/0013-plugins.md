@@ -1,7 +1,6 @@
 # ADR-0013: Plugins
 
-Status: accepted. Replaces S27's
-local-module seam. Adds a second, closed exception to TS-MOD-10 and TS-MOD-12 (`docs/standard/modules.md`).
+Status: accepted. Replaces the bank's local-module seam. Adds a second, closed exception to TS-MOD-10 and TS-MOD-12 (`docs/standard/modules.md`).
 
 ## Decision
 
@@ -20,12 +19,12 @@ local-module seam. Adds a second, closed exception to TS-MOD-10 and TS-MOD-12 (`
   `/status` and the Hub, and the daemon goes on. A plugin is always optional.
 - **UI from the start.** A plugin may add one Hub page (its own ES module, served by the daemon on the Hub's origin) and
   one overlay panel (its own ES module, loaded into the overlay renderer through overlay main's `/ew/` routes; the token stays in main). A plugin also registers MCP commands, declares its own bank family and may write the public stores.
-  A plugin may also fill a declared slot of a built-in Hub screen (S48 R31), through the same page host.
+  A plugin may also fill a declared slot of a built-in Hub screen, through the same page host.
 
 ## Why
 
 - Features of one user that are of no use to others need routes, settings, jobs and
-  tables, which S27's local modules (`apps/daemon/src/start/local-modules.ts`: a list of `.mjs` paths, `{ name, start }`,
+  tables, which the bank's local modules (`apps/daemon/src/start/local-modules.ts`: a list of `.mjs` paths, `{ name, start }`,
   transports only) do not offer. Two contracts would drift; the module contract already exists and is tested.
 - A folder with a manifest is what an outside author can ship without editing this repo or a JSON list by hand.
 - A process boundary (a child per plugin, IPC for every context member) would rebuild the module context as a
@@ -33,12 +32,12 @@ local-module seam. Adds a second, closed exception to TS-MOD-10 and TS-MOD-12 (`
 
 ## Counter-argument
 
-In-process plugins can crash the daemon (an uncaught exception takes S7 R9's fatal path), read every file the user can
+In-process plugins can crash the daemon (an uncaught exception takes the daemon's fatal path), read every file the user can
 read and slow every route. A sandbox (a worker thread or a child process with a capability bridge) would contain that.
 The answer: the user enables each plugin by name and version, a crash attributed to a plugin disables it at the next
-start and a crash no stack attributes soon after a start makes the next start a safe one without plugins (S48 R17,
-R21), and the contract, not the runtime, is what the repo promises. The rejected alternatives are a child
-process per plugin (a protocol for the whole context) and keeping S27's local modules beside a second plugin contract.
+start and a crash no stack attributes soon after a start makes the next start a safe one without plugins),
+and the contract, not the runtime, is what the repo promises. The rejected alternatives are a child
+process per plugin (a protocol for the whole context) and keeping the bank's local modules beside a second plugin contract.
 
 ## Scope of the exception to TS-MOD-10 and TS-MOD-12
 
@@ -48,17 +47,17 @@ process per plugin (a protocol for the whole context) and keeping S27's local mo
 - One directory read for discovery: the children of `<dataDir>\plugins\`. Built-in modules stay listed in `modules.ts`.
 - No other file gains either exception; the lint and fitness checks name these three files and refuse a fourth.
 
-## Exception to S14 R19
+## Exception to the token rule
 
-S14 R19 keeps the daemon token in the Hub shell's memory only (`apps/daemon/hub/src/shell/token.ts:1-15`). A plugin's Hub
+The Hub keeps the daemon token in the Hub shell's memory only (`apps/daemon/hub/src/shell/token.ts:1-15`). A plugin's Hub
 page runs in the same page and realm and can capture the token by wrapping `fetch` (the shell sends it on every call,
-`apps/daemon/hub/src/shell/api.ts:58-61`). That is accepted for enabled plugins only, as the same trust D4 gives their
-daemon half, and the Hub's enable dialog says so (S48 R12). No built-in screen changes.
+`apps/daemon/hub/src/shell/api.ts:58-61`). That is accepted for enabled plugins only, as the same trust as their
+daemon half, and the Hub's enable dialog says so. No built-in screen changes.
 
 ## Exception to TS-MOD-16
 
 A plugin may write the public stores through its context, so a public table can
 have a writer beside its owning module. The rows carry no writer; each plugin write is counted and logged with the
-plugin's name (S48 R22). Built-in modules keep TS-MOD-16 unchanged.
+plugin's name. Built-in modules keep TS-MOD-16 unchanged.
 A plugin's SQL could also `ATTACH` a public store file to its own store's connection; better-sqlite3 cannot refuse that,
 and it is inside this exception and the no-sandbox line above, not a second hole.

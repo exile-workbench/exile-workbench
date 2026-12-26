@@ -1,4 +1,4 @@
-// The codegen schema file (S5 R5): the gen script migrates a temp file database here, because only the store opens SQLite.
+// The codegen schema file: the gen script migrates a temp file database here, because only the store opens SQLite.
 import { fileURLToPath } from 'node:url';
 import Database from 'better-sqlite3';
 import { parseJson, type Result } from '@exile-workbench/contracts';

@@ -1,4 +1,4 @@
-// @layer unit. S1 R17, AC17: PriceRefusal carries a reason with its R17 status, a 429 carries retryAfterSec, and rateLimitedRefusal builds it from milliseconds.
+// @layer unit. PriceRefusal carries a reason with its status, a 429 carries retryAfterSec, and rateLimitedRefusal builds it from milliseconds.
 import { readFixture } from '@exile-workbench/config/testing';
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';

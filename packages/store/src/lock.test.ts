@@ -1,4 +1,4 @@
-// @layer module. S5 R2: the lock wait is one 10000 ms window for the whole open, the retry after a bad lock moved aside included.
+// @layer module. The lock wait is one 10000 ms window for the whole open, the retry after a bad lock moved aside included.
 // eslint-disable-next-line no-restricted-imports -- the test builds a temp data dir with a bad daemon.lock in it
 import { mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';

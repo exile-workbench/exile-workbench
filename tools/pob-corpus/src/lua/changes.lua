@@ -1,5 +1,5 @@
--- The what-if changes of the corpus (the corpus spec C3): each presses the buttons of PoB's own window, so the
--- expected numbers come from the functions a player's click runs. Line numbers are those of the pins in engine-facts.md.
+-- The what-if changes of the corpus: each presses the buttons of PoB's own window, so the
+-- expected numbers come from the functions a player's click runs.
 -- Written from PoB's files alone: nothing here may come from the pob module, whose numbers it judges.
 -- Answers one function per kind; `measure.lua` runs the frame after it.
 local function press(button, what)

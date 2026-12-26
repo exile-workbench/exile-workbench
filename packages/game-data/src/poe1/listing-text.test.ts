@@ -1,4 +1,4 @@
-// @layer unit. S28 R4a: each implicit of a listed item is headed by its own flag (advancedTextOf), on variants of captured rows.
+// @layer unit. Each implicit of a listed item is headed by its own flag (advancedTextOf), on variants of captured rows.
 import { describe, expect, it } from 'vitest';
 import { readPackage } from './apt-core.testkit.ts';
 import { plainOf, rowOf, rowTexts } from './listing-rows.testkit.ts';

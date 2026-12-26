@@ -1,4 +1,4 @@
-// @layer unit. S16 R41 (review W3): after a done Switch the price check asks once more for the same item, in the new
+// @layer unit. After a done Switch the price check asks once more for the same item, in the new
 // league, so no refusal of the old league stays under the green "switched" line. A refused Switch asks nothing.
 // @vitest-environment happy-dom
 import type { LeagueWatch, PriceRequest } from '@exile-workbench/contracts';
@@ -134,7 +134,7 @@ describe('re-ask after a league switch', () => {
   });
 
   it('a done Switch asks the same item once more and tells the overlay window; a refused one does neither', async () => {
-    // Review (b): the window's header re-reads the league on this event (ee2/0010, apt/0013).
+    // The window's header re-reads the league on this event (ee2/0010, apt/0013).
     const heard = vi.fn<() => void>();
     window.addEventListener('ew-league-switched', heard);
     const done = rigOf(200);
@@ -143,7 +143,7 @@ describe('re-ask after a league switch', () => {
     });
     await flush();
     expect(done.state.prices).toBe(1);
-    // The notice draws above the block: its Switch is the first button, naming the league (W4).
+    // The notice draws above the block: its Switch is the first button, naming the league.
     expect(check.get('button').text()).toBe(`Switch to ${NEW}`);
     await check.get('button').trigger('click');
     await flush();
@@ -164,7 +164,7 @@ describe('re-ask after a league switch', () => {
     other.unmount();
     window.removeEventListener('ew-league-switched', heard);
   });
-  // Review (a): the re-ask is the panel's own, not the user's press: auto-copy (S6 R31) writes nothing for it.
+  // The re-ask is the panel's own, not the user's press: auto-copy writes nothing for it.
   it('the re-ask after a done Switch shows the new price but never writes the clipboard', async () => {
     const done = rigOf(200, OK_ANSWER);
     const check = mount(PriceCheck, {

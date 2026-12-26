@@ -1,4 +1,4 @@
-// @layer module (SQLite is the subject: an in-memory database migrated from the real migration files). S8 R10: the ninja_passes table, its insert through the writer and its newest read.
+// @layer module (SQLite is the subject: an in-memory database migrated from the real migration files). The ninja_passes table, its insert through the writer and its newest read.
 import { fileURLToPath } from 'node:url';
 import Database from 'better-sqlite3';
 import { describe, expect, it } from 'vitest';
@@ -155,7 +155,7 @@ describe('ninja passes', () => {
 
   it('a rejected op is Err StoreWriteError', async () => {
     const h = harness();
-    // STRICT refuses a TEXT in a REAL column: the database rejects the op (S5 R7).
+    // STRICT refuses a TEXT in a REAL column: the database rejects the op.
     const bad: NinjaPassInsert = Object.assign(pass({}), { divine_chaos: 'many' });
 
     const result = await h.insert(bad);

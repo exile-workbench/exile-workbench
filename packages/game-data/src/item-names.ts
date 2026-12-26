@@ -1,4 +1,4 @@
-// The names a screen can show (S39 R10): every item, unique, gem and divination card of an items table with its kind, its trade tag and a unique's bases: itemNamesOf.
+// The names a screen can show: every item, unique, gem and divination card of an items table with its kind, its trade tag and a unique's bases: itemNamesOf.
 import { CurrencyIdSchema, type CurrencyId } from '@exile-workbench/contracts';
 import { doLinesVary } from '@exile-workbench/contracts/lines-vary';
 import { z } from 'zod';

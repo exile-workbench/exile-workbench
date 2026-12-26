@@ -1,4 +1,4 @@
-// The stash_snapshots ops (S29 R10): a walk opens one row and closes it exactly once, a row left open by a crash closes `interrupted`.
+// The stash_snapshots ops: a walk opens one row and closes it exactly once, a row left open by a crash closes `interrupted`.
 import type { CompiledQuery } from 'kysely';
 import type { LeagueId } from '@exile-workbench/contracts';
 import type { SqlOp } from '../writer/ops.ts';
@@ -25,7 +25,7 @@ export const openSnapshotOp = (
   };
 };
 
-// The guard on closed_at_ms is R10's exactly once: a second close changes no row.
+// The guard on closed_at_ms is the exactly once: a second close changes no row.
 const closeQuery = (id: number, close: SnapshotClose): CompiledQuery =>
   stashDb()
     .updateTable('stash_snapshots')
@@ -68,7 +68,7 @@ const interruptedQuery = (nowMs: number): CompiledQuery =>
     .where('closed_at_ms', 'is', null)
     .compile();
 
-/** R10: every open snapshot, whatever its league; after it ran, how many it closed. */
+/** Every open snapshot, whatever its league; after it ran, how many it closed. */
 export const closeInterruptedOp = (nowMs: number): SqlOp & { readonly result: () => number } => {
   const state = { changes: 0 };
   return {

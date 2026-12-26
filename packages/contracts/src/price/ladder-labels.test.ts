@@ -1,4 +1,4 @@
-// @layer unit. S23 AC26, AC27 (R31-R33): the soften and refused-market labels read S21's facts, `total` the
+// @layer unit. The soften and refused-market labels read the facts, `total` the
 // swap-refused step's, never a change of price or band.
 import { readFixture } from '@exile-workbench/config/testing';
 import { describe, expect, it } from 'vitest';

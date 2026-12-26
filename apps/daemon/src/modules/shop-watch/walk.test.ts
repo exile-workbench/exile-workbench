@@ -1,4 +1,4 @@
-// @layer unit. The shop walk over the scripted trade2 market (S12a R9-R12, R33): pages, cursors, the tail, refusals, stops.
+// @layer unit. The shop walk over the scripted trade2 market: pages, cursors, the tail, refusals, stops.
 import type { ClientError } from '@exile-workbench/trade';
 import { describe, expect, it } from 'vitest';
 import {

@@ -1,4 +1,4 @@
-// @layer unit. S37 AC14 (R11): a poe.ninja table quoted in exalted is read in divines at its own pass's exalted per
+// @layer unit. A poe.ninja table quoted in exalted is read in divines at its own pass's exalted per
 // divine (the Currency's divine row); a divine-quoted table is untouched; a pass with no such rate re-bases nothing.
 import { readFixture } from '@exile-workbench/config/testing';
 import {

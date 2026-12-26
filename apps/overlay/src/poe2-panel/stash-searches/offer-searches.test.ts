@@ -1,4 +1,4 @@
-// @layer unit. S6 R48, AC48: the ready stash searches join a PoE2 config once, the user's edits, renames and deletions survive a later start, APT's PoE1 config gets none.
+// @layer unit. The ready stash searches join a PoE2 config once, the user's edits, renames and deletions survive a later start, APT's PoE1 config gets none.
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';
 import { upgradeQuick } from '../quick/quick-config.ts';
@@ -6,7 +6,7 @@ import { upgradeQuick } from '../quick/quick-config.ts';
 type StoredWidget = Record<string, unknown>;
 type StoredConfig = { widgets: StoredWidget[] };
 
-/** The widgets that matter of the user's config of 23.12.2026: the price check and EE2's two stash-search presets. */
+/** The widgets that matter of a stored config: the price check and EE2's two stash-search presets. */
 const ownersConfig = (): StoredConfig => ({
   widgets: [
     { wmId: 1, wmType: 'menu' },

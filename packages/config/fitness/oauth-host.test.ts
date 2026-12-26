@@ -1,4 +1,4 @@
-// @layer module. S35 R3, AC3: GGG's OAuth host is named only in the trade package's http folder, where the one transport builds its request.
+// @layer module. GGG's OAuth host is named only in the trade package's http folder, where the one transport builds its request.
 import { describe, expect, it } from 'vitest';
 import { repoRoot } from './cruise.ts';
 import { sourceFiles } from './local-modules.ts';

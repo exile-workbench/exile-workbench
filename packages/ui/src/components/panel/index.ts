@@ -1,2 +1,2 @@
-// The kit's panel composite (S14 HS6, R34).
+// The kit's panel composite.
 export { default as Panel } from './Panel.vue';

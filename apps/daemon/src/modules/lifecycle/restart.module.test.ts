@@ -1,4 +1,4 @@
-// @layer module. S7 R8a: POST /restart without the token is refused 401 and the daemon runs on; with it, it answers { ok: true }, runs the stop path and ends the daemon with exit 75, which the overlay's supervisor starts again on; POST /shutdown still ends it with 0.
+// @layer module. POST /restart without the token is refused 401 and the daemon runs on; with it, it answers { ok: true }, runs the stop path and ends the daemon with exit 75, which the overlay's supervisor starts again on; POST /shutdown still ends it with 0.
 import { loadScaledMs } from '@exile-workbench/config/testing';
 import { DAEMON_RESTART_EXIT_CODE } from '@exile-workbench/contracts/daemon-place';
 import { afterEach, describe, expect, it } from 'vitest';

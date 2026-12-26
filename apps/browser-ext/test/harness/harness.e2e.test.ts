@@ -1,4 +1,4 @@
-// @layer e2e. S32 R18 (the stub pages), R19, AC19: every launch is Playwright's Chromium through launchPersistentContext, headless, channel chromium; the mapped GGG host answers the stub pages' search and fetch with the recorded pacing headers; a temp daemon runs on port 0 over a temp data folder; and nothing the harness started outlives its scope, whether the test passed or threw.
+// @layer e2e. Every launch is Playwright's Chromium through launchPersistentContext, headless, channel chromium; the mapped GGG host answers the stub pages' search and fetch with the recorded pacing headers; a temp daemon runs on port 0 over a temp data folder; and nothing the harness started outlives its scope, whether the test passed or threw.
 import { access } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import {

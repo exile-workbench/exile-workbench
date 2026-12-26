@@ -1,4 +1,4 @@
-// @layer unit. S30 R1, D-S30P-4: the drain's last error, a code and never the failure's own text (it may hold a path). A failed progress read, a failed or unparsed heavy read and a thrown loop set it, a drain that ends clean clears it, and the status keeps its three members.
+// @layer unit. The drain's last error, a code and never the failure's own text (it may hold a path). A failed progress read, a failed or unparsed heavy read and a thrown loop set it, a drain that ends clean clears it, and the status keeps its three members.
 import { describe, expect, it } from 'vitest';
 import type { Result } from '@exile-workbench/contracts';
 import type { LiquidityStore, Reads } from '@exile-workbench/store';

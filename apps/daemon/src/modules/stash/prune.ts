@@ -1,4 +1,4 @@
-// The stash-prune PoE1 job and its tick (S29 R16): the expired items go in bounded batches, a pause after each.
+// The stash-prune PoE1 job and its tick: the expired items go in bounded batches, a pause after each.
 import type { Result } from '@exile-workbench/contracts';
 import type { StashStore } from '@exile-workbench/store';
 import type { InProcessSpec, TickOutcome } from '@exile-workbench/workers';

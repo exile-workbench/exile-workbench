@@ -1,4 +1,4 @@
-// useRowStops (S15a R5, amended 20.12.2026): every `ew-stops` row under `root` is one Tab stop (a roving tabindex); Left and Right move inside the row, Up and Down to the same control of the next row.
+// useRowStops: every `ew-stops` row under `root` is one Tab stop (a roving tabindex); Left and Right move inside the row, Up and Down to the same control of the next row.
 import { onMounted, onUpdated, type Ref } from 'vue';
 
 const ROW = '.ew-stops';

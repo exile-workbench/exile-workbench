@@ -1,14 +1,14 @@
-// One identity's incident ring (R12, R13, R30): the newest MAX_BANK_INCIDENTS entries at monotonic instants; S48's plugin families hold at most MAX_PLUGIN_INCIDENTS of them.
+// One identity's incident ring: the newest MAX_BANK_INCIDENTS entries at monotonic instants; the plugin families hold at most MAX_PLUGIN_INCIDENTS of them.
 import { MAX_BANK_INCIDENTS } from '@exile-workbench/contracts';
 import { isPluginFamily } from '@exile-workbench/contracts/plugins';
 import type { IncidentState } from './snapshot.ts';
 
-/** S48 review W5: a plugin family's 429s never push the user's own incident history out of the ring. */
+/** A plugin family's 429s never push the user's own incident history out of the ring. */
 export const MAX_PLUGIN_INCIDENTS = 10;
 
 export type IncidentRing = {
   record: (incident: IncidentState) => void;
-  /** Entries with `atMs` after `sinceMs`, newest first (the status reads the last 86400000 ms, R30). */
+  /** Entries with `atMs` after `sinceMs`, newest first (the status reads the last 86400000 ms). */
   list: (sinceMs: number) => readonly IncidentState[];
   /** Every kept entry, oldest first (the snapshot encoder's input). */
   entries: () => readonly IncidentState[];
@@ -27,7 +27,7 @@ const trimmed = (all: readonly IncidentState[]): IncidentState[] => {
     .slice(-MAX_BANK_INCIDENTS);
 };
 
-/** `restored` comes from the incident row (Task 8): sorted by instant and cut as `record` cuts. */
+/** `restored` comes from the incident row: sorted by instant and cut as `record` cuts. */
 export const createIncidentRing = (restored: readonly IncidentState[] = []): IncidentRing => {
   let kept = trimmed(restored);
   return {

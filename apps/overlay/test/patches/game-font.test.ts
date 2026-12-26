@@ -1,4 +1,4 @@
-// @layer module. S6 R56, AC66: both patched renderers take their Cyrillic letters from Philosopher (SIL OFL) and name Friz Quadrata nowhere in their font sheet. Real git applies the real patches, onto a temp folder that holds the sheet alone.
+// @layer module. Both patched renderers take their Cyrillic letters from Philosopher (SIL OFL) and name Friz Quadrata nowhere in their font sheet. Real git applies the real patches, onto a temp folder that holds the sheet alone.
 import { copyFileSync, existsSync, mkdirSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';

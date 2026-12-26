@@ -1,4 +1,4 @@
-// The own-accounts part of the 48 h price cache key (S12a R29): a changed `trade.ownAccounts` never serves an old answer.
+// The own-accounts part of the 48 h price cache key: a changed `trade.ownAccounts` never serves an old answer.
 import { createHash } from 'node:crypto';
 
 const ordinal = (a: string, b: string): number => {

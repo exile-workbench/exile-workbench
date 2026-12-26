@@ -1,4 +1,4 @@
-// @layer module. S7 R8: while the daemon stops, an agent door, whose 503 is a strict door refusal, answers the S1 503
+// @layer module. While the daemon stops, an agent door, whose 503 is a strict door refusal, answers the daemon's 503
 // body byte for byte, never a 500 from its schema.
 import { describe, expect, it } from 'vitest';
 import { installTraffic } from '../../start/traffic.ts';

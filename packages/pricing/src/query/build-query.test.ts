@@ -1,4 +1,4 @@
-// @layer unit. S4 Task 8 (R4, R5, R6 / AC5, AC6): the whole search body and its canonical text.
+// @layer unit. The whole search body and its canonical text.
 import { LeagueIdSchema, type Trade2SearchBody } from '@exile-workbench/contracts';
 import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';

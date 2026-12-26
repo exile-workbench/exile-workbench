@@ -1,4 +1,4 @@
-// @layer unit. Restore (R23, R33): rejected rows, the clamps, malformed windows and incidents (AC41-AC44), the wall-step bound.
+// @layer unit. Restore: rejected rows, the clamps, malformed windows and incidents, the wall-step bound.
 import { describe, expect, it } from 'vitest';
 import { createFakeLog } from '../testing/fake-log.ts';
 import { restore, type RestoreRows } from './restore.ts';

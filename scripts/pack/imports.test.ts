@@ -1,4 +1,4 @@
-// @layer module. S38 R5a, AC17: the import and the delay-load table of a PE file are read, and a package is refused when one of its programs needs a Visual C++ runtime DLL it does not carry, or is no readable program. Planted temp folders and the running node.exe only.
+// @layer module. The import and the delay-load table of a PE file are read, and a package is refused when one of its programs needs a Visual C++ runtime DLL it does not carry, or is no readable program. Planted temp folders and the running node.exe only.
 import { Buffer } from 'node:buffer';
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';

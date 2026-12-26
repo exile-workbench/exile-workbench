@@ -1,4 +1,4 @@
-// @layer module. S20 R32, AC28: the page's ask about a waystone goes through main to the daemon with the token and no Origin, ends with the page's hang-up, and a foreign page reaches nothing.
+// @layer module. The page's ask about a waystone goes through main to the daemon with the token and no Origin, ends with the page's hang-up, and a foreign page reaches nothing.
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { aptServer, MAIN_PORT, requestOf } from '../../test/apt-server.ts';
 import { clientOnFake } from '../../test/fake-daemon-client.ts';

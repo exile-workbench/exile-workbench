@@ -1,4 +1,4 @@
-// @layer module. S23 AC4 (R4, R6): the APT core bundle answers a fetch of its English data through its own data door,
+// @layer module. The APT core bundle answers a fetch of its English data through its own data door,
 // refuses any other URL, leaves globalThis.fetch alone, and one loader runs init once for two loads.
 // eslint-disable-next-line no-restricted-imports -- the test serves the generated data folder beside the bundle, which is no fixture
 import { existsSync, readFileSync } from 'node:fs';
@@ -42,7 +42,7 @@ describe('APT core', () => {
         return read(relPath);
       },
     });
-    // Spec budget: init under 2000 ms on the dev machine, read off vitest's own timings, never asserted.
+    // Init takes under 2000 ms on the dev machine, read off vitest's own timings, never asserted.
     await load();
   }, 120_000);
 

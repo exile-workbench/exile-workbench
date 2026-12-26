@@ -1,4 +1,4 @@
-// @layer unit. S24 R20, AC14: the last choice `<dataDir>\overlay-game.json` reads poe1 unless it holds poe2, and a write
+// @layer unit. The last choice `<dataDir>\overlay-game.json` reads poe1 unless it holds poe2, and a write
 // goes through a temp file renamed over it, so an interrupted write leaves the old file whole. In-memory fake disk.
 import { describe, expect, it } from 'vitest';
 import { choicePathOf, readChoice, writeChoice } from './choice.ts';

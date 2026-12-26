@@ -1,5 +1,5 @@
 // Stub for the PoE1 mount's imports apt/0008 adds to APT's Config.ts and widget-registry.ts (@ew/poe1-adapter/*), in the
-// core bundle (S23 R4, D-S24X-18): the daemon has no overlay, so it registers no quick widget and keeps no quick key,
+// core bundle: the daemon has no overlay, so it registers no quick widget and keeps no quick key,
 // and updateConfig upgrades the config exactly as before apt/0008.
 type QuickStub = {
   readonly action: () => null;

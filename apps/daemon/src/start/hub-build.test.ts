@@ -1,4 +1,4 @@
-// @layer module. S14 AC1, R2: the Hub build listing over a temp folder: documents split at their one placeholder, assets by an allow-list of extensions, every refusal naming the file.
+// @layer module. The Hub build listing over a temp folder: documents split at their one placeholder, assets by an allow-list of extensions, every refusal naming the file.
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'; // eslint-disable-line no-restricted-imports -- the test plants a build folder in a temp dir
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';

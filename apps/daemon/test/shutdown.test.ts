@@ -1,4 +1,4 @@
-// @layer e2e. The daemon stop as a real process (S7 R5, R8, R9, AC7, AC10): POST /shutdown behind the token, the drain and the 503 while stopping, the fatal path.
+// @layer e2e. The daemon stop as a real process: POST /shutdown behind the token, the drain and the 503 while stopping, the fatal path.
 // eslint-disable-next-line no-restricted-imports -- the test builds and reads its own temp data folders
 import { mkdtemp, readdir, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -19,9 +19,8 @@ const DAEMON_DIR = fileURLToPath(new URL('../', import.meta.url));
 const SRC = fileURLToPath(new URL('../src/', import.meta.url));
 const READY = /daemon\.ready: 127\.0\.0\.1:(\d+)/;
 const TEST_TIMEOUT_MS = 40_000;
-// S7 AC7's 6000 ms, the healthy path (every closer settles). The enforced ceiling past it is S7 R8's closer bounds,
-// asserted on a fake clock in src/compose-stop.test.ts. This assert is the spec's bound at factor 1
-// (outside the gate) and a hang guard under the gate's load factor.
+// The healthy path (every closer settles). The enforced ceiling past it is asserted on a fake clock in
+// src/compose-stop.test.ts. The bound at factor 1 (outside the gate) and a hang guard under the gate's load factor.
 const STOP_BOUND_MS = loadScaledMs(6000);
 // The deadline on the child's exit event: the hang guard plus a load margin.
 const LOAD_MARGIN_MS = 5000;
@@ -89,7 +88,7 @@ type Shape = {
   readonly body: string | undefined;
 };
 
-// The request shapes clients send to a route that reads no body (R8). fetch adds no Content-Type
+// The request shapes clients send to a route that reads no body. fetch adds no Content-Type
 // when one is given or there is no body, and sends Content-Length 0 for an empty one.
 const SHAPES = [
   { name: 'no body, no Content-Type', contentType: undefined, body: undefined },
@@ -180,7 +179,7 @@ const logText = async (dataDir: string): Promise<string> => {
 
 const LogLineSchema = z.looseObject({ time: z.number(), msg: z.string() });
 
-// AC7's stop on the daemon's own clock: from its `stopping` line (the token's /shutdown arrived) to its
+// The stop on the daemon's own clock: from its `stopping` line (the token's /shutdown arrived) to its
 // `stopped` line, its last before process.exit. The test's clock would also count its own stalls under load.
 const stopMs = async (dataDir: string): Promise<number> => {
   const lines = (await logText(dataDir))

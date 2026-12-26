@@ -1,4 +1,4 @@
-//! One backup run (S9 R6, R37, R38): priority, arguments, target guard, folder, lock, preflight,
+//! One backup run: priority, arguments, target guard, folder, lock, preflight,
 //! listing under the cap, then the state snapshot, archive, vision and settings copies, and
 //! retention after a passing snapshot.
 //!
@@ -27,14 +27,13 @@ use std::path::{Path, PathBuf};
 
 mod cap;
 
-/// R38's default cap on the archive and vision bytes one run copies: 1 GiB. `--no-cap` lifts it.
+/// The default cap on the archive and vision bytes one run copies: 1 GiB. `--no-cap` lifts it.
 pub const DEFAULT_CAP: u64 = 1_073_741_824;
 
-/// The lock file's name inside [`lock_dir`] (R7).
+/// The lock file's name inside [`lock_dir`].
 const LOCK_FILE: &str = "backup.lock";
 
-/// The folder of the run lock: one lock per game, so two games' runs never refuse each other
-/// (S26 R3). PoE2's stays in the backup folder itself.
+/// The folder of the run lock: one lock per game, so two games' runs never refuse each other. PoE2's stays in the backup folder itself.
 fn lock_dir(backup_dir: &Path, game: Game) -> PathBuf {
     match game {
         Game::Poe1 => backup_dir.join(game.folder()),
@@ -42,7 +41,7 @@ fn lock_dir(backup_dir: &Path, game: Game) -> PathBuf {
     }
 }
 
-/// The run lock as a port (R7): the real one holds a file, a test's holds nothing.
+/// The run lock as a port: the real one holds a file, a test's holds nothing.
 pub trait Locker {
     /// What keeps the lock until it is dropped.
     type Held;
@@ -77,7 +76,7 @@ pub struct Ports<P, C: Clock, S, L, O: Write, E: Write> {
     pub out: Output<O, E, C>,
 }
 
-/// How a run ended (the spec's `Outcome`).
+/// How a run ended.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Outcome {
     /// 0 every step passed, 1 a copy failed a check or a source broke an invariant, 2 did not run.
@@ -92,7 +91,7 @@ pub struct Outcome {
     pub failed: Vec<String>,
     /// The exit-2 event, when the run did not run.
     pub reason: Option<&'static str>,
-    /// Whether R38's cap held: `backup.done` names an uncapped run.
+    /// Whether the cap held: `backup.done` names an uncapped run.
     pub cap: Cap,
 }
 
@@ -122,8 +121,8 @@ fn fs_members(error: &FsError) -> Vec<(&'static str, Value)> {
     members
 }
 
-/// Runs one backup over `ports`. `argv` is read only after the priority is set (R37), and the
-/// file system `open_fs` builds from the two folders only after that. `cap` is R38's.
+/// Runs one backup over `ports`. `argv` is read only after the priority is set, and the
+/// file system `open_fs` builds from the two folders only after that.
 pub fn run<P, C, S, L, O, E, F>(
     ports: Ports<P, C, S, L, O, E>,
     argv: impl IntoIterator<Item = OsString>,
@@ -167,9 +166,9 @@ where
     O: Write,
     E: Write,
 {
-    /// R37: background mode, then the idle class, each failure one line, then the read-back.
+    /// Background mode, then the idle class, each failure one line, then the read-back.
     /// Entering background mode resets the class to NORMAL, and the class call after it keeps
-    /// background mode (E23).
+    /// background mode.
     fn set_priority(&mut self) {
         let background = self.platform.begin_background();
         if let Err(code) = background {
@@ -237,7 +236,7 @@ where
         fs.mkdirp(&lock_dir)
             .map_err(|error| self.stop(Reason::TargetUnavailable, &fs_members(&error)))?;
         let lock_path = lock_dir.join(LOCK_FILE);
-        // The lock opens outside the port: the guard judges its path right before (N3).
+        // The lock opens outside the port: the guard judges its path right before.
         fs.admit_write(&lock_path)
             .map_err(|error| self.stop(Reason::TargetUnavailable, &fs_members(&error)))?;
         let held = self.locker.hold(&lock_path).map_err(|error| match error {
@@ -680,7 +679,7 @@ mod tests {
     fn a_relative_backup_folder_the_file_system_cannot_resolve_is_refused_not_absolute_before_the_file_system_is_bound()
     -> Result<(), Box<dyn Error>> {
         let mut world = World::new();
-        // ERROR_INVALID_NAME: what binding StdFs answers for `back|ups` (M2).
+        // ERROR_INVALID_NAME: what binding StdFs answers for `back|ups`.
         world.open_error = Some(FsError::Io {
             path: PathBuf::from("back|ups"),
             code: Some(123),

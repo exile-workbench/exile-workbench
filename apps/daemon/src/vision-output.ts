@@ -1,4 +1,4 @@
-// What one run of the vision program said (S39 R8, R20): its whole stdout as the read lines and the window's height, or the reason there is none: outputOf, checkRefusal.
+// What one run of the vision program said: its whole stdout as the read lines and the window's height, or the reason there is none: outputOf, checkRefusal.
 import { parseJson } from '@exile-workbench/contracts';
 import {
   VisionProgramLineSchema,
@@ -7,7 +7,7 @@ import {
   type VisionProgramLine,
 } from '@exile-workbench/contracts/vision';
 
-/** No read. `detail` says why for the log: the program's own words or ours, never a line of the screen (R23). */
+/** No read. `detail` says why for the log: the program's own words or ours, never a line of the screen. */
 export type ReadRefusal = {
   readonly ok: false;
   readonly reason: VisionNotSureReason;

@@ -5,7 +5,7 @@ import { join } from 'node:path';
 
 const KEBAB = /^[a-z0-9]+(?:-[a-z0-9]+)*(?:\.[a-z0-9]+(?:-[a-z0-9]+)*)*$/u;
 const PASCAL_VUE = /^[A-Z][A-Za-z0-9]*\.vue$/u;
-// Generated or third-party names the rule does not own: dependencies, build output, generated/ (gitignored build output, e.g. the EE2 core data), recorded fixtures, schema snapshots named after their zod type, READMEs, the overlay's VENDOR.md (S6 R1), WXT's gitignored build output and generated types (.output, .wxt; S32 R5).
+// Generated or third-party names the rule does not own: dependencies, build output, generated/ (gitignored build output, e.g. the EE2 core data), recorded fixtures, schema snapshots named after their zod type, READMEs, the overlay's VENDOR.md, WXT's gitignored build output and generated types (.output, .wxt).
 const SKIPPED = [
   'node_modules',
   'dist',
@@ -40,7 +40,7 @@ export const badNames = (root: string): readonly string[] =>
     .flatMap((dir) => walk(root, dir))
     .filter((path) => !allowed(path.slice(path.lastIndexOf('/') + 1)));
 
-/** S35 R11 (AC11): every `.ts` source under `<root>/apps` and `<root>/packages` with its text, walked as `badNames` walks. */
+/** Every `.ts` source under `<root>/apps` and `<root>/packages` with its text, walked as `badNames` walks. */
 export const sourcesUnder = (
   root: string,
 ): readonly { readonly path: string; readonly text: string }[] =>

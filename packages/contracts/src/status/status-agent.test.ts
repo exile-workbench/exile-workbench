@@ -1,4 +1,4 @@
-// @layer unit. S34 R10 / AC10: Status.agent is the strict six-member counter shape, and a status without it still parses.
+// @layer unit. Status.agent is the strict six-member counter shape, and a status without it still parses.
 import { describe, expect, it } from 'vitest';
 import { m1Status } from '../../fixtures/m1-status.ts';
 import { parseStatus } from './status.ts';

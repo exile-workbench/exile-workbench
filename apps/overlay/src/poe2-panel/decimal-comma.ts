@@ -1,4 +1,4 @@
-// A comma in a number field is the decimal point (S6 R39), for the filters of both games (ee2/0015, apt/0007): Chromium drops
+// A comma in a number field is the decimal point, for the filters of both games (ee2/0015, apt/0007): Chromium drops
 // it, so `4,5` became 45. Exports createDecimalComma: a `beforeinput` listener for whatever holds the fields.
 export const createDecimalComma =
   (

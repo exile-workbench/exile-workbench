@@ -1,4 +1,4 @@
-// @layer unit. S38 R17: the daemon's place file names its own process and folder as the overlay's schema reads it, and a refused write is one log line, never a failed start. Fake fs.
+// @layer unit. The daemon's place file names its own process and folder as the overlay's schema reads it, and a refused write is one log line, never a failed start. Fake fs.
 import { win32 } from 'node:path';
 import { parseJson } from '@exile-workbench/contracts';
 import { DAEMON_PLACE_FILE, DaemonPlaceSchema } from '@exile-workbench/contracts/daemon-place';

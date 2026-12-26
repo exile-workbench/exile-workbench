@@ -1,4 +1,4 @@
-// @layer module. S17 Task 13 (R17, R20-R23; AC18, AC22, AC23): the EE2 reads through createServer's guards and inject,
+// @layer module. The EE2 reads through createServer's guards and inject,
 // over the real ninja runtime on a scripted store, with every payload read and runNow counted.
 import { readFixture } from '@exile-workbench/config/testing';
 import {

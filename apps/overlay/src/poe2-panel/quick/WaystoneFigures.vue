@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// The two number cells of a waystone card's row (S20 R32): the hits lost with their mark in words, and the damage lost. Under a figure that is a lower bound stands that it is one.
+// The two number cells of a waystone card's row: the hits lost with their mark in words, and the damage lost. Under a figure that is a lower bound stands that it is one.
 import { badgeVariants } from '@exile-workbench/ui/recipes';
 import type { Figures } from './waystone-view.ts';
 

@@ -1,4 +1,4 @@
-// @layer module. S10 R5, R10, R16: createTestStore answers store.jobs, its writes go through the armed statement guard and the closed gate.
+// @layer module. createTestStore answers store.jobs, its writes go through the armed statement guard and the closed gate.
 import { describe, expect, it, vi } from 'vitest';
 import { createTestStore } from '../../testing/create-test-store.ts';
 import { FakeMonoClock, FakeWallClock, fakeStoreClocks } from '../../testing/fake-clocks.ts';

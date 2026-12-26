@@ -1,4 +1,4 @@
-// @layer module. S23 R8, R11, AC6: buildInput over the copied old PoE1 rung-0 corpus answers each case's mode, item
+// @layer module. buildInput over the copied old PoE1 rung-0 corpus answers each case's mode, item
 // filters and kept stats as the old rung 0 did, except the cases of deviations.json, each with its reason.
 import { readFixture } from '@exile-workbench/config/testing';
 import { LeagueIdSchema, parseJson } from '@exile-workbench/contracts';
@@ -72,7 +72,7 @@ const oldKept = (stats: readonly OldStat[]): string[] => {
 };
 /**
  * The filter groups `createTradeRequest` writes from `item.*` stat rows (`apt: pathofexile-trade.ts:431-586`): they are
- * the stats aspect, and their bounds follow `searchStatRange`, 10 here (R11) against the corpus's 0.
+ * the stats aspect, and their bounds follow `searchStatRange`, 10 here against the corpus's 0.
  */
 const STAT_GROUPS: readonly string[] = [
   'armour_filters',

@@ -1,4 +1,4 @@
-// The walk (spec "Shape of the pipeline", R1, R11, R15, R18): one pure generator that composes the phases in order.
+// The walk: one pure generator that composes the phases in order.
 // Ladder: preflight, rung 0, the dial, the strict anchor after the dial, the thin schedule, the drop loop (quorum,
 // relaxations, floor), the tail. Exact: preflight and `exactWalk`. Both end in `finish` and `assembleRun`. No phase
 // logic lives here: this file only threads the held rung between the phases and turns a call error into a refusal.
@@ -30,8 +30,8 @@ import { tail, type Finished } from './tail.ts';
 import { thinSchedule } from './thin-schedule.ts';
 
 /**
- * The run context plus what the driver (Task 25) owns: the `runId` it drew once from `ctx.rng` (R47), the run's
- * state it built with `newRunState` (its wait and spend live there) and S2's gate for a 429's retry (R45).
+ * The run context plus what the driver owns: the `runId` it drew once from `ctx.rng`, the run's
+ * state it built with `newRunState` (its wait and spend live there) and the gate for a 429's retry.
  */
 type WalkContext = RunContext & {
   readonly runId: string;
@@ -47,7 +47,7 @@ const summaryOf = (ctx: WalkContext): SummaryContext => ({
   ownAccounts: ctx.ownAccounts,
 });
 
-/** The cause an unwaited refusal, a 429, a stop or a failed call ends the run on (spec "Refusal mapping"). */
+/** The cause an unwaited refusal, a 429, a stop or a failed call ends the run on. */
 const causeOf = (outcome: ReturnType<typeof classify>): RefusalCause => {
   switch (outcome.kind) {
     case 'ok': {
@@ -72,13 +72,13 @@ const causeOf = (outcome: ReturnType<typeof classify>): RefusalCause => {
       return 'other-upstream';
     }
     case 'failed-fetch': {
-      // R40: a failed final fetch is `trade-error` on a TradeError, else `upstream`.
+      // A failed final fetch is `trade-error` on a TradeError, else `upstream`.
       return outcome.outcome.error?.kind === 'trade-error' ? 'other-trade-error' : 'other-upstream';
     }
   }
 };
 
-/** R40, R44, R45: the refusal a failed call ends the run on, with the spend and the tape. */
+/** The refusal a failed call ends the run on, with the spend and the tape. */
 const refusalOf = (
   answer: Answer,
   family: 'search' | 'fetch',
@@ -137,13 +137,13 @@ function* opening(
   if (!('answer' in answer.value)) {
     throw new Error('a search was answered with a fetch outcome');
   }
-  // A null total (trade2 did not say) stops the dial and the thin schedule (Task 12).
+  // A null total (trade2 did not say) stops the dial and the thin schedule.
   const total = answer.value.answer.total;
   const dialled = yield* dialPhase(state, input, { total });
   if (!dialled.ok) {
     return { ok: false, error: refusalOf(dialled, 'search', ctx) };
   }
-  // R15: the anchor is frozen after the dial, on rung 0 or the dial's last rung.
+  // The anchor is frozen after the dial, on rung 0 or the dial's last rung.
   const afterDial = withId(lastRung(state, input));
   if (afterDial !== null && (yield* maybeTakeAnchor(state, afterDial)) === 'fetch-failed') {
     state.fetchFailures += 1;
@@ -166,10 +166,10 @@ function* ladder(
   if (!opened.ok) {
     return opened;
   }
-  // R18: the loop starts from the opening rung even when its 0-total answer named no query id (S1 R6).
+  // The loop starts from the opening rung even when its 0-total answer named no query id.
   let held = withId(opened.value);
   if (opened.value !== null) {
-    // S13 R25: the noise batch sits between the opening and the drop loop.
+    // The noise batch sits between the opening and the drop loop.
     const batch = yield* noiseBatch(state, input, { ...summaryOf(ctx), held: opened.value });
     if (batch.kind === 'error') {
       return { ok: false, error: refusalOf({ ok: false, error: batch.error }, 'search', ctx) };
@@ -197,7 +197,7 @@ function* exact(
   return walked;
 }
 
-/** A failed final fetch ends the run (R40); every other end is a `Finished` that prices. */
+/** A failed final fetch ends the run; every other end is a `Finished` that prices. */
 const settled = (finished: Result<Finished, PricingRefusal>, ctx: WalkContext): Walked => {
   if (!finished.ok) {
     return finished;

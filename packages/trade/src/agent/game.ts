@@ -1,4 +1,4 @@
-// S34 R4: a door's game: absent or poe1 = PoE1, poe2 = PoE2, any other value a 400 naming it, never a default.
+// A door's game: absent or poe1 = PoE1, poe2 = PoE2, any other value a 400 naming it, never a default.
 import type { Game } from '@exile-workbench/contracts';
 import { badRequest, gameText, type AgentDoor, type StrictRead } from './strict-body.ts';
 

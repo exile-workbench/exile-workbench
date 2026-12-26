@@ -1,6 +1,6 @@
-// @layer e2e. Real esbuild builds of APT from temp repo copies, about 20 s (D-S23X-10). S23 AC3 (R4, R5): the APT core bundle is rebuilt only when its key changes, patches its own copy of
+// @layer e2e. Real esbuild builds of APT from temp repo copies, about 20 s. The APT core bundle is rebuilt only when its key changes, patches its own copy of
 // vendor/apt on a repo with no .build folder, exits 2 without vendor/apt and 1 naming a patch that does not apply, and a build
-// that failed after its data was written rebuilds once its input is reverted (W9). Each test that changes a tree owns its copy.
+// that failed after its data was written rebuilds once its input is reverted. Each test that changes a tree owns its copy.
 import {
   appendFileSync,
   cpSync,

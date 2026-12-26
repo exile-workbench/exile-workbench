@@ -1,4 +1,4 @@
-// Jobs rows (S15a R21-R24): the table rows of a /jobs answer, the state Badge, the refusal sentences and an opened row's run rows, in plain words. Pure: no Vue, no clock.
+// Jobs rows: the table rows of a /jobs answer, the state Badge, the refusal sentences and an opened row's run rows, in plain words. Pure: no Vue, no clock.
 import type { JobRunRow, JobsAnswer, WorkerRow } from '@exile-workbench/contracts';
 import { fmtAgo, fmtClock, fmtDateTime, fmtDuration, fmtIn, hasTime } from '../../shell/time.ts';
 import { jobName, NOT_RUN, outcomeChip, pausedText, type WordChip } from '../shared/job-words.ts';
@@ -14,7 +14,7 @@ export type JobTableRow = {
   readonly last: string;
   readonly outcome: WordChip | null;
   readonly next: string;
-  /** Stop shows only on a child row (R21). */
+  /** Stop shows only on a child row. */
   readonly canStop: boolean;
 };
 
@@ -44,7 +44,7 @@ const STOPPED_BY = {
   game: 'the game starting',
 } as const satisfies Record<NonNullable<JobRunRow['stoppedBy']>, string>;
 
-// R23's table: the reason word, its sentence, and whether Run anyway may force it.
+// The table: the reason word, its sentence, and whether Run anyway may force it.
 const REFUSALS = [
   ['job.running', 'it is running already', false],
   ['job.stopping', 'the daemon is stopping', false],
@@ -55,7 +55,7 @@ const REFUSALS = [
   ['job.not-running', 'no run to stop', false],
 ] as const;
 
-/** R22, first match wins: off, running, paused until, failing, the job's warning, idle. */
+/** First match wins: off, running, paused until, failing, the job's warning, idle. */
 export const stateChip = (row: WorkerRow, readAt: number): WordChip => {
   if (!row.enabled) {
     return { text: 'off', variant: 'muted' };
@@ -69,7 +69,7 @@ export const stateChip = (row: WorkerRow, readAt: number): WordChip => {
   if (row.degraded) {
     return { text: 'failing', variant: 'danger' };
   }
-  // Review W3: a job's own warning (a refused new-league rate) is not idle.
+  // A job's own warning (a refused new-league rate) is not idle.
   return row.warning === undefined
     ? { text: 'idle', variant: 'muted' }
     : { text: row.warning, variant: 'warn' };
@@ -83,7 +83,7 @@ const progressOf = (row: WorkerRow): JobTableRow['progress'] =>
         pct: row.progress.m > 0 ? (row.progress.n / row.progress.m) * 100 : 0,
       };
 
-/** R21: one row per job in definition order. */
+/** One row per job in definition order. */
 export const jobRows = (answer: JobsAnswer, readAt: number): readonly JobTableRow[] =>
   answer.jobs.map(({ status }) => ({
     id: status.name,
@@ -97,7 +97,7 @@ export const jobRows = (answer: JobsAnswer, readAt: number): readonly JobTableRo
     canStop: status.kind === 'child',
   }));
 
-/** R23: a refusal reason as the banner's sentence, `forceable` when Run anyway may override it; null for a reason with no sentence here. */
+/** A refusal reason as the banner's sentence, `forceable` when Run anyway may override it; null for a reason with no sentence here. */
 export const refusalSentence = (reason: unknown): { text: string; forceable: boolean } | null => {
   const found = REFUSALS.find(([word]) => word === reason);
   return found === undefined ? null : { text: found[1], forceable: found[2] };
@@ -106,7 +106,7 @@ export const refusalSentence = (reason: unknown): { text: string; forceable: boo
 const orMissing = (value: string | null): string =>
   value === null || value === '' ? MISSING : value;
 
-/** R24: an opened row's runs, newest first as on the wire. */
+/** An opened row's runs, newest first as on the wire. */
 export const runRows = (runs: readonly JobRunRow[]): readonly RunViewRow[] =>
   runs.map((r) => ({
     id: r.id,

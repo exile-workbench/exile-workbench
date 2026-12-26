@@ -1,4 +1,4 @@
-// The ready stash searches of the PoE2 overlay (S6 R48): the texts a click pastes into the game's search box.
+// The ready stash searches of the PoE2 overlay: the texts a click pastes into the game's search box.
 // The box's rules, read on 23.12.2026 in the source of poe2.re (github.com/veiset/poe.re 71382c0e, `poe2/src/pages`), not
 // pressed in the game: a term matches when one line of the item's copied text (its Item Class and Rarity lines too)
 // fits it as a regex in any case; quotes keep a term with spaces whole; terms side by side must all match; a term that
@@ -18,7 +18,7 @@ export const WAYSTONE = String.raw`"Waystone \(Tier"`;
 const DEADLY =
   'less Recovery Rate of Life|maximum Player Resistances|increased Critical Hit|Damage Penetrates|additional Projectiles|deal no damage';
 
-/** The fallbacks of the two searches that follow his build (S6 R53, `deadly-search.ts`): while such an entry stands as offered, his own list takes its place. */
+/** The fallbacks of the two searches that follow his build (`deadly-search.ts`): while such an entry stands as offered, his own list takes its place. */
 export const DEADLY_SEARCH = {
   name: 'Deadly mods: avoid',
   text: `${WAYSTONE} "${DEADLY}"`,

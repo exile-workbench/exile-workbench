@@ -1,4 +1,4 @@
-// `ctx.build`, `ctx.characters` and `ctx.uniquePrices` of the plugin context (S48 R29, R35, R45): nothing where every other member would throw, the switch-off included, as a plugin asks for them in its ticks and routes.
+// `ctx.build`, `ctx.characters` and `ctx.uniquePrices` of the plugin context: nothing where every other member would throw, the switch-off included, as a plugin asks for them in its ticks and routes.
 import { GameSchema, type Game } from '@exile-workbench/contracts';
 import type { PluginBuild, PluginCharacter, PluginUniquePrices } from '@exile-workbench/plugin-api';
 import type { FastifyBaseLogger } from 'fastify';

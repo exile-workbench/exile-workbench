@@ -1,4 +1,4 @@
-// quotePoe1Ninja (S34 R23): one agent ninja item against the PoE1 index, the old index's rules per kind (`old:
+// quotePoe1Ninja: one agent ninja item against the PoE1 index, the old index's rules per kind (`old:
 // Stash/StashPricer.cs` MatchGem, MatchUnique + CheapestUnique, MatchCluster, MatchMap's unique arm; `Api/AgentNinjaRoutes.cs`
 // StashItemOf, Guess). A rule that finds no line answers `none`: no price is ever made up.
 import type { AgentNinjaItem, AgentNinjaMatch } from '@exile-workbench/contracts';
@@ -167,7 +167,7 @@ const textLinesOf = (item: AgentNinjaItem): readonly string[] => [
 ];
 
 /**
- * Several lines left: the item's own text may elect one (#337), which then answers whatever it costs; an elected line the
+ * Several lines left: the item's own text may elect one, which then answers whatever it costs; an elected line the
  * guard replaced is `approx`. A guarded answered line is `approx` and never guessed.
  */
 const ambiguousQuote = (

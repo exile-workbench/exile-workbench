@@ -1,4 +1,4 @@
-// The jobs module (S10 R2, R3, R20-R22): the daemon's one job registry over the jobs store, its routes and the `workers` peer, the registry handed back to the run as `ModuleStarted.jobs` (D-S10P-6).
+// The jobs module: the daemon's one job registry over the jobs store, its routes and the `workers` peer, the registry handed back to the run as `ModuleStarted.jobs`.
 import { z } from 'zod';
 import { SEND_ABORT } from '@exile-workbench/trade';
 import { createJobRegistry, createNodeSpawn, type Spawn } from '@exile-workbench/workers';
@@ -11,7 +11,7 @@ const JobsSettingsSchema = z.strictObject({});
 /** The test seam: a fake child spawn in place of the node adapter. Absent in production. */
 type JobsSeam = { readonly spawn?: Spawn };
 
-/** R3: required, its register only builds the registry and adds the routes. */
+/** required, its register only builds the registry and adds the routes. */
 export const jobsDefinition = (
   seam: JobsSeam = {},
 ): ModuleDefinition<z.infer<typeof JobsSettingsSchema>> => ({
@@ -44,7 +44,7 @@ export const jobsDefinition = (
       },
     });
     await registerJobRoutes(ctx.routes, { registry, runsPage: adapter.runsPage });
-    // S15a R1: the Run screen Jobs, both games.
+    // The Run screen Jobs, both games.
     ctx.hub.screen({
       id: 'jobs',
       section: 'run',
@@ -52,7 +52,7 @@ export const jobsDefinition = (
       games: ['poe1', 'poe2'],
       noData: {},
     });
-    // R2: the one `workers` peer, every defined job's row in definition order.
+    // The one `workers` peer, every defined job's row in definition order.
     return { stop: registry.stopAll, jobs: registry, provides: { workers: registry.rows } };
   },
 });

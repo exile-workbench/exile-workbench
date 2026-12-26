@@ -1,4 +1,4 @@
-// @layer unit. S18 R18: the seller note's ask in an item text.
+// @layer unit. The seller note's ask in an item text.
 import { describe, expect, it } from 'vitest';
 import { noteAsk } from './note.ts';
 

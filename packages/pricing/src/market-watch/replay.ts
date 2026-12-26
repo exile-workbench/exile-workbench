@@ -1,6 +1,6 @@
-// The replay's run assembly (S12b R9, R10, R11): the source's identity carried unchanged, the band, mode and status from
-// S4's `summarise` over the one fetched page, no anchor, floor or relaxation step. The members a summary fills are
-// built as S4's `assembleRun` builds them (`packages/pricing/src/run/assemble.ts`, `pageOf`, `listingRow`).
+// The replay's run assembly: the source's identity carried unchanged, the band, mode and status from
+// `summarise` over the one fetched page, no anchor, floor or relaxation step. The members a summary fills are
+// built as `assembleRun` builds them (`packages/pricing/src/run/assemble.ts`, `pageOf`, `listingRow`).
 import {
   ChaosSchema,
   DivineSchema,
@@ -53,7 +53,7 @@ const listingRow = (ask: Summary['kept'][number]): PriceListing => ({
   online: onlineOf(ask.listing),
 });
 
-/** `assemble.ts` pageOf: the page's numbers, zero and null with no stranger (R38). */
+/** `assemble.ts` pageOf: the page's numbers, zero and null with no stranger. */
 const pageOf = (summary: Summary | null) => ({
   marketAsks:
     summary === null || summary.marketAsks === null ? null : ChaosSchema.parse(summary.marketAsks),
@@ -90,7 +90,7 @@ const warningsOf = (
   return summary.status === 'insufficient_data' && warnings.length === 0 ? [TOO_FEW] : warnings;
 };
 
-/** The replay asks the source's lowered mins again, so its price stands on them too (S4 R13). */
+/** The replay asks the source's lowered mins again, so its price stands on them too. */
 const lowerWarningOf = ({ lowerRolls }: PriceRun): string[] =>
   lowerRolls === undefined ? [] : [lowerRollsWarning(lowerRolls)];
 
@@ -99,7 +99,7 @@ const invalid = (detail: string): Result<never, InvalidRun> => ({
   error: { kind: 'invalid-run', detail },
 });
 
-/** The headline of a summary: S4's band basis, its low the price (S1 R15). */
+/** The headline of a summary: the band basis, its low the price. */
 const headlineOf = (summary: Summary | null, divineRate: number) => {
   if (summary === null || summary.status !== 'ok' || summary.band === null) {
     return { price: null, divine: null, basis: null, band: null };
@@ -113,7 +113,7 @@ const headlineOf = (summary: Summary | null, divineRate: number) => {
   };
 };
 
-/** R9: the identity the replay carries from its source, unchanged. */
+/** The identity the replay carries from its source, unchanged. */
 const carriedOf = (source: PriceRun) => ({
   queryBody: source.queryBody,
   modVector: source.modVector,
@@ -138,7 +138,7 @@ const replayStep = (source: PriceRun, page: ReplayPageIn): PriceRun['steps'][num
   verdict: 'replay',
 });
 
-/** The replay's tape: the stored body's row, then one per currency sweep (S4 R48). */
+/** The replay's tape: the stored body's row, then one per currency sweep. */
 const tapeOf = (source: PriceRun, page: ReplayPageIn): PriceRun['steps'] => [
   replayStep(source, page),
   ...page.sweeps.map((row, at) => ({ ...row, index: at + 2, mods: source.modVector.length })),
@@ -196,7 +196,7 @@ export const assembleReplay = (
     ],
     ...(source.unidentified === true ? { unidentified: true as const } : {}),
   };
-  // R11: never a run the schema refuses.
+  // Never a run the schema refuses.
   const checked = PriceRunSchema.safeParse(run);
   if (!checked.success) {
     const first = checked.error.issues[0];

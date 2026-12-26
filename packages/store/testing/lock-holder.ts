@@ -1,6 +1,6 @@
-// A child entry for lock.e2e.test.ts (S5 R2, AC3-AC5): takes daemon.lock in its own process, so the test proves the lock across processes.
-// Modes: `hold <dataDir>` prints `held` and holds until killed. `open <dataDir>` runs `openStore` over the M1 folders, so a
-// write before the lock would show (AC3), prints `busy` once its first lock try found the lock held, then `<code> <waitedMs>`,
+// A child entry for lock.e2e.test.ts: takes daemon.lock in its own process, so the test proves the lock across processes.
+// Modes: `hold <dataDir>` prints `held` and holds until killed. `open <dataDir>` runs `openStore` over the base folders, so a
+// write before the lock would show, prints `busy` once its first lock try found the lock held, then `<code> <waitedMs>`,
 // exits 0 on open, 3 on store.locked, 4 otherwise. `open-hurried <dataDir>` is the same on a clock 20 times faster.
 import type { StoreClocks, StoreLogger } from '../src/deps.ts';
 import { acquireLock, type Lock, type StoreClock } from '../src/lock.ts';
@@ -14,13 +14,13 @@ const HOLD_TICK_MS = 60_000;
 /** `open-hurried`: this process's clock and timers run so many times faster than the wall's. */
 const HURRY = 20;
 
-// A real clock is allowed here: R24 binds store code, this file is a test driver run as its own process.
+// A real clock is allowed here: the clock rule binds store code, this file is a test driver run as its own process.
 const realClock = (): StoreClock => ({
-  // eslint-disable-next-line no-restricted-properties -- the test driver's monotonic clock (S5 R2 lock retry across processes)
+  // eslint-disable-next-line no-restricted-properties -- the test driver's monotonic clock (lock retry across processes)
   monoMs: () => performance.now(),
   sleep: async (ms) =>
     new Promise<void>((resolve) => {
-      // eslint-disable-next-line no-restricted-globals -- the test driver's real timer for the 250 ms lock retry (S5 R2)
+      // eslint-disable-next-line no-restricted-globals -- the test driver's real timer for the 250 ms lock retry
       setTimeout(resolve, ms);
     }),
 });
@@ -28,7 +28,7 @@ const realClock = (): StoreClock => ({
 const realStoreClocks = (hurry: number): StoreClocks => {
   const state = { busyPrinted: false };
   return {
-    // eslint-disable-next-line no-restricted-properties -- the test driver's wall clock for row times (S5 AC3-AC5)
+    // eslint-disable-next-line no-restricted-properties -- the test driver's wall clock for row times
     nowMs: () => Date.now(),
     monoMs: () => realClock().monoMs() * hurry,
     // The lock e2e asserts the lock order only: a microtask stands in for the writer's hop.
@@ -40,7 +40,7 @@ const realStoreClocks = (hurry: number): StoreClocks => {
         state.busyPrinted = true;
         process.stdout.write('busy\n');
       }
-      // eslint-disable-next-line no-restricted-globals -- the test driver's real timer for the 250 ms lock retry (S5 R2)
+      // eslint-disable-next-line no-restricted-globals -- the test driver's real timer for the 250 ms lock retry
       const timer = setTimeout(fn, ms / hurry);
       return () => {
         clearTimeout(timer);
@@ -59,7 +59,7 @@ const silent: StoreLogger = {
 // and its callback keeps the lock reachable (an unreachable handle is closed by GC, freeing the lock).
 const holdForever = async (lock: Lock): Promise<never> =>
   new Promise<never>(() => {
-    // eslint-disable-next-line no-restricted-globals -- keeps the holder process alive until killed (S5 AC3, AC4)
+    // eslint-disable-next-line no-restricted-globals -- keeps the holder process alive until killed
     setInterval(() => lock, HOLD_TICK_MS);
   });
 
@@ -74,7 +74,7 @@ const hold = async (dataDir: string): Promise<number> => {
   return holdForever(locked.value);
 };
 
-// The whole open path, not the lock alone: AC3 must see a state-file write that comes before the lock.
+// The whole open path, not the lock alone: the test must see a state-file write that comes before the lock.
 const openOnce = async (dataDir: string, hurry: number): Promise<number> => {
   const clocks = realStoreClocks(hurry);
   const startMs = clocks.monoMs();

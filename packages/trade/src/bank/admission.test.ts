@@ -1,4 +1,4 @@
-// @layer unit. Admission (R15, R17): AC16 a max 0 window, AC27 the background wait and gate, AC31 the click wait bound with the queue ahead.
+// @layer unit. Admission: a max 0 window, the background wait and gate, the click wait bound with the queue ahead.
 import type { BankRequest } from './types.ts';
 import { describe, expect, it } from 'vitest';
 import { admit, type AdmissionState } from './admission.ts';

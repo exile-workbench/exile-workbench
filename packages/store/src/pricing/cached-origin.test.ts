@@ -1,4 +1,4 @@
-// @layer unit. S21 R7: a cache hit names its row's origin, the held op's origin for a memory hit and the column for a disk hit.
+// @layer unit. A cache hit names its row's origin, the held op's origin for a memory hit and the column for a disk hit.
 import { describe, expect, it } from 'vitest';
 import { itemHash, LeagueIdSchema } from '@exile-workbench/contracts';
 import { FakeMonoClock, FakeWallClock, fakeStoreClocks } from '../../testing/fake-clocks.ts';

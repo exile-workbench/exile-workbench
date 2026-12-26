@@ -1,4 +1,4 @@
-// Plugin Hub assets (S48 D-S48-5, R13): each loaded plugin's `hub.page` and `hub.assets` and the files of its `slots` (R31) read once at start, before the server exists, and served under `/hub/plugins/<name>/<hash>/<file>` with the Hub's immutable asset headers, without the token (the open path list, D-S48-8).
+// Plugin Hub assets: each loaded plugin's `hub.page` and `hub.assets` and the files of its `slots` read once at start, before the server exists, and served under `/hub/plugins/<name>/<hash>/<file>` with the Hub's immutable asset headers, without the token (the open path list).
 import { createHash } from 'node:crypto';
 import { extname, join } from 'node:path';
 import { ApiErrorSchema } from '@exile-workbench/contracts';
@@ -113,7 +113,7 @@ export const readPluginAssets = async (
   return { files, pages, urlOf };
 };
 
-/** One exact GET route per file, as the Hub's own assets (S14 R5). */
+/** One exact GET route per file, as the Hub's own assets. */
 export const registerPluginAssets = (app: FastifyInstance, assets: PluginAssets): void => {
   for (const [path, asset] of assets.files) {
     app.get(

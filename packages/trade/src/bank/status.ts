@@ -1,4 +1,4 @@
-// The bank status of one identity (R30): windows, queue, gate, spend and the click wait per family, the ceiling, incidents, save health.
+// The bank status of one identity: windows, queue, gate, spend and the click wait per family, the ceiling, incidents, save health.
 import type { BankFamilyStatus, BankStatus, BankWindow, Family } from '@exile-workbench/contracts';
 import { MAX_BANK_INCIDENTS } from '@exile-workbench/contracts';
 import type { BackgroundCeiling } from './background-ceiling.ts';
@@ -26,10 +26,10 @@ export type FamilyStatusInput = {
 
 export type StatusInput = {
   readonly identity: string;
-  /** A family not in the map has no limiter yet and reads as its seed (R1 creates it on first use). */
+  /** A family not in the map has no limiter yet and reads as its seed. */
   readonly families: ReadonlyMap<Family, FamilyStatusInput>;
   readonly ceiling: Pick<BackgroundCeiling, 'used' | 'reserving'>;
-  /** R34: the slots the reserve keeps on this identity (`BackgroundReserve.held`). */
+  /** The slots the reserve keeps on this identity (`BackgroundReserve.held`). */
   readonly reserved: number;
   /** The incident ring, instants monotonic. */
   readonly incidents: readonly IncidentState[];
@@ -38,7 +38,7 @@ export type StatusInput = {
 export type StatusDeps = {
   readonly health: () => SaveHealth;
   readonly wallNow: () => number;
-  /** S48 R23: the families the answer lists, with their seeds; absent = the built-in ones. */
+  /** The families the answer lists, with their seeds; absent = the built-in ones. */
   readonly families?: Pick<FamilyTable, 'families' | 'seedWindowsFor'>;
 };
 
@@ -72,7 +72,7 @@ const windowsOf = (f: FamilyStatusInput, nowMs: number): readonly BankWindow[] =
 const familyStatus = (f: FamilyStatusInput, nowMs: number): BankFamilyStatus => {
   // Ceil: the monotonic clock is fractional, the contract's field is an integer, and a wait never rounds down.
   const gatedMs = Math.max(0, Math.ceil(f.gateUntilMs - nowMs));
-  // nextSlotMs is the click estimate for one grant: 0 while free (R30).
+  // nextSlotMs is the click estimate for one grant: 0 while free.
   const nextSlotMs = estimateWait(f.windows, {
     priority: 'click',
     foreignBurns: f.foreignBurns,
@@ -91,13 +91,13 @@ const familyStatus = (f: FamilyStatusInput, nowMs: number): BankFamilyStatus => 
   };
 };
 
-// Monotonic to wall epoch, R33's conversion: wallNow - monoNow + atMs.
+// Monotonic to wall epoch, the conversion: wallNow - monoNow + atMs.
 const toWall = (
   atMs: number,
   clocks: { readonly wallNow: number; readonly nowMs: number },
 ): number => Math.round(clocks.wallNow - clocks.nowMs + atMs);
 
-/** One identity's `BankStatus`: every family in R1 order, incidents of the last 86400000 ms newest first. */
+/** One identity's `BankStatus`: every family in wire order, incidents of the last 86400000 ms newest first. */
 export const buildStatus = (input: StatusInput, deps: StatusDeps, nowMs: number): BankStatus => {
   const clocks = { wallNow: deps.wallNow(), nowMs };
   const table = deps.families ?? { families: () => FAMILIES, seedWindowsFor };
@@ -123,16 +123,16 @@ export const buildStatus = (input: StatusInput, deps: StatusDeps, nowMs: number)
     families,
     backgroundSearches: {
       max: BACKGROUND_SEARCHES_PER_HOUR,
-      // BACKGROUND_WINDOW_MS in seconds: S1's schema types it as the literal 3600.
+      // BACKGROUND_WINDOW_MS in seconds: the schema types it as the literal 3600.
       periodSec: 3600,
       used: input.ceiling.used(nowMs),
       reserved: input.reserved,
-      // Review S1: the wait of an origin the reserve does not keep, so 7 used and 1 reserved reads closed.
+      // The wait of an origin the reserve does not keep, so 7 used and 1 reserved reads closed.
       resetMs: Math.ceil(input.ceiling.reserving(input.reserved).retryAfterMs(nowMs)),
     },
     incidents,
     persisted: {
-      // A wall instant: the Hub paints its age (S15a R19). toWall rounds the fractional monotonic clock.
+      // A wall instant: the Hub paints its age. toWall rounds the fractional monotonic clock.
       lastStoredMs: health.lastStoredMs === null ? null : toWall(health.lastStoredMs, clocks),
       consecutiveFailures: health.consecutiveFailures,
     },

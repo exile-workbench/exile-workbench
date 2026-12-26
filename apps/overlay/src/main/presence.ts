@@ -1,4 +1,4 @@
-// Game presence (S6 R26, S1 R21, S24 R18): the overlay window's attach and detach, posted to the daemon with the profile's game on each change and every 60000 ms.
+// Game presence: the overlay window's attach and detach, posted to the daemon with the profile's game on each change and every 60000 ms.
 import type { DaemonClient } from './daemon-client/client.ts';
 import type { GameProfile } from './host-config.ts';
 
@@ -27,7 +27,7 @@ export const startPresence = (deps: {
   readonly nowMs: () => number;
   readonly every: Every;
   readonly log: (line: string) => void;
-  /** The profile this overlay runs: the window watcher is the one source, its game the profile's (S24 R18). */
+  /** The profile this overlay runs: the window watcher is the one source, its game the profile's. */
   readonly game: GameProfile;
 }): Presence => {
   let state: State | null = null;

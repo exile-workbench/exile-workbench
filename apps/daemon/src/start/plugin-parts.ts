@@ -1,4 +1,4 @@
-// The plugins in the composed daemon (S48 R4, R10, S27 R6): the load step with its transports' stop on the close stack and the late bank binding.
+// The plugins in the composed daemon: the load step with its transports' stop on the close stack and the late bank binding.
 import { join } from 'node:path';
 import { SESSION_FILE, type Dpapi, type TradeTransport } from '@exile-workbench/trade';
 import type { Clock } from '../adapters/clock.ts';
@@ -34,7 +34,7 @@ export type PluginPartsDeps = {
 };
 
 /**
- * The own store of R27 opened at a module's first compare: no list file opens nothing (R7). S27 R3: only an absent file
+ * The own session store, opened at a module's first compare: no list file opens nothing. Only an absent file
  * reads `missing`; a store that cannot be opened or a file that does not decrypt is `unreadable`.
  */
 export const ownSessionOf = (
@@ -59,7 +59,7 @@ export const ownSessionOf = (
   };
 };
 
-/** Loads the enabled plugins and hands their transports' stop to the close stack (S27 R6). */
+/** Loads the enabled plugins and hands their transports' stop to the close stack. */
 export const startPlugins = async (
   deps: PluginPartsDeps,
   found: readonly FoundPlugin[],
@@ -95,7 +95,7 @@ export const startPlugins = async (
   return loaded;
 };
 
-/** D-S27P-6: the hosts' bank reads and exit probe, bound once every module registered. */
+/** The hosts' bank reads and exit probe, bound once every module registered. */
 export const attachPlugins = (
   loaded: Pick<LoadedPlugins, 'attach'>,
   transports: readonly TradeTransport[],

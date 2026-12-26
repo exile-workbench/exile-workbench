@@ -1,4 +1,4 @@
-// Archive shapes (S5 data, R8, R10): the pointer a row holds, the append failure, the generic answer line, the read error, and S3's trade record as the store reads it.
+// Archive shapes: the pointer a row holds, the append failure, the generic answer line, the read error, and the trade record as the store reads it.
 import type { Game, LeagueId, Priority, QueryId } from '@exile-workbench/contracts';
 
 /** A line of `archive/<game>/<stream>/<YYYY-MM-DD>.jsonl`: `offset` is its first byte, `length` its JSON text's UTF-8 bytes without the LF. */
@@ -14,7 +14,7 @@ export type ArchiveFailure = {
   readonly detail: string;
 };
 
-/** A generic HTTP answer line (stream `ninja`), beside S3's TradeArchiveRecord. */
+/** A generic HTTP answer line (stream `ninja`), beside TradeArchiveRecord. */
 export type ArchiveAnswer = {
   readonly v: 1;
   readonly id: string;
@@ -39,15 +39,15 @@ export type ArchiveReadError = {
   readonly detail: string;
 };
 
-/** Opaque transport identity (S3), never an account name or cookie. The S3 plan moves it to contracts. */
-// eslint-disable-next-line sonarjs/redundant-type-aliases -- S3 data names the identity type, the S3 plan gives it its contracts home
+/** Opaque transport identity, never an account name or cookie. */
+// eslint-disable-next-line sonarjs/redundant-type-aliases -- a name for the identity, so a signature says which string it takes
 type TransportIdentityId = string;
 
-/** Header names as sent (S3 R2), lower-cased: keyed by a literal union, not camelCase members. */
+/** Header names as sent, lower-cased: keyed by a literal union, not camelCase members. */
 type TradeRequestHeaders = Readonly<Record<'accept' | 'user-agent', string>> &
   Readonly<Partial<Record<'content-type', string>>>;
 
-/** S3 `data`: one per request handed to the transport. The store declares the content it reads, the S3 plan moves it to contracts. */
+/** One per request handed to the transport. The store declares the content it reads. */
 export type TradeArchiveRecord = {
   readonly v: 1;
   readonly id: string;

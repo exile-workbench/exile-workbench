@@ -1,4 +1,4 @@
-// @layer unit. S23 R26 (Task 10): the recorded PoE1 dense overview parses with its unknown members kept, and every
+// @layer unit. The recorded PoE1 dense overview parses with its unknown members kept, and every
 // mutation of a member APT reads refuses at its path.
 import { readFixture } from '@exile-workbench/config/testing';
 import { describe, expect, it } from 'vitest';

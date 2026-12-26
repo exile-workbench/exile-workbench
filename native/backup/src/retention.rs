@@ -1,4 +1,4 @@
-//! Retention (S9 R13): after a passing snapshot, `state-<game>-<day>.db` files outside the 7 newest
+//! Retention: after a passing snapshot, `state-<game>-<day>.db` files outside the 7 newest
 //! days go, except the oldest of each UTC month and the day just copied. Nothing else is removed:
 //! not `.bad-*` files, not archive, vision or settings copies.
 use crate::archive::list_or_empty;

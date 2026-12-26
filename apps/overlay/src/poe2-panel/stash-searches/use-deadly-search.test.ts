@@ -1,4 +1,4 @@
-// @layer module. S6 R53, AC56: when the widget asks for the dangers (on the screen, again while they are measured or after a failure; for a hotkey at load and at each focus of the overlay; else never), that button and hotkey take one text, and what a failed read leaves.
+// @layer module. When the widget asks for the dangers (on the screen, again while they are measured or after a failure; for a hotkey at load and at each focus of the overlay; else never), that button and hotkey take one text, and what a failed read leaves.
 // @vitest-environment happy-dom
 import { fakeClock } from '@exile-workbench/config/testing';
 import type { WaystoneDangers } from '@exile-workbench/contracts/pob';

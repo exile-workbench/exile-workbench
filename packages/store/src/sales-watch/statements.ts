@@ -1,6 +1,6 @@
-// The sales-watch statements (S12c, ADR-0007): each built by a compile-only Kysely over the module's two tables and run
+// The sales-watch statements (ADR-0007): each built by a compile-only Kysely over the module's two tables and run
 // on better-sqlite3 as compiled. Every value is bound, a row list is one `json_each` over a bound JSON array.
-// Both tables are append-only (X49, CR1): inserts and reads only.
+// Both tables are append-only: inserts and reads only.
 import type Database from 'better-sqlite3';
 import {
   DummyDriver,
@@ -45,7 +45,7 @@ const LEDGER_COLUMNS = [
 ] as const;
 
 /**
- * R10, E-S12c-2: every row by `INSERT ... ON CONFLICT DO NOTHING`, answering the keys this insert added (D-S12cP-4).
+ * Every row by `INSERT ... ON CONFLICT DO NOTHING`, answering the keys this insert added.
  * `WHERE true` lets SQLite read the upsert clause after `INSERT ... SELECT ... FROM`.
  */
 export const insertLedgerQuery = (o: {
@@ -63,7 +63,7 @@ export const insertLedgerQuery = (o: {
     .returning(['listing_id', 'sold_at'])
     .compile();
 
-/** R11, E-S12c-1: one stamp per fresh own key, its evidence the ledger's amount and currency. */
+/** One stamp per fresh own key, its evidence the ledger's amount and currency. */
 export const insertStampsQuery = (o: {
   readonly league: string;
   readonly stampedAt: number;

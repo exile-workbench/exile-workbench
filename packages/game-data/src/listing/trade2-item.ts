@@ -1,6 +1,6 @@
-// S12b R26: the strict schema of a trade2 PoE2 fetch row's item over the members the recorded rows carry (the shape lists
+// The strict schema of a trade2 PoE2 fetch row's item over the members the recorded rows carry (the shape lists
 // of `test/fixtures/poe2/listings/SOURCE.md`, then the 1690 listings of 13.12.2026 and the 16222 archived 21-25.12.2026),
-// and parseListingRow, which reads `id` and `listing.price` through S1's Trade2ListingSchema first. An item member no row
+// and parseListingRow, which reads `id` and `listing.price` through the contract's Trade2ListingSchema first. An item member no row
 // carried refuses: it may be a state the item text would have to name. What no line of the text is written from
 // (`socketedItems`, `extended`'s computed numbers) is not checked.
 import {
@@ -193,7 +193,7 @@ type Trade2ItemRow = {
   };
 };
 
-/** R26: the fetch row's `item`, strict: an unknown member fails naming its path. */
+/** The fetch row's `item`, strict: an unknown member fails naming its path. */
 export const Trade2ItemSchema: z.ZodType<Trade2ItemRow> = z.strictObject({
   realm: z.string(),
   verified: z.boolean(),
@@ -240,7 +240,7 @@ export const Trade2ItemSchema: z.ZodType<Trade2ItemRow> = z.strictObject({
   extended: ExtendedSchema.exactOptional(),
 });
 
-/** A parsed fetch row: S1's loose `listing` (seller and shop members vary by status and method), a strict `item`. */
+/** A parsed fetch row: the contract's loose `listing` (seller and shop members vary by status and method), a strict `item`. */
 export type Trade2ListingRow = {
   readonly id: ListingId;
   readonly listing: Trade2ListingOffer;
@@ -269,7 +269,7 @@ const firstIssue = (error: z.ZodError, under: readonly PropertyKey[]): RowIssue 
   return { path: pathOf([...under, ...path]), message: issue.message };
 };
 
-/** Parses a fetch row: S1's Trade2Listing (the id, `listing.price`, the loose listing), then its item by `schema` (R26). */
+/** Parses a fetch row: the contract's Trade2Listing (the id, `listing.price`, the loose listing), then its item by `schema`. */
 export const parseRowWith = <T>(
   raw: unknown,
   schema: z.ZodType<T>,

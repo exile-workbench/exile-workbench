@@ -1,4 +1,4 @@
-// The item-level members of a search body (S4 R4): `Poe2TradeRequest.cs:135-210`, in the order it writes them.
+// The item-level members of a search body: `Poe2TradeRequest.cs:135-210`, in the order it writes them.
 import type { Result } from '@exile-workbench/contracts';
 import type { PricingInput } from '../types.ts';
 import { categoryTradeId } from './categories.ts';

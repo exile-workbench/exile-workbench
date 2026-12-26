@@ -1,4 +1,4 @@
-// Input validation before any grant (S3 R6, R7, R22): the S1 id bounds, the body rules and its own duplicate-key scan.
+// Input validation before any grant: the id bounds, the body rules and its own duplicate-key scan.
 import {
   LeagueIdSchema,
   ListingIdSchema,
@@ -13,20 +13,20 @@ import {
 import { z } from 'zod';
 import type { ExchangeBody, QueryBody, Refused } from './types.ts';
 
-/** R7: a body is at most 1 048 576 UTF-8 bytes (the old egress `MaxRequestBody`, `TradeEgressPolicy.cs:42`). */
+/** A body is at most 1 048 576 UTF-8 bytes (the old egress `MaxRequestBody`, `TradeEgressPolicy.cs:42`). */
 const MAX_BODY_BYTES = 1_048_576;
 
 const BodyObjectSchema = z.looseObject({});
 
 /**
- * `securable` = instant buyout (verified live 11.10.2026, probe 34 `f/search-securable.json`; on the
- * exchange 25.10.2026, `r9-E2.json`). Exactly this string, no other case or type.
+ * `securable` = instant buyout (verified live 11.10.2026, on the exchange
+ * 25.10.2026). Exactly this string, no other case or type.
  */
 const SecurableSchema = z.looseObject({
   query: z.looseObject({ status: z.looseObject({ option: z.literal('securable') }) }),
 });
 
-/** The account filter of a search body, the same path in both games (S12a R4). */
+/** The account filter of a search body, the same path in both games. */
 const AccountSchema = z.looseObject({
   query: z.looseObject({
     filters: z.looseObject({
@@ -63,14 +63,14 @@ const checkWith = <S extends z.ZodType>(
     : { ok: false, error: invalidInput(field, parsed.error.issues[0]?.message ?? 'invalid') };
 };
 
-/** A league by S1's bounds (X5, X29): 1-100 characters, no control character, not `.` or `..`, no `/`, `\` or `%`. */
+/** A league by the bounds: 1-100 characters, no control character, not `.` or `..`, no `/`, `\` or `%`. */
 export const validateLeague = (league: string): Result<LeagueId, Refused> =>
   checkWith(LeagueIdSchema, 'league', league);
 
 const MAX_ACCOUNT_LENGTH = 64;
 const CONTROL = /\p{Cc}/u;
 
-/** S12a R7: an account name of 1-64 UTF-16 code units, no control character, no surrounding white space. */
+/** An account name of 1-64 UTF-16 code units, no control character, no surrounding white space. */
 export const validateAccountName = (account: string): Result<string, Refused> => {
   if (account.length === 0 || account.length > MAX_ACCOUNT_LENGTH) {
     return {
@@ -87,11 +87,11 @@ export const validateAccountName = (account: string): Result<string, Refused> =>
   return { ok: true, value: account };
 };
 
-/** A query id by S1's bounds: 1-4096 characters, no control character. */
+/** A query id by the bounds: 1-4096 characters, no control character. */
 export const validateQueryId = (queryId: string): Result<QueryId, Refused> =>
   checkWith(QueryIdSchema, 'queryId', queryId);
 
-/** Every listing id by S1's bounds (`/^[A-Za-z0-9]{1,128}$/`), the first bad one named by its index. */
+/** Every listing id by the bounds (`/^[A-Za-z0-9]{1,128}$/`), the first bad one named by its index. */
 export const validateListingIds = (
   ids: readonly string[],
 ): Result<readonly ListingId[], Refused> => {
@@ -177,8 +177,8 @@ const step = (stack: Frame[], char: string): void => {
 };
 
 /**
- * R7: the first key that repeats inside one object of valid JSON text, decoded, or null. A parser that
- * keeps the last `status.option` would otherwise pass R6 on a body that searches `any`.
+ * The first key that repeats inside one object of valid JSON text, decoded, or null. A parser that
+ * keeps the last `status.option` would otherwise pass the securable check on a body that searches `any`.
  */
 const duplicateKey = (text: string): string | null => {
   const stack: Frame[] = [];
@@ -203,9 +203,9 @@ const duplicateKey = (text: string): string | null => {
   return null;
 };
 
-// R7 and R6/R22: size, one JSON object, no duplicate key, then `query.status.option` exactly `securable`.
+// Size, one JSON object, no duplicate key, then `query.status.option` exactly `securable`.
 const validateBody = (text: string): Result<string, Refused> => {
-  // R5: a lone surrogate would go out as EF BF BD, so the bytes sent would differ from the text given.
+  // A lone surrogate would go out as EF BF BD, so the bytes sent would differ from the text given.
   if (!text.isWellFormed()) {
     return { ok: false, error: invalidInput('body', 'holds a lone surrogate') };
   }
@@ -239,12 +239,12 @@ const validateBody = (text: string): Result<string, Refused> => {
   return { ok: true, value: text };
 };
 
-/** A search body (R5, R6, R7): the text unchanged, or the refusal naming `body`. */
+/** A search body: the text unchanged, or the refusal naming `body`. */
 export const validateSearchBody = (text: string): Result<QueryBody, Refused> => validateBody(text);
 
-/** S27 R16: whether a validated search body carries an account filter; whose account it is the client does not know. */
+/** Whether a validated search body carries an account filter; whose account it is the client does not know. */
 export const namesAccount = (body: QueryBody): boolean => parseJson(body, AccountSchema, 'body').ok;
 
-/** An exchange body (R22, R7): the text unchanged, or the refusal naming `body`. */
+/** An exchange body: the text unchanged, or the refusal naming `body`. */
 export const validateExchangeBody = (text: string): Result<ExchangeBody, Refused> =>
   validateBody(text);

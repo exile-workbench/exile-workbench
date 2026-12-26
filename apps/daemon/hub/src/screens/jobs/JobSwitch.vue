@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// A job row's worker switch (S15a R27, R26): the stored switch in the job's settings section of the row's game, one PUT /settings/<owner> per press under the screen's hold of that owner, the note of what is missing while pending, a refusal as a banner with the switch at the stored value.
+// A job row's worker switch: the stored switch in the job's settings section of the row's game, one PUT /settings/<owner> per press under the screen's hold of that owner, the note of what is missing while pending, a refusal as a banner with the switch at the stored value.
 import {
   SettingsPutAnswerSchema,
   type SettingsSection,

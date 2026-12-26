@@ -1,4 +1,4 @@
-// @layer module. S12c R2-R4, R13 / AC3-AC5: the history call over fake bank, transport, archive and clock, the recorded history fixtures answering.
+// @layer module. The history call over fake bank, transport, archive and clock, the recorded history fixtures answering.
 import { readFixture } from '@exile-workbench/config/testing';
 import type { Priority, Result } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';

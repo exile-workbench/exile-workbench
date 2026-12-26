@@ -1,4 +1,4 @@
-// @layer unit. S14 AC36, R34: the kit's composites mount with no Vue warning and keep their contracts.
+// @layer unit. The kit's composites mount with no Vue warning and keep their contracts.
 // @vitest-environment happy-dom
 import { mount } from '@vue/test-utils';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';

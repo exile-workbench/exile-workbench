@@ -1,4 +1,4 @@
-// @layer unit. The rate-limit header parser (R3): AC3 the recorded fixture, AC4 the malformed inputs, AC5 the restriction.
+// @layer unit. The rate-limit header parser: the recorded fixture, the malformed inputs, the restriction.
 import { readFixture } from '@exile-workbench/config/testing';
 import { parseJson } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';

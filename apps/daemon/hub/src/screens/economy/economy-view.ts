@@ -1,9 +1,9 @@
-// The Economy screen's walk (S15c R19, R20, R22, R30): paging the route, merging the poll, the query controls and the price ceiling. Pure.
+// The Economy screen's walk: paging the route, merging the poll, the query controls and the price ceiling. Pure.
 import type { EconomyQuery, EconomyRow, EconomySort, HubGame } from '@exile-workbench/contracts';
 import { GAME_LABEL } from '../../header-league.ts';
 import { searchText } from '../shared/settled-text.ts';
 
-/** R20: rows per page. */
+/** Rows per page. */
 export const ECONOMY_PAGE = 100;
 
 export type EconomyControls = {
@@ -42,7 +42,7 @@ export const resetWalk = (prev: EconomyWalk): EconomyWalk => ({
   token: prev.token + 1,
 });
 
-/** R20: append the page's unseen rows. Short, empty or adding nothing ends the walk. */
+/** Append the page's unseen rows. Short, empty or adding nothing ends the walk. */
 export const pageInto = (prev: EconomyWalk, page: readonly EconomyRow[]): EconomyWalk => {
   if (prev.done) {
     return prev;
@@ -66,7 +66,7 @@ export const pageInto = (prev: EconomyWalk, page: readonly EconomyRow[]): Econom
   };
 };
 
-/** R20: a page of an older question is dropped. */
+/** A page of an older question is dropped. */
 export const applyPage = (
   walk: EconomyWalk,
   page: readonly EconomyRow[],
@@ -74,7 +74,7 @@ export const applyPage = (
 ): EconomyWalk => (token === walk.token ? pageInto(walk, page) : walk);
 
 /**
- * R22: a held key keeps its place and takes the fresh values, a new key goes after the last held key the page
+ * A held key keeps its place and takes the fresh values, a new key goes after the last held key the page
  * names (the head when it names none), an absent key stays, and the walk's position is untouched.
  */
 export const mergePollPage = (prev: EconomyWalk, page: readonly EconomyRow[]): EconomyWalk => {
@@ -104,9 +104,9 @@ export const mergePollPage = (prev: EconomyWalk, page: readonly EconomyRow[]): E
   return { ...prev, rows: lastHeld === null ? [...pending, ...rows] : rows };
 };
 
-/** S31 R9: the texts of a state with no lines, the game named. */
+/** The texts of a state with no lines, the game named. */
 export const unreadableLine = (game: HubGame): string =>
-  // PoE1's answer is unreadable for a body that does not read and for a pass with no divine rate alike (R9).
+  // PoE1's answer is unreadable for a body that does not read and for a pass with no divine rate alike.
   `the newest ${GAME_LABEL[game]} pass does not read${game === 'poe1' ? ', or carries no divine rate' : ''}`;
 
 /** One page's query: an empty category or search is absent. */
@@ -115,7 +115,7 @@ export const economyRequest = (
   offset: number,
   game: HubGame = 'poe2',
 ): EconomyQuery => ({
-  // D-S31P-2: PoE2's paths stay without a game key.
+  // PoE2's paths stay without a game key.
   ...(game === 'poe1' ? { game } : {}),
   ...(controls.category === null ? {} : { category: controls.category }),
   ...(controls.q === '' ? {} : { q: controls.q }),
@@ -126,7 +126,7 @@ export const economyRequest = (
   minChaos: controls.minChaos,
 });
 
-/** R19: a price of the address, null for a text that is no finite number >= 0. */
+/** A price of the address, null for a text that is no finite number >= 0. */
 export const asPrice = (text: string): number | null => {
   const price = Number(text);
   return Number.isFinite(price) && price >= 0 ? price : null;
@@ -151,21 +151,21 @@ const decimalsOf = (step: number): number => {
   return dot < 0 ? 0 : text.length - dot - 1;
 };
 
-/** R30: the highest loaded non-thin price (every row when all are thin), 0 with none. */
+/** The highest loaded non-thin price (every row when all are thin), 0 with none. */
 export const topOf = (rows: readonly EconomyRow[]): number => {
   const trusted = rows.filter((r) => !r.thin);
   return Math.max(0, ...(trusted.length > 0 ? trusted : rows).map((r) => r.chaos));
 };
 
-/** R30: the dearest line of the category is among the `rows` loaded under these controls: a floor hides it only with every line. */
+/** The dearest line of the category is among the `rows` loaded under these controls: a floor hides it only with every line. */
 export const seesDearest = (c: EconomyControls, rows: number): boolean =>
   c.q === '' && c.sort === 'chaos' && c.dir === 'desc' && (c.minChaos === 0 || rows > 0);
 
-/** R30: the range's end: the highest price rounded up to the step, 1 with none. */
+/** The range's end: the highest price rounded up to the step, 1 with none. */
 export const ceilingOf = (top: number, step: number): number =>
   top > 0 ? Number((Math.ceil(top / step) * step).toFixed(decimalsOf(step))) : 1;
 
-/** R30: the range's upper thumb caps the loaded rows locally; null is no cap. */
+/** The range's upper thumb caps the loaded rows locally; null is no cap. */
 export const shownRows = (
   rows: readonly EconomyRow[],
   cap: number | null,

@@ -1,6 +1,6 @@
-// @layer module (a test store migrated with every module folder, a temp store file for AC17, fake transports). S12b
-// R6, R12, R13, R14, AC13, AC14, AC17: the replay pass writes one row, its run row and its vanishes in one transaction.
-// eslint-disable-next-line no-restricted-imports -- AC17 opens, closes and reopens a real store file in its own temp dir
+// @layer module (a test store migrated with every module folder, a temp store file, fake transports).
+// The replay pass writes one row, its run row and its vanishes in one transaction.
+// eslint-disable-next-line no-restricted-imports -- opens, closes and reopens a real store file in its own temp dir
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -129,7 +129,7 @@ const depsOf = (
 const ids = (n: number): ListingId[] =>
   Array.from({ length: n }, (_, i) => ListingIdSchema.parse(`other${String(i)}`));
 
-/** S4 R48: a currency sweep of a page with more matches than it holds, answered with none. */
+/** A currency sweep of a page with more matches than it holds, answered with none. */
 const NO_MATCH = { result: [], total: 0, listings: [] } as const;
 
 describe('replay pass', () => {

@@ -1,4 +1,4 @@
-// @layer module. The bank module (S2 R31, R28, R22, X18): background off by default, the bank turn-off refuses queued background jobs, stop saves before the store closes.
+// @layer module. The bank module: background off by default, the bank turn-off refuses queued background jobs, stop saves before the store closes.
 import type { Result } from '@exile-workbench/contracts';
 import type { StoreReadError } from '@exile-workbench/store';
 import {
@@ -229,9 +229,9 @@ describe('bank module', () => {
     });
     expect(run).toEqual({ ok: true, value: undefined });
     expect(rows.map((r) => r.state)).toEqual(['ready', 'ready']);
-    // R28: no guard is left to read, the member keeps its one value.
+    // The member stays in the answer with its one value.
     expect(seen.peers?.bankStatus()?.guard).toEqual({ verdict: 'not-running', atMs: null });
-    // S2 R35: the peers are the decorated bank: a 401 closes its key until the session is saved again.
+    // The peers are the decorated bank: a 401 closes its key until the session is saved again.
     const click = { identity: 'own', family: 'search', priority: 'click', origin: 'test' } as const;
     expect(await seen.peers?.bankAcquire?.(click, signal)).toEqual({ kind: 'granted' });
     seen.peers?.bankObserve?.({ ...click, spender: 'own', status: 401, headers: {} });
@@ -239,7 +239,7 @@ describe('bank module', () => {
       reason: 'identity-refused',
     });
     expect(seen.peers?.bankCredentialChanged).toBeTypeOf('function');
-    // S48 R44: the same bank hears that a person restored access to that key.
+    // The same bank hears that a person restored access to that key.
     expect(seen.peers?.bankStatus()?.stops?.refused).toEqual([
       { family: 'search', origin: 'test' },
     ]);

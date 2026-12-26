@@ -1,4 +1,4 @@
-// The one parser of the refusal corpus's SOURCE.md rows (S19 R1): SOURCE_ROW and sourceRows.
+// The one parser of the refusal corpus's SOURCE.md rows: SOURCE_ROW and sourceRows.
 
 type RefusalSource = 'old:agent_price_items' | 'price_checks';
 

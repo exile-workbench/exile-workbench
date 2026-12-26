@@ -1,4 +1,4 @@
-// @layer unit. S16 R21, S48 R38: what the Configure page tells of the game logs is what the characters module does with them.
+// @layer unit. What the Configure page tells of the game logs is what the characters module does with them.
 import { describe, expect, it } from 'vitest';
 import { labelOf } from './labels.ts';
 

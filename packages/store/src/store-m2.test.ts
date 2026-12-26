@@ -1,4 +1,4 @@
-// @layer unit. S9 R2, R30: the assembled store writes through the statement guard, and createTestStore's durableFull runs putDurable under FULL.
+// @layer unit. The assembled store writes through the statement guard, and createTestStore's durableFull runs putDurable under FULL.
 import Database from 'better-sqlite3';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { z } from 'zod';

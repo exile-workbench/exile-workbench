@@ -1,4 +1,4 @@
-// @layer module. S25 R1, R2 (AC1): openStore per game on a real temp folder, the file and the archive root named by the game, the stamp judged against the open's game.
+// @layer module. openStore per game on a real temp folder, the file and the archive root named by the game, the stamp judged against the open's game.
 // eslint-disable-next-line no-restricted-imports -- the test builds temp data dirs and reads their files back
 import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { createHash } from 'node:crypto';

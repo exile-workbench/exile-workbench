@@ -1,4 +1,4 @@
-// @layer module. S39 R25: the pack's smoke of the screen reader refuses an exe its hash does not name before it runs, a read that fails and a read of nothing; a PC without the English recogniser did not run it, never a pass.
+// @layer module. The pack's smoke of the screen reader refuses an exe its hash does not name before it runs, a read that fails and a read of nothing; a PC without the English recogniser did not run it, never a pass.
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';

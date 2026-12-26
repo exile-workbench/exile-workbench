@@ -1,4 +1,4 @@
-// @layer module. S6 R48, AC48: every ready stash search over the recorded PoE2 item texts, every 1.0 item EE2 knows and every 1.0 waystone modifier: it lights the items it names and no other kind.
+// @layer module. Every ready stash search over the recorded PoE2 item texts, every 1.0 item EE2 knows and every 1.0 waystone modifier: it lights the items it names and no other kind.
 import { describe, expect, it } from 'vitest';
 import { searchMatches, visibleText } from './game-search.testkit.ts';
 import { ee2Items, recordedItems, type Ee2Item, type Item } from './item-corpus.testkit.ts';

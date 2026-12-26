@@ -1,4 +1,4 @@
-// seedGrowth (S5 data growth table, AC48): the newest day of play written through the production ops and the batch runner, never hand-set
+// seedGrowth: the newest day of play written through the production ops and the batch runner, never hand-set
 // rows, and the days before it as copies of it: 30 days through the ops took 7 s, all of it deriving the same answer again.
 import type Database from 'better-sqlite3';
 import { z } from 'zod';
@@ -25,17 +25,17 @@ const DAY_MS = 86_400_000;
 // The growth table: 300 asks a day, 20 listings per ask (2 fetches of the 10-listing recorded answer) = 6000 rows.
 const ASKS_PER_DAY = 300;
 const FETCHES_PER_ASK = 2;
-// R6: a batch takes at most 500 ops.
+// A batch takes at most 500 ops.
 const BATCH_MAX = 500;
-// meta: constant, under 1 MB.
+// The meta rows: constant, under 1 MB.
 const META_KEYS = 20;
 const META_VALUE_BYTES = 40_000;
-// The S5 data item text is ~1 KB.
+// An item text is ~1 KB.
 const ITEM_TEXT_BYTES = 1024;
 const LEAGUE_NAME = 'Rise of the Abyssal';
 const RUN_FIXTURE = 'packages/contracts/fixtures/price/run-ring.json';
 const FETCH_FIXTURE = 'packages/contracts/fixtures/trade2/f/fetch-securable.json';
-// S12a R30: every seeded run row carries one rules version and one own-accounts key.
+// Every seeded run row carries one rules version and one own-accounts key.
 const SEED_RULES_V = 1;
 const SEED_OWN_KEY = 'seed-own-key';
 

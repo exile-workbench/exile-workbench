@@ -1,4 +1,4 @@
-// @layer unit. S4 Task 6 (R36 / AC41): excludeListingIds out of a search's ids, its total and every page.
+// @layer unit. excludeListingIds out of a search's ids, its total and every page.
 import {
   ListingIdSchema,
   QueryIdSchema,

@@ -1,4 +1,4 @@
-// The read worker's thread entry (S9 R18, R21): opens workerData.path as the read connection does and answers each ReadRequest from HEAVY_READS, timed on this thread's monotonic clock.
+// The read worker's thread entry: opens workerData.path as the read connection does and answers each ReadRequest from HEAVY_READS, timed on this thread's monotonic clock.
 import { parentPort, workerData, type MessagePort } from 'node:worker_threads';
 import Database from 'better-sqlite3';
 import { z } from 'zod';
@@ -27,7 +27,7 @@ const refused = (id: number, message: string, ms: number): ReadAnswer => ({
   ms,
 });
 
-/** Opens `path` read-only with `query_only=1`, as openReadConnection does (S5 R25): a missing file throws and none is made. */
+/** Opens `path` read-only with `query_only=1`, as openReadConnection does: a missing file throws and none is made. */
 export const openWorkerDb = (path: string): Database.Database => {
   const db = new Database(path, { readonly: true, fileMustExist: true });
   try {
@@ -84,7 +84,7 @@ const serve = (port: MessagePort, data: unknown): void => {
   const deps: AnswerDeps = {
     db,
     registry: HEAVY_READS,
-    // eslint-disable-next-line no-restricted-properties -- a worker read is timed on its own thread's monotonic clock (S9 R21)
+    // eslint-disable-next-line no-restricted-properties -- a worker read is timed on its own thread's monotonic clock
     now: () => performance.now(),
   };
   port.on('message', (message: unknown) => {

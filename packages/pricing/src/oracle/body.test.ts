@@ -1,4 +1,4 @@
-// @layer unit. S13 R28, R31, AC31: ladder-pure.json section countOracle, members stripped and bodies.
+// @layer unit. ladder-pure.json section countOracle, members stripped and bodies.
 import { parseJsonText, Trade2SearchBodySchema } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';
@@ -30,7 +30,7 @@ const json = (text: string): unknown => {
 
 const RecordSchema = z.record(z.string(), z.unknown());
 
-/** A case body as M1 sends it: the vectors leave out `status` and `sort` where the fold does not read them. */
+/** A case body as the client sends it: the vectors leave out `status` and `sort` where the fold does not read them. */
 const asSent = (value: unknown): unknown => {
   const body = RecordSchema.parse(value);
   const query = RecordSchema.parse(body['query'] ?? {});

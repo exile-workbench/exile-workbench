@@ -1,4 +1,4 @@
-// @layer unit. S4 R13, amendment of 25.12.2026, AC69: whole runs over a pool of listings that answers each search by its
+// @layer unit. Whole runs over a pool of listings that answers each search by its
 // mins. A small whole roll searched at itself falls back alone when nothing is listed, and a price on it says so.
 import { describe, expect, it } from 'vitest';
 import { copies, heldRoll, rolled, runOver } from '../testing/rolled-market.ts';

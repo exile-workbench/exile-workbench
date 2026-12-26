@@ -1,4 +1,4 @@
-// @layer e2e. S2 R35, R36 (review W3): the Budget screen's Stopped requests panel in a real browser over the built daemon, its /status answer faked in the page with a closed origin and a paused track on a fixture identity; the rows fit at the user's size and the narrow one, and each PNG lands in .build/ for the user.
+// @layer e2e. The Budget screen's Stopped requests panel in a real browser over the built daemon, its /status answer faked in the page with a closed origin and a paused track on a fixture identity; the rows fit at the user's size and the narrow one, and each PNG lands in .build/ for the user.
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadScaledMs, slotPerTest } from '@exile-workbench/config/testing';

@@ -1,4 +1,4 @@
-// R19: identity stats relax by roll before any is dropped (`src/Ladder/Suggest/SuggestLadder.Walk.cs:362-369,
+// Identity stats relax by roll before any is dropped (`src/Ladder/Suggest/SuggestLadder.Walk.cs:362-369,
 // 426-437`). Presence-only = min and max absent; the roll it carried waits in `identityRolls` for the floor.
 import { relaxOrder } from '../rank/drop-order.ts';
 import type { StatFilter } from '../types.ts';
@@ -24,7 +24,7 @@ export type Relaxed = { readonly before: StatFilter; readonly after: StatFilter 
 
 /**
  * Replaces each stat with its presence-only copy (StatFilter is immutable): the copy keys its roll in
- * `identityRolls` and takes over its `originalMins` entry (Task 12).
+ * `identityRolls` and takes over its `originalMins` entry.
  */
 export const relaxRolls = (state: RunState, relaxing: readonly StatFilter[]): Relaxed[] =>
   relaxing.map((before) => {
@@ -46,7 +46,7 @@ export const relaxRolls = (state: RunState, relaxing: readonly StatFilter[]): Re
     return { before, after };
   });
 
-/** A refused relax rung (R23): the rolled objects come back and the copies' map entries leave. */
+/** A refused relax rung: the rolled objects come back and the copies' map entries leave. */
 export const restoreRolls = (state: RunState, relaxed: readonly Relaxed[]): void => {
   for (const { before, after } of relaxed) {
     if (before === after) {

@@ -1,4 +1,4 @@
-// S6 R15-R19: an item text to S4's PricingInput or a refusal, in the old door's order (parse, exchange, kind,
+// An item text to the pricing run's PricingInput or a refusal, in the old door's order (parse, exchange, kind,
 // unique candidates, pick, unmapped lines, mode): traceInput, buildInput.
 import type { LeagueId, Result } from '@exile-workbench/contracts';
 import type { PassLine, PricingInput } from '@exile-workbench/pricing';
@@ -46,7 +46,7 @@ export type BuildRequest = {
   readonly trade: TradeOptions;
   /** Only the user's price check opts in to a partial outcome; absent = refused as before. */
   readonly allowPartial?: true;
-  /** S19 D18: what the league's newest poe.ninja pass holds for this name; absent = no pass is read. */
+  /** What the league's newest poe.ninja pass holds for this name; absent = no pass is read. */
   readonly passLine?: (name: string) => PassLine;
 };
 
@@ -62,7 +62,7 @@ export type Rung0Outcome =
       readonly kind: 'input';
       /** Present when the price ignores unmapped lines of a rare or magic copy. */
       readonly partial?: PartialLines;
-      /** S19 D18 (14.12.2026): the copy's ask of the pass, run only when its search finds no market. */
+      /** The copy's ask of the pass, run only when its search finds no market. */
       readonly ifNoMarket?: Ask;
     })
   | {
@@ -119,7 +119,7 @@ const inputOutcome = (
 
 const TABLET_USES = 'pseudo.pseudo_number_of_uses_remaining';
 
-// Review W2: one known stat is too thin a search to stand for the item.
+// One known stat is too thin a search to stand for the item.
 const PARTIAL_MIN_KEPT = 2;
 /** A partial copy prices only on the ladder with PARTIAL_MIN_KEPT known stats kept to search on. */
 const searchesKnownLine = (kept: number, choice: Result<ModeChoice, ItemRefusal>): boolean =>
@@ -196,11 +196,11 @@ const exchangeInput = (req: BuildRequest, item: Item, exchange: ExchangeRecord):
     ignoredLines(exchange.ignored ?? []),
   );
 
-/** S19 D18: the record of a copy with no exchange tag by its pass; `item` null = EE2 did not read the copy. */
+/** The record of a copy with no exchange tag by its pass; `item` null = EE2 did not read the copy. */
 const passRecord = (req: BuildRequest, item: Item | null): PassRecord | null =>
   passRecordOf(req.itemText, item, req.passLine ?? (() => 'none'));
 
-/** A copy EE2 has no record of, left to its pass (S19 D18), or the refusal it had. */
+/** A copy EE2 has no record of, left to its pass, or the refusal it had. */
 const unreadRoute = (req: BuildRequest, refusal: Outcome): Routed => {
   const pass = passRecord(req, null);
   if (pass === null) {
@@ -217,7 +217,7 @@ const unreadRoute = (req: BuildRequest, refusal: Outcome): Routed => {
 
 type ExactPath = OwnFilters['path'] | 'gem';
 type ExactSearch = Pick<OwnFilters, 'ignored'> & { readonly path: ExactPath };
-/** The search path the outcome took (S19 Task 7): a mode's path, exchange or wombgift; null on a refusal or candidates. */
+/** The search path the outcome took: a mode's path, exchange or wombgift; null on a refusal or candidates. */
 type TracePath = ModeChoice['path'] | 'exchange' | ExactPath | null;
 type Routed = { readonly outcome: Outcome; readonly path: TracePath };
 
@@ -240,7 +240,7 @@ const exactInput = (
   return { outcome: inputOutcome(input, exactWarnings(item, search.ignored)), path: search.path };
 };
 
-/** S19 R4: an identified unique tablet is searched from its uses up, so a spent one stands among fuller ones. */
+/** An identified unique tablet is searched from its uses up, so a spent one stands among fuller ones. */
 const usesWarnings = (item: Item, stats: PricingInput['stats']): string[] => {
   const uses = stats.find((s) => s.tradeIds.includes(TABLET_USES))?.roll?.min;
   return item.rarity !== 'Unique' || typeof uses !== 'number'
@@ -308,7 +308,7 @@ const priced = (deps: BuildDeps, req: BuildRequest, resolved: Resolved): Routed 
   return { outcome, path: choice.value.path };
 };
 
-/** The search of a copy the exchange does not price: game-data's own searches (a Wombgift, a trial coin, a soul core: S19 R7), a gem, kind, unique candidates, then the priced input. */
+/** The search of a copy the exchange does not price: game-data's own searches (a Wombgift, a trial coin, a soul core), a gem, kind, unique candidates, then the priced input. */
 const searchRoute = (deps: BuildDeps, req: BuildRequest, parsed: Parsed): Routed => {
   const { category, unknownModifiers } = parsed.item;
   const own = ownFilters(parsed.item, req.itemText);
@@ -317,7 +317,7 @@ const searchRoute = (deps: BuildDeps, req: BuildRequest, parsed: Parsed): Routed
       ? exactInput(req, parsed.item, { ...own, filters: own.filters.value })
       : unrouted(own.filters);
   }
-  // (S19 AC14 amend): a gem with no exchange record (lineage supports since EE2 aa52f640
+  // A gem with no exchange record (lineage supports since EE2 aa52f640
   // dropped every GEM tradeTag) is searched as EE2 searches it (create-item-filters.ts:59-60, 494-572): its preset's
   // type, corrupted state, level, quality and sockets; no rarity, no category, no stat row.
   if (category !== undefined && GEMS.includes(category)) {
@@ -353,15 +353,15 @@ const searchedFirst = (searched: Routed, byPass: Outcome): Routed => {
 };
 
 /**
- * Whether the copy's own search comes before what its pass says (S19 D18, 14.12.2026): an incomplete pass may stay so for
+ * Whether the copy's own search comes before what its pass says (14.12.2026): an incomplete pass may stay so for
  * hours, and a thin line is worth less than the listings a socketable has (a lineage gem has none).
  */
 const searchesFirst = (pass: PassRecord | null, item: Item): boolean =>
   pass?.line === 'incomplete' || (pass?.line === 'thin' && isSocketable(item.info.craftable));
 
-/** R15's route after the parse: the exchange (a tag, or what the pass says of the name), else the copy's own search. */
+/** The route after the parse: the exchange (a tag, or what the pass says of the name), else the copy's own search. */
 const route = (deps: BuildDeps, req: BuildRequest, parsed: Parsed): Routed => {
-  // D18 (13.12.2026): what the currency exchange trades is priced by the pass before any search, tagged or not (S8 R20).
+  // What the currency exchange trades is priced by the pass before any search, tagged or not.
   const tagged = exchangeRecordOf(req.itemText, deps.tradeTags);
   const pass = tagged === null ? passRecord(req, parsed.item) : null;
   const record = tagged ?? pass?.record;
@@ -393,7 +393,7 @@ const parse = (core: Ee2Core, itemText: string): Result<Parsed, ItemRefusal> => 
   return { ok: true, value: withRecordTier({ raw, item }) };
 };
 
-/** EE2 takes a waystone's tier only from an identified copy's property section (`Parser.ts:395-397`): an unidentified one takes its record's tier (S19 R6). */
+/** EE2 takes a waystone's tier only from an identified copy's property section (`Parser.ts:395-397`): an unidentified one takes its record's tier. */
 const withRecordTier = (parsed: Parsed): Parsed => {
   const { raw, item } = parsed;
   const tier = item.info.map?.tier;
@@ -416,7 +416,7 @@ export type InputTrace = {
   readonly path: TracePath;
 };
 
-/** S23 R37: the other game's copy or one that ends early is named first whatever it was routed to, and its price is partial. */
+/** The other game's copy or one that ends early is named first whatever it was routed to, and its price is partial. */
 const doubted = (req: BuildRequest, outcome: Outcome): Outcome =>
   outcome.ok
     ? {
@@ -445,6 +445,6 @@ export const traceInput = (deps: BuildDeps, req: BuildRequest): InputTrace => {
   };
 };
 
-/** S6 X36's buildInput: the rung-0 PricingInput and its hash, the unique candidates, or the refusal. */
+/** The rung-0 PricingInput and its hash, the unique candidates, or the refusal. */
 export const buildInput = (deps: BuildDeps, req: BuildRequest): Outcome =>
   traceInput(deps, req).outcome;

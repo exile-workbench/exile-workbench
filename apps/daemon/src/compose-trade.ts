@@ -1,4 +1,4 @@
-// S3 X14, S8 R3, S35 R3, S43 R22: the root's one call naming the bare transport factories (own, poe.ninja, OAuth, build
+// The root's one call naming the bare transport factories (own, poe.ninja, OAuth, build
 // sites); the trade part is built in start/trade.ts. Split from compose.ts (max-lines).
 import {
   createBuildSiteTransport,

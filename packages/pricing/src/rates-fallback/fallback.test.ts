@@ -1,4 +1,4 @@
-// @layer unit. S37 AC3, AC5, AC6, AC7, AC8, AC13 (R1, R5, R6, R9-R11, R13): poe.ninja first, then the digest hour while
+// @layer unit. poe.ninja first, then the digest hour while
 // servable, then the live exchange, else the refusal naming all three; a not-divine poe.ninja answer leaves the run to the
 // fallback.
 import { readFixture } from '@exile-workbench/config/testing';
@@ -86,7 +86,7 @@ const run = (held: FallbackHeld, at: At = {}) => {
   });
 };
 
-// S16 A16 (PoE2 1.0, 11.12.2026): a digest hour or an exchange read from before the game's league epoch priced another
+// A digest hour or an exchange read from before the game's league epoch priced another
 // economy under the same league name: not servable; with no epoch everything serves as before.
 describe('the league epoch (S16 A16)', () => {
   it('a digest hour that started before the epoch is not servable, the exchange answers; one at or after it serves', () => {
@@ -221,7 +221,7 @@ describe('the PoE2 run rates (S37 R1)', () => {
         lines: [{ id: 'divine', primaryValue: divineRow }],
         items: [{ id: 'divine', name: 'Divine Orb', category: 'Currency' }],
       });
-    // The pass's Currency answer as production serves it (review NW1): an answer that checks is stored as a row and
+    // The pass's Currency answer as production serves it: an answer that checks is stored as a row and
     // read `archived`; an exalted-quoted Currency is never held.
     const viewOf = (primary: string, divineRow = 300) => {
       const checked = checkAnswer('Currency', { status: 200, body: quotedIn(primary, divineRow) });
@@ -255,7 +255,7 @@ describe('the PoE2 run rates (S37 R1)', () => {
         fallback: fallbackRatesOf({ digest: heldDigest(), exchange: null }, STANDARD, HOUR_END),
       });
     };
-    // The positive control: the same answer quoted in divines is S8's own table, at the same chaos values (review W3).
+    // The positive control: the same answer quoted in divines is poe.ninja's own table, at the same chaos values.
     const divineQuoted = ratesWith('divine');
     expect(divineQuoted).toMatchObject({
       ok: true,

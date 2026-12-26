@@ -1,4 +1,4 @@
-// The agent doors e2e's data folder (M3d Task 10): the Hub seed's PoE1 and PoE2 poe.ninja passes, the builds fixture's
+// The agent doors e2e's data folder: the Hub seed's PoE1 and PoE2 poe.ninja passes, the builds fixture's
 // archive in both games' build tables, PoE2's cached belt run, a stored session cookie canary, and PoB2's Settings.xml
 // with a token canary in a folder of its own (never the machine's). Test code only.
 import { join } from 'node:path';

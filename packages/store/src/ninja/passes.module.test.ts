@@ -1,5 +1,5 @@
-// @layer module (SQLite and the real statement guard are the subject). S17 R15, R16: the cold move inside insertPass, a
-// league's payloads past its newest 7 become '' through the writer connection guarded by MUTABLE_TABLES (S9 R2).
+// @layer module (SQLite and the real statement guard are the subject). The cold move inside insertPass, a
+// league's payloads past its newest 7 become '' through the writer connection guarded by MUTABLE_TABLES.
 import type Database from 'better-sqlite3';
 import { describe, expect, it } from 'vitest';
 import { FakeMonoClock, FakeWallClock, fakeStoreClocks } from '../../testing/fake-clocks.ts';
@@ -125,7 +125,7 @@ describe('ninja passes cold move', () => {
     expect(refuses('UPDATE "ninja_passes" SET "payload" = ? WHERE "league" = ?')).toBe(true);
     expect(refuses('UPDATE "ninja_passes" SET "payload" = NULL WHERE "league" = ?')).toBe(true);
     expect(refuses(`UPDATE "ninja_passes" SET "prices" = '' WHERE "league" = ?`)).toBe(true);
-    // Positive control: R15's statement is admitted.
+    // Positive control: the statement is admitted.
     expect(
       refuses(
         `UPDATE "ninja_passes" SET "payload" = '' WHERE "league" = ? AND "payload" <> '' AND "id" NOT IN (SELECT "id" FROM "ninja_passes" WHERE "league" = ? ORDER BY "ts" DESC, "id" DESC LIMIT 7)`,

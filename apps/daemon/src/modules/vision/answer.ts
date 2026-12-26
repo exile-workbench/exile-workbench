@@ -1,4 +1,4 @@
-// The answer of one read (S39 R14, R17, R18, R23): the decision with its prices, a reason in plain words, the text a gem is asked for at the trade site by (R26), and the few facts the log may hold: answerOf, notSureOf, loggedOf.
+// The answer of one read: the decision with its prices, a reason in plain words, the text a gem is asked for at the trade site by, and the few facts the log may hold: answerOf, notSureOf, loggedOf.
 import type { Game } from '@exile-workbench/contracts';
 import {
   listAnswerOf,
@@ -65,7 +65,7 @@ const namedOf = (
   ...priceOf({ names: found.entry.names, base: found.base }),
 });
 
-/** R26: a gem poe.ninja has no price of waits for the trade site's; any other name keeps its reason. */
+/** A gem poe.ninja has no price of waits for the trade site's; any other name keeps its reason. */
 const waitingOf = (item: VisionNamed, names: NameEntry['names'], level: number | null) => {
   const [only, another] = names;
   const kind = another === undefined ? only?.gem?.[0] : undefined;
@@ -112,7 +112,7 @@ export const answerOf = (game: Game, decision: Decision, price: PriceByName): Vi
   }
 };
 
-/** R23: the decision, the matched names and their scores; never a text that was read and not matched. */
+/** The decision, the matched names and their scores; never a text that was read and not matched. */
 export const loggedOf = (answer: VisionAnswer): Readonly<Record<string, unknown>> => {
   const { kind, game } = answer;
   switch (answer.kind) {

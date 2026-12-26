@@ -1,4 +1,4 @@
-// @layer unit. S4 R3 (AC4): `runPricing` answers a body text or an id list the run already asked from the run's
+// @layer unit. `runPricing` answers a body text or an id list the run already asked from the run's
 // caches, so deps see each once and the spend counts each once.
 import { LeagueIdSchema, QueryIdSchema, type PriceRun } from '@exile-workbench/contracts';
 import { describe, expect, it, vi } from 'vitest';
@@ -9,8 +9,8 @@ import { runPricing } from './driver.ts';
 const NOW_MS = 1_789_732_800_000;
 const FRESH = new Date(NOW_MS).toISOString();
 
-// `pseudo.` ids with no pseudo tables: the count oracle skips fill<2 at no spend (S13 R30), so the caches alone count.
-// NaN mins: every dial rung "moves" a NaN min (R14) and so asks rung 0's body text again.
+// `pseudo.` ids with no pseudo tables: the count oracle skips fill<2 at no spend, so the caches alone count.
+// NaN mins: every dial rung "moves" a NaN min and so asks rung 0's body text again.
 const NAN_STATS: StatFilter[] = Array.from({ length: 5 }, (_, n) => ({
   tradeIds: [`pseudo.stat_${String(n)}`],
   text: `text of explicit.stat_${String(n)}`,

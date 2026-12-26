@@ -1,4 +1,4 @@
-// @layer unit. S6 R24: the rate header tap keeps GGG's last rate headers per family for EE2.
+// @layer unit. The rate header tap keeps GGG's last rate headers per family for EE2.
 import { describe, expect, it } from 'vitest';
 import { createRateHeaderTap } from './rate-headers.ts';
 

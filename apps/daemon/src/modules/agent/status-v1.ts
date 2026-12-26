@@ -1,4 +1,4 @@
-// S34 R10 (D-S34-5, D-S34-7): GET /v1/status = the status module's one Status plus config.league and the strict agent
+// GET /v1/status = the status module's one Status plus config.league and the strict agent
 // member; no egress list and no private module detail (the Status contract holds none).
 import {
   AgentRefusalSchema,
@@ -14,10 +14,10 @@ import { z } from 'zod';
 import { GUARD_REPLIES } from '../../http/guards.ts';
 import type { Peers } from '../../define-module.ts';
 
-/** S35 R7: the character allowance while no character peer answers it. */
+/** The character allowance while no character peer answers it. */
 const CHARACTER_CAP = 20;
 
-/** The agent member /status and /v1/status send while the module runs (R10). */
+/** The agent member /status and /v1/status send while the module runs. */
 export const agentStatusOf = (
   counters: { readonly searches: () => number; readonly fetches: () => number },
   peers: Pick<Peers, 'agentCharacters'>,

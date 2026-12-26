@@ -1,5 +1,5 @@
-// @layer module. S16 AC1, AC3 to AC7: GET /settings from memory, PUT /settings/:section over the real store's settings.json in a temp folder, through the daemon's server and its guards.
-import { mkdir, mkdtemp, readFile, rm, rmdir } from 'node:fs/promises'; // eslint-disable-line no-restricted-imports -- AC3 to AC7 read the real settings.json bytes the store writes in a temp folder
+// @layer module. GET /settings from memory, PUT /settings/:section over the real store's settings.json in a temp folder, through the daemon's server and its guards.
+import { mkdir, mkdtemp, readFile, rm, rmdir } from 'node:fs/promises'; // eslint-disable-line no-restricted-imports -- the tests read the real settings.json bytes the store writes in a temp folder
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import {

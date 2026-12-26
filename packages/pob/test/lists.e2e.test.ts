@@ -1,4 +1,4 @@
-// @layer e2e. S41 AC21, AC38, AC39: each list by name against what PoB's own windows offer, and `rank` over them on the real PoB.
+// @layer e2e. Each list by name against what PoB's own windows offer, and `rank` over them on the real PoB.
 import { join } from 'node:path';
 import { loadScaledMs } from '@exile-workbench/config/testing';
 import { beforeAll, describe, expect, it } from 'vitest';

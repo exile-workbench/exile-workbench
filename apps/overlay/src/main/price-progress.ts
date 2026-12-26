@@ -1,6 +1,6 @@
-// The price progress relay (S21 R17, R18): each `price.progress` frame main's bus hands on is parsed by
+// The price progress relay: each `price.progress` frame main's bus hands on is parsed by
 // PriceProgressSchema and broadcast to the renderers as `{ seq, progress }`, nothing else; a frame that fails is dropped.
-// The daemon's hello is broadcast beside them, with no payload (S48 R14).
+// The daemon's hello is broadcast beside them, with no payload.
 import { PRICE_PROGRESS_EVENT, PriceProgressSchema } from '@exile-workbench/contracts';
 import type { DaemonBus } from './daemon-client/bus.ts';
 import type { EventPipe } from './item-text-log.ts';

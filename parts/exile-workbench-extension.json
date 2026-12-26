@@ -20,7 +20,6 @@
     "apps/browser-ext/README.md": "it describes the folder inside Exile Workbench",
     "apps/browser-ext/test/e2e": "these tests start the daemon and a browser",
     "apps/browser-ext/test/harness": "it starts the daemon for them",
-    "apps/browser-ext/test/probe": "it measures a browser, not the extension",
     "apps/browser-ext/test/expected-manifest.ts": "only an e2e test reads it",
     "apps/browser-ext/test/fixtures/stubs": "only e2e tests serve them",
     "packages/config/fitness": "it judges the whole of Exile Workbench",

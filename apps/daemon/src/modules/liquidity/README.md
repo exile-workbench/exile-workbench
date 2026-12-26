@@ -1,4 +1,4 @@
-# liquidity (S13, S30)
+# liquidity
 
 Learns from each game's stored price runs how much a market grows when a stat is dropped, and hands that
 view to the next run. One drain per open store: PoE2's always, PoE1's while `storeFor('poe1')` is Ok.
@@ -12,4 +12,3 @@ view to the next run. One drain per open store: PoE2's always, PoE1's while `sto
   after the next drain that ends with no failure. The module row stays `ready`.
 - `daemon --rebuild liquidity [--game poe1]` rebuilds one game's tables from its runs and its `export-pg`
   seed lines, with the daemon stopped.
-- PoE1 learning starts cold: the old PoE1 `mod_liquidity` seed is M3d (S30 Q2, D-S30-3).

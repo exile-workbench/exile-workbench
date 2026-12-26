@@ -1,4 +1,4 @@
-// @layer unit. S13 R24, AC27: the value key of a stat's named, tiered sources.
+// @layer unit. The value key of a stat's named, tiered sources.
 import { describe, expect, it } from 'vitest';
 import { valueKeyOf } from './value-key.ts';
 

@@ -1,4 +1,4 @@
-// @layer unit. S8 Task 3: an answer joins a pass only as a valid overview of its type (R7, AC6, AC7).
+// @layer unit. An answer joins a pass only as a valid overview of its type.
 import { readFixture } from '@exile-workbench/config/testing';
 import { NinjaExchangeTypeSchema, parseJson, type NinjaType } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';
@@ -56,7 +56,7 @@ describe('check answer', () => {
     const empty = checkAnswer('Breach', ok200({ lines: [] }));
     expect(empty).toEqual({ ok: true, value: { lines: [] } });
 
-    // S37 R11: a non-Currency type quoted in exalted joins, the pass re-bases it at its Currency's rate.
+    // A non-Currency type quoted in exalted joins, the pass re-bases it at its Currency's rate.
     const exalted = breach();
     core(exalted)['primary'] = 'exalted';
     expect(failureKind('Breach', ok200(exalted))).toBe('joined');
@@ -211,7 +211,7 @@ describe('checkAnswer', () => {
     const noCore = readJson(FLASKS);
     delete noCore['core'];
     expect(failureKind('UniqueFlasks', ok200(noCore))).toBe('not-divine');
-    // S37 R11: quoted in exalted it joins, the pass re-bases it at its Currency's rate.
+    // Quoted in exalted it joins, the pass re-bases it at its Currency's rate.
     const exalted = readJson(FLASKS);
     core(exalted)['primary'] = 'exalted';
     expect(failureKind('UniqueFlasks', ok200(exalted))).toBe('joined');

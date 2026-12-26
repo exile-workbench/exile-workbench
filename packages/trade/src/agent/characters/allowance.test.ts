@@ -1,4 +1,4 @@
-// @layer unit. S35 R7, AC7: the character allowance on a fake monotonic clock.
+// @layer unit. The character allowance on a fake monotonic clock.
 import { describe, expect, it } from 'vitest';
 import { createCharacterAllowance } from './allowance.ts';
 

@@ -1,8 +1,8 @@
-// Conversion to chaos through a check's own rates (S18 R23), a port of the old audit's poe2Chaos.
+// Conversion to chaos through a check's own rates, a port of the old audit's poe2Chaos.
 
 export type CheckRates = { readonly divine: number; readonly exalted: number };
 
-/** `exalted` null: a PoE1 check whose pass held no exalted rate (S30 R9). An old check always holds both (CheckRates). */
+/** `exalted` null: a PoE1 check whose pass held no exalted rate. An old check always holds both (CheckRates). */
 export type GradedRates = { readonly divine: number; readonly exalted: number | null };
 
 /** chaos as is, divine and exalted times their rate, anything else (or an absent, non-positive or non-finite amount or rate) null. */

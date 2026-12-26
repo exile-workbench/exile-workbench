@@ -1,4 +1,4 @@
-// A paid ask (S6 R23, R23a, S23 R34): the 48 h cache, then the single-flight entry of (game, league, rung0Hash) around S4's runPricing, each call recorded once; the last caller's hang-up cancels the run.
+// A paid ask: the 48 h cache, then the single-flight entry of (game, league, rung0Hash) around the pricing run's runPricing, each call recorded once; the last caller's hang-up cancels the run.
 import {
   itemHash,
   PRICE_RUN_VERSION,
@@ -53,12 +53,12 @@ import { freshAnswer, refusedRowOf, repeatedAnswer } from './partial.ts';
 import { createSingleFlight, LEFT } from './single-flight.ts';
 import { leagueRefusal, type ListedLeagues } from './unlisted-league.ts';
 
-// S6 R24's origin of the overlay's asks: every trade call's, and a row's when no door is named.
+// The origin of the overlay's asks: every trade call's, and a row's when no door is named.
 const ORIGIN = 'overlay';
-/** S5 R14's panel window: 48 h. */
+/** The panel's window: 48 h. */
 const CACHE_WINDOW_MS = 172_800_000;
 const MINUTE_MS = 60_000;
-/** S2's least gate after a GGG 429. */
+/** The bank's least gate after a GGG 429. */
 const MIN_GATE_MS = 1000;
 const STORE_DOWN = 'the price store is unavailable';
 
@@ -70,7 +70,7 @@ export type Recorder = {
 
 /**
  * One call: its item text, the league it is priced in, and the door that asked (`panel`, `quick`), the row's origin;
- * absent = `overlay` (in-game 01.11 D7). The trade calls keep the overlay's origin for the bank.
+ * absent = `overlay`. The trade calls keep the overlay's origin for the bank.
  */
 export type AskCall = {
   readonly itemText: string;
@@ -84,7 +84,7 @@ type Recorded = ReturnType<Pricing['recordAsk']>;
 
 const NOTHING = { searches: 0, fetches: 0 } as const satisfies Spend;
 
-/** A refused call: S5 keeps its steps when it spent something, NULL when it spent nothing. */
+/** A refused call: the store keeps its steps when it spent something, NULL when it spent nothing. */
 export const recordRefused = async (
   rec: Recorder,
   call: AskCall,
@@ -113,13 +113,13 @@ export const recordRefused = async (
     refusal: refused.reason,
     searches: spend.searches,
     fetches: spend.fetches,
-    // S12a R30: a refused row carries no cache key.
+    // A refused row carries no cache key.
     rulesV: null,
     ownKey: null,
   });
 };
 
-/** A run, its canonical PriceRun stored whole (S5 R13, R16). */
+/** A run, its canonical PriceRun stored whole. */
 export const recordRun = async (
   rec: Recorder,
   call: AskCall,
@@ -127,7 +127,7 @@ export const recordRun = async (
     readonly run: PriceRun;
     readonly rung0Hash: string | null;
     readonly category: string | null;
-    /** S12a R30: the own-accounts key the run used, null for a run no own-accounts list keyed. */
+    /** The own-accounts key the run used, null for a run no own-accounts list keyed. */
     readonly ownKey: string | null;
   },
 ): Recorded => {
@@ -156,54 +156,53 @@ export const recordRun = async (
 
 export type PaidAskDeps = Recorder & {
   readonly cachedAnswer: Pricing['cachedAnswer'];
-  /** S5 R21: S4's storeWritable, read once per run. */
+  /** The pricing run's storeWritable, read once per run. */
   readonly health: Store['health'];
-  /** S4's depth table, null when unreadable. */
+  /** The pricing run's depth table, null when unreadable. */
   readonly tierTable: () => Poe2TierTable | null;
-  /** S13 R39: the game data's pseudo tables, null when they did not narrow (the run reads no pseudo total). */
+  /** The game data's pseudo tables, null when they did not narrow (the run reads no pseudo total). */
   readonly pseudoTables: () => PseudoTables | null;
   readonly ninja: Peers['ninja'];
-  /** S37: PoE2 rates when S8 has none. Absent = no rates-fallback module. */
+  /** PoE2 rates when the ninja module has none. Absent = no rates-fallback module. */
   readonly ratesFallback?: Peers['ratesFallback'];
-  /** S3's facade (S22: the game's client). Absent = the trade module is off: a paid run answers `session-refused`. */
+  /** The trade client's facade (the game's client). Absent = the trade module is off: a paid run answers `session-refused`. */
   readonly trade2: TradeCalls | undefined;
   readonly bankStatus: Peers['bankStatus'];
-  /** The trade section's ownAccounts: S4 leaves their listings out (R36). */
+  /** The trade section's ownAccounts: the pricing run leaves their listings out. */
   readonly ownAccounts: () => readonly string[];
   readonly clock: Pick<Clock, 'sleep' | 'runId'>;
-  /** The daemon's stop signal, never the request's (S4 inputs `signal`); R23a adds the flight's own cancel to it. */
+  /** The daemon's stop signal, never the request's; the flight's own cancel is added to it. */
   readonly signal: AbortSignal;
-  /** S4's driver, injected so the module test can count its runs. */
+  /** The pricing run's driver, injected so the module test can count its runs. */
   readonly runPricing: typeof runPricing;
   /**
-   * S13 R21: the learned liquidity of the run's league and category, read once per run. Absent = no liquidity module
-   * (the M1 path, plan decision P3).
+   * The learned liquidity of the run's league and category, read once per run. Absent = no liquidity module.
    */
   readonly liquidity?: RunLiquidity;
-  /** S13 R15: the drain's trigger after a run row recorded Ok; synchronous, never awaited by the answer. */
+  /** The drain's trigger after a run row recorded Ok; synchronous, never awaited by the answer. */
   readonly learned?: () => void;
-  /** R23a: the one line of a run cancelled because its last caller left. */
+  /** The one line of a run cancelled because its last caller left. */
   readonly info: (fields: object, msg: string) => void;
-  /** S21 R13: the `price.progress` telemetry and its failure line. Absent = no frame is published. */
+  /** The `price.progress` telemetry and its failure line. Absent = no frame is published. */
   readonly progress?: ProgressDeps;
-  /** S23 R34: a PoE1 ask's own tables, body builder and stored-pass market; absent = PoE2 (S8's ninja peer). */
+  /** A PoE1 ask's own tables, body builder and stored-pass market; absent = PoE2 (the ninja module's ninja peer). */
   readonly poe1?: Poe1PaidDeps;
   /** The trade site's league list, read only to name an unlisted league in a `trade-error`; absent = never read. */
   readonly listedLeagues?: ListedLeagues;
-  /** S16 A16: wall ms the game's league list last changed, null with none: a run stored before it is no hit. */
+  /** Wall ms the game's league list last changed, null with none: a run stored before it is no hit. */
   readonly leagueEpochMs?: () => number | null;
 };
 
-/** The trade calls a run makes (S22: PoE1's client offers these two as PoE2's does). */
+/** The trade calls a run makes (PoE1's client offers these two as PoE2's does). */
 type TradeCalls = Pick<Trade2Client, 'search' | 'fetch'>;
 
-/** S13 R39: the run context's pseudoTables member, none when the game data answers null. */
+/** The run context's pseudoTables member, none when the game data answers null. */
 const pseudoTablesOf = (deps: PaidAskDeps): Pick<RunContext, 'pseudoTables'> => {
   const tables = deps.pseudoTables();
   return tables === null ? {} : { pseudoTables: tables };
 };
 
-/** S25 R10: the unit asked, of either game's branch (S23: PoE1 chaos or divine). */
+/** The unit asked, of either game's branch (PoE1 chaos or divine). */
 type UnitAsked = PriceRequest['unit'];
 
 export type PaidAsk = AskCall & {
@@ -212,11 +211,11 @@ export type PaidAsk = AskCall & {
   readonly refresh: boolean;
   readonly input: PricingInput;
   readonly rung0Hash: string;
-  /** The request's hang-up: read before the ask joins or starts its flight, then held by the flight's waiter (R23a). */
+  /** The request's hang-up: read before the ask joins or starts its flight, then held by the flight's waiter. */
   readonly gone: AbortSignal;
-  /** S21 R9: the ask's `x-ew-ask` id; absent = the ask gets no progress frame. */
+  /** The ask's `x-ew-ask` id; absent = the ask gets no progress frame. */
   readonly askId?: string;
-  /** S34 R19: the agent door's call options; absent = the overlay's ask, byte for byte. */
+  /** The agent door's call options; absent = the overlay's ask, byte for byte. */
   readonly agent?: agentAsk.AgentAsk;
   /** (`partial.ts`): the lines the price ignores; no cache read, a refusal row, marked partial. */
   readonly ignored?: readonly string[];
@@ -226,7 +225,7 @@ export type PaidAsk = AskCall & {
 export const HUNG_UP = 'hung-up';
 
 type Ran = Result<PriceRun, RefusalReply>;
-/** A flight's outcome: R23a's cancelled run answers HUNG_UP, read by no caller. */
+/** A flight's outcome: the cancelled run answers HUNG_UP, read by no caller. */
 type Flown = Result<PriceRun, RefusalReply | typeof HUNG_UP>;
 
 const fail = async (
@@ -238,7 +237,7 @@ const fail = async (
   return { ok: false, error: reply };
 };
 
-/** The one own-accounts list a paid ask reads (S12a R32): its cache key and its run's context. */
+/** The one own-accounts list a paid ask reads: its cache key and its run's context. */
 type Owned = { readonly accounts: readonly string[]; readonly key: string };
 
 /** The run context's members read once per run, the market's apart. */
@@ -250,7 +249,7 @@ const contextOf = (
   tierTable: deps.tierTable(),
   ...pseudoTablesOf(deps),
   ...poe1ContextOf(deps.poe1),
-  // S4 R36: every listed account is own. S12a R32: the list the ask read once, never a second read.
+  // Every listed account is own. The list the ask read once, never a second read.
   ownAccounts: owned.accounts,
   nowMs: deps.nowMs(),
   storeWritable: deps.health().writable,
@@ -259,8 +258,8 @@ const contextOf = (
 });
 
 /**
- * The one run of a flight: S4 with this run's context, recorded before the flight settles (X22). Its signal is the
- * daemon's stop or R23a's `cancel`; the stop wins when both aborted.
+ * The one run of a flight: the pricing run with this run's context, recorded before the flight settles. Its signal is the
+ * daemon's stop or the `cancel`; the stop wins when both aborted.
  */
 const paidRun = async (
   deps: PaidAskDeps,
@@ -300,7 +299,7 @@ const paidRun = async (
       gateMs: (family) =>
         Math.max(MIN_GATE_MS, deps.bankStatus()?.families[family]?.gatedMs ?? MIN_GATE_MS),
       priceExchange,
-      // S21 R13: a page's provisional feeds the progress only; S3 already archives every page and S6 shows no tape.
+      // A page's provisional feeds the progress only; the trade client already archives every page and the overlay shows no tape.
       ...pageProgressOf(progress, {
         game: ask.input.game,
         unit: ask.unit,
@@ -312,7 +311,7 @@ const paidRun = async (
       signal,
     },
   );
-  // R23a: a cancelled run counts only what S3 sent, whether it ends client-gone or, stopped after, `stopping`.
+  // A cancelled run counts only what the trade client sent, whether it ends client-gone or, stopped after, `stopping`.
   const kept = cancel.aborted ? withoutWithdrawn(raw, trade.withdrawn) : raw;
   const ran = withWarningsAfter(kept, warnings);
   // Once cancelled, never a `run` row: a stop that landed after the cancel keeps only a refusal as `stopping`.
@@ -324,10 +323,10 @@ const paidRun = async (
   return settle(deps, ask, { ran, ownKey: owned.key, signal });
 };
 
-/** S4's outcome of one run and the own-accounts key it used. */
+/** The pricing run's outcome of one run and the own-accounts key it used. */
 type Outcome = { readonly ran: Awaited<ReturnType<typeof runPricing>>; readonly ownKey: string };
 
-/** Writes S4's outcome as its row; a run row written Ok wakes the drain. */
+/** Writes the pricing run's outcome as its row; a run row written Ok wakes the drain. */
 const recordOutcome = async (
   deps: PaidAskDeps,
   ask: PaidAsk,
@@ -346,13 +345,13 @@ const recordOutcome = async (
           ownKey: outcome.ownKey,
         });
   if (run !== null && recorded.ok) {
-    // S13 R15: the drain learns this row on its own; the answer never waits for it.
+    // The drain learns this row on its own; the answer never waits for it.
     deps.learned?.();
   }
   return recorded;
 };
 
-/** Records S4's outcome once. A call that spent nothing and whose row failed refuses `store-unavailable`. */
+/** Records the pricing run's outcome once. A call that spent nothing and whose row failed refuses `store-unavailable`. */
 const settle = async (
   deps: PaidAskDeps,
   ask: PaidAsk,
@@ -361,7 +360,7 @@ const settle = async (
   const { ran, signal } = outcome;
   const recorded = await recordOutcome(deps, ask, outcome);
   const spend = ran.ok ? ran.value.spend : ran.error.spend;
-  // A paid answer is answered even when its row failed: S5 holds it in memory (R15).
+  // A paid answer is answered even when its row failed: the store holds it in memory.
   if (!recorded.ok && !spentOf(spend)) {
     return { ok: false, error: refusalReply('store-unavailable', STORE_DOWN) };
   }
@@ -375,13 +374,13 @@ const settle = async (
   return { ok: false, error: refusalReply(why.kind, why.error, { retryAfterMs, spend: paid }) };
 };
 
-/** R14: a hit answers the stored run as `cached`, recorded as a replay of its row. */
+/** A hit answers the stored run as `cached`, recorded as a replay of its row. */
 const cachedReply = async (
   deps: PaidAskDeps,
   ask: PaidAsk,
   owned: Owned,
 ): Promise<Result<PriceAnswer, RefusalReply> | null> => {
-  // S12a R31: a hit needs the same pricing rules and the same own-accounts list.
+  // A hit needs the same pricing rules and the same own-accounts list.
   const hit = deps.cachedAnswer({
     league: ask.league,
     rung0Hash: ask.rung0Hash,
@@ -390,7 +389,7 @@ const cachedReply = async (
     ownKey: owned.key,
   });
   if (!hit.ok) {
-    // S5 R14: a read error is never a miss.
+    // A read error is never a miss.
     return fail(deps, ask, refusalReply('store-unavailable', STORE_DOWN));
   }
   const cached = servableRunOf(hit.value, deps, ask);
@@ -419,17 +418,17 @@ const cachedReply = async (
     refusal: null,
     searches: 0,
     fetches: 0,
-    // S12a R30: the asking call's version and key.
+    // The asking call's version and key.
     rulesV: rulesVersionOf(ask.input.game),
     ownKey: owned.key,
   });
-  // A replay spent nothing: an unrecorded one refuses, unless the hit is a paid answer S5 holds in memory.
+  // A replay spent nothing: an unrecorded one refuses, unless the hit is a paid answer the store holds in memory.
   if (!recorded.ok && !stored.fromMemory) {
     return { ok: false, error: refusalReply('store-unavailable', STORE_DOWN) };
   }
   const ageMinutes = Math.max(0, Math.floor((deps.nowMs() - stored.ts) / MINUTE_MS));
   const shown = showPrice(run, ask.unit, ask.input.game);
-  // S21 R7: the answer names the origin of the stored check it repeats.
+  // The answer names the origin of the stored check it repeats.
   const answer = { ageMinutes, shown, cachedFrom: stored.origin } as const;
   return { ok: true, value: repeatedAnswer(run, answer, ask.input) };
 };
@@ -465,14 +464,14 @@ const answerOf = (
   return { ok: true, value: freshAnswer(ran.value, shown, ask) };
 };
 
-/** R23: the cache (unless `refresh`), then one S4 run per (league, rung0Hash) in flight, its answer shared. */
+/** The cache (unless `refresh`), then one pricing run per (league, rung0Hash) in flight, its answer shared. */
 export const createPaidAsk = (
   deps: PaidAskDeps,
 ): ((ask: PaidAsk) => Promise<Result<PriceAnswer, RefusalReply | typeof HUNG_UP>>) => {
   const flights = createSingleFlight<Flown>();
   const board = createProgressBoard(deps.progress ?? silentProgress(), deps.nowMs);
   return async (ask) => {
-    // S12a R32: one read of ownAccounts per ask, before the cache, for the key and the run alike.
+    // One read of ownAccounts per ask, before the cache, for the key and the run alike.
     const accounts = deps.ownAccounts();
     const owned: Owned = { accounts, key: ownAccountsKey(accounts) };
     // A partial ask's hash is its own and never stored as a run: it never hits, so it reads nothing.
@@ -487,9 +486,9 @@ export const createPaidAsk = (
       return startable;
     }
     const trade2 = startable.value;
-    // R23a: the caller waits with its hang-up; the last one gone cancels the run, a caller that left gets HUNG_UP.
-    // S21 R13, R15: the ask listens to its flight's progress from before it joins until it has its answer or left.
-    // S23 R34: the flight key is (game, league, rung0Hash). S16 A16: a run its epoch moved under records at its start.
+    // The caller waits with its hang-up; the last one gone cancels the run, a caller that left gets HUNG_UP.
+    // The ask listens to its flight's progress from before it joins until it has its answer or left.
+    // The flight key is (game, league, rung0Hash). A run its epoch moved under records at its start.
     const key = JSON.stringify([ask.input.game, ask.league, ask.rung0Hash]);
     const ran = await board.fly({ flights, key, ask }, async (cancel, progress) =>
       paidRun(recordedAcrossEpoch(deps), ask, { trade2, owned, cancel, progress }),

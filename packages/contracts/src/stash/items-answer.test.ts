@@ -1,4 +1,4 @@
-// @layer unit. S29 R7, R9: GGG's stash answer, the list with tab 0's items, a tab without the list, a later member kept, a bad item naming its member.
+// @layer unit. GGG's stash answer, the list with tab 0's items, a tab without the list, a later member kept, a bad item naming its member.
 import { readFixture } from '@exile-workbench/config/testing';
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';

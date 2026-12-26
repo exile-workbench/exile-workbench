@@ -1,4 +1,4 @@
-// @layer unit. S15b R1 / AC1: sell/sales.json parses with SalesAnswerSchema, and a row without stamped or with an unknown member is refused at its path.
+// @layer unit. sell/sales.json parses with SalesAnswerSchema, and a row without stamped or with an unknown member is refused at its path.
 import { describe, expect, it } from 'vitest';
 import { salesAnswerCase, salesRowCase } from '../../fixtures/sell.cases.ts';
 import { runCase, type SchemaCase } from '../../fixtures/mutate.ts';

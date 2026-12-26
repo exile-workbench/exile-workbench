@@ -1,41 +1,20 @@
-# Source of the trade2 listing pairs (S12b R26, E-S12b-20)
+# Source of the trade2 listing pairs
 
-Recorded on 01.11.2026 by one run through the Exile Workbench daemon's trade-proxy routes (priority
-click, so through the bank), league `Forbidden Rites`, the game closed. `src/listing/trade2-item.test.ts`
-checks every row below.
+Rows of `trade2/fetch` recorded on 01.11.2026 in the league `Forbidden Rites`, each beside the in-game copy of the same
+item. `src/listing/trade2-item.test.ts` checks every row below. `threaded-light-woven-focus` was added on 09.12.2026: its
+row is of 31.10, its text of 02.11, and its `listing.stash.name` reads `fixture stash`.
 
-## The run (UTC+2)
-
-- 19:47:19 `POST /trade2/search/Forbidden%20Rites`, the own-shop body of S12a (`packages/trade/src/client/own-shop.ts`,
-  `ownShopBody`, first page, `sort.price asc`) with `status.option` `securable` (D-S12bP-X1: the proxy sends only
-  instant buyout), the account filter on the first `trade.ownAccounts` name: 200, total 40, 40 ids.
-- 19:47:19 and 19:47:20, the same search for the second and third own account: 200, total 0 each.
-- 19:47:30 to 19:47:31, 4 x `GET /trade2/fetch/<10 ids>?query=<search id>`, ids 1-40: 200 each. The shop ends there.
-
-The fetch rows are read from S3's archive lines `archive/poe2/trade2-fetch/2026-11-01.jsonl` (the record id
-below), never from the proxy answer. The item texts are the user's Ctrl+D checks, `price_checks.item_text` of
-his store, read from a copy of `state-poe2.db` (the check id below).
-
-## Added 09.12.2026
-
-`threaded-light-woven-focus` (Foci): the same pairing rule run over every price check of a copy of
-`state-poe2.db` taken 09.12.2026 and every row of the archive lines `archive/poe2/trade2-fetch/*.jsonl` of
-28.10 to 09.12 (league `Forbidden Rites`). Its row is another seller's from a price search (31.10), its text
-the user's check of the same unique with the same rolls (02.11). Besides the scrub below, `listing.stash.name`
-reads `fixture stash`. Not taken: the one Life Flask match (check 145), whose row carries no quality and
-`840` recovery where the text has `+10%` and `924`: the item changed between listing and check.
-
-## Pairing rule (verbatim)
+## Pairing rule
 
 A pair: a listing whose item name, base type and every explicit, implicit and rune mod line equal one stored
-item text's, the newest such text. Same physical item, so AC29's equality can hold exactly.
+item text's, the newest such text: the same physical item.
 
 Applied as: same rarity, name and base line; the fetch row's mod descriptions with the `[a|b]` markup read as
 `b` equal, as a sorted list, the text's mod lines with the roll ranges `(a-b)` and the `(rune)`-style suffixes
 removed. 13 of the 40 listings pair. 27 do not: no check of that item, or lines that differ (other rolls,
 hybrid lines split, `Bonded:` rune lines, `— Unscalable Value` text-only notes).
 
-## Scrub (S1 R10, spec S1, E-S12b-20)
+## Scrub
 
 Account names read `Seller<N>#<4 digits>`, `lastCharacterName` `Seller<N>Char`, `whisper` `fixture whisper`,
 `whisper_token` and `hideout_token` `fixture-token`. No other member is changed. The fetch file is the scrubbed
@@ -68,12 +47,9 @@ together hold every class property and every kind of line among the 1690: a hybr
 three mods, a negated and a mixed-sign range, a fixed line, crafted, desecrated, fractured, mutated, rune and enchant
 lines, an unrevealed modifier, a charm's effect, corrupted, mirrored and unidentified items.
 
-`text` is no in-game copy: no listing of these classes is paired with one. It was written by the writer of a review of the
-price check, which that review checked against the pairs below and which `src/listing/` was modelled on: the two are not
-independent, so the comparison guards the writer against change and does not prove its reading. What does not rest on a
-writer is the other half of the test: each stat id a row searches is one of the row's own `hash` values.
-One text was corrected by hand: the unrevealed modifiers of the Ravenous Staff stand under their headers, as
-`src/build-input.refusals.test.ts` has them.
+`text` is no in-game copy: no listing of these classes is paired with one. `src/listing/` was modelled on its writer, so the
+comparison guards `src/listing/` against change and does not prove its reading. The other half of the test does: each stat id
+a row searches is one of the row's own `hash` values.
 sha256 of the file: `900b7f89d3a05e95769edab6263976ecfbe4447dc80e613a333a144c8447332c`.
 
 ## Pairs

@@ -1,4 +1,4 @@
-// The daemon as its own node process for the e2e tests (S7, S14, S16): `spawnMainDaemon` spawns src/main.ts, `spawnBundleDaemon` the
+// The daemon as its own node process for the e2e tests: `spawnMainDaemon` spawns src/main.ts, `spawnBundleDaemon` the
 // built dist/daemon.mjs on the repo's node, both over a data folder on port 0 keeping their output; `ready` waits for the
 // daemon.ready line. Exports Daemon, HURRIED, kept, spawnMainDaemon, spawnBundleDaemon, bundleProgram, ready. Test code only.
 import { join } from 'node:path';

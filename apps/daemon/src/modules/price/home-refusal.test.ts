@@ -1,4 +1,4 @@
-// @layer module. S27 R17, S4 R44: a search sent on another identity and lost, with home's bank refusing the retry, is paid spend and never waited for and sent again. Real GameData input, S4 and S3's client.
+// @layer module. A search sent on another identity and lost, with home's bank refusing the retry, is paid spend and never waited for and sent again. Real GameData input, the real run and trade client.
 import { readFixture } from '@exile-workbench/config/testing';
 import type { TransportRequest } from '@exile-workbench/trade';
 import { beforeAll, describe, expect, it } from 'vitest';

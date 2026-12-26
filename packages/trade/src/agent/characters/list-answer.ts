@@ -1,4 +1,4 @@
-// S35 R6: the list of characters as the door answers it, the same for both games: GGG's array, each character by its four members and whether GGG marks it as played last.
+// The list of characters as the door answers it, the same for both games: GGG's array, each character by its four members and whether GGG marks it as played last.
 import {
   AgentCharactersAnswerSchema,
   type AgentCharactersAnswer,

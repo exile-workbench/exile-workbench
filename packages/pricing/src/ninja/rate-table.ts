@@ -1,4 +1,4 @@
-// rateTableOf (S8 R17): chaos per unit of a currency from a ready view's byTradeId, never 0, negative, NaN or infinite.
+// rateTableOf: chaos per unit of a currency from a ready view's byTradeId, never 0, negative, NaN or infinite.
 import type { NinjaView, RateTable } from './types.ts';
 
 const positiveOrNull = (rate: number | undefined): number | null =>

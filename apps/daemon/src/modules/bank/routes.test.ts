@@ -1,4 +1,4 @@
-// @layer module. The bank routes (R21) over a real bank on a hand clock: AC35 burns, AC36 incidents, AC37 refusals, AC38 grants.
+// @layer module. The bank routes over a real bank on a hand clock: burns, incidents, refusals, grants.
 import { parseBankRouteRefusal } from '@exile-workbench/contracts';
 import { createBank } from '@exile-workbench/trade';
 import type { BankLog, BankPersistence, CoreBank, TransportIdentity } from '@exile-workbench/trade';

@@ -81,7 +81,7 @@ const answered = (value: unknown) =>
     body: new TextEncoder().encode(JSON.stringify(value)),
   });
 
-/** S4's recorded ring run as the price module answers it. */
+/** The pricing run's recorded ring run as the price module answers it. */
 export const ringAnswer = (game: Game, league: LeagueId) => {
   const run = parseJson(
     readFixture('packages/contracts/fixtures/price/run-ring.json'),
@@ -170,7 +170,7 @@ const realPrice = (): DaemonModule => {
   return { ...price, dependsOn: [] };
 };
 
-/** S8's peer with rates and no pass: what a PoE2 ladder run reads of it. */
+/** The ninja module's peer with rates and no pass: what a PoE2 ladder run reads of it. */
 const ninjaPeer = (): NonNullable<Peers['ninja']> => ({
   ...ninjaWith(archivedRates(1_792_000_000_000)),
   priceExchange: () => ({ ok: false, error: { reason: 'no-rates', missing: [], text: 'none' } }),

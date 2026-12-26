@@ -1,4 +1,4 @@
-// Test kit of the gems' prices (S39 R26): the daemon's answer of a gem at a price, in the members of 25.12.2026: gemAnswer. Test code only.
+// Test kit of the gems' prices: the daemon's answer of a gem at a price, in the members of 25.12.2026: gemAnswer. Test code only.
 
 /** 200 chaos to the divine, two exalted to the chaos. */
 export const gemAnswer = (chaos: number) =>

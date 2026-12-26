@@ -1,4 +1,4 @@
-// @layer module. S28 R5, R9, R11, AC6, AC9: the registered sales-watch-poe1 job over the real PoE1 client and a real store per game.
+// @layer module. The registered sales-watch-poe1 job over the real PoE1 client and a real store per game.
 import { CurrencyIdSchema } from '@exile-workbench/contracts';
 import type { TestStore } from '@exile-workbench/store/testing';
 import { afterEach, describe, expect, it } from 'vitest';
@@ -28,7 +28,7 @@ describe('sales-watch-poe1', () => {
           asked: (league) => (league === LEAGUES.poe1 ? pass : null),
           passAgeMs: () => 0,
         },
-        // R10: PoE1's job never reads PoE2's shop.
+        // PoE1's job never reads PoE2's shop.
         shopWatch: {
           account: () => null,
           listings: () => {
@@ -127,7 +127,7 @@ describe('sales-watch-poe1', () => {
       expect.objectContaining({ line: 'sales-watch skipped reason=no-league', game: 'poe1' }),
     ]);
 
-    // R9 "as S12c answers for the same cause": with no client the shared tick yields, with no line (D-S28X-4).
+    // With no client the shared tick yields, with no line.
     const clientless = await salesRig(opened, {
       settings: POE1_ON,
       peers: { tradeFor: () => undefined },

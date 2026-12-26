@@ -1,4 +1,4 @@
-// Builds the EE2 core bundle for Node (S6 R14, amended 11.12.2026) into packages/game-data/generated/ when it is missing or its key changed: ensureEe2CoreBundle.
+// Builds the EE2 core bundle for Node into packages/game-data/generated/ when it is missing or its key changed: ensureEe2CoreBundle.
 // It patches its own copy of vendor/ee2's renderer/src and ipc (generated/ee2-tree-XXXXXX/, one per build, removed after it) with the daemon patches (ee2-patches.ts), as the APT twin does.
 import { existsSync, readFileSync, rmSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
@@ -13,7 +13,7 @@ import { EE2_DAEMON_PATCHES } from './ee2-patches.ts';
 import { withPatchedTree } from './patched-tree.ts';
 import { readEe2Tables, readSupplement, withSupplement } from './supplement.ts';
 
-/** The data EE2's init reads as it stands, relative to its data folder: English only (R8, R14). Its items and stats go through the supplement. */
+/** The data EE2's init reads as it stands, relative to its data folder: English only. Its items and stats go through the supplement. */
 const DATA_FILES = [
   'item-drop.json',
   'patrons.json',
@@ -21,7 +21,7 @@ const DATA_FILES = [
   'en/app_i18n.json',
 ] as const;
 
-/** EE2's pseudo filters: `PSEUDO_RULES` is module-private there, the bundle appends its export (P5). */
+/** EE2's pseudo filters: `PSEUDO_RULES` is module-private there, the bundle appends its export. */
 const PSEUDO_FILE = 'web/price-check/filters/pseudo/index.ts';
 
 /** The bundle's entry: EE2's init, config, parser and presets, and the inject file's data door. */
@@ -30,7 +30,7 @@ const ENTRY = [
   ['updateConfig', 'web/Config.ts'],
   ['parseClipboard', 'parser/index.ts'],
   ['createPresets', 'web/price-check/filters/create-presets.ts'],
-  // S13 R39 (S13b plan decision P5): EE2's own pseudo rules and its stat table, which the pseudo reader folds over.
+  // EE2's own pseudo rules and its stat table, which the pseudo reader folds over.
   ['PSEUDO_RULES', PSEUDO_FILE],
   ['STAT_BY_REF_V2', 'assets/data/index.ts'],
 ] as const;
@@ -165,7 +165,7 @@ const ee2Resolve = (at: Layout): Plugin => {
           ? b.resolve(`./${args.path.slice(prefix.length)}`, { resolveDir: dir, kind: args.kind })
           : undefined;
       });
-      // P5: an EE2 bump that renames the array fails esbuild on this export and on the entry's re-export.
+      // An EE2 bump that renames the array fails esbuild on this export and on the entry's re-export.
       const pseudo = join(at.src, PSEUDO_FILE);
       b.onLoad({ filter: /[\\/]filters[\\/]pseudo[\\/]index\.ts$/ }, (args) =>
         args.path === pseudo

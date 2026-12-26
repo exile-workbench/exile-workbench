@@ -1,4 +1,4 @@
-// @layer e2e. S43 R38, AC27: the kind `tree` on a real PoB, put on a copy of a corpus build that lost its tree.
+// @layer e2e. The kind `tree` on a real PoB, put on a copy of a corpus build that lost its tree.
 import { loadScaledMs } from '@exile-workbench/config/testing';
 import { describe, expect, it } from 'vitest';
 import { parseBuildXml } from '../src/builds/build-id.ts';

@@ -1,4 +1,4 @@
-// @layer unit. S30 R1, D-S30P-4: Status.liquidityPoe1 is PoE1's drain with its read error, exact-optional and nullable; Status.liquidity stays PoE2's.
+// @layer unit. Status.liquidityPoe1 is PoE1's drain with its read error, exact-optional and nullable; Status.liquidity stays PoE2's.
 import { readFixture } from '@exile-workbench/config/testing';
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';

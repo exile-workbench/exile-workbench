@@ -1,9 +1,9 @@
-# Starts this checkout's overlay, for development: the user's shortcut opens their installed copy (S38 R24). The branded Electron copy on APT main's build, both from build-overlay.mjs, once
-# apps/overlay/build/start-check.mjs rebuilt a missing or stale daemon or overlay build (S16 R33, R47). Thin glue: the decisions are the module's.
+# Starts this checkout's overlay, for development: the user's shortcut opens their installed copy. The branded Electron copy on APT main's build, both from build-overlay.mjs, once
+# apps/overlay/build/start-check.mjs rebuilt a missing or stale daemon or overlay build. Thin glue: the decisions are the module's.
 # PowerShell exception: Start-Process is the user's one-line start of a detached GUI app.
 # Usage: pwsh -File scripts/start-overlay.ps1 [-Notice]. -Notice (the user's shortcut, which has no console): a message
-# box while a rebuild runs and one when the overlay was not started (S16 R49) or is open already: then nothing is built and
-# its daemon is left alone (R33). One that is still closing is waited for. The installed copy open = not started, it says so. The shortcut's command line, no window:
+# box while a rebuild runs and one when the overlay was not started or is open already: then nothing is built and
+# its daemon is left alone. One that is still closing is waited for. The installed copy open = not started, it says so. The shortcut's command line, no window:
 #   C:\Windows\System32\conhost.exe --headless "<pwsh.exe>" -NoProfile -File "<this file>" -Notice
 # Exit 0 started or open already, 1 a rebuild failed, the closing overlay stays or the installed copy is open (its reason printed), 2 not built or not checked.
 #Requires -Version 7.6

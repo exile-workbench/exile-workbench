@@ -1,6 +1,6 @@
 <script setup lang="ts">
-// The search steps under the price (S21 R27), closed by default: what each search asked, found and said, and what the
-// whole check paid (S20 R25). A new answer closes them.
+// The search steps under the price, closed by default: what each search asked, found and said, and what the
+// whole check paid. A new answer closes them.
 import type { PriceStep, Spend } from '@exile-workbench/contracts';
 import { badgeVariants, buttonVariants, cn } from '@exile-workbench/ui/recipes';
 import { computed, ref, watch } from 'vue';

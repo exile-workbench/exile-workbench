@@ -1,4 +1,4 @@
-// A BankLog that keeps every line for assertions (R32).
+// A BankLog that keeps every line for assertions.
 import type { BankLog } from '../bank/types.ts';
 
 export type FakeLogLine = {

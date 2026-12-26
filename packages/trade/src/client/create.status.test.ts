@@ -1,4 +1,4 @@
-// @layer unit. The client's status snapshot (R25, AC25) through `createTrade2Client`: counts from real calls, no I/O.
+// @layer unit. The client's status snapshot through `createTrade2Client`: counts from real calls, no I/O.
 import { readFixture } from '@exile-workbench/config/testing';
 import { parseJson } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';

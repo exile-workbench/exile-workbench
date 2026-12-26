@@ -1,4 +1,4 @@
-// @layer e2e. S41 R10, R11, R15: passives taken with one fixed path and given back, the lists `passives` and `anoints`, on a real PoB.
+// @layer e2e. Passives taken with one fixed path and given back, the lists `passives` and `anoints`, on a real PoB.
 import { loadScaledMs } from '@exile-workbench/config/testing';
 import { describe, expect, test } from 'vitest';
 import { outputDifferences } from './corpus.testkit.ts';

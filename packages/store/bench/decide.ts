@@ -1,4 +1,4 @@
-// The durability decision rule (S9 R39, AC59): pure, so the measurement program's verdict is tested without ever running it.
+// The durability decision rule: pure, so the measurement program's verdict is tested without ever running it.
 
 /** The true arm's numbers, monotonic ms. */
 export type DurabilityNumbers = {
@@ -7,11 +7,11 @@ export type DurabilityNumbers = {
   readonly batchP99: number;
 };
 
-// S5 R20's putDurable bound (S5:328).
+// The putDurable bound.
 const PUT_P99_MAX_MS = 60;
-// S2 R24's 250 ms race (S2:102).
+// The bank's 250 ms race.
 const PUT_MAX_MS = 250;
-// S5's batch budget, 50 ms p99 (S5:328).
+// The batch budget, 50 ms p99.
 const BATCH_P99_MAX_MS = 50;
 
 /** 0 = switch `store.durableFull` on, 1 = keep it off. A NaN or infinite number fails. */

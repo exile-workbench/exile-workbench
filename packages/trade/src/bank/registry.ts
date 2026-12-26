@@ -1,4 +1,4 @@
-// The limiters of every identity, one per family made on first use (R1), with `history` keyed by account (R9) and one limiter for both games (R2).
+// The limiters of every identity, one per family made on first use, with `history` keyed by account and one limiter for both games.
 import type { Family } from '@exile-workbench/contracts';
 import { createFamilyLimiter, type FamilyLimiter } from './family-limiter.ts';
 import type { TransportIdentityId } from './types.ts';
@@ -9,7 +9,7 @@ export type LimiterOwner =
   | { readonly kind: 'account'; readonly account: string };
 
 export type RegistryDeps = {
-  /** Makes a limiter on first use; the restore path (Task 8) passes restored state through it. */
+  /** Makes a limiter on first use; the restore path passes restored state through it. */
   readonly create?: (owner: LimiterOwner) => FamilyLimiter;
 };
 
@@ -17,7 +17,7 @@ export type Registry = {
   /**
    * The limiter for this identity and family, made on first use. `history` answers the account's limiter,
    * shared by every identity of that account, and `null` when the account is null (the caller refuses `no-account`).
-   * There is no game parameter: a PoE2 call spends the PoE1 family's limiter (R2).
+   * There is no game parameter: a PoE2 call spends the PoE1 family's limiter.
    */
   limiterFor: (
     identityId: TransportIdentityId,

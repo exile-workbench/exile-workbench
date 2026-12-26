@@ -1,4 +1,4 @@
-// @layer e2e. S43 R25, R27, R29 to R29b on a real NTFS folder of its own under the temp folder: what src/save/disk.testkit.ts assumes of Windows, with another process that holds the file open.
+// @layer e2e. On a real NTFS folder of its own under the temp folder: what src/save/disk.testkit.ts assumes of Windows, with another process that holds the file open.
 import { once } from 'node:events';
 import { existsSync, realpathSync } from 'node:fs';
 import {

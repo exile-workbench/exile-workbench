@@ -1,4 +1,4 @@
-// Store error codes (S5 failure matrix) and the narrowed unions each store call can answer.
+// Store error codes and the narrowed unions each store call can answer.
 
 type StoreErrorCode =
   | 'store.locked'
@@ -29,7 +29,7 @@ type StoreErrorOf<C extends StoreErrorCode> = {
 
 export type StoreReadError = StoreErrorOf<'store.read'>;
 
-/** What a heavy read (S9 R17-R23) can answer: StoreReadError stays narrow for the M1 reads. */
+/** What a heavy read can answer: StoreReadError stays narrow for the light reads. */
 export type HeavyReadError = StoreErrorOf<
   'store.read' | 'store.read_busy' | 'store.read_timeout' | 'store.read_aborted'
 >;

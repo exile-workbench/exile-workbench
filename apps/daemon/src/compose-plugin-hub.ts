@@ -1,4 +1,4 @@
-// The plugins' Hub half at the root (S48 R13, R31, D-S48-5, D-S48-8): their page files read before the server exists, and one screen per ready plugin with a served page, added before the root closes the screen list.
+// The plugins' Hub half at the root: their page files read before the server exists, and one screen per ready plugin with a served page, added before the root closes the screen list.
 import type { HubScreen } from '@exile-workbench/contracts';
 import type { FastifyBaseLogger } from 'fastify';
 import { createFsAdapter } from './adapters/fs.ts';
@@ -6,7 +6,7 @@ import { readPluginAssets, type PluginAssets } from './modules/hub/index.ts';
 import type { ScreenRegistry } from './screens-registry.ts';
 import type { PluginEntry } from './start/plugins.ts';
 
-/** R13, R31: the files of each loaded plugin, read once: its screen's and its views' apart, so a refused file, logged, takes only its own half down. */
+/** The files of each loaded plugin, read once: its screen's and its views' apart, so a refused file, logged, takes only its own half down. */
 export const readHubAssets = async (
   entries: readonly PluginEntry[],
   logger: Pick<FastifyBaseLogger, 'warn'>,
@@ -57,7 +57,7 @@ const screenOf = (entry: PluginEntry, pages: ReadonlyMap<string, string>): HubSc
     : null;
 };
 
-/** R13: a screen id a built-in screen holds is refused and logged; the plugin stays ready. */
+/** A screen id a built-in screen holds is refused and logged; the plugin stays ready. */
 export const addPluginScreens = (
   registry: Pick<ScreenRegistry, 'contextFor'>,
   parts: {

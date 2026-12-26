@@ -1,11 +1,11 @@
-// The shop-watch store's types (S12a TypeScript surface, `S12a:161-178`): S12b and S12c build on these names (D-S12aP-8).
+// The shop-watch store's types: the market watch and the sales watch build on these names.
 import type { LeagueId, ListingId, Result } from '@exile-workbench/contracts';
 import type { ArchiveRef } from '../archive/types.ts';
 import type { StoreReadError, StoreWriteError } from '../errors.ts';
 
 export type GoneKind = 'vanished' | 'delisted';
 
-/** The newest `my_listing_asks` row of an own listing (R15). */
+/** The newest `my_listing_asks` row of an own listing. */
 export type OwnAsk = {
   readonly atMs: number;
   readonly amount: number | null;
@@ -40,15 +40,15 @@ export type ShopPollView = {
   readonly added: number;
 };
 
-/** `ctx.peers.shopWatch` (R26, R27): S12b and S12c read the user's shop only through it. */
+/** `ctx.peers.shopWatch`: the market watch and the sales watch read the user's shop only through it. */
 export type ShopWatchPeer = {
-  /** The watched account (R1). */
+  /** The watched account. */
   readonly account: () => string | null;
   readonly listings: (
     league: LeagueId,
     o: { readonly gone: boolean },
   ) => Result<readonly OwnListing[], StoreReadError>;
-  /** From memory (CR7). */
+  /** From memory. */
   readonly lastBaseline: (league: LeagueId) => ShopPollView | null;
 };
 
@@ -76,14 +76,14 @@ export type ShopPollRow = {
   readonly evidence: string;
 };
 
-/** One poll's write (R17): its row, the enumerated and resolved ids as one union, and the ids it stamps gone. */
+/** One poll's write: its row, the enumerated and resolved ids as one union, and the ids it stamps gone. */
 export type ShopPollWrite = {
   readonly poll: Omit<ShopPollRow, 'id'>;
   readonly seenIds: readonly ListingId[];
   readonly stamps: readonly { readonly listingId: ListingId; readonly kind: GoneKind }[];
 };
 
-/** What a committed poll answers: its id, and each stamped row its sighting cleared (R21). */
+/** What a committed poll answers: its id, and each stamped row its sighting cleared. */
 export type RecordedPoll = {
   readonly pollId: number;
   readonly relisted: readonly {
@@ -92,14 +92,14 @@ export type RecordedPoll = {
   }[];
 };
 
-/** The judge's inputs, read at a tick's start (R22). */
+/** The judge's inputs, read at a tick's start. */
 export type JudgeInputs = {
   readonly baseline: {
     readonly pollId: number;
     readonly ts: number;
     readonly total: number;
     readonly delisted: boolean;
-    /** The baseline before it, null when it is the only one or a re-base (`delisted`) started its chain (R20). */
+    /** The baseline before it, null when it is the only one or a re-base (`delisted`) started its chain. */
     readonly prevBaselineTs: number | null;
   } | null;
   readonly lastObserved: number | null;

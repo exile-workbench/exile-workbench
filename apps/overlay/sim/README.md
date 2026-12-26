@@ -56,10 +56,10 @@ Prerequisites: `node apps/overlay/build/build-overlay.mjs` (APT main build and t
   the overlay's Electron dist, then shuts the sandbox down.
 - Test: `sim.e2e.test.ts` runs the guard and the sandbox config always, the host scenarios with
   `EW_SIM=1`, and `price-hold` only with `EW_SIM=1` inside the sandbox.
-- `poe1-sim.e2e.test.ts` (S24 AC22, `EW_SIM=1`, host only): two real hidden starts on one temp app-data
+- `poe1-sim.e2e.test.ts` (`EW_SIM=1`, host only): two real hidden starts on one temp app-data
   folder through the e2e harness (`../test/e2e/overlay-app.ts` `startSecond`); the second, flagged with the
   other game, ends on the shared single-instance lock with no window, no choice-file write and no presence
-  post, the first keeps its profile. Beside it, S24 AC20 in part: an unflagged start (the e2e harness's `game: null`)
+  post, the first keeps its profile. Beside it an unflagged start (the e2e harness's `game: null`)
   next to hidden fake games titled `Path of Exile` and `Path of Exile 2` chooses by the real windows (Electron's only), else the
   last choice. The tray's game switch from each profile (the wrapper's tray-click mark) exits the instance and its
   relaunch starts with the other `--game=` on the same folders; the harness then ends the relaunched one.

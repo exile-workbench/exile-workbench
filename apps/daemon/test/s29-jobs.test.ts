@@ -1,4 +1,4 @@
-// @layer module. S29 R1, R6, AC1: the two PoE1 jobs in the run's one registry, with both stores open and with PoE1's not.
+// @layer module. The two PoE1 jobs in the run's one registry, with both stores open and with PoE1's not.
 import { LeagueIdSchema, type Game } from '@exile-workbench/contracts';
 import { createTestStore, type TestStore } from '@exile-workbench/store/testing';
 import type { InProcessSpec, JobSpec } from '@exile-workbench/workers';

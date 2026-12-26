@@ -1,4 +1,4 @@
-// @layer unit. The background search ceiling (R16): AC28 8 per rolling hour per identity, agent and click skip it.
+// @layer unit. The background search ceiling: 8 per rolling hour per identity, agent and click skip it.
 import type { BankRequest } from './types.ts';
 import { describe, expect, it } from 'vitest';
 import { admit } from './admission.ts';

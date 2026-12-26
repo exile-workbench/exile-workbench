@@ -1,4 +1,4 @@
-// A refused cold start (S12b R3, R5, R21): the reason its row stores, the words the user reads, and whether the row is this version's.
+// A refused cold start: the reason its row stores, the words the user reads, and whether the row is this version's.
 import {
   LISTING_INPUT_VERSION,
   type ItemRefusal,
@@ -36,7 +36,7 @@ const isReason = (stored: string): stored is RefusedReason => Object.hasOwn(WORD
 
 export type Refused = { readonly reason: RefusedReason; readonly error: string };
 
-/** R5: a PoE2 input whose price could not judge the ask, or null. */
+/** A PoE2 input whose price could not judge the ask, or null. */
 export const unjudgedOf = ({ game, mode, item }: PricingInput): Refused | null => {
   if (game !== 'poe2') {
     return null;
@@ -59,7 +59,7 @@ export const refusedText = (stored: string): string =>
 export const isStaleRefusal = (row: CheckRow | undefined): boolean =>
   row?.kind === 'refused' && row.rulesV !== LISTING_INPUT_VERSION;
 
-/** R3's newest run of a listing, a stale refusal left out. */
+/** The newest run of a listing, a stale refusal left out. */
 export const currentRunOf =
   (view: QueueView, ports: Pick<MarketWatchPorts, 'sourceRows'>): QueueView['newestRun'] =>
   (id): RunLink | null => {

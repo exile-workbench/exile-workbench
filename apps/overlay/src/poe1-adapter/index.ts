@@ -1,5 +1,5 @@
-// What APT's renderer imports of ours beside the mount's files (apt/0007): the Trade button's one tab per double click (S6 R35)
-// and the decimal comma of the filters (S6 R39).
+// What APT's renderer imports of ours beside the mount's files (apt/0007): the Trade button's one tab per double click
+// and the decimal comma of the filters.
 export {
   /** @public imported by the patched TradeLinks.vue, outside knip's view. */
   createOpenOnce,

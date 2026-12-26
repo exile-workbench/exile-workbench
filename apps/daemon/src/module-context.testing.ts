@@ -1,4 +1,4 @@
-// Test double (S22 fix round W2): a module context over fakes for the module tests that start one module; every store, job and status member it does not set throws "not used".
+// Test double: a module context over fakes for the module tests that start one module; every store, job and status member it does not set throws "not used".
 import type { Archive } from '@exile-workbench/store';
 import { fastify } from 'fastify';
 import { pino } from 'pino';

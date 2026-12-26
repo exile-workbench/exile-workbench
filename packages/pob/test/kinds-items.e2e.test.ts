@@ -1,4 +1,4 @@
-// @layer e2e. S41 R2, R8, R9: the kinds `item`, `empty`, `anoint` and `rune` and the lists `runes` and `items` on PoB 2, all on one engine.
+// @layer e2e. The kinds `item`, `empty`, `anoint` and `rune` and the lists `runes` and `items` on PoB 2, all on one engine.
 import { loadScaledMs } from '@exile-workbench/config/testing';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { withEngine, type Ask } from './corpus.testkit.ts';

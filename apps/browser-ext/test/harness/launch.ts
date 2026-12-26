@@ -1,4 +1,4 @@
-// The one launch of the extension's e2e tests (S32 R19): Playwright's bundled Chromium, headless, in a persistent context on a temp profile, with the built extension loaded and the mapped hosts sent to local servers. close ends the browser, then every process still naming the profile, then removes the profile; a profile whose owner process is gone (a killed run) is swept before each launch. Exports withExtension, launchExtension (a file that keeps one browser for all its tests), endBrowser and profileProcesses; HostMap stays module-private until a caller imports it (knip).
+// The one launch of the extension's e2e tests: Playwright's bundled Chromium, headless, in a persistent context on a temp profile, with the built extension loaded and the mapped hosts sent to local servers. close ends the browser, then every process still naming the profile, then removes the profile; a profile whose owner process is gone (a killed run) is swept before each launch.
 import { once } from 'node:events';
 import { access, mkdtemp } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -52,10 +52,7 @@ export const profileProcesses = async (profileDir: string): Promise<readonly num
  * up to 30 s for a browser that does not answer, and the kill after it ends that wait. A kill first orphans a
  * child the browser was starting, which outlives it by seconds (13.12.2026: 3 of 16 closes under load, 0 of 16 this way).
  */
-export const endBrowser = async (
-  context: BrowserContext | null,
-  profileDir: string,
-): Promise<void> => {
+const endBrowser = async (context: BrowserContext | null, profileDir: string): Promise<void> => {
   const closed = context?.close().catch(() => undefined);
   await Promise.race([closed, once(AbortSignal.timeout(PROGRAM_MS.close), 'abort')]);
   await killByProfile(basename(profileDir));
@@ -111,8 +108,8 @@ const resolverRules = (hostMap: HostMap): string =>
   ].join(', ');
 
 /**
- * Starts Playwright's Chromium exactly as S32 R19 names it, with `extensionDir` loaded and `hostMap` mapped. A missing
- * Chromium is a "did not run" failure, never a skip; a failed start ends what it started before it throws.
+ * Starts Playwright's Chromium with `extensionDir` loaded and `hostMap` mapped. A missing Chromium is a "did not run"
+ * failure, never a skip; a failed start ends what it started before it throws.
  */
 export const launchExtension = async ({
   extensionDir,

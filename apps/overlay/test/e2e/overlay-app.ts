@@ -1,7 +1,7 @@
 // The hidden overlay app for the scenario e2e (headless): builds the unpackaged overlay once per vitest run,
 // starts APT main + EE2 renderer in Electron behind wrapper-main.ts on the fake daemon, and hands back the page's CDP
 // session, the wrapper's audit, hidden captures and the main log. A start names its game (--game=, poe2 unless a test asks
-// poe1, S24 R21). Exports buildOverlay, launchOverlay, e2ePaths.
+// poe1). Exports buildOverlay, launchOverlay, e2ePaths.
 import {
   existsSync,
   mkdirSync,
@@ -64,7 +64,7 @@ const MAIN_LOG = /^main-.*\.log$/u;
 /** The user-data folder each profile's start takes (mount.ts USER_DATA_FOLDER, game-choice/start-choice.ts). */
 const USER_DATA = { poe1: 'ExileWorkbench-overlay-poe1', poe2: 'ExileWorkbench-overlay' } as const;
 
-/** The game a start runs, passed as --game= (S24 R21). */
+/** The game a start runs, passed as --game=. */
 export type E2eGame = keyof typeof USER_DATA;
 
 /** The repo's paths the scenarios use. */
@@ -138,7 +138,6 @@ type Home = {
   readonly auditFile: string;
 };
 
-/** A home with the daemon's settings.json and token (X42), and the wrapper app that moves Electron's appData there. */
 /** How a start is set up: its tasklist, its flag, and the last choice the choice file holds before it. */
 type HomeSetup = {
   readonly tasklist: string | null;
@@ -147,6 +146,7 @@ type HomeSetup = {
   readonly mainScript: string;
 };
 
+/** A home with the daemon's settings.json and token, and the wrapper app that moves Electron's appData there. */
 const writeHome = (daemon: FakeDaemon, setup: HomeSetup): Home => {
   const { tasklist, game, lastChoice, mainScript } = setup;
   const paths = e2ePaths();
@@ -409,7 +409,7 @@ export type SecondStart = {
 };
 
 /**
- * A second hidden start on `run`'s app-data folder (S24 R23, AC22): its own app folder, the same roaming, `--game=<game>`,
+ * A second hidden start on `run`'s app-data folder: its own app folder, the same roaming, `--game=<game>`,
  * no DevTools. It is expected to end on its own (the single-instance lock); one still running after START_MS is ended
  * and the call throws.
  */

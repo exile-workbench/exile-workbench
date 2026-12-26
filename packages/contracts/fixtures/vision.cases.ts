@@ -1,4 +1,4 @@
-// The vision family's schema cases (S39): the hand-written vision/read.json (the request and one answer per kind), two of the program's lines, and the values each schema must refuse.
+// The vision family's schema cases: the hand-written vision/read.json (the request and one answer per kind), two of the program's lines, and the values each schema must refuse.
 import { parseWith } from '../src/common/parse.ts';
 import { VisionProgramLineSchema } from '../src/vision/program-output.ts';
 import { VisionAnswerSchema, VisionRequestSchema } from '../src/vision/vision.ts';
@@ -26,7 +26,7 @@ export const visionCases: readonly SchemaCase[] = [
     mutations: [
       bad(['request', ['game'], 'poe3']),
       bad(['request', ['cursor', 'x'], 0.5]),
-      // R5: no caller names a rectangle.
+      // No caller names a rectangle.
       bad(['request', ['rect'], { x: 0, y: 0, w: 1, h: 1 }]),
     ],
   },

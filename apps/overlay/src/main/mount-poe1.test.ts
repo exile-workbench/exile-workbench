@@ -1,4 +1,4 @@
-// @layer unit. S24 R2-R4, R23, R24, AC2, AC17, AC18: the start's choice after APT's lock fixes the profile, its static
+// @layer unit. The start's choice after APT's lock fixes the profile, its static
 // root, its user-data folder and its host config; a start refused the lock runs no choice. Fake Electron app, open
 // windows and disk; ready never comes, so nothing past the choice runs.
 import { afterEach, describe, expect, it } from 'vitest';

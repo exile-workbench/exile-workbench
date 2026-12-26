@@ -1,4 +1,4 @@
-// @layer unit. S43 R16, AC13: the site table against PoB's own two lists, read as text from vendor/.
+// @layer unit. The site table against PoB's own two lists, read as text from vendor/.
 import { bundleReader } from '@exile-workbench/config/testing';
 import type { Game } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';

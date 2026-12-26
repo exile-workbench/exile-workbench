@@ -1,4 +1,4 @@
-// @layer unit. Restarts through the bank (R16, R23): AC64 a rejected snapshot row closes the ceiling, a backward wall step is clamped.
+// @layer unit. Restarts through the bank: a rejected snapshot row closes the ceiling, a backward wall step is clamped.
 import type { RawRows } from './types.ts';
 import { describe, expect, it } from 'vitest';
 import { flush } from '@exile-workbench/config/testing';
@@ -98,7 +98,7 @@ describe('bank restart', () => {
     );
     expect(second.store.calls.some((c) => c.row.kind === 'rejected')).toBe(true);
 
-    // W3: a snapshot saved at `savedAtMs` holds a release 5500 ms later, then the wall steps back 2 h.
+    // A snapshot saved at `savedAtMs` holds a release 5500 ms later, then the wall steps back 2 h.
     const savedAtMs = START_WALL_MS;
     const snapshot = JSON.stringify({
       v: 1,

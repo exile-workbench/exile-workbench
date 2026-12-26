@@ -1,4 +1,4 @@
-// createTierTable: S4's Poe2TierTable from the generated data/poe2/mod-tiers.json and bases.json (S6 R21), read once through an injected reader; an unreadable table is null and one log line, never a throw.
+// createTierTable: the pricing run's Poe2TierTable from the generated data/poe2/mod-tiers.json and bases.json, read once through an injected reader; an unreadable table is null and one log line, never a throw.
 import { parseJson } from '@exile-workbench/contracts';
 import type { Poe2TierTable } from '@exile-workbench/pricing';
 import { z } from 'zod';

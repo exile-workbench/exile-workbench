@@ -1,4 +1,4 @@
-// @layer unit. S16 R26-R32, AC29-AC34 (amended 09.12.2026): the supervisor over a fake daemon process, a fake network and a fake clock: a slow start waits, an early exit and the bound name their cause, a retry resumes, a crash restarts with backoff up to a bound, a deliberate stop is never healed, a vanished reused daemon is replaced.
+// @layer unit. The supervisor over a fake daemon process, a fake network and a fake clock: a slow start waits, an early exit and the bound name their cause, a retry resumes, a crash restarts with backoff up to a bound, a deliberate stop is never healed, a vanished reused daemon is replaced.
 import { DAEMON_RESTART_EXIT_CODE } from '@exile-workbench/contracts/daemon-place';
 import { describe, expect, it } from 'vitest';
 import { viewText, type DaemonView } from './supervisor-state.ts';

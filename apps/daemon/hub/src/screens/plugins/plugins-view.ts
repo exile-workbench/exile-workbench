@@ -1,4 +1,4 @@
-// The Plugins screen's pure parts (S48 R12, R21): the `plugins` section read from GET /settings, the section an Enable, a Disable or a cleared safe start writes, and each row's state chip.
+// The Plugins screen's pure parts: the `plugins` section read from GET /settings, the section an Enable, a Disable or a cleared safe start writes, and each row's state chip.
 import type { SettingsAnswer } from '@exile-workbench/contracts';
 import {
   PluginsSettingsSchema,
@@ -9,7 +9,7 @@ import {
 } from '@exile-workbench/contracts/plugins';
 import { GAME_LABEL } from '../../header-league.ts';
 
-/** R12: the text an Enable shows first, word for word. */
+/** The text an Enable shows first, word for word. */
 export const TRUST_TEXT =
   "A plugin runs inside Exile Workbench and its overlay with your user's rights, can use the Hub's token and can write Exile Workbench's data. Enable only plugins you trust.";
 
@@ -33,7 +33,7 @@ export const sectionOf = (answer: SettingsAnswer): PluginsSettings => {
 export const isEnabled = (section: PluginsSettings, name: string): boolean =>
   Object.hasOwn(section.enabled, name);
 
-/** An Enable or a Confirm records the version the user saw (R2's notice compares against it) and clears a kept crash (R17). */
+/** An Enable or a Confirm records the version the user saw (the notice compares against it) and clears a kept crash. */
 export const withEnabled = (section: PluginsSettings, row: PluginRow): PluginsSettings => ({
   ...section,
   enabled: { ...section.enabled, [row.name]: { version: row.version ?? '0.0.0' } },
@@ -63,7 +63,7 @@ const SLOT_SCREEN = { 'market.meta': 'Meta' } as const satisfies Readonly<
   Record<PluginSlot, string>
 >;
 
-/** R33: why a ready plugin's view of a built-in screen is not shown, one line each. */
+/** Why a ready plugin's view of a built-in screen is not shown, one line each. */
 export const slotNotes = ({ state, slots = [] }: PluginRow): readonly string[] =>
   state !== 'ready'
     ? []
@@ -75,7 +75,7 @@ export const slotNotes = ({ state, slots = [] }: PluginRow): readonly string[] =
         return page === null ? [`${named} could not be served. The Logs screen says why.`] : [];
       });
 
-/** R12: a row's data folder as the screen shows it, relative to the daemon's data folder; the full path otherwise. */
+/** A row's data folder as the screen shows it, relative to the daemon's data folder; the full path otherwise. */
 export const shortFolder = (dataDir: string, folder: string): string => {
   const root = dataDir.endsWith('\\') ? dataDir : `${dataDir}\\`;
   return folder.toLowerCase().startsWith(root.toLowerCase()) ? folder.slice(root.length) : folder;

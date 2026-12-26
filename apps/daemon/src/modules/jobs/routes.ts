@@ -1,4 +1,4 @@
-// The job routes (S10 R20, R21, R22): GET /jobs, GET /jobs/:name/runs, POST /jobs/:name/run and POST /jobs/:name/stop in one scope over the zod type provider.
+// The job routes: GET /jobs, GET /jobs/:name/runs, POST /jobs/:name/run and POST /jobs/:name/stop in one scope over the zod type provider.
 import {
   ApiErrorSchema,
   JobRunAnswerSchema,
@@ -28,7 +28,7 @@ const ACCEPTED = 202;
 
 export type JobRouteDeps = {
   readonly registry: JobsRegistryView;
-  /** One page of a job's stored runs, newest first by id (R21): the routes' only store read. */
+  /** One page of a job's stored runs, newest first by id: the routes' only store read. */
   readonly runsPage: (
     job: string,
     page: { readonly limit: number; readonly before?: number },
@@ -41,9 +41,9 @@ const schemas = () => {
   return {
     noQuery: z.strictObject({}),
     params: z.strictObject({ name: z.string() }),
-    // R22: the strict `{ force?: boolean }`, an absent body read as `{}`.
+    // The strict `{ force?: boolean }`, an absent body read as `{}`.
     runBody: JobRunBodySchema.optional(),
-    // R22: stop takes no body, an absent one or `{}` only.
+    // Stop takes no body, an absent one or `{}` only.
     stopBody: z.strictObject({}).optional(),
     refusals: { ...GUARD_REPLIES, 400: refusal, 404: refusal, 409: refusal, 500: refusal },
   };
@@ -53,7 +53,7 @@ const zodScope = (instance: FastifyInstance) => instance.withTypeProvider<ZodTyp
 type Scope = ReturnType<typeof zodScope>;
 type Schemas = ReturnType<typeof schemas>;
 
-/** R20, R21: the two reads, `/jobs` from memory and one job's stored runs page. */
+/** The two reads, `/jobs` from memory and one job's stored runs page. */
 const readRoutes = (scope: Scope, deps: JobRouteDeps, s: Schemas): void => {
   scope.get(
     '/jobs',
@@ -82,7 +82,7 @@ const readRoutes = (scope: Scope, deps: JobRouteDeps, s: Schemas): void => {
   );
 };
 
-/** R22: run and stop, each answering 202 or the 409 with its reason. */
+/** Run and stop, each answering 202 or the 409 with its reason. */
 const writeRoutes = (scope: Scope, deps: JobRouteDeps, s: Schemas): void => {
   scope.post(
     '/jobs/:name/run',
@@ -132,14 +132,14 @@ const routes =
   (instance, _options, done) => {
     const scope = zodScope(instance);
     const s = schemas();
-    // Every refusal, the schema's 400 included, is the one ApiError handler's (R21).
+    // Every refusal, the schema's 400 included, is the one ApiError handler's.
     scope.setErrorHandler(apiErrorHandler);
     readRoutes(scope, deps, s);
     writeRoutes(scope, deps, s);
     done();
   };
 
-/** Registers the four job routes in their own scope (R20-R22). The token guard of createServer runs before each. */
+/** Registers the four job routes in their own scope. The token guard of createServer runs before each. */
 export const registerJobRoutes = async (
   app: FastifyInstance,
   deps: JobRouteDeps,

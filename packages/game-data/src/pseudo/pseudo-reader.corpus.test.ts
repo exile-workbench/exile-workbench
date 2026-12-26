@@ -1,5 +1,4 @@
-// @layer module. S13 R39, AC35: Poe2PseudoListingReaderTests.cs (`:69-185`) rewritten as specifications: the pricing
-// pseudo reader over EE2's live tables, the rung-0 stats game-data builds from two ring texts, and archived trade2 rings.
+// @layer module. The pricing pseudo reader over EE2's live tables, the rung-0 stats game-data builds from two ring texts, and archived trade2 rings.
 // eslint-disable-next-line no-restricted-imports -- the test serves the generated data folder beside the bundle, which is no fixture
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -140,7 +139,7 @@ describe('Poe2PseudoListingReaderTests', () => {
     const reader = readerFor(FRACTURED_RING);
     const rings = archivedRings();
 
-    // TotalsOf_archived_rings_sums_each_total_the_way_the_item_side_rule_does
+    // Archived rings sum each total as the item side does.
     for (const id of [ELE_RES, CHAOS_RES, LIFE]) {
       expect(reader.folds.has(id), id).toBe(true);
     }
@@ -148,14 +147,14 @@ describe('Poe2PseudoListingReaderTests', () => {
     expect(rings.map((ring) => reader.totalOf(ring, CHAOS_RES))).toEqual([13, 16, 15]);
     expect(rings.map((ring) => reader.totalOf(ring, LIFE))).toEqual([91, 73, 111]);
 
-    // TotalsOf_a_listing_without_a_required_feeder_has_no_total
+    // No total without a required feeder.
     const strength = listing({
       explicitMods: [mod('stat.explicit.stat_4080418644', '+30 to [Strength|Strength]')],
     });
     expect(reader.totalOf(strength, LIFE)).toBeNull();
     expect(reader.totalOf(strength, ELE_RES)).toBeNull();
 
-    // TotalsOf_counts_a_socketed_rune_the_way_trade2_does
+    // A socketed rune counts, as on the trade site.
     const rune = listing({
       explicitMods: [
         mod('stat.explicit.stat_3299347043', '+124 to maximum Life'),
@@ -169,7 +168,7 @@ describe('Poe2PseudoListingReaderTests', () => {
     expect(reader.totalOf(rune, ELE_RES)).toBe(55);
     expect(reader.totalOf(rune, LIFE)).toBe(124);
 
-    // TotalsOf_applies_each_feeders_multiplier
+    // Each feeder's multiplier.
     const multiplied = listing({
       explicitMods: [
         mod(
@@ -185,9 +184,8 @@ describe('Poe2PseudoListingReaderTests', () => {
     expect(reader.totalOf(multiplied, ELE_RES)).toBe(75);
     expect(reader.totalOf(multiplied, LIFE)).toBe(90);
 
-    // TotalsOf_to_all_res_is_the_all_element_sources_plus_the_weakest_element
-    // D-S13b-X2: game-data's rung 0 of this ring holds no `to_all_res` stat (EE2's rule is disabled and hidden), the old
-    // C# pipeline's did. The run's stat is added as the C# rung 0 held it, so the fold is read over the live tables.
+    // `to_all_res` is the all-element sources plus the weakest element. Rung 0 of this ring holds no such stat (EE2's rule
+    // is disabled and hidden), so it is added here and the fold is read over the live tables.
     const allRes = readerFor(ALL_RES_RING, [allResStat()]);
     expect(allRes.folds.has(ALL_RES)).toBe(true);
     const fire30 = mod('stat.explicit.stat_3372524247', '+30% to Fire Resistance');
@@ -204,12 +202,12 @@ describe('Poe2PseudoListingReaderTests', () => {
       allRes.totalOf(listing({ explicitMods: [all10, fireCold20, lightning5] }), ALL_RES),
     ).toBe(15);
 
-    // Of_folds_only_pseudo_fill_terms_and_the_oracle_counts_them_readable (the fill side is pricing's fill.test.ts)
+    // Only pseudo stats fold (the fill side is pricing's fill.test.ts).
     const ring = readerFor(readFixture('packages/game-data/test/fixtures/poe2/ring-rare.txt'));
     expect([...ring.folds].every((id) => id.startsWith('pseudo.'))).toBe(true);
     expect(ring.folds.has(ELE_RES)).toBe(true);
 
-    // MissingFillIds_judges_an_archived_ring_by_its_folded_total_against_the_bound (the vote side is vote.test.ts)
+    // An archived ring is judged by its folded total (the vote side is vote.test.ts).
     const outside = (value: number | null, min: number): boolean => value === null || value < min;
     expect(
       rings.map((r) => [

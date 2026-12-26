@@ -1,4 +1,4 @@
-// @layer unit. S9 AC52, R29: close stops the tail repair first, before the writer drain and the close checkpoint.
+// @layer unit. Close stops the tail repair first, before the writer drain and the close checkpoint.
 import { describe, expect, it, vi } from 'vitest';
 import { FakeMonoClock, FakeWallClock, fakeStoreClocks } from '../testing/fake-clocks.ts';
 import { M1_FOLDERS, migratedMemoryDb } from '../testing/migrated-db.ts';

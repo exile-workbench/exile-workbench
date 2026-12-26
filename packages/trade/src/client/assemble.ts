@@ -1,4 +1,4 @@
-// One fetch chunk's answer matched to its asked ids (S3 R14): order by id, nulls missing, strays named.
+// One fetch chunk's answer matched to its asked ids: order by id, nulls missing, strays named.
 import type { ListingId, Trade2FetchAnswer, Trade2Listing } from '@exile-workbench/contracts';
 
 /** A listing's archived page and its position in that page's `result`. */
@@ -8,7 +8,7 @@ type ArchivedPosition<Ref> = { readonly ref: Ref; readonly index: number };
 export type AssembledChunk<Ref> = {
   readonly listings: Trade2Listing[];
   readonly missing: ListingId[];
-  /** How many of `missing` got no answer at all: more ids than the answer holds nulls (S29 R4). */
+  /** How many of `missing` got no answer at all: more ids than the answer holds nulls. */
   readonly absent: number;
   readonly warnings: string[];
   readonly archived: ArchivedPosition<Ref>[];
@@ -47,7 +47,7 @@ export const assembleChunk = <Ref>(
   answer: Trade2FetchAnswer,
   recordRef: Ref,
 ): AssembledChunk<Ref> => {
-  // A Set keeps first-ask order: a repeated asked id is answered once (R13 drops repeats before chunking).
+  // A Set keeps first-ask order: a repeated asked id is answered once.
   const asked = new Set(askedIds);
   const { byId, warnings } = indexEntries(asked, answer);
   const listings: Trade2Listing[] = [];

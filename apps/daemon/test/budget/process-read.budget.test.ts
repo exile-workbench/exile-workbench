@@ -1,6 +1,6 @@
 // @layer budget
-// S46 D-S46-2: the fs adapter's process read on the real tasklist. It holds the adapter's own limit of 10 s, which a crowd of test
-// workers passed (24.12.2026), so it runs with the measured tests, alone on the machine.
+// The fs adapter's process read on the real tasklist. It holds the adapter's own limit of 10 s, which a crowd of test
+// workers passed, so it runs with the measured tests, alone on the machine.
 import { basename } from 'node:path';
 import { loadScaledMs } from '@exile-workbench/config/testing';
 import { describe, expect, it } from 'vitest';

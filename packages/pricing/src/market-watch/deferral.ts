@@ -1,8 +1,8 @@
-// The market-watch deferral (S12b R7): 2 intervals after a first miss, doubling, capped at 32 intervals.
+// The market-watch deferral: 2 intervals after a first miss, doubling, capped at 32 intervals.
 
 const CAP_INTERVALS = 32;
 
-/** `misses` is the count after this miss. A negative or non-integer count reads as 0 (failure matrix). */
+/** `misses` is the count after this miss. A negative or non-integer count reads as 0. */
 export const deferredUntilOf = (d: {
   readonly misses: number;
   readonly intervalMs: number;

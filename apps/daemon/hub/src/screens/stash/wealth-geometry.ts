@@ -1,7 +1,7 @@
-// The wealth chart's geometry (S31 R5): x by the walk's time, the line broken at a gap or an unknown total. A line only: an area below a baseline that is not 0 reads as the whole wealth.
+// The wealth chart's geometry: x by the walk's time, the line broken at a gap or an unknown total. A line only: an area below a baseline that is not 0 reads as the whole wealth.
 import type { ChartPoint } from './stash-view.ts';
 
-/** stash-watch walks every ten minutes (S29 R6). */
+/** stash-watch walks every ten minutes. */
 const WALK_MS = 600_000;
 const GAP_MS = 3 * WALK_MS;
 

@@ -1,4 +1,4 @@
-// What every modifier a waystone can have takes from the player's build (S40 R30): measured one by one in the background once somebody asks, never while a price or a copied waystone is asked for: createDangersAsk, DANGERS_OFF.
+// What every modifier a waystone can have takes from the player's build: measured one by one in the background once somebody asks, never while a price or a copied waystone is asked for: createDangersAsk, DANGERS_OFF.
 import type { WaystoneDangers } from '@exile-workbench/contracts/pob';
 import { DANGERS_WITHOUT_NUMBER, WORST_ROLLS } from '@exile-workbench/pob';
 import type { FastifyBaseLogger } from 'fastify';

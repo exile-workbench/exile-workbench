@@ -1,4 +1,4 @@
-// @layer unit (in-memory SQLite migrated with every module's folders, a guarded writer over a memory archive and fake clocks; a read worker's `new Worker` throws in this layer). S10 R16, AC16b: the job_state put and get.
+// @layer unit (in-memory SQLite migrated with every module's folders, a guarded writer over a memory archive and fake clocks; a read worker's `new Worker` throws in this layer). The job_state put and get.
 import Database from 'better-sqlite3';
 import { describe, expect, it, type MockInstance, vi } from 'vitest';
 import { FakeMonoClock, FakeWallClock, fakeStoreClocks } from '../../testing/fake-clocks.ts';

@@ -1,4 +1,4 @@
-// @layer unit. S9 R32: the full-schema helper migrates every MODULE_TABLES module, its table set equals their union.
+// @layer unit. The full-schema helper migrates every MODULE_TABLES module, its table set equals their union.
 import { describe, expect, it } from 'vitest';
 import { MODULE_TABLES } from '../src/generated/module-tables.ts';
 import { fullSchemaDb, fullSchemaFolders } from './full-schema.ts';

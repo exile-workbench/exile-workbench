@@ -1,4 +1,4 @@
-// S34 R12, R13: the replay key of a search body (its canonical text and sha256) and the near key (its shape hash).
+// The replay key of a search body (its canonical text and sha256) and the near key (its shape hash).
 import { createHash } from 'node:crypto';
 
 const isObject = (value: unknown): value is Readonly<Record<string, unknown>> =>
@@ -44,6 +44,6 @@ const hasWeightGroup = (value: unknown): boolean => {
   return isObject(value) && (isWeightGroup(value) || Object.values(value).some(hasWeightGroup));
 };
 
-/** R13: the hash of the body with every weighted-sum group's filters emptied; null without such a group. */
+/** The hash of the body with every weighted-sum group's filters emptied; null without such a group. */
 export const shapeHashOf = (query: unknown): string | null =>
   hasWeightGroup(query) ? hashOf(write(query, 'shape')) : null;

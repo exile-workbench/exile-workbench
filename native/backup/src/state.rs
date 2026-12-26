@@ -1,7 +1,7 @@
-//! The state snapshot (S9 R9): `VACUUM INTO` a `.tmp`, `integrity_check` it, then rename it to
+//! The state snapshot: `VACUUM INTO` a `.tmp`, `integrity_check` it, then rename it to
 //! `state-<game>-<day>.db`, or to `.bad-<ts>` when the check fails. Two progress steps.
 //!
-//! Also the UTC day names every module uses (R34: day names come from the wall clock).
+//! Also the UTC day names every module uses (day names come from the wall clock).
 use crate::args::{Args, Game};
 use crate::output::{Event, Output};
 use ew_backup::clock::Clock;
@@ -86,7 +86,7 @@ pub fn copy<F: Fs, S: Sqlite, C: Clock>(
     let tmp = with_suffix(&target, ".tmp");
     let file = json!(target.display().to_string());
     let source = source(&args.data_dir, args.game);
-    // SQLite opens both paths itself: the guard judges them right before (N3). The
+    // SQLite opens both paths itself: the guard judges them right before. The
     // check and SQLite's open (here, `set_journal_delete` and `integrity_check` on the `.tmp`)
     // leave a race a link swapped in between could win. Accepted: one user's own folders, and
     // only a process already running as that user could swap one, which could write there anyway.

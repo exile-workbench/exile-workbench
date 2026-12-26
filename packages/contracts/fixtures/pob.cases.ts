@@ -1,4 +1,4 @@
-// The pob family's schema cases (S40 R22, R23, R27, R29, S41 R27, R34, S43 R29b, R52): the hand-written pob/run.json (the command list, a request, the answers and refusals, the pob status; its numbers are made up) the waystone request and answers of waystone.json, and the values each schema must refuse.
+// The pob family's schema cases: the hand-written pob/run.json (the command list, a request, the answers and refusals, the pob status; its numbers are made up) the waystone request and answers of waystone.json, and the values each schema must refuse.
 import { parseWith } from '../src/common/parse.ts';
 import { PobStatusSchema } from '../src/pob/pob-status.ts';
 import {

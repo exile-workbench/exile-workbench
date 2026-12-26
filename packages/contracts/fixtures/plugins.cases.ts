@@ -1,4 +1,4 @@
-// The plugins family's schema cases (S48 R1, R11): a plugin manifest, a GET /v1/plugins row and its answer, with their mutation tables.
+// The plugins family's schema cases: a plugin manifest, a GET /v1/plugins row and its answer, with their mutation tables.
 import { parseWith } from '../src/common/parse.ts';
 import { parsePluginManifest, PluginManifestSchema } from '../src/plugins/manifest.ts';
 import { PluginPanelsAnswerSchema } from '../src/plugins/panels.ts';
@@ -148,7 +148,7 @@ const panelsCase: SchemaCase = {
   ],
 } as const;
 
-// S48 R40 to R43: a plugin identity's sign-in list, `prepare` and `session` answers, the `session` body and the bus ask.
+// A plugin identity's sign-in list, `prepare` and `session` answers, the `session` body and the bus ask.
 const signInListCase: SchemaCase = {
   name: 'PluginSignInList',
   schema: PluginSignInListSchema,

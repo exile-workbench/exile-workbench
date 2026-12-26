@@ -1,6 +1,6 @@
-// S35 R12: the exported build streams as the three tables' rows. S11 writes one `{ v: 1, table, exportedAt, row }` line per old
+// The exported build streams as the three tables' rows. The import writes one `{ v: 1, table, exportedAt, row }` line per old
 // row with the old column names (int8 a number, a string past 2^53); per key the newest exportedAt wins, then the later file
-// and line (S11 R18). A line that is not JSON, not v 1, of another table or whose row fails its schema is `skipped`.
+// and line. A line that is not JSON, not v 1, of another table or whose row fails its schema is `skipped`.
 import { isUtf8 } from 'node:buffer';
 import { z } from 'zod';
 import { parseJson } from '@exile-workbench/contracts';
@@ -151,7 +151,7 @@ const scan = async <T>(deps: BuildLinesDeps, stream: string, read: Read<T>): Pro
   return { rows: [...byKey.values()].map((held) => held.row), skipped };
 };
 
-/** R12: the three streams as table rows by old id (`snapshot_id` -> `run_id`, `source` `export-pg`). */
+/** The three streams as table rows by old id (`snapshot_id` -> `run_id`, `source` `export-pg`). */
 export const readBuildLines = async (deps: BuildLinesDeps): Promise<BuildLines> => {
   const runs = await scan(deps, BUILD_STREAMS.runs, {
     schema: RunSchema,

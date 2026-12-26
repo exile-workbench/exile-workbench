@@ -1,4 +1,4 @@
-// @layer module. S44 R23, AC29: `why` behind the run route and behind MCP is one text, and the list the command line and the MCP client read holds it.
+// @layer module. `why` behind the run route and behind MCP is one text, and the list the command line and the MCP client read holds it.
 import { parseJson } from '@exile-workbench/contracts';
 import { PobCommandsAnswerSchema, PobRunAnswerSchema } from '@exile-workbench/contracts/pob';
 import { bench, twoSetsWorld } from '@exile-workbench/pob/testing';

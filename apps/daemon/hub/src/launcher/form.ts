@@ -1,4 +1,4 @@
-// formOf, bodyOf, invalidOf (S16 R17): a section's JSON Schema as form fields, the PUT body built from them, a field's bound check. Pure: no DOM, no fetch.
+// formOf, bodyOf, invalidOf: a section's JSON Schema as form fields, the PUT body built from them, a field's bound check. Pure: no DOM, no fetch.
 import type { JsonObject } from '@exile-workbench/contracts';
 
 type Base = {
@@ -34,7 +34,7 @@ export type Field =
 
 type Schema = Readonly<Record<string, unknown>>;
 
-/** R17: an enum of this many values or fewer is a toggle group, a longer one a select. */
+/** An enum of this many values or fewer is a toggle group, a longer one a select. */
 const MAX_TOGGLE = 4;
 
 const isRecord = (value: unknown): value is Schema =>
@@ -53,7 +53,7 @@ const stringsOf = (value: unknown): readonly string[] | null => {
 
 const isStringList = (value: unknown): boolean => stringsOf(value) !== null;
 
-// R17: `anyOf` with `{ type: 'null' }` beside one schema, or a `type` list holding `null` beside one type.
+// `anyOf` with `{ type: 'null' }` beside one schema, or a `type` list holding `null` beside one type.
 const nonNullOf = (p: Schema): Schema | null => {
   const anyOf = p['anyOf'];
   if (Array.isArray(anyOf)) {
@@ -165,7 +165,7 @@ function fieldOf(schema: unknown, at: At): Field {
   return { ...base, kind: 'readonly' };
 }
 
-/** R17: one field per schema property, in the schema's order; a section with no schema is one read-only field. */
+/** One field per schema property, in the schema's order; a section with no schema is one read-only field. */
 export const formOf = (schema: JsonObject | null, value: unknown): Field[] => {
   const properties = schema?.['properties'];
   if (schema === null || !isRecord(properties)) {
@@ -199,8 +199,8 @@ const entryOf = (field: Field, edits: ReadonlyMap<string, unknown>): unknown => 
 };
 
 /**
- * R17: the PUT body, schema properties only: each edit, else the stored value. A default only shown is left out, so
- * the daemon never freezes it into the file (R4), but for an absent group with a default of its own: one edit in it sends
+ * The PUT body, schema properties only: each edit, else the stored value. A default only shown is left out, so
+ * the daemon never freezes it into the file, but for an absent group with a default of its own: one edit in it sends
  * the group whole, as the schema may ask for each member. A key the schema lacks is never sent.
  */
 export const bodyOf = (
@@ -241,7 +241,7 @@ const numberIssue = (field: Extract<Field, { kind: 'number' }>, value: unknown):
     : null;
 };
 
-/** R18: why `value` fails the field's bounds, or null when it passes. */
+/** Why `value` fails the field's bounds, or null when it passes. */
 export const invalidOf = (field: Field, value: unknown): string | null => {
   switch (field.kind) {
     case 'switch':

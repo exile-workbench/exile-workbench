@@ -1,4 +1,4 @@
-// @layer unit. S32 data, R7, R8: the stored pairing holds exactly a 127.0.0.1 origin and a 64-hex token, the pending one adds a safe-integer expiresAt, the leagues exactly two strings; any other host, an extra member or a missing one refuses. S33 R10: the settings fall back per member and drop an unknown key.
+// @layer unit. The stored pairing holds exactly a 127.0.0.1 origin and a 64-hex token, the pending one adds a safe-integer expiresAt, the leagues exactly two strings; any other host, an extra member or a missing one refuses. The settings fall back per member and drop an unknown key.
 import { describe, expect, it } from 'vitest';
 import {
   StoredLeagueListsSchema,

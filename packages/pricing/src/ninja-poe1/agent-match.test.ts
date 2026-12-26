@@ -1,4 +1,4 @@
-// @layer unit. quotePoe1Ninja (S34 R23): each match rule over agent-ninja-prices.json's overview (every request item and the
+// @layer unit. quotePoe1Ninja: each match rule over agent-ninja-prices.json's overview (every request item and the
 // spike case) and the old rule's edges (`old: Stash/StashPricer.cs` MatchGem, MatchUnique, CheapestUnique, MatchCluster, MatchMap).
 import { readFixture } from '@exile-workbench/config/testing';
 import {

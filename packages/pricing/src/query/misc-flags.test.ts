@@ -1,4 +1,4 @@
-// @layer unit. S4 Task 7 (R5, R6, AC9): the misc flags of a search body, `Poe2TradeRequest.cs:212-251`.
+// @layer unit. The misc flags of a search body, `Poe2TradeRequest.cs:212-251`.
 import { describe, expect, it } from 'vitest';
 import { miscFilters, type ItemState } from './misc-flags.ts';
 

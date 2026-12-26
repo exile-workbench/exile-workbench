@@ -1,6 +1,6 @@
-// The game switch (S24 R10, R22): the tray's Switch to PoE1/PoE2 writes the other game, relaunches this overlay with
+// The game switch: the tray's Switch to PoE1/PoE2 writes the other game, relaunches this overlay with
 // --game=<other> and quits through APT's quit hook with the daemon left running; the same path restarts the same game for
-// a renamed window (S24 R19b). Exports createGameSwitch, relaunchArgs, retitleArgs, otherOf.
+// a renamed window. Exports createGameSwitch, relaunchArgs, retitleArgs, otherOf.
 import type { GameProfile } from '../host-config.ts';
 import { FLAG, isGameFlag, writeChoice, type ChoiceDisk } from './choice.ts';
 import { keptArgs, recordArg, retitleRecords, type RetitleRecord } from './retitle.ts';
@@ -18,7 +18,7 @@ export const relaunchArgs = (args: readonly string[], game: GameProfile): string
   `${FLAG}=${game}`,
 ];
 
-/** A same-game restart's arguments (S24 R19b): relaunchArgs over the fresh restart records, this restart's record last. */
+/** A same-game restart's arguments: relaunchArgs over the fresh restart records, this restart's record last. */
 export const retitleArgs = (
   args: readonly string[],
   game: GameProfile,
@@ -62,7 +62,7 @@ export const createGameSwitch = (deps: GameSwitchDeps) => {
       deps.quit();
     },
     /**
-     * S24 R19b: the same path for the same game when its window shows a title the host does not wait for: relaunch
+     * The same path for the same game when its window shows a title the host does not wait for: relaunch
      * with --game=<this game> and the restart's record, quit with the daemon left running; the choice file is unchanged.
      */
     restartFor: (title: string, nowMs: number): void => {
@@ -74,9 +74,9 @@ export const createGameSwitch = (deps: GameSwitchDeps) => {
       deps.relaunch({ args: retitleArgs(deps.args, deps.profile, { atMs: nowMs, title }) });
       deps.quit();
     },
-    /** The restarts this process's arguments record within the window (S24 R19b). */
+    /** The restarts this process's arguments record within the window. */
     retitleRecords: (nowMs: number): readonly RetitleRecord[] => retitleRecords(deps.args, nowMs),
-    /** The mount's quit runs the launcher's quit (the daemon stops with the overlay, S6 R25) only when no switch runs. */
+    /** The mount's quit runs the launcher's quit (the daemon stops with the overlay) only when no switch runs. */
     daemonQuit: async (launcherQuit: () => Promise<void>): Promise<void> =>
       state.switching ? Promise.resolve() : launcherQuit(),
   };

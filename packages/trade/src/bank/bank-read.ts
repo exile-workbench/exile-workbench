@@ -1,4 +1,4 @@
-// The bank core's pure reads: a known identity's state, who owns one (R9), a restored history row (R23), the status input (R30) and the wait estimate (S27 R11).
+// The bank core's pure reads: a known identity's state, who owns one, a restored history row, the status input and the wait estimate.
 import type { Family, Priority } from '@exile-workbench/contracts';
 import { estimateWait } from './estimate.ts';
 import { seedWindowsFor } from './families.ts';
@@ -17,7 +17,7 @@ export const known = <T>(state: T | undefined, id: TransportIdentityId): T => {
   return state;
 };
 
-/** The owner of the family's limiter on an identity: the account for `history`, null with none (R9). */
+/** The owner of the family's limiter on an identity: the account for `history`, null with none. */
 export const ownerOf = (identity: TransportIdentity, family: Family): LimiterOwner | null => {
   if (family !== 'history') {
     return { kind: 'identity', id: identity.id, family };
@@ -46,7 +46,7 @@ export const familyInputOf = (
   spend: limiter.spend(nowMs),
 });
 
-/** S27 R11: the projected wait of one request of `priority` on the limiter now (R18). */
+/** The projected wait of one request of `priority` on the limiter now. */
 export const waitOn = (limiter: FamilyLimiter, priority: Priority, nowMs: number): number =>
   estimateWait(limiter.windows, {
     priority,

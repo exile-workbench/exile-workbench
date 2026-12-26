@@ -1,5 +1,5 @@
-// @layer module. S9 R5 / AC9: integrity_check on a copy, Ok when clean, at most 20 lines when a page is zeroed.
-// eslint-disable-next-line no-restricted-imports -- AC9 builds a temp copy and overwrites one of its pages (S9 constraints)
+// @layer module. integrity_check on a copy, Ok when clean, at most 20 lines when a page is zeroed.
+// eslint-disable-next-line no-restricted-imports -- the test builds a temp copy and overwrites one of its pages
 import {
   closeSync,
   mkdtempSync,

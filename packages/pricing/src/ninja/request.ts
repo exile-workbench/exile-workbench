@@ -1,5 +1,5 @@
-// ninjaExchangePath (S8 R1, S17 R1): the path and query of one poe.ninja PoE2 overview, an exchange type's or a unique
-// type's stash item overview. The host is the transport's. The name keeps S8's (D-S17P-1).
+// ninjaExchangePath: the path and query of one poe.ninja PoE2 overview, an exchange type's or a unique
+// type's stash item overview. The host is the transport's.
 import { isUniqueType, type LeagueId, type NinjaType } from '@exile-workbench/contracts';
 
 const EXCHANGE_OVERVIEW_PATH = '/poe2/api/economy/exchange/current/overview';

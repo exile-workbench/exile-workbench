@@ -1,4 +1,4 @@
-// The 11 bank families in wire order (R1) and each one's starting windows: cold seed, measured seed or static `self` rows (R7, R8); S48 R23's table adds the plugin families declared at start.
+// The 11 bank families in wire order and each one's starting windows: cold seed, measured seed or static `self` rows; the table adds the plugin families declared at start.
 import type { Family } from '@exile-workbench/contracts';
 import {
   isPluginFamily,
@@ -17,7 +17,7 @@ import {
 } from './constants.ts';
 import type { WindowSpec } from './window.ts';
 
-/** The family wire names in R1 order (`Limits.cs:118-146`). */
+/** The family wire names in order (`Limits.cs:118-146`). */
 export const FAMILIES: readonly BuiltInFamily[] = [
   'search',
   'fetch',
@@ -32,12 +32,12 @@ export const FAMILIES: readonly BuiltInFamily[] = [
   'character-poe2',
 ] as const;
 
-// One window of 1 per 5000 ms, rule empty (R7, `Limits.cs:193-195`).
+// One window of 1 per 5000 ms, rule empty (`Limits.cs:193-195`).
 const COLD_SEED = [
   { rule: '', max: COLD_SEED_MAX, periodMs: COLD_SEED_PERIOD_MS, timeoutMs: COLD_SEED_TIMEOUT_MS },
 ] as const;
 
-// Every family gets a row: the Record type refuses a missing one. The first answer with windows replaces any of them (R5).
+// Every family gets a row: the Record type refuses a missing one. The first answer with windows replaces any of them.
 const SEEDS = {
   search: COLD_SEED,
   fetch: COLD_SEED,
@@ -54,7 +54,7 @@ const SEEDS = {
 
 const isBuiltIn = (family: Family): family is BuiltInFamily => Object.hasOwn(SEEDS, family);
 
-/** The windows a built-in family starts with before any answer (R7, R8); a plugin family's are its table's. */
+/** The windows a built-in family starts with before any answer; a plugin family's are its table's. */
 export const seedWindowsFor = (family: Family): readonly WindowSpec[] =>
   isBuiltIn(family) ? SEEDS[family] : [];
 
@@ -67,7 +67,7 @@ const goodWindow = (w: WindowSpec): boolean =>
   Number.isInteger(w.timeoutMs) &&
   w.timeoutMs >= 0;
 
-/** S48 R23: one bank's families, the built-in ones in R1 order then the plugin families declared at start. */
+/** One bank's families, the built-in ones in wire order then the plugin families declared at start. */
 export type FamilyTable = {
   readonly families: () => readonly Family[];
   readonly has: (family: Family) => boolean;

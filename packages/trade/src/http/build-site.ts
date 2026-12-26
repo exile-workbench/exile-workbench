@@ -1,4 +1,4 @@
-// The transport to a build site (S43 R18, R22): one GET to a host of the site table, one redirect at most, no cookie, no token, no contact address, 5 MB and 30 s over the whole of it.
+// The transport to a build site: one GET to a host of the site table, one redirect at most, no cookie, no token, no contact address, 5 MB and 30 s over the whole of it.
 import type { Result } from '@exile-workbench/contracts';
 import type {
   MonotonicClock,
@@ -12,10 +12,10 @@ import { isRawHost } from '../build-sites/sites.ts';
 import { sendTimed } from '../client/send-timed.ts';
 import { answer, describe, failure, type HttpFn } from './shared.ts';
 
-/** R18: the most bytes of an answer, counted after it is unpacked. */
+/** The most bytes of an answer, counted after it is unpacked. */
 export const BUILD_SITE_MAX_BODY_BYTES = 5_242_880;
 
-/** R18: the answer, its body and a redirect together. */
+/** The answer, its body and a redirect together. */
 export const BUILD_SITE_TIMEOUT_MS = 30_000;
 
 export type BuildSiteTransportOptions = {
@@ -56,7 +56,7 @@ const notFollowed = (error: TransportFailure, detail: string): Outcome => ({
  */
 export const createBuildSiteTransport = (options: BuildSiteTransportOptions): TradeTransport => {
   if (!PLAIN_USER_AGENT.test(options.userAgent)) {
-    throw new Error('a build site gets the name and the version alone as User-Agent (S43 R18)');
+    throw new Error('a build site gets the name and the version alone as User-Agent');
   }
   const { http, userAgent, clock, host, follow } = options;
 

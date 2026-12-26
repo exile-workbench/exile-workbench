@@ -1,9 +1,8 @@
-// @layer unit. S27 R2-R4 / AC3: the local-module seam through the package barrel: its types resolve and the id rule is the one both loader and module read.
+// @layer unit. The local-module seam through the package barrel: its types resolve and the id rule is the one both loader and module read.
 import { describe, expect, expectTypeOf, it } from 'vitest';
 import * as trade from './index.ts';
 import type {
   Bank,
-  LocalModule,
   LocalModuleHost,
   LocalModuleParts,
   TradeTransport,
@@ -19,9 +18,7 @@ const transportOf = (id: string): TradeTransport => ({
 });
 
 describe('trade barrel local modules', () => {
-  it('LocalModule, LocalModuleHost, LocalModuleParts and TransportChooser resolve as types, LOCAL_ID and isLocalIdentityId are exported and a parts object with an id own fails isLocalIdentityId', () => {
-    expectTypeOf<Parameters<LocalModule['start']>>().toEqualTypeOf<[host: LocalModuleHost]>();
-    expectTypeOf<ReturnType<LocalModule['start']>>().toEqualTypeOf<Promise<LocalModuleParts>>();
+  it('LocalModuleHost, LocalModuleParts and TransportChooser resolve as types, LOCAL_ID and isLocalIdentityId are exported and a parts object with an id own fails isLocalIdentityId', () => {
     expectTypeOf<LocalModuleParts['chooser']>().toEqualTypeOf<TransportChooser | undefined>();
     expectTypeOf<LocalModuleHost['bank']['estimate']>().toEqualTypeOf<Bank['estimate']>();
 

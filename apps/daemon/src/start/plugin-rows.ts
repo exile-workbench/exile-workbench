@@ -1,11 +1,11 @@
-// A plugin's row and stops (S48 R10, R11, R22, S27 R6): the row's state owner, `/status.plugins` counts, one GET /v1/plugins row, and the bounded stops.
+// A plugin's row and stops: the row's state owner, `/status.plugins` counts, one GET /v1/plugins row, and the bounded stops.
 import type { PluginManifest, PluginRow } from '@exile-workbench/contracts/plugins';
 import type { Clock } from '../adapters/clock.ts';
 import type { Step } from './attempt.ts';
 import { CLOSER_BOUND_MS } from './close-stack.ts';
 import type { ReadyModule } from './plugin-transports.ts';
 
-/** R10: each plugin's stop. */
+/** Each plugin's stop. */
 const PLUGIN_STOP_BOUND_MS = 10_000;
 
 /** One plugin's row state: the load sets it, the register step and the context's `status` move it. */
@@ -14,7 +14,7 @@ export type PluginRowState = {
   readonly error: () => string | null;
   readonly fail: (error: string) => void;
   readonly off: (reason: string) => void;
-  /** R22: the context's write count, read by the row. */
+  /** The context's write count, read by the row. */
   readonly countWrites: (read: () => number) => void;
   readonly writes: () => number;
 };
@@ -57,7 +57,7 @@ export type RowSource = {
   readonly parts: ReadyModule | null;
 };
 
-/** R11: `/status.plugins`, counts only. */
+/** `/status.plugins`, counts only. */
 export const pluginCounts = (
   entries: readonly RowSource[],
 ): {
@@ -72,7 +72,7 @@ export const pluginCounts = (
   identities: entries.reduce((sum, e) => sum + (e.parts?.transports.length ?? 0), 0),
 });
 
-/** R11, R33: one plugin's row for GET /v1/plugins. */
+/** One plugin's row for GET /v1/plugins. */
 export const pluginRowOf = (
   entry: RowSource,
   page: string | null = null,
@@ -96,7 +96,7 @@ export const pluginRowOf = (
   };
 };
 
-/** S7 R8, R10: a closer's bound, every stop's own bound plus one closer bound. */
+/** A closer's bound, every stop's own bound plus one closer bound. */
 export const pluginStopBoundMs = (stops: number): number =>
   PLUGIN_STOP_BOUND_MS * stops + CLOSER_BOUND_MS;
 
@@ -104,7 +104,7 @@ type StopLog = {
   readonly warn: (fields: Readonly<Record<string, unknown>>, line: string) => void;
 };
 
-/** R10: the stop's answer, or why the close goes on without it. */
+/** The stop's answer, or why the close goes on without it. */
 export const boundedStop = async (
   stop: () => Promise<void>,
   clock: Pick<Clock, 'setTimer'>,
@@ -123,7 +123,7 @@ export const boundedStop = async (
   return outcome;
 };
 
-/** S27 R6: each ready plugin's transport parts stopped once, in reverse load order, 10000 ms each. */
+/** Each ready plugin's transport parts stopped once, in reverse load order, 10000 ms each. */
 export const stopPluginTransports = async (
   loaded: { readonly ready: readonly ReadyModule[]; readonly endReads: () => void },
   deps: { readonly clock: Pick<Clock, 'setTimer'>; readonly log: StopLog },

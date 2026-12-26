@@ -1,4 +1,4 @@
-// @layer module. S15c Task 7 (R21, R29, R31; AC39): the Economy table's columns, its windowed body and the near-end emit.
+// @layer module. The Economy table's columns, its windowed body and the near-end emit.
 // @vitest-environment happy-dom
 import type { EconomyRow } from '@exile-workbench/contracts';
 import { LINES_VARY_TIP } from '@exile-workbench/contracts/lines-vary';

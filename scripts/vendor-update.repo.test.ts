@@ -1,4 +1,4 @@
-// @layer budget (it builds throwaway git repos, an upstream and a superproject, and runs vendor-update on them). Review W2: a patch that fails on the new upstream head stops the update with exit 1 naming it and no commit; a parser-only upstream move is reported, never "nothing moved".
+// @layer budget (it builds throwaway git repos, an upstream and a superproject, and runs vendor-update on them). A patch that fails on the new upstream head stops the update with exit 1 naming it and no commit; a parser-only upstream move is reported, never "nothing moved".
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { afterEach, describe, expect, it } from 'vitest';

@@ -1,4 +1,4 @@
-// S12b R26: a trade2 row's modifiers as the advanced copy writes them, each mod under its `{ ... }` header with its roll
+// A trade2 row's modifiers as the advanced copy writes them, each mod under its `{ ... }` header with its roll
 // ranges: shown, enchantLines, runeLines, implicitLines, explicitLines.
 import type { Result } from '@exile-workbench/contracts';
 import type { Trade2ListingRow } from './trade2-item.ts';

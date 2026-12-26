@@ -1,4 +1,4 @@
-// @layer unit. S20 R34, AC34: a card with no price names what the sellers of the few similar items ask, in one line of plain
+// @layer unit. A card with no price names what the sellers of the few similar items ask, in one line of plain
 // text: nothing on it copies, and the headline, the colours and auto-copy stay those of a card with no price.
 // @vitest-environment happy-dom
 import { mount } from '@vue/test-utils';

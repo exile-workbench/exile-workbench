@@ -1,4 +1,4 @@
-// The ninja-poe1 family's schema case (S1 R25 for S23): the old pricer's recorded PoE1 dense overview
+// The ninja-poe1 family's schema case: the old pricer's recorded PoE1 dense overview
 // (`ninja-poe1/PROVENANCE.md`) and its mutation table.
 import { parseWith } from '../src/common/parse.ts';
 import { NinjaPoe1DenseSchema } from '../src/ninja-poe1/dense-overview.ts';

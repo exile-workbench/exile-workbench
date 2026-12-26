@@ -1,5 +1,5 @@
-// @layer unit. S21 R6, AC5: showPrice adds the headline in the other unit (alt) and the market strip (market) by R6's rule;
-// Q8: no alt below the smallest step shown, 0.1; a price raised to that step says so (priceUnder, S21 R39).
+// @layer unit. showPrice adds the headline in the other unit (alt) and the market strip (market):
+// no alt below the smallest step shown, 0.1; a price raised to that step says so (priceUnder).
 import { ChaosSchema } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';
 import { showPrice, showUniquePrice, type ShowPriceRun } from './show-price.ts';
@@ -44,7 +44,7 @@ describe('showPrice alt and market', () => {
       unit: 'divine',
     });
 
-    // Q8: a value below 0.1 divine is hidden, never rounded up to the smallest step; 0.1 itself shows.
+    // A value below 0.1 divine is hidden, never rounded up to the smallest step; 0.1 itself shows.
     const altOfChaos = (chaos: number) =>
       showPrice(runOf(chaos, { marketAsks: null, comparables: 3 }), 'chaos', 'poe1').alt;
     expect([1, 39.9].map(altOfChaos)).toEqual([undefined, undefined]);

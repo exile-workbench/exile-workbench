@@ -1,4 +1,4 @@
-// @layer unit. S32 R5, AC4 (the selection part): the gate builds the extension when the affected set holds apps/browser-ext or packages/contracts, and only then.
+// @layer unit. The gate builds the extension when the affected set holds apps/browser-ext or packages/contracts, and only then.
 import { describe, expect, it } from 'vitest';
 import { extensionBuildWanted } from './gate.mjs';
 

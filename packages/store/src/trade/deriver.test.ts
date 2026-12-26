@@ -1,4 +1,4 @@
-// @layer unit. S9 R25, R27, AC33, AC37: the live ingest and the deriver give equal rows, and a live op and a repair op for one line leave its rows once.
+// @layer unit. The live ingest and the deriver give equal rows, and a live op and a repair op for one line leave its rows once.
 import type Database from 'better-sqlite3';
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';

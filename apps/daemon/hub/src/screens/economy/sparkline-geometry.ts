@@ -1,4 +1,4 @@
-// The sparkline's geometry (S15c R31): the known span's runs as SVG paths, each with its area, and the zero hairline.
+// The sparkline's geometry: the known span's runs as SVG paths, each with its area, and the zero hairline.
 
 type Box = { readonly w: number; readonly h: number };
 type Run = { readonly d: string; readonly area: string };

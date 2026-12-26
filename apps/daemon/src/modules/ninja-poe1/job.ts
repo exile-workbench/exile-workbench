@@ -1,4 +1,4 @@
-// The ninja-poe1 job's tick (S23 R25, R26): while PoE1 runs or an ask found no fresh pass, one background `ninja` grant,
+// The ninja-poe1 job's tick: while PoE1 runs or an ask found no fresh pass, one background `ninja` grant,
 // one send of the dense overview, one observe and one archive line in the PoE1 archive at most every 1800000 ms; a 200 that
 // splits into a supported block is stored, anything else is logged and leaves the stored pass: createNinjaPoe1Tick.
 import { createHash } from 'node:crypto';
@@ -19,7 +19,7 @@ import type { TickOutcome } from '@exile-workbench/workers';
 import type { StoredDense } from '../../define-module.ts';
 import { poe1PassRow, type createPoe1PassStore } from './store-pass.ts';
 
-/** ADR-0003's values for the one PoE1 poe.ninja job: the tick paces itself to R25's window. */
+/** ADR-0003's values for the one PoE1 poe.ninja job: the tick paces itself to the window. */
 export const NINJA_POE1_JOB_SPEC = {
   name: 'ninja-poe1',
   game: 'poe1',
@@ -31,7 +31,7 @@ export const NINJA_POE1_JOB_SPEC = {
   presence: { policy: 'ignore', unknown: 'run' },
 } as const;
 
-/** R25: APT's 31-minute refresh rounded to the spec's window: the send pace and the age an ask finds too old. */
+/** APT's 31-minute refresh rounded: the send pace and the age an ask finds too old. */
 const POE1_PASS_WINDOW_MS = 1_800_000;
 
 const STREAM = 'ninja';
@@ -74,7 +74,7 @@ export const densePath = (league: LeagueId): string =>
 
 type Sent = { readonly path: string; readonly sentMonoMs: number };
 
-/** S3 R19: an answer line, or the `body: null` line of a send that brought no answer (a failure or an over-cap body). */
+/** An answer line, or the `body: null` line of a send that brought no answer (a failure or an over-cap body). */
 const lineOf = (
   deps: NinjaPoe1TickDeps,
   sent: Sent,
@@ -115,7 +115,7 @@ const lineOf = (
   };
 };
 
-/** R26: a 200 whose body splits into a supported block is stored; anything else is logged and stores nothing. */
+/** A 200 whose body splits into a supported block is stored; anything else is logged and stores nothing. */
 const settle = async (
   deps: NinjaPoe1TickDeps,
   o: {
@@ -140,7 +140,7 @@ const settle = async (
 
 type TickState = { lastSentMs: number | null; wanted: boolean };
 
-/** R25: a league, PoE1 running or an ask's mark, and no send inside the window. */
+/** A league, PoE1 running or an ask's mark, and no send inside the window. */
 const isDue = (deps: NinjaPoe1TickDeps, state: TickState): boolean =>
   (deps.poe1Running() || state.wanted) &&
   (state.lastSentMs === null || deps.clock.now() - state.lastSentMs >= POE1_PASS_WINDOW_MS);
@@ -153,7 +153,7 @@ type Exchanged = {
   readonly text: string | null;
 };
 
-/** One send, observed once, with its archive line (S3 R19's `body: null` one when no answer came). */
+/** One send, observed once, with its archive line (a `body: null` one when no answer came). */
 const exchange = async (
   deps: NinjaPoe1TickDeps,
   o: { readonly path: string; readonly transport: TradeTransport; readonly signal: AbortSignal },
@@ -178,7 +178,7 @@ const exchange = async (
   return { answer, line, text };
 };
 
-/** R26: archived before anything is stored; a failed send or a failed line stores nothing. */
+/** Archived before anything is stored; a failed send or a failed line stores nothing. */
 const send = async (
   deps: NinjaPoe1TickDeps,
   o: {
@@ -259,7 +259,7 @@ export const createNinjaPoe1Tick = (deps: NinjaPoe1TickDeps) => {
 type TickFn = (signal: AbortSignal) => Promise<TickOutcome>;
 
 /**
- * The tick under its job (S23 R25): `define` builds the job over the tick, and an ask that flips the mark requests the
+ * The tick under its job: `define` builds the job over the tick, and an ask that flips the mark requests the
  * tick at once through the job's `request` (the scheduler's one gate: a run in flight answers `running`, the mark stays
  * for the next tick), so a backed-off gap never delays the first download.
  */

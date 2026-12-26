@@ -1,5 +1,5 @@
-// The shop-watch module (S12a, S28 R3): one job per game over that game's trade client, league and shop-watch store, and
-// the shopWatch peers S12b and S12c read the user's shop through (shopWatchFor, shopWatch = PoE2's).
+// The shop-watch module: one job per game over that game's trade client, league and shop-watch store, and
+// the shopWatch peers market-watch and sales-watch read the user's shop through (shopWatchFor, shopWatch = PoE2's).
 import { unlessUnlisted } from '../../league-listed.ts';
 import type { Game, LeagueId } from '@exile-workbench/contracts';
 import type { ShopPollView, ShopWatchPeer, ShopWatchStore } from '@exile-workbench/store';
@@ -21,7 +21,7 @@ const BASELINE_LOOKBACK = 100;
 
 type Logger = Pick<ShopTickDeps['log'], 'warn'>;
 
-/** R27: the newest baseline row at define; a read error starts with none and warns. */
+/** The newest baseline row at define; a read error starts with none and warns. */
 const initialBaseline = (
   store: Pick<ShopWatchStore, 'newestPolls'>,
   target: { readonly league: LeagueId | null; readonly account: string | null },
@@ -71,12 +71,12 @@ const shopJobOf = (
   return {
     job,
     peer: { account: peer.account, listings: peer.listings, lastBaseline: peer.lastBaseline },
-    // Review S3: with no own account or league the job only skips; league and accounts are the start's settings.
+    // With no own account or league the job only skips; league and accounts are the start's settings.
     ready: league() !== null && account() !== null,
   };
 };
 
-/** S28 R3, R9: PoE1's job exactly while its store opened at start. */
+/** PoE1's job exactly while its store opened at start. */
 const poe1ShopOf = (
   ctx: BaseContext,
   enabled: () => boolean,
@@ -112,13 +112,13 @@ export const shopWatchModule = defineModule({
     });
     const poe1 = poe1ShopOf(ctx, () => poe1Enabled);
     const jobs = poe1 === null ? [poe2.job] : [poe2.job, poe1.job];
-    // S2 R34: the enabled jobs that can run share one reserved background search; settings are the start's, so is this.
+    // The enabled jobs that can run share one reserved background search; settings are the start's, so is this.
     ctx.peers.bankKeepSearch?.([
       ...(enabled && poe2.ready ? [SHOP_ORIGIN] : []),
       ...(poe1 !== null && poe1Enabled && poe1.ready ? [SHOP_ORIGIN_POE1] : []),
     ]);
     return Promise.resolve({
-      // S10 R14: the daemon's close waits for the jobs' stops.
+      // The daemon's close waits for the jobs' stops.
       stop: async () => {
         await Promise.all(jobs.map(async (job) => job.stop()));
       },

@@ -1,4 +1,4 @@
-// R23: the population-swap guard (`src/Ladder/DropOrder.cs:333-334`, `SuggestLadder.Walk.cs:475-517`). A rung
+// The population-swap guard (`src/Ladder/DropOrder.cs:333-334`, `SuggestLadder.Walk.cs:475-517`). A rung
 // that multiplied the market did not relax the query, it replaced the item: its measurement stays, its
 // population is refused.
 import type { PopulationSwap } from '@exile-workbench/contracts';
@@ -29,7 +29,7 @@ export const guardRung = (
   state: Pick<RunState, 'rungs' | 'steps'>,
   rung: MeasuredRung,
 ): PopulationSwap | null => {
-  // S13 R24: the value key rides on the rung when the moved stat has one, else no member.
+  // The value key rides on the rung when the moved stat has one, else no member.
   const droppedKey = valueKeyOf(rung.moved);
   recordRung(state, {
     droppedId: rung.moved.tradeIds[0] ?? '',

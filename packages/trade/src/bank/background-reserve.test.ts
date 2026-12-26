@@ -1,4 +1,4 @@
-// @layer unit. The reserved background search (R34): AC65 one slot of 8, AC66 the grant-time check, AC67 a restart, AC68 any demand.
+// @layer unit. The reserved background search: one slot of 8, the grant-time check, a restart, any demand.
 import type { Priority } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';
 import { createFakeClock, type FakeClock } from '../testing/fake-clock.ts';
@@ -122,7 +122,7 @@ describe('background reserve', () => {
       reason: 'background-ceiling',
       retryAfterMs: HOUR_MS - 7 * STEP_MS,
     });
-    // Review S1: the status names the kept slot and the market's wait, never "7 used, open".
+    // The status names the kept slot and the market's wait, never "7 used, open".
     expect(rig.bank.status().backgroundSearches).toEqual({
       max: 8,
       periodSec: 3600,

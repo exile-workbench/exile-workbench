@@ -1,5 +1,5 @@
-// @layer unit. S8 Task 6 (R10, data NinjaPass): the payload splices every body verbatim, in table order, and parses as NinjaPass.
-// S17 R5, AC5: a v2 pass over NINJA_TYPES, the unique stash overviews spliced verbatim.
+// @layer unit. The payload splices every body verbatim, in table order, and parses as NinjaPass.
+// A v2 pass over NINJA_TYPES, the unique stash overviews spliced verbatim.
 import { readFixture } from '@exile-workbench/config/testing';
 import {
   LeagueIdSchema,

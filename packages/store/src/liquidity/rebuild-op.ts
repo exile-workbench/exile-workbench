@@ -1,4 +1,4 @@
-// S13 R16, R18, R19: the rebuild op. One synchronous transaction: a new generation G = current + 1 started by its
+// The rebuild op. One synchronous transaction: a new generation G = current + 1 started by its
 // `rebuild` row, `mod_liquidity` replaced by the seed rows, the seed samples as G's history, then every stored run
 // learned into G in id order, as the drain would.
 import type Database from 'better-sqlite3';
@@ -17,7 +17,7 @@ import type { Seed } from './seed-lines.ts';
 import { UNCONSUMED_SQL, UnconsumedRunsSchema, type UnconsumedRun } from './unconsumed.ts';
 import { currentGen } from './view.ts';
 
-/** The drain's R11 rules, handed in by the daemon so the store never parses a `PriceRun`. */
+/** The drain's rules, handed in by the daemon so the store never parses a `PriceRun`. */
 export type ParseRun = (
   row: UnconsumedRun,
 ) =>
@@ -37,7 +37,7 @@ export type RebuildReport = {
   };
 };
 
-/** Plan decision P7: keyset pages, never an open iterator (better-sqlite3 refuses a write beside one). */
+/** Keyset pages, never an open iterator (better-sqlite3 refuses a write beside one). */
 const PAGE = 256;
 
 const INSERT_SEED_SAMPLE_SQL =
@@ -89,7 +89,7 @@ const seedInto = ({ db, ctx, gen }: Rebuild): void => {
   }
 };
 
-/** A run whose learning threw: its savepoint rolled back, then consumed `unreadable` (G1). */
+/** A run whose learning threw: its savepoint rolled back, then consumed `unreadable`. */
 const consumeUnreadable = (
   { db, ctx, gen }: Rebuild,
   row: UnconsumedRun,
@@ -105,7 +105,7 @@ const consumeUnreadable = (
   return 'unreadable';
 };
 
-/** One stored run: consumed as the parser says, or learned inside a savepoint that a throw rolls back (G1). */
+/** One stored run: consumed as the parser says, or learned inside a savepoint that a throw rolls back. */
 const drainRun = (rebuild: Rebuild, row: UnconsumedRun): RunKind => {
   const { db, ctx, gen } = rebuild;
   const parsed = ctx.parseRun(row);
@@ -173,7 +173,7 @@ const rebuildBody = (db: Database.Database, ctx: RebuildCtx): RebuildReport => {
 };
 
 /**
- * The rebuild as one op. Spec gap G1 (owner chose the recommendation): a run whose learning throws is consumed
+ * The rebuild as one op. A run whose learning throws is consumed
  * `unreadable` inside the same transaction (its partial writes rolled back to a savepoint), never failing the rebuild.
  * A throw anywhere else (the seed, `parseRun`, a refused statement outside the savepoint) fails the whole op.
  */

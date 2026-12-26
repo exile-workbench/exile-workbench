@@ -1,4 +1,4 @@
-// @layer module. S12c R19, R22 / AC20, AC22, AC23: the composed daemon (runMain) over a temp data folder registers
+// @layer module. The composed daemon (runMain) over a temp data folder registers
 // sales-watch after shop-watch and jobs, lists its worker row, provides the salesWatch peer, keys the bank's own identity
 // by the first own account shop-watch watches, shows a composed sold stamp on GET /my-market, and with background off
 // meets the bank's refusal and sends nothing.
@@ -49,7 +49,7 @@ type Seen = {
 
 const seenOf = (): Seen => ({ https: [], peers: [], provided: [], stores: [] });
 
-/** One baseline poll of account a that saw `ids` (S12a R17), so shop-watch's peer lists them and lastBaseline holds. */
+/** One baseline poll of account a that saw `ids`, so shop-watch's peer lists them and lastBaseline holds. */
 const baselinePoll = (ids: readonly string[]): ShopPollWrite => ({
   poll: {
     ts: SOLD_AT_MS - 3_600_000,
@@ -199,7 +199,7 @@ const ranRow = async (daemon: Daemon): Promise<WorkerStatus | undefined> => {
   );
 };
 
-/** AC22's daemon: one baseline and one unstamped own listing seeded before compose, sales-watch on, one run-now tick. */
+/** The daemon: one baseline and one unstamped own listing seeded before compose, sales-watch on, one run-now tick. */
 const backgroundRun = async (
   dataDir: string,
   { background }: { readonly background: boolean },
@@ -207,7 +207,7 @@ const backgroundRun = async (
   await writeFile(
     join(dataDir, 'settings.json'),
     JSON.stringify({
-      // The contact builds the trade2 client (S3 R3), so the history call exists and only the bank can stop it.
+      // The contact builds the trade2 client, so the history call exists and only the bank can stop it.
       trade: { poe2League: LEAGUE_NAME, ownAccounts: ['a'], contact: 'user@example.com' },
       'sales-watch': { enabled: true },
       bank: { background: { enabled: background } },
@@ -217,7 +217,7 @@ const backgroundRun = async (
   const seen = seenOf();
   const daemon = await startDaemon(dataDir, seen);
   try {
-    // The gate's inputs as the tick reads them: R6 passes, so only the bank can stop the call.
+    // The gate's inputs as the tick reads them: the headroom passes, so only the bank can stop the call.
     const peer = seen.peers[0]?.shopWatch;
     expect(peer?.lastBaseline(LEAGUE)).toMatchObject({ baseline: true, account: 'a' });
     expect(typeof seen.peers[0]?.trade2?.history).toBe('function');
@@ -283,7 +283,7 @@ describe('compose sales-watch', () => {
         expect(seen.provided).toHaveLength(1);
         expect(typeof seen.provided[0]?.soldMap).toBe('function');
 
-        // R22: the bank's own identity carries the account shop-watch watches, so a history acquire is granted.
+        // The bank's own identity carries the account shop-watch watches, so a history acquire is granted.
         const peers = seen.peers[0];
         expect(peers?.shopWatch?.account()).toBe('a');
         const grant: Grant | undefined = await peers?.bankAcquire?.(

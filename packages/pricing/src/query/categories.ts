@@ -1,4 +1,4 @@
-// The item category's trade id (S4 R4): the 33-row table of `Poe2TradeRequest.cs:31-66`, keyed by the parser's
+// The item category's trade id: the 33-row table of `Poe2TradeRequest.cs:31-66`, keyed by the parser's
 // category strings (`Poe2ItemCategory.cs`), mirroring EE2 `pathofexile-trade.ts:35-87`; plus `Targe` (EE2 df4fc932,
 // items.ndjson `craftable.category` "Targe" since aa52f640), `CrestShield` (the data's spelling, EE2 enum too since
 // 66029a3d) and `TrapTool` (EE2's `Trap`, spelled so since 275b5aa1; `pathofexile-trade.ts:67`). Since EE2 66029a3d the shield kinds have ids of their own:

@@ -1,4 +1,4 @@
-// @layer e2e. What a fresh installation's pages do in a browser over the built daemon (S16 R16 to R19, S14 R27): a click on one choice of an absent settings group is saved and there after a reload, an e-mail saved without a restart logs no error, and no control leaves its panel's head at 700 px.
+// @layer e2e. What a fresh installation's pages do in a browser over the built daemon: a click on one choice of an absent settings group is saved and there after a reload, an e-mail saved without a restart logs no error, and no control leaves its panel's head at 700 px.
 import { loadScaledMs, slotPerTest } from '@exile-workbench/config/testing';
 import { afterEach, describe, expect, it, type TestContext } from 'vitest';
 import { openHubBrowser, seenIn, type HubBrowser } from './hub-browser.ts';

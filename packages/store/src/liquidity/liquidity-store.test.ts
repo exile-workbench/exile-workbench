@@ -1,4 +1,4 @@
-// @layer unit. S13 R2, R15a, R16, R18, R41, AC45: the liquidity store over the real writer on a guarded full-schema database.
+// @layer unit. The liquidity store over the real writer on a guarded full-schema database.
 import type Database from 'better-sqlite3';
 import { describe, expect, it } from 'vitest';
 import type { Result } from '@exile-workbench/contracts';

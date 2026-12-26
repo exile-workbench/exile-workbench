@@ -1,4 +1,4 @@
-// @layer unit. S6 R5, AC5: the upgrade of a stored config adds the quick settings and one quick widget, keeps a cleared key and the version.
+// @layer unit. The upgrade of a stored config adds the quick settings and one quick widget, keeps a cleared key and the version.
 import { describe, expect, it } from 'vitest';
 import { QUICK_DEFAULTS, QUICK_TYPE, quickAction, upgradeQuick } from './quick-config.ts';
 

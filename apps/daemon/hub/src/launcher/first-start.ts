@@ -1,4 +1,4 @@
-// missingOf (S38 R16): what pricing in the chosen game still lacks, one line each with the place on this page to add it; gameOf reads the game the overlay opened the page for. Pure.
+// missingOf: what pricing in the chosen game still lacks, one line each with the place on this page to add it; gameOf reads the game the overlay opened the page for. Pure.
 import { isPlainEmail, type Game } from '@exile-workbench/contracts';
 import { CONTACT_WAITS_ERROR } from '@exile-workbench/contracts/status';
 import { SESSION_LOGIN_QUERY } from '@exile-workbench/contracts/session-login';
@@ -9,7 +9,7 @@ export const gameOf = (search: string): Game | null => {
   return game === 'poe1' || game === 'poe2' ? game : null;
 };
 
-/** S16 R50: the overlay opened the page and can show the trade site's login window. */
+/** The overlay opened the page and can show the trade site's login window. */
 export const canLogIn = (search: string): boolean =>
   new URLSearchParams(search).get(SESSION_LOGIN_QUERY) === '1';
 
@@ -30,7 +30,7 @@ const textAt = (value: unknown, key: string): string => {
   return typeof found === 'string' ? found : '';
 };
 
-/** D-S16-X11: the trade module starts only with a plain e-mail (S3 R3). */
+/** The trade module starts only with a plain e-mail. */
 export const hasContact = (trade: unknown): boolean => isPlainEmail(textAt(trade, 'contact'));
 
 export const missingOf = (has: {

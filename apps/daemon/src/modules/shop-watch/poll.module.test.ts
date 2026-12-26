@@ -1,4 +1,4 @@
-// @layer module. The poll write over the real store (S12a R17, R20-R24, AC10, AC21-AC23, AC40): walks given as values,
+// @layer module. The poll write over the real store: walks given as values,
 // no trade2, a fake wall clock, every commit on the writer's next fake monotonic turn.
 import { LeagueIdSchema, ListingIdSchema, type ListingId } from '@exile-workbench/contracts';
 import type { OwnListing } from '@exile-workbench/store';

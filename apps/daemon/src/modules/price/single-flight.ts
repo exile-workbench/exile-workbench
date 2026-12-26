@@ -1,5 +1,5 @@
-// Single-flight (S6 R23, R23a, X22): one promise per key in flight, every caller of the key joins it with its hang-up,
-// the entry leaves when it settles or when its last waiter hangs up, which cancels the flight (D-172a).
+// Single-flight: one promise per key in flight, every caller of the key joins it with its hang-up,
+// the entry leaves when it settles or when its last waiter hangs up, which cancels the flight.
 
 /** What a caller that hung up gets: it waits no longer, the flight it left settles on its own. */
 export const LEFT = Symbol('left');
@@ -19,7 +19,7 @@ export type SingleFlight<T> = {
 type Entry<T> = {
   readonly flight: Promise<T>;
   readonly join: () => void;
-  /** D-172a: the last waiter gone before the flight settled cancels it and drops the entry. */
+  /** The last waiter gone before the flight settled cancels it and drops the entry. */
   readonly leave: () => void;
 };
 
@@ -45,7 +45,7 @@ const openEntry = <T>(
       cancel.abort(new Error('client-gone'));
     },
   };
-  // A failed run settles the entry too: the next ask starts fresh (S6 data table).
+  // A failed run settles the entry too: the next ask starts fresh.
   void entry.flight
     .finally(() => {
       state.settled = true;

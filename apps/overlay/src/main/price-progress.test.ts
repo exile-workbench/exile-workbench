@@ -1,4 +1,4 @@
-// @layer unit. S21 R17, R18, AC15: the relay broadcasts each valid price.progress frame as seq and progress only, drops an
+// @layer unit. The relay broadcasts each valid price.progress frame as seq and progress only, drops an
 // invalid one with one line, and no payload carries the daemon token.
 import { PRICE_PROGRESS_EVENT } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';

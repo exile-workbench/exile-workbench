@@ -1,4 +1,4 @@
-// The PriceAnswer case table (S1 R13, R16, AC13, AC16): every page-price-item-poe2 case response, and the rows each refused at its path.
+// The PriceAnswer case table: every page-price-item-poe2 case response, and the rows each refused at its path.
 import { parsePriceAnswer, PriceAnswerSchema } from '../src/price/answer.ts';
 import type { FixtureRef, MutationRow, SchemaCase } from './mutate.ts';
 import { PAGE_PRICE_FILE } from './price-request.cases.ts';
@@ -54,7 +54,7 @@ const ring = (row: Omit<MutationRow, 'fixture'>): MutationRow => ({
   ...row,
 });
 
-/** The R16 rows of AC16: each breaks one cross-member rule of an otherwise valid answer. */
+/** Each row breaks one cross-member rule of an otherwise valid answer. */
 export const ANSWER_R16_ROWS: readonly MutationRow[] = [
   {
     fixture: 'replayed',

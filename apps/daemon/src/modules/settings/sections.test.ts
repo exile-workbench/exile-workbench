@@ -1,4 +1,4 @@
-// @layer unit. S16 AC2: a section whose schema holds a transform keeps its JSON Schema, one whose conversion throws is listed with schema null (its value: routes.test.ts).
+// @layer unit. A section whose schema holds a transform keeps its JSON Schema, one whose conversion throws is listed with schema null (its value: routes.test.ts).
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';
 import { sectionsOf } from './sections.ts';

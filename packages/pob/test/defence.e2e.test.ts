@@ -1,4 +1,4 @@
-// @layer e2e. S43 R47, AC21: `defence` on the real PoB, the report without its temporary sources against a build that has them off.
+// @layer e2e. `defence` on the real PoB, the report without its temporary sources against a build that has them off.
 import { loadScaledMs } from '@exile-workbench/config/testing';
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';

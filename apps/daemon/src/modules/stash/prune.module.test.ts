@@ -1,4 +1,4 @@
-// @layer module. S29 R16, AC14: the prune tick over a real store: bounded batches, a second run a no-op, a stop mid-way resumed, a walk beside it.
+// @layer module. The prune tick over a real store: bounded batches, a second run a no-op, a stop mid-way resumed, a walk beside it.
 import { LeagueIdSchema } from '@exile-workbench/contracts';
 import type { StashItemRow } from '@exile-workbench/store';
 import { createTestStore, type TestStore } from '@exile-workbench/store/testing';
@@ -109,7 +109,7 @@ describe('stash prune', () => {
     const r = rigOf();
     const old = await r.walk(NOW - 10 * DAY_MS, ITEMS_PER_BATCH + 1);
     await r.walk(NOW - 10 * DAY_MS + 60_000, 1);
-    // Yesterday's walk: the 7 days count back from the newest snapshot (R16, amended 09.12.2026).
+    // Yesterday's walk: the 7 days count back from the newest snapshot.
     await r.walk(NOW - DAY_MS, 1);
     expect(await r.run()).toBe('changed');
     expect(r.left(old)).toBe(0);
@@ -123,7 +123,6 @@ describe('stash prune', () => {
     const r = rigOf();
     const old = await r.walk(NOW - 10 * DAY_MS, ITEMS_PER_BATCH + 1);
     const last = await r.walk(NOW - 10 * DAY_MS + 60_000, 1);
-    // Yesterday's walk: the 7 days count back from the newest snapshot (R16, amended 09.12.2026).
     await r.walk(NOW - DAY_MS, 1);
     const stop = new AbortController();
     const cut = {
@@ -146,7 +145,6 @@ describe('stash prune', () => {
     const r = rigOf();
     const old = await r.walk(NOW - 10 * DAY_MS, ITEMS_PER_BATCH + 1);
     await r.walk(NOW - 10 * DAY_MS + 60_000, 1);
-    // Yesterday's walk: the 7 days count back from the newest snapshot (R16, amended 09.12.2026).
     await r.walk(NOW - DAY_MS, 1);
     const stop = new AbortController();
     const seen: AbortSignal[] = [];
@@ -168,7 +166,6 @@ describe('stash prune', () => {
     const r = rigOf();
     const old = await r.walk(NOW - 10 * DAY_MS, 3);
     await r.walk(NOW - 10 * DAY_MS + 60_000, 1);
-    // Yesterday's walk: the 7 days count back from the newest snapshot (R16, amended 09.12.2026).
     await r.walk(NOW - DAY_MS, 1);
     const stop = new AbortController();
     const cut = {
@@ -187,7 +184,6 @@ describe('stash prune', () => {
     const r = rigOf();
     const old = await r.walk(NOW - 10 * DAY_MS, 2 * ITEMS_PER_BATCH + 3);
     await r.walk(NOW - 10 * DAY_MS + 60_000, 1);
-    // Yesterday's walk: the 7 days count back from the newest snapshot (R16, amended 09.12.2026).
     await r.walk(NOW - DAY_MS, 1);
     const trace: string[] = [];
     const store = {
@@ -222,7 +218,6 @@ describe('stash prune', () => {
     const r = rigOf();
     const old = await r.walk(NOW - 10 * DAY_MS, ITEMS_PER_BATCH + 1);
     const last = await r.walk(NOW - 10 * DAY_MS + 60_000, 1);
-    // Yesterday's walk: the 7 days count back from the newest snapshot (R16, amended 09.12.2026).
     await r.walk(NOW - DAY_MS, 1);
     const killed = Promise.withResolvers<undefined>();
     const dying = {
@@ -253,7 +248,6 @@ describe('stash prune', () => {
     const r = rigOf();
     const old = await r.walk(NOW - 10 * DAY_MS, ITEMS_PER_BATCH + 1);
     await r.walk(NOW - 10 * DAY_MS + 60_000, 1);
-    // Yesterday's walk: the 7 days count back from the newest snapshot (R16, amended 09.12.2026).
     await r.walk(NOW - DAY_MS, 1);
     const seen: { id: number } = { id: -1 };
     const beside = {
@@ -271,7 +265,6 @@ describe('stash prune', () => {
     const r = rigOf();
     await r.walk(NOW - 10 * DAY_MS, 1);
     await r.walk(NOW - 10 * DAY_MS + 60_000, 1);
-    // Yesterday's walk: the 7 days count back from the newest snapshot (R16, amended 09.12.2026).
     await r.walk(NOW - DAY_MS, 1);
     const error = { code: 'store.write', detail: 'x' } as const;
     const store = {

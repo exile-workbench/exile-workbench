@@ -1,14 +1,14 @@
-// Test support (S4 AC46, spec "Fixture tests"): a PoE2 stat set of the same shape as the rung 0 of a game-neutral
+// Test support: a PoE2 stat set of the same shape as the rung 0 of a game-neutral
 // synthetic case of `full-ladder.json`. The old run parsed PoE1 item text, so each case's shape is read off its
 // rung-0 body and its tape: the same count, the same identity flags, the same droppable stats and the same rolls,
-// so the same bounds move or stay under the dial (R13, R14). The stat text is PoE2's own and is never compared.
+// so the same bounds move or stay under the dial. The stat text is PoE2's own and is never compared.
 import type { PseudoTables } from '../oracle/pseudo-tables.ts';
 import type { StatFilter } from '../types.ts';
 
 /**
- * One rung-0 stat. `drop`: a droppable explicit. `implicit`: an identity by its `implicit.` id (R8). `gem`: an
+ * One rung-0 stat. `drop`: a droppable explicit. `implicit`: an identity by its `implicit.` id. `gem`: an
  * identity `explicit.` skill-level line. `enchant-gem`: the same line as an `enchant.` id (labelled `(enchant)` in
- * floor mode, R20). `ids` > 1 is a count group (R4). `option` is an option value with no roll.
+ * floor mode). `ids` > 1 is a count group. `option` is an option value with no roll.
  */
 type StatShape = {
   readonly role: 'drop' | 'implicit' | 'gem' | 'enchant-gem';
@@ -16,9 +16,9 @@ type StatShape = {
   readonly max?: number;
   readonly option?: number;
   readonly ids?: number;
-  /** S13 (the oracle cases): the stat's one trade id, kept from the old case where its domain is PoE2's too. */
+  /** The stat's one trade id, kept from the old case where its domain is PoE2's too. */
   readonly id?: string;
-  /** The stat ref, where the drop class (R9) of the old line orders the drop. */
+  /** The stat ref, where the drop class of the old line orders the drop. */
   readonly ref?: string;
 };
 
@@ -27,14 +27,14 @@ const drop = (min: number | null, more: Omit<StatShape, 'role' | 'min'> = {}): S
   min,
   ...more,
 });
-// S13 R29: the old weapon's DPS lines are `item.` weapon filters the oracle's fill never takes.
+// The old weapon's DPS lines are `item.` weapon filters the oracle's fill never takes.
 const pdps = (min: number): StatShape => drop(min, { id: 'item.physical_dps' });
 const tdps = (min: number): StatShape => drop(min, { id: 'item.total_dps' });
-// The old ids an oracle case's fill or vote reads, kept: the vote's tie break reads their code units (R35).
+// The old ids an oracle case's fill or vote reads, kept: the vote's tie break reads their code units.
 const explicitOf = (hash: string, min: number, ref?: string): StatShape =>
   drop(min, { id: `explicit.stat_${hash}`, ...(ref === undefined ? {} : { ref }) });
 /**
- * S13 R39: a PoE1 pseudo total of an oracle case as a PoE2 pseudo id EE2's live rules fold, read through
+ * A PoE1 pseudo total of an oracle case as a PoE2 pseudo id EE2's live rules fold, read through
  * `oraclePseudoTables`. The vote reads no total (every oracle listing of these cases has no item), only the id.
  */
 const pseudoOf = (id: string, min: number, ref = `+# ${id}`): StatShape =>
@@ -73,7 +73,7 @@ const HELMET = [
   implicit(20),
 ] as const;
 
-// S13: the PoE1 pseudo totals of the oracle cases as PoE2 pseudo ids EE2 folds (the global critical multiplier's
+// The PoE1 pseudo totals of the oracle cases as PoE2 pseudo ids EE2 folds (the global critical multiplier's
 // PoE2 rule is commented out in EE2, the leech total has none).
 const CRIT_TOTAL = 'pseudo_total_life';
 const LEECH_TOTAL = 'pseudo_total_elemental_resistance';
@@ -146,9 +146,9 @@ const SHAPES = {
   'own-listings-emptied-the-set': BOOTS,
   'unconvertible-currency-refusal': BOOTS,
   'a-trade-error-body-on-a-search-throws': BOOTS,
-  // S13 AC28: replayed with the case's liquidity rows (walk.replay.test.ts).
+  // Replayed with the case's liquidity rows (walk.replay.test.ts).
   'learned-noise-is-batch-dropped': BOOTS,
-  // S13 AC30: the count oracle cases (walk.replay.test.ts).
+  // The count oracle cases (walk.replay.test.ts).
   'oracle-agreed': ORACLE_WEAPON,
   'oracle-named-another-mod': ORACLE_HELMET,
   'oracle-skipped-budget': ORACLE_WEAPON,
@@ -159,7 +159,7 @@ const SHAPES = {
   'batch-drop-after-an-unconstrained-drop': ORACLE_WEAPON,
 } as const satisfies Readonly<Record<string, readonly StatShape[]>>;
 
-/** S13 R39: the double of the live pseudo tables the oracle cases read: one rule per mapped pseudo id. */
+/** The double of the live pseudo tables the oracle cases read: one rule per mapped pseudo id. */
 export const oraclePseudoTables = (): PseudoTables => ({
   rules: ORACLE_PSEUDO_IDS.map((id) => ({
     pseudo: `+# ${id}`,
@@ -180,7 +180,7 @@ export const oraclePseudoTables = (): PseudoTables => ({
   elements: new Map(),
 });
 
-/** The case names AC46 replays: the game-neutral synthetic rows of the spec's Fixture tests table. */
+/** The case names the replay test runs: the game-neutral synthetic rows. */
 export const REPLAYED_CASES: readonly string[] = Object.keys(SHAPES);
 
 const DOMAIN = {
@@ -190,7 +190,7 @@ const DOMAIN = {
   'enchant-gem': 'enchant',
 } as const;
 
-// Class 5 (no class word) for every droppable, so ties keep input order (R9); a skill-level ref for the gem lines (R8).
+// Class 5 (no class word) for every droppable, so ties keep input order; a skill-level ref for the gem lines.
 const statRefOf = (shape: StatShape, n: number): string =>
   shape.ref ??
   (shape.role === 'gem' || shape.role === 'enchant-gem'

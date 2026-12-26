@@ -1,6 +1,6 @@
-// The PoE1 rung 0 (S23 R8-R13): an item text to S4's PricingInput of `game: 'poe1'` or a refusal: the first refusals
-// and the R10 route (`route.ts`), then APT's active preset, the old exact search filters and stats
-// (`old: price-suggest/exact-suggest.ts:79-153`, written new) and S4's identified state: buildPoe1Input.
+// The PoE1 rung 0: an item text to the pricing run's PricingInput of `game: 'poe1'` or a refusal: the first refusals
+// and the route (`route.ts`), then APT's active preset, the old exact search filters and stats
+// and the pricing run's identified state: buildPoe1Input.
 import { CurrencyIdSchema, type Result } from '@exile-workbench/contracts';
 import type { PricingInput } from '@exile-workbench/pricing';
 import { z } from 'zod';
@@ -140,7 +140,7 @@ const aptExactFilters = (raw: unknown, rarity: string): unknown => {
 };
 
 /**
- * S4's filters of APT's: the ladder asks the identified state (`searchFiltersOf`); an exact search asks it only where
+ * The pricing run's filters, made of APT's: the ladder asks the identified state (`searchFiltersOf`); an exact search asks it only where
  * APT built an `unidentified` filter (an identified gem or base sends none, as the old exact body did).
  */
 const narrowedFilters = (apt: unknown, mode: 'ladder' | 'exact'): Filters => {
@@ -212,7 +212,7 @@ const baseInput = (req: BuildRequest, item: Item | null, stackSize: number | nul
   excludeListingIds: [],
 });
 
-/** Routes (1) and (2): priced from poe.ninja at 0 searches (R28); the filters name the record's type only. */
+/** Routes (1) and (2): priced from poe.ninja at 0 searches; the filters name the record's type only. */
 const exchangeInput = (req: BuildRequest, record: Poe1ExchangeRecord): Outcome => {
   const tag = record.tradeTag === null ? null : CurrencyIdSchema.safeParse(record.tradeTag);
   return inputOutcome(
@@ -278,7 +278,7 @@ const searchedInput = (
     readonly mode: 'ladder' | 'exact';
     readonly refName: string | null;
     readonly warnings: readonly string[];
-    /** R10a: a Viscera's modifier is the item, so its exact search keeps the preset's searchable rows. */
+    /** A Viscera's modifier is the item, so its exact search keeps the preset's searchable rows. */
     readonly presetStats?: true;
   },
 ): Poe1Trace => {
@@ -291,7 +291,7 @@ const searchedInput = (
   if (!preset.ok) {
     return untraced({ ok: false, error: { reason: 'not-ported', error: preset.error } });
   }
-  // R10a: the slot alone would search every Viscera of it (248 to 210,970 chaos), so no read modifier is no search.
+  // The slot alone would search every Viscera of it (248 to 210,970 chaos), so no read modifier is no search.
   if (route.presetStats === true && !preset.value.stats.some((stat) => !stat.disabled)) {
     return untraced({
       ok: false,
@@ -366,7 +366,7 @@ const routedInput = (deps: Poe1BuildDeps, req: BuildRequest): Poe1Trace => {
 };
 
 /**
- * S23 R8's route (as PoE2's `traceInput`): the outcome, its copy's doubts named whatever the route (R37), and on a searched
+ * The route (as PoE2's `traceInput`): the outcome, its copy's doubts named whatever the route, and on a searched
  * route the preset rows it was built from.
  */
 const tracePoe1Input = (deps: Poe1BuildDeps, asked: BuildRequest): Poe1Trace => {
@@ -384,14 +384,14 @@ const tracePoe1Input = (deps: Poe1BuildDeps, asked: BuildRequest): Poe1Trace => 
     : traced;
 };
 
-/** S23 R8: the PoE1 rung-0 input and its hash, the unique candidates, or the refusal. */
+/** The PoE1 rung-0 input and its hash, the unique candidates, or the refusal. */
 export const buildPoe1Input = (deps: Poe1BuildDeps, asked: BuildRequest): Outcome =>
   tracePoe1Input(deps, asked).outcome;
 
 /**
  * The copy's APT active preset rows with a trade id (`presetRowsOf`), a group's members included, for the
  * agent item filters door, off the same trace as the price input. A refused copy and rows that do not read are the
- * error, never an empty list (TS-ERR-8); a route with no preset (exchange, unique candidates) has none.
+ * error, never an empty list; a route with no preset (exchange, unique candidates) has none.
  */
 export const poe1PresetRows = (
   deps: Poe1BuildDeps,

@@ -1,4 +1,4 @@
-// @layer module. S23 R30, AC25: GET /ninja/poe1/dense through createServer's guards and inject: the stored pass's bytes for
+// @layer module. GET /ninja/poe1/dense through createServer's guards and inject: the stored pass's bytes for
 // the PoE1 league, 404 with none, 400 for Standard, and the fake poe.ninja sees no request from the route.
 import type { FastifyInstance } from 'fastify';
 import { pino } from 'pino';

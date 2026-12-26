@@ -1,4 +1,4 @@
-// The Jobs screen's read of GET /settings and its lock per owner (S15a R27): one read at a time, a read asked for meanwhile runs after it, and an owner's switches stay held from a press until a read begun after its write lands, since each write sends the whole section.
+// The Jobs screen's read of GET /settings and its lock per owner: one read at a time, a read asked for meanwhile runs after it, and an owner's switches stay held from a press until a read begun after its write lands, since each write sends the whole section.
 import { SettingsAnswerSchema, type SettingsAnswer } from '@exile-workbench/contracts';
 import { onMounted, ref, type Ref } from 'vue';
 import { readErrorText } from '../../shell/api.ts';

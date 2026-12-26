@@ -1,4 +1,4 @@
-// @layer e2e. S43 AC39, AC75, R32: the code `export` gives, read by the import box of a real PoB.
+// @layer e2e. The code `export` gives, read by the import box of a real PoB.
 import { join } from 'node:path';
 import { loadScaledMs } from '@exile-workbench/config/testing';
 import type { Outputs } from '../src/engine/protocol.ts';

@@ -1,4 +1,4 @@
-// @layer e2e. S41 R23: the engine's `list` makes candidates whole and `names` lists what a name can mean, on a real PoB.
+// @layer e2e. The engine's `list` makes candidates whole and `names` lists what a name can mean, on a real PoB.
 import { loadScaledMs } from '@exile-workbench/config/testing';
 import { describe, expect, it } from 'vitest';
 import { sharedEngine, xmlOf } from './corpus.testkit.ts';

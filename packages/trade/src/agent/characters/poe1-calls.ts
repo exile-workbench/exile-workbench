@@ -1,4 +1,4 @@
-// S35 R2, R5, R8 (Adapter): the PoE1 client's character-window call as the door's three calls, priority agent, origin
+// The PoE1 client's character-window call as the door's three calls, priority agent, origin
 // agent-character, and each client error as the door's failure (`old: Workers/AgentCharacter.cs:443-505`).
 import type { Result } from '@exile-workbench/contracts';
 import type { CharacterWindowKind, ClientError } from '../../client/types.ts';
@@ -63,7 +63,7 @@ const transportOf = (error: Extract<ClientError, { kind: 'transport' }>): Poe1Ca
     : { kind: 'egress', what: error.detail };
 };
 
-/** R5, R8: GGG's text in a trade error body keeps its status; a session-class error is the cookie. */
+/** GGG's text in a trade error body keeps its status; a session-class error is the cookie. */
 export const callResultOf = (result: Result<string, ClientError>): Poe1CallResult => {
   if (result.ok) {
     return { ok: true, text: result.value };

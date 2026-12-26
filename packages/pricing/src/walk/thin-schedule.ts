@@ -1,18 +1,18 @@
-// The thin schedule (R16): a thin rung 0 on the empty path lowers its rolls by `STEPS_THIN` before any stat
-// is dropped, each step under R14. `SuggestLadder.Walk.cs:232-246`.
+// The thin schedule: a thin rung 0 on the empty path lowers its rolls by `STEPS_THIN` before any stat
+// is dropped, each step under the memo rule. `SuggestLadder.Walk.cs:232-246`.
 import { MIN_COMPARABLES } from '../constants.ts';
 import { softenSteps } from '../numbers/soften.ts';
 import type { Answer, Command, PricingInput } from '../types.ts';
 import { dialPathOf, softenMins, softenSearch, type PhaseEntry, type RungTotal } from './dial.ts';
 import type { RunState } from './state.ts';
 
-/** R16's window; an unknown (null) total is outside it. */
+/** The window; an unknown (null) total is outside it. */
 const isThin = (total: number | null): boolean =>
   total !== null && total > 0 && total < MIN_COMPARABLES;
 
 /**
  * Runs only on the empty path, at `0 < total < MIN_COMPARABLES`, with no bound lowered. The anchor was taken
- * on rung 0 with this total above 0, so a thin rung never moves it (R15).
+ * on rung 0 with this total above 0, so a thin rung never moves it.
  */
 export function* thinSchedule(
   state: RunState,

@@ -1,4 +1,4 @@
-// @layer unit. S35 R4, D-S35-2 (review suspicion): agent.pob2Settings is an absolute local path; a UNC path would open SMB.
+// @layer unit. agent.pob2Settings is an absolute local path; a UNC path would open SMB.
 import { describe, expect, it } from 'vitest';
 import { agentModule } from './index.ts';
 

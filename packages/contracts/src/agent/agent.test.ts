@@ -1,4 +1,4 @@
-// @layer unit. S1 R28, AC28: the kept pricer contracts parse under their partial views, the strict schemas refuse each mutation at its path.
+// @layer unit. The kept pricer contracts parse under their partial views, the strict schemas refuse each mutation at its path.
 import { readFixture } from '@exile-workbench/config/testing';
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';
@@ -64,7 +64,7 @@ describe('agent doors', () => {
     const shape = shapeKeys();
     expect(shape.marked).toEqual([...AGENT_PRICE_REQUIRED_MEMBERS]);
     expect(members.required).toEqual(shape.marked);
-    // The shape marks no member false. The optional members are PriceAnswer's (R13), `shown` left out.
+    // The shape marks no member false. The optional members are PriceAnswer's, `shown` left out.
     expect(shape.unmarked).toEqual([]);
     expect(members.optional).toEqual([
       'stack',

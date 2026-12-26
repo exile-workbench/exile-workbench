@@ -2,7 +2,7 @@
 // unfocused, dialogs and notifications are recorded and never shown, no tray icon is made, no global shortcut is registered, uiohook
 // sends no key, no window of the desktop is seen, main's clipboard lives in memory, and the overlay tracks a window title no real window has, so it never attaches to a running game.
 // Every refused attempt is recorded. The scenario wrapper adds an injectable tasklist and console markers for an audit, a hidden capture, and a
-// simulated game focus. Exports hostGuardLines (AC10's wrapper uses it too) and wrapperMain.
+// simulated game focus. Exports hostGuardLines (the wrapper uses it too) and wrapperMain.
 import { randomUUID } from 'node:crypto';
 import { dirname } from 'node:path';
 import { z } from 'zod';
@@ -12,13 +12,12 @@ export const AUDIT_MARK = 'ew-e2e:audit';
 export const GAME_FOCUS_MARK = 'ew-e2e:game-focus';
 /** The stderr line main writes for each BrowserWindow it creates (a start refused the lock creates none). */
 export const WINDOW_MARK = 'ew-e2e:window-created';
-/** A click on the stub tray's menu item named after the mark (S24 AC20's switch); the tray itself is never shown. */
+/** A click on the stub tray's menu item named after the mark; the tray itself is never shown. */
 export const TRAY_CLICK_MARK = 'ew-e2e:tray-click:';
-/** The game window's attach as electron-overlay-window reports it (presence's one source, S24 R18); no window is found. */
+/** The game window's attach as electron-overlay-window reports it (presence's one source); no window is found. */
 export const GAME_ATTACH_MARK = 'ew-e2e:game-attach';
 /**
- * `<width>x<height>x<scale>` after it: the hidden window at that size in physical pixels, its page at that Windows scaling
- * (S39 R13). The zoom gives the page the devicePixelRatio and the CSS size a scaled display does.
+ * `<width>x<height>x<scale>` after it: the hidden window at that size in physical pixels, its page at that Windows scaling. The zoom gives the page the devicePixelRatio and the CSS size a scaled display does.
  */
 export const PAGE_SIZE_MARK = 'ew-e2e:page-size:';
 /**
@@ -85,7 +84,7 @@ export const realClipboardCalls = (stderr: string): readonly string[] =>
     .map((line) => line.slice(REAL_CLIPBOARD_MARK.length));
 
 /**
- * Throws when the run's stderr names a call on the real clipboard: the user's clipboard is never a test's (21.12.2026).
+ * Throws when the run's stderr names a call on the real clipboard: the user's clipboard is never a test's.
  * The harness calls it as a run ends, so every e2e file that starts the overlay fails on it by name.
  */
 export const assertHostClipboardUntouched = (stderr: string): void => {
@@ -100,10 +99,10 @@ export const assertHostClipboardUntouched = (stderr: string): void => {
 /** The capture's pixel count, written beside its PNG. */
 export const ShotStatsSchema = z.object({ pixels: z.number(), drawn: z.number() });
 
-// S24 R19, R21: a hidden overlay sees no window of the desktop (the user may be playing), so neither its start
-// nor its auto-switch follows his game, and a start that names no game runs poe2. The overlay reads the windows through
+// A hidden overlay sees no window of the desktop (the user may be playing), so neither its start
+// nor its auto-switch follows the game, and a start that names no game runs poe2. The overlay reads the windows through
 // koffi's user32.dll: this one answers every call with nothing and counts the reads. A host scenario (hostChoice) skips them.
-// In both, the calls about the clipboard (S6 R55) answer for the in-memory one, the one main reads.
+// In both, the calls about the clipboard answer for the in-memory one, the one main reads.
 const CLIPBOARD_CALLS_LINE =
   "  const clipboardCalls = { GetClipboardSequenceNumber: () => g.clipboardCount, IsClipboardFormatAvailable: () => (board.text === '' ? 0 : 1) };";
 const NO_WINDOWS_LINES = [
@@ -114,7 +113,7 @@ const NO_WINDOWS_LINES = [
   '    : loadLibrary(name, ...rest));',
 ] as const;
 
-// Review S3: a host scenario reads the real windows, but only Chromium's (the hidden fake games are Electron's):
+// A host scenario reads the real windows, but only Chromium's (the hidden fake games are Electron's):
 // The user's running game is none.
 const CHROMIUM_WINDOWS_LINES = [
   "  const koffi = fromApt('koffi'); const loadLibrary = koffi.load;",
@@ -131,7 +130,7 @@ const CHROMIUM_WINDOWS_LINES = [
   '  };',
 ] as const;
 
-// A fresh home's first start raises a desktop notification (23.12.2026: a run's reached the user's desktop, and Electron
+// A fresh home's first start raises a desktop notification (Electron
 // registers the running exe for a click on it). The real class refuses too: a violation fails the run.
 const NOTIFICATION_LINES = [
   "  class StubNotification extends require('node:events').EventEmitter {",
@@ -143,7 +142,7 @@ const NOTIFICATION_LINES = [
   "  electron.Notification.prototype.show = () => { g.violations.push('Notification.show refused'); };",
 ] as const;
 
-// The user's clipboard is never a test's (21.12.2026): the same view hands main an in-memory clipboard (the panel's
+// The user's clipboard is never a test's: the same view hands main an in-memory clipboard (the panel's
 // auto-copy, APT's copy-item read and restore). Every method of the real one refuses and names itself on stderr, and
 // the harness fails the run on that line (assertHostClipboardUntouched), so a path around the view writes nothing.
 const CLIPBOARD_LINES = [
@@ -248,7 +247,7 @@ export type WrapperOptions = {
   readonly mainJs: string;
   /** `tasklist /fo csv /nh` output the old-overlay check reads instead of the real list; null runs the real one. */
   readonly tasklist: string | null;
-  /** A host scenario: the start's game choice runs on the real Chromium windows and the start's own flag (S24 AC20). */
+  /** A host scenario: the start's game choice runs on the real Chromium windows and the start's own flag. */
   readonly hostChoice?: boolean;
   /** Runs before APT main (hurried). */
   readonly mainScript?: string;

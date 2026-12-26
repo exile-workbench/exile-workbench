@@ -1,4 +1,4 @@
-// Test rig of the Jobs screen (S15a R2, R23, R27): a fake HUB_DEPS that routes, delays and records every request, and the mounted screen. Test code only.
+// Test rig of the Jobs screen: a fake HUB_DEPS that routes, delays and records every request, and the mounted screen. Test code only.
 import {
   ApiErrorSchema,
   type BusFrame,

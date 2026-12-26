@@ -1,4 +1,4 @@
-// @layer unit. S6 R15: the refusals before the route: the text's size and copy mode, EE2's parse error, and the unmapped lines with the four warnings that let a line through.
+// @layer unit. The refusals before the route: the text's size and copy mode, EE2's parse error, and the unmapped lines with the four warnings that let a line through.
 import { readFixture } from '@exile-workbench/config/testing';
 import { describe, expect, it } from 'vitest';
 import { lineNotRead, refuseText, unmappedLines } from './refusals.ts';

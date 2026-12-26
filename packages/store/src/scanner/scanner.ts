@@ -1,5 +1,5 @@
-// The scanner store (S29 R2, R4, R5): record submits one op and answers at its commit, each read runs on the read
-// connection and answers Err(store.read) on any failure, never an empty answer (S5 R14).
+// The scanner store: record submits one op and answers at its commit, each read runs on the read
+// connection and answers Err(store.read) on any failure, never an empty answer.
 import type Database from 'better-sqlite3';
 import type { Result } from '@exile-workbench/contracts';
 import type { StoreReadError } from '../errors.ts';
@@ -13,7 +13,7 @@ export type ScannerDeps = {
   readonly writer: Pick<Writer, 'submit'>;
   /** Sees committed rows only (the read-only connection in the daemon). */
   readonly readDb: Database.Database;
-  /** S5 R25: times each read. */
+  /** Times each read. */
   readonly timed: <T>(name: string, read: () => T) => T;
 };
 

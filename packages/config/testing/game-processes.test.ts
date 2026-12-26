@@ -1,4 +1,4 @@
-// @layer unit. S7 R16, R18: the one game probe the budget guard and the gate share, and the refusal line between them.
+// @layer unit. The one game probe the budget guard and the gate share, and the refusal line between them.
 import { describe, expect, it } from 'vitest';
 import {
   gameProcesses,

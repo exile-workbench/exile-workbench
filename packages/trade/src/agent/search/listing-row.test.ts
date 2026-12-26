@@ -1,4 +1,4 @@
-// @layer unit. S34 R16, AC16: the fixture's fetched entries render as its answer's listing rows.
+// @layer unit. The fixture's fetched entries render as its answer's listing rows.
 import { readFixture } from '@exile-workbench/config/testing';
 import {
   parseJsonText,

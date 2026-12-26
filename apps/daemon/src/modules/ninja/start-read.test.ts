@@ -1,4 +1,4 @@
-// @layer unit. S8 Task 17 (R30, AC35): the start read of the newest stored pass, its failure and an unreadable row.
+// @layer unit. The start read of the newest stored pass, its failure and an unreadable row.
 import {
   LeagueIdSchema,
   NINJA_EXCHANGE_TYPES,
@@ -68,7 +68,7 @@ const runtimeOver = (store: Pick<NinjaStore, 'newest'>, runNows: string[]) =>
     leagues: [LEAGUE],
     clock: { now: () => MONO_MS, setTimer: () => () => undefined },
     wallMs: () => WALL_MS,
-    // S16 A16: no league epoch in these reads.
+    // No league epoch in these reads.
     notBeforeMs: () => null,
     enabled: () => true,
     gameRunning: () => null,

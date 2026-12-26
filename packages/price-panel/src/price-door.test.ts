@@ -1,4 +1,4 @@
-// @layer unit. S6 R29, X34: the door asks POST /ew/price on main's own origin when the item, the unit or the unique
+// @layer unit. The door asks POST /ew/price on main's own origin when the item, the unit or the unique
 // pick changes, sends refresh only from the refresh button on a cached answer, and sets no client timeout.
 import { readFixture } from '@exile-workbench/config/testing';
 import {
@@ -63,8 +63,8 @@ const sentRequest = (call: Call | undefined): PriceRequest => {
 
 const RING = 'Item Class: Rings\nRarity: Rare\n';
 
-// The item as shown with the game's unit setting of that moment: the PoE2 adapter reads it inside requestOf (S21 R2).
-// S25 R10: the PoE2 adapter's unit is the poe2 branch's.
+// The item as shown with the game's unit setting of that moment: the PoE2 adapter reads it inside requestOf.
+// The PoE2 adapter's unit is the poe2 branch's.
 type Poe2Unit = Poe2PriceRequest['unit'];
 type Shown = PanelItem & { readonly unit: Poe2Unit };
 
@@ -136,14 +136,14 @@ describe('price door', () => {
       { game: 'poe2', itemText: BELT, unit: 'chaos', unidUnique: 'Waistgate' },
     ]);
     for (const call of main.calls) {
-      // main's own origin (X34): a path, never a host. The signal is the door's own cut of a superseded ask, no
-      // timeout: a settled ask's signal never aborted (in-game 01.11 D2).
+      // main's own origin: a path, never a host. The signal is the door's own cut of a superseded ask, no
+      // timeout: a settled ask's signal never aborted.
       expect(call.path).toBe('/ew/price');
       const { body, signal, ...rest } = call.init;
       expect(typeof body).toBe('string');
       expect(signal).toBeInstanceOf(AbortSignal);
       expect(signal instanceof AbortSignal && signal.aborted).toBe(false);
-      // The caller names itself for main's log (F3b); S21 R19 adds the send's fresh ask id.
+      // The caller names itself for main's log; beside it the send's fresh ask id.
       const ask: unknown = Reflect.get(Object(rest['headers']), 'x-ew-ask');
       expect(ask).toMatch(/^[0-9a-f]{16}$/u);
       expect(rest).toStrictEqual({
@@ -230,7 +230,7 @@ describe('price door', () => {
   it('a new item aborts the ask still in flight for the item before it, whose late reply is never drawn, and the new ask runs uncut (in-game 01.11 D2)', async () => {
     const fresh = await caseBody('ringExalted');
     const signals: AbortSignal[] = [];
-    // main holds the first ask until its signal aborts, then rejects as fetch does; the second answers at once.
+    // Main holds the first ask until its signal aborts, then rejects as fetch does; the second answers at once.
     const held: DoorFetch = async (_path, init) => {
       const { signal } = init;
       if (signal === undefined) {

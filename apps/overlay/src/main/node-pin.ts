@@ -1,4 +1,4 @@
-// checkNodePin and pinnedSpawner, a Decorator over the Spawner (S6 R25, S7 R11): the branded daemon copy is spawned only when the source hash its stamp records equals the pin in tools/node/node.sha256, so a pin bump without a rebuild is refused instead of running a stale node.
+// checkNodePin and pinnedSpawner, a Decorator over the Spawner: the branded daemon copy is spawned only when the source hash its stamp records equals the pin in tools/node/node.sha256, so a pin bump without a rebuild is refused instead of running a stale node.
 import { parseJsonText, type Result } from '@exile-workbench/contracts';
 import { z } from 'zod';
 import type { ReadText } from './daemon-client/token-cache.ts';
@@ -6,7 +6,7 @@ import type { Spawner } from './launcher/spawn.ts';
 
 /**
  * The spawner with the pin checked at each spawn, never before the probe: a running daemon is reused whatever node it
- * runs on (R25). A refused pin starts nothing, and the child ends at once with the reason as its start error.
+ * runs on. A refused pin starts nothing, and the child ends at once with the reason as its start error.
  */
 export const pinnedSpawner =
   (spawn: Spawner, check: () => Result<string, string>): Spawner =>

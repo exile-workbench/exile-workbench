@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// The Sales screen (S15b R19-R21, R23, R25): binds the loader's state and the view's cells, read once at mount, polled every 60 s, re-read on a bus resync.
+// The Sales screen: binds the loader's state and the view's cells, read once at mount, polled every 60 s, re-read on a bus resync.
 import type { HubGame } from '@exile-workbench/contracts';
 import { Badge } from '@exile-workbench/ui/components/badge';
 import { Panel } from '@exile-workbench/ui/components/panel';
@@ -48,12 +48,12 @@ const deps = useHubDeps();
 const state = shallowRef<SalesState>({ kind: 'loading' });
 // From a pressed Retry to the answer it brings.
 const retrying = shallowRef(false);
-// One loader per game (S31 R4): a disposed one paints nothing, so no row of one game shows under the other.
+// One loader per game: a disposed one paints nothing, so no row of one game shows under the other.
 const loaderOf = (game: HubGame): SalesLoader => {
   const made = createSalesLoader({
     read: deps.read,
     readErrorText,
-    // eslint-disable-next-line no-restricted-properties -- the window and age "now" (R20); HUB_DEPS has no clock (D-S15a-X1)
+    // eslint-disable-next-line no-restricted-properties -- the window and age "now"; HUB_DEPS has no clock
     nowMs: () => Date.now(),
     game,
   });

@@ -1,5 +1,5 @@
-// @layer module. GET /status (S1 R18, R27, AC18, AC27): every answer is read through the strict Status schema, built with no store call per request, a throwing part shown as null.
-// S17 R28 (AC27): ninja.uniquesAgeMs from the peer, rounded, never through the view.
+// @layer module. GET /status: every answer is read through the strict Status schema, built with no store call per request, a throwing part shown as null.
+// ninja.uniquesAgeMs from the peer, rounded, never through the view.
 import { fastify, type FastifyInstance } from 'fastify';
 import { describe, expect, it } from 'vitest';
 import type { Status } from '@exile-workbench/contracts';
@@ -46,7 +46,7 @@ const sourcesFrom = (status: Status, overrides: Partial<StatusSources> = {}): St
   ...overrides,
 });
 
-// The status route's builder over hand-made sources: S2's bank part is not in the skeleton context yet.
+// The status route's builder over hand-made sources.
 const serve = (sources: StatusSources): FastifyInstance => {
   const app = useZodProvider(fastify());
   app.get('/status', () => buildStatus(sources));
@@ -61,7 +61,7 @@ describe('status route', () => {
   it('1000 requests are 200 with 0 store calls, a throwing bank part gives budget null and the bank module failed, and a throwing store part gives store null', async () => {
     const fixture = m1();
     let storeCalls = 0;
-    // S5's store: health() measures, so a call per request would show here.
+    // The store: health() measures, so a call per request would show here.
     const store = createStorePart({
       health: () => {
         storeCalls += 1;
@@ -163,7 +163,7 @@ describe('status route', () => {
     ]);
     expect(degraded).not.toHaveProperty('sessionRefused');
     part.value = { session: false, archiveDegraded: false, sessionRefused: true };
-    // PROPOSED 11.12.2026: a stored cookie the site refused is sent apart from no cookie.
+    // A stored cookie the site refused is sent apart from no cookie.
     expect((await getStatus(app)).status.sessionRefused).toBe(true);
     part.value = { session: false, archiveDegraded: false };
     expect((await getStatus(app)).status.modules[1]).toEqual({
@@ -289,7 +289,7 @@ describe('status', () => {
   });
 
   it('ninja carries uniquesAgeMs rounded from the peer, null when the peer answers null, null ninja without the peer, with 0 store calls, lastReadMonoMs unchanged and 0 runNow calls', async () => {
-    // The peer's view is the one read that marks interest, reads the store or calls runNow (S8 R16): it throws here,
+    // The peer's view is the one read that marks interest, reads the store or calls runNow: it throws here,
     // so a status read through it would null the part. The ages are read once each per request.
     const calls = { passAgeMs: 0, uniquesAgeMs: 0 };
     const live = peerOf({

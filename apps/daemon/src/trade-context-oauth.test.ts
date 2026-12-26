@@ -1,4 +1,4 @@
-// @layer module (the session store probes a data folder that does not exist). S35 R3, R5: the PoE2 characters' OAuth
+// @layer module (the session store probes a data folder that does not exist). The PoE2 characters' OAuth
 // transport is built only beside the own transport, on home's identity.
 import type { OAuthCall, OAuthTransportOptions, TradeTransport } from '@exile-workbench/trade';
 import { describe, expect, it } from 'vitest';

@@ -1,5 +1,5 @@
-// @layer module. S5 R8, R10, R21: the node archive adapter round-trips append, fsync, stat, readRange and list on a real temp folder.
-// eslint-disable-next-line no-restricted-imports -- the adapter's test builds and removes its own temp archive folder (S5 R8)
+// @layer module. The node archive adapter round-trips append, fsync, stat, readRange and list on a real temp folder.
+// eslint-disable-next-line no-restricted-imports -- the adapter's test builds and removes its own temp archive folder
 import { mkdtempSync, realpathSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';

@@ -1,4 +1,4 @@
-// The daemon's command line (S7 inputs, R1, R3): --data-dir, --port, --log-level, and the start failure every start step reports.
+// The daemon's command line: --data-dir, --port, --log-level, and the start failure every start step reports.
 import { dirname, isAbsolute, relative, resolve, sep } from 'node:path';
 import { parseArgs } from 'node:util';
 import {
@@ -32,13 +32,13 @@ export type DaemonFlags = {
   readonly dataDir: string;
   readonly port: number | null;
   readonly logLevel: LogLevel;
-  /** S48 R21: import no plugin this start. */
+  /** Import no plugin this start. */
   readonly noPlugins: boolean;
 };
 
 export type FlagsInput = {
   readonly argv: readonly string[];
-  /** `%LOCALAPPDATA%`, read by the entry: the default data folder's parent (X11). */
+  /** `%LOCALAPPDATA%`, read by the entry: the default data folder's parent. */
   readonly localAppData: string | undefined;
   /** The repo root when the daemon runs from inside it, else null: a data folder under it refuses. */
   readonly repoRoot: string | null;
@@ -95,7 +95,7 @@ const isInsideByIdentity = (
 };
 
 // The string check, then on the real paths (an 8.3 short name, a junction or a subst drive resolved),
-// then by identity (an administrative share): any of them inside refuses (R1).
+// then by identity (an administrative share): any of them inside refuses.
 const isInRepo = (root: string, dataDir: string, fs: FlagsInput['fs']): boolean => {
   if (isInside(root, dataDir)) {
     return true;
@@ -208,7 +208,7 @@ export const parseFlags = (input: FlagsInput): StartStep<DaemonFlags> => {
   };
 };
 
-/** `daemon --rebuild verify|repair|liquidity|builds [--game poe1|poe2] [--data-dir <abs>] [--from YYYY-MM-DD]` (S9 R26, R28, S13 R16, S26 R8, S35 R12). */
+/** `daemon --rebuild verify|repair|liquidity|builds [--game poe1|poe2] [--data-dir <abs>] [--from YYYY-MM-DD]`. */
 export type RebuildFlags = {
   readonly dataDir: string;
   readonly mode: 'verify' | 'repair' | 'liquidity' | 'builds';
@@ -251,7 +251,7 @@ const pickMode = (given: string | undefined): StartStep<RebuildFlags['mode']> =>
   return { ok: true, value: mode };
 };
 
-/** S26 R8, S30 R5: absent stays absent (`poe2`), and every mode takes either game. */
+/** Absent stays absent (`poe2`), and every mode takes either game. */
 const pickGame = (given: string | undefined): StartStep<Pick<RebuildFlags, 'game'>> => {
   if (given === undefined) {
     return { ok: true, value: {} };
@@ -329,7 +329,7 @@ export const parseRebuildFlags = (input: FlagsInput): StartStep<RebuildFlags> =>
   if (!game.ok) {
     return game;
   }
-  // S13 R16, S35 R12: the liquidity and builds rebuilds read every line, so they take no day.
+  // The liquidity and builds rebuilds read every line, so they take no day.
   if ((mode.value === 'liquidity' || mode.value === 'builds') && raw.value.from !== undefined) {
     return badFlag(`--from does not apply to --rebuild ${mode.value}`);
   }
@@ -347,7 +347,7 @@ export const parseRebuildFlags = (input: FlagsInput): StartStep<RebuildFlags> =>
   };
 };
 
-/** `daemon --import-session <file> [--replace] [--data-dir <abs>]` (S27 R19). */
+/** `daemon --import-session <file> [--replace] [--data-dir <abs>]`. */
 export type ImportSessionFlags = {
   readonly file: string;
   readonly replace: boolean;
@@ -393,7 +393,7 @@ export const parseImportSessionFlags = (input: FlagsInput): StartStep<ImportSess
   return dataDir.ok ? { ok: true, value: { ...raw.value, dataDir: dataDir.value } } : dataDir;
 };
 
-/** The port to bind: --port, else settings.daemon.port, else 17860 (R3). */
+/** The port to bind: --port, else settings.daemon.port, else 17860. */
 export const resolvePort = (sources: {
   readonly flag: number | null;
   readonly setting: number | undefined;

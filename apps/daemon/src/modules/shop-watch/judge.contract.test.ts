@@ -1,4 +1,4 @@
-// @layer unit. The stamp judge against the copied old-pricer fixture (S12a AC20, AC25, AC26): every judge, anomaly and evidence case.
+// @layer unit. The stamp judge against the copied old-pricer fixture: every judge, anomaly and evidence case.
 import { readFixture } from '@exile-workbench/config/testing';
 import { parseJson } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';
@@ -80,7 +80,7 @@ const objectOf = (text: string): Record<string, unknown> => {
   return parsed.value;
 };
 
-// The fold is the test's (R19): the old text has a long dash, ours an ASCII hyphen.
+// The fold is the test's: the old text has a long dash, ours an ASCII hyphen.
 const folded = (text: string | null): string | null => text?.replaceAll('—', '-') ?? null;
 
 describe('stamp judge contract', () => {

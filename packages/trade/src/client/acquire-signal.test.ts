@@ -1,4 +1,4 @@
-// @layer unit. S3 R16a (D-172a): a call's `acquireSignal` withdraws only an acquire still waiting at the bank, so
+// @layer unit. A call's `acquireSignal` withdraws only an acquire still waiting at the bank, so
 // nothing is sent and the call answers `aborted`; a request already granted is sent and answers.
 import { flush, readFixture } from '@exile-workbench/config/testing';
 import { parseJson, PriceRunSchema } from '@exile-workbench/contracts';
@@ -49,7 +49,7 @@ const entry = (id: string): Readonly<Record<string, unknown>> => ({
   item: { name: `Item ${id}` },
 });
 
-/** Grants the first `free` acquires and queues the rest: a queued one answers `stopped` on its signal's abort (S2 AC54). */
+/** Grants the first `free` acquires and queues the rest: a queued one answers `stopped` on its signal's abort. */
 const queueingBank = (
   free: number,
 ): { readonly bank: FakeBank; readonly queued: Set<AbortSignal> } => {

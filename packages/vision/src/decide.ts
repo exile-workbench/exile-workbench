@@ -1,4 +1,4 @@
-// The decision over one screen's lines (S39 R14): the reward list first in PoE2, the card under the cursor first in PoE1, the other one second: decideScreen.
+// The decision over one screen's lines: the reward list first in PoE2, the card under the cursor first in PoE1, the other one second: decideScreen.
 import type { Game } from '@exile-workbench/contracts';
 import { decideCard, type Screen } from './card.ts';
 import type { ItemDecision, ListDecision, NotSure } from './decision.ts';

@@ -1,4 +1,4 @@
-// @layer module. S34 R22, R5, AC22, AC5, AC26: the rates door over the real server and guards, its tables built from
+// @layer module. The rates door over the real server and guards, its tables built from
 // recorded passes by the pricing package's own builders; the bank and trade spies see nothing.
 import { readFixture } from '@exile-workbench/config/testing';
 import {
@@ -47,7 +47,7 @@ const parsed = <T>(text: string, schema: z.ZodType<T>, name: string): T => {
 const overviewOf = (file: string): NinjaExchangeOverview =>
   parsed(readFixture(`${FIXTURES}${file}`), NinjaExchangeOverviewSchema, file);
 
-/** The pass agent-rates-poe2.json describes: S8's `ninja/poe2-*` overviews, stamped OVERVIEW_TS, row id 7. */
+/** The pass agent-rates-poe2.json describes: the `ninja/poe2-*` overviews, stamped OVERVIEW_TS, row id 7. */
 const poe2View = (): NinjaView => {
   const kinds = parsed(
     readFixture(`${FIXTURES}poe2-exchange-kinds.json`),
@@ -179,7 +179,7 @@ const rates = async (s: Served, query = ''): Promise<{ status: number; body: unk
   return { status: answer.statusCode, body: answer.json() };
 };
 
-// Every RatesFrom source: S37 widens the enum, and this map then stops compiling until the new values are listed.
+// Every RatesFrom source: the rates fallback widens the enum, and this map then stops compiling until the new values are listed.
 const SOURCES = Object.values({
   archived: 'archived',
   'cx-digest': 'cx-digest',

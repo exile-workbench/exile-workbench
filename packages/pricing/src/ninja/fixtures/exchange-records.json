@@ -1,5 +1,5 @@
 {
-  "comment": "The exchange record (S8 inputs, X25) of each item text in items/, transcribed by hand: refName is the copy's name line, stackSize its Stack Size count (null with no Stack Size line), tradeTag the poe.ninja overview item id of that name.",
+  "comment": "The exchange record of each item text in items/, transcribed by hand: refName is the copy's name line, stackSize its Stack Size count (null with no Stack Size line), tradeTag the poe.ninja overview item id of that name.",
   "records": [
     {
       "file": "exchange-abyss-bone.txt",

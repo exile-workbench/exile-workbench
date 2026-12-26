@@ -4,7 +4,7 @@ Status: accepted.
 
 Name: **Exile Workbench**. Repository `exile-workbench`, npm scope `@exile-workbench`. No "Path of" in any name: it is GGG's
 trademark, "Exile" alone is not. "Workbench" is descriptive, so the name is free to use and not distinctive.
-Exception (26.12.2026): a tool for Path of Building may carry that program's name, as `path-of-building-mcp` does, since it says
+Exception: a tool for Path of Building may carry that program's name, as `path-of-building-mcp` does, since it says
 what the tool runs.
 
 ## Decision

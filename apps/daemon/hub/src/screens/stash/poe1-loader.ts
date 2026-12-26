@@ -1,4 +1,4 @@
-// What the Stash and Snapshots loaders share (S31 R5, R7): one loader's memory with its listeners, and the PoE1 league of /status, no vue.
+// What the Stash and Snapshots loaders share: one loader's memory with its listeners, and the PoE1 league of /status, no vue.
 import { LeagueIdSchema, StatusSchema, type LeagueId } from '@exile-workbench/contracts';
 import { leagueOfGame } from '../../header-league.ts';
 import type { HubRead, hubRead } from '../../shell/api.ts';
@@ -17,7 +17,7 @@ export type Memory<Mem> = {
   readonly dropListeners: () => void;
 };
 
-/** One loader's memory: no module-level state (the spec's runtime lifecycle). */
+/** One loader's memory: no module-level state. */
 export const createMemory = <Mem extends object>(initial: Mem): Memory<Mem> => {
   let mem = initial;
   const listeners = new Set<() => void>();

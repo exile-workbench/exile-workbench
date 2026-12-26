@@ -1,4 +1,4 @@
-// @layer unit. S25 R8: the trade section's league per game, read once at start; a bad poe1League parses in the section and reads null with one warn line (D12).
+// @layer unit. The trade section's league per game, read once at start; a bad poe1League parses in the section and reads null with one warn line.
 import { parseLoose } from '@exile-workbench/store';
 import { describe, expect, it } from 'vitest';
 import { liveTradeReadsOf, TradeSettingsSchema, tradeReadsOf } from './trade.ts';

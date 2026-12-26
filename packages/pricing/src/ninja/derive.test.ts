@@ -1,5 +1,5 @@
-// @layer unit. S8 Task 6 (R11-R13, AC11, AC12, AC40): the price table derived once from a pass's overviews.
-// S17 R7, R9, R11, R12, R25 (AC7, AC8, AC10, AC13): the unique lines, the core-rate guard applied, v1 history read.
+// @layer unit. The price table derived once from a pass's overviews.
+// The unique lines, the core-rate guard applied, v1 history read.
 import { readFixture } from '@exile-workbench/config/testing';
 import {
   CurrencyIdSchema,
@@ -19,7 +19,7 @@ const FIXTURES = 'packages/pricing/src/ninja/fixtures/';
 const CURRENCY_SHA256 = 'e36aedc27fe80e8dd151923d12b4422ad8a89b23d4938d9cf3e097f64f2c02e1';
 const UNCUT_7 = 'Uncut Skill Gem (Level 7)';
 const OMEN = 'Omen of Light';
-// AC11's and AC12's numbers, as the spec writes them, compared with === (toBe).
+// Compared with === (toBe).
 const DIVINE_CHAOS = 10.67;
 const EXALTED_PER_DIVINE = 761.1;
 const EXALTED_CHAOS = 0.014019182761792143;
@@ -40,7 +40,7 @@ const overviewOf = (file: string): NinjaExchangeOverview => {
 
 const currency = (): NinjaExchangeOverview => overviewOf('poe2-exchange-currency.json');
 
-// R11's order: a line's chaos = divines * divineChaos.
+// In this operation order: a line's chaos = divines * divineChaos.
 const chaosOf = (divines: number, divineChaos: number): number => divines * divineChaos;
 
 const oneLine = (name: string, divines: number): NinjaExchangeOverview => ({

@@ -1,4 +1,4 @@
-// The keeper of the loaded build (S48 R29, R30, D-S48-15): the last `load` of one of the user's characters per game, held in memory and in the daemon's meta store over a restart.
+// The keeper of the loaded build: the last `load` of one of the user's characters per game, held in memory and in the daemon's meta store over a restart.
 import type { Game } from '@exile-workbench/contracts';
 import type { LoadedBuild } from '@exile-workbench/contracts/pob';
 import { z } from 'zod';

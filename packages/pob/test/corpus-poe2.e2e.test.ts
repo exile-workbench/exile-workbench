@@ -1,4 +1,4 @@
-// @layer e2e. S40 AC1 and the engine child on the PoE2 corpus: numbers, facts, changes, the stored save, refusals.
+// @layer e2e. The engine child on the PoE2 corpus: numbers, facts, changes, the stored save, refusals.
 import { join } from 'node:path';
 import { fakeClock, loadScaledMs, spawnTracked } from '@exile-workbench/config/testing';
 import { describe, expect, it } from 'vitest';
@@ -313,7 +313,7 @@ describe.concurrent('the PoE2 corpus', () => {
 
         const unknownTree = good.replaceAll('treeVersion="1_0"', 'treeVersion="99_9"');
         expect(await measure(unknownTree)).toEqual(refused('Unknown Passive Tree Version'));
-        // PoB is spent after this one (E6): the next good build is refused too, never answered with old numbers.
+        // PoB is spent after this one: the next good build is refused too, never answered with old numbers.
         expect(await measure(good)).toMatchObject({ ok: false, code: 'refused-by-pob' });
       });
     },

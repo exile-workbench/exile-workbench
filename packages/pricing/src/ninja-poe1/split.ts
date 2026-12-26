@@ -1,4 +1,4 @@
-// splitDense (S23 R26, R27): poe.ninja's PoE1 dense overview split into APT's namespaces
+// splitDense: poe.ninja's PoE1 dense overview split into APT's namespaces
 // (`apt: renderer/src/web/background/Prices.ts:163-225` NAMESPACE_MAP). A pure function over the stored body text.
 import {
   NinjaPoe1DenseSchema,

@@ -1,6 +1,6 @@
-// The rates-fallback module (S37): PoE2 rates when poe.ninja has none, GGG's hourly exchange digest over the `cdn` family,
+// The rates-fallback module: PoE2 rates when poe.ninja has none, GGG's hourly exchange digest over the `cdn` family,
 // then live bulk-exchange offers through the trade2 client, as one in-process job (ADR-0003); its one peer is read by the
-// price module only (S37 R12).
+// price module only.
 import { z } from 'zod';
 import { defineModule, type BaseContext } from '../../define-module.ts';
 import {
@@ -24,7 +24,7 @@ const JOB_SPEC = {
   presence: { policy: 'ignore', unknown: 'run' },
 } as const;
 
-/** C2: the meta row of the last exchange refresh, wall ms as decimal text. */
+/** The meta row of the last exchange refresh, wall ms as decimal text. */
 const EXCHANGE_AT_KEY = 'rates-fallback.exchange-at';
 
 const wallOf = (text: string | null): number | null => {
@@ -32,7 +32,7 @@ const wallOf = (text: string | null): number | null => {
   return Number.isSafeInteger(value) && value >= 0 ? value : null;
 };
 
-/** C2, N1: the stored last exchange refresh; the write is durable and a failed one is logged and answers `failed`. */
+/** The stored last exchange refresh; the write is durable and a failed one is logged and answers `failed`. */
 const exchangeAtOf = (
   meta: BaseContext['store']['meta'],
   logger: BaseContext['logger'],
@@ -51,10 +51,10 @@ const exchangeAtOf = (
     ),
 });
 
-/** S37 R3a: the meta key of the hours that answered 404, kept across starts. */
+/** The meta key of the hours that answered 404, kept across starts. */
 const MISSING_HOURS_KEY = 'rates_fallback_missing_hours';
 
-/** S37 R3a: the hours earlier cycles and starts found missing, read at start and saved after each cycle. */
+/** The hours earlier cycles and starts found missing, read at start and saved after each cycle. */
 const savedCycleOf = (meta: BaseContext['store']['meta']) => {
   const saved = meta.get(MISSING_HOURS_KEY);
   const missing = createMissingHours(saved.ok ? saved.value : null);
@@ -81,7 +81,7 @@ export const ratesFallbackModule = defineModule({
     const log = (fields: Readonly<Record<string, unknown>>): void => {
       ctx.logger.info(fields);
     };
-    // R7a: the shared ask-triggered read ends only with the module, never with one ask's cancel.
+    // The shared ask-triggered read ends only with the module, never with one ask's cancel.
     const stopped = new AbortController();
     const { missing, cycle } = savedCycleOf(meta);
     const fallback = createRatesFallback({
@@ -110,7 +110,7 @@ export const ratesFallbackModule = defineModule({
       monoMs: ctx.clock.monoMs,
       exchangeAt: exchangeAtOf(meta, ctx.logger),
       signal: stopped.signal,
-      // S16 A16: the PoE2 league epoch, the price cache's and poe.ninja's one source.
+      // The PoE2 league epoch, the price cache's and poe.ninja's one source.
       notBeforeMs: () => ctx.peers.leagueEpochMs?.('poe2') ?? null,
     });
     const { enabled } = ctx.settings;

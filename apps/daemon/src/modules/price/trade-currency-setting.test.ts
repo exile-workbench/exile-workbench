@@ -1,4 +1,4 @@
-// @layer unit. S19 R12 (branch W): the price module's settings schema takes an accented trade currency, the rest of its default kept.
+// @layer unit. The price module's settings schema takes an accented trade currency, the rest of its default kept.
 import { describe, expect, it } from 'vitest';
 import { priceModule } from './index.ts';
 

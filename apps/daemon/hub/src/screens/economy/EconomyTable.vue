@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// The Economy table (S15c R21, R29): four columns over a windowed body at 32 px rows that fits the window, the header outside its one scroll box, near-end emitted once per loaded length.
+// The Economy table: four columns over a windowed body at 32 px rows that fits the window, the header outside its one scroll box, near-end emitted once per loaded length.
 import type { EconomyRow, EconomySort } from '@exile-workbench/contracts';
 import { LINES_VARY_TIP } from '@exile-workbench/contracts/lines-vary';
 import { Badge } from '@exile-workbench/ui/components/badge';
@@ -54,7 +54,7 @@ const TONE_INK = { pos: 'text-ew-pos', danger: 'text-ew-neg', muted: 'text-ew-2'
 
 const height = useBoxHeight(useTemplateRef<HTMLElement>('body'), () => props.rows.length * ROW_PX);
 
-// R21: one emit per loaded length; a longer list, or the end of a failure, arms it again.
+// One emit per loaded length; a longer list, or the end of a failure, arms it again.
 const emittedFor = ref(-1);
 watch(
   () => [props.rows.length, props.stalled],

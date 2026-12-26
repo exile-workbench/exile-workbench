@@ -1,4 +1,4 @@
-// @layer unit. S23 AC16 (R21): a PoE1 headline shows divine from the divine rate up (one decimal), else chaos, never
+// @layer unit. A PoE1 headline shows divine from the divine rate up (one decimal), else chaos, never
 // exalted.
 import { ChaosSchema } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';

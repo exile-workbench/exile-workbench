@@ -1,4 +1,4 @@
-// @layer unit. S43 R19, R20, R21, AC17, AC58: the link door over a fake transport and a fake clock: what each answer is, the turns of a host, the waits, and the links for which nothing is sent.
+// @layer unit. The link door over a fake transport and a fake clock: what each answer is, the turns of a host, the waits, and the links for which nothing is sent.
 import type { Game } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';
 import type { TransportFailure } from '../bank/types.ts';

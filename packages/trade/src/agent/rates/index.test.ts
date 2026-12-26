@@ -1,4 +1,4 @@
-// @layer unit. S34 R22, R4, AC22: the rates door reads the price check's own tables, PoE2 by S8's view, PoE1 by the stored pass.
+// @layer unit. The rates door reads the price check's own tables, PoE2 by the view, PoE1 by the stored pass.
 import { describe, expect, it, vi } from 'vitest';
 import {
   AgentRatesAnswerSchema,
@@ -20,7 +20,7 @@ const POE1 = LeagueIdSchema.parse('Allflame');
 const POE2 = LeagueIdSchema.parse('Forbidden Rites');
 const leagueOf = (game: Game): LeagueId => (game === 'poe1' ? POE1 : POE2);
 
-// Every RatesFrom source: S37 widens the enum, and this map then stops compiling until the new values are listed.
+// Every RatesFrom source: a value added to the enum stops this map compiling until the new values are listed.
 const SOURCES = Object.values({
   archived: 'archived',
   'cx-digest': 'cx-digest',

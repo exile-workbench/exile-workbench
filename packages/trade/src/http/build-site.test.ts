@@ -1,4 +1,4 @@
-// @layer module. S43 R18, R22, AC15, AC16: the build-site transport against a loopback server and a fake http: what it sends, where it never goes, where it stops. No request leaves the machine.
+// @layer module. The build-site transport against a loopback server and a fake http: what it sends, where it never goes, where it stops. No request leaves the machine.
 import { once } from 'node:events';
 import { createServer, type IncomingHttpHeaders, type ServerResponse } from 'node:http';
 import { gzipSync } from 'node:zlib';
@@ -301,7 +301,9 @@ describe('a request', () => {
 
   it('never carries the contact of the trade requests: the transport is not built with it', () => {
     const userAgent = 'ExileWorkbench/0.1.0 (contact: user@example.com)';
-    expect(() => transportTo(fakeHttp(code).http, { userAgent })).toThrow('S43 R18');
+    expect(() => transportTo(fakeHttp(code).http, { userAgent })).toThrow(
+      'the name and the version alone',
+    );
   });
 
   it('of a caller that left is aborted, and one that had left is not sent', async () => {

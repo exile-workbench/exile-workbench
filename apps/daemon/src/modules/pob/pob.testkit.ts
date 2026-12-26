@@ -1,4 +1,4 @@
-// Test kit of the pob module (S40): a Pob of three commands with no engine behind it, the module behind the daemon's guards, its clock by hand and its log kept. Test code only.
+// Test kit of the pob module: a Pob of three commands with no engine behind it, the module behind the daemon's guards, its clock by hand and its log kept. Test code only.
 import { fakeClock, loopbackFetch } from '@exile-workbench/config/testing';
 import { LeagueIdSchema, parseJson, parseJsonText } from '@exile-workbench/contracts';
 import type { PobCommand, PobRunAnswer } from '@exile-workbench/contracts/pob';
@@ -33,7 +33,7 @@ const KIT = [
   { name: 'break', purpose: 'Throws.', args: z.strictObject({}) },
 ] as const;
 
-/** The three commands of the kit as Task 8's list has them: one that answers, one that waits for the test, one that breaks. */
+/** The three commands of the kit: one that answers, one that waits for the test, one that breaks. */
 export const commands = (): readonly PobCommand[] =>
   KIT.map(({ name, purpose, args }) => ({
     name,
@@ -69,7 +69,7 @@ const FOLDER = {
   brokenItems: [{ file: 'i0123456789ab.txt', reason: 'it holds another text than its name says' }],
 } as const;
 
-/** The lines and the saves of S43. */
+/** The lines and the saves. */
 const KEPT = {
   ...{ lines: 3, records: 1, copies: { files: 1, bytes: 2048 } },
   broken: [String.raw`lines\l0123456789ab.json`],

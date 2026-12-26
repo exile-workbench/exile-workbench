@@ -1,4 +1,4 @@
-// @layer unit. S19 R15: the refused checks newest first and one check's text, read on the handed connection.
+// @layer unit. The refused checks newest first and one check's text, read on the handed connection.
 import type Database from 'better-sqlite3';
 import { describe, expect, it } from 'vitest';
 import { itemHash, LeagueIdSchema } from '@exile-workbench/contracts';

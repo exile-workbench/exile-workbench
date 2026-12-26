@@ -1,4 +1,4 @@
-// @layer unit. S4 R20, R21: the floor sweep searches each candidate's subset at the softened identity rolls,
+// @layer unit. The floor sweep searches each candidate's subset at the softened identity rolls,
 // fetches 10 ids each, picks the highest measured band_low (first of a tie, never a failed or unpriced
 // subset), tops the winner up with one fetch and no search, and keeps one search for the fallback.
 import { ListingIdSchema, QueryIdSchema, type Trade2Listing } from '@exile-workbench/contracts';

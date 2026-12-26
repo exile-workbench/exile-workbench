@@ -10,7 +10,7 @@ import {
   type SharedFolder,
 } from './module-table-ownership.ts';
 
-/** Reads of another module's table that a spec settles, each by exact file and table. */
+/** Reads of another module's table that are settled, each by exact file and table. */
 const FOREIGN_READS = [
   {
     file: 'packages/store/src/liquidity/rebuild-op.ts',
@@ -38,10 +38,6 @@ const SHARED_STORE_FOLDERS = [
   {
     folder: 'duckdb',
     reason: "S18 R28: the grading child's read-only door over every module's snapshot copy",
-  },
-  {
-    folder: 'export-pg',
-    reason: "S11 R6: the PostgreSQL export, which copies every module's tables",
   },
   {
     folder: 'generated',

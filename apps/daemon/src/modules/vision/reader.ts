@@ -1,4 +1,4 @@
-// The vision program's runs (S39 R4, R20, R21): one windowless child per read over S10's child runner, ended after 3000 ms, by its request's abort, by the next read and by the daemon's stop: createReader.
+// The vision program's runs: one windowless child per read over the jobs module's child runner, ended after 3000 ms, by its request's abort, by the next read and by the daemon's stop: createReader.
 import type { Game, Result } from '@exile-workbench/contracts';
 import { runChild, type ChildRun, type LineReader, type Spawn } from '@exile-workbench/workers';
 import type { BaseContext } from '../../define-module.ts';
@@ -24,7 +24,7 @@ type ReaderDeps = {
 
 type Output = LineReader & { readonly text: () => string | null };
 
-/** The child's whole stdout, null past MAX_OUTPUT, `hear` told of it as it grows. stderr is dropped unread: a panic's text may quote the screen (R23). */
+/** The child's whole stdout, null past MAX_OUTPUT, `hear` told of it as it grows. stderr is dropped unread: a panic's text may quote the screen. */
 const createOutput = (hear: (text: string) => void): Output => {
   let held = '';
   return {
@@ -70,7 +70,7 @@ type ReadJob<T> = {
   readonly gone: AbortSignal;
   /** Called once: with the keeping on, while the program still holds the picture. */
   readonly decide: (read: ScreenRead) => T;
-  /** R24: where a picture may be kept and for which decision; null = none is. */
+  /** Where a picture may be kept and for which decision; null = none is. */
   readonly keep: {
     readonly dataDir: string;
     readonly isWanted: (decided: T) => boolean;
@@ -100,7 +100,7 @@ const createVerdict = <T>({ decide, keep }: ReadJob<T>) => {
       decided = attempt(() => decide(read));
       return decided.ok && keep.isWanted(decided.value) ? 'keep\n' : 'drop\n';
     },
-    /** What was decided for the verdict, however the program ended after it, else the decision over the whole run. A replaced read stays replaced (R4). */
+    /** What was decided for the verdict, however the program ended after it, else the decision over the whole run. A replaced read stays replaced. */
     of: (finished: Finished): T => {
       if (decided === null || (!finished.ok && finished.reason === 'replaced')) {
         return decide(finished.ok ? outputOf(finished.text, finished.code) : finished);
@@ -110,7 +110,7 @@ const createVerdict = <T>({ decide, keep }: ReadJob<T>) => {
       }
       return decided.value;
     },
-    /** R24: true when the picture asked for may not be there. */
+    /** True when the picture asked for may not be there. */
     isKeepLost: (finished: Finished): boolean => {
       if (finished.ok) {
         return finished.text.includes('"keep-failed"');
@@ -130,7 +130,7 @@ type ChildJob = {
 export type Reader = {
   /** Reads the game's window once and decides. A newer read or the abort ends it. */
   readonly read: <T>(job: ReadJob<T>) => Promise<T>;
-  /** R8: is the English recogniser on this PC; null = yes, else why not. */
+  /** Is the English recogniser on this PC; null = yes, else why not. */
   readonly check: () => Promise<ReadRefusal | null>;
   readonly stop: () => Promise<void>;
 };
@@ -180,7 +180,7 @@ export const createReader = (deps: ReaderDeps): Reader => {
   return {
     read: async (job) => {
       const { game, gone, keep } = job;
-      // R4: the older press's child ends before the newer one starts.
+      // The older press's child ends before the newer one starts.
       endAll('owner');
       if (gone.aborted) {
         return job.decide(REPLACED);

@@ -1,4 +1,4 @@
-// The driver (spec "Shape of the pipeline", R1, R40, R43-R47): the one async function. It routes an exchange
+// The driver: the one async function. It routes an exchange
 // item to `priceExchangeRun`, draws the run id once from `ctx.rng`, runs the walk's commands through `deps`
 // with the run's one waited refusal, hands every fetched page and tape row out as it happens, and turns every
 // throw or rejection into the refusal `upstream` (`stopping` once the signal aborted) with the spend so far.
@@ -55,7 +55,7 @@ const errorOf = (answer: Answer): CallError | null => {
   return 'complete' in answer.value ? answer.value.error : null;
 };
 
-/** The spend and tape a refusal copies; `unpaid` names a counted call that was never sent (R44). */
+/** The spend and tape a refusal copies; `unpaid` names a counted call that was never sent. */
 const tapeOf = (state: RunState, unpaid: Family | null): Pick<RunState, 'spend' | 'steps'> => ({
   spend: {
     searches: state.spend.searches - (unpaid === 'search' ? 1 : 0),
@@ -66,7 +66,7 @@ const tapeOf = (state: RunState, unpaid: Family | null): Pick<RunState, 'spend' 
 
 const failure = (error: PricingRefusal): Ran => ({ ok: false, error });
 
-/** The spec's mapping rows for the answers the driver ends a run on. */
+/** The mapping rows for the answers the driver ends a run on. */
 const CAUSE_OF_END = {
   'rate-limited': 'ggg-429',
   wait: 'refusal-not-waited',
@@ -74,7 +74,7 @@ const CAUSE_OF_END = {
 } as const;
 
 /**
- * R40, R44, R45, R46: the answers that end the run whatever phase asked (a 429, a refusal the run did not wait,
+ * The answers that end the run whatever phase asked (a 429, a refusal the run did not wait,
  * a stop), else null and the walk reads the answer itself (a failed anchor, quorum or subset fetch goes on).
  */
 const endOf = (
@@ -83,14 +83,14 @@ const endOf = (
   ctx: { readonly state: RunState; readonly gateMs: PricingDeps['gateMs'] },
 ): PricingRefusal | null => {
   const outcome = classify(answer, command.kind, ctx.gateMs);
-  // R48: a currency sweep the bank refused leaves the page priced as it was; its 429 or stop ends the run.
+  // A currency sweep the bank refused leaves the page priced as it was; its 429 or stop ends the run.
   if (outcome.kind === 'wait' && command.sweep === true) {
     return null;
   }
   if (outcome.kind !== 'rate-limited' && outcome.kind !== 'wait' && outcome.kind !== 'stopping') {
     return null;
   }
-  // R44: a whole call the bank refused or a transport that was not ready took was never sent, so it is not spend.
+  // A whole call the bank refused or a transport that was not ready took was never sent, so it is not spend.
   const unpaid = outcome.kind === 'wait' && !answer.ok ? command.kind : null;
   return refuse(
     {
@@ -105,7 +105,7 @@ const endOf = (
 const messageOf = (thrown: unknown): string =>
   thrown instanceof Error ? thrown.message : String(thrown);
 
-/** R43, R46: a throw or a rejection, `stopping` once the signal aborted, else `upstream`. */
+/** A throw or a rejection, `stopping` once the signal aborted, else `upstream`. */
 const thrownRefusal = (
   thrown: unknown,
   ctx: { readonly tape: Pick<RunState, 'spend' | 'steps'>; readonly signal: AbortSignal },
@@ -120,7 +120,7 @@ const thrownRefusal = (
   );
 
 /**
- * R40, R48: the page `onPage` is told, null for a sweep's own and for one with a part missing, which can hold the
+ * The page `onPage` is told, null for a sweep's own and for one with a part missing, which can hold the
  * dearer half alone and would show that as the provisional price.
  */
 const wholePage = (command: Command, answer: Answer): Trade2FetchOutcome['listings'] | null =>
@@ -128,10 +128,10 @@ const wholePage = (command: Command, answer: Answer): Trade2FetchOutcome['listin
     ? answer.value.listings
     : null;
 
-/** The call in flight and the searches asked; `waiting` is the wait of R44, whose refused call is out of the spend on a stop. */
+/** The call in flight and the searches asked; `waiting` is the wait for the bank, whose refused call is out of the spend on a stop. */
 type CallNow = { family: Family; waiting: boolean; searches: number };
 
-/** `deps` with the run's searches through `search` (R49) and the wait of R44 told to `wait`. */
+/** `deps` with the run's searches through `search` and the wait told to `wait`. */
 const waitingDeps = (
   deps: PricingDeps,
   search: PricingDeps['search'],
@@ -149,7 +149,7 @@ const waitingDeps = (
   },
 });
 
-/** The ladder and exact routes: the walk's commands through `deps`, one at a time but for the guess of R49. */
+/** The ladder and exact routes: the walk's commands through `deps`, one at a time but for the guess asked ahead. */
 const walkRun = async (
   input: PricingInput,
   ctx: RunContext,
@@ -197,7 +197,7 @@ const walkRun = async (
       step = walk.next(answer);
       const swept = takeMerged(state.sweep);
       if (swept !== null) {
-        // R48: a sweep's own page holds one currency and prices no item alone.
+        // A sweep's own page holds one currency and prices no item alone.
         deps.onPage(swept);
       }
     }
@@ -220,7 +220,7 @@ export const runPricing = async (
   const state = newRunState(input, ctx);
   try {
     if (input.mode === 'exchange') {
-      // Task 23 draws the run id itself: no second draw here (R47).
+      // The exchange route draws the run id itself: no second draw here.
       return priceExchangeRun(input, ctx, deps);
     }
     return await walkRun(input, ctx, { deps, state });

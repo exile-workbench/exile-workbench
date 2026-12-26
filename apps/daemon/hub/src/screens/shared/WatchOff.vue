@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// WatchOff (S15b R18, R21, S31 R8, amended 20.12.2026): the jobs a screen lives on that are off, what each stops, and the link to the Jobs switch. A quiet line, never a chip that looks like a button.
+// WatchOff: the jobs a screen lives on that are off, what each stops, and the link to the Jobs switch. A quiet line, never a chip that looks like a button.
 import type { HubGame } from '@exile-workbench/contracts';
 import { turnOnText, watchOffLine } from '@exile-workbench/contracts/watch-off';
 import { hashOf } from '../../shell/route.ts';

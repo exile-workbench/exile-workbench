@@ -1,4 +1,4 @@
-// @layer unit. The run record (S10 R8, R9): AC9's ending-to-outcome mapping and R8's stopped_by from the runner's reason.
+// @layer unit. The run record: the ending-to-outcome mapping and the stopped_by from the runner's reason.
 import { describe, expect, it } from 'vitest';
 import {
   buildRunDraft,
@@ -64,7 +64,7 @@ describe('run record', () => {
   });
 
   it('an ending killed by the user whose exit code reads 1 still records stopped_by owner and exit code null', () => {
-    // libuv ends a killed child through TerminateProcess(handle, 1): the child's own code is never read (R8).
+    // libuv ends a killed child through TerminateProcess(handle, 1): the child's own code is never read.
     const childReported = { kind: 'killed', by: 'owner', code: 1 } as const;
     const draft = draftOf(childReported);
     expect(draft.stoppedBy).toBe('owner');

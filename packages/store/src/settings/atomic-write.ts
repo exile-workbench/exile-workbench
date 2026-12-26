@@ -1,5 +1,5 @@
-// settings.json on disk (S5 R22): the settings fs port, its node adapter, and the tmp, fsync, rename write.
-// eslint-disable-next-line no-restricted-imports -- packages have no fs adapter: settings.json is read and atomically replaced here only (S5 R22)
+// settings.json on disk: the settings fs port, its node adapter, and the tmp, fsync, rename write.
+// eslint-disable-next-line no-restricted-imports -- packages have no fs adapter: settings.json is read and atomically replaced here only
 import {
   closeSync,
   fsyncSync,
@@ -42,10 +42,10 @@ export const nodeSettingsFs: SettingsFs = {
       throw error;
     }
     try {
-      // Fatal: a lossy decode would let a non-UTF-8 file load and the next update rewrite its bytes (R23).
+      // Fatal: a lossy decode would let a non-UTF-8 file load and the next update rewrite its bytes.
       return new TextDecoder('utf-8', { fatal: true }).decode(bytes);
     } catch (error) {
-      // The refusal names the path (R23): the message stays without it.
+      // The refusal names the path: the message stays without it.
       throw new Error('not valid UTF-8', { cause: error });
     }
   },
@@ -67,7 +67,7 @@ export const nodeSettingsFs: SettingsFs = {
   },
 } as const;
 
-// S5 timers table: a failed rename (a file held by a scanner or editor) is retried 3 times 50 ms apart.
+// A failed rename (a file held by a scanner or editor) is retried 3 times 50 ms apart.
 const RENAME_RETRIES = 3;
 const RENAME_RETRY_MS = 50;
 

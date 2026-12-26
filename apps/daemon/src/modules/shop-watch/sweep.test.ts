@@ -1,4 +1,4 @@
-// @layer unit. The sweep over the scripted trade2 market (S12a R16, R33, AC7, AC17, AC34): chunks, spacing, refusals.
+// @layer unit. The sweep over the scripted trade2 market: chunks, spacing, refusals.
 import { LeagueIdSchema, ListingIdSchema, type ListingId } from '@exile-workbench/contracts';
 import type { ClientError } from '@exile-workbench/trade';
 import { describe, expect, it } from 'vitest';

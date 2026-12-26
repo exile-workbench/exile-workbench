@@ -1,7 +1,7 @@
-# grading (S18, S30)
+# grading
 
 One grading child job per game, `grading-poe2` and, while the PoE1 state file is open,
-`grading-poe1`: once a day while the game is closed, S10 starts `worker/main.ts` (the bundle's
+`grading-poe1`: once a day while the game is closed, the jobs module starts `worker/main.ts` (the bundle's
 `grading-worker.mjs`) on the daemon's own `node.exe` with `--game`. The two may run at once.
 
 |            | `grading-poe2`  | `grading-poe1`       |

@@ -1,4 +1,4 @@
-// @layer module. S9 R18, R21, AC24: the read worker entry on real worker threads over a temp state file, through the node worker port and the read pool.
+// @layer module. The read worker entry on real worker threads over a temp state file, through the node worker port and the read pool.
 // eslint-disable-next-line no-restricted-imports -- the test builds and removes a temp state file
 import { existsSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';

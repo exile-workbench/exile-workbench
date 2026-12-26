@@ -1,10 +1,9 @@
-// @layer unit. S1 R4 / AC4: every schema the index exports is listed below, and its family file checks its z.output against its declared type with SameType (common/type-equal.ts), so tsc fails on any difference.
-import { readdirSync, readFileSync } from 'node:fs'; // eslint-disable-line no-restricted-imports, local/unit-layer-io -- a read only, AC4 scans the family sources for each schema's SameType line, sources are no fixtures for readFixture
+// @layer unit. Every schema the index exports is listed below, and its family file checks its z.output against its declared type with SameType (common/type-equal.ts), so tsc fails on any difference.
+import { readdirSync, readFileSync } from 'node:fs'; // eslint-disable-line no-restricted-imports, local/unit-layer-io -- a read only, the test scans the family sources for each schema's SameType line, sources are no fixtures for readFixture
 import { join } from 'node:path';
-import { describe, expect, expectTypeOf, it } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { z } from 'zod';
 import * as contracts from './index.ts';
-import type { ItemSummary, MyMarketItemsAnswer, SalesAnswer, SalesRow } from './index.ts';
 
 const FAMILIES = [
   'common',
@@ -241,25 +240,5 @@ describe('contracts index', () => {
     expect(new Set(inFamilies.keys())).toEqual(new Set(CHECKED));
     const unchecked = [...inFamilies].filter(([, checked]) => !checked).map(([name]) => name);
     expect(unchecked).toEqual([]);
-  });
-});
-
-describe('contracts barrel', () => {
-  it('SalesAnswerSchema, SalesRowSchema, ItemSummarySchema, MyMarketItemsAnswerSchema and itemSummaryOf resolve from the barrel with their types', () => {
-    expect(contracts.SalesAnswerSchema).toBeInstanceOf(z.ZodType);
-    expect(contracts.SalesRowSchema).toBeInstanceOf(z.ZodType);
-    expect(contracts.ItemSummarySchema).toBeInstanceOf(z.ZodType);
-    expect(contracts.MyMarketItemsAnswerSchema).toBeInstanceOf(z.ZodType);
-    const summary: ItemSummary = contracts.itemSummaryOf(
-      { name: 'Grim Bite', typeLine: 'Ultimate Leather' },
-      'fallback',
-    );
-    expect(summary).toEqual({ label: 'Grim Bite', sub: 'Ultimate Leather', mods: [] });
-    expectTypeOf(contracts.SalesAnswerSchema).toEqualTypeOf<z.ZodType<SalesAnswer>>();
-    expectTypeOf(contracts.SalesRowSchema).toEqualTypeOf<z.ZodType<SalesRow>>();
-    expectTypeOf(contracts.ItemSummarySchema).toEqualTypeOf<z.ZodType<ItemSummary>>();
-    expectTypeOf(contracts.MyMarketItemsAnswerSchema).toEqualTypeOf<
-      z.ZodType<MyMarketItemsAnswer>
-    >();
   });
 });

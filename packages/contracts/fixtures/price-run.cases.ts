@@ -1,4 +1,4 @@
-// The PriceRun case table (S1 R12, AC12, R25): run-ring and its mutation rows, each refused at its path.
+// The PriceRun case table: run-ring and its mutation rows, each refused at its path.
 import { parseWith } from '../src/common/parse.ts';
 import { parsePriceRun, PriceRungSchema, PriceRunSchema } from '../src/price/run.ts';
 import { LowerRollsSchema } from '../src/price/shared.ts';
@@ -7,7 +7,7 @@ import type { MutationRow, SchemaCase } from './mutate.ts';
 export const RUN_RING = 'packages/contracts/fixtures/price/run-ring.json';
 const LOWER_ROLLS = 'packages/contracts/fixtures/price/shared-members.json#/lowerRolls';
 
-// The replay identity a replay carries forward unchanged (R12, must-know "A replay carries ...").
+// The replay identity a replay carries forward unchanged.
 const REPLAY_IDENTITY = [
   'queryBody',
   'modVector',
@@ -43,7 +43,7 @@ export const priceRunCases: readonly SchemaCase[] = [
     ],
   },
   {
-    // S13 R11: one stored rung, as the learner reads it.
+    // One stored rung, as the learner reads it.
     name: 'PriceRung',
     schema: PriceRungSchema,
     parse: (raw) => parseWith(PriceRungSchema, 'PriceRung', raw),
@@ -65,7 +65,7 @@ export const priceRunCases: readonly SchemaCase[] = [
     ],
   },
   {
-    // S4 R13: the lines a price asked for lower, at least one.
+    // The lines a price asked for lower, at least one.
     name: 'LowerRolls',
     schema: LowerRollsSchema,
     parse: (raw) => parseWith(LowerRollsSchema, 'LowerRolls', raw),

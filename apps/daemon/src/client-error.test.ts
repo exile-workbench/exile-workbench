@@ -1,4 +1,4 @@
-// @layer unit. S29: the short text of a client error holds no GGG message or path, and which errors yield.
+// @layer unit. The short text of a client error holds no GGG message or path, and which errors yield.
 import type { ClientError } from '@exile-workbench/trade';
 import { describe, expect, it } from 'vitest';
 import { clientErrorText, clientErrorYields } from './client-error.ts';

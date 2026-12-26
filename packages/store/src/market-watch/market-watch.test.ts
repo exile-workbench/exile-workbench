@@ -1,4 +1,4 @@
-// @layer unit (in-memory SQLite migrated with every module's folders, a guarded writer over a memory archive and fake clocks). S12b R14: the pass tail and the deferral write.
+// @layer unit (in-memory SQLite migrated with every module's folders, a guarded writer over a memory archive and fake clocks). The pass tail and the deferral write.
 import type Database from 'better-sqlite3';
 import { describe, expect, it, vi } from 'vitest';
 import { LeagueIdSchema, ListingIdSchema } from '@exile-workbench/contracts';

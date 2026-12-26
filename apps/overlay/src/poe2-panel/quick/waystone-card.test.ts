@@ -1,4 +1,4 @@
-// @layer module. S20 R32, AC26, AC27: the quick widget with a copied waystone: the price stands while the danger is still out, each state is one sentence, an older answer is never drawn, and no other item asks.
+// @layer module. The quick widget with a copied waystone: the price stands while the danger is still out, each state is one sentence, an older answer is never drawn, and no other item asks.
 // @vitest-environment happy-dom
 import { flushPromises } from '@vue/test-utils';
 import type { WaystoneDanger } from '@exile-workbench/contracts/pob';

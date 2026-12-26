@@ -1,4 +1,4 @@
-// @layer unit. S14 HS6: the picked segment is painted by aria-pressed, which a tooltip around it does not overwrite, and the group is one tab stop with arrow keys.
+// @layer unit. The picked segment is painted by aria-pressed, which a tooltip around it does not overwrite, and the group is one tab stop with arrow keys.
 // @vitest-environment happy-dom
 import { mount } from '@vue/test-utils';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';

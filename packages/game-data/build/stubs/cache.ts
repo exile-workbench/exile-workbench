@@ -1,4 +1,4 @@
-// Stub for EE2's price-check ./Cache in the core bundle (S6 R14): a plain map with no expiry timer, so nothing keeps the daemon's event loop busy.
+// Stub for EE2's price-check ./Cache in the core bundle: a plain map with no expiry timer, so nothing keeps the daemon's event loop busy.
 /** EE2's trade Cache surface: get, set, purgeIfDifferentCurrency and deriveTtl. */
 export class Cache {
   private readonly entries = new Map<string, unknown>();

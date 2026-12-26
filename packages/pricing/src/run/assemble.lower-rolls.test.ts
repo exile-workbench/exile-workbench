@@ -1,4 +1,4 @@
-// @layer unit. S4 R13, amendment of 25.12.2026, AC70: over whole runs, `lowerRolls` speaks of the search the price came
+// @layer unit. Over whole runs, `lowerRolls` speaks of the search the price came
 // from, and a small whole roll that search left out stands at any roll.
 import { describe, expect, it } from 'vitest';
 import { copies, heldRoll, rolled, runOver } from '../testing/rolled-market.ts';

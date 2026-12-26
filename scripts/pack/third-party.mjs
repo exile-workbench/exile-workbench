@@ -1,4 +1,4 @@
-// THIRD_PARTY.md as text: every program, vendored fork, npm package, crate, font and data source of the product with its licence and link (S38 R26). A font, a data file or a submodule that parts.mjs does not name is refused. Exports unnamed, renderThirdParty, thirdPartyText.
+// THIRD_PARTY.md as text: every program, vendored fork, npm package, crate, font and data source of the product with its licence and link. A font, a data file or a submodule that parts.mjs does not name is refused. Exports unnamed, renderThirdParty, thirdPartyText.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { byCodeUnit } from './layout.mjs';

@@ -1,4 +1,4 @@
-// The store-rejected key reader (S9 R26, R28, S5 R7): the archive keys of one table's refused ops, read from both the M1 and the M2 row shape.
+// The store-rejected key reader: the archive keys of one table's refused ops, read from both row shapes.
 import { z } from 'zod';
 import { parseJson } from '@exile-workbench/contracts';
 import type { ArchiveFs } from '../archive/port.ts';
@@ -11,7 +11,7 @@ const DAY_FILE = /^(\d{4}-\d{2}-\d{2})\.jsonl$/u;
 
 const OpSchema = z.looseObject({ op: z.string() });
 
-// M2 (`rebuild/deriver.ts`): the deriver's table and its row count beside the pointer.
+// The newer shape (`rebuild/deriver.ts`): the deriver's table and its row count beside the pointer.
 const M2RowSchema = z.looseObject({
   table: z.string(),
   archive_file: z.string(),
@@ -19,7 +19,7 @@ const M2RowSchema = z.looseObject({
   rows: z.number().int().nonnegative(),
 });
 
-// M1 (`trade/ingest.ts` before S9): the listing count beside the pointer, no table.
+// The older shape: the listing count beside the pointer, no table.
 const M1RowSchema = z.looseObject({
   archive_file: z.string(),
   archive_offset: z.number().int().nonnegative(),
@@ -79,7 +79,7 @@ const rejectedFiles = async (fs: ArchiveFs, from: string | null): Promise<readon
     .map((name) => `${REJECTED_STREAM}/${name}`);
 };
 
-/** Every key of `table`'s store-rejected lines (S9 R28). An unreadable file rejects with an Error whose `code` is the read's. */
+/** Every key of `table`'s store-rejected lines. An unreadable file rejects with an Error whose `code` is the read's. */
 export const readRejectedKeys = async (opts: RejectedKeysOptions): Promise<ReadonlySet<string>> => {
   const keys = new Set<string>();
   for (const file of await rejectedFiles(opts.fs, opts.from)) {

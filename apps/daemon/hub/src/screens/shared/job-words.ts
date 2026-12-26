@@ -1,4 +1,4 @@
-// A job in words (S15a R8, R21, R22, amended 20.12.2026): its name, its last outcome and its pause, one table for the Jobs and Status screens and every "is off" note. Pure.
+// A job in words: its name, its last outcome and its pause, one table for the Jobs and Status screens and every "is off" note. Pure.
 import type { Game, WorkerRow } from '@exile-workbench/contracts';
 import * as watchOff from '@exile-workbench/contracts/watch-off';
 import { GAME_LABEL } from '../../header-league.ts';
@@ -12,7 +12,7 @@ export type WordChip = {
 /** The last run of a job that never ran. */
 export const NOT_RUN = 'not run yet';
 
-/** The job without its game, in words the overlay shares (S20 R31). */
+/** The job without its game, in words the overlay shares. */
 export const jobWords = watchOff.jobWords;
 
 /** `Store backup, PoE2`: the id stays on the hover. */

@@ -1,4 +1,4 @@
-//! The run lock (S9 R7, E22, S26 R3): PoE2's `<backup-dir>\backup.lock` or PoE1's `poe1\backup.lock`, held
+//! The run lock: PoE2's `<backup-dir>\backup.lock` or PoE1's `poe1\backup.lock`, held
 //! open with share mode none.
 //!
 //! No retry: a second run fails at once. Windows closes the handle when the process ends, a kill

@@ -1,4 +1,4 @@
-// Verify from the archive (S9 R26): per deriver and per day file, the derived row count minus the store-rejected lines' rows against the table's count, read-only, no lock.
+// Verify from the archive: per deriver and per day file, the derived row count minus the store-rejected lines' rows against the table's count, read-only, no lock.
 import { join } from 'node:path';
 import { z } from 'zod';
 import { parseJson, type Game } from '@exile-workbench/contracts';
@@ -28,7 +28,7 @@ export type VerifyReport = {
 
 type VerifyOptions = {
   readonly dataDir: string;
-  /** The state file and archive folder judged. Absent = `poe2` (S26 R8). */
+  /** The state file and archive folder judged. Absent = `poe2`. */
   readonly game?: Game;
   /** `YYYY-MM-DD`, `null` = every file. */
   readonly from: string | null;
@@ -50,7 +50,7 @@ export type VerifyDeps = {
   readonly derivers?: readonly Deriver<DerivedRow>[];
 };
 
-/** R26: one owner-run scan of a large table may pass the 10,000 ms default. */
+/** One scan by hand of a large table may pass the 10,000 ms default. */
 const COUNT_DEADLINE_MS = 300_000;
 const DAY_FILE = /^(\d{4}-\d{2}-\d{2})\.jsonl$/u;
 const FILE_DAY = /\/(\d{4}-\d{2}-\d{2})\.jsonl$/u;
@@ -89,7 +89,7 @@ type FileRun = {
   readonly file: string;
 };
 
-/** The rows the file's lines derive, a refused line's rows not counted (AC35). */
+/** The rows the file's lines derive, a refused line's rows not counted. */
 const expectedOf = async (run: FileRun): Promise<number> => {
   const counter = { rows: 0 };
   const answer = await readLinesPaced({
@@ -130,7 +130,7 @@ const stateOf = (j: Judged): VerifyFile['state'] => {
 
 type StreamFiles = { readonly judged: readonly VerifyFile[]; readonly listed: readonly string[] };
 
-/** R10's closed rule: a day file is closed when its name is older than max(today UTC, the newest name). */
+/** A day file is closed when its name is older than max(today UTC, the newest name). */
 const verifyStream = async (
   run: Omit<FileRun, 'file'>,
   stream: string,
@@ -215,7 +215,7 @@ export const verifyReads = async (deps: VerifyDeps): Promise<VerifyReport> => {
   return { exit: failed ? 1 : 0, files, reason: null };
 };
 
-/** R26: opens the state file read-only (no lock, no write) beside a running daemon. */
+/** Opens the state file read-only (no lock, no write) beside a running daemon. */
 export const verifyFromArchive = async (opts: VerifyOptions): Promise<VerifyReport> => {
   const { game = 'poe2' } = opts;
   const opened = openReadOnly({

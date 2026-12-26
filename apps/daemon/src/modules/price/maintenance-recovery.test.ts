@@ -1,6 +1,6 @@
-// @layer module. The publisher's maintenance window (live 11.12.2026: 502, then 403, then 502) through the paid price
+// @layer module. The publisher's maintenance window (seen live: 502, then 403, then 502) through the paid price
 // ask: each refusal is the text the panel draws (PriceBlock draws `error` as sent), neither is cached or held, and the
-// first ask after the site answers 200 again runs on one search with no restart. Real GameData input, S4 and S3's
+// first ask after the site answers 200 again runs on one search with no restart. Real GameData input, the real run and trade
 // client over a counting fake GGG.
 import { readFixture } from '@exile-workbench/config/testing';
 import type { TransportResponse } from '@exile-workbench/trade';

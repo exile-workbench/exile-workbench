@@ -1,4 +1,4 @@
-// @layer module. S6 R14, R16, R18, R19, AC12, AC17: buildInput over the old corpus equals the old oracle's parsed item, preset and rung-0 selection, and every exchange copy carries its record.
+// @layer module. buildInput over the old corpus equals the old oracle's parsed item, preset and rung-0 selection, and every exchange copy carries its record.
 // eslint-disable-next-line no-restricted-imports -- the test serves the generated data folder beside the bundle and lists the corpus folder, which readFixture cannot
 import { readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -130,7 +130,7 @@ const expectedOf = (name: string) => {
 
 const sameJson = (a: unknown, b: unknown): boolean => JSON.stringify(a) === JSON.stringify(b);
 
-/** One corpus item against the oracle: the parts that differ, and whether it is a D564 base. */
+/** One corpus item against the oracle: the parts that differ, and whether it is a plain base, searched by its type. */
 const differencesOf = (deps: BuildDeps, name: string): { differ: string[]; d564: boolean } => {
   const want = expectedOf(name);
   const trace = traceInput(deps, requestOf(readFixture(`${FOLDER}/items/${name}`)));
@@ -192,9 +192,8 @@ describe('buildInput corpus', () => {
     gameData = await createGameData(io);
   }, 120_000);
 
-  // S19 R13 / AC13 (branch W): the accented tags are records now. Non-ASCII text is written as \u escapes.
-  // EE2 aa52f640 (D-EE2-11) drops every GEM tradeTag and Legacy of Mj\u00f6lner's: the table holds no accented tag any
-  // more; accented-exchange.contract.test.ts keeps the accent case on the 42a2b79f record.
+  // The accented tags are records now. Non-ASCII text is written as \u escapes.
+  // EE2 aa52f640 drops every GEM tradeTag and Legacy of Mj\u00f6lner's: the table holds no accented tag; accented-exchange.contract.test.ts keeps the accent case on the 42a2b79f record.
   it('the real items table loads with its fourteen unnamed uniques skipped and no trade-tag skip line, and tradeTagToRefName holds neither m\u00f3rrigans-insight nor legacy-of-mj\u00f6lner since aa52f640', () => {
     expect(deps?.tradeTags.some((r) => r.tradeTag === 'alch')).toBe(true);
     expect(deps?.uniques.some((r) => r.refName === 'Headhunter')).toBe(true);
@@ -208,7 +207,7 @@ describe('buildInput corpus', () => {
     ]);
   });
 
-  it('all 251 items equal their expected parsed item, filters, stats and rung0.stats as JSON, D564 items included', () => {
+  it('all 251 items equal their expected parsed item, filters, stats and rung0.stats as JSON, plain bases included', () => {
     if (deps === null) {
       throw new Error('no deps');
     }
@@ -225,8 +224,8 @@ describe('buildInput corpus', () => {
       throw new Error('no game data');
     }
     const tfx = fileURLToPath(new URL('../test/fixtures/poe2/tfx/', import.meta.url));
-    // EE2 aa52f640 (D-EE2-11) drops every GEM tradeTag: the lineage gem copy is no exchange record any more; it is
-    // searched on trade as a gem (S19 AC14, amended 11.12.2026; build-input.wombgift.test.ts holds its body).
+    // EE2 aa52f640 drops every GEM tradeTag: the lineage gem copy is no exchange record any more; it is
+    // searched on trade as a gem (build-input.wombgift.test.ts holds its body).
     const lineage = 'exchange-lineage-gem.txt';
     const copies = [
       ...readdirSync(tfx).filter(

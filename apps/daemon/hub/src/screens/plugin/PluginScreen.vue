@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// PluginScreen (S48 R13): one ready plugin's page in its own screen, imported from the hashed URL GET /v1/plugins names.
+// PluginScreen: one ready plugin's page in its own screen, imported from the hashed URL GET /v1/plugins names.
 import type { HubGame } from '@exile-workbench/contracts';
 import { PluginsAnswerSchema } from '@exile-workbench/contracts/plugins';
 import { readErrorText } from '../../shell/api.ts';

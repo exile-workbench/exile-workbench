@@ -1,4 +1,4 @@
-// The Hub route (S14 HS5, R22): #/<section>/<id>[?<query>], `game` a reserved query key. Pure parse, landing and hash functions, and useHubRoute over window.location and history.
+// The Hub route: #/<section>/<id>[?<query>], `game` a reserved query key. Pure parse, landing and hash functions, and useHubRoute over window.location and history.
 import type { HubGame } from '@exile-workbench/contracts';
 import { computed, readonly, ref, type Ref } from 'vue';
 import type { NavSection, RegisteredScreen } from './nav.ts';
@@ -34,13 +34,13 @@ export const hashOf = (
   id: string,
   query: Readonly<Record<string, string>>,
   game: HubGame,
-  // eslint-disable-next-line @typescript-eslint/max-params -- the S14 plan's seam signature
+  // eslint-disable-next-line @typescript-eslint/max-params -- the Hub shell's seam signature
 ): string => {
   const params = new URLSearchParams({ game, ...query });
   return `#/${section}/${id}?${params.toString()}`;
 };
 
-/** The URL's game, else the stored pick, else PoE2 (D-S14-5). */
+/** The URL's game, else the stored pick, else PoE2. */
 export const initialGame = (urlGame: HubGame | null, stored: string | null): HubGame =>
   urlGame ?? asGame(stored) ?? 'poe2';
 
@@ -79,7 +79,7 @@ export const writeRoute = (next: Route & { game: HubGame }, how: 'replace' | 'pu
   current.value = next;
 };
 
-/** HS5: the screen's query and its writer. A filter writes with 'replace', never a history entry. */
+/** The screen's query and its writer. A filter writes with 'replace', never a history entry. */
 export const useHubRoute = (): {
   query: Readonly<Ref<Readonly<Record<string, string>>>>;
   setQuery: (next: Readonly<Record<string, string>>, how: 'replace' | 'push') => void;

@@ -1,4 +1,4 @@
-// @layer unit. S18 R31-R34, AC29-AC33: rule v2's vanish truth over recorded page pairs, its score on shuffled labels, its verdict and its pools.
+// @layer unit. Rule v2's vanish truth over recorded page pairs, its score on shuffled labels, its verdict and its pools.
 import { describe, expect, it } from 'vitest';
 import { ChaosSchema, type Chaos } from '@exile-workbench/contracts';
 import recorded from './fixtures/repeat-pages.json' with { type: 'json' };

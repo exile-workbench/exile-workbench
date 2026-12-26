@@ -1,4 +1,4 @@
-// @layer module. S39 R8, R20, R24: what the vision module does at the daemon's start: the program's check and why it goes off, and the kept pictures past their age.
+// @layer module. What the vision module does at the daemon's start: the program's check and why it goes off, and the kept pictures past their age.
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { DONE, programFiles, scriptedProgram, visionRigs } from './vision.testkit.ts';
 

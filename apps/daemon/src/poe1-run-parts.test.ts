@@ -1,4 +1,4 @@
-// @layer unit. S28 R4, AC5: the PoE1 run parts over a context's game data, stored pass and clock.
+// @layer unit. The PoE1 run parts over a context's game data, stored pass and clock.
 import { LeagueIdSchema } from '@exile-workbench/contracts';
 import type { GameData } from '@exile-workbench/game-data';
 import type { Poe1RequestBuilder, Poe1TierTable } from '@exile-workbench/pricing';

@@ -1,7 +1,6 @@
-# pob module (S40, S41, S43)
+# pob module
 
-Path of Building's commands over HTTP and MCP. Behaviour: spec S40 R2, R5, R22-R28,
-spec S41 R24-R34 and spec S43 R2, R24, R29b, R53. The
+Path of Building's commands over HTTP and MCP. The
 commands, their schemas and texts are `packages/pob`'s. This file holds what the code cannot show.
 
 ## Who does what
@@ -12,16 +11,16 @@ commands, their schemas and texts are `packages/pob`'s. This file holds what the
   ends the replaces a stop left open: the log line is `pob.saves-finished`, or `pob.saves-not-read` when the disk failed. The engine child is
   `pob-engine.mjs` beside `daemon.mjs`, its Lua files stand in `lua/`, the builds every engine proves itself on in
   `lua/reference/`. In `pob` of the data folder stand `builds`, `items`, `lines` (which builds are one character's),
-  `saves` (what the module wrote last, a record a file), `copies` (the user's replaced files, never cleaned; of S46's PoB2 Settings.xml copies the newest 3 stay, S46 R7), `saved` and `exports`.
+  `saves` (what the module wrote last, a record a file), `copies` (the user's replaced files, never cleaned; of the login renewal's PoB2 Settings.xml copies the newest 3 stay), `saved` and `exports`.
 - `machine.ts` is what the pool reads of the PC: processors, free memory, whether the game runs. The presence record tells
   nobody of a change, so it is looked at every 5 s.
 - `doors.ts` is the way to GGG's characters, the build sites and the ladder archive: the peer `agentDoors`, read at each call. With
   the agent module off those forms answer `off`, all else works.
 - `loaded-build.ts` keeps the class, the main skill, the level and the league of the last `load` with `character` per game in the
-  store's meta, `loaded_build:<game>`, with no name (S48 R29, R30). The peer `loadedBuild` answers it to plugins, also while this module is off.
+  store's meta, `loaded_build:<game>`, with no name. The peer `loadedBuild` answers it to plugins, also while this module is off.
 - `loaded-characters.ts` keeps the name, the export code and those facts of the last `load` of each character, 40 a game,
-  in `loaded_characters:<game>` (S48 R36). The characters module reads them by the peer `loadedCharacters`.
-- `fresh-character.ts` keeps an import of the PoE2 character he plays for the waystone's dangers (S40 R31): each ask of theirs
+  in `loaded_characters:<game>`. The characters module reads them by the peer `loadedCharacters`.
+- `fresh-character.ts` keeps an import of the PoE2 character the user plays for the waystone's dangers: each ask of theirs
   looks at the held one, and begins an import beside itself when that is old. `packages/pob`'s `refreshCharacter` makes it. When
   it was last tried is in memory alone; the held import's own time keeps the hour over a restart.
 - `settings.ts`: `pob.enabled`, `pob.buildsFolder` (the folder each game's Path of Building lists its builds in, empty = saves stand
@@ -30,12 +29,12 @@ commands, their schemas and texts are `packages/pob`'s. This file holds what the
   Its log line `pob.held-run` counts rows, engines, time and the rows that were measured in the last 24 hours.
 - The host's `runner.ts` runs one command for both faces. Its log line `pob.run` holds the command, the outcome and the time, never an
   argument. A command that throws is `pob.run-failed` with its cause, and the caller reads what to do.
-- What `upgrades`, `listing` and `price` stand on (spec S42): the port below, the found listings in `pob\listings` of the data
+- What `upgrades`, `listing` and `price` stand on: the port below, the found listings in `pob\listings` of the data
   folder, and the trade site's lines, read at their first use from `src/Data/TradeSiteStats.lua` of each checkout.
 - `market-port.ts` asks the peer `agentDoors`, read at each call. Nothing here sends: a door does, through the bank. With a
   part off its calls answer `market-refused` and name it, and the rest of the commands go on.
 - `GET /pob/status` is the module's state, from memory. `/status` has its row alone: an installed extension reads that one with
-  a strict schema (R27).
+  a strict schema.
 - `routes.ts` holds the doors. Every `Origin` is refused there, the Hub's and the extension's too.
 - `mcp.ts` serves the host's MCP tools (`tools.ts`), the same list. No session: each request gets a fresh server.
 

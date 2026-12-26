@@ -1,4 +1,4 @@
-// A fake daemon on a loopback socket for the overlay's module and e2e tests (S6 X33, S7 R5): handlers keyed "<METHOD> <path>" or "<METHOD> <prefix>*", every route but GET /status behind X-APT-Token.
+// A fake daemon on a loopback socket for the overlay's module and e2e tests: handlers keyed "<METHOD> <path>" or "<METHOD> <prefix>*", every route but GET /status behind X-APT-Token.
 import { randomBytes } from 'node:crypto';
 import {
   createServer,
@@ -28,7 +28,7 @@ export type FakeHandler = (request: FakeRequest) => FakeReply | Promise<FakeRepl
 
 export type FakeDaemon = {
   readonly port: number;
-  /** The token the fake checks, 64 lower-case hex as the daemon's file holds (X42). */
+  /** The token the fake checks, 64 lower-case hex as the daemon's file holds. */
   readonly token: string;
   readonly close: () => Promise<void>;
 };

@@ -1,4 +1,4 @@
-// @layer module. S23 R11 (3.30 Twice Corrupted, 09.12.2026): APT's own corrupted filter carries `twice` through rung 0
+// @layer module. APT's own corrupted filter carries `twice` through rung 0
 // and the listing input, so a twice corrupted copy searches every corrupted item and a once corrupted one the once
 // corrupted only (`apt: pathofexile-trade.ts` twice_corrupted), with no code of ours in between.
 import { readFixture } from '@exile-workbench/config/testing';

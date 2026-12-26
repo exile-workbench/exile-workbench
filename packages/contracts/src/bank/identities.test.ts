@@ -1,4 +1,4 @@
-// @layer unit. S27 R12 / AC13: the identities answer's two fixtures parse strict, and an exit address member refuses.
+// @layer unit. The identities answer's two fixtures parse strict, and an exit address member refuses.
 import { readFixture } from '@exile-workbench/config/testing';
 import { describe, expect, it } from 'vitest';
 import { parseJsonText } from '../json.ts';

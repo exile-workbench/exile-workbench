@@ -1,6 +1,6 @@
 # refusal-count
 
-Counts the refused PoE2 price checks in a store and copies one into the refusal corpus (S19 R15).
+Counts the refused PoE2 price checks in a store and copies one into the refusal corpus.
 It opens `<data-dir>\state-poe2.db` read-only through the store's `openReadOnly`, so it runs beside a
 running daemon. It sends nothing.
 

@@ -1,4 +1,4 @@
-// @layer module. S15b AC25, R22: the composed daemon (runMain) over the real MODULES lists my-market and sales in section sell, answers GET /hub/data/my-market/items, and screens.ts holds both lines.
+// @layer module. The composed daemon (runMain) over the real MODULES lists my-market and sales in section sell, answers GET /hub/data/my-market/items, and screens.ts holds both lines.
 import { HubScreensAnswerSchema } from '@exile-workbench/contracts';
 import { afterEach, describe, expect, it } from 'vitest';
 import { callComposed as call, composedDaemons, screensTsIds } from './composed-daemon.testing.ts';

@@ -1,4 +1,4 @@
-// @layer module. S6 R24 (AC23, AC24): the /trade2 routes over the real S3 client with a fake bank, transport, session and archive.
+// @layer module. The /trade2 routes over the real trade client with a fake bank, transport, session and archive.
 import { readFixture } from '@exile-workbench/config/testing';
 import {
   ID_MAX_LENGTH,
@@ -176,7 +176,7 @@ describe('trade-proxy routes', () => {
     const securable = await post(passed, SEARCH_PATH, searchBody('securable'));
     expect(securable.statusCode).toBe(200);
     expect(securable.headers['content-type']).toMatch(/^application\/json(;|)/);
-    // R24: S3 hands back the parsed answer, so the bytes are JSON.stringify of it: GGG's members, S1's key order.
+    // The trade client hands back the parsed answer, so the bytes are JSON.stringify of it: GGG's members, the contract's key order.
     expect(errorOf(securable.payload)).toEqual(errorOf(tape('r3.json').body));
     expect(passed.sent).toHaveLength(1);
     expect(passed.sent[0]?.body).toBe(searchBody('securable'));
@@ -313,7 +313,7 @@ describe('trade-proxy fetch and rate headers', () => {
     await r.app.close();
   });
 
-  // One chunk of 10 at most: two chunks in a row could outlast the overlay's trade hop (in-game 01.11 D4).
+  // One chunk of 10 at most: two chunks in a row could outlast the overlay's trade hop.
   it('the fetch path and query id bounds are derived from ListingId and QueryId (TS-MOD-26): ten longest ids and the longest query id reach the client, one character more of either is 400 in GGG shape before any grant', async () => {
     const r = await rig();
     const id = (n: number): string => `${String(n)}${'a'.repeat(ID_MAX_LENGTH.listingId - 1)}`;

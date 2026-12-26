@@ -1,4 +1,4 @@
-// @layer unit. S5 R25, AC48: the Store's production reads run timed on the read connection, a read over 1000 ms raises longReads and logs its query name.
+// @layer unit. The Store's production reads run timed on the read connection, a read over 1000 ms raises longReads and logs its query name.
 import { describe, expect, it } from 'vitest';
 import {
   itemHash,
@@ -18,7 +18,7 @@ import { assembleStore, type Store } from './store.ts';
 
 const LEAGUE = LeagueIdSchema.parse('Standard');
 const QUERY = QueryIdSchema.parse('q-slow');
-// AC48: one ms over the long-read mark.
+// One ms over the long-read mark.
 const SLOW_MS = 1001;
 
 type Harness = {
@@ -109,7 +109,7 @@ describe('store reads', () => {
   it('S13: the Store carries liquidity, whose reads run timed on the read connection and answer store.read when they throw', async () => {
     const h = harness();
 
-    // The M1 schema has no liquidity tables: the read throws inside `timed` and answers Err.
+    // The base schema has no liquidity tables: the read throws inside `timed` and answers Err.
     expect(h.store.liquidity.view('L', null)).toEqual({ ok: true, value: new Map() });
     expect(h.store.liquidity.progress()).toMatchObject({
       ok: false,

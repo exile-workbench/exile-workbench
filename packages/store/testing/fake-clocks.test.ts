@@ -1,4 +1,4 @@
-// @layer unit. S5 R24: row times come from the wall clock, every wait from the monotonic clock.
+// @layer unit. Row times come from the wall clock, every wait from the monotonic clock.
 import { describe, expect, it } from 'vitest';
 import { FakeMonoClock, FakeWallClock, fakeStoreClocks } from './fake-clocks.ts';
 

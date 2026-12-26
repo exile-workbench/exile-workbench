@@ -1,4 +1,4 @@
-// @layer unit. The client facade (R1, R12, R20, R22, R23, R25) over the recorded tapes, a fake bank, transport, archive and clock.
+// @layer unit. The client facade over the recorded tapes, a fake bank, transport, archive and clock.
 import { readFixture } from '@exile-workbench/config/testing';
 import { parseJson } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';
@@ -392,7 +392,7 @@ describe('client', () => {
       { index: 1, of: 3 },
       { index: 2, of: 3 },
     ]);
-    // Every chunk's parent is the search record id the caller passed (S3 data), never chunk 0.
+    // Every chunk's parent is the search record id the caller passed, never chunk 0.
     expect(search.ok && search.value.recordId).toBe('record-4');
     expect(h.archive.records.map((r) => r.parentId)).toEqual([
       null,

@@ -1,4 +1,4 @@
-// The daemon-down family's schema cases (S16 R34): main's typed 502 for a daemon that is not running, and its state member.
+// The daemon-down family's schema cases: main's typed 502 for a daemon that is not running, and its state member.
 import { parseWith } from '../src/common/parse.ts';
 import { DaemonDownSchema, DaemonUnavailableSchema } from '../src/price/daemon-down.ts';
 import type { SchemaCase } from './mutate.ts';

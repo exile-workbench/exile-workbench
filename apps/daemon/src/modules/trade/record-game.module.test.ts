@@ -1,4 +1,4 @@
-// @layer module. S25 R12, AC8: a trade record carries its game and lands under its own game's archive root, through the real store pair on a temp folder.
+// @layer module. A trade record carries its game and lands under its own game's archive root, through the real store pair on a temp folder.
 // eslint-disable-next-line no-restricted-imports -- the test owns a temp data dir and reads the archive files back
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -8,7 +8,7 @@ import type { TradeArchiveRecord } from '@exile-workbench/store';
 import { filesUnder, fullSchemaFolders, openTestStorePair } from '@exile-workbench/store/testing';
 import { afterEach, describe, expect, it } from 'vitest';
 
-/** S3's record as the store takes it, for a poe1 call (buildRecord's own game mapping: packages/trade's record-game.test.ts). */
+/** The trade client's record as the store takes it, for a poe1 call (buildRecord's own game mapping: packages/trade's record-game.test.ts). */
 const poe1Record = (): TradeArchiveRecord => ({
   v: 1,
   id: 'r1',

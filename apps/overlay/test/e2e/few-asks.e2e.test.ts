@@ -1,4 +1,4 @@
-// @layer e2e. S20 R34, AC35: the built overlay, hidden on the fake daemon, draws the longest line of what the sellers of a few similar
+// @layer e2e. The built overlay, hidden on the fake daemon, draws the longest line of what the sellers of a few similar
 // items ask in the quick widget and in the price window at 1080p scaled 100, 150 and 225 %: the line whole, nothing past the card.
 // Only the real page shows a cut. The words of two, three and four asks: packages/price-panel/src/few-asks.test.ts, PoE1's own:
 // apps/overlay/src/poe1-adapter/currency-titles.test.ts.

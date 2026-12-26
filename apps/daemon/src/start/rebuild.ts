@@ -1,4 +1,4 @@
-// The daemon's rebuild command (S9 R26, R28): verify read-only beside a running daemon, repair under daemon.lock with no route and no job, one JSON report line on stdout, logs on stderr.
+// The daemon's rebuild command: verify read-only beside a running daemon, repair under daemon.lock with no route and no job, one JSON report line on stdout, logs on stderr.
 import type { Game } from '@exile-workbench/contracts';
 import {
   verifyFromArchive,
@@ -29,7 +29,7 @@ type BuildsOpen = (
 
 export type RebuildOptions = {
   readonly mode: 'verify' | 'repair' | 'builds';
-  /** The state file and archive folder, alone. Absent = `poe2` (S26 R8). */
+  /** The state file and archive folder, alone. Absent = `poe2`. */
   readonly game?: Game;
   /** `YYYY-MM-DD`, `null` = every day file. */
   readonly from: string | null;
@@ -37,9 +37,9 @@ export type RebuildOptions = {
   readonly modules: readonly DaemonModule[];
   readonly clock: Clock;
   readonly io: RebuildIo;
-  /** Handed to openStore's `derivers` (AC51's test deriver). Default: the store's DERIVERS. */
+  /** Handed to openStore's `derivers` (the test deriver). Default: the store's DERIVERS. */
   readonly derivers?: readonly Deriver<DerivedRow>[];
-  /** S35 R12's store opening (daemon.lock, the registry's folders). Default: openDaemonStore; a test hands a stand-in. */
+  /** The store opening (daemon.lock, the registry's folders). Default: openDaemonStore; a test hands a stand-in. */
   readonly open?: BuildsOpen;
 };
 
@@ -55,7 +55,7 @@ const stderrLogger = (io: RebuildIo): StoreLogger => {
   return { info: line('info'), warn: line('warn'), error: line('error') };
 };
 
-/** PoE1's line names its game, PoE2's stays as S9 wrote it (S26 R8, CR19). */
+/** PoE1's line names its game, PoE2's stays as the store wrote it. */
 const report = (opts: RebuildOptions, value: object): void => {
   const { mode, game, io } = opts;
   const head = game === 'poe1' ? { mode, game } : { mode };
@@ -65,7 +65,7 @@ const report = (opts: RebuildOptions, value: object): void => {
 const gameOf = ({ game }: RebuildOptions): { readonly game?: Game } =>
   game === undefined ? {} : { game };
 
-/** R26: exit 0 no file differs, 1 a closed file differs or has no source, 2 did not run. */
+/** Exit 0 no file differs, 1 a closed file differs or has no source, 2 did not run. */
 const runVerify = async (opts: RebuildOptions): Promise<Exit> => {
   const clocks: StoreClocks = {
     nowMs: opts.clock.nowMs,
@@ -85,7 +85,7 @@ const runVerify = async (opts: RebuildOptions): Promise<Exit> => {
   return verified.exit;
 };
 
-/** R28: an unfinished run is 2 (it did not run to the end), a refused op 1, else 0. */
+/** An unfinished run is 2 (it did not run to the end), a refused op 1, else 0. */
 const repairExit = (repaired: RepairReport): Exit => {
   if (repaired.incomplete !== null) {
     return 2;
@@ -93,7 +93,7 @@ const repairExit = (repaired: RepairReport): Exit => {
   return repaired.refused.length > 0 ? 1 : 0;
 };
 
-/** R28: daemon.lock and the registry's folders through openDaemonStore, no tail repair, the store closed in every case. */
+/** daemon.lock and the registry's folders through openDaemonStore, no tail repair, the store closed in every case. */
 const runRepair = async (opts: RebuildOptions): Promise<Exit> => {
   const log = createStoreLog();
   log.attach(stderrLogger(opts.io));
@@ -124,7 +124,7 @@ const runRepair = async (opts: RebuildOptions): Promise<Exit> => {
   return exit;
 };
 
-/** S35 R12: 0 every line mapped, 1 a line it could not map (skipped), 2 did not run (the lock, an open, read or write failure). */
+/** 0 every line mapped, 1 a line it could not map (skipped), 2 did not run (the lock, an open, read or write failure). */
 const buildsExitOf = (rebuilt: Awaited<ReturnType<Store['builds']['rebuild']>>): Exit => {
   if (!rebuilt.ok) {
     return 2;
@@ -132,7 +132,7 @@ const buildsExitOf = (rebuilt: Awaited<ReturnType<Store['builds']['rebuild']>>):
   return rebuilt.value.skipped > 0 ? 1 : 0;
 };
 
-/** S35 R12: daemon.lock and the registry's folders, no tail repair, the one rebuild, one report line naming the game. */
+/** daemon.lock and the registry's folders, no tail repair, the one rebuild, one report line naming the game. */
 const runBuilds = async (opts: RebuildOptions): Promise<Exit> => {
   const game = opts.game ?? 'poe2';
   const log = createStoreLog();
@@ -169,5 +169,5 @@ const runBuilds = async (opts: RebuildOptions): Promise<Exit> => {
 
 const RUNS = { verify: runVerify, repair: runRepair, builds: runBuilds } as const;
 
-/** `daemon --rebuild verify|repair|builds [--game poe1|poe2] [--from YYYY-MM-DD]` once its flags are parsed (Task 24 routes to it). */
+/** `daemon --rebuild verify|repair|builds [--game poe1|poe2] [--from YYYY-MM-DD]` once its flags are parsed. */
 export const runRebuild = async (opts: RebuildOptions): Promise<Exit> => RUNS[opts.mode](opts);

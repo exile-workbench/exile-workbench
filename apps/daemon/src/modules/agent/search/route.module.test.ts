@@ -1,4 +1,4 @@
-// @layer module. S34 R3, R4, R5, R8, AC3, AC4, AC5, AC8 (search): the route over the daemon's real server, a real trade
+// @layer module. The route over the daemon's real server, a real trade
 // client on a fake transport and a fake bank (the bank spy), an in-memory agent_searches port. No request leaves.
 import { readFixture } from '@exile-workbench/config/testing';
 import {

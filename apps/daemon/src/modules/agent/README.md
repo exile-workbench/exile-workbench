@@ -1,21 +1,19 @@
 # agent
 
-The old PoB client's doors (S34, S35) under `/v1`, in one Fastify scope (`plugin.ts`) behind the root's Host, Origin and
-`X-APT-Token` guards (`http/guards.ts`, unedited; they run `onRequest`, before any body is read).
+The doors for an outside agent (a Path of Building client) under `/v1`, in one Fastify scope (`plugin.ts`) behind the root's Host, Origin and
+`X-APT-Token` guards (`http/guards.ts`; they run `onRequest`, before any body is read).
 
 - The scope removes the parent's body parsers and adds one `application/json` parser that hands the raw text on; each
-  door reads it strictly (`readAgentBody`, `readAgentQuery`). Fastify's body errors answer R3's texts, any other thrown
+  door reads it strictly (`readAgentBody`, `readAgentQuery`). Any thrown
   error `{ ok: false, error: "internal error" }` (logged, never echoed), an unknown `/v1` url the door's 404.
-- A door whose peer module's row is not `ready` answers 503 `<path> is not served: <peer> is off` (R1).
-- `GET /v1/status` = the status module's one Status plus `config.league` and `agent` (R10, D-S34-5: no egress list).
-- The hour counters live here; wave-1 doors call `parts.searches.add()` and `parts.fetches.add()`.
-- Optional: a failed register never stops the start (R1). Tables: `agent_searches`, `agent_characters` (migrations).
+- A door whose peer module's row is not `ready` answers 503 `<path> is not served: <peer> is off`.
+- `GET /v1/status` = the status module's one Status plus `config.league` and `agent` (no egress list).
+- The hour counters live here; the doors call `parts.searches.add()` and `parts.fetches.add()`.
+- Optional: a failed register never stops the start. Tables: `agent_searches`, `agent_characters` (migrations).
 
-The doors: `search/route.ts` (S34-B), `price/route.ts` (S34-C), `rates/route.ts`, `ninja/route.ts`,
-`item-filters/route.ts` (S34-D), `characters/route.ts` (S35-A), `builds/route.ts` (S35-B), `build-site/route.ts`
-(S43 R15); every one is built.
+The doors: `search/`, `price/`, `rates/`, `ninja/`, `item-filters/`, `characters/`, `builds/`, `build-site/`, each a `route.ts`.
 
-All but the builds summary are also the peer `agentDoors` (S42 R2, S43 R2, `doors-peer.ts`): `(request, signal)` to the
+All but the builds summary are also the peer `agentDoors` (`doors-peer.ts`): `(request, signal)` to the
 door's outcome before HTTP. `index.ts` builds each door once and hands the same object to its route and to the peer, so
 both share the flight, the hour counters, the deadline and the archive line. A refusal becomes a status and a text
 through `toAgentAnswer`. A new door is one `xDoorOf(parts)`, one line in `agentDoorsOf` and one in `Peers.agentDoors`.

@@ -1,4 +1,4 @@
-// @layer unit. S16 R26, R29 (amended 09.12.2026): the daemon's log as an exit's cause: only lines since the spawn count, the last one names the cause with its error, a `stopping` line marks a stop the daemon made itself.
+// @layer unit. The daemon's log as an exit's cause: only lines since the spawn count, the last one names the cause with its error, a `stopping` line marks a stop the daemon made itself.
 import { describe, expect, it } from 'vitest';
 import { parseLogTail, privateText, readDaemonLog } from './daemon-log.ts';
 

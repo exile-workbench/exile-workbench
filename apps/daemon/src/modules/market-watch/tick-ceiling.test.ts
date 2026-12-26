@@ -1,4 +1,4 @@
-// @layer module. S12b R18, AC36, AC41: the tick over the bank's own hourly background ceiling (S2 R16, R34).
+// @layer module. The tick over the bank's own hourly background ceiling.
 import { fileURLToPath } from 'node:url';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { readFixture } from '@exile-workbench/config/testing';

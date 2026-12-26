@@ -1,4 +1,4 @@
-// @layer module. S25 R6: the start's second store, state-poe1.db on the PoE2 store's lock and settings; its failure is one warn line, never the start's.
+// @layer module. The start's second store, state-poe1.db on the PoE2 store's lock and settings; its failure is one warn line, never the start's.
 // eslint-disable-next-line no-restricted-imports -- the test owns a temp data dir
 import { copyFileSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';

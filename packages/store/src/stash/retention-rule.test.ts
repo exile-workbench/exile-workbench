@@ -1,4 +1,4 @@
-// @layer unit. S29 R16, AC14: which snapshots lose their items: the 7-day boundary, the day's last complete walk, the newest complete one, DST days.
+// @layer unit. Which snapshots lose their items: the 7-day boundary, the day's last complete walk, the newest complete one, DST days.
 import { LeagueIdSchema } from '@exile-workbench/contracts';
 import type { HeldSnapshot } from '@exile-workbench/store';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';

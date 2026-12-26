@@ -1,4 +1,4 @@
-// @layer unit. S3 R19: the bounded body read the transports share.
+// @layer unit. The bounded body read the transports share.
 import { describe, expect, it } from 'vitest';
 import { readBounded, userAgentOf } from './shared.ts';
 

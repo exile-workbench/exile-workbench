@@ -1,4 +1,4 @@
-// @layer module. S34 R24, AC24: the item filters door over the real server and the real PoE2 GameData. Parity: for three
+// @layer module. The item filters door over the real server and the real PoE2 GameData. Parity: for three
 // corpus items, the filters the door answers are exactly the ones the price pipeline (buildInput, then buildQuery)
 // searches with for the item copy itself (its rolls without ranges, as an export carries them). The fixture's cases where the old matcher and our pipeline agree answer it.
 import { createHash } from 'node:crypto';
@@ -168,9 +168,9 @@ describe('agent item filters, PoE2', () => {
     });
   });
 
-  // Review C2: the door's copy of this rare DOES hit buildInput's unmapped-lines refusal; the door
+  // The door's copy of this rare DOES hit buildInput's unmapped-lines refusal; the door
   // (packages/trade/src/agent/item-filters/index.ts:485-503) drops the named line, reads the rest again and lists it
-  // unmapped. The answer is main's (18c6a96d, with its unmapped reason) byte for byte; no read gets a partial.
+  // unmapped. No read gets a partial answer.
   it('a rare with an unknown explicit line is refused unmapped-lines by buildInput, then answered as on the base with that line unmapped', async () => {
     const ring = readFixture('packages/game-data/test/fixtures/poe2/tfx/ring-rare.txt').replace(
       '{ Suffix Modifier "of the Penguin"',
@@ -195,8 +195,8 @@ describe('agent item filters, PoE2', () => {
       '3bad44733a3cffa614c450300a4c7ff957cb494762d945f2c4ecceeaeb37aadd',
     );
   });
-  // S6 R14 amendment (11.12.2026): a crest shield (Blacksteel Crest Shield: armour 145, energy shield 40 in
-  // en/items.ndjson) is read as armour, as EE2's own CrestShield category since 66029a3d; not-ported refused it before.
+  // A crest shield (Blacksteel Crest Shield: armour 145, energy shield 40 in
+  // en/items.ndjson) is read as armour, as EE2's own CrestShield category.
   it('a rare Blacksteel Crest Shield is answered, its armour and energy shield lines on the local armour filters', async () => {
     const head = `Item Class: Shields\nRarity: Rare\nKraken Guard\nBlacksteel Crest Shield\n--------\nArmour: 205 (augmented)\nEnergy Shield: 90 (augmented)\n--------\nItem Level: 79\n--------\n`;
     const mods = `{ Prefix Modifier "Lacquered" (Tier: 5) — Defences }\n+60(52-73) to Armour\n{ Prefix Modifier "Shining" (Tier: 5) — Defences }\n+50(45-55) to maximum Energy Shield\n{ Prefix Modifier "Vigorous" (Tier: 3) — Life }\n+176(175-189) to maximum Life`;

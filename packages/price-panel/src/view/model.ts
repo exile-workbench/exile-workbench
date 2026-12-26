@@ -1,4 +1,4 @@
-// The block's view model (S21 R22, R24): the view's label and tone (S20 R9), the answer a reply holds, and the shown
+// The block's view model: the view's label and tone, the answer a reply holds, and the shown
 // block to draw, the provisional's while running. Pure: no Vue.
 import {
   parseJson,
@@ -10,7 +10,7 @@ import {
 } from '@exile-workbench/contracts';
 import type { PanelView, PriceReply } from '../panel-state.ts';
 
-/** A chip's tone: the kit's Badge variant names (S20 R9). */
+/** A chip's tone: the kit's Badge variant names. */
 export type Tone = 'muted' | 'pos' | 'warn' | 'danger';
 
 export const VIEW_LABELS: Readonly<Record<PanelView, string>> = {
@@ -33,7 +33,7 @@ export const VIEW_TONES: Readonly<Record<PanelView, Tone>> = {
   'no-market': 'muted',
   candidates: 'warn',
   refused: 'warn',
-  // S16 R34: a start to wait out is calm, red stays for a daemon that is down.
+  // A start to wait out is calm, red stays for a daemon that is down.
   starting: 'muted',
   fault: 'danger',
 } as const;
@@ -49,7 +49,7 @@ export const answerOf = (reply: PriceReply | null): PriceAnswer | null => {
   return parsed.ok ? parsed.value : null;
 };
 
-/** R24: the shown block to draw: the answer's, else the provisional's while running, else none. */
+/** The shown block to draw: the answer's, else the provisional's while running, else none. */
 export const shownOf = (
   view: PanelView,
   answer: PriceAnswer | null,

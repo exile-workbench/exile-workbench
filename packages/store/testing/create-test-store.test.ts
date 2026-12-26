@@ -1,4 +1,4 @@
-// @layer unit. S5 R26: every createTestStore call owns a clone of the worker's migrated buffer, the buffer itself is never written (AC49).
+// @layer unit. Every createTestStore call owns a clone of the worker's migrated buffer, the buffer itself is never written.
 import { describe, expect, it, vi } from 'vitest';
 import { z } from 'zod';
 import { readFixture } from '@exile-workbench/config/testing';

@@ -2,23 +2,23 @@ packages:
   - apps/*
   - packages/*
   - tools/*
-  # The Hub's browser package sits under the daemon, outside apps/* (S14 E1).
+  # The Hub's browser package sits under the daemon, outside apps/*.
   - apps/daemon/hub
 
 # One version per tool used by two packages (TS-TOOL-9).
 catalog:
   '@types/node': 24.19.2
-  # The daemon's bus route and overlay main's bus client (S21 R16) type `ws` with it.
+  # The daemon's bus route and overlay main's bus client type `ws` with it.
   '@types/ws': 8.18.2
   # The daemon's tests and overlay main's bus client, >= 8.23.0 against GHSA-37g9-w4hg-h9qr.
   ws: 8.23.1
-  # Tailwind 4 for the overlay's and the price panel's CSS, beside EE2's Tailwind 3 (S21 D-S21X-21).
+  # Tailwind 4 for the overlay's and the price panel's CSS, beside EE2's Tailwind 3.
   tailwindcss-v4: npm:tailwindcss@4.3.3
   eslint: 10.13.0
-  # The trade session's DPAPI (S3 R27) and PoB's Lua host (S40 R1).
+  # The trade session's DPAPI and PoB's Lua host.
   koffi: 3.3.4
   kysely: 0.29.7
-  # The daemon's server, and the route types the plugin API hands a plugin (S48 R4).
+  # The daemon's server, and the route types the plugin API hands a plugin.
   fastify: 5.12.7
   # The protocol, its test client, the log and the bundler of the daemon and of apps/pob-mcp.
   '@modelcontextprotocol/client': 2.5.0
@@ -27,10 +27,10 @@ catalog:
   tsdown: 0.23.2
   vitest: 5.0.5
   zod: 4.6.7
-  # The root, the Hub and the kit (S14).
+  # The root, the Hub and the kit.
   vite: 8.3.7
   happy-dom: 21.0.4
-  # The browser extension's build, manifest and Vitest plugin (S32 R1, ADR-0010).
+  # The browser extension's build, manifest and Vitest plugin (ADR-0010).
   wxt: 0.21.5
   '@vue/test-utils': 2.5.1
   # The root vitest config and the overlay compile .vue files with it.
@@ -49,18 +49,16 @@ catalog:
   object-hash: 3.0.0
   sockette: 2.0.6
   # Past the pin (3.2.37 there), since vue 3.2.x depends on @vue/server-renderer 3.2.x, below GHSA-g2v6-rqmx-r4w6's
-  # fix in 3.5.42. Both renderers and the panel deduped onto them build and pass their tests and e2e on 3.5.44 (11.12.2026).
+  # fix in 3.5.42. Both renderers and the panel deduped onto them pass their tests on 3.5.44.
   vue: 3.5.44
   # Past the pin (10.0.8 there), since 11.x ends GHSA-mp7h-j8pr-w35w, GHSA-83rm-6c8r-g728 and GHSA-9qc3-h48f-7h96, and
   # both renderers use only the API v11 keeps (createI18n with legacy false, useI18n t, i18n-t, setLocaleMessage).
-  # 11.4.25 is the newest past a 7-day cooldown on 11.12.2026.
   vue-i18n: 11.4.25
-  # vue-tsc over the overlay's and the price panel's templates (S21 R1), on a TypeScript with a JS API.
+  # vue-tsc over the overlay's and the price panel's templates, on a TypeScript with a JS API.
   typescript: npm:typescript@6.0.3
   vue-tsc: 3.3.13
 
-# The Hub and the kit package run Vue 3.5 (Reka UI needs >= 3.4), the version the default catalog's renderers
-# now share (S14 D-S14-4 set it apart when they ran 3.2.37). vue-tsc needs a TypeScript with a JS API: 6.0.3, as the overlay.
+# The Hub and the kit package run Vue 3.5 (Reka UI needs >= 3.4). vue-tsc needs a TypeScript with a JS API: 6.0.3, as the overlay.
 catalogs:
   hub:
     vue: 3.5.44
@@ -74,7 +72,7 @@ catalogs:
     typescript: npm:typescript@6.0.3
 
 # '@typescript/typescript6' asks for typescript@^6. The alias needs the npm: form and a literal
-# version, a bare "6.0.3" fails ERR_PNPM_FETCH_404 (the skeleton spike, SP3).
+# version, a bare "6.0.3" fails ERR_PNPM_FETCH_404.
 overrides:
   '@typescript/old': npm:typescript@6.0.3
   # GHSA-37g9-w4hg-h9qr, ws below 8.23.0 answers pings with unbounded pongs. @fastify/websocket serves the
@@ -105,7 +103,7 @@ peerDependencyRules:
   allowedVersions:
     kysely-codegen>better-sqlite3: 13.1.1
 
-# koffi ships prebuilt binaries (@koromix/koffi-<platform>): its install script is not needed (S3 R27).
+# koffi ships prebuilt binaries (@koromix/koffi-<platform>): its install script is not needed.
 allowBuilds:
   koffi: false
   # The overlay's Electron download and APT main's two native addons (vendor/apt/main/package.json).

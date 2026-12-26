@@ -1,4 +1,4 @@
-// @layer unit. S48 R37, D-S48-20, D-S48-21 / AC37, AC38: what is kept of the client log's lines, and a file that grows, is cut, is replaced or ends inside a line or a letter.
+// @layer unit. What is kept of the client log's lines, and a file that grows, is cut, is replaced or ends inside a line or a letter.
 import { setFlagsFromString } from 'node:v8';
 import { runInNewContext } from 'node:vm';
 import { parseJson } from '@exile-workbench/contracts';
@@ -74,7 +74,7 @@ const brief = ({ seen }: LogState) =>
 
 const seenOf = async (text: string) => brief(await logOf(text).read(NOTHING_READ));
 
-describe('the lines of the client log (AC37)', () => {
+describe('the lines of the client log', () => {
   it('a level, a death, a suicide and the answer of /whois give name, class, level, league and time', async () => {
     const seen = await seenOf(
       OPENING +
@@ -187,7 +187,7 @@ describe('the lines of the client log (AC37)', () => {
   });
 });
 
-describe('the file of the client log (AC38)', () => {
+describe('the file of the client log', () => {
   const first = OPENING + level('10:00:00', 'Character1', 'Witch', 5);
 
   it('reads only what was added, a line cut in two once its end came, inside a letter too', async () => {

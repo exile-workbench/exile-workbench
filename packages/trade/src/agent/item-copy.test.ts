@@ -1,4 +1,4 @@
-// @layer unit. S42 R34: the item copy writer. The filters door's copies stay byte for byte what they were before the
+// @layer unit. The item copy writer. The filters door's copies stay byte for byte what they were before the
 // writer left the door; then the writer's own copy, and what it refuses. The round trip through the game parsers is the
 // daemon's `item-copy.module.test.ts`: trade cannot import game-data.
 import { createHash } from 'node:crypto';

@@ -1,4 +1,4 @@
-// @layer module. S28 R4a, AC13: each captured PoE1 listing row rebuilds the advanced text of its own plain copy or is
+// @layer module. Each captured PoE1 listing row rebuilds the advanced text of its own plain copy or is
 // refused by name; the stripped text equals the plain copy line for line, and the input holds no seller's price.
 import { createHash } from 'node:crypto';
 import { readFixture } from '@exile-workbench/config/testing';

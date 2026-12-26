@@ -1,5 +1,5 @@
-// The adapter seam (S21 "The adapter seam", D12): what a game's mount hands the panel. The package builds no request
-// body, unit word or host of its own; PoE2's mount is `apps/overlay/src/poe2-panel/`, PoE1's S24's at M3a.
+// The adapter seam: what a game's mount hands the panel. The package builds no request
+// body, unit word or host of its own; PoE2's mount is `apps/overlay/src/poe2-panel/`, PoE1's `apps/overlay/src/poe1-adapter/`.
 import {
   PriceProgressSchema,
   type PriceProgress,
@@ -25,7 +25,7 @@ export type PanelItem = {
   readonly unidUnique?: string;
 };
 
-/** One relayed progress frame (S21 R8, R17): main's `seq` and the frame. */
+/** One relayed progress frame: main's `seq` and the frame. */
 export type ProgressEvent = {
   readonly seq: number;
   readonly progress: PriceProgress;
@@ -59,7 +59,7 @@ export type PriceGameAdapter = {
   /** The whole body from the item and the game's own unit setting; the package only adds `refresh`. */
   readonly requestOf: (item: PanelItem) => PriceRequest;
   readonly unitName: (unit: ShownUnit) => string;
-  /** S20 R33: a price stands in the largest unit it reaches, the smaller ones in brackets; absent = as `shown` has it. */
+  /** A price stands in the largest unit it reaches, the smaller ones in brackets; absent = as `shown` has it. */
   readonly converts?: true;
   readonly host: PanelHost;
 };

@@ -1,5 +1,5 @@
-// POST /leagues/switch and POST /leagues/dismiss (S16 R38, R39, amendment of 09.12.2026): a listed league written into
-// the `trade` section through S5's one writer and read back before the answer; the offered league dismissed. Token
+// POST /leagues/switch and POST /leagues/dismiss: a listed league written into
+// the `trade` section through the store's one writer and read back before the answer; the offered league dismissed. Token
 // required (the root guards, ADR-0009): no route here is open.
 import {
   ApiErrorSchema,
@@ -22,7 +22,7 @@ import type { LeagueWatchRunner } from './league-watch.ts';
 export type LeagueRouteDeps = {
   readonly file: SettingsFile;
   readonly watch: Pick<LeagueWatchRunner, 'listOf' | 'reread' | 'dismiss'>;
-  /** `ctx.leagueOf(game)`, read per call (S25 R8a): the read-back after the write. */
+  /** `ctx.leagueOf(game)`, read per call: the read-back after the write. */
   readonly leagueOf: (game: Game) => string | null;
   readonly publish: (kind: string, data: JsonObject) => void;
 };
@@ -53,7 +53,7 @@ const isObject = (value: unknown): value is Readonly<Record<string, unknown>> =>
 const mediaTypeOf = (header: string | undefined): string =>
   (header ?? '').split(';')[0]?.trim().toLowerCase() ?? '';
 
-/** The stored `trade` section's known members (a newer build's unknown ones S5 keeps on its own). */
+/** The stored `trade` section's known members (a newer build's unknown ones the store keeps on its own). */
 const tradeSectionOf = (file: SettingsFile): Readonly<Record<string, unknown>> => {
   const raw = file.read()[TRADE];
   const schema = file.schemas.get(TRADE);
@@ -64,7 +64,7 @@ const tradeSectionOf = (file: SettingsFile): Readonly<Record<string, unknown>> =
   return loose.ok && isObject(loose.value.value) ? loose.value.value : {};
 };
 
-/** R38's refusals before any write: the list unknown (409), an SSF league or one off the list (400). */
+/** The refusals before any write: the list unknown (409), an SSF league or one off the list (400). */
 const choiceRefusal = (list: readonly string[] | null, choice: LeagueChoice): Refusal | null => {
   if (list === null) {
     return refusal(
@@ -73,7 +73,7 @@ const choiceRefusal = (list: readonly string[] | null, choice: LeagueChoice): Re
       { game: choice.game },
     );
   }
-  // Review C1: an SSF league is listed but holds no trade listings; pricing in it answers nothing.
+  // An SSF league is listed but holds no trade listings; pricing in it answers nothing.
   if (isSsfLeague(choice.league)) {
     return refusal(
       400,
@@ -95,7 +95,7 @@ const liftable = (refused: Refusal | null, list: readonly string[] | null): refu
   refused !== null && (list === null || refused.body.message === NOT_LISTED);
 
 /**
- * R38 (amendment of 10.12.2026, review W3): a league off the held list, or no list held, forces one fresh read (the
+ * A league off the held list, or no list held, forces one fresh read (the
  * watch's throttled `reread`) before the refusal, so a league GGG opened since the last read switches at once; a failed
  * read answers the same refusal with its reason in `details.read`.
  */
@@ -117,7 +117,7 @@ const refusalAfterReread = async (
       };
 };
 
-/** R38: one switch, after the ones before it (call order), the league read back before Ok. */
+/** One switch, after the ones before it (call order), the league read back before Ok. */
 const switchOnce = async (
   deps: LeagueRouteDeps,
   choice: LeagueChoice,
@@ -140,7 +140,7 @@ const switchOnce = async (
       ),
     };
   }
-  // CR6: written first, published second.
+  // Written first, published second.
   deps.publish('settings.changed', { section: TRADE });
   if (deps.leagueOf(choice.game) !== choice.league) {
     return {
@@ -183,7 +183,7 @@ const routes =
   (deps: LeagueRouteDeps): FastifyPluginCallback =>
   (instance, _options, done) => {
     const scope = instance.withTypeProvider<ZodTypeProvider>();
-    // R38: one switch at a time in call order, so the last one sent is the league configured at the end.
+    // One switch at a time in call order, so the last one sent is the league configured at the end.
     let tail: Promise<unknown> = Promise.resolve();
     const options = {
       bodyLimit: BODY_LIMIT_BYTES,

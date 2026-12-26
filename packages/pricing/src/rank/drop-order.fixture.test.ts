@@ -1,5 +1,5 @@
-// @layer unit. S13 R22, AC26: every ladder-pure.json dropOrder case with a liquidity array: the blended key over
-// S4's prior at the case's own depth, and the drop order, relax order and droppable set read through it.
+// @layer unit. Every ladder-pure.json dropOrder case with a liquidity array: the blended key over
+// The prior at the case's own depth, and the drop order, relax order and droppable set read through it.
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';
 import { keyedStat } from '../liquidity/blend.ts';
@@ -101,7 +101,7 @@ describe('drop order fixture', () => {
         name: c.name,
         relax: c.relaxOrder,
       });
-      // The droppable set is the drop order minus S4's PoE2 identity rule; where the old PoE1 rule disagrees
+      // The droppable set is the drop order minus PoE2 identity rule; where the old PoE1 rule disagrees
       // (an influence tag), the stat is pinned below as a finding, never fitted.
       const disagree = c.stats.filter((stat, i) => {
         const own = stats[i];
@@ -118,7 +118,7 @@ describe('drop order fixture', () => {
         ),
       }).toEqual({ name: c.name, droppable: oldDroppable });
     }
-    // The old PoE1 rule's influence tag and gem-level explicits (#425), which S4's PoE2 rule does not hold.
+    // The old PoE1 rule's influence tag and gem-level explicits, which PoE2 rule does not hold.
     expect(disagreements).toEqual([
       'an influenced rare: #% increased Energy Shield Recovery rate',
       'a gem package by its ref, not by a tag: # to Level of all Skill Gems',

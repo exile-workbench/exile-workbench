@@ -1,4 +1,4 @@
-// @layer module. S6 R14 (Task 30): the composition root's GameData over the data folder, the store parts the price module gets, the ninja job's trade tags and /status config.poe2League and accountName.
+// @layer module. The composition root's GameData over the data folder, the store parts the price module gets, the ninja job's trade tags and /status config.poe2League and accountName.
 import { fileURLToPath } from 'node:url';
 import { parseJson, StatusSchema, type Status } from '@exile-workbench/contracts';
 import { ensureEe2CoreBundle } from '@exile-workbench/game-data/build';
@@ -149,7 +149,7 @@ describe('compose price', () => {
     expect(failed.ok).toBe(false);
     expect(failed.ok ? null : failed.error).toEqual(expect.any(String));
 
-    // The price module's store part: the two pricing calls and nothing else of S5's Pricing, and the store's own health.
+    // The price module's store part: the two pricing calls and nothing else of the store's Pricing, and the store's own health.
     const pricing: Pricing & { readonly extra: () => never } = {
       recordAsk: unused,
       cachedAnswer: unused,

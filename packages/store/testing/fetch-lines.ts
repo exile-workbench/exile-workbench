@@ -1,4 +1,4 @@
-// Test helper (S26 fix round W4): one recorded fetch line per game, and clocks whose short timers fire on a real macrotask, for the rebuild tests over temp data folders.
+// Test helper: one recorded fetch line per game, and clocks whose short timers fire on a real macrotask, for the rebuild tests over temp data folders.
 // eslint-disable-next-line no-restricted-imports -- the test clock fires its short timers on a real macrotask
 import { setImmediate as onMacrotask } from 'node:timers';
 import { z } from 'zod';

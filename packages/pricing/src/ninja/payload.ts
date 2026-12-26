@@ -1,4 +1,4 @@
-// spliceNinjaPass (S8 R10, S17 R5, data NinjaPass v2): the stored payload, every downloaded body spliced in verbatim in
+// spliceNinjaPass: the stored payload, every downloaded body spliced in verbatim in
 // NINJA_TYPES order, never re-serialised.
 import { NINJA_TYPES, type LeagueId, type NinjaType } from '@exile-workbench/contracts';
 
@@ -7,9 +7,9 @@ type PassText = { readonly type: NinjaType; readonly body: string };
 type SpliceInput = {
   readonly league: LeagueId;
   readonly firstDownloadMs: number;
-  /** Each body as received, already checked by `checkAnswer` (R7). */
+  /** Each body as received, already checked by `checkAnswer`. */
   readonly overviews: readonly PassText[];
-  /** The types given up for the pass (R6), omitted from the payload when empty. */
+  /** The types given up for the pass, omitted from the payload when empty. */
   readonly missing: readonly NinjaType[];
 };
 

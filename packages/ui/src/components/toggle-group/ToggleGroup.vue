@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// The segmented control (S14 HS6) on Reka's ToggleGroup: a group of buttons, the picked one
+// The segmented control on Reka's ToggleGroup: a group of buttons, the picked one
 // aria-pressed=true, arrow keys moving between them. It always has a pick: a press on the picked
 // segment (Reka's toggle-off, an empty value) is not passed on.
 import { ToggleGroupRoot, type AcceptableValue } from 'reka-ui';

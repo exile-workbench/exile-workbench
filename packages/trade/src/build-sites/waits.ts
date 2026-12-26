@@ -1,11 +1,11 @@
-// The waits build sites ask for with a 429 (S43 R21): kept in the daemon's meta store over a restart, counted on the monotonic clock while the daemon runs.
+// The waits build sites ask for with a 429: kept in the daemon's meta store over a restart, counted on the monotonic clock while the daemon runs.
 import { parseJson, type Result } from '@exile-workbench/contracts';
 import { z } from 'zod';
 import { MAX_RESTORED_SPAN_MS, TOO_MANY_REQUESTS } from '../bank/constants.ts';
 import { parseRateHeaders } from '../bank/headers.ts';
 import type { MonotonicClock, WallClock } from '../bank/types.ts';
 
-/** R20: the wait of a 429 that names none, or none that can be read. */
+/** The wait of a 429 that names none, or none that can be read. */
 const BUILD_SITE_WAIT_MS = 60_000;
 
 /** The daemon's meta store, by shape. */

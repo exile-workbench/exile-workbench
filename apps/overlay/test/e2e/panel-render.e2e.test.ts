@@ -1,4 +1,4 @@
-// @layer e2e. S20 R19, AC11, AC12: the built overlay, every window hidden on the fake daemon, draws the redesigned
+// @layer e2e. The built overlay, every window hidden on the fake daemon, draws the redesigned
 // price panel for each view and the quick widget, measures the rendered look, and proves the panel sheet leaves EE2's
 // own page as it was. Each test ends by proving the host stayed untouched.
 import { readFileSync } from 'node:fs';
@@ -80,7 +80,7 @@ const switchDaemon = async (): Promise<{
   };
 };
 
-// The answers of panel-layout.test.ts's written-out cases, over the S4 fixture's ok answer.
+// The answers of panel-layout.test.ts's written-out cases, over the price fixture's ok answer.
 const NO_PRICE = { price: null, divine: null, basis: null, band: null } as const;
 const INSUFFICIENT = {
   ...NO_PRICE,
@@ -159,7 +159,7 @@ const CASES = [
     headline: false,
   },
   {
-    // PROPOSED 11.12.2026: the site down (S1's upstream), its sentence with the daemon's text under it.
+    // The site down (the contract's upstream), its sentence with the daemon's text under it.
     name: 'refused-502',
     reply: { status: 502, body: JSON.stringify(SITE_DOWN) },
     view: 'refused',
@@ -201,7 +201,7 @@ const lookOf = (root: string): string => {
   return `(() => { const p = document.querySelector(${panel}); const parent = p.parentElement; const ps = getComputedStyle(parent); const chip = getComputedStyle(p.querySelector('.ew-status .ew-view')); const px = (sel) => { const e = p.querySelector(sel); return e === null ? null : parseFloat(getComputedStyle(e).fontSize); }; const rf = p.querySelector('.ew-refresh'); return { cardWidth: p.getBoundingClientRect().width, contentWidth: parent.getBoundingClientRect().width - parseFloat(ps.borderLeftWidth) - parseFloat(ps.borderRightWidth) - parseFloat(ps.paddingLeft) - parseFloat(ps.paddingRight), chip: { background: chip.backgroundColor, border: chip.borderTopColor, borderWidth: parseFloat(chip.borderTopWidth) }, headlinePx: px('.ew-headline'), chipPx: px('.ew-status .ew-view'), refresh: rf === null ? null : { height: rf.getBoundingClientRect().height, border: parseFloat(getComputedStyle(rf).borderTopWidth) }, dpr: devicePixelRatio, sheets: document.querySelectorAll('style[data-ew-panel]').length }; })()`;
 };
 
-/** AC11's bounds on one drawn view. */
+/** The bounds on one drawn view. */
 const expectLook = (look: Look, opts: { readonly headline: boolean }): void => {
   expect(Math.abs(look.cardWidth - look.contentWidth)).toBeLessThanOrEqual(WIDTH_SLACK_PX);
   const chipColoured =
@@ -226,7 +226,7 @@ const presentIn = (root: string, selector: string): string =>
   `document.querySelector(${JSON.stringify([root, '.ew-price-panel', selector].join(' '))}) !== null`;
 
 const SIDES = ['top', 'right', 'bottom', 'left'] as const;
-// AC12's values as longhands (a shorthand's computed serialisation can be empty), and the values EE2's Tailwind 3
+// The values as longhands (a shorthand's computed serialisation can be empty), and the values EE2's Tailwind 3
 // composes from --tw-* variables, which the panel sheet's global @property rules could re-type. Compared always, beside
 // every property the computed style enumerates.
 const ac12Props = (): readonly string[] => [
@@ -263,7 +263,7 @@ const Isolation = z.object({
 /**
  * Every element of the price window outside `.ew-ui`, its computed values with the panel sheet on and with
  * `style[data-ew-panel]` disabled, in one synchronous script so the DOM cannot change between the reads. Besides
- * AC12's values, every property either state enumerates is compared, custom ones included: a `--tw-*` variable EE2's
+ * the values, every property either state enumerates is compared, custom ones included: a `--tw-*` variable EE2's
  * own sheet sets (a value with the panel sheet off) must keep it, a variable only the panel's @property gives a value is
  * counted in `added` (no EE2 rule reads it, so it changes nothing drawn).
  */
@@ -353,7 +353,7 @@ describe.concurrent('panel render, every window hidden', () => {
         );
         await draw(c.name, '#price-window', { headline: c.headline });
       }
-      // The refresh control shows only on a cached answer (panel-state canRefresh, S6 R29).
+      // The refresh control shows only on a cached answer (panel-state canRefresh).
       expect(looks['cached']?.refresh).not.toBeNull();
 
       // The quick widget beside the stash panel, on the ok answer.

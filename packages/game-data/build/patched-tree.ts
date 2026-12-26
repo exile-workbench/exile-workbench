@@ -1,4 +1,4 @@
-// The patched vendor copy both core bundles build from (S23 R4 for APT, S6 R14 amendment of 11.12.2026 for EE2): a
+// The patched vendor copy both core bundles build from: a
 // vendor folder copied to its own git repo under generated/, each named patch checked then applied: patchTree, patchesIn.
 import { spawnSync } from 'node:child_process';
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, rmSync, statSync } from 'node:fs';
@@ -17,7 +17,7 @@ export const patchesIn = (patchDir: string): string[] =>
 
 const git = (args: readonly string[], cwd: string, fail: TreeFailure) => {
   // lift-verified 2026-11-29 sonarjs/no-os-command-from-path fires on spawnSync('git') without it
-  // eslint-disable-next-line sonarjs/no-os-command-from-path -- S23 R4: the developer's git on PATH, as the vendor tools
+  // eslint-disable-next-line sonarjs/no-os-command-from-path -- the developer's git on PATH, as the vendor tools
   const out = spawnSync('git', args, { cwd, encoding: 'utf8', windowsHide: true, timeout: 60_000 });
   if (out.error !== undefined) {
     throw fail(2, `git ${args.join(' ')} did not start: ${out.error.message}`);

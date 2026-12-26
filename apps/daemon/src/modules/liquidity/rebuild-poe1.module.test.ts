@@ -1,5 +1,5 @@
-// @layer module. S30 R5, AC6: `daemon --rebuild liquidity --game poe1` over temp data folders written by openDaemonStore: the PoE1 file alone is rebuilt, and an absent --game rebuilds PoE2's.
-// eslint-disable-next-line no-restricted-imports -- the test builds temp data folders and reads which state files a rebuild made or changed (S30 AC6)
+// @layer module. `daemon --rebuild liquidity --game poe1` over temp data folders written by openDaemonStore: the PoE1 file alone is rebuilt, and an absent --game rebuilds PoE2's.
+// eslint-disable-next-line no-restricted-imports -- the test builds temp data folders and reads which state files a rebuild made or changed
 import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';

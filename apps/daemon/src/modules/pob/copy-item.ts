@@ -1,5 +1,5 @@
-// S42 R34 (Adapter): an item as PoB holds it, as what the item copy writer takes: copyItemOf. A line the copy has no place
-// for is an error with the line in it, unless the caller asked to leave it out (R35).
+// An item as PoB holds it, as what the item copy writer takes: copyItemOf. A line the copy has no place
+// for is an error with the line in it, unless the caller asked to leave it out.
 import type { AgentItemKind, Game, Result } from '@exile-workbench/contracts';
 import { kindOf, rarityOf, type ItemCopyAsk } from '@exile-workbench/pob';
 import type { EquippedItem } from '@exile-workbench/pob/protocol';

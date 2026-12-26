@@ -1,4 +1,4 @@
-// The stash retention statements (S29 R16): the snapshots holding items, the batched item delete with its mark, and whether a snapshot is marked.
+// The stash retention statements: the snapshots holding items, the batched item delete with its mark, and whether a snapshot is marked.
 import type Database from 'better-sqlite3';
 import { sql, type CompiledQuery } from 'kysely';
 import { z } from 'zod';
@@ -77,7 +77,7 @@ export const itemsPruned = (db: Database.Database, id: number): boolean =>
   allOf(db, prunedQuery(id)).length > 0;
 
 // An open walk is never marked, so its items are never deleted.
-export const markQuery = (id: number, nowMs: number): CompiledQuery =>
+const markQuery = (id: number, nowMs: number): CompiledQuery =>
   stashDb()
     .insertInto('stash_item_prunes')
     .columns(['snapshot_id', 'pruned_at_ms'])

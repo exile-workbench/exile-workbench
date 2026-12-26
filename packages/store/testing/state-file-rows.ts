@@ -2,7 +2,7 @@
 import Database from 'better-sqlite3';
 import { z } from 'zod';
 
-/** sqlite_schema, user_version, page_size and every table's rows ordered by primary key (S9 R45's comparison). */
+/** sqlite_schema, user_version, page_size and every table's rows ordered by primary key (the comparison). */
 export type StateDump = {
   readonly schema: readonly unknown[];
   readonly userVersion: unknown;

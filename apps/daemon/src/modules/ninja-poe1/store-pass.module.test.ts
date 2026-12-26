@@ -1,4 +1,4 @@
-// @layer module. S23 R26, AC21, D-S23P-3: a recorded dense overview is archived and stored as a PoE1 row with PoE2's
+// @layer module. A recorded dense overview is archived and stored as a PoE1 row with PoE2's
 // columns neutral; a body without the type marker, a 500 and an over-cap body are archived, logged and leave the stored pass.
 import { parseJsonText } from '@exile-workbench/contracts';
 import { createTestStore } from '@exile-workbench/store/testing';
@@ -88,7 +88,7 @@ describe('ninja-poe1 pass', () => {
     }
 
     expect(r.passes.priors(LEAGUE, 6)).toEqual([8, 7, 6, 5, 4, 3].map((i) => `pass ${String(i)}`));
-    // Passes 1 and 2 are past the newest 7: their payloads are '' (S17 R15), so eight asked give six.
+    // Passes 1 and 2 are past the newest 7: their payloads are '', so eight asked give six.
     expect(r.passes.priors(LEAGUE, 8)).toEqual(r.passes.priors(LEAGUE, 6));
     expect(r.passes.priors(leagueOf(), 0)).toEqual([]);
   });

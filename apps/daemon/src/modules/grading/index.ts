@@ -1,4 +1,4 @@
-// The grading module (S18 R1, R2, S30 R6): defines the grading child job of each open game in the jobs registry; nothing on a live path imports the worker it starts.
+// The grading module: defines the grading child job of each open game in the jobs registry; nothing on a live path imports the worker it starts.
 import { defineModule } from '../../define-module.ts';
 import { gradingJobSpec, poe1GradingJobSpec } from './grading-job.ts';
 import { GradingSettingsSchema } from './settings.ts';

@@ -1,4 +1,4 @@
-// guideFirstStart (S38 R15-R17): names what a first start still lacks (an e-mail, a sign-in to the trade site), opens Configure once, applies a contact typed later by a restart, waits until both exist and then fills the league of the chosen game (first-league.ts). A start that lacks nothing only runs that fill.
+// guideFirstStart: names what a first start still lacks (an e-mail, a sign-in to the trade site), opens Configure once, applies a contact typed later by a restart, waits until both exist and then fills the league of the chosen game (first-league.ts). A start that lacks nothing only runs that fill.
 import { isPlainEmail, parseJson, type Result } from '@exile-workbench/contracts';
 import { CONFIGURE_PLACE } from '@exile-workbench/contracts/header-league';
 import { z } from 'zod';
@@ -7,7 +7,7 @@ import type { GameProfile } from '../host-config.ts';
 import { fillFirstStart, readTrade, type FillClient } from './first-league.ts';
 import type { DeliberateRestart } from './supervisor.ts';
 
-/** S38 R17: a loopback read answered from memory. */
+/** A loopback read answered from memory. */
 const POLL_MS = 2000;
 
 // The keys the guide reads; every other member of /status passes untouched (as launcher.ts reads it).
@@ -39,7 +39,7 @@ type Has = {
   readonly contact: boolean;
   readonly session: boolean;
   readonly league: boolean;
-  /** The trade module: off until the daemon starts with a contact (S3 R3). */
+  /** The trade module: off until the daemon starts with a contact. */
   readonly trade: boolean;
 };
 
@@ -68,7 +68,7 @@ const readHas = async (client: FillClient, game: GameProfile): Promise<Result<Ha
   };
 };
 
-/** S38 R15: the notification, each missing item by name. */
+/** The notification, each missing item by name. */
 export const missingNotice = (has: Pick<Has, 'contact' | 'session'>): string => {
   const missing = [
     ...(has.contact ? [] : ['your e-mail']),
@@ -93,7 +93,7 @@ const fill = async (deps: GuideDeps): Promise<boolean> => {
   return result.kind !== 'failed';
 };
 
-// A contact typed after the daemon started applies only at its start: one restart, a reused daemon's too (R17).
+// A contact typed after the daemon started applies only at its start: one restart, a reused daemon's too.
 const applyContact = async (deps: GuideDeps, progress: Progress): Promise<Step> => {
   if (progress.has('restarted')) {
     return 'wait';
@@ -138,7 +138,7 @@ const step = async (deps: GuideDeps, progress: Progress): Promise<Step> => {
   if (!has.contact || !(has.session || has.league)) {
     return tell(deps, progress, has);
   }
-  // S16 R9: a failed fill is not repeated, unless the sign-in it failed on was replaced.
+  // A failed fill is not repeated, unless the sign-in it failed on was replaced.
   if (progress.has('fillFailed') || (await fill(deps))) {
     return 'done';
   }

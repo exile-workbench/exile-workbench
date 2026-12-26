@@ -1,4 +1,4 @@
-// @layer unit. S34 R4, AC4: a door's game is absent or poe1 = PoE1, poe2 = PoE2, any other value a 400, never a default.
+// @layer unit. A door's game is absent or poe1 = PoE1, poe2 = PoE2, any other value a 400, never a default.
 import { describe, expect, it } from 'vitest';
 import { gameOf } from './game.ts';
 

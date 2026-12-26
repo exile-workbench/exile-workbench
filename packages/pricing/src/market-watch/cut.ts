@@ -1,4 +1,4 @@
-// The next cut (S12b R20): a hint, never a price change (`old: renderer/src/web/price-check/price-suggest/my-market-view.ts:129-158`).
+// The next cut: a hint, never a price change (`old: renderer/src/web/price-check/price-suggest/my-market-view.ts:129-158`).
 
 const HOUR_MS = 3_600_000;
 

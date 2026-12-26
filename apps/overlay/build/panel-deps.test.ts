@@ -1,4 +1,4 @@
-// @layer module. S20 R2, AC1: EE2's renderer keeps Tailwind 3.4.19, the panel's Tailwind 4 comes as the alias
+// @layer module. EE2's renderer keeps Tailwind 3.4.19, the panel's Tailwind 4 comes as the alias
 // tailwindcss-v4 with @tailwindcss/postcss at the hub catalog's version.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -40,7 +40,7 @@ const hubTailwind = (yaml: string): string | null => {
   return null;
 };
 
-/** `catalog.<name>` of pnpm-workspace.yaml, the default catalog's line: S21 moved tailwindcss-v4 there (version-pins). */
+/** `catalog.<name>` of pnpm-workspace.yaml, the default catalog's line: the price panel moved tailwindcss-v4 there (version-pins). */
 const defaultCatalog = (yaml: string, name: string): string | null => {
   let section = '';
   for (const line of yaml.split(/\r?\n/u)) {

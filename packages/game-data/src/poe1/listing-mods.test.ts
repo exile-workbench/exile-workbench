@@ -1,4 +1,4 @@
-// @layer unit. S28 R4a: one listing line's roll ranges as the advanced copy writes them (rangedText).
+// @layer unit. One listing line's roll ranges as the advanced copy writes them (rangedText).
 import { describe, expect, it } from 'vitest';
 import { readPackage } from './apt-core.testkit.ts';
 import { rangedText, unscalable } from './listing-mods.ts';

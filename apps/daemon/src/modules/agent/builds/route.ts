@@ -1,6 +1,6 @@
-// S35 R13-R15: GET /v1/agent/builds and GET /v1/agent/builds/summary over the builds peer's store of the asked game. The
+// GET /v1/agent/builds and GET /v1/agent/builds/summary over the builds peer's store of the asked game. The
 // doors read the raw query themselves (`game` required before anything reads it as PoE1, the fixture's range texts), so
-// they register on the scope as serveQueryDoor does, R1's peer check first. No grant, no request: a store read only.
+// they register on the scope as serveQueryDoor does, the peer check first. No grant, no request: a store read only.
 import {
   AgentBuildsAnswerSchema,
   AgentBuildsSummaryAnswerSchema,
@@ -22,11 +22,11 @@ const PEER = 'builds';
 type BuildsDoor<A> = {
   readonly url: string;
   readonly answer: z.ZodType;
-  /** R1's peer check, then the door over the raw query. */
+  /** The peer check, then the door over the raw query. */
   readonly ask: (rawQuery: string) => BuildsDoorReply<A>;
 };
 
-/** The two builds doors over the module's parts; the peer `agentDoors` asks the list too (S43 R2). */
+/** The two builds doors over the module's parts; the peer `agentDoors` asks the list too. */
 export const buildsDoorsOf = (parts: Pick<AgentRouteParts, 'peers' | 'leagueOf' | 'view'>) => {
   const deps: BuildsDoorDeps = {
     buildsFor: (game) => parts.peers.buildsFor?.(game),

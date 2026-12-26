@@ -1,4 +1,4 @@
-// @layer unit. S23 AC22 (R27): the PoE1 rates off the split pass, Divine Orb taken from 30 chaos up, chaos 1.
+// @layer unit. The PoE1 rates off the split pass, Divine Orb taken from 30 chaos up, chaos 1.
 import { CurrencyIdSchema, type NinjaPoe1Line } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';
 import { poe1RatesOf } from './rates.ts';

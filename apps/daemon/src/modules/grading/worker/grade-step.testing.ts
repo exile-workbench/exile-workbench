@@ -1,5 +1,5 @@
-// Test kit of step 4 (S18 Task 15): a PoE2 run of gradeStep over a temp data folder, a migrated state file and archive streams, through real DuckDB. Test code only.
-// eslint-disable-next-line no-restricted-imports -- the step reads a temp data folder the kit builds (S18 constraints)
+// Test kit of step 4: a PoE2 run of gradeStep over a temp data folder, a migrated state file and archive streams, through real DuckDB. Test code only.
+// eslint-disable-next-line no-restricted-imports -- the step reads a temp data folder the kit builds
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';

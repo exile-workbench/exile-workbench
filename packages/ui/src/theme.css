@@ -1,7 +1,7 @@
-/* The kit's theme (S14 HS6, R28): the Hub's --w-* tokens with their old values, shadcn-vue's variables
+/* The kit's theme: the Hub's --w-* tokens with their old values, shadcn-vue's variables
    mapped onto them, and one @theme inline block that names the ew-* utilities (bg-ew-panel, text-ew-2,
    text-ew-pos, ...). It imports nothing and holds no base layer and no reset: the Hub's styles.css and
-   S20 import Tailwind themselves. The only file of the package that holds a colour value. Dark only. */
+   the overlay's panel import Tailwind themselves. The only file of the package that holds a colour value. Dark only. */
 :root {
   --w-bg: #111113;
   --w-panel: #18191b;

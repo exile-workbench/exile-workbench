@@ -1,5 +1,5 @@
-// @layer unit. S8 R1: the 15 exchange types in table order, the loose overview over the recorded Currency body, the strict pass and price table.
-// S17 R1, R5, R25: the 23-type table, the v2 pass with a stash overview, the v2 table, and v1 still read.
+// @layer unit. The 15 exchange types in table order, the loose overview over the recorded Currency body, the strict pass and price table.
+// The 23-type table, the v2 pass with a stash overview, the v2 table, and v1 still read.
 import { readFixture } from '@exile-workbench/config/testing';
 import { describe, expect, it } from 'vitest';
 import { parseJson, parseWith } from '../common/parse.ts';

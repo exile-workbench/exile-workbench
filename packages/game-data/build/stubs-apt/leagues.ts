@@ -1,4 +1,4 @@
-// Stub for APT's @/web/background/Leagues in the core bundle (S23 R4): the daemon's league is S25's `leagueOf`.
+// Stub for APT's @/web/background/Leagues in the core bundle: the daemon's league is its own `leagueOf`.
 export const PERMANENT_SC = ['Standard'] as const;
 
 /** APT's useLeagues: no league selected, nothing loads. */

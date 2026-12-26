@@ -1,4 +1,4 @@
-// @layer unit. S48 R11 / AC12: Status.plugins is four counts only, exact-optional, and holds no plugin name or error.
+// @layer unit. Status.plugins is four counts only, exact-optional, and holds no plugin name or error.
 import { describe, expect, it } from 'vitest';
 import { m1Status } from '../../fixtures/m1-status.ts';
 import { parseStatus } from './status.ts';

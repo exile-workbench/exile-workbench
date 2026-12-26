@@ -1,4 +1,4 @@
-// @layer e2e. S42 R27: the text behind an id of a found listing. It is read beside no build, and it is the same text a real build reads.
+// @layer e2e. The text behind an id of a found listing. It is read beside no build, and it is the same text a real build reads.
 import { loadScaledMs, readFixture } from '@exile-workbench/config/testing';
 import { parseJson, type Game } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';

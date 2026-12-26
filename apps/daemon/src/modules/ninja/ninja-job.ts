@@ -1,4 +1,4 @@
-// The ninja job (S8 R4, R27, R28, S17 R1): ADR-0003's job over the due decision, the download step, the pass store and the read runtime, every wait on the monotonic clock.
+// The ninja job: ADR-0003's job over the due decision, the download step, the pass store and the read runtime, every wait on the monotonic clock.
 import {
   NINJA_EXCHANGE_TYPES,
   NINJA_TYPES,
@@ -24,7 +24,7 @@ import { createNinjaRuntime } from './runtime.ts';
 import { guardTick } from './start-read.ts';
 import { createPassStore, REFUSED_HOLD_MS } from './store-pass.ts';
 
-/** R27: ADR-0003's values for the one poe.ninja PoE2 job. */
+/** ADR-0003's values for the one poe.ninja PoE2 job. */
 const JOB_SPEC = {
   name: 'ninja-poe2',
   game: 'poe2',
@@ -36,16 +36,16 @@ const JOB_SPEC = {
   presence: { policy: 'ignore', unknown: 'run' },
 } as const;
 
-/** R4: the widest pacing span (background spacing); older download stamps decide nothing. */
+/** The widest pacing span (background spacing); older download stamps decide nothing. */
 const STAMP_KEEP_MS = 61_000;
 
 /**
- * Amendment 11.12.2026 (S8 R27 amendment, approved): how long a league with no stored pass whose Currency answers
+ * How long a league with no stored pass whose Currency answers
  * empty is retried at the pass hold's cadence before its empty answers count as failed ticks again.
  */
 const UNLISTED_CAP_MS = 14_400_000;
 
-/** Review W3: the job's status line while a new league's rates are refused (S37 R11). */
+/** The job's status line while a new league's rates are refused. */
 const REFUSED_WARNING =
   "poe.ninja's new-league rates refused: more than 2x off the independent rate";
 
@@ -63,23 +63,23 @@ type Log = {
 };
 
 type NinjaJobDeps = {
-  /** S10 R2, R3: `ctx.jobs.define`, the job built on the registry's clock, rng and presence under the ninja module. */
+  /** `ctx.jobs.define`, the job built on the registry's clock, rng and presence under the ninja module. */
   readonly define: (spec: InProcessSpec) => M2Job;
-  /** Task 13's clock, built from `ctx.clock` as `{ now: monoMs, setTimer }`: every wait, stamp and hold (R28). */
+  /** The clock, built from `ctx.clock` as `{ now: monoMs, setTimer }`: every wait, stamp and hold. */
   readonly clock: MonotonicClock;
-  /** Epoch ms: row stamps and a row's age only (R28). */
+  /** Epoch ms: row stamps and a row's age only. */
   readonly wallMs: () => number;
   /** Uniform in [0, 1): the job's jitter. */
   readonly rng: () => number;
-  /** The one configured PoE2 league, read per tick (R2). */
+  /** The one configured PoE2 league, read per tick. */
   readonly league: () => LeagueId | null;
-  /** `ninja.enabled` (R29). */
+  /** `ninja.enabled`. */
   readonly enabled: () => boolean;
-  /** PoE2 presence: true running, false closed, null unknown (R9). */
+  /** PoE2 presence: true running, false closed, null unknown. */
   readonly gameRunning: () => boolean | null;
   readonly acquire: (req: BankRequest, signal: AbortSignal) => Promise<Grant>;
   readonly observe: (o: ObserveInput) => unknown;
-  /** `ctx.trade.ninja`, null = none built (spec Q12). */
+  /** `ctx.trade.ninja`, null = none built. */
   readonly transport: TradeTransport | null;
   readonly archive: {
     readonly appendAnswer: (
@@ -89,14 +89,13 @@ type NinjaJobDeps = {
     ) => Promise<Result<ArchiveRef, ArchiveFailure>>;
   };
   readonly store: Pick<NinjaStore, 'insertPass' | 'newest'>;
-  /** X23: absent = an empty map (Task 18 Seam). */
+  /** Absent = an empty map. */
   readonly tradeTagToRefName?: () => ReadonlyMap<CurrencyId, string>;
   readonly newId: () => string;
   readonly logger: Log;
-  /** S37 R11 (10.12.2026): the pass store's independent rate of a new league; 
-ull = not checked (review W10). */
+  /** The pass store's independent rate of a new league; null = not checked. */
   readonly independentRate: ((league: LeagueId) => number | null) | null;
-  /** S16 A16: the game's league epoch (the settings module's peer); absent = none. */
+  /** The game's league epoch (the settings module's peer); absent = none. */
   readonly notBeforeMs: () => number | null;
 };
 
@@ -106,13 +105,13 @@ type UnderWay = {
   readonly pass: PassState;
   readonly firstGrantMonoMs: number | null;
   readonly joined: readonly Joined[];
-  /** S17 R14: the types this pass logged as drifted, dropped with the pass. */
+  /** The types this pass logged as drifted, dropped with the pass. */
   readonly drifted: readonly NinjaType[];
 };
 
 type JobState = {
   underWay: UnderWay | null;
-  /** Monotonic send stamps of the last 61000 ms (R4). */
+  /** Monotonic send stamps of the last 61000 ms. */
   stamps: number[];
   /** The league whose Currency first answered empty with no stored pass, and when (monotonic); in memory only. */
   unlisted: {
@@ -122,7 +121,7 @@ type JobState = {
     readonly capped: boolean;
   } | null;
   /**
-   * Review W3: the league whose new-league rate was refused last, until a pass of it stores. Part D: no new pass of it
+   * The league whose new-league rate was refused last, until a pass of it stores. No new pass of it
    * starts before untilMonoMs (REFUSED_HOLD_MS after the refusal).
    */
   refused: { readonly league: LeagueId; readonly untilMonoMs: number } | null;
@@ -141,13 +140,13 @@ const IDLE = { state: 'idle', waitMs: null } as const;
 
 const emptyTags = (): ReadonlyMap<CurrencyId, string> => new Map<CurrencyId, string>();
 
-/** Review W1: an unlisted league retried at the pass hold (before its cap) is no download under way. */
+/** An unlisted league retried at the pass hold (before its cap) is no download under way. */
 const retryingUnlisted = (parts: Parts, league: LeagueId): boolean => {
   const mark = parts.state.unlisted;
   return mark?.league === league && !mark.capped;
 };
 
-/** R19: a fill is under way while the pass has no Currency body; its wait is the hold left. */
+/** A fill is under way while the pass has no Currency body; its wait is the hold left. */
 const fillOf = (parts: Parts, league: LeagueId) => {
   if (parts.standingDown()) {
     return { state: 'standing-down', waitMs: null } as const;
@@ -165,7 +164,7 @@ const fillOf = (parts: Parts, league: LeagueId) => {
   return { state: 'under-way', waitMs: holdLeftMs } as const;
 };
 
-/** R2, R8, R9: the pass under way is dropped unstored; held rates no row holds are logged (R31). */
+/** The pass under way is dropped unstored; held rates no row holds are logged. */
 const dropPass = (parts: Parts, why: string): void => {
   const u = parts.state.underWay;
   if (u !== null) {
@@ -187,10 +186,10 @@ const dropPass = (parts: Parts, why: string): void => {
   parts.passStore.drop();
 };
 
-/** R15: a Currency answer serves its rates `held` until a row holds them. */
+/** A Currency answer serves its rates `held` until a row holds them. */
 const holdCurrency = (parts: Parts, league: LeagueId, joined: Joined): void => {
   if (isExaltedQuoted(joined.overview)) {
-    // S37 R11, review C1: held rates are never guarded (no history here), so an exalted-quoted Currency serves only
+    // Held rates are never guarded (no history here), so an exalted-quoted Currency serves only
     // from a stored row, after the core guard passed it.
     return;
   }
@@ -200,7 +199,7 @@ const holdCurrency = (parts: Parts, league: LeagueId, joined: Joined): void => {
     tradeTagToRefName: (parts.deps.tradeTagToRefName ?? emptyTags)(),
     history: [],
   });
-  // Review W7: a new league's held rates pass the same check as its stored pass: refused = not held (R1's fallback
+  // A new league's held rates pass the same check as its stored pass: refused = not held (the fallback
   // serves), unconfirmed = held with its warning.
   const checked = parts.passStore.checkHeld(league, table);
   if (checked !== null) {
@@ -214,7 +213,7 @@ const joinedWith = (joined: readonly Joined[], next: Joined): Joined[] => [
 ];
 
 /**
- * Amendment 11.12.2026 with S16 A16: the league holds a stored pass of its current economy. A pass downloaded before the
+ * The league holds a stored pass of its current economy. A pass downloaded before the
  * league epoch (the new Standard's old rows) priced another economy and counts as none.
  */
 const holdsEpochPass = (parts: Parts, league: LeagueId): boolean => {
@@ -239,8 +238,8 @@ const fold = (
   if (joined?.type === 'Currency') {
     holdCurrency(parts, u.league, joined);
   }
-  // Amendment 11.12.2026: an empty Currency of a league with no stored pass joins nothing, so it starts no hour of the
-  // pass (R8): the pass is never dropped as too long while that league is unlisted, and the cadence stays the pass hold.
+  // An empty Currency of a league with no stored pass joins nothing, so it starts no hour of the
+  // pass: the pass is never dropped as too long while that league is unlisted, and the cadence stays the pass hold.
   const unlisted = result.unlisted && !holdsEpochPass(parts, u.league);
   return {
     league: u.league,
@@ -252,9 +251,9 @@ const fold = (
 };
 
 /**
- * S37 R11, review C1 (and 10.12.2026 for a new league's rate): the pass fails closed; the previous row or the rates
- * fallback keeps serving. Amendment 11.12.2026 (S37 R11 amendment): a new league's refused rate is a read with a refused
- * result, not a failed tick, and the job's status carries it (review W3).
+ * The pass fails closed; the previous row or the rates
+ * fallback keeps serving. A new league's refused rate is a read with a refused
+ * result, not a failed tick, and the job's status carries it.
  */
 const refusedPass = (
   parts: Parts,
@@ -270,7 +269,7 @@ const refusedPass = (
   return 'unchanged';
 };
 
-/** R27: `stored` a pass stored, `refused` a failed tick, `pending` neither (yielded). */
+/** `stored` a pass stored, `refused` a failed tick, `pending` neither (yielded). */
 const submit = (parts: Parts, u: UnderWay): TickOutcome => {
   const answer = parts.passStore.submit(
     { league: u.league, answers: u.joined, missing: missingTypes(u.pass) },
@@ -294,7 +293,7 @@ type Run = {
 };
 
 /**
- * Amendment 11.12.2026: an empty Currency answer for a league with no stored pass is poe.ninja not listing it yet, not a
+ * An empty Currency answer for a league with no stored pass is poe.ninja not listing it yet, not a
  * failure of the host: the tick yields (the 300000 ms pass hold is the retry cadence, no stand-down) until
  * UNLISTED_CAP_MS after the first such answer, then fails as before. A league with a stored pass fails as before.
  */
@@ -320,7 +319,7 @@ const unlistedOutcome = (parts: Parts, league: LeagueId): TickOutcome => {
   return 'failed';
 };
 
-/** One step of a tick: store a complete pass, stop at the pacing (R4), or download once (`more` = it joined). */
+/** One step of a tick: store a complete pass, stop at the pacing, or download once (`more` = it joined). */
 const stepOnce = async (parts: Parts, u: UnderWay, run: Run): Promise<TickOutcome | 'more'> => {
   const monoMs = parts.deps.clock.now();
   if (nextType(u.pass, monoMs) === 'complete') {
@@ -342,7 +341,7 @@ const stepOnce = async (parts: Parts, u: UnderWay, run: Run): Promise<TickOutcom
   return result.outcome === 'changed' ? 'more' : result.outcome;
 };
 
-/** Downloads while the pacing and the pass (R5, R6) allow; a tick that joined an answer is `changed` unless it ends failed. */
+/** Downloads while the pacing and the pass allow; a tick that joined an answer is `changed` unless it ends failed. */
 const downloadRun = async (parts: Parts, run: Run): Promise<TickOutcome> => {
   const u = parts.state.underWay;
   const step = u === null ? 'unchanged' : await stepOnce(parts, u, run);
@@ -352,7 +351,7 @@ const downloadRun = async (parts: Parts, run: Run): Promise<TickOutcome> => {
   return run.signal.aborted ? 'changed' : downloadRun(parts, { ...run, joinedAny: true });
 };
 
-/** S17 R1: a pass at click asks the exchange types only, the unique types join the next pass at background. */
+/** A pass at click asks the exchange types only, the unique types join the next pass at background. */
 const newUnderWay = (league: LeagueId, priority: Priority): UnderWay => ({
   league,
   pass: newPass(priority === 'click' ? NINJA_EXCHANGE_TYPES : NINJA_TYPES),
@@ -361,7 +360,7 @@ const newUnderWay = (league: LeagueId, priority: Priority): UnderWay => ({
   drifted: [],
 });
 
-/** Part D (amendment 11.12.2026): a refused new league starts no pass for REFUSED_HOLD_MS, a forced run included. */
+/** A refused new league starts no pass for REFUSED_HOLD_MS, a forced run included. */
 const refusalHeld = (parts: Parts, league: LeagueId): boolean => {
   const { refused, underWay } = parts.state;
   return (
@@ -399,7 +398,7 @@ const tickOf =
     return downloadRun(parts, { priority, signal, joinedAny: false });
   };
 
-/** The job's tick behind the store read (R30); it first samples PoE2 presence for the league's interest (R9, R33). */
+/** The job's tick behind the store read; it first samples PoE2 presence for the league's interest. */
 const jobTick = (parts: Parts) => {
   const guarded = guardTick({
     league: parts.deps.league,
@@ -415,13 +414,13 @@ const jobTick = (parts: Parts) => {
   };
 };
 
-/** The job's tick and its status warning (review W3: a refused new league's rates). */
+/** The job's tick and its status warning (a refused new league's rates). */
 const specOf = (parts: Parts) => ({
   tick: jobTick(parts),
   warning: () => (parts.state.refused === null ? null : REFUSED_WARNING),
 });
 
-/** The job's pass store, writing through the runtime's memo (R10, R13). */
+/** The job's pass store, writing through the runtime's memo. */
 const passStoreOf = (
   deps: NinjaJobDeps,
   runtime: Pick<ReturnType<typeof createNinjaRuntime>, 'onStored' | 'onHeld'>,
@@ -439,7 +438,7 @@ const passStoreOf = (
   });
 
 /**
- * The composed job: its view reads answer from memory, `runNow` shares the job's one gate (R16).
+ * The composed job: its view reads answer from memory, `runNow` shares the job's one gate.
  * Nothing runs until `start`; `stop` aborts a download in flight and drops the pass under way.
  */
 export const createNinjaJob = (deps: NinjaJobDeps) => {
@@ -482,7 +481,7 @@ export const createNinjaJob = (deps: NinjaJobDeps) => {
 
   return {
     start: job.start,
-    /** S10 R14: settles only once the job's own stop settled; the pass under way drops at once. */
+    /** Settles only once the job's own stop settled; the pass under way drops at once. */
     stop: async (): Promise<void> => {
       const stopped = job.stop();
       dropPass(parts, 'stopped');
@@ -492,9 +491,9 @@ export const createNinjaJob = (deps: NinjaJobDeps) => {
     status: job.status,
     view: runtime.view,
     passAgeOf: runtime.state.passAgeMs,
-    /** S17 R28: the served row's age when it read a unique type, from memory. */
+    /** The served row's age when it read a unique type, from memory. */
     uniquesAgeOf: runtime.uniquesAgeOf,
-    /** S17 R20, R23: the per-league EE2 blob memo keyed by row id. */
+    /** The per-league EE2 blob memo keyed by row id. */
     blobOf: runtime.blobOf,
   };
 };

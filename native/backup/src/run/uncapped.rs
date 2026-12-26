@@ -1,4 +1,4 @@
-//! Tests of the operator's `--no-cap` run (S9 R38): every closed file in R38's order, `deferred` 0,
+//! Tests of the operator's `--no-cap` run: every closed file in the order, `deferred` 0,
 //! `backup.done` naming the run uncapped, and the daily run's line unchanged.
 use super::harness::{MIB, Ran, World, argv_for, backup, copy_of, data, progress};
 use super::*;
@@ -7,7 +7,7 @@ use ew_backup::hash::sha256_hex;
 use std::error::Error;
 
 /// 15 MiB of 1 MiB closed files, 12 archive (two streams over six days) and 3 vision, and the
-/// copy paths in R38's order: archive by day then stream, then vision by name.
+/// copy paths in the order: archive by day then stream, then vision by name.
 fn fifteen_mib(world: &World) -> Vec<PathBuf> {
     let mut archive_copies = Vec::new();
     for (salt, day) in (1u8..).zip(1..=6) {

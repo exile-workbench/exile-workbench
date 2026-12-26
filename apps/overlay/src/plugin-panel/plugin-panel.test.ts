@@ -1,4 +1,4 @@
-// @layer unit. S48 D-S48-6, R14 / AC7 (renderer half): the ew-plugin-panel host lists the game's panels through main, mounts each module with its overlayApi and keeps a throwing module's error in its own box.
+// @layer unit. The ew-plugin-panel host lists the game's panels through main, mounts each module with its overlayApi and keeps a throwing module's error in its own box.
 // @vitest-environment happy-dom
 import { mount } from '@vue/test-utils';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';

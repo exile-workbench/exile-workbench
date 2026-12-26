@@ -1,4 +1,4 @@
-// @layer e2e. S41 R3: the reference files are the corpus's, and a real engine of each game proves itself on them before its first request.
+// @layer e2e. The reference files are the corpus's, and a real engine of each game proves itself on them before its first request.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fakeClock, loadScaledMs, spawnTracked } from '@exile-workbench/config/testing';

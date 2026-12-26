@@ -1,4 +1,4 @@
-// @layer unit. S39 R13-R19, AC2, AC10: the words of a label and where the labels stand: beside the rows' text, never over it, inside the page, at 100, 125 and 150 % scaling.
+// @layer unit. The words of a label and where the labels stand: beside the rows' text, never over it, inside the page, at 100, 125 and 150 % scaling.
 import { parseWith } from '@exile-workbench/contracts';
 import { VisionAnswerSchema, type VisionAnswer } from '@exile-workbench/contracts/vision';
 import { describe, expect, it } from 'vitest';

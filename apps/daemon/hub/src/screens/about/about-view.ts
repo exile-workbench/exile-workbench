@@ -1,5 +1,5 @@
-// About rows (S15a R25, amended 20.12.2026): the product, the daemon's own facts and the page's origin, every value the missing mark before the first answer.
-// The league and the data file are the selected game's (hub live check 10.12.2026; R25 predates PoE1 and names PoE2's).
+// About rows: the product, the daemon's own facts and the page's origin, every value the missing mark before the first answer.
+// The league and the data file are the selected game's.
 import type { HubGame, Status } from '@exile-workbench/contracts';
 import { GAME_LABEL, leagueOfGame } from '../../header-league.ts';
 import { MISSING, shortRevision } from '../shared/text.ts';
@@ -21,7 +21,7 @@ const dataFileOf = (s: Status, game: HubGame): Fact => {
     : ['Data file', path.split(/[\\/]/u).at(-1), path];
 };
 
-/** The seven About rows in R25's order; `s` null = no answer yet, every value the missing mark. */
+/** The seven About rows in the order; `s` null = no answer yet, every value the missing mark. */
 export const aboutRows = (s: Status | null, origin: string, game: HubGame): readonly AboutRow[] => {
   const facts: readonly Fact[] = [
     ['Product', 'Exile Workbench'],

@@ -1,4 +1,4 @@
-// The paths of both layouts: the repo's (S6 Task 23), where the branded node copy, the daemon bundle and the brand icon sit in the repo that holds APT main's build, and the installed one (S38 R10), marked by ew-install.json. Exports installPaths.
+// The paths of both layouts: the repo's, where the branded node copy, the daemon bundle and the brand icon sit in the repo that holds APT main's build, and the installed one, marked by ew-install.json. Exports installPaths.
 import { existsSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { INSTALL_MARKER } from '@exile-workbench/contracts/daemon-place';
@@ -31,7 +31,7 @@ const pathsUnder = (where: { readonly root: string; readonly found: boolean }): 
   nodeStamp: join(where.root, '.build', 'bin', 'exile-workbench-daemon.json'),
 });
 
-// S38: the installed layout, as scripts/pack/layout.mjs stages it.
+// The installed layout, as scripts/pack/layout.mjs stages it.
 const installedUnder = (root: string): InstallPaths => ({
   root,
   found: true,
@@ -43,7 +43,7 @@ const installedUnder = (root: string): InstallPaths => ({
 });
 
 /**
- * The installed root is the nearest folder at or above `appPath` holding `ew-install.json` (S38 R10). The repo root is the nearest folder at or above `appPath` holding `pnpm-workspace.yaml`, so Electron started with the
+ * The installed root is the nearest folder at or above `appPath` holding `ew-install.json`. The repo root is the nearest folder at or above `appPath` holding `pnpm-workspace.yaml`, so Electron started with the
  * app folder (`.build/vendor/apt/main`) or its file (`.../main/dist/main.js`, app path `.../dist`) finds the same root.
  */
 export const installPaths = (

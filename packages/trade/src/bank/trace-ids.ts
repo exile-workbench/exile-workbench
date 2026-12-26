@@ -1,4 +1,4 @@
-// The trace ids of grants not yet observed (R32's incident trace), per identity, family and origin, oldest first. Both
+// The trace ids of grants not yet observed (the incident trace), per identity, family and origin, oldest first. Both
 // bounds are ours: an origin keeps at most TRACE_IDS_KEPT_PER_FAMILY ids, an identity at most TRACE_ORIGINS_KEPT keys,
 // so a local caller naming a new origin on every /bank/grant cannot grow the map.
 import { TRACE_IDS_KEPT_PER_FAMILY, TRACE_ORIGINS_KEPT } from './constants.ts';

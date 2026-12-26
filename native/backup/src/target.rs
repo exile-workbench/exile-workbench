@@ -1,4 +1,4 @@
-//! The backup-folder guard (S9 R43, S10 R23): a `--backup-dir` the preflight could harm is
+//! The backup-folder guard: a `--backup-dir` the preflight could harm is
 //! refused before the lock, naming its rule.
 //!
 //! Paths compare as real paths ([`Fs::canonicalize`]), then as path keys, then by the file
@@ -70,8 +70,8 @@ fn is_root(path: &Path) -> bool {
         .all(|part| matches!(part, Component::Prefix(_) | Component::RootDir))
 }
 
-/// R43's first rule, which reads no file: the program runs it before it binds the file system to
-/// the folder, so a relative path that cannot be resolved still answers `not-absolute` (R6).
+/// The first rule, which reads no file: the program runs it before it binds the file system to
+/// the folder, so a relative path that cannot be resolved still answers `not-absolute`.
 pub fn absolute(dir: &Path) -> Result<(), Refusal> {
     if dir.is_absolute() {
         Ok(())
@@ -80,7 +80,7 @@ pub fn absolute(dir: &Path) -> Result<(), Refusal> {
     }
 }
 
-/// Judges `dir` as the backup folder of `data_dir`, rules in R43's order.
+/// Judges `dir` as the backup folder of `data_dir`, rules in the order.
 pub fn judge(fs: &impl Fs, dir: &Path, data_dir: &Path) -> Result<(), Refusal> {
     absolute(dir)?;
     // A `:` in a name is a stream (`data::$INDEX_ALLOCATION` is the data folder itself), which
@@ -189,7 +189,7 @@ fn by_identity(fs: &impl Fs, real: &Path, data: &Path) -> Result<Option<Rule>, R
                 None => Some(Rule::IsDataDir),
                 Some("archive") => Some(Rule::UnderArchive),
                 Some("vision") => Some(Rule::UnderVision),
-                // Any other folder inside, the default `<dataDir>\backups` among them (R15).
+                // Any other folder inside, the default `<dataDir>\backups` among them.
                 Some(_) => None,
             });
         }

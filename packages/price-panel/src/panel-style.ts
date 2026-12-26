@@ -1,4 +1,4 @@
-// The panel's sheet enters the page once (S20 R5): the head's last child, so it follows EE2's own sheets. The element is
+// The panel's sheet enters the page once: the head's last child, so it follows EE2's own sheets. The element is
 // found by its attribute, no module state, so a second document (a test, a reload) gets its own.
 import sheet from './panel.css?raw';
 

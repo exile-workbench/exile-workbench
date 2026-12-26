@@ -1,4 +1,4 @@
-// @layer unit. S15b AC14-AC18, R14-R18: the My market loader's reads, newest-request rule, unmount rule, banner rule and worker Badges, over a fake read of hubRead's type.
+// @layer unit. The My market loader's reads, newest-request rule, unmount rule, banner rule and worker Badges, over a fake read of hubRead's type.
 import { readFileSync } from 'node:fs'; // eslint-disable-line no-restricted-imports, local/unit-layer-io -- a read only: the contracts' own status fixture, as the shell's tests read it
 import { join } from 'node:path';
 import { ListingIdSchema, MyMarketAnswerSchema, parseJsonText } from '@exile-workbench/contracts';
@@ -49,7 +49,7 @@ const statusBody = (league: string, workers: readonly Worker[]): unknown => {
   };
 };
 
-// One row of S12b's my-market answer, as its fixture's unpriced row.
+// One row of the market-watch module's my-market answer, as its fixture's unpriced row.
 const marketRow = (id: string): unknown => ({
   listingId: id,
   firstSeenMs: NOW - 3_600_000,

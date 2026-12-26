@@ -1,4 +1,4 @@
-// @layer module. S6 R14, R15 (second amendment of 13.12.2026): what a PoE2 1.0 copy searches through ee2/0012 and ee2/0013: the physical dps of every class that rolls it, the Spirit implicit, a minimum the trade site's own number clears, a unique weapon's all Attributes id and a waystone's property order.
+// @layer module. What a PoE2 1.0 copy searches through ee2/0012 and ee2/0013: the physical dps of every class that rolls it, the Spirit implicit, a minimum the trade site's own number clears, a unique weapon's all Attributes id and a waystone's property order.
 import { readFixture } from '@exile-workbench/config/testing';
 import { LeagueIdSchema, parseJson } from '@exile-workbench/contracts';
 import { buildQuery } from '@exile-workbench/pricing';

@@ -1,4 +1,4 @@
-// @layer unit. S14 AC26, AC28, AC29, R23, R25, R26: the screen host's empty and refusal states, the header, and Stop's two-click flow, over fake reads and a fake bus (HS9).
+// @layer unit. The screen host's empty and refusal states, the header, and Stop's two-click flow, over fake reads and a fake bus.
 // @vitest-environment happy-dom
 import { readFileSync } from 'node:fs'; // eslint-disable-line no-restricted-imports, local/unit-layer-io -- a read only: the contracts' own status fixture
 import { join } from 'node:path';

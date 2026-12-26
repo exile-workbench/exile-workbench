@@ -1,4 +1,4 @@
-// @layer unit. S1 R3 / AC3: recorded ids pass their brands, itemHash equals node:crypto's sha1, and each named bad value fails.
+// @layer unit. Recorded ids pass their brands, itemHash equals node:crypto's sha1, and each named bad value fails.
 import { createHash } from 'node:crypto';
 import { readFixture } from '@exile-workbench/config/testing';
 import fc from 'fast-check';
@@ -18,7 +18,7 @@ import {
 } from './ids.ts';
 import { itemHash } from './item-hash.ts';
 
-// eslint-disable-next-line sonarjs/hashing -- R3 defines ItemHash as sha1: node:crypto is the reference itemHash is checked against
+// eslint-disable-next-line sonarjs/hashing -- ItemHash is sha1: node:crypto is the reference itemHash is checked against
 const nodeSha1 = (text: string): string => createHash('sha1').update(text, 'utf8').digest('hex');
 
 // A trade2 recording's body is JSON text: parse the wrapper, then the body.
@@ -126,7 +126,7 @@ describe('ids', () => {
     expect(GameSchema.safeParse('poe1').success).toBe(true);
   });
 
-  // S19 R11 / AC11 (branch W). Every non-ASCII case is a \u escape, so no editor normalisation can change it.
+  // Every non-ASCII case is a \u escape, so no editor normalisation can change it.
   it('CurrencyId accepts m\u00f3rrigans-insight, legacy-of-mj\u00f6lner, chaos, \u0131tem and a 64-code-point accented id and refuses Chaos, a b, a_b, the NFD form, \u0441haos, \u03bfrb, orb\u0663, \uff41, \ufb01re, the empty string and 65 code points', () => {
     for (const good of [
       'm\u00f3rrigans-insight',

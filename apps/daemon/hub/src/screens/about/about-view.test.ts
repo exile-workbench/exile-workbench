@@ -1,4 +1,4 @@
-// @layer unit. S15a AC26, R25: the About rows from a Status and the page's origin, and every value a dash before the first answer.
+// @layer unit. The About rows from a Status and the page's origin, and every value a dash before the first answer.
 import type { Status } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';
 import { aboutRows } from './about-view.ts';

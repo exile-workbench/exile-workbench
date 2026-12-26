@@ -1,4 +1,4 @@
-// The rate header tap (S6 R24): the last `x-rate-limit-*` headers GGG sent per family on the own identity, for EE2's own limiter.
+// The rate header tap: the last `x-rate-limit-*` headers GGG sent per family on the own identity, for EE2's own limiter.
 import type { Family } from '@exile-workbench/contracts';
 import type { ObserveInput } from '@exile-workbench/trade';
 

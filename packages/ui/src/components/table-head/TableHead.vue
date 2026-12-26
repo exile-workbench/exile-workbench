@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// TableHead (S14 HS6): a column's head, 12 px medium in text-2 with its first letter raised, a `th` or, with as="div", a grid's columnheader. `sort` makes it a 24 px button that emits `sort`; the mark's room is kept, so a pick moves nothing.
+// TableHead: a column's head, 12 px medium in text-2 with its first letter raised, a `th` or, with as="div", a grid's columnheader. `sort` makes it a 24 px button that emits `sort`; the mark's room is kept, so a pick moves nothing.
 import { computed } from 'vue';
 import { cn } from '../../lib/cn.ts';
 

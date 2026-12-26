@@ -1,4 +1,4 @@
-// Rule v2's vanish candidates (S18 R31): each graded PoE2 check, the archived search that answered it and the first later search of the same body.
+// Rule v2's vanish candidates: each graded PoE2 check, the archived search that answered it and the first later search of the same body.
 import type { ReadConnection } from '../read-conn.ts';
 import type { DbCell, GradingDb } from './open.ts';
 import { gradedChecks, type CheckRow } from './pairs.ts';
@@ -59,7 +59,7 @@ export const createRepeats = async (input: {
   );
 };
 
-/** Appends one batch of archived searches; only a page sorted by price goes in (R31). */
+/** Appends one batch of archived searches; only a page sorted by price goes in. */
 export const loadSearches = async (
   db: GradingDb,
   searches: readonly ArchivedSearch[],

@@ -1,4 +1,4 @@
-// @layer module. S25 R12 (fix-round W2): each store of the real pair refuses a record of the other game and writes nothing, its own game's record lands.
+// @layer module. Each store of the real pair refuses a record of the other game and writes nothing, its own game's record lands.
 // eslint-disable-next-line no-restricted-imports -- the test owns a temp data dir and lists the archive files back
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -61,7 +61,7 @@ describe('archive game guard', () => {
         error: {
           kind: 'archive',
           cause: 'corrupt',
-          detail: 'a poe2 record is not written to the poe1 archive (S25 R12)',
+          detail: 'a poe2 record is not written to the poe1 archive',
         },
       },
       {
@@ -69,7 +69,7 @@ describe('archive game guard', () => {
         error: {
           kind: 'archive',
           cause: 'corrupt',
-          detail: 'a poe1 record is not written to the poe2 archive (S25 R12)',
+          detail: 'a poe1 record is not written to the poe2 archive',
         },
       },
     ]);

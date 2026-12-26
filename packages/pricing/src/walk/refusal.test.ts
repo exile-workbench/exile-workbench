@@ -1,11 +1,11 @@
-// @layer unit. S4 Task 11 (spec "Refusal mapping", R37): every row of the table, and a refusal carries the spend and the tape.
+// @layer unit. Every row of the table, and a refusal carries the spend and the tape.
 import { PRICE_REFUSAL_STATUS } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';
 import type { PricingRefusalKind } from '../types.ts';
 import { errorTextOf, refuse, refusalKindOf, type RefusalCause } from './refusal.ts';
 import type { Step } from './state.ts';
 
-/** The spec's table, in its order: cause, kind. */
+/** The mapping, in its order: cause, kind. */
 const TABLE = [
   ['no-sendable-stat', 'no-searchable-stat'],
   ['not-ported', 'not-ported'],

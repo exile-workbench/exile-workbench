@@ -1,4 +1,4 @@
-// The panel's league notice door (S16 R41, R42, amendment of 09.12.2026): the game's league watch through main's
+// The panel's league notice door: the game's league watch through main's
 // GET /ew/status, and Switch or Dismiss through main's POST /ew/league, which adds the token. A switch is done only once
 // /status names the new league.
 import {

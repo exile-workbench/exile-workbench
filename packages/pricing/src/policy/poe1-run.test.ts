@@ -1,4 +1,4 @@
-// @layer unit. S23 AC13 (R19), S30 R3 (S23 AC17 inverted, D-S30P-5): a PoE1 walk refuses no-rates without divine at 0
+// @layer unit. A PoE1 walk refuses no-rates without divine at 0
 // searches and runs with divine and no exalted; with a learned view it ranks by it and asks the count oracle, and its run
 // still carries the rungs.
 import { LeagueIdSchema, type Trade2Listing } from '@exile-workbench/contracts';
@@ -53,7 +53,7 @@ const ninjaView = (): NinjaView => ({
   storeReason: null,
 });
 
-/** The synthetic port: S4's body builder stands in for APT's (game-data's) in a pricing unit test. */
+/** The synthetic port: the body builder stands in for APT's (game-data's) in a pricing unit test. */
 const poe1Request: NonNullable<RunContext['poe1Request']> = (input, active) =>
   buildQuery(input, active);
 

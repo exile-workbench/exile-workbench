@@ -1,4 +1,4 @@
-// @layer unit. S6 Task 3: the PoE2 corpus is a byte copy of the old pricer's, every file listed in SOURCE.md with its source and sha256.
+// @layer unit. The PoE2 corpus is a byte copy of the old pricer's, every file listed in SOURCE.md with its source and sha256.
 import { createHash } from 'node:crypto';
 import { readFixture } from '@exile-workbench/config/testing';
 import { describe, expect, it } from 'vitest';

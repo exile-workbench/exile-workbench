@@ -1,4 +1,4 @@
-// @layer module. S35 R11 (AC11): only the builds module and the store's builds folder write build_runs, build_characters and
+// @layer module. Only the builds module and the store's builds folder write build_runs, build_characters and
 // build_sightings; a write is a Kysely insertInto/updateTable/deleteFrom/replaceInto or an INSERT/UPDATE/DELETE/REPLACE text.
 import { describe, expect, it } from 'vitest';
 import { repoRoot } from './cruise.ts';

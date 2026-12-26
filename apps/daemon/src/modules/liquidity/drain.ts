@@ -1,4 +1,4 @@
-// S13 R11, R14, R14a, R15, R15a, R40, R41: the drain. It learns every unconsumed run row in id order, one op per run,
+// The drain. It learns every unconsumed run row in id order, one op per run,
 // in chunks of 50 read through the `liquidity.unconsumed` heavy read, one drain at a time, after ready and after
 // each priced run. Learning never delays an answer: the trigger is synchronous and the drain runs on its own.
 import type { Status } from '@exile-workbench/contracts';
@@ -13,9 +13,9 @@ import {
 } from '@exile-workbench/store';
 import { parseRun } from './parse-run.ts';
 
-/** R14: at most 50 rows per heavy read. */
+/** At most 50 rows per heavy read. */
 const CHUNK = 50;
-/** R15a: the third op-only failure of one run gives it up. */
+/** The third op-only failure of one run gives it up. */
 const GIVE_UP_AT = 3;
 
 type LiquidityStatus = NonNullable<Status['liquidity']>;
@@ -33,17 +33,17 @@ type DrainDeps = {
   readonly reads: Pick<Reads, 'run'>;
   readonly liquidity: Pick<LiquidityStore, 'progress' | 'learn' | 'consume'>;
   readonly learner: StoreLearner;
-  /** R41: chunk boundaries yield the event loop only; no wall or monotonic read decides anything here. */
+  /** Chunk boundaries yield the event loop only; no wall or monotonic read decides anything here. */
   readonly yieldMacrotask: () => Promise<void>;
   readonly logger: DrainLogger;
 };
 
 export type Drain = {
-  /** R14a: starts a drain, or marks one pending while a drain runs. Never awaits. */
+  /** Starts a drain, or marks one pending while a drain runs. Never awaits. */
   readonly trigger: () => void;
-  /** R40, from memory. */
+  /** From memory. */
   readonly status: () => LiquidityStatus;
-  /** S30 R1: the code of the last failed read or thrown loop (its text stays in the log), null once a drain ended with none; from memory. */
+  /** The code of the last failed read or thrown loop (its text stays in the log), null once a drain ended with none; from memory. */
   readonly lastError: () => string | null;
   /** Ends the drain after its current op and awaits it. */
   readonly stop: () => Promise<void>;
@@ -66,7 +66,7 @@ const logReport = (logger: DrainLogger, checkId: number, report: LearnReport): v
 const detailOf = (failure: LearnFailure): string =>
   failure.kind === 'op' ? failure.detail : `${failure.code}: ${failure.detail}`;
 
-/** P9: the rows a call saw and did not consume; a full chunk may hide more behind it. */
+/** The rows a call saw and did not consume; a full chunk may hide more behind it. */
 const backlogOf = (read: number, stoppedAt: number | null): number => {
   if (stoppedAt === null) {
     return 0;
@@ -85,7 +85,7 @@ class DrainRunner {
   private active = false;
   private pending = false;
   private stopped = false;
-  // R15a: op-only failures per run, this process only (a restart resets them).
+  // op-only failures per run, this process only (a restart resets them).
   private readonly failures = new Map<number, number>();
   private readonly memory: {
     backlog: number;
@@ -193,7 +193,7 @@ class DrainRunner {
     return parsed.data;
   }
 
-  /** R15a: a retryable store failure never counts; the next trigger retries. */
+  /** A retryable store failure never counts; the next trigger retries. */
   private onRetry(checkId: number, failure: LearnFailure): boolean {
     this.deps.logger.warn({ event: 'liquidity.not_learned', checkId, error: detailOf(failure) });
     const held = this.failures.get(checkId);
@@ -257,7 +257,7 @@ class DrainRunner {
     return true;
   }
 
-  /** A run R11 consumes without learning: skipped or unreadable. */
+  /** A run consumed without learning: skipped or unreadable. */
   private async consumeEntry(gen: number, checkId: number, entry: ConsumedEntry): Promise<boolean> {
     const consumed = await this.deps.liquidity.consume({ ...entry, gen });
     if (!consumed.ok) {
@@ -333,7 +333,7 @@ class DrainRunner {
       this.pending = false;
       const end = await this.drainCall();
       await this.deps.yieldMacrotask();
-      // R14a: a full chunk reads on; a short one reads once more only when a trigger came meanwhile.
+      // A full chunk reads on; a short one reads once more only when a trigger came meanwhile.
       if (this.ended(end)) {
         return;
       }

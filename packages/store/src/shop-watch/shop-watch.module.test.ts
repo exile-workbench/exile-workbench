@@ -1,4 +1,4 @@
-// @layer module. The shop-watch store over the real writer behind the statement guard (S12a R17, R26, AC18, AC27).
+// @layer module. The shop-watch store over the real writer behind the statement guard.
 import type Database from 'better-sqlite3';
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';
@@ -149,7 +149,7 @@ describe('shop-watch store', () => {
         gone_poll_id: 2,
       },
     ]);
-    // A re-sighting clears the stamp and names it (R21).
+    // A re-sighting clears the stamp and names it.
     expect(await h.record(poll(3_000, ['a3']))).toEqual({
       ok: true,
       value: { pollId: 3, relisted: [{ listingId: 'a3', goneAtPollId: 2 }] },

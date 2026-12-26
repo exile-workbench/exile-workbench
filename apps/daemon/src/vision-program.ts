@@ -1,4 +1,4 @@
-// The vision program on this PC (S39 R20): ew-vision.exe beside the daemon, run only when it is the file its sha256 file names; outside the module because the build writes both: PROGRAM, PROGRAM_HASH, findProgram.
+// The vision program on this PC: ew-vision.exe beside the daemon, run only when it is the file its sha256 file names; outside the module because the build writes both: PROGRAM, PROGRAM_HASH, findProgram.
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 import type { Result } from '@exile-workbench/contracts';

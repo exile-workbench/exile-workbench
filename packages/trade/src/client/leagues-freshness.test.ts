@@ -1,4 +1,4 @@
-// @layer module. S3 R26 and S22 R5 (amendment of 10.12.2026): a held leagues answer with no challenge league is fresh for
+// @layer module. A held leagues answer with no challenge league is fresh for
 // 300000 ms, one with a challenge league for 3600000 ms; a forced read skips the memory. Recorded lists, fake clock.
 import { readFixture } from '@exile-workbench/config/testing';
 import { describe, expect, it } from 'vitest';
@@ -17,7 +17,7 @@ import type { CallInput } from './types.ts';
 
 /** PoE2 on 09.12.2026: Standard and Hardcore only (apps/daemon/src/modules/settings/fixtures/PROVENANCE.md). */
 const ENDED = 'apps/daemon/src/modules/settings/fixtures/trade2-leagues-2026-12-09.json';
-/** PoE2 on 31.10.2026: Forbidden Rites first (probe 34). */
+/** PoE2 on 31.10.2026: Forbidden Rites first. */
 const R1 = 'packages/contracts/fixtures/trade2/r1.json';
 /** PoE1 on 28.08.2026, during Allflame (the settings fixtures' PROVENANCE.md). */
 const ALLFLAME = 'apps/daemon/src/modules/settings/fixtures/poe1-leagues-2026-08-28.json';
@@ -61,7 +61,7 @@ const rig = (answers: Answers) => {
   };
   const transport = createFakeTransport(script);
   const deps = fakeClientDeps({ transport, bank, archive: createMemoryArchive(), clock });
-  // S22 R1: one client per game over the same deps, as the composition root builds them.
+  // One client per game over the same deps, as the composition root builds them.
   const clients = {
     poe2: createTradeClient(deps, { game: 'poe2' }),
     poe1: createTradeClient(deps, { game: 'poe1' }),

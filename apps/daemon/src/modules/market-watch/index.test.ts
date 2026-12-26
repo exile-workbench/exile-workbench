@@ -1,4 +1,4 @@
-// @layer module. The market-watch module over a hand-built context (S12b R16, R21): one job through ctx.jobs, the
+// @layer module. The market-watch module over a hand-built context: one job through ctx.jobs, the
 // /my-market route, the module after shop-watch, and a settings section out of range failing its start.
 import { fileURLToPath } from 'node:url';
 import { readFixture } from '@exile-workbench/config/testing';
@@ -145,7 +145,7 @@ const rig = (
   return { ctx: { ...ctx, ...over(ctx) }, specs };
 };
 
-// S12b Task 13's recorded pair (the user's listing), archived as a fetch line's result[0].
+// The recorded pair, archived as a fetch line's result[0].
 const PAIR = readFixture(
   'packages/game-data/test/fixtures/poe2/listings/kraken-loop-pearl-ring.fetch.json',
 );
@@ -347,7 +347,7 @@ describe('market-watch module', () => {
     expect(rows).toEqual([['run', 'no-market', null]]);
   });
 
-  // D18 (13.12.2026): none of them has an exchange record, the pass line alone makes it an item of the exchange.
+  // None of them has an exchange record, the pass line alone makes it an item of the exchange.
   it.each([
     { name: "Dialla's Desire", row: LINEAGE_ROW },
     {
@@ -372,7 +372,7 @@ describe('market-watch module', () => {
     expect((await tickOver(LINEAGE_ROW, thin)).rows).toEqual([['refused', null, 'exchange-kind']]);
   });
 
-  // S19 D18 (14.12.2026): a row would hold the listing 48 h on what the pass could not say.
+  // A row would hold the listing 48 h on what the pass could not say.
   it.each([
     { name: 'a lineage gem', row: LINEAGE_ROW },
     { name: 'a logbook', row: LOGBOOK_ROW },

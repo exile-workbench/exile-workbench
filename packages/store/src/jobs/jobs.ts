@@ -1,4 +1,4 @@
-// The jobs store (S10 R5, R10, R16): one facade over the job_runs writes and reads and the job_state put and get, the Store's `jobs` member.
+// The jobs store: one facade over the job_runs writes and reads and the job_state put and get, the Store's `jobs` member.
 import type Database from 'better-sqlite3';
 import type { StoreClocks, StoreLogger } from '../deps.ts';
 import type { Writer } from '../writer/writer.ts';
@@ -6,13 +6,13 @@ import { createJobRuns, type JobRuns } from './runs.ts';
 import { createJobState, type JobState } from './state.ts';
 
 export type JobsStoreDeps = {
-  /** The Store's gated writer: a write after close answers the closed refusal (S5 R18). */
+  /** The Store's gated writer: a write after close answers the closed refusal. */
   readonly writer: Writer;
-  /** The main-thread read connection (S5 R25). */
+  /** The main-thread read connection. */
   readonly readDb: Database.Database;
   readonly clocks: StoreClocks;
   readonly logger: StoreLogger;
-  /** S5 R25: times each read. Untimed when absent. */
+  /** Times each read. Untimed when absent. */
   readonly timed?: <T>(name: string, read: () => T) => T;
 };
 

@@ -1,4 +1,4 @@
-// The MCP face of the pob module (S40 R24): the commands' tools over Streamable HTTP with no session, a fresh SDK server per request.
+// The MCP face of the pob module: the commands' tools over Streamable HTTP with no session, a fresh SDK server per request.
 import { toNodeHandler } from '@modelcontextprotocol/node';
 import { createMcpHandler } from '@modelcontextprotocol/server';
 import { createToolServer, type ToolServerDeps } from '@exile-workbench/pob/host';
@@ -20,7 +20,7 @@ export const createMcpFace = (deps: McpDeps): ServeMcp => {
     () => createToolServer({ ...deps, name: 'exile-workbench-pob' }),
     {
       onerror,
-      // An event stream sends a comment every 15 s, so a client does not give up on a command of minutes (D15).
+      // An event stream sends a comment every 15 s, so a client does not give up on a command of minutes.
       responseMode: 'sse',
       // Nothing changes to listen to, and an open stream would hold the daemon's stop for its whole drain.
       maxSubscriptions: 0,

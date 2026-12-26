@@ -1,4 +1,4 @@
-// A scripted child for the workers e2e tests (S10 AC5, AC6, AC8, AC9, D-S10P-4), run as `process.execPath scripted-child.ts <mode> ...`.
+// A scripted child for the workers e2e tests, run as `process.execPath scripted-child.ts <mode> ...`.
 // Modes: `progress <lines...>` prints each line on stdout. `exit <code>` exits with it. `sleep <ms>` waits, then exits 0.
 // `stderr <count> [len]` prints count stderr lines of len characters. `flood` prints one endless stdout line until killed.
 // `bytes <hex...>` writes each hex chunk to stdout as raw bytes, a pause between chunks, so the reader sees them apart.
@@ -10,7 +10,7 @@ const DEFAULT_LEN = 10;
 
 const pause = async (ms: number): Promise<void> =>
   new Promise<void>((resolve) => {
-    // eslint-disable-next-line no-restricted-globals -- the test driver's real timer: a sleeping child and chunk pauses (S10 AC8)
+    // eslint-disable-next-line no-restricted-globals -- the test driver's real timer: a sleeping child and chunk pauses
     setTimeout(resolve, ms);
   });
 

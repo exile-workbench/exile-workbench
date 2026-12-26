@@ -1,6 +1,6 @@
-// The PoE1 adapter (S24 R11, S21 "The adapter seam"; Adapter pattern): a PanelHost (APT's IPC through register.ts) as
+// The PoE1 adapter (Adapter pattern): a PanelHost (APT's IPC through register.ts) as
 // the price panel's PriceGameAdapter for poe1. No panel logic: the body is request.ts's, the unit words are the one
-// currency-name map's (R15), the door is main's own /ew/price. Exports createPoe1Adapter.
+// currency-name map's, the door is main's own /ew/price. Exports createPoe1Adapter.
 import type { PanelHost, PriceGameAdapter } from '@exile-workbench/price-panel/adapter';
 import { currencyName } from '../currency-name/names.ts';
 import { poe1Request, type Poe1Unit } from './request.ts';

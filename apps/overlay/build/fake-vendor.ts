@@ -1,4 +1,4 @@
-// Throwaway git repos for the vendor tests (S6 R1, AC1): a fake upstream repo, a fake superproject that pins it as a submodule, all offline under a temp folder.
+// Throwaway git repos for the vendor tests: a fake upstream repo, a fake superproject that pins it as a submodule, all offline under a temp folder.
 import { spawnSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';

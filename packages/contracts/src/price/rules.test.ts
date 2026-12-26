@@ -1,4 +1,4 @@
-// @layer unit. S1 R15, AC15: each status-rule mutation row fails with a ContractViolation on four page cases, as a PriceRun and as a PriceAnswer.
+// @layer unit. Each status-rule mutation row fails with a ContractViolation on four page cases, as a PriceRun and as a PriceAnswer.
 // A PriceRun for a case is run-ring.json with the case response's shared members laid over it (status, price, divine,
 // basis, band, comparables, queryId, rung, spend, warnings, rates, ratesFrom, league, game and the optional
 // stack, thin, unidentified, uniqueCandidates); a non-null answer floor is widened with empty droppedIdentity and asks.
@@ -41,7 +41,7 @@ const SHARED = [
 
 type Row = { readonly label: string; readonly patch: Members; readonly path: string };
 
-// AC15's rows. Each patch sets the status the rule belongs to, so it breaks that rule on every case.
+// Each patch sets the status the rule belongs to, so it breaks that rule on every case.
 const ROWS: readonly Row[] = [
   { label: 'status ok with price null', patch: { status: 'ok', price: null }, path: 'price' },
   {

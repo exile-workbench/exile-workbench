@@ -1,4 +1,4 @@
-// S13 R34: what a fetched trade2 listing carries for the count oracle: its hashed stat ids and its best roll per id
+// What a fetched trade2 listing carries for the count oracle: its hashed stat ids and its best roll per id
 // (`Ladder/Suggest/CountOracle.cs:146-310`, the PoE2 domains `ListingModDomains.cs:22-30`).
 import { z } from 'zod';
 
@@ -13,10 +13,10 @@ export const HASHED_DOMAINS = [
 ] as const;
 /** Each also counts as its `explicit.` twin (the query folds the crafting types into explicit). */
 const ALIASED = ['fractured', 'desecrated', 'crafted'] as const;
-/** R34: the arrays a roll is read from. No `runeMods` (#541): a rune is a socketed addition, not the item's roll. */
+/** The arrays a roll is read from. No `runeMods`: a rune is a socketed addition, not the item's roll. */
 const READ_ARRAYS = ['explicitMods', 'implicitMods', 'enchantMods', 'veiledMods'] as const;
 
-/** R39's reader as the oracle reads it: the pseudo ids it folds, a listing's folded total, the sign of a line. */
+/** The reader as the oracle reads it: the pseudo ids it folds, a listing's folded total, the sign of a line. */
 export type PseudoReader = {
   readonly folds: ReadonlySet<string>;
   readonly totalOf: (listing: ListingLike, id: string) => number | null;
@@ -133,7 +133,7 @@ const familyOf = (id: string): { readonly family: string; readonly aliased: bool
 };
 
 /**
- * R34: the best (largest) roll per id over the read arrays, negated where `reader.flips` says trade indexes the line
+ * The best (largest) roll per id over the read arrays, negated where `reader.flips` says trade indexes the line
  * negated, unsigned with no reader. An aliased roll is summed into its `explicit.` twin with the twin's own rolls.
  */
 export const bestRolls = (

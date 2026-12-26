@@ -1,4 +1,4 @@
-// The shop-watch tick and its job spec per game (S12a R1-R3, R14, R16, R18, R33, S28 R3): one walk of the watched account's shop,
+// The shop-watch tick and its job spec per game: one walk of the watched account's shop,
 // the sweep when the walk fell short, describe and the account check, then one poll write and the peer's update.
 import type { Game, LeagueId, ListingId } from '@exile-workbench/contracts';
 import type { ShopPollView, ShopWatchStore } from '@exile-workbench/store';
@@ -11,16 +11,16 @@ import { writePoll } from './poll.ts';
 import { needsSweep, sweepShop, type SweepResult } from './sweep.ts';
 import { SHOP_ORIGIN, walkShop, type WalkResult } from './walk.ts';
 
-/** S28 R3: the PoE1 job's name and bank origin. */
+/** The PoE1 job's name and bank origin. */
 export const SHOP_ORIGIN_POE1 = 'shop-watch-poe1';
 
-/** What a game's job differs by: PoE2's is R2 word for word, PoE1's pauses while PoE2 runs (S28 R7). */
+/** What a game's job differs by: PoE1's pauses while PoE2 runs. */
 const JOB_OF = {
   poe2: { name: SHOP_ORIGIN, presence: { policy: 'ignore', unknown: 'run' } },
   poe1: { name: SHOP_ORIGIN_POE1, presence: { policy: 'pause-while-other-game', unknown: 'run' } },
 } as const satisfies Readonly<Record<Game, Pick<InProcessSpec, 'name' | 'presence'>>>;
 
-/** R2's schedule, word for word. */
+/** The schedule. */
 export const shopWatchJobSpec = (o: {
   /** Absent = poe2. */
   readonly game?: Game;
@@ -44,17 +44,17 @@ export const shopWatchJobSpec = (o: {
 type ShopTrade2 = Pick<Trade2Client, 'ownShopSearch' | 'fetch'>;
 
 export type ShopTickDeps = {
-  /** S28 R3: the bank origin of every request, absent = PoE2's. */
+  /** The bank origin of every request, absent = PoE2's. */
   readonly origin?: string;
   readonly trade2: () => ShopTrade2 | undefined;
   readonly store: ShopWatchStore;
   readonly ownAccounts: () => readonly string[];
   readonly league: () => LeagueId | null;
-  /** The daemon clock's sleep: rejects once the signal aborts (R33). */
+  /** The daemon clock's sleep: rejects once the signal aborts. */
   readonly sleep: (ms: number, signal: AbortSignal) => Promise<void>;
   readonly wallMs: () => number;
   readonly log: JobLog;
-  /** After the poll's commit only (R18). */
+  /** After the poll's commit only. */
   readonly onCommitted: (view: ShopPollView, account: string) => void;
 };
 
@@ -73,7 +73,7 @@ type Targeted =
   | { readonly kind: 'skip'; readonly reason: 'no-account' | 'no-league' }
   | { readonly kind: 'target'; readonly target: Target };
 
-/** R1: the first non-empty name, read once per tick, and the league; else the skip reason. */
+/** The first non-empty name, read once per tick, and the league; else the skip reason. */
 const targetOf = (deps: ShopTickDeps): Targeted => {
   const account = deps.ownAccounts().find((name) => name !== '');
   if (account === undefined) {
@@ -85,10 +85,10 @@ const targetOf = (deps: ShopTickDeps): Targeted => {
     : { kind: 'target', target: { league, account } };
 };
 
-/** Read at each step: the signal may abort while any await runs (R33). */
+/** Read at each step: the signal may abort while any await runs. */
 const isStopped = (signal: AbortSignal): boolean => signal.aborted;
 
-/** R16: the account's unstamped rows the walk did not enumerate, null on a read error. */
+/** The account's unstamped rows the walk did not enumerate, null on a read error. */
 const sweepOf = async (run: Run, walk: Walked): Promise<SweepResult | null | 'read-failed'> => {
   if (!needsSweep(walk.total, walk.ids.length) || walk.firstQueryId === null) {
     return null;
@@ -128,7 +128,7 @@ const describeOf = async (
     },
   );
 
-/** R14: a verdict that ends the tick before any write, null when the poll may be written. */
+/** A verdict that ends the tick before any write, null when the poll may be written. */
 const refusalOf = (
   run: Run,
   verdict: DescribeVerdict,
@@ -147,7 +147,7 @@ const refusalOf = (
   }
 };
 
-/** R17, R18: one poll write, the peer told after its commit. */
+/** One poll write, the peer told after its commit. */
 const written = async (
   run: Run,
   parts: {
@@ -176,7 +176,7 @@ const written = async (
   return poll.value.outcome;
 };
 
-/** The walk's poll: sweep, describe and check, write. An abort at any wait writes nothing (R33). */
+/** The walk's poll: sweep, describe and check, write. An abort at any wait writes nothing. */
 const pollOf = async (run: Run, walk: Walked): Promise<TickOutcome> => {
   const sweep = await sweepOf(run, walk);
   if (sweep === 'read-failed') {
@@ -206,7 +206,7 @@ const walkOf = async (run: Run): Promise<TickOutcome> => {
   return isStopped(run.signal) ? 'yielded' : pollOf(run, walk);
 };
 
-/** One tick (R1-R3): skip, yield with no client, else walk and poll. */
+/** One tick: skip, yield with no client, else walk and poll. */
 export const createShopTick = (
   deps: ShopTickDeps,
 ): ((signal: AbortSignal) => Promise<TickOutcome>) => {

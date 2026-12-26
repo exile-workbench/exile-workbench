@@ -1,4 +1,4 @@
-// The stash searches that follow his build in the stash-search widget (S6 R53, ee2/0016): asked for while the widget is on the screen and again until they are measured on the character he plays, for a hotkey once at load and at each focus of the overlay, never on a click; the widget's button and EE2's hotkey take the same text. Exports useDeadlySearch, shownSearch, deadlySlot.
+// The stash searches that follow his build in the stash-search widget (ee2/0016): asked for while the widget is on the screen and again until they are measured on the character he plays, for a hotkey once at load and at each focus of the overlay, never on a click; the widget's button and EE2's hotkey take the same text. Exports useDeadlySearch, shownSearch, deadlySlot.
 import { WaystoneDangersSchema, type WaystoneDangers } from '@exile-workbench/contracts/pob';
 import type { DoorFetch } from '@exile-workbench/price-panel/adapter';
 import { onUnmounted, shallowRef, watch, type ShallowRef } from 'vue';

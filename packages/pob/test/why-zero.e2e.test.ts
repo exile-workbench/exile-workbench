@@ -1,4 +1,4 @@
-// @layer e2e. S41 AC11, R16: why nothing moved, one candidate a reason, through `rank` on the real PoB.
+// @layer e2e. Why nothing moved, one candidate a reason, through `rank` on the real PoB.
 import { loadScaledMs } from '@exile-workbench/config/testing';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { plain } from './kinds-items.testkit.ts';

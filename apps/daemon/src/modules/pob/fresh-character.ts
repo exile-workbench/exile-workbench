@@ -1,4 +1,4 @@
-// Keeps an import of the PoE2 character he plays fresh (S40 R31): begun by an ask for a waystone's dangers alone, once an hour at most, never waited for: createFreshCharacter.
+// Keeps an import of the PoE2 character he plays fresh: begun by an ask for a waystone's dangers alone, once an hour at most, never waited for: createFreshCharacter.
 import type { Result } from '@exile-workbench/contracts';
 import type { GameCharacter, WaystoneDangers } from '@exile-workbench/contracts/pob';
 import type { DoorsPort, Pob } from '@exile-workbench/pob';

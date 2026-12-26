@@ -1,4 +1,4 @@
-// The EE2 core bundle's command (S6 R14): node packages/game-data/build/bundle-ee2-core.ts builds packages/game-data/generated/ee2-core.mjs when it is missing or its key changed, and prints its URL.
+// The EE2 core bundle's command: node packages/game-data/build/bundle-ee2-core.ts builds packages/game-data/generated/ee2-core.mjs when it is missing or its key changed, and prints its URL.
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ensureEe2CoreBundle } from './ensure-bundle.ts';

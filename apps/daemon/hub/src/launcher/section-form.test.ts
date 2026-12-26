@@ -1,4 +1,4 @@
-// @layer module. S16 R18 (as launcher.test.ts, D-S16-X8): a field that may hold nothing looks off while it does.
+// @layer module. A field that may hold nothing looks off while it does.
 // @vitest-environment happy-dom
 import type { SettingsSection } from '@exile-workbench/contracts';
 import { mount } from '@vue/test-utils';

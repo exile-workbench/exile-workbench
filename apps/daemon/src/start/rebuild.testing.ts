@@ -1,4 +1,4 @@
-// Test double (S26 fix round W4): the daemon clock of the rebuild tests, over a wall the test holds.
+// Test double: the daemon clock of the rebuild tests, over a wall the test holds.
 // eslint-disable-next-line no-restricted-imports -- the test clock fires its short timers on a real macrotask
 import { setImmediate as onMacrotask } from 'node:timers';
 import type { Clock } from '../adapters/clock.ts';

@@ -1,4 +1,4 @@
-// @layer module. S48 D-S48-7, R2, R21 / AC8 (daemon half): PUT /settings/plugins through the daemon's server and guards writes the `plugins` section, and the next start's enabled set reads it.
+// @layer module. PUT /settings/plugins through the daemon's server and guards writes the `plugins` section, and the next start's enabled set reads it.
 import type { FastifyInstance } from 'fastify';
 import { pino } from 'pino';
 import { describe, expect, it } from 'vitest';

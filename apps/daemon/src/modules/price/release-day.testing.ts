@@ -1,4 +1,4 @@
-// Test doubles (release-day rehearsal): S8's peer over a test store's stored passes, a stored pass row, a bulk-exchange
+// Test doubles (release-day rehearsal): the ninja module's peer over a test store's stored passes, a stored pass row, a bulk-exchange
 // answer, a scripted trade market and a drive that turns both the store's fake clock and Fastify's real macrotasks.
 import {
   CurrencyIdSchema,
@@ -60,7 +60,7 @@ export type World = {
 
 type PassInsert = Parameters<NinjaStore['insertPass']>[0];
 
-/** Six bulk-exchange listings, each `pay` of `have` for one `want`: one answer the exchange rung reads (S37 R8). */
+/** Six bulk-exchange listings, each `pay` of `have` for one `want`: one answer the exchange rung reads. */
 const exchangeAnswer = (have: CurrencyId, want: CurrencyId, pay: number) =>
   Trade2ExchangeAnswerSchema.parse({
     id: 'Q1',
@@ -152,7 +152,7 @@ const firstPassOf = ({ firstPass }: World): Pick<ViewInput, 'fill' | 'heldCurren
 };
 
 /**
- * S8's peer over the store: each view reads the league's newest stored pass (per league, as the ninja runtime does)
+ * The ninja module's peer over the store: each view reads the league's newest stored pass (per league, as the ninja runtime does)
  * and builds the view; the rate table is pricing's own `rateTableOf`.
  */
 const ninjaPeer = (
@@ -282,7 +282,7 @@ const recordingStore = (real: TestStore['store'], rows: AskRow[]): BaseContext['
   health: health({ writable: true, nowMs: NOW_MS }),
 });
 
-/** The module's context over a temp store (its real cache query) and S8's peer over that store's stored passes. */
+/** The module's context over a temp store (its real cache query) and the ninja module's peer over that store's stored passes. */
 const contextOf = (world: World, data: GameData) => {
   const sent: string[] = [];
   const rows: AskRow[] = [];

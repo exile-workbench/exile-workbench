@@ -1,4 +1,4 @@
-// @layer unit. The window model: AC6 the window identity (R4), AC9 the two-step hold and settle with its release stamp (R6).
+// @layer unit. The window model: the window identity, the two-step hold and settle with its release stamp.
 import { describe, expect, it } from 'vitest';
 import type { ParsedRate } from './headers.ts';
 import { resync } from './resync.ts';

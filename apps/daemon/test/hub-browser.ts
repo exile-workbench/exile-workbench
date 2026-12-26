@@ -1,4 +1,4 @@
-// The Hub render driver for e2e tests (S14 AC30, S16): a Chromium-family browser headless on a temp profile, windowless, driven by a minimal CDP client of its own. Each profile's name carries the owning test process's pid, so a run first ends and removes the profiles of dead owners; close ends the browser by its profile path, since Edge relaunches under another pid.
+// The Hub render driver for e2e tests: a Chromium-family browser headless on a temp profile, windowless, driven by a minimal CDP client of its own. Each profile's name carries the owning test process's pid, so a run first ends and removes the profiles of dead owners; close ends the browser by its profile path, since Edge relaunches under another pid.
 // eslint-disable-next-line no-restricted-imports -- the driver owns its temp profile folder and writes the screenshots the checkpoint reads
 import { mkdir, mkdtemp, readFile, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';

@@ -1,4 +1,4 @@
-// @layer unit. The variant guess (#337, `old: Stash/StashPricer.cs` GuessVariant): the item's own lines elect ONE of the
+// @layer unit. The variant guess (`old: Stash/StashPricer.cs` GuessVariant): the item's own lines elect ONE of the
 // lines the unique rules could not tell apart, or nothing. Cases: the agent-ninja-prices.json pools and the old rule's edges.
 import { describe, expect, it } from 'vitest';
 import { guessVariant } from './variant-guess.ts';

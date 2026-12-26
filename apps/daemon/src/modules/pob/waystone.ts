@@ -1,4 +1,4 @@
-// What a copied waystone takes from the player's build (S40 R29): one measurement at a time, the newest ask ends the older one: createWaystoneAsk, measureOver, WAYSTONE_OFF.
+// What a copied waystone takes from the player's build: one measurement at a time, the newest ask ends the older one: createWaystoneAsk, measureOver, WAYSTONE_OFF.
 import type { Result } from '@exile-workbench/contracts';
 import type {
   WaystoneDanger,
@@ -37,7 +37,7 @@ export type WaystoneBench = {
 };
 
 export type WaystoneParts = WaystoneBench & {
-  /** R31. It answers at once: no ask waits for the import it begins. */
+  /** It answers at once: no ask waits for the import it begins. */
   readonly refreshOf: RefreshOf;
 };
 

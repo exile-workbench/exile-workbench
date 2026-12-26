@@ -1,4 +1,4 @@
-// @layer module. S18 R15-R22, AC16-AC19, AC21, AC22: step 4 over a temp data folder, a migrated state file and an export-pg stream, through real DuckDB.
+// @layer module. Step 4 over a temp data folder, a migrated state file and an archive stream of the older format, through real DuckDB.
 import { describe, expect, it } from 'vitest';
 import { TruthRuleSchema } from '@exile-workbench/pricing';
 import { checkRow, type Row } from '../../../../test/grading-seed.ts';

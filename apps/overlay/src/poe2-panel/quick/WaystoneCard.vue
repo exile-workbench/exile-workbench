@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// What a copied waystone does to the player's build (S20 R32): the card under the price of the PoE2 quick widget, asked for apart from the price.
+// What a copied waystone does to the player's build: the card under the price of the PoE2 quick widget, asked for apart from the price.
 import type { DoorFetch, PanelItem } from '@exile-workbench/price-panel/adapter';
 import { computed } from 'vue';
 import { createClock } from '../../adapters/clock.ts';

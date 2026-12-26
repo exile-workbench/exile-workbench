@@ -1,4 +1,4 @@
-// @layer unit. S18 R23: every amount converts through the graded check's own rates.
+// @layer unit. Every amount converts through the graded check's own rates.
 import { describe, expect, it } from 'vitest';
 import { toChaos } from './convert.ts';
 

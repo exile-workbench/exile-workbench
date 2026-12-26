@@ -1,6 +1,6 @@
-// The sales-watch store (S12c R10, R14, R15, R18): record submits one ledger op and answers at its commit, each read
-// runs on the read connection and answers Err(store.read) on any failure, never an empty answer (S5 R14).
-// Neither table is a DERIVERS entry in M2 (E-S12c-15): the backup is the only copy.
+// The sales-watch store: record submits one ledger op and answers at its commit, each read
+// runs on the read connection and answers Err(store.read) on any failure, never an empty answer.
+// Neither table is a DERIVERS entry: the backup is the only copy.
 import type Database from 'better-sqlite3';
 import type { Result } from '@exile-workbench/contracts';
 import type { StoreClocks, StoreLogger } from '../deps.ts';
@@ -16,7 +16,7 @@ export type SalesWatchDeps = {
   readonly readDb: Database.Database;
   readonly clocks: StoreClocks;
   readonly logger?: StoreLogger;
-  /** S5 R25: times each read. Untimed when absent. */
+  /** Times each read. Untimed when absent. */
   readonly timed?: <T>(name: string, read: () => T) => T;
 };
 

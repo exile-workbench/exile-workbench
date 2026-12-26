@@ -1,4 +1,4 @@
-// @layer unit. S21 R16, AC14: main's one bus subscription over the Hub's core: the auth frame with the client's cached
+// @layer unit. main's one bus subscription over the Hub's core: the auth frame with the client's cached
 // token first, the core's backoff reset by hello, 4401 clears the shared token cache, and only price.progress telemetry
 // is handed on. Fake sockets and a hand-driven timer table: no socket, no real timer.
 import { describe, expect, it } from 'vitest';

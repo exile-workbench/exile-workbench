@@ -1,4 +1,4 @@
-// @layer module. S48 R13, D-S48-5 / AC6 (daemon half): a ready plugin's Hub page and stylesheet served from a hashed URL on the Hub's origin without the token, its screen listed under its section, and a changed page moving the URL.
+// @layer module. A ready plugin's Hub page and stylesheet served from a hashed URL on the Hub's origin without the token, its screen listed under its section, and a changed page moving the URL.
 import { join } from 'node:path';
 import { loopbackFetch } from '@exile-workbench/config/testing';
 import { HubScreensAnswerSchema, parseJson } from '@exile-workbench/contracts';
@@ -127,7 +127,7 @@ describe('plugin assets', () => {
           module: `plugin.${NAME}`,
         },
       ]);
-      // S14 R8: after the plugin step the root closed the list.
+      // After the plugin step the root closed the list.
       expect(late).toThrow(/after the register loop/u);
       expect(next?.hub?.page).not.toBe(page);
       expect(old.status).toBe(404);

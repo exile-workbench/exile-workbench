@@ -1,4 +1,4 @@
-// S34 R4, R5, R7, R8, R11-R17: POST /v1/agent/trade/search. Wiring only: the body's game picks the trade client, the
+// POST /v1/agent/trade/search. Wiring only: the body's game picks the trade client, the
 // store and the league; the rates are the rates door's own answer (one read for both doors); the door decides the rest.
 import {
   AgentPriceRefusalSchema,
@@ -21,7 +21,7 @@ import { peerOff, serveBodyDoor, type AgentRouteParts, type Scoped } from '../pl
 import { ratesDepsOf } from '../rates/route.ts';
 
 const PATH = '/v1/agent/trade/search';
-/** R6: a 429's retry is never under a second, whatever the gate answers. */
+/** A 429's retry is never under a second, whatever the gate answers. */
 const MIN_GATE_MS = 1000;
 
 const integerIn = (min: number, max: number): z.ZodOptional<z.ZodInt> => {
@@ -37,7 +37,7 @@ const AgentSearchBodySchema: z.ZodType<AgentSearchRequest> = z
 
 type Outcome = AgentDoorOutcome<AgentSearchAnswer>;
 
-/** What the module instance owns across calls: R14's in-flight map. */
+/** What the module instance owns across calls: the in-flight map. */
 type Shared = { readonly inFlight: AgentSearchDeps['inFlight'] };
 
 const ratesFrom = (divine: number | null | undefined, exalted?: number | null): Rates | null => {
@@ -62,7 +62,7 @@ const ratesOf = async (
   return ratesFrom(of('divine'), of('exalted'));
 };
 
-/** R8: why a send would be refused before its grant, null while the game's store takes writes. */
+/** Why a send would be refused before its grant, null while the game's store takes writes. */
 const unwritableOf = async (
   store: { readonly archive: { readonly writable: (s: AbortSignal) => Promise<boolean> } },
   signal: AbortSignal,
@@ -95,7 +95,7 @@ const depsOf = async (
     unwritable: () => unwritable,
     rates: () => rates,
     counters: { search: parts.searches, fetch: parts.fetches },
-    // R8: one line per call to the game's `agent/search` stream; a failed append is counted, never the answer's.
+    // One line per call to the game's `agent/search` stream; a failed append is counted, never the answer's.
     archive: parts.archive,
     clock: {
       mono: { now: parts.clock.monoMs, setTimer: parts.clock.setTimer },
@@ -123,7 +123,7 @@ const runSearch = async (
   return 'game' in deps ? runAgentSearch(deps, call.request, call.signal) : deps;
 };
 
-/** The search door over the module's parts. It holds R14's in-flight map, so a module builds one. */
+/** The search door over the module's parts. It holds the in-flight map, so a module builds one. */
 export const searchDoorOf = (parts: AgentRouteParts) => {
   const shared: Shared = { inFlight: new Map() };
   return {
@@ -131,7 +131,7 @@ export const searchDoorOf = (parts: AgentRouteParts) => {
     door: 'search',
     schema: AgentSearchBodySchema,
     answer: AgentSearchAnswerSchema,
-    // R7: a deadline reached while the search is in flight carries the spend already sent.
+    // A deadline reached while the search is in flight carries the spend already sent.
     refusal: AgentPriceRefusalSchema,
     peer: 'trade',
     run: async (request: AgentSearchRequest, signal: AbortSignal) =>

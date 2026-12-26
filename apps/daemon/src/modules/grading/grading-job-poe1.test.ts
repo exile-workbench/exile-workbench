@@ -1,5 +1,5 @@
-// @layer module. S30 R6, R10, D-S30P-6: grading-poe1's spec is grading-poe2's but the name, the game and the rule folder, and it is disabled with no PoE1 league or no shipped lock.
-// eslint-disable-next-line no-restricted-imports -- the shipped lock is a file of a temp rule folder (S30 R10)
+// @layer module. Grading-poe1's spec is grading-poe2's but the name, the game and the rule folder, and it is disabled with no PoE1 league or no shipped lock.
+// eslint-disable-next-line no-restricted-imports -- the shipped lock is a file of a temp rule folder
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';

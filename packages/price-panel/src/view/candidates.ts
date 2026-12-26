@@ -1,4 +1,4 @@
-// The buttons of an unidentified unique (S6 R49): each unique it can be with poe.ninja's price of it, in the answer's
+// The buttons of an unidentified unique: each unique it can be with poe.ninja's price of it, in the answer's
 // order (dearest first), then the ones with no price. Pure: no Vue.
 import type { PriceAnswer, ShownUnit } from '@exile-workbench/contracts';
 import { priceAmount } from '@exile-workbench/contracts/number-text';

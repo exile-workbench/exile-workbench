@@ -1,4 +1,4 @@
-// @layer module. S12c AC24 (X49, CR1): the sales-watch store code and its migrations hold no UPDATE and no DELETE.
+// @layer module. The sales-watch store code and its migrations hold no UPDATE and no DELETE.
 // lift-verified 2026-10-31 no-restricted-imports fires on node:fs without it
 // eslint-disable-next-line no-restricted-imports -- the test reads the module's two migration files as text
 import { readFileSync } from 'node:fs';

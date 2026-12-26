@@ -1,12 +1,12 @@
-# characters module (S48 R35 to R38)
+# characters module
 
-The characters of a game as one list: spec S48, the amendment of 20.12.2026.
+The characters of a game as one list.
 
 - The peer `characters` joins two sources by name: the peer `loadedCharacters` of the pob module (the user's, with a
   build) and the names each game's client log showed. A name from the log alone is only "seen": the log names party
-  members in the same lines as the user (the client-log notes).
+  members in the same lines as the user.
 - The job `characters` reads both logs every 30 s while they grow, up to every 5 min while they do not, and nothing while
-  no plugin is ready, PoE2's while the pob module is on too (S40 R31). The parsing, the
+  no plugin is ready, PoE2's while the pob module is on too. The parsing, the
   place in the file and the join are `packages/game-data`'s `characters` folder.
 - The log stands where the setting `characters.clientLog.<game>` says, else in the `InstallLocation` of the game's Steam
   install in the registry (`log-place.ts`). A client installed without Steam needs the setting. A log that is not there is

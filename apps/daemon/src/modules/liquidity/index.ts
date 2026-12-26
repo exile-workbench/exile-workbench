@@ -1,4 +1,4 @@
-// The liquidity module (S13a, S30 R1, R2): one drain per open store over its liquidity part and heavy reads, the view and
+// The liquidity module: one drain per open store over its liquidity part and heavy reads, the view and
 // learn trigger the price module reads per game, the /status part, and `daemon --rebuild liquidity` for main.ts.
 import type { Game } from '@exile-workbench/contracts';
 import { z } from 'zod';
@@ -10,12 +10,12 @@ import { liquidityViewOf } from './view.ts';
 
 export { runLiquidityRebuild } from './rebuild.ts';
 
-/** Plan decision P10: no hook runs after ready, so the first drain polls it on the monotonic clock. */
+/** No hook runs after ready, so the first drain polls it on the monotonic clock. */
 const READY_POLL_MS = 100;
 
 type DrainStore = Pick<BaseContext['store'], 'reads' | 'liquidity'>;
 
-/** D-S30X-1: PoE2's lines stay as they are (CR19), a PoE1 line is an event of its own. */
+/** PoE2's lines stay as they are, a PoE1 line is an event of its own. */
 const poe2Line = (line: DrainLine): DrainLine => line;
 const poe1Line = (line: DrainLine): DrainLine => ({ ...line, event: `poe1.${line.event}` });
 
@@ -43,7 +43,7 @@ const startDrain = (
     },
   });
   const stopping = new AbortController();
-  // R14: the first drain starts after ready and never delays it.
+  // The first drain starts after ready and never delays it.
   const firstDrain = (async (): Promise<void> => {
     while (!ctx.daemon.view().ready) {
       await ctx.clock.sleep(READY_POLL_MS, stopping.signal);
@@ -63,13 +63,13 @@ const startDrain = (
   };
 };
 
-/** S30 R1: the PoE1 drain, while its store is open. */
+/** The PoE1 drain, while its store is open. */
 const startPoe1Drain = (ctx: BaseContext) => {
   const store = ctx.storeFor?.('poe1');
   return store?.ok === true ? startDrain(ctx, store.value, poe1Line) : undefined;
 };
 
-/** The PoE1 drain as its peer: the last read error is part of its status (D-S30P-4). */
+/** The PoE1 drain as its peer: the last read error is part of its status. */
 const poe1PeerOf = (
   drain: ReturnType<typeof startPoe1Drain>,
 ): LiquidityPeers['poe1'] | undefined =>
@@ -84,7 +84,7 @@ const poe1PeerOf = (
 export const liquidityModule = defineModule({
   name: 'liquidity',
   dependsOn: [],
-  // A learning failure never fails the price path (CR7, plan decision P11).
+  // A learning failure never fails the price path.
   optional: true,
   settings: z.strictObject({}),
   register: async (ctx) => {

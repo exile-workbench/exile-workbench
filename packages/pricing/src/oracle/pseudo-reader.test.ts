@@ -1,4 +1,4 @@
-// @layer unit. S13 R39: the PoE2 pseudo listing reader over hand-built tables.
+// @layer unit. The PoE2 pseudo listing reader over hand-built tables.
 import { describe, expect, it } from 'vitest';
 import type { StatFilter } from '../types.ts';
 import type { ListingLike } from './listing-read.ts';

@@ -1,4 +1,4 @@
-// Re-bases the PoE2 corpus oracle after an EE2 pin move (the vendor-repin runbook): runs throwaway copies of the corpus and rung-0 body tests that write each item's new parsed item, filters, stats, rung-0 stats and body into expected/, refreshes SOURCE.md's sha256 rows and prints every change grouped by JSON path.
+// Re-bases the PoE2 corpus oracle after an EE2 pin move: runs throwaway copies of the corpus and rung-0 body tests that write each item's new parsed item, filters, stats, rung-0 stats and body into expected/, refreshes SOURCE.md's sha256 rows and prints every change grouped by JSON path.
 // Usage: node scripts/rebase-poe2-corpus.mjs [--root <dir>]. Exit 0 nothing changed, 1 expected files rewritten (read the classes, name each upstream commit), 2 did not run.
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';

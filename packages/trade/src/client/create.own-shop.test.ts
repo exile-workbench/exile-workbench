@@ -1,4 +1,4 @@
-// @layer unit. The facade's own-shop search (S12a R4, R7, AC2): search keeps the securable rule, ownShopSearch alone sends status any.
+// @layer unit. The facade's own-shop search: search keeps the securable rule, ownShopSearch alone sends status any.
 import { describe, expect, it } from 'vitest';
 import { createFakeClock } from '../testing/fake-clock.ts';
 import { createTrade2Client } from './create.ts';

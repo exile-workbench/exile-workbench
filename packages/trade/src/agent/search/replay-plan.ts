@@ -1,4 +1,4 @@
-// S34 R12, R13, R15: what a search call does with the archive's rows, a pure choice. A port of the store's rows is
+// What a search call does with the archive's rows, a pure choice. A port of the store's rows is
 // declared here by shape (ADR-0003: `packages/trade` never imports the store).
 import { parseJson, type LeagueId } from '@exile-workbench/contracts';
 import { z } from 'zod';
@@ -67,7 +67,7 @@ const isPageOf = (row: SearchRow, at: { readonly offset: number; readonly top: n
   row.top === at.top;
 
 /**
- * R12: the newest complete page at the asked offset (rows newest first), else one fetch of the ids at the offset,
+ * The newest complete page at the asked offset (rows newest first), else one fetch of the ids at the offset,
  * else an empty page past the ids; no anchor = a fresh search.
  */
 export const replayPlan = (o: {

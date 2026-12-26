@@ -1,4 +1,4 @@
-// @layer unit. S28 R4, AC5, D-S28X-7: a PoE1 replay needs no exalted rate, a PoE2 one is refused without it.
+// @layer unit. A PoE1 replay needs no exalted rate, a PoE2 one is refused without it.
 import { readFixture } from '@exile-workbench/config/testing';
 import {
   parseJson,

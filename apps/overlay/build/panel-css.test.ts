@@ -1,4 +1,4 @@
-// @layer module. S20 R1, R3, R5, R6, AC2-AC4: the panel sheet compiles by Tailwind 4 into one @scope (.ew-ui) block,
+// @layer module. The panel sheet compiles by Tailwind 4 into one @scope (.ew-ui) block,
 // a broken input answers ok false naming panel.css, and the ?raw plugin hands Vite the compiled text.
 import { join } from 'node:path';
 import postcss from 'postcss';
@@ -8,7 +8,6 @@ import { compilePanelCss, panelCssPlugin } from './panel-css.mjs';
 const FIXTURES = join(import.meta.dirname, 'fixtures', 'panel-css');
 const glob = (path: string): string => path.replaceAll('\\', '/');
 const SCANNED = [glob(join(FIXTURES, 'scanned', '**', '*.html'))] as const;
-// S21 R32: the sheet moved to the price panel package.
 const PANEL_CSS = join(
   import.meta.dirname,
   '..',

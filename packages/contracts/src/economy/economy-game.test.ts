@@ -1,4 +1,4 @@
-// @layer unit. S31 R9, D-S31P-3, D-S31P-6: the Economy query's game, and a ready answer with no exalted rate.
+// @layer unit. The Economy query's game, and a ready answer with no exalted rate.
 import { describe, expect, it } from 'vitest';
 import { EconomyAnswerSchema, EconomyQuerySchema } from './index.ts';
 

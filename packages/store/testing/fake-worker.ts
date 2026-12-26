@@ -1,4 +1,4 @@
-// A hand-driven worker port for read pool tests (S9 R18-R20): a worker answers, fails and exits on demand, and may ignore terminate.
+// A hand-driven worker port for read pool tests: a worker answers, fails and exits on demand, and may ignore terminate.
 import type {
   ReadAnswer,
   ReadRequest,

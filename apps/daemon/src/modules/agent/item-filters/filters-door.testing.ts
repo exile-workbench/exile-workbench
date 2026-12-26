@@ -1,5 +1,5 @@
-// Test kit of the item filters door's module tests (S34 R24): the real server over a game's GameData, an ask, and
-// The tests' view of an answer. Test code only.
+// Test kit of the item filters door's module tests: the real server over a game's GameData, an ask and
+// the tests' view of an answer. Test code only.
 import { AgentItemFiltersAnswerSchema, type Game } from '@exile-workbench/contracts';
 import type { GameData } from '@exile-workbench/game-data';
 import { onTestFinished } from 'vitest';

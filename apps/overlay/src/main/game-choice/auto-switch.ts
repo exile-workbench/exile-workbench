@@ -1,7 +1,7 @@
-// The automatic game switch (S24 R22 amended): every 5000 ms the open windows decide, and the overlay switches
+// The automatic game switch: every 5000 ms the open windows decide, and the overlay switches
 // through the tray's switch only when exactly the other game's window runs and its own does not, never while a price
 // check is in flight or an overlay window is focused (deferred until idle). One log line per changed decision. When the
-// own game's window shows a title the host does not wait for, the same path restarts the same game (S24 R19b, retitle.ts).
+// own game's window shows a title the host does not wait for, the same path restarts the same game (retitle.ts).
 // Exports AUTO_SWITCH_MS, autoSwitchDecision, startAutoSwitch, autoSwitchStarter, createAutoSwitchSlot, AutoSwitchTarget.
 import type { Clock } from '../../adapters/clock.ts';
 import { currentProfile, type GameProfile } from '../host-config.ts';
@@ -46,7 +46,7 @@ const lineOf = (
   }
 };
 
-/** The game window titles of the last list the poll read (S24 R19b): none for an unread list. */
+/** The game window titles of the last list the poll read: none for an unread list. */
 type SeenTitles = { titles: Partial<Readonly<Record<GameProfile, string>>> };
 
 /** The poll's detection: an unread window list reads unknown (stay), logged the first time only, not every 5 s. */
@@ -73,13 +73,13 @@ const pollDetect = (
   };
 };
 
-/** How long after a price answer the panel may still be open: APT's hold panel takes no focus (S24 R19b review W1). */
+/** How long after a price answer the panel may still be open: APT's hold panel takes no focus. */
 const ANSWER_HOLD_MS = 30_000;
 
 /**
  * Why a switch or restart waits: an /ew/price ask in flight, a price answered within ANSWER_HOLD_MS, else a focused
  * overlay window. APT's default hold panel takes no focus (`focusOverlay: false`), so the answer's time stands in for it
- * (review W3, D1 review W1); the poll sees a new answer at its next tick, at most AUTO_SWITCH_MS late.
+ *; the poll sees a new answer at its next tick, at most AUTO_SWITCH_MS late.
  */
 const busyOf = (deps: {
   readonly asking: () => boolean;
@@ -115,7 +115,7 @@ type AutoSwitchDeps = {
   readonly switchGame: () => void;
   readonly every: Clock['every'];
   readonly log: (line: string) => void;
-  /** S24 R19b: the same-game restart for a renamed window, asked only when the switch decision is stay. */
+  /** The same-game restart for a renamed window, asked only when the switch decision is stay. */
   readonly retitle?: {
     readonly decide: (busy: string | null) => Retitle;
     readonly restart: (title: string) => void;
@@ -134,7 +134,7 @@ type Step = {
   readonly once?: string;
 };
 
-/** S24 R19b's step: a restart of the same game for a renamed window, or its deferral, logged as the switch's are. */
+/** The poll's step: a restart of the same game for a renamed window, or its deferral, logged as the switch's are. */
 const retitleStep = (
   profile: GameProfile,
   retitle: Exclude<Retitle, { kind: 'none' }>,
@@ -217,7 +217,7 @@ export const startAutoSwitch = (deps: AutoSwitchDeps): (() => void) => {
 
 type Poll = Pick<Parameters<typeof startAutoSwitch>[0], 'every' | 'log'>;
 
-/** What the poll acts through: the tray's switch, and for S24 R19b the same-game restart and what the host attached to. */
+/** What the poll acts through: the tray's switch, and the same-game restart and what the host attached to. */
 export type AutoSwitchTarget = {
   readonly switchGame: () => void;
   readonly restartFor?: (title: string, nowMs: number) => void;
@@ -277,7 +277,7 @@ type Taken = {
 };
 
 /**
- * The mount's hold on the auto-switch (review W1): it starts once the start ran and the first start's question
+ * The mount's hold on the auto-switch: it starts once the start ran and the first start's question
  * settled, never after the quit began; the quit stops it synchronously and waits for neither, so an open question never
  * holds the quit up. A refused start or a start that threw starts none.
  */

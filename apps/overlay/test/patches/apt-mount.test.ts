@@ -1,5 +1,5 @@
 // @layer budget (one patched APT tree per file: a copy of vendor/apt and a git apply, over the module cap beside the other patch files).
-// S6 R10, R12, S24 R23, AC3: apt/0001 adds only the mountEw call at the top of APT's main.ts, the one ew.afterLock() call right after APT's lock check and one quit call, plus the one AppTray.ts hunk set that takes the tray tooltip and menu title from trayTitle(), and mountEw sets the user-data folder to ExileWorkbench-overlay before ready.
+// apt/0001 adds only the mountEw call at the top of APT's main.ts, the one ew.afterLock() call right after APT's lock check and one quit call, plus the one AppTray.ts hunk set that takes the tray tooltip and menu title from trayTitle(), and mountEw sets the user-data folder to ExileWorkbench-overlay before ready.
 import { existsSync, readFileSync, rmSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -50,7 +50,7 @@ describe('apt 0001', () => {
     expect(statements).toHaveLength(3);
     expect(statements.filter((line) => line.includes('mountEw('))).toHaveLength(1);
     expect(statements.filter((line) => line.includes('ew.quit()'))).toHaveLength(1);
-    // S24 R23: the choice runs only once the lock is held, never in a refused second start.
+    // The choice runs only once the lock is held, never in a refused second start.
     expect(statements.filter((line) => line.includes('ew.afterLock()'))).toEqual([
       'if (app.hasSingleInstanceLock()) { ew.afterLock() }',
     ]);
@@ -72,7 +72,7 @@ describe('apt 0001', () => {
     expect(afterLock).toBeGreaterThan(lock);
     expect(afterLock).toBeLessThan(main.indexOf("app.on('ready'"));
     expect(main.slice(lock, afterLock)).toContain('app.exit()');
-    // The event pipe it hands over is APT's own, imported from ./server (F3b's item-text log).
+    // The event pipe it hands over is APT's own, imported from ./server (the item-text log).
     expect(main).toContain('events: () => eventPipe');
     expect(main).toMatch(/import \{[^}]*\beventPipe\b[^}]*\} from '\.\/server'/u);
   });

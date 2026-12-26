@@ -1,4 +1,4 @@
-// @layer unit. S12b R21: the My market answer parses strict and refuses its mutations at their paths.
+// @layer unit. The My market answer parses strict and refuses its mutations at their paths.
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';
 import { readFixture } from '@exile-workbench/config/testing';

@@ -1,4 +1,4 @@
-// @layer unit. S10 R3, R16, D-S10P-6: a module's ctx.jobs over the run's registry slot, under the module's name.
+// @layer unit. A module's ctx.jobs over the run's registry slot, under the module's name.
 import type { JobRegistry, JobSpec, JobStateApi, M2Job } from '@exile-workbench/workers';
 import { describe, expect, it } from 'vitest';
 import { jobsContextOf } from './jobs-context.ts';
@@ -31,7 +31,7 @@ const JOB = {
   stop: unused,
 } as const satisfies M2Job;
 
-// A registry that records who asked: the owner rule itself is the registry's (Task 15), so the fake refuses like it.
+// A registry that records who asked: the owner rule itself is the registry's, so the fake refuses like it.
 const fakeRegistry = () => {
   const calls: string[] = [];
   const owners = new Map<string, string>();

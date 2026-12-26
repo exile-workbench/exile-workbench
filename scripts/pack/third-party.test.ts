@@ -1,4 +1,4 @@
-// @layer module. S38 R26, AC29: THIRD_PARTY.md is what the installed packages, the crates, vendor/ and parts.mjs give now; a font, a data file or a submodule named nowhere is refused by name.
+// @layer module. THIRD_PARTY.md is what the installed packages, the crates, vendor/ and parts.mjs give now; a font, a data file or a submodule named nowhere is refused by name.
 import { fileURLToPath } from 'node:url';
 import { loadScaledMs } from '@exile-workbench/config/testing';
 import { describe, expect, it } from 'vitest';

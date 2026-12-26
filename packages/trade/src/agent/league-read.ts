@@ -1,4 +1,4 @@
-// One zero-spend read of a game's configured league (S34 R4, R5): a door whose module is off and a game with no league answer why.
+// One zero-spend read of a game's configured league: a door whose module is off and a game with no league answer why.
 import type { Game, LeagueId } from '@exile-workbench/contracts';
 import type { AgentDoorOutcome } from './refusal.ts';
 

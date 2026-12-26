@@ -1,5 +1,5 @@
-// Node ArchiveFs (S5 R8, R10, R21): the archive port over `<dataDir>/archive/poe2`, one append handle per open day file.
-// eslint-disable-next-line no-restricted-imports -- the archive's node adapter is the store's one door to its JSONL files (S5 R8, R21)
+// Node ArchiveFs: the archive port over `<dataDir>/archive/poe2`, one append handle per open day file.
+// eslint-disable-next-line no-restricted-imports -- the archive's node adapter is the store's one door to its JSONL files
 import { mkdir, open, readdir, stat, statfs, type FileHandle } from 'node:fs/promises';
 import { dirname, isAbsolute, relative, resolve } from 'node:path';
 import type { ArchiveFs, ArchiveStat } from './port.ts';

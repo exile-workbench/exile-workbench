@@ -1,4 +1,4 @@
-// @layer unit. S21 R11, AC10: provisionalOf prices one fetched page by S4's own rule, the band's low as the headline, or null.
+// @layer unit. provisionalOf prices one fetched page by the run's own rule, the band's low as the headline, or null.
 import { ChaosSchema } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';
 import { summarise } from '../band/summarise.ts';

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// The About screen (S15a R25, R2, R3): GET /status at mount and on resync, one panel of rows, a failed read as the panel's banner over the last answer.
+// The About screen: GET /status at mount and on resync, one panel of rows, a failed read as the panel's banner over the last answer.
 import type { HubGame } from '@exile-workbench/contracts';
 import { Badge } from '@exile-workbench/ui/components/badge';
 import { Button } from '@exile-workbench/ui/components/button';
@@ -22,7 +22,7 @@ const rows = computed(() =>
   aboutRows(last.value?.status ?? null, window.location.origin, props.game),
 );
 
-// The pair row (S32 R6): one send at a time, the outcome and its time; with no chrome.runtime on the page the absence shows before any click.
+// The pair row: one send at a time, the outcome and its time; with no chrome.runtime on the page the absence shows before any click.
 const pairing = ref(false);
 const paired = ref<PairShown | null>(null);
 const pairText = computed(() => {

@@ -1,4 +1,4 @@
-// The request counter of the stop path (S7 R8, S14 D-S14-12): after the guards, a request that came in before the stop is drained, one after it gets the S1 503 body, a second /shutdown { ok: true }, and an upgraded GET /bus is never counted.
+// The request counter of the stop path: after the guards, a request that came in before the stop is drained, one after it gets the 503 body, a second /shutdown { ok: true }, and an upgraded GET /bus is never counted.
 import type { FastifyInstance, FastifyRequest } from 'fastify';
 import type { Clock } from '../adapters/clock.ts';
 
@@ -16,11 +16,11 @@ const STOPPING_TEXT = '{"ok":false,"error":"service stopping","reason":"stopping
 const isShutdown = (request: FastifyRequest): boolean =>
   request.method === 'POST' && request.routeOptions.url === '/shutdown';
 
-// D-S14-12: an upgraded GET /bus lives until the hub's stop closes it, so the drain never waits for it.
+// An upgraded GET /bus lives until the hub's stop closes it, so the drain never waits for it.
 const isBus = (request: FastifyRequest): boolean =>
   request.method === 'GET' && request.routeOptions.url === '/bus';
 
-// After the guards: while stopping a request gets the S1 503 body, a second /shutdown { ok: true } (R8).
+// After the guards: while stopping a request gets the 503 body, a second /shutdown { ok: true }.
 export const installTraffic = (
   app: FastifyInstance,
   isStopping: () => boolean,

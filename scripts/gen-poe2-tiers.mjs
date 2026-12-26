@@ -1,6 +1,5 @@
-// Writes packages/game-data/data/poe2/mod-tiers.json and bases.json from the pinned vendor/pob2 tree and EE2's en stats/items ndjson (S6 R21, AC19); --check rebuilds both and compares bytes.
+// Writes packages/game-data/data/poe2/mod-tiers.json and bases.json from the pinned vendor/pob2 tree and EE2's en stats/items ndjson; --check rebuilds both and compares bytes.
 // Usage: node scripts/gen-poe2-tiers.mjs [--check] [--root <dir>] [--out <dir>]. Exit 0 written or equal, 1 a defect or a differing file (named), 2 did not run (an input or a committed file missing).
-// Port of the old pricer's build-poe2-mod-tiers.mjs and build-poe2-bases.mjs, same bytes after `_meta`; the layout: the poe2-mod-tiers notes.
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import console from 'node:console';
 import { join, resolve } from 'node:path';

@@ -1,4 +1,4 @@
-// @layer unit. S35 R4, AC4, S46 R1, D-S46-1: PoB2's login read per call through a fake of the fs adapter's two reads, never the machine's
+// @layer unit. PoB2's login read per call through a fake of the fs adapter's two reads, never the machine's
 // file; the refresh token only in an expired answer; the three values rewritten with every other byte kept.
 import { join } from 'node:path';
 import fc from 'fast-check';
@@ -58,7 +58,7 @@ describe('PoB2 login', () => {
       'past.xml': settings(accounts(String(NOW - 1))),
       'now.xml': settings(accounts(String(NOW))),
       'entity.xml': `<?xml version="1.0"?>\n<!DOCTYPE x [<!ENTITY t "${TOKEN}">]>\n<PathOfBuilding2>\n\t<Accounts lastToken="&t;" tokenExpiry="${String(NOW + 60)}"/>\n</PathOfBuilding2>\n`,
-      // Review W1: a DOCTYPE with a literal token is refused by the declaration check alone (no entity to unescape).
+      // A DOCTYPE with a literal token is refused by the declaration check alone (no entity to unescape).
       'doctype.xml': `<?xml version="1.0"?>\n<!DOCTYPE PathOfBuilding2>\n<PathOfBuilding2>\n\t<Accounts lastToken="${TOKEN}" tokenExpiry="${String(NOW + 60)}"/>\n</PathOfBuilding2>\n`,
       'good.xml': settings(accounts(String(NOW + 1))),
     });

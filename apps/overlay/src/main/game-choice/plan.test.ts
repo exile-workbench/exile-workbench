@@ -1,4 +1,4 @@
-// @layer unit. S24 R21, AC15: the start profile in R21's order (a --game= flag, else the one game running, else the last
+// @layer unit. The start profile in the order (a --game= flag, else the one game running, else the last
 // choice), a bad flag refused, and the one plan line for each start.
 import { describe, expect, it } from 'vitest';
 import type { GameProfile } from '../host-config.ts';
@@ -15,7 +15,7 @@ const RUNNING = [
 ] as const satisfies readonly Running[];
 const LAST = ['poe1', 'poe2'] as const satisfies readonly GameProfile[];
 
-/** R21 written out: what each row must answer. */
+/** What each row must answer. */
 const expected = (flag: string | null, running: Running, last: GameProfile): GameProfile => {
   if (flag === 'poe1' || flag === 'poe2') {
     return flag;

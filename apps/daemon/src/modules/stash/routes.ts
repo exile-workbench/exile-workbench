@@ -1,5 +1,5 @@
-// The /stash routes (S29 R15): the league's tabs and their one toggle, the snapshots and their items, read on the
-// store's read connection behind the daemon's token guard. PoE1 is the only game with a stash (D-S29-4).
+// The /stash routes: the league's tabs and their one toggle, the snapshots and their items, read on the
+// store's read connection behind the daemon's token guard. PoE1 is the only game with a stash.
 import {
   ApiErrorSchema,
   GameSchema,
@@ -103,7 +103,7 @@ const tabsAnswer = (deps: StashRouteDeps, asked: TabsAsked): Result<StashTabsAns
   return side.ok ? tabsOf(side.value, asked.limit) : side;
 };
 
-/** R15: the only write. One answer whether the tab changed or already held the choice. */
+/** The only write. One answer whether the tab changed or already held the choice. */
 const trackAnswer = async (
   deps: StashRouteDeps,
   put: { readonly asked: TabsAsked; readonly id: string; readonly tracked: boolean },
@@ -175,7 +175,7 @@ const itemsAnswer = (
   if (!pruned.ok) {
     return stashFailed();
   }
-  // R16: what a delete has not reached yet is no list of the snapshot.
+  // What a delete has not reached yet is no list of the snapshot.
   return pruned.value
     ? { ok: true, value: { id: asked.id, items: [], next: null, itemsPruned: true } }
     : itemsPageOf(store.value, asked);

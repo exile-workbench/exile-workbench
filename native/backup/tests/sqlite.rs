@@ -1,4 +1,4 @@
-//! The real SQLite adapter on small temp files (S9 R9, R41, AC60, AC67).
+//! The real SQLite adapter on small temp files.
 use ew_backup::sqlite::{Rusqlite, Sqlite, SqliteError};
 use rusqlite::{Connection, OpenFlags};
 use serde_json::Value;

@@ -1,6 +1,6 @@
-// GET /ninja/poe1/dense?league= (S23 R30): the stored PoE1 pass's body byte for byte, behind the daemon's token; 404 with
+// GET /ninja/poe1/dense?league=: the stored PoE1 pass's body byte for byte, behind the daemon's token; 404 with
 // no stored pass, 400 for a league that is not the configured PoE1 one; it never sends a request (a read is an ask: the
-// job's next due tick downloads, R25): registerDenseRoute.
+// job's next due tick downloads): registerDenseRoute.
 import { ApiErrorSchema, LeagueIdSchema, type LeagueId } from '@exile-workbench/contracts';
 import type { ZodTypeProvider } from '@fastify/type-provider-zod';
 import type { FastifyInstance, FastifyPluginCallback } from 'fastify';
@@ -17,7 +17,7 @@ const JSON_TYPE = 'application/json';
 export type DenseRouteDeps = {
   /** `ctx.leagueOf('poe1')`. */
   readonly league: () => LeagueId | null;
-  /** R25: the newest stored pass of a league, read as an ask: none or an old one marks it wanted for the job. */
+  /** The newest stored pass of a league, read as an ask: none or an old one marks it wanted for the job. */
   readonly asked: (league: LeagueId) => StoredDense | null;
 };
 

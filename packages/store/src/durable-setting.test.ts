@@ -1,4 +1,4 @@
-// @layer unit. S9 R30: the store.durableFull setting, off unless the store section says true.
+// @layer unit. The store.durableFull setting, off unless the store section says true.
 import { describe, expect, it } from 'vitest';
 import {
   DurableSettingSchema,

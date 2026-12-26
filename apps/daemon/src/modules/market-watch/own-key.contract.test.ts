@@ -1,4 +1,4 @@
-// @layer unit. S12a R29, S12b R12: market-watch's own-accounts key equals the price module's for every case of the shared
+// @layer unit. market-watch's own-accounts key equals the price module's for every case of the shared
 // contract fixture (a module imports no other module's code, so both sides test against one file).
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';

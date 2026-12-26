@@ -1,4 +1,4 @@
-// @layer unit. S29 R13, AC10: the two mutable stash tables with exactly their columns, the folder map, the append-only tables refused by the statement guard.
+// @layer unit. The two mutable stash tables with exactly their columns, the folder map, the append-only tables refused by the statement guard.
 import { describe, expect, it } from 'vitest';
 import { fullSchemaDb } from '../../testing/full-schema.ts';
 import { MUTABLE_TABLES, STORE_FOLDER_MODULES } from '../mutable-tables.ts';

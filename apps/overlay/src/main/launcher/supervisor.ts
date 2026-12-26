@@ -1,4 +1,4 @@
-// The daemon supervisor (S16 R26-R32, S6 R25 amended 09.12.2026), a State machine over the launcher's probe and spawn: a slow start is waited for in a visible `starting` state, a failure names its cause and retries on demand, a started daemon that crashes is restarted with a bounded backoff, a deliberate stop never is, a daemon that ends itself for a restart (POST /restart) is started again at once. Exports READY_BOUND_MS, createSupervisor, withPriceCause, the DeliberateRestart seam.
+// The daemon supervisor, a State machine over the launcher's probe and spawn: a slow start is waited for in a visible `starting` state, a failure names its cause and retries on demand, a started daemon that crashes is restarted with a bounded backoff, a deliberate stop never is, a daemon that ends itself for a restart (POST /restart) is started again at once. Exports READY_BOUND_MS, createSupervisor, withPriceCause, the DeliberateRestart seam.
 import type { Result } from '@exile-workbench/contracts';
 import { DAEMON_RESTART_EXIT_CODE } from '@exile-workbench/contracts/daemon-place';
 import type { DaemonClient } from '../daemon-client/client.ts';
@@ -22,22 +22,22 @@ import {
 } from './supervisor-state.ts';
 
 const POLL_MS = 250;
-/** R26, A1: how long a living child may take to answer ready (a store check and repair after a hard hang). @public */
+/** How long a living child may take to answer ready (a store check and repair after a hard hang). @public */
 export const READY_BOUND_MS = 180_000;
-/** R26: an ask waits for a starting daemon at most this long from the start, as the old 10 s launch did. */
+/** An ask waits for a starting daemon at most this long from the start. */
 const ASK_WAIT_MS = 10_000;
-/** R28, A2: one backoff per restart in a row; one more crash than these stops the restarts. */
+/** One backoff per restart in a row; one more crash than these stops the restarts. */
 const BACKOFF_MS = [1000, 5000, 15_000] as const;
-/** R29a (review W2): asked-for restarts in a row, each within STABLE_MS of the last ready, before the supervisor gives up. */
+/** asked-for restarts in a row, each within STABLE_MS of the last ready, before the supervisor gives up. */
 const ASKED_RESTARTS_MAX = 3;
-/** R28: a daemon ready this long has its crash count reset. */
+/** A daemon ready this long has its crash count reset. */
 const STABLE_MS = 300_000;
-/** R31: a reused daemon's probe period and the misses in a row that mean it is gone. */
+/** A reused daemon's probe period and the misses in a row that mean it is gone. */
 const REUSED_PROBE_MS = 5000;
 const REUSED_MISSES = 3;
 
 /**
- * R30: the deliberate restart seam (a settings change that needs one). Never counted as a crash. `reusedToo` (S38 R17):
+ * The deliberate restart seam (a settings change that needs one). Never counted as a crash. `reusedToo`:
  * a reused daemon of this very build and folder is restarted as well; any other one is refused.
  */
 export type DeliberateRestart = (
@@ -49,18 +49,18 @@ export type Supervisor = {
   readonly start: () => void;
   readonly view: () => DaemonView;
   readonly onChange: (listener: (view: DaemonView) => void) => void;
-  /** The view once it is no longer `starting`, or at once when the start is older than 10 s (R26). */
+  /** The view once it is no longer `starting`, or at once when the start is older than 10 s. */
   readonly awaitSettled: () => Promise<DaemonView>;
-  /** R27: a failed view launches again; any other view is left alone. */
+  /** A failed view launches again; any other view is left alone. */
   readonly retry: () => void;
   readonly restart: DeliberateRestart;
   /** Stops every watch and restart without stopping the daemon (a game switch leaves it running). */
   readonly detach: () => void;
-  /** S6 R25's quit: detach, then stop the daemon this overlay uses, started or reused, unless keepRunning. */
+  /** The quit: detach, then stop the daemon this overlay uses, started or reused, unless keepRunning. */
   readonly quit: () => Promise<void>;
 };
 
-/** R32: a price hop the daemon dropped answers why and that a new ask is the retry, never a bare socket error. */
+/** A price hop the daemon dropped answers why and that a new ask is the retry, never a bare socket error. */
 export const withPriceCause = (client: DaemonClient, state: () => string | null): DaemonClient => ({
   ...client,
   price: async (body, from) => {
@@ -68,7 +68,7 @@ export const withPriceCause = (client: DaemonClient, state: () => string | null)
     if (reply.kind !== 'unreachable') {
       return reply;
     }
-    // W5: the socket's own words (`fetch failed: other side closed`) stay out of the user's line.
+    // The socket's own words (`fetch failed: other side closed`) stay out of the user's line.
     const now = state();
     const tail = now === null ? '' : ` ${now}`;
     return {
@@ -150,7 +150,7 @@ function crashed(core: Core, cause: string): void {
   if (backoff === undefined) {
     const reason = `The daemon stopped ${String(streak + 1)} times in a row and was not restarted`;
     core.fail(gen, reason, `last: ${cause}`);
-    // W6: the notification says what happened and where the log is, never the log's own line.
+    // The notification says what happened and where the log is, never the log's own line.
     core.alert(`${reason}. Its log is in ${privatePath(join(core.options.dataDir, 'logs'))}.`);
     return;
   }
@@ -168,7 +168,7 @@ function crashed(core: Core, cause: string): void {
 }
 
 // One more restart the daemon asked for, in a row: those within STABLE_MS of the last ready add up, one the overlay sent
-// itself (R30) does not count.
+// itself does not count.
 const countRestart = (core: Core): number => {
   const readyAt = core.readyAt.get();
   core.readyAt.put(null);
@@ -183,7 +183,7 @@ const countRestart = (core: Core): number => {
   return streak;
 };
 
-// The daemon ended itself for a restart (POST /restart, R29a): started again at once, never a crash; a fourth in a row,
+// The daemon ended itself for a restart (POST /restart): started again at once, never a crash; a fourth in a row,
 // each within STABLE_MS of the last ready, is refused with one alert, as crashed() bounds the crashes.
 function askedRestart(core: Core): void {
   const streak = countRestart(core);
@@ -200,7 +200,7 @@ function askedRestart(core: Core): void {
 }
 
 // Every exit of the current child lands here once: the overlay's own stops are skipped, a stop the daemon logged is
-// never healed (R29), one beside a daemon that answers leaves that daemon reused, a launch child's early exit fails the launch (R26), any other exit is a crash (R28).
+// never healed, one beside a daemon that answers leaves that daemon reused, a launch child's early exit fails the launch, any other exit is a crash.
 async function onExit(core: Core, child: Child, exit: DaemonExit): Promise<void> {
   const unasked = (): boolean =>
     core.child.get() !== child || child.deliberate.get() || core.quitting.get();
@@ -254,7 +254,7 @@ const reuse = (
   core.background(watchReused(core, gen, held.client));
 };
 
-// R26: a launch child that exits beside a daemon that took the launch probe and answered late leaves that one
+// A launch child that exits beside a daemon that took the launch probe and answered late leaves that one
 // reused, when it still answers. A refused probe has settled `asked` as 'none', so this waits (at most the client's hop
 // deadline) only for a port that took the connection.
 async function reusedInstead(core: Core, child: Child): Promise<boolean> {
@@ -270,7 +270,7 @@ async function reusedInstead(core: Core, child: Child): Promise<boolean> {
   return true;
 }
 
-// S6 R25's first start, a retry and a vanished reused daemon's replacement: resume a living child, else probe, reuse
+// The first start, a retry and a vanished reused daemon's replacement: resume a living child, else probe, reuse
 // or spawn. One client per port, so presence and the bus keep the one they were handed across restarts.
 async function launch(core: Core): Promise<void> {
   const gen = core.next();
@@ -303,7 +303,7 @@ async function launch(core: Core): Promise<void> {
 }
 
 /**
- * R30 (amended 19.12.2026, review W4): the overlay's restart takes the Hub's one way, POST /restart and the daemon's
+ * The overlay's restart takes the Hub's one way, POST /restart and the daemon's
  * own exit 75. A started daemon is spawned again by onExit (askedRestart); a reused one has no exit watch, so its
  * process is waited for and spawned here (`spawn`).
  */

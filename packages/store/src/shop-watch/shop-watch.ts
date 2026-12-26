@@ -1,5 +1,5 @@
-// The shop-watch store (S12a R17, R22, R26): recordPoll submits one poll op and answers at its commit, each read runs
-// on the read connection and answers Err(store.read) on any failure, never an empty answer (S5 R14).
+// The shop-watch store: recordPoll submits one poll op and answers at its commit, each read runs
+// on the read connection and answers Err(store.read) on any failure, never an empty answer.
 import type Database from 'better-sqlite3';
 import type { Result } from '@exile-workbench/contracts';
 import type { StoreClocks } from '../deps.ts';
@@ -19,7 +19,7 @@ export type ShopWatchDeps = {
   /** Sees committed rows only (the read-only connection in the daemon). */
   readonly readDb: Database.Database;
   readonly clocks: StoreClocks;
-  /** S5 R25: times each read. Untimed when absent. */
+  /** Times each read. Untimed when absent. */
   readonly timed?: <T>(name: string, read: () => T) => T;
 };
 

@@ -1,2 +1,2 @@
-// Planted for the browser-ext fitness test (S32 AC18): devtools open with the browser.
+// Planted for the browser-ext fitness test: devtools open with the browser.
 export const options = { channel: 'chromium', headless: true, devtools: true };

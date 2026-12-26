@@ -1,4 +1,4 @@
-// @layer e2e. S16 AC52 to AC58: the real login window in a hidden Electron over a local stub site: a sign-in is saved once through the daemon and no file keeps its cookie, a closed window saves nothing and keeps nothing, a foreign page, redirect and pop-up are refused before any request, the pages run locked, and no log line or notice holds a cookie's value.
+// @layer e2e. The real login window in a hidden Electron over a local stub site: a sign-in is saved once through the daemon and no file keeps its cookie, a closed window saves nothing and keeps nothing, a foreign page, redirect and pop-up are refused before any request, the pages run locked, and no log line or notice holds a cookie's value.
 import { loadScaledMs, slotPerTest } from '@exile-workbench/config/testing';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 import type { Cdp } from './cdp-client.ts';

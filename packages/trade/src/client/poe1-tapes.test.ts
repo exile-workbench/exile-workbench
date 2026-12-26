@@ -1,4 +1,4 @@
-// @layer module. S22 R3, AC3: the PoE1 client replays each tape with the outcome the trade2 client gives for its twin, field for field but the game and the path.
+// @layer module. The PoE1 client replays each tape with the outcome the trade2 client gives for its twin, field for field but the game and the path.
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';
 import type { Game } from '@exile-workbench/contracts';
@@ -75,7 +75,7 @@ const BAD_SHAPE_LEAGUES = {
   ownSchema: true,
 } as const satisfies Scenario;
 
-// The 200 twins: no trade2 recording carries the PoE1 bodies, so the trade2 client replays the same PoE1 answer (D-S22X-4).
+// The 200 twins: no trade2 recording carries the PoE1 bodies, so the trade2 client replays the same PoE1 answer.
 const SCENARIOS: readonly Scenario[] = [
   {
     name: 'search 200',

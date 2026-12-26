@@ -1,4 +1,4 @@
-// @layer unit. S34 R24: the item filters door maps the preset rows the price search leaves out (each marked
+// @layer unit. The item filters door maps the preset rows the price search leaves out (each marked
 // `hidden`), keeps a sent row with an option id, keeps one kind per stat, reads `#` as a number on an unsent row, and
 // writes a PoE2 granted skill in a section of its own. The search builder is a fake; the route module test runs the real one.
 import { describe, expect, it, vi } from 'vitest';

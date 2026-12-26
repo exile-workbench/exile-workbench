@@ -1,4 +1,4 @@
-// @layer module. S21 R2, R3, AC2: the package holds no game and reaches into no app, vendor tree or EE2 alias; the PoE2
+// @layer module. The package holds no game and reaches into no app, vendor tree or EE2 alias; the PoE2
 // adapter parses no answer and imports no view file; every name the EE2 patches import from `@ew/poe2-panel` is still
 // exported there. Tests are left out: the package's own tests use a requestOf fake.
 import { readdirSync, readFileSync } from 'node:fs';
@@ -30,7 +30,7 @@ const sourcesOf = (dir: string, prefix: string): Source[] =>
 const importsOf = (text: string): string[] =>
   [...text.matchAll(IMPORT)].map(([, spec = '']) => spec);
 
-/** R2: every game literal and every import from apps/, vendor/ or @ew/ in a package file. */
+/** Every game literal and every import from apps/, vendor/ or @ew/ in a package file. */
 const packageFindings = (sources: readonly Source[]): string[] =>
   sources.flatMap(({ path, text }) => [
     ...[...text.matchAll(GAME)].map(([match]) => `${path}: the game literal ${match}`),
@@ -39,7 +39,7 @@ const packageFindings = (sources: readonly Source[]): string[] =>
       .map((spec) => `${path}: imports ${spec}`),
   ]);
 
-/** R3: every answer parser and every view file an adapter file reaches for. */
+/** Every answer parser and every view file an adapter file reaches for. */
 const adapterFindings = (sources: readonly Source[]): string[] =>
   sources.flatMap(({ path, text }) => [
     ...ANSWER_WORK.filter((name) => new RegExp(`\\b${name}\\b`, 'u').test(text)).map(
@@ -141,7 +141,7 @@ describe('adapter boundary', () => {
     const imports = readdirSync(PATCHES)
       .filter((name) => name.endsWith('.patch'))
       .flatMap((name) => patchImports(readFileSync(join(PATCHES, name), 'utf8')));
-    // R3's names, each read from the patches themselves.
+    // The names, each read from the patches themselves.
     expect(imports.map((i) => `${i.spec} ${i.name}`)).toEqual(
       expect.arrayContaining([
         '@ew/poe2-panel PricePanel',

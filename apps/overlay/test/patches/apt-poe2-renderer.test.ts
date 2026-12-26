@@ -1,5 +1,5 @@
 // @layer budget (one patched APT tree, one esbuild bundle per entry the tests read: over the module cap by the tree copy).
-// S6 R12, AC32: apt/0003 keeps the advanced-copy key under PoE2, fills PoE2's game config, and the clipboard check takes an uncut gem.
+// apt/0003 keeps the advanced-copy key under PoE2, fills PoE2's game config, and the clipboard check takes an uncut gem.
 import { existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';

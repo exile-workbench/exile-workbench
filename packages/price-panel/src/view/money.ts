@@ -1,4 +1,4 @@
-// The amounts of a card (S20 R33): a price in the largest unit it reaches with the smaller ones after it, made from the
+// The amounts of a card: a price in the largest unit it reaches with the smaller ones after it, made from the
 // chaos amounts and the rates of the check itself, or as its shown block has it where the game's adapter does not convert.
 // Pure: no Vue. Exports pricedIn, moneyOf, bracketsOf.
 import type {
@@ -14,7 +14,7 @@ import type {
 } from '@exile-workbench/contracts';
 import { isUnderStep, shownAmount } from '@exile-workbench/contracts/shown-amount';
 
-/** An amount and what stands in brackets after it, largest unit first; `under`: raised to the smallest step (S21 R39). */
+/** An amount and what stands in brackets after it, largest unit first; `under`: raised to the smallest step. */
 export type Priced = ShownAlt & { readonly under: boolean; readonly others: readonly ShownAlt[] };
 
 /** `each` and `band` name their own unit when `converted`: it need not be the headline's. */

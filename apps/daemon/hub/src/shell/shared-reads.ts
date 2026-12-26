@@ -1,4 +1,4 @@
-// shareReads (S14 HS9, R21): a decorator over HUB_DEPS that sends one GET per path where the shell and a screen ask for the same one together: a read joins the one under way, and during the page's load an answer already here is taken again. The bus's first hello joins only the reads still under way: what was answered before it may be stale. A bus frame, a later resync and any write drop what is held, so a read after them asks the daemon, and past the load no answer is kept.
+// shareReads: a decorator over HUB_DEPS that sends one GET per path where the shell and a screen ask for the same one together: a read joins the one under way, and during the page's load an answer already here is taken again. The bus's first hello joins only the reads still under way: what was answered before it may be stale. A bus frame, a later resync and any write drop what is held, so a read after them asks the daemon, and past the load no answer is kept.
 import { z } from 'zod';
 import { parseRead, type HubInit, type HubRead } from './api.ts';
 import type { HubDeps } from './deps.ts';

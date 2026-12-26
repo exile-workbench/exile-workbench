@@ -1,4 +1,4 @@
-// APT's real HostClipboard, patched and bundled, on a fake clipboard, a fake user32 and the test's clock (S6 R47, R55). A test
+// APT's real HostClipboard, patched and bundled, on a fake clipboard, a fake user32 and the test's clock. A test
 // puts its Fake at globalThis[FAKE_KEY]. Exports fakeOf, writeFakeClipboard (every
 // bundle that carries HostClipboard needs it), hostOf, loadHostClass and the texts of the user and of an item.
 import { mkdirSync, writeFileSync } from 'node:fs';

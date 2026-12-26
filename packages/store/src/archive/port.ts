@@ -1,4 +1,4 @@
-// ArchiveFs (S5 R8, R10, R21, R26): the one door between the archive and its bytes. Task 8's node adapter and the test MemoryArchive implement it.
+// ArchiveFs: the one door between the archive and its bytes. The node adapter and the test MemoryArchive implement it.
 
 /** The file's size and its last byte, `null` for an empty file. */
 export type ArchiveStat = {
@@ -20,7 +20,7 @@ export type ArchiveFs = {
   readonly list: (dir: string) => Promise<readonly string[]>;
   /** At most `length` bytes from `offset`, fewer at the end of the file. Rejects `ENOENT` for a missing file. */
   readonly readRange: (file: string, offset: number, length: number) => Promise<Uint8Array>;
-  /** Free bytes on the `dataDir` volume (R21). */
+  /** Free bytes on the `dataDir` volume. */
   readonly freeBytes: () => Promise<number>;
   /** Releases the append handle of `file`, if any. */
   readonly close: (file: string) => Promise<void>;

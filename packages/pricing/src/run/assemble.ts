@@ -1,5 +1,4 @@
-// The PriceRun table of the spec, member by member (S1 R12): `finish`'s numbers copied, never recomputed
-// (R34), the identified state (R7), the replay identity and the tape (R41), the warnings (`warnings.ts`).
+// The PriceRun, member by member: `finish`'s numbers copied, never recomputed, the identified state, the replay identity and the tape, the warnings (`warnings.ts`).
 // Old sources: `src/Ladder/Suggest/SuggestLadder.Tail.cs:212-251`, `src/Workers/AgentPricer.cs:607-687`.
 import {
   ChaosSchema,
@@ -25,9 +24,9 @@ import type { RunState } from '../walk/state.ts';
 import { isPopulationSwap } from '../walk/swap-guard.ts';
 import { runWarnings } from './warnings.ts';
 
-// S13 R23 (plan decision P4): the liquidity members are optional here, the walk passes them.
+// The liquidity members are optional here, the walk passes them.
 type AssembleContext = Pick<RunContext, 'rates' | 'liquidity' | 'liquidityError'> & {
-  /** The rung the walk ended on: `rung` is its tape position, null on no-market (R38). */
+  /** The rung the walk ended on: `rung` is its tape position, null on no-market. */
   readonly held: HeldRung | null;
 };
 
@@ -35,13 +34,13 @@ type AssembleParts = {
   readonly state: RunState;
   readonly input: Pick<PricingInput, 'league' | 'filters' | 'stats'>;
   readonly ctx: AssembleContext;
-  /** 32 lower-case hex characters, drawn once from `ctx.rng` by the driver (R47). */
+  /** 32 lower-case hex characters, drawn once from `ctx.rng` by the driver. */
   readonly runId: string;
 };
 
 /**
- * The run's one S8 table as the rates S1 holds, null without the policy's required ones (R2), as S12b's replay reads it too.
- * A PoE1 run needs no exalted rate (S23 R19): without a positive one it records none.
+ * The run's one rate table as the rates PriceRun holds, null without the policy's required ones, as the replay reads it too.
+ * A PoE1 run needs no exalted rate: without a positive one it records none.
  */
 export const ratesOf = (
   rates: RunContext['rates'],
@@ -98,7 +97,7 @@ const populationSwapOf = (rungs: readonly PriceRung[]): PopulationSwap | null =>
   return worst;
 };
 
-/** `SuggestLadder.cs:92`: the enabled stats in drop order, each with the run's one key and its source (S13 R22). */
+/** `SuggestLadder.cs:92`: the enabled stats in drop order, each with the run's one key and its source. */
 const dropOrderPreviewOf = (
   stats: PricingInput['stats'],
   keyOf: RunState['keyOf'],
@@ -108,18 +107,18 @@ const dropOrderPreviewOf = (
     keyOf,
   ).map((stat) => ({ text: stat.text, ...keyOf(stat) }));
 
-/** The searched fractured lines (S6 R18). */
+/** The searched fractured lines. */
 const fracturedTexts = (stats: PricingInput['stats']): string[] =>
   stats
     .filter((stat) => !stat.disabled && stat.tradeIds.some((id) => id.startsWith('fractured.')))
     .map((stat) => stat.text);
 
-/** The lines the price was searched with: the exact copies' own when an applied anchor set it (R31). */
+/** The lines the price was searched with: the exact copies' own when an applied anchor set it. */
 const pricedLines = (finished: Finish, { anchor }: RunState): Finish['modVector'] =>
   finished.basis === 'anchor' && anchor !== null ? anchor.modVector : finished.modVector;
 
 /**
- * R13 (25.12.2026): the small whole rolls the run's answer was searched under, each with the min it asked for; a line the
+ * The small whole rolls the run's answer was searched under, each with the min it asked for; a line the
  * search left out stands at any roll.
  */
 const lowerRollsOf = (stats: PricingInput['stats'], searched: Finish['modVector']): LowerRoll[] =>
@@ -149,7 +148,7 @@ const headlineOf = (chaos: number | null, rates: Rates): Pick<PriceRun, 'price' 
         divine: DivineSchema.parse(chaos / rates.divine),
       };
 
-/** The headline page's numbers, zero and null on no-market (R38). */
+/** The headline page's numbers, zero and null on no-market. */
 const pageOf = (summary: Summary | null) => ({
   marketAsks:
     summary === null || summary.marketAsks === null ? null : ChaosSchema.parse(summary.marketAsks),
@@ -208,7 +207,7 @@ export const assembleRun = (finished: Finish, parts: AssembleParts): PriceRun =>
     dropOrderPreview: dropOrderPreviewOf(input.stats, state.keyOf),
     spend: { ...state.spend },
     queryId: finished.queryId,
-    // The answering search's tape position (`AgentPricer.cs:654-661`), none without a query id (R38).
+    // The answering search's tape position (`AgentPricer.cs:654-661`), none without a query id.
     rung: finished.queryId === null || ctx.held === null ? null : ctx.held.stepIndex + 1,
     warnings: runWarnings({
       unidentified,

@@ -1,4 +1,4 @@
-// @layer unit. S48 R31 to R33: which plugin's view stands in for a built-in screen.
+// @layer unit. Which plugin's view stands in for a built-in screen.
 import type { PluginRow } from '@exile-workbench/contracts/plugins';
 import { describe, expect, it } from 'vitest';
 import { fillOf } from './plugin-rows.ts';

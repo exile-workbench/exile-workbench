@@ -1,7 +1,6 @@
 // The bank's live limits for EE2's Rate limiting popup (ee2/0009): our price searches go through the daemon's
 // bank, so the popup shows the bank's search and fetch windows and its next slot, read from main's GET /ew/status, which
-// alone holds the token (S6 R27). Read once a second only while the popup is shown. The reads and the view moved to the
-// price panel's limits (S21 R29); the popup's two helpers and its main-origin binding stay here, 0009 unchanged.
+// alone holds the token. Read once a second only while the popup is shown.
 import {
   useBankLimits as useLimits,
   type BankLimitsView,

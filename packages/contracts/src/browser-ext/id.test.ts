@@ -1,4 +1,4 @@
-// @layer unit. S32 R4, AC3: EXTENSION_ID is the id Chrome derives from EXTENSION_KEY.
+// @layer unit. EXTENSION_ID is the id Chrome derives from EXTENSION_KEY.
 import { createHash } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
 import { EXTENSION_ID, EXTENSION_KEY } from './id.ts';

@@ -1,4 +1,4 @@
-// @layer unit. S17 R24, AC24: EE2's three price reads under /proxy/api.exiledexchange2.dev/ answered by main and the daemon client, never by the host; a fake daemon client.
+// @layer unit. EE2's three price reads under /proxy/api.exiledexchange2.dev/ answered by main and the daemon client, never by the host; a fake daemon client.
 import { describe, expect, it } from 'vitest';
 import type { DaemonClient } from '../daemon-client/client.ts';
 import type { EwDaemon } from '../ew-routes.ts';

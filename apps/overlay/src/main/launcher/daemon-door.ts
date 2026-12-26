@@ -1,4 +1,4 @@
-// What the routes and the tray see of the supervisor (S16 R26-R28, R12 amended 09.12.2026): mount's `daemon()` answer and the tray actions that follow each state. Exports superviseDaemon, daemonDoor, firstRunning.
+// What the routes and the tray see of the supervisor: mount's `daemon()` answer and the tray actions that follow each state. Exports superviseDaemon, daemonDoor, firstRunning.
 import type { Clock } from '../../adapters/clock.ts';
 import type { DaemonDown } from '@exile-workbench/contracts';
 import type { EwDaemon } from '../ew-routes.ts';
@@ -10,7 +10,7 @@ import { createSupervisor, withPriceCause, type Supervisor } from './supervisor.
 
 type Door = Pick<Supervisor, 'view' | 'awaitSettled' | 'retry'>;
 
-/** S16 R34: the supervisor's state as main's typed 502 member; a stopped overlay reads as failed. */
+/** The supervisor's state as main's typed 502 member; a stopped overlay reads as failed. */
 const downOf = (view: Exclude<DaemonView, { kind: 'running' }>, now: number): DaemonDown => {
   if (view.kind !== 'starting') {
     return { state: 'failed', elapsedSec: 0, attempt: null, of: null };
@@ -22,12 +22,12 @@ const downOf = (view: Exclude<DaemonView, { kind: 'running' }>, now: number): Da
     : { state: 'restarting', elapsedSec, attempt: r.attempt, of: r.of };
 };
 
-/** S16 R27: what a press does on a failed daemon, said where the failure is shown. */
+/** What a press does on a failed daemon, said where the failure is shown. */
 const PRESS_AGAIN = 'Press the price key again to start it.';
 
 /**
  * What a view answers the routes with: the running client (its price hop naming a dropped daemon), else the state,
- * typed; a failed one carries the retry a price ask runs (R27), which answers whatever the retry began.
+ * typed; a failed one carries the retry a price ask runs, which answers whatever the retry began.
  */
 const answerOf = (supervisor: Door, view: DaemonView, now: () => number): EwDaemon => {
   if (view.kind === 'running') {
@@ -103,7 +103,7 @@ export const firstRunning = async (
     check(supervisor.view());
   });
 
-/** S16 R26-R31: the supervisor over the install's paths, its exits read against the daemon's own log, the tray following it. */
+/** The supervisor over the install's paths, its exits read against the daemon's own log, the tray following it. */
 export const superviseDaemon = (deps: {
   readonly options: LaunchOptions;
   readonly ports: LaunchPorts;

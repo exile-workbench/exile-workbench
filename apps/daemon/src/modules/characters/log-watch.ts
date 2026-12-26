@@ -1,4 +1,4 @@
-// One game's client log, looked at again and again (S48 R37, R38): where it stands, what was read of it, and the store that holds both over a restart.
+// One game's client log, looked at again and again: where it stands, what was read of it, and the store that holds both over a restart.
 import type { Result } from '@exile-workbench/contracts';
 import {
   NOTHING_READ,

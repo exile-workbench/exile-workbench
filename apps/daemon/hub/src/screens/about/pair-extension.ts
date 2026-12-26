@@ -1,4 +1,4 @@
-// The Hub's pair row (S32 R6, D-S32-3): sends `{ kind: 'pair', token }` to the extension through chrome.runtime.sendMessage, waits 10000 ms for its answer (S32 timer table) and answers the text to show. The token is only ever the message body, never returned, shown or logged.
+// The Hub's pair row: sends `{ kind: 'pair', token }` to the extension through chrome.runtime.sendMessage, waits 10000 ms for its answer and answers the text to show. The token is only ever the message body, never returned, shown or logged.
 import {
   EXTENSION_ID,
   PairAnswerSchema,
@@ -7,7 +7,7 @@ import {
 } from '@exile-workbench/contracts/browser-ext';
 import { STALE_TEXT } from '../../shell/api.ts';
 
-/** The slice of `chrome.runtime` a page under `externally_connectable` has; the callback form the platform probe proved (no `@types/chrome` in the Hub). */
+/** The slice of `chrome.runtime` a page under `externally_connectable` has (in the callback form;no `@types/chrome` in the Hub). */
 export type PairRuntime = {
   readonly sendMessage: (
     extensionId: string,
@@ -38,7 +38,7 @@ const UNREAD_TEXT = "The extension's answer was not understood: update the exten
 const NO_TOKEN_TEXT = `${STALE_TEXT.charAt(0).toUpperCase()}${STALE_TEXT.slice(1)}`;
 const WAIT_MS = 10000;
 
-// Each refusal of S32 R7 in the user's words, with the way out.
+// Each refusal of the extension in the user's words, with the way out.
 const REFUSALS = {
   'bad-message': 'The extension did not understand the request: update the extension',
   'foreign-origin': 'The extension refused this address: open the Hub on 127.0.0.1',

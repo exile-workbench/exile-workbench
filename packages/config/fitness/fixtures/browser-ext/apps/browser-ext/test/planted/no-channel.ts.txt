@@ -1,4 +1,4 @@
-// Planted for the browser-ext fitness test (S32 AC18): a launch without the bundled Chromium's channel.
+// Planted for the browser-ext fitness test: a launch without the bundled Chromium's channel.
 export const open = async (dir: string) =>
   chromium.launchPersistentContext(dir, {
     headless: true,

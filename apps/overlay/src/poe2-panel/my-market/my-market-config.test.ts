@@ -1,4 +1,4 @@
-// @layer unit. S20 R29, AC21: a stored PoE2 config gains one closed My Market widget, listed in EE2's menu, and one the user moved or deleted stays as they left it on every later load. AC25: PoE1's upgrade adds none.
+// @layer unit. A stored PoE2 config gains one closed My Market widget, listed in EE2's menu, and one the user moved or deleted stays as they left it on every later load. PoE1's upgrade adds none.
 import { describe, expect, it } from 'vitest';
 import { poe1Quick } from '../../poe1-adapter/quick-config.ts';
 import {

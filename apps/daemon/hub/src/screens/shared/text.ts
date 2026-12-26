@@ -1,4 +1,4 @@
-// The Hub screens' numbers, units and missing value (S15a R4, S15b R11, S15c R25). The bodies are the contracts' number-text, which the overlay's My Market widget reads too (S15b R27).
+// The Hub screens' numbers, units and missing value. The bodies are the contracts' number-text, which the overlay's My Market widget reads too.
 import * as numbers from '@exile-workbench/contracts/number-text';
 
 export const MISSING = numbers.MISSING;

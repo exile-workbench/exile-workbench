@@ -1,10 +1,9 @@
-// The stamp judge (S12a R19, R23, R25): when a shop poll may read a listing's absence as gone, ported rule for
-// rule from the old pricer's `Store/ShopStamp.cs` (`SS:84-151`). Pure: no clock, store or log.
+// The stamp judge: when a shop poll may read a listing's absence as gone. Pure: no clock, store or log.
 
-/** Consecutive complete polls that must agree before the guard re-bases (`SS:69`). */
+/** Consecutive complete polls that must agree before the guard re-bases. */
 export const COLLAPSE_REBASE_POLLS = 3;
 
-/** A baseline older than this re-bases and delists instead of stamping (`SS:79`, 6 h). */
+/** A baseline older than this re-bases and delists instead of stamping (6 h). */
 export const STALE_BASELINE_MS = 21_600_000;
 
 type Collapse = { readonly total: number; readonly polls: number };
@@ -79,7 +78,7 @@ const collapseStep = (input: JudgeInput, total: number): JudgeDecision | null =>
   );
 };
 
-/** R19: the old judge's answer for one poll. */
+/** The old judge's answer for one poll. */
 export const judgeShopPoll = (input: JudgeInput): JudgeDecision => {
   const complete = completeness(input);
   if (complete.kind === 'refused') {
@@ -110,7 +109,7 @@ export type Anomaly = 'mass-stamp' | 'collapsed-total' | 'mass-delist';
 const collapsedTotal = (total: number | null, lastObserved: number | null): boolean =>
   total !== null && Number.isFinite(total) && lastObserved !== null && total * 2 < lastObserved;
 
-/** R23: the warnings of one poll, a mass stamp first. `stamped` is every row the poll stamped gone. */
+/** The warnings of one poll, a mass stamp first. `stamped` is every row the poll stamped gone. */
 export const anomaliesOf = (input: {
   readonly seen: number;
   readonly total: number | null;
@@ -132,7 +131,7 @@ export const anomaliesOf = (input: {
   return kinds;
 };
 
-/** R25: the evidence of a stamping poll, keys in this order, `prevTs` absent for a chain's first baseline. */
+/** The evidence of a stamping poll, keys in this order, `prevTs` absent for a chain's first baseline. */
 export const evidenceOf = (input: {
   readonly seen: number;
   readonly total: number;

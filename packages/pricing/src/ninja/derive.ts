@@ -1,4 +1,4 @@
-// derivePriceTable (S8 R11-R14, S17 R7, R9, R11, R12, S37 R11): the one derivation of a pass's price table, run once at write:
+// derivePriceTable: the one derivation of a pass's price table, run once at write:
 // the core rates guarded, every body read in divines at the guarded rate (an exalted-quoted pass the guard clamps fails
 // closed), then the exchange lines with the spike guard, then the unique lines (never spike-guarded, never in `lines` or `byTradeId`).
 import {
@@ -29,14 +29,14 @@ type ExchangeBody = Extract<PassBody, { readonly type: NinjaExchangeType }>;
 type UniqueBody = Extract<PassBody, { readonly type: NinjaUniqueType }>;
 
 type DeriveInput = {
-  /** The pass's overviews, each checked by `checkAnswer` (R7), Currency among them. */
+  /** The pass's overviews, each checked by `checkAnswer`, Currency among them. */
   readonly bodies: readonly PassBody[];
   readonly currencySha256: string;
   /** Trade id to the `refName` of its Currency-overview item. */
   readonly tradeTagToRefName: ReadonlyMap<CurrencyId, string>;
   /** The 6 newest earlier rows' parsed `prices` (v1 upgraded), newest first, `null` for a row that does not read. */
   readonly history: readonly (NinjaPriceTable | null)[];
-  /** S37 R11 (review NC1): the exalted-quoted types the caller left out of the pass at a clamped rate, carried on. */
+  /** The exalted-quoted types the caller left out of the pass at a clamped rate, carried on. */
   readonly rebaseRefused?: NonNullable<NinjaPriceTable['rebaseRefused']>;
 };
 
@@ -48,17 +48,17 @@ const inTableOrder = (bodies: readonly PassBody[]): PassBody[] =>
 const isUniqueBody = (body: PassBody): body is UniqueBody => isUniqueType(body.type);
 const isExchangeBody = (body: PassBody): body is ExchangeBody => !isUniqueType(body.type);
 
-/** S37 R11: the pass's own exalted per divine, from its Currency body; null with none (ratesOf then refuses the pass). */
+/** The pass's own exalted per divine, from its Currency body; null with none (ratesOf then refuses the pass). */
 const passRateOf = (bodies: readonly PassBody[]): number | null => {
   const currency = bodies.find((b): b is ExchangeBody => b.type === 'Currency');
   return currency === undefined ? null : exaltedPerDivineOf(currency.overview);
 };
 
-/** S37 R11: the pass's bodies at a rate; with none the pass is left as is and ratesOf refuses it. */
+/** The pass's bodies at a rate; with none the pass is left as is and ratesOf refuses it. */
 const atRate = (bodies: readonly PassBody[], exaltedPerDivine: number | null): PassBody[] =>
   exaltedPerDivine === null ? [...bodies] : passInDivines(bodies, exaltedPerDivine);
 
-/** Review C1: a re-based pass whose exalted rate the core guard clamped is never stored at either rate. */
+/** A re-based pass whose exalted rate the core guard clamped is never stored at either rate. */
 const refuseClamped = (
   types: readonly string[],
   guarded: ReturnType<typeof guardCoreRates>,
@@ -70,7 +70,7 @@ const refuseClamped = (
   }
 };
 
-/** R7 lets no pass without these rates exist: a pass that lacks them is a caller's bug. */
+/** No pass without these rates is stored: a pass that lacks them is a caller's bug. */
 const ratesOf = (
   bodies: readonly ExchangeBody[],
 ): { divineChaos: number; exaltedPerDivine: number } => {
@@ -106,13 +106,13 @@ const linesOf = (bodies: readonly ExchangeBody[], divineChaos: number): Lines =>
   return Object.fromEntries(lines);
 };
 
-/** R7: a count is kept only as an integer >= 0. */
+/** A count is kept only as an integer >= 0. */
 const listingCountOf = (count: number | undefined): number | null =>
   count !== undefined && Number.isInteger(count) && count >= 0 ? count : null;
 
 type StashLine = NinjaStashOverview['lines'][number];
 
-/** R7: a unique line with a string name, a finite price > 0 and (but for UniqueFlasks) a string base, else null. */
+/** A unique line with a string name, a finite price > 0 and (but for UniqueFlasks) a string base, else null. */
 const uniqueLineOf = (
   type: NinjaUniqueType,
   line: StashLine,
@@ -137,7 +137,7 @@ const uniqueLineOf = (
   };
 };
 
-/** R7: the unique lines by name, in NINJA_TYPES order then overview order. The spike guard never reads them (R9). */
+/** The unique lines by name, in NINJA_TYPES order then overview order. The spike guard never reads them. */
 const uniquesOf = (
   bodies: readonly UniqueBody[],
   divineChaos: number,
@@ -177,7 +177,7 @@ export const derivePriceTable = ({
 }: DeriveInput): NinjaPriceTable => {
   const original = inTableOrder(bodies);
   const types = original.filter((b) => isExaltedQuoted(b.overview)).map((b) => b.type);
-  // R12, review C1: the core guard runs first, on the core rates read at the pass's own raw rate; a re-based pass it
+  // The core guard runs first, on the core rates read at the pass's own raw rate; a re-based pass it
   // clamps fails closed, any other pass is read at the guarded rate, so every derived number uses it.
   const raw = atRate(original, passRateOf(original)).filter(isExchangeBody);
   const guarded = guardCoreRates({ ...ratesOf(raw), history });

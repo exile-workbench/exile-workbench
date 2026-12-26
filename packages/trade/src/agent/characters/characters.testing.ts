@@ -1,4 +1,4 @@
-// The character doors' test rig (S35 R1-R10, S46): an in-memory archive and PoB2 folder, fake clocks, a bank spy, a fake
+// The character doors' test rig: an in-memory archive and PoB2 folder, fake clocks, a bank spy, a fake
 // OAuth host with its token renewal, fake PoE1 calls and the scrubbed fixtures. Test code only.
 import { parseJsonText } from '@exile-workbench/contracts';
 import { readFixture } from '@exile-workbench/config/testing';
@@ -81,7 +81,7 @@ type MemoryHooks = {
 
 const held = (code: string): Error => Object.assign(new Error(code), { code });
 
-/** S46: the pob module's `patiently` as the daemon injects it, with no wait: 3 more tries on a held file. */
+/** The pob module's `patiently` as the daemon injects it, with no wait: 3 more tries on a held file. */
 const patientlyNow = async <T>(call: () => Promise<T>): Promise<T> => {
   for (let retry = 0; ; retry += 1) {
     try {
@@ -163,7 +163,7 @@ const writesOf = (
   };
 };
 
-/** S46: an in-memory folder with the renewal's reads, writes and one-step rename; text kept byte-exact (a BOM included). */
+/** An in-memory folder with the renewal's reads, writes and one-step rename; text kept byte-exact (a BOM included). */
 const memoryFiles = (
   initial: Readonly<Record<string, string>>,
   hooks: MemoryHooks = {},
@@ -203,15 +203,15 @@ export type RigOptions = {
   readonly storeClosed?: boolean;
   /** `hold`: the grant waits for the abort and answers stopped; `late`: it answers granted only after the abort. */
   readonly grant?: Grant | 'hold' | 'late';
-  /** S46: GGG's answer to the pass renewal (`hold` = none until the abort; `fail` = the transport's); absent = a 500. */
+  /** GGG's answer to the pass renewal (`hold` = none until the abort; `fail` = the transport's); absent = a 500. */
   readonly renewal?: () => RenewalReply;
-  /** S46: whether a PoB2 process runs, per check in turn (the last one repeats); `throws` = the read fails. */
+  /** Whether a PoB2 process runs, per check in turn (the last one repeats); `throws` = the read fails. */
   readonly running?: boolean | 'throws' | readonly boolean[];
-  /** S46: the copy throws. */
+  /** The copy throws. */
   readonly copyFails?: boolean;
-  /** S46 R7: the prune of old copies answers only when its signal ends. */
+  /** The prune of old copies answers only when its signal ends. */
   readonly pruneHangs?: boolean;
-  /** S46: the in-memory folder's planted failures. */
+  /** The in-memory folder's planted failures. */
   readonly mem?: MemoryHooks;
 };
 
@@ -279,11 +279,11 @@ type Spies = {
   readonly reads: string[];
   /** The token of each send's call (the bearer, or the refresh token of a renewal). */
   readonly tokens: string[];
-  /** S46: each copy of Settings.xml, `<target>=<text>`. */
+  /** Each copy of Settings.xml, `<target>=<text>`. */
   readonly copies: string[];
-  /** S46: the signal of each renewal request. */
+  /** The signal of each renewal request. */
   readonly signals: AbortSignal[];
-  /** S46 R7: each prune of old copies, as asked. */
+  /** Each prune of old copies, as asked. */
   readonly prunes: Pob2PruneAsk[];
 };
 
@@ -306,7 +306,7 @@ type Poe2Parts = {
   readonly now: () => number;
 };
 
-/** S46 R7: the renewer's prune, recorded; `pruneHangs` answers only when its signal ends. */
+/** The renewer's prune, recorded; `pruneHangs` answers only when its signal ends. */
 const pruneOf =
   (o: RigOptions, spies: Spies) =>
   async (ask: Pob2PruneAsk): Promise<void> => {

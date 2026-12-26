@@ -1,4 +1,4 @@
-// @layer module. S23 R20, R11, AC15: the PoE1 request builder over the APT bundle: a fixture rung's body text and
+// @layer module. The PoE1 request builder over the APT bundle: a fixture rung's body text and
 // the text the replay of its stored queryBody sends are byte-equal, and the body holds status.option securable.
 import { beforeAll, describe, expect, it } from 'vitest';
 import { LeagueIdSchema, QueryIdSchema } from '@exile-workbench/contracts';
@@ -13,7 +13,7 @@ import { createPoe1RequestBuilder } from './request-builder.ts';
 const LEAGUE = LeagueIdSchema.parse('Mercenaries');
 const TRADE = { collapse: 'api', currency: null, listed: null } as const;
 
-/** A ladder input of one fixture, its filters as S6 narrows them with S4's identified state. */
+/** A ladder input of one fixture, its filters as the overlay narrows them with the pricing run's identified state. */
 const ladderInput = (core: AptCore, name: string): PricingInput => {
   const parsed = ee2Parse(core, itemText(name));
   if (!parsed.ok) {

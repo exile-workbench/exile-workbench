@@ -1,4 +1,4 @@
-// The screen price's press in main (S39 R1-R4): one Alt+G starts the daemon's screen read and copies nothing. A newer press, Esc, a click or the game losing the front ends it. An answer is shown only for the press that still waits, the trade prices of its gems follow it (R26), and the last labels are confirmed gone before the next picture: createScreenPrice.
+// The screen price's press in main: one Alt+G starts the daemon's screen read and copies nothing. A newer press, Esc, a click or the game losing the front ends it. An answer is shown only for the press that still waits, the trade prices of its gems follow it, and the last labels are confirmed gone before the next picture: createScreenPrice.
 import { parseJson, type Game } from '@exile-workbench/contracts';
 import { VisionAnswerSchema, type VisionRequest } from '@exile-workbench/contracts/vision';
 import {
@@ -16,7 +16,7 @@ import type { EwDaemon } from './ew-routes.ts';
 import { priceGems } from './gem-prices.ts';
 import type { EventPipe } from './item-text-log.ts';
 
-/** The read itself: above the program's own 3000 ms (R20). */
+/** The read itself: above the program's own 3000 ms. */
 const ANSWER_MS = 4000;
 /** How long a press waits for a daemon that still starts: a picture taken later is not of the press's screen. */
 const STARTING_MS = 1000;
@@ -96,7 +96,7 @@ const readScreen = async (
     : failed(`the daemon refused the read (${String(reply.status)})`);
 };
 
-/** R23: what was decided, never a text of the screen. */
+/** What was decided, never a text of the screen. */
 const loggedOf = (view: ScreenView): string => {
   if (view.kind === 'failed') {
     return view.text;
@@ -149,7 +149,7 @@ const createLabels = ({ pipe, clock }: Pick<ScreenDeps, 'pipe' | 'clock'>) => {
       });
     },
     clear,
-    /** R2: true once no label is on the screen, false when the page did not say so in time. */
+    /** True once no label is on the screen, false when the page did not say so in time. */
     gone: async (): Promise<boolean> => {
       const { seq } = state;
       if (state.confirmed >= seq) {
@@ -178,7 +178,7 @@ const createLabels = ({ pipe, clock }: Pick<ScreenDeps, 'pipe' | 'clock'>) => {
 
 const isOver = (run: Run): boolean => run.gone.signal.aborted;
 
-/** The one press of now (R4): its answer is shown, and each price that follows it; an ended press shows none. */
+/** The one press of now: its answer is shown, and each price that follows it; an ended press shows none. */
 const createWaiting = (show: (run: Run, view: ScreenView) => void) => {
   const state: { run: Run | null } = { run: null };
   return {
@@ -221,13 +221,13 @@ const onLeave = ({ window, input }: ScreenHost, dismiss: () => void): void => {
 };
 
 export type ScreenPrice = {
-  /** Told of every copy key's press; true = the screen key's own, which is one picture and no copy (R2). */
+  /** Told of every copy key's press; true = the screen key's own, which is one picture and no copy. */
   readonly press: (action: unknown) => boolean;
   /** Whether the action is the screen key's and its switch is off: the key is then left to the game. */
   readonly isOff: (action: unknown) => boolean;
 };
 
-/** R2: one press's read, the last labels gone first, then the daemon's answer, each with its limit and its reason, then the gems' prices. */
+/** One press's read, the last labels gone first, then the daemon's answer, each with its limit and its reason, then the gems' prices. */
 const createReader = (
   deps: ScreenDeps,
   labels: Pick<ReturnType<typeof createLabels>, 'gone'>,

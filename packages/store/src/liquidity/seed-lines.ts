@@ -1,6 +1,6 @@
-// S13 R17: the rebuild's seed, the old PoE2 `mod_liquidity` and `liquidity_samples` rows S11 writes raw into the
-// archive streams `export-pg/<table>`, one `{ v: 1, table, row }` line per old row with the old column names (plan
-// decision P6). Read whole before the rebuild's transaction opens (R16: no await inside it).
+// The rebuild's seed, the old PoE2 `mod_liquidity` and `liquidity_samples` rows the import wrote raw into the
+// archive streams `export-pg/<table>`, one `{ v: 1, table, row }` line per old row with the old column names.
+// Read whole before the rebuild's transaction opens (no await inside it).
 import { isUtf8 } from 'node:buffer';
 import { z } from 'zod';
 import { parseJson, type Result } from '@exile-workbench/contracts';
@@ -20,7 +20,7 @@ type SeedRow = {
   readonly statId: string;
   readonly ewma: number;
   readonly samples: number;
-  /** Null on an old row that had none: older than any number (R17). */
+  /** Null on an old row that had none: older than any number. */
   readonly updatedAt: number | null;
 };
 
@@ -41,11 +41,11 @@ export type Seed = {
   readonly samples: readonly SeedSample[];
   /** Lines that are not JSON, not `v: 1`, torn, or whose row fails its schema. */
   readonly badLines: number;
-  /** R17: rows with a null `drop_ratio_ewma`, skipped. */
+  /** Rows with a null `drop_ratio_ewma`, skipped. */
   readonly nullRows: number;
 };
 
-/** The envelope is loose: S11 may add members, the reader reads only `table` and `row`. */
+/** The envelope is loose: the import may add members, the reader reads only `table` and `row`. */
 const LineSchema = z.looseObject({ v: z.literal(1), table: z.string(), row: z.unknown() });
 
 const category = z
@@ -161,7 +161,7 @@ const rowsOf = async (
   opts: { readonly fs: ArchiveFs; readonly yieldMacrotask: () => Promise<void> },
   source: { readonly stream: string; readonly table: string },
 ): Promise<Scanned<unknown>> => {
-  // S18 compacts closed days into `<day>.parquet` beside the JSONL: only day files are seed lines.
+  // Compaction turns closed days into `<day>.parquet` beside the JSONL: only day files are seed lines.
   const names = (await opts.fs.list(source.stream))
     .filter((name) => dayOf(name) !== null)
     .sort(compareOrdinal);
@@ -178,7 +178,7 @@ const rowsOf = async (
   };
 };
 
-/** R17: per key the largest `updated_at` wins (null is older than any number, the later line wins a tie). */
+/** Per key the largest `updated_at` wins (null is older than any number, the later line wins a tie). */
 const seedRowsOf = (raw: readonly unknown[]): Scanned<SeedRow> => {
   const byKey = new Map<string, SeedRow>();
   let bad = 0;

@@ -1,4 +1,4 @@
-// The Economy route (S15c R12 to R16, S31 R9): GET /hub/data/economy/lines over the stored PoE2 passes, the index held per newest
+// The Economy route: GET /hub/data/economy/lines over the stored PoE2 passes, the index held per newest
 // row id, and with `game=poe1` over the stored ninja-poe1 pass.
 import {
   ApiErrorSchema,
@@ -27,26 +27,26 @@ import {
   type EconomyIndex,
 } from './hub-economy-index.ts';
 
-/** R5: at most this many rows make the window (7 x 24 + 1 hourly passes fit). */
+/** At most this many rows make the window (7 x 24 + 1 hourly passes fit). */
 const WINDOW_ROWS = 200;
 
 export type EconomyRouteDeps = {
   readonly newest: NinjaStore['newest'];
   readonly league: () => LeagueId | null;
-  /** R16: one event-loop turn between two parses (`setImmediate` in production). */
+  /** One event-loop turn between two parses (`setImmediate` in production). */
   readonly yieldTurn: () => Promise<void>;
-  /** S16 A16: the PoE2 league epoch; a newest pass downloaded before it shows no current rates. Null with none. */
+  /** The PoE2 league epoch; a newest pass downloaded before it shows no current rates. Null with none. */
   readonly notBeforeMs: () => number | null;
   /** Whether a PoE2 unique's lines differ from copy to copy. */
   readonly linesVary: (name: string) => boolean;
-  /** S31 R9: the PoE1 pass of this request, Err while the PoE1 store is not open. Absent: no PoE1 source, refused the same way. */
+  /** The PoE1 pass of this request, Err while the PoE1 store is not open. Absent: no PoE1 source, refused the same way. */
   readonly poe1?: () => Result<Poe1EconomySource, unknown>;
 };
 
 type Pass = NonNullable<EconomyAnswer['pass']>;
 type Tables = ReadonlyMap<number, NinjaPriceTable | null>;
 
-/** One build's result: `index` null when the newest row's prices does not read (R11). */
+/** One build's result: `index` null when the newest row's prices does not read. */
 type Built = {
   readonly forId: number;
   readonly pass: Pass;
@@ -61,7 +61,7 @@ type Held = {
   readonly building: Promise<Built | null> | null;
 };
 
-// R14: the store's detail goes to the log through the error handler, never to the caller.
+// The store's detail goes to the log through the error handler, never to the caller.
 const rowsOrThrow = (read: Result<NinjaPassRow[], { readonly detail: string }>): NinjaPassRow[] => {
   if (!read.ok) {
     throw new Error('economy read failed', { cause: new Error(read.error.detail) });
@@ -74,7 +74,7 @@ const tableOf = (row: NinjaPassRow): NinjaPriceTable | null => {
   return parsed.ok ? parsed.value : null;
 };
 
-/** R15, R16: the window's tables, oldest first, a held one reused and a new one parsed one per turn. */
+/** The window's tables, oldest first, a held one reused and a new one parsed one per turn. */
 const tablesOf = async (
   deps: EconomyRouteDeps,
   window: readonly NinjaPassRow[],
@@ -91,7 +91,7 @@ const tablesOf = async (
   return tables;
 };
 
-/** R15: reads the window once and builds the index once. */
+/** Reads the window once and builds the index once. */
 const buildWindow = async (
   deps: EconomyRouteDeps,
   league: LeagueId,
@@ -135,7 +135,7 @@ const readyAnswer = (
   };
 };
 
-/** R13, R15, R16: the answer for one query. The held state lives in this closure, one per registration. */
+/** The answer for one query. The held state lives in this closure, one per registration. */
 const economyReader = (deps: EconomyRouteDeps) => {
   let held: Held | null = null;
 
@@ -182,7 +182,7 @@ const economyReader = (deps: EconomyRouteDeps) => {
       held = { league, built: null, building: null };
     }
     const head = rowsOrThrow(deps.newest(league, 1))[0];
-    // S16 A16 (review W2): a newest pass from before the league epoch priced another economy under this name.
+    // A newest pass from before the league epoch priced another economy under this name.
     if (head === undefined || head.first_download_ms < (deps.notBeforeMs() ?? -Infinity)) {
       return emptyAnswer(league, 'no-pass');
     }
@@ -207,7 +207,7 @@ const routes =
     const scope = zodScope(instance);
     const answer = economyReader(deps);
     const answerPoe1 = createPoe1Economy();
-    // Every refusal, the schema's 400 included, is the one ApiError handler's (R12).
+    // Every refusal, the schema's 400 included, is the one ApiError handler's.
     scope.setErrorHandler(apiErrorHandler);
     scope.get(
       '/hub/data/economy/lines',
@@ -236,7 +236,7 @@ const routes =
     done();
   };
 
-/** Registers GET /hub/data/economy/lines in its own scope (R12). The token guard of createServer runs before it. */
+/** Registers GET /hub/data/economy/lines in its own scope. The token guard of createServer runs before it. */
 export const registerEconomyRoute = async (
   routesApp: FastifyInstance,
   deps: EconomyRouteDeps,

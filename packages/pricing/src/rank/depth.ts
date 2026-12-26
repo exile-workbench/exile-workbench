@@ -1,4 +1,4 @@
-// depthOf (S4 R9): how many tiers of a stat's mod the base can roll, over the injected PoE2 tier table
+// depthOf: how many tiers of a stat's mod the base can roll, over the injected PoE2 tier table
 // (`src/Ladder/DropOrder.cs:171-196`, `src/Ladder/Suggest/Poe2LadderPolicy.cs:107-113`).
 import type { Poe2TierTable, StatFilter } from '../types.ts';
 

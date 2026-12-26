@@ -1,4 +1,4 @@
-// @layer unit. S23 AC23 (R28): an exchange-mode PoE1 record priced off the stored pass at 0 searches.
+// @layer unit. An exchange-mode PoE1 record priced off the stored pass at 0 searches.
 import { CurrencyIdSchema, LeagueIdSchema } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';
 import { priceExchangePoe1, type Poe1Pass } from './price-exchange.ts';

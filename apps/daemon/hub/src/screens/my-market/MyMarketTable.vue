@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// The My market table (S15b R10-R13, R18, amended 20.12.2026): windowed rows at 40 px. Every column but Listed fits a 1024 px window, so Next cut and Target and their copy buttons never hide behind a sideways scroll.
+// The My market table: windowed rows at 40 px. Every column but Listed fits a 1024 px window, so Next cut and Target and their copy buttons never hide behind a sideways scroll.
 import {
   HoverCard,
   HoverCardContent,

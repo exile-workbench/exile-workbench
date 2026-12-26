@@ -1,10 +1,10 @@
-// The plugins' transports seen together (S27 R4, R18, kept by S48 R4): an identity id two plugins claim fails the later one, and their choosers combined, each guarded.
+// The plugins' transports seen together: an identity id two plugins claim fails the later one, and their choosers combined, each guarded.
 import type { TransportChooser } from '@exile-workbench/trade';
 import type { Clock } from '../adapters/clock.ts';
 import { broken, type Step } from './attempt.ts';
 import { dropped, stopArrived, type ReadyModule } from './plugin-transports.ts';
 
-/** R18: at most one chooser warning per plugin in this span. */
+/** At most one chooser warning per plugin in this span. */
 const CHOOSER_WARN_MS = 60_000;
 
 export type ChooserDeps = {
@@ -19,7 +19,7 @@ type Outcome<T extends { readonly parts: ReadyModule | null }> = {
   readonly outcome: Step<T>;
 };
 
-/** S27 R4: an identity id an earlier plugin holds fails the later plugin, its arrived parts stopped once. */
+/** An identity id an earlier plugin holds fails the later plugin, its arrived parts stopped once. */
 export const uniqueIdentities = <T extends { readonly parts: ReadyModule | null }>(
   all: readonly Outcome<T>[],
 ): ReadonlyMap<string, Step<T>> => {
@@ -73,7 +73,7 @@ const guardedChooser = (
   };
 };
 
-/** R18, D-S27P-3: the ready plugins' answers concatenated in load order, null with no chooser. */
+/** The ready plugins' answers concatenated in load order, null with no chooser. */
 export const combinedChooser = (
   ready: readonly ReadyModule[],
   deps: ChooserDeps,

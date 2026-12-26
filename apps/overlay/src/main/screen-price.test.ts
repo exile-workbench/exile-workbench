@@ -1,4 +1,4 @@
-// @layer unit. S39 R1-R4, AC7, AC8: which press shows which answer: the screen key is one read and leaves nothing to copy, a newer press replaces, Esc, a click, the wheel or the lost front gives up, a silent daemon gets a plain reason, and the next picture waits until the last labels are gone.
+// @layer unit. Which press shows which answer: the screen key is one read and leaves nothing to copy, a newer press replaces, Esc, a click, the wheel or the lost front gives up, a silent daemon gets a plain reason, and the next picture waits until the last labels are gone.
 import { fakeClock, flush } from '@exile-workbench/config/testing';
 import { screenEventOf, type ScreenPriceEvent } from '@exile-workbench/price-panel/screen-event';
 import { describe, expect, it } from 'vitest';

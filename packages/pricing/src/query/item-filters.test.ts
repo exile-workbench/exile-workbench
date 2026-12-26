@@ -1,4 +1,4 @@
-// @layer unit. S4 Task 7 (R4): name, type and the trade, type, equipment and map filter groups,
+// @layer unit. name, type and the trade, type, equipment and map filter groups,
 // `Poe2TradeRequest.cs:135-210`.
 import { CurrencyIdSchema } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';

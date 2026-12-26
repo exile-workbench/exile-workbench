@@ -1,4 +1,4 @@
-// The start budget (S7 R16, AC17): the bundle reaches /status ready: true within 5000 ms, median of 5 fresh and 5 warm starts, p100 printed.
+// The start budget: the bundle reaches /status ready: true within 5000 ms, median of 5 fresh and 5 warm starts, p100 printed.
 // @layer budget
 // eslint-disable-next-line no-restricted-imports -- the test makes its own temp data folders and reads the token there
 import { mkdtemp, readFile, rm, stat } from 'node:fs/promises';

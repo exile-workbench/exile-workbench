@@ -1,4 +1,4 @@
-// The quick price (S6 R5, R32): the price-check widget's two settings and their defaults, the quick key's host action,
+// The quick price: the price-check widget's two settings and their defaults, the quick key's host action,
 // the upgrade of a stored config on every load, and the registration that hands the quick widget its host.
 // EE2 owns `configVersion`: a number of ours would collide with its next release's, so the upgrade bumps none.
 import { defineComponent, h, type Component, type DefineComponent, type PropType } from 'vue';
@@ -16,7 +16,7 @@ export type QuickSettings = {
   /** null = no key registered (the user cleared it). */
   readonly suggestQuickKey: string | null;
   readonly suggestAutoCopy: boolean;
-  /** S39 R1: the screen price's key; null = none. */
+  /** The screen price's key; null = none. */
   readonly screenPriceKey: string | null;
 };
 
@@ -104,13 +104,13 @@ export type QuickHost = {
   readonly focusGame: () => void;
   /** The price-check widget's settings, read at each ask. */
   readonly settings: () => {
-    /** S25 R10: EE2's coreCurrency, a unit of the poe2 branch. */
+    /** EE2's coreCurrency, a unit of the poe2 branch. */
     readonly unit: Poe2PriceRequest['unit'];
     readonly suggestAutoCopy: boolean;
   };
   /** EE2's widget frame (`Widget.vue`), which places and shows the widget. */
   readonly frame: Component;
-  /** S21 R17: subscribes to main's progress relay (`MAIN->CLIENT::ew-price-progress`), its payload unparsed. */
+  /** Subscribes to main's progress relay (`MAIN->CLIENT::ew-price-progress`), its payload unparsed. */
   readonly onProgress: (listener: (payload: unknown) => void) => () => void;
 };
 
@@ -121,7 +121,7 @@ export type SetClipboardEvent = {
 };
 
 /**
- * `setClipboard` over EE2's main bus: main writes the clipboard (apt/0004, S6 R13), so auto-copy works while the
+ * `setClipboard` over EE2's main bus: main writes the clipboard (apt/0004), so auto-copy works while the
  * overlay lacks focus, where the renderer's `navigator.clipboard` is refused.
  */
 export const mainBusClipboard =
@@ -135,14 +135,14 @@ export const mainBusClipboard =
  * PoE2 adapter builds the package's `PanelHost` from it.
  */
 export type Ee2PanelHost = Pick<QuickHost, 'setClipboard' | 'settings' | 'onProgress'> & {
-  /** S48 R14: main's `MAIN->CLIENT::ew-daemon-ready`, which the plugin panel host reads its list again on. */
+  /** main's `MAIN->CLIENT::ew-daemon-ready`, which the plugin panel host reads its list again on. */
   readonly onDaemonReady?: (listener: () => void) => () => void;
-  /** S6 R53: the stash searches that follow his build, as it has them by now. Absent = the fixed list. */
+  /** The stash searches that follow his build, as it has them by now. Absent = the fixed list. */
   readonly deadly?: { value: BuildSearches };
 };
 
 // The seam across the vendor tree: 0003 registers EE2's host once at load, before any price window mounts, and the
-// `ew-price-panel` wrapper (mounted by 0001 with `:item` alone, R3) reads it. No prop or provide reaches it there.
+// `ew-price-panel` wrapper (mounted by 0001 with `:item` alone) reads it. No prop or provide reaches it there.
 // lift-verified 2026-10-28 no-restricted-syntax "Module-level let" fires without it
 // eslint-disable-next-line no-restricted-syntax -- the one registration slot across the vendor tree, written once by 0003
 let registeredPanelHost: Ee2PanelHost | null = null;

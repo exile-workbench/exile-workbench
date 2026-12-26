@@ -1,4 +1,4 @@
-// @layer unit. S1 R12 and AC12, S13 R38 and AC37:run-ring passes as a PriceRun, its nullable members pass null, and each mutation row fails at its path.
+// @layer unit. run-ring passes as a PriceRun, its nullable members pass null, and each mutation row fails at its path.
 import { readFixture } from '@exile-workbench/config/testing';
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';
@@ -45,7 +45,7 @@ describe('PriceRun', () => {
     expect(PriceRungSchema.safeParse(noTotal).success).toBe(false);
     expect(PriceRungSchema.safeParse({ ...first, extra: 1 }).success).toBe(false);
     expect(PriceRungSchema.safeParse({ ...first, droppedKey: 'nt:Foo#T2' }).success).toBe(true);
-    // The rung schema is the one PriceRun already holds: no member moves, so no version bump (S1 R24).
+    // The rung schema is the one PriceRun already holds: no member moves, so no version bump.
     expect(PRICE_RUN_VERSION).toBe(1);
   });
 
@@ -95,14 +95,14 @@ describe('PriceRun', () => {
     expect(
       issuePaths({ ...run, steps: [{ ...first, oracle: { fill: -1, named: null } }] }),
     ).not.toEqual([]);
-    // S4 R48: a sweep's row names its one currency, and 10 identity searches and 2 sweeps are the largest spend.
+    // A sweep's row names its one currency, and 10 identity searches and 2 sweeps are the largest spend.
     const sweepRow = { ...first, kind: 'currency-sweep', currency: 'exalted' };
     expect(
       issuePaths({ ...run, steps: [first, sweepRow], spend: { searches: 14, fetches: 12 } }),
     ).toEqual([]);
     expect(issuePaths({ ...run, spend: { searches: 15, fetches: 12 } })).not.toEqual([]);
     expect(issuePaths({ ...run, steps: [{ ...first, currency: '' }] })).not.toEqual([]);
-    // A widening: the stored rows still parse, so no version bump (S1 R24, S13 R38).
+    // A widening: the stored rows still parse, so no version bump.
     expect(PRICE_RUN_VERSION).toBe(1);
   });
 });
@@ -134,7 +134,7 @@ describe('price run', () => {
 
   it('run-ring carries version 1 and every R12 member', () => {
     expect(PRICE_RUN_VERSION).toBe(1);
-    // R12's 45 required members (the strict schema refuses any other), none of the four optional ones.
+    // The 45 required members (the strict schema refuses any other), none of the four optional ones.
     expect(Object.keys(ringRun())).toHaveLength(45);
     expect(parsePriceRun(ringRun()).ok).toBe(true);
   });

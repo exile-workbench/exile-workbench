@@ -1,4 +1,4 @@
-// S35 R5, ADR-0009: the one secret scrub (the session cookie, PoB2's borrowed token) before any text is stored or answered.
+// ADR-0009: the one secret scrub (the session cookie, PoB2's borrowed token) before any text is stored or answered.
 
 const REDACTED = '<redacted>';
 

@@ -47,7 +47,7 @@ export const git = async (args: readonly string[]): Promise<string> => {
 // What the bundle loads at run time: its top-level imports and the require() rolldown emits for bundled CommonJS.
 const IMPORTS = /^import\b[^;\n]*?["']([^"']+)["'];?$|__require\(\s*["']([^"']+)["']/gmu;
 
-// The bundle's entries (S9 E16: a second entry may emit shared chunks); a chunk is a relative ./*.mjs import.
+// The bundle's entries (a second entry may emit shared chunks); a chunk is a relative ./*.mjs import.
 const ENTRIES = ['daemon.mjs', 'read-worker.mjs', 'pob-engine.mjs'] as const;
 const CHUNK = /^\.\/[\w.-]+\.mjs$/u;
 

@@ -1,4 +1,4 @@
-// The misc flags of a search body (S4 R5, R6): `Poe2TradeRequest.cs:212-251`, in the order it writes them.
+// The misc flags of a search body: `Poe2TradeRequest.cs:212-251`, in the order it writes them.
 import type { PricingInput } from '../types.ts';
 
 type Filters = PricingInput['filters'];
@@ -18,8 +18,8 @@ export type MiscMembers = Readonly<Record<string, { readonly option: FlagText }>
 const NON_UNIQUE_RARITIES: readonly string[] = ['nonunique', 'magic', 'normal'] as const;
 
 /**
- * Written with the filter disabled too (R5, AC8): every search carries the item's own identified state, but that of a
- * kind which cannot be unidentified (R5 amendment 13.12.2026: the site answers nothing to `"true"`, EE2 sends none).
+ * Written with the filter disabled too: every search carries the item's own identified state, but that of a
+ * kind which cannot be unidentified (the site answers nothing to `"true"`, EE2 sends none).
  */
 const identifiedEntry = (
   item: Pick<ItemState, 'neverUnidentified' | 'unidentified'>,
@@ -37,11 +37,11 @@ export const miscFilters = (item: ItemState): MiscMembers => {
   const nonUnique = rarity !== null && NON_UNIQUE_RARITIES.includes(rarity);
   const entries: [string, FlagText][] = [];
   entries.push(...identifiedEntry(item));
-  // No corrupted filter, no flag (`Poe2TradeRequest.cs:221-225`, D42).
+  // No corrupted filter, no flag (`Poe2TradeRequest.cs:221-225`).
   if (corrupted !== null && (!corrupted.value || corrupted.exact)) {
     entries.push(['corrupted', corrupted.value ? 'true' : 'false']);
   }
-  // A once-corrupted item leaves twice-corrupted listings out (EE2 pathofexile-trade.ts:812-822, D44); EE2's
+  // A once-corrupted item leaves twice-corrupted listings out (EE2 pathofexile-trade.ts:812-822); EE2's
   // sanctified guard always holds here, a sanctified item is refused before a search.
   if (corrupted?.value === true && corrupted.twice === false) {
     entries.push(['twice_corrupted', 'false']);

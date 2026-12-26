@@ -1,6 +1,6 @@
-// The replay send (S12b R25, R8): the source's queryBody text as one search, then one fetch of at most the first 20
-// ids, both through S4's one waited refusal. The body is never rebuilt: the text is sent as stored. The page then takes
-// S4's currency sweep (S4 R48) as the source run's page did, or a replay would report a market move that never happened.
+// The replay send: the source's queryBody text as one search, then one fetch of at most the first 20
+// ids, both through the one waited refusal. The body is never rebuilt: the text is sent as stored. The page then takes
+// the currency sweep as the source run's page did, or a replay would report a market move that never happened.
 import {
   parseJson,
   Trade2SearchBodySchema,
@@ -22,7 +22,7 @@ import type { SearchRequest } from '../walk/commands.ts';
 import { sweepCurrencies, type SweepState } from '../walk/currency-sweep.ts';
 import { newSweepRecord, type Step } from '../walk/state.ts';
 
-export type ReplayMissKind =
+type ReplayMissKind =
   'bank-refused' | 'off' | 'session' | 'trade-error' | 'transport' | 'fetch-failed' | 'aborted';
 
 export type ReplayMiss = { readonly kind: ReplayMissKind; readonly detail: string };
@@ -50,7 +50,7 @@ const miss = (kind: ReplayMissKind, detail: string): Result<never, ReplayMiss> =
 
 const detailOf = (o: Outcome): string => ('error' in o ? JSON.stringify(o.error) : o.kind);
 
-/** `classify`'s outcome of an answer callWithWait handed back, read as R6's miss classes. */
+/** `classify`'s outcome of an answer callWithWait handed back, read as the miss classes. */
 const missOf = (o: Exclude<Outcome, { kind: 'ok' }>): Result<never, ReplayMiss> => {
   switch (o.kind) {
     case 'wait':
@@ -94,7 +94,7 @@ const newReplayState = (): ReplayState => ({
 });
 
 /**
- * S4 R48 over the replayed page. A sweep that fails is a miss, never the unswept page: the source run was swept, so an
+ * The currency sweep over the replayed page. A sweep that fails is a miss, never the unswept page: the source run was swept, so an
  * unswept price beside it would read as a market move.
  */
 const sweepReplay = async (
@@ -139,7 +139,7 @@ const sweepReplay = async (
   };
 };
 
-/** The most searches one replay of `game` sends: its own and, where the policy sweeps, the sweeps' (S12b R18). */
+/** The most searches one replay of `game` sends: its own and, where the policy sweeps, the sweeps'. */
 export const maxReplaySearches = (game: Game): number =>
   1 + (policyOf(game).sweepCurrencies.length > 0 ? MAX_SWEEP_SEARCHES : 0);
 
@@ -169,7 +169,7 @@ export const sendReplay = async (
   }
   const answer = so.value.answer;
   const ids: readonly ListingId[] = answer.result.slice(0, FETCH_LIMIT);
-  // trade2 names no query id for an empty answer (S1 R6): nothing to fetch.
+  // trade2 names no query id for an empty answer: nothing to fetch.
   const queryId: QueryId | undefined = answer.id;
   if (ids.length === 0 || queryId === undefined) {
     return {

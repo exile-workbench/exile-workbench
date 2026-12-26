@@ -1,4 +1,4 @@
-// S6 R20, X37: the rung-0 hash, S5's `rung0_hash` and X22's single-flight key: rung0Hash.
+// The rung-0 hash, the store's `rung0_hash` and the single-flight key of a price run: rung0Hash.
 import { createHash } from 'node:crypto';
 import type { PricingInput } from '@exile-workbench/pricing';
 
@@ -23,8 +23,7 @@ const canonicalJson = (value: unknown): string => {
 
 /**
  * Lower-case hex sha256 of the canonical JSON of `{ v: 1, league, mode, filters, stats, trade, exchange }`; an exchange
- * input hashes with `stats: []`. A PoE1 input adds its APT filters (`apt`, D-S23X-28): two PoE1 items whose S4 filters
- * agree may search differently. A PoE2 input has none, so its hash is unchanged. A partial copy
+ * input hashes with `stats: []`. A PoE1 input adds its APT filters (`apt`): two PoE1 items whose pricing filters agree may search differently. A PoE2 input has none, so its hash is unchanged. A partial copy
  * adds the warnings of the lines its price ignores; none leaves every other hash unchanged.
  */
 export const rung0Hash = (input: PricingInput, ignored: readonly string[] = []): string =>

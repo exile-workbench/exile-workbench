@@ -1,4 +1,4 @@
-// @layer unit. S23 R25: an ask that flips the ninja-poe1 mark requests the job's tick at once through the real job
+// @layer unit. An ask that flips the ninja-poe1 mark requests the job's tick at once through the real job
 // scheduler (`createJob`, a hand-driven monotonic clock): no wait for the backed-off gap, one request per flip, a fresh pass
 // requests nothing, a refusing bank is retried only on the scheduler's own gap, and a stop leaves no timer behind.
 import type { Grant } from '@exile-workbench/trade';

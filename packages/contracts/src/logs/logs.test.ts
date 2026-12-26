@@ -1,4 +1,4 @@
-// @layer unit. S15a R11: the logs query, line and answers parse strict, the query coerces its querystring and fills its defaults.
+// @layer unit. The logs query, line and answers parse strict, the query coerces its querystring and fills its defaults.
 import { describe, expect, it } from 'vitest';
 import { parseWith } from '../common/parse.ts';
 import {

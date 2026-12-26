@@ -1,4 +1,4 @@
-// @layer e2e. S44 AC17, AC18, AC20, AC21: what moved a number between two states of a build on the real PoB, or why it stands still.
+// @layer e2e. What moved a number between two states of a build on the real PoB, or why it stands still.
 import { loadScaledMs } from '@exile-workbench/config/testing';
 import { describe, expect, it } from 'vitest';
 import { valueOf } from '../src/answers/value.ts';
@@ -191,7 +191,7 @@ describe('against the parent', () => {
         const asks: (Ringed & { readonly output: string })[] = [
           { output: 'CombinedDPS', id: flameblast, changes: [empty('Jewel 21984')] },
         ];
-        // One reason S41 knows, one only the formula does.
+        // One reason a row has too, one only the formula gives.
         for (const each of wholeCases().filter(({ id }) =>
           ['damage on low life', 'cold damage'].includes(id),
         )) {

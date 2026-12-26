@@ -1,4 +1,4 @@
-// @layer unit. S1 R20: bank-m1 passes BankStatus strict, and an unknown family, 51 incidents, a missing traceId and an unknown guard verdict fail at their paths.
+// @layer unit. bank-m1 passes BankStatus strict, and an unknown family, 51 incidents, a missing traceId and an unknown guard verdict fail at their paths.
 import { describe, expect, it } from 'vitest';
 import {
   bankFamilyStatusCase,

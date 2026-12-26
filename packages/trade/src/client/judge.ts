@@ -1,4 +1,4 @@
-// What one sent request came to (S3 R10, R20): its result, the archive's outcome and what the record keeps of the answer. Pure.
+// What one sent request came to: its result, the archive's outcome and what the record keeps of the answer. Pure.
 import type { Result } from '@exile-workbench/contracts';
 import type { TransportResponse } from '../bank/types.ts';
 import type { ClassifiedAs } from './classify.ts';
@@ -14,7 +14,7 @@ export type Judged<A> = {
   readonly sent: readonly string[];
 };
 
-/** R10 via the classifier, or the transport failure's own cause as the outcome. */
+/** The classifier's verdict, or the transport failure's own cause as the outcome. */
 export const judge = <A>(
   classifyAnswer: (r: TransportResponse) => ClassifiedAs<A>,
   sent: Sent,

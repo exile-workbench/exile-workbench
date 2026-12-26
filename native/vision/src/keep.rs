@@ -1,4 +1,4 @@
-//! The kept pictures of unsure reads (S39 R24): `<data dir>\vision\unsure\<utc>.png`, at most
+//! The kept pictures of unsure reads: `<data dir>\vision\unsure\<utc>.png`, at most
 //! [`MAX_FILES`] of them and none older than [`MAX_AGE`], the oldest removed first.
 use crate::platform;
 use std::fs;
@@ -74,7 +74,7 @@ pub fn prune(data_dir: &Path, now: SystemTime) -> io::Result<()> {
 }
 
 /// Writes the PNG file `png` under its time `now`, then prunes the folder. The name appears only
-/// when the file is whole: the daemon may end the program at any moment (R20).
+/// when the file is whole: the daemon may end the program at any moment.
 pub fn keep(data_dir: &Path, png: &[u8], now: SystemTime) -> io::Result<()> {
     let stamp = stamp(now).ok_or_else(no_stamp)?;
     let folder = folder(data_dir);

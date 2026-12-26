@@ -11,7 +11,7 @@ export type ServerOptions = {
   readonly port: number;
   readonly token: string;
   readonly logger: FastifyBaseLogger;
-  // S14 R6: the Hub's routes open without a token, by method and route url. Absent = only GET /status.
+  // The Hub's routes open without a token, by method and route url. Absent = only GET /status.
   readonly open?: (method: string, routeUrl: string | undefined) => boolean;
 };
 

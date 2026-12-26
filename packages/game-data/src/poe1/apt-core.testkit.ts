@@ -1,5 +1,5 @@
 // Test kit of the PoE1 rung-0 tests: the generated APT bundle loaded once per file with its data door, and the item
-// fixtures by name (S23). Test code only: nothing in the package imports it.
+// fixtures by name. Test code only: nothing in the package imports it.
 // eslint-disable-next-line no-restricted-imports -- the kit serves the generated data folder beside the bundle, which is no fixture
 import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -13,7 +13,7 @@ import { createPoe1GameData } from './create-poe1-game-data.ts';
 const readFile = (path: string): Uint8Array | null =>
   existsSync(path) ? new Uint8Array(readFileSync(path)) : null;
 
-/** The APT core over the generated bundle, built when stale (D8). */
+/** The APT core over the generated bundle, built when stale. */
 export const loadAptCore = async (): Promise<AptCore> => {
   const bundleUrl = await ensureAptCoreBundle();
   return createAptCoreLoader({ bundleUrl, readBytes: aptDataReader(bundleUrl, readFile) })();

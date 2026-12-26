@@ -1,4 +1,4 @@
-// @layer module. S13 R39: EE2's live pseudo rules and stat lines, read from the generated bundle, as the pseudo reader's tables.
+// @layer module. EE2's live pseudo rules and stat lines, read from the generated bundle, as the pseudo reader's tables.
 // eslint-disable-next-line no-restricted-imports -- the test serves the generated data folder beside the bundle, which is no fixture
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';

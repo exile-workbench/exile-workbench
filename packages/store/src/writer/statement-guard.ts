@@ -1,10 +1,10 @@
-// The statement guard (S9 R2): a fail-closed judge of every SQL text on the writer connection, and a Proxy that applies it.
+// The statement guard: a fail-closed judge of every SQL text on the writer connection, and a Proxy that applies it.
 import type { MutableTable } from '../mutable-tables.ts';
 
 type Refusal = { readonly ok: false; readonly reason: string };
 export type Verdict = { readonly ok: true } | Refusal;
 
-/** A statement or a member of the writer connection the guard refuses. Not a SQLite code, so an op refusal (S5 R7). */
+/** A statement or a member of the writer connection the guard refuses. Not a SQLite code, so an op refusal. */
 export class StatementRefused extends Error {
   public readonly sql: string;
 
@@ -269,7 +269,7 @@ const judgeInsert = (tokens: readonly Token[], list: readonly MutableTable[]): V
   return judgeUpserts(tokens, into + 2, list);
 };
 
-// S9 R2's PRAGMA forms. Anything else, the ones that change the database first, is refused.
+// The PRAGMA forms. Anything else, the ones that change the database first, is refused.
 const PRAGMA_BARE: readonly string[] = [
   'synchronous',
   'journal_mode',
@@ -356,7 +356,7 @@ const judgeOne = (tokens: readonly Token[], list: readonly MutableTable[]): Verd
   }
 };
 
-/** S9 R2, pure: admits only the forms R2 lists, refuses a text it cannot read or holding more than one statement. */
+/** Pure: admits only the forms above, refuses a text it cannot read or holding more than one statement. */
 export const judgeStatement = (sql: string, list: readonly MutableTable[]): Verdict => {
   const { tokens, unreadableAt } = tokenize(sql);
   if (unreadableAt !== -1) {

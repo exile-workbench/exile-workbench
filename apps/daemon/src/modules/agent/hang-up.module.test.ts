@@ -1,4 +1,4 @@
-// @layer module. S34 AC7: a door's run gets one per-request signal, the caller's hang-up combined with the module's
+// @layer module. A door's run gets one per-request signal, the caller's hang-up combined with the module's
 // stop, so a caller who leaves withdraws its queued grant (the door's acquire signal) while a send runs on.
 import { loopbackFetch } from '@exile-workbench/config/testing';
 import { pino } from 'pino';

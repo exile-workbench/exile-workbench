@@ -1,4 +1,4 @@
-// @layer e2e. S6 R54, AC64, the built PoE2 overlay hidden on a fake daemon: EE2's own poe.ninja row reads "about" before the
+// @layer e2e. The built PoE2 overlay hidden on a fake daemon: EE2's own poe.ninja row reads "about" before the
 // price of a unique whose lines differ from copy to copy, the reason in its title, and any other unique's row has no mark.
 import { loadScaledMs, readFixture } from '@exile-workbench/config/testing';
 import { LINES_VARY_TIP } from '@exile-workbench/contracts/lines-vary';

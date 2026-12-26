@@ -1,4 +1,4 @@
-// @layer unit. S29 R8, R15: the tab, snapshot and item pages in order, the newest complete walk, each a SEARCH with no SCAN.
+// @layer unit. The tab, snapshot and item pages in order, the newest complete walk, each a SEARCH with no SCAN.
 import type Database from 'better-sqlite3';
 import type { CompiledQuery } from 'kysely';
 import { describe, expect, it } from 'vitest';

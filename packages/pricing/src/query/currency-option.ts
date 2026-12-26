@@ -1,4 +1,4 @@
-// R48: one search body narrowed to the listings priced in one currency (`trade_filters.price.option`), the member
+// One search body narrowed to the listings priced in one currency (`trade_filters.price.option`), the member
 // `item-filters.ts` writes for a caller who picked a currency.
 import type { Trade2SearchBody } from '@exile-workbench/contracts';
 import { isRecord } from '../oracle/body.ts';

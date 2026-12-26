@@ -1,10 +1,10 @@
-// The Snapshots view (S31 R7): pure cells of the list, of one snapshot's items and of a diff, no vue.
+// The Snapshots view: pure cells of the list, of one snapshot's items and of a diff, no vue.
 import { fmtDateTime } from '../../shell/time.ts';
 import { countText, MISSING } from '../shared/text.ts';
 import { chaosText, totalOf, UNKNOWN, type StashSnapshot } from '../stash/stash-view.ts';
 import { stackOf, type DiffRow, type StashItem } from './snapshot-diff.ts';
 
-/** S29 R16: what a snapshot past the kept days paints, and the rule behind it. */
+/** What a snapshot past the kept days paints, and the rule behind it. */
 export const ITEMS_GONE = 'items of this snapshot are no longer kept';
 export const KEEP_RULE =
   "Items are kept for 7 days, then only for each day's last complete snapshot; totals are kept for good.";
@@ -19,7 +19,7 @@ export type SnapshotCells = {
   readonly error: string;
 };
 
-// Why a walk stopped, in words (S29's walk): any other error is the trade client's own sentence.
+// Why a walk stopped, in words (the scanner's walk): any other error is the trade client's own sentence.
 const ERRORS: Readonly<Record<string, string>> = {
   interrupted: 'the daemon stopped during the walk',
   'tab moved': 'a tab moved during the walk',

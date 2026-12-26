@@ -1,4 +1,4 @@
-// @layer module. S34 R17, S35 R9 (AC17): agent_searches and agent_characters migrate in both game stores over existing data, read back through Store.agent, and stay append-only.
+// @layer module. agent_searches and agent_characters migrate in both game stores over existing data, read back through Store.agent, and stay append-only.
 import { fileURLToPath } from 'node:url';
 import Database from 'better-sqlite3';
 import { describe, expect, it } from 'vitest';
@@ -95,7 +95,7 @@ describe('agent tables', () => {
       db.close();
     }
 
-    // S9 R3: the agent folder holds no UPDATE or DELETE word, and the committed scan fixture's UPDATE, upsert and
+    // The agent folder holds no UPDATE or DELETE word, and the committed scan fixture's UPDATE, upsert and
     // DELETE files fail when their folders belong to module agent.
     const committed = scanStoreSource({
       root: fileURLToPath(new URL('..', import.meta.url)),

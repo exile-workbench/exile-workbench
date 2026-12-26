@@ -1,4 +1,4 @@
-// @layer unit. S34 R18, AC21 (the reader's share): a PoE1 GGG item read as the old door read it, refused by the texts of
+// @layer unit. A PoE1 GGG item read as the old door read it, refused by the texts of
 // agent-price-item.json `errors`, never rendered to text.
 import { readFixture } from '@exile-workbench/config/testing';
 import { parseJson } from '@exile-workbench/contracts';

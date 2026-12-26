@@ -1,4 +1,4 @@
-// Paced line chunks (S9 R29, R26, R28): a day file read as whole lines in chunks of at most 1 MiB, one macrotask yield and a 100 ms monotonic pause after each.
+// Paced line chunks: a day file read as whole lines in chunks of at most 1 MiB, one macrotask yield and a 100 ms monotonic pause after each.
 import { z } from 'zod';
 import { parseJson, type Result } from '@exile-workbench/contracts';
 import type { ArchiveFs } from '../archive/port.ts';
@@ -108,7 +108,7 @@ const pause = async (clocks: StoreClocks): Promise<void> =>
     clocks.setTimeout(resolve, PAUSE_MS);
   });
 
-/** Every readable line of `opts.file` in order, handed to `onLines` one chunk at a time (S9 R29). */
+/** Every readable line of `opts.file` in order, handed to `onLines` one chunk at a time. */
 export const readLinesPaced = async (opts: PacedReadOptions): Promise<PacedAnswer> => {
   for (let start = 0; ;) {
     if (opts.stopped()) {

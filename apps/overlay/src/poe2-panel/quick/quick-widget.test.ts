@@ -1,5 +1,5 @@
-// @layer module. S6 R32, AC31: the quick key with a copied item asks /ew/price once through the door, draws the headline,
-// auto-copies by R31 and Esc closes the widget; an item text for another target asks nothing. S24 R6a: PoE1's widget
+// @layer module. The quick key with a copied item asks /ew/price once through the door, draws the headline,
+// auto-copies and Esc closes the widget; an item text for another target asks nothing. PoE1's widget
 // stands, looks and closes as PoE2's, so that case runs over both.
 // @vitest-environment happy-dom
 import { flushPromises } from '@vue/test-utils';

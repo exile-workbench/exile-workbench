@@ -1,4 +1,4 @@
-// @layer unit. S48 R12, R21 / AC8 (Hub half): the Plugins screen shows the trust text before an Enable writes the section, offers the restart after a write, and clears a safe start.
+// @layer unit. The Plugins screen shows the trust text before an Enable writes the section, offers the restart after a write, and clears a safe start.
 // @vitest-environment happy-dom
 import type { SettingsAnswer } from '@exile-workbench/contracts';
 import type { PluginRow, PluginsAnswer, PluginsSettings } from '@exile-workbench/contracts/plugins';

@@ -1,4 +1,4 @@
-// @layer unit. S6 R26, AC26, S24 R18, AC12: presence posts each attach and detach with the profile's game and keeps the current state alive every 60000 ms; fake watcher, clock and client.
+// @layer unit. Presence posts each attach and detach with the profile's game and keeps the current state alive every 60000 ms; fake watcher, clock and client.
 import type { GamePresenceReport } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';
 import type { GameProfile } from './host-config.ts';

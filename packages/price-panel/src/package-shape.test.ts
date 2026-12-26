@@ -1,4 +1,4 @@
-// @layer e2e. S21 R1, AC1: the package's name, its vue peer at the default catalog, exactly R1's subpath exports, and
+// @layer e2e. The package's name, its vue peer at the default catalog, exactly the subpath exports, and
 // every one of its test files in the overlay-vue vitest project or its unit twin, as `vitest list` (the gate's own selection read) places it.
 // e2e: the placement is vitest's own resolution of the repo config's projects, read from a second vitest process
 // (a process start and a full config load), never a copy of its glob matching.
@@ -100,7 +100,6 @@ describe('package shape', () => {
         './panel-style',
         './screen-event',
         './ScreenLabels.vue',
-        './auto-copy',
         './panel.css',
       ]);
 
@@ -110,7 +109,7 @@ describe('package shape', () => {
       expect(new Set(placed.keys())).toEqual(new Set(files));
       expect(new Set(placed.values())).toEqual(new Set(['overlay-vue', 'overlay-vue-unit']));
 
-      // The seam's shape (spec "The adapter seam"): the members a game's mount supplies.
+      // The seam's shape: the members a game's mount supplies.
       expectTypeOf<keyof PriceGameAdapter>().toEqualTypeOf<
         'requestOf' | 'unitName' | 'converts' | 'host'
       >();

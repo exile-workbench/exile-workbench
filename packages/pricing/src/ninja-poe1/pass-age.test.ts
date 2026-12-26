@@ -1,4 +1,4 @@
-// @layer unit. S23 AC24 (R29, ADR-0011): an old PoE1 pass still answers with its age in a warning; no pass refuses a
+// @layer unit. An old PoE1 pass still answers with its age in a warning; no pass refuses a
 // ladder input no-rates and an exchange input with no poe.ninja pass for the league yet.
 import { LeagueIdSchema } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';

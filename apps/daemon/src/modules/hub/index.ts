@@ -1,4 +1,4 @@
-// The hub module (S14 R1, R2, R9): serves the Hub's documents and assets, GET /hub/screens and GET /bus. Optional: a refused build listing marks it off, and /hub/ answers 404 the Hub is not built.
+// The hub module: serves the Hub's documents and assets, GET /hub/screens and GET /bus. Optional: a refused build listing marks it off, and /hub/ answers 404 the Hub is not built.
 import { z } from 'zod';
 import { defineModule } from '../../define-module.ts';
 import { registerBusRoute } from './bus-route.ts';

@@ -1,5 +1,5 @@
-// @layer unit. S13 R11, R14a, R15, R15a, R40, R41, AC11, AC39, AC40, AC41, AC42, AC45: the drain over a fake heavy read
-// and a fake liquidity store. AC45's sample ts and learned_at are the learn op's (packages/store learn-op.test.ts).
+// @layer unit. The drain over a fake heavy read
+// and a fake liquidity store. The sample ts and learned_at are the learn op's (packages/store learn-op.test.ts).
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';
 import { PRICE_RUN_VERSION, type Result } from '@exile-workbench/contracts';

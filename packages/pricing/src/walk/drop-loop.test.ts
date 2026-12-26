@@ -1,4 +1,4 @@
-// @layer unit. S4 R18, R20: the drop loop drops 2 stats per search on a total of 0 and 1 otherwise, all
+// @layer unit. The drop loop drops 2 stats per search on a total of 0 and 1 otherwise, all
 // droppable stats down to 2 active after an unchanged drop with no stranger on the anchor page, and keeps
 // floor mode once it is on.
 import { QueryIdSchema, type Trade2Listing } from '@exile-workbench/contracts';
@@ -49,13 +49,13 @@ const heldOf = (stats: readonly StatFilter[], total: number): HeldRung => ({
 const stateOf = (stats: readonly StatFilter[], spent: number): RunState => {
   const state = newRunState(inputOf(stats), { tierTable: null });
   state.spend.searches = spent;
-  // S13 R27: the run's one oracle was asked already, so these cases see the drop alone.
+  // The run's one oracle was asked already, so these cases see the drop alone.
   state.countOracle = { guess: '', spent: 0, skipped: 'budget' };
   state.quorumVerdicts.set(Q0, false);
   return state;
 };
 
-/** A state whose oracle is still to ask (S13 R27). */
+/** A state whose oracle is still to ask. */
 const freshOf = (
   stats: readonly StatFilter[],
   spent: number,
@@ -256,7 +256,7 @@ describe('drop loop', () => {
       totalBefore: 3,
       totalAfter: 4,
     });
-    // The vote names only fill ids, which are droppable by construction (R29): an identity stat is never named,
+    // The vote names only fill ids, which are droppable by construction: an identity stat is never named,
     // so the head-keeping branch for a name outside the droppable set has no reachable case through the vote.
   });
 

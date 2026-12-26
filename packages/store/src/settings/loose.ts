@@ -1,4 +1,4 @@
-// Loose section parse (S5 R22, R23, TS-MOD-19): the module's schema as declared, unknown keys at every depth named and left out, any other issue refused.
+// Loose section parse (TS-MOD-19): the module's schema as declared, unknown keys at every depth named and left out, any other issue refused.
 import type { Result } from '@exile-workbench/contracts';
 import type { z } from 'zod';
 
@@ -40,7 +40,7 @@ const objectAt = (root: unknown, path: readonly PropertyKey[]): object | null =>
 
 /**
  * Parses `raw` with `schema`. One zod parse reports every unknown key at every depth, so the keys are
- * stripped from a copy once and the copy parsed again. A failing known field refuses (R23).
+ * stripped from a copy once and the copy parsed again. A failing known field refuses.
  */
 export const parseLoose = (
   section: string,

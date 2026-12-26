@@ -1,4 +1,4 @@
-// @layer unit. S37 R11 (review NC1): a clamped exalted rate leaves only the exalted-quoted types out of the pass;
+// @layer unit. A clamped exalted rate leaves only the exalted-quoted types out of the pass;
 // the rest is stored, so the guarded row records core.raw and the next pass re-bases them again.
 import { readFixture } from '@exile-workbench/config/testing';
 import {
@@ -15,7 +15,7 @@ const LEAGUE = LeagueIdSchema.parse('Rise of the Abyssal');
 const WALL_MS = 1_800_000_000_000;
 const SHA = 'e36aedc27fe80e8dd151923d12b4422ad8a89b23d4938d9cf3e097f64f2c02e1';
 
-/** The recorded divine-quoted Currency with its exalted rate at 8000 (over 10x of 761.1), its exalted line moved with it (review W1). */
+/** The recorded divine-quoted Currency with its exalted rate at 8000 (over 10x of 761.1), its exalted line moved with it. */
 const currencyAt8000 = () => {
   const parsed = parseJson(
     readFixture('packages/pricing/src/ninja/fixtures/poe2-exchange-currency.json'),

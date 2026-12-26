@@ -1,4 +1,4 @@
-// The per-file row count (S9 R17, R27): one grouped scan of a derived table by archive_file, the table checked before it is quoted.
+// The per-file row count: one grouped scan of a derived table by archive_file, the table checked before it is quoted.
 import type Database from 'better-sqlite3';
 import { z } from 'zod';
 import type { HeavyRead } from '../read-worker/types.ts';

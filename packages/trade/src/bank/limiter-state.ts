@@ -1,4 +1,4 @@
-// A family limiter as plain state and back (R6, R24), and the late restore's merge of state observed while unread (R12).
+// A family limiter as plain state and back, and the late restore's merge of state observed while unread.
 import type { Family } from '@exile-workbench/contracts';
 import { isPluginFamily } from '@exile-workbench/contracts/plugins';
 import { GATE_CEILING_MS, PASS_RESOLUTION_BOUND_MS, SELF_RULE } from './constants.ts';
@@ -8,8 +8,8 @@ import type { ForeignBurnState, FamilyState, WindowState } from './snapshot.ts';
 import type { BankLog, TransportIdentityId } from './types.ts';
 import { createWindow, padOf, sameWindow, type WindowSpec } from './window.ts';
 
-// A held slot is saved as released at the latest instant its pass can resolve (R6, R24: 500 ms after the
-// save started), so a crash between the save and the send never restores a slot freer than it was (I5).
+// A held slot is saved as released at the latest instant its pass can resolve (500 ms after the
+// save started), so a crash between the save and the send never restores a slot freer than it was.
 // The saver encodes when the save starts, so `nowMs` is that start.
 export const familyStateOf = (limiter: FamilyLimiter, nowMs: number): FamilyState => ({
   gateUntilMs: limiter.gateUntil,
@@ -44,7 +44,7 @@ export const limiterOf = (
         }),
   });
 
-/** S48 R23: a plugin family with no restored row starts on its table's declared window. */
+/** A plugin family with no restored row starts on its table's declared window. */
 export const startState = (
   family: Family,
   restored: FamilyState | undefined,
@@ -67,17 +67,17 @@ const mergeReleases = (a: readonly number[], b: readonly number[]): number[] => 
     .toSorted((x, y) => x - y);
 };
 
-// No header names a rule `''` or `self` (R3), and `self` is ours (R6): such a saved window was declared, never learned (S48 R23).
+// No header names a rule `''` or `self`, and `self` is ours: such a saved window was declared, never learned.
 const isOurs = (w: WindowSpec): boolean => w.rule === '' || w.rule === SELF_RULE;
 
-// Each release moved to its own resolution instant plus `to`'s period and pad (R6).
+// Each release moved to its own resolution instant plus `to`'s period and pad.
 const releasesUnder = (w: WindowState, to: WindowSpec): number[] => {
   const shift = to.periodMs + padOf(to.rule) - (w.periodMs + padOf(w.rule));
   return w.releasesMs.map((r) => r + shift);
 };
 
 // The saved windows under the window declared now. One of the declaration's own named rule may be the site's: it stays
-// and the stricter governs. Null when no window is one an earlier declaration could have left: the site's took its place (R5).
+// and the stricter governs. Null when no window is one an earlier declaration could have left: the site's took its place.
 const declaredOver = (
   saved: readonly WindowState[],
   declared: WindowSpec,
@@ -113,7 +113,7 @@ const specOf = ({ rule, max, periodMs, timeoutMs }: WindowSpec): WindowSpec => (
   timeoutMs,
 });
 
-/** S48 R23: a declared plugin family's restored row under its window. A built-in family's row is answered as is. */
+/** A declared plugin family's restored row under its window. A built-in family's row is answered as is. */
 export const redeclared = (family: Family, saved: FamilyState, opts: Redeclaring): FamilyState => {
   const [declared] = isPluginFamily(family) ? opts.table.seedWindowsFor(family) : [];
   if (declared === undefined) {
@@ -142,7 +142,7 @@ export const redeclared = (family: Family, saved: FamilyState, opts: Redeclaring
 const sameBurn = (x: ForeignBurnState, y: ForeignBurnState): boolean =>
   x.atMs === y.atMs && x.requests === y.requests;
 
-// A seed window nothing has counted on yet: it carries no spend, only the cold guess the restored windows replace (R7).
+// A seed window nothing has counted on yet: it carries no spend, only the cold guess the restored windows replace.
 const untouchedSeed = (seeds: readonly WindowSpec[], w: WindowState): boolean =>
   w.releasesMs.length === 0 && seeds.some((s) => sameWindow(s, w));
 

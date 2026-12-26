@@ -1,4 +1,4 @@
-// The market-watch module's settings section (S12b R23): both games' jobs off by default (S28 R8), the next-cut hint's percent and hours of both games.
+// The market-watch module's settings section: both games' jobs off by default, the next-cut hint's percent and hours of both games.
 import { z } from 'zod';
 
 export const MarketWatchSettingsSchema = z.strictObject({

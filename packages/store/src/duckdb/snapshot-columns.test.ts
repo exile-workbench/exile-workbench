@@ -1,5 +1,5 @@
-// @layer module (a contract pin). S18 R14, AC15: every table and column the snapshot loader reads exists in db.generated.ts with the pinned type.
-// eslint-disable-next-line no-restricted-imports -- AC15 reads the generated schema file the codegen writes (S18 R14)
+// @layer module (a contract pin). Every table and column the snapshot loader reads exists in db.generated.ts with the pinned type.
+// eslint-disable-next-line no-restricted-imports -- the test reads the generated schema file the codegen writes
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';

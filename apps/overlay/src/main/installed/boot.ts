@@ -1,4 +1,4 @@
-// The packed program's entry (S38 R11, R12): it runs before any other module of the main process. Velopack's four arguments end here with exit 0, taking no lock and opening nothing; every other start leaves the install folder, names itself to Windows and loads the main module. Exports boot, velopackArgument; build-overlay.mjs bundles it as dist/boot.js.
+// The packed program's entry: it runs before any other module of the main process. Velopack's four arguments end here with exit 0, taking no lock and opening nothing; every other start leaves the install folder, names itself to Windows and loads the main module. Exports boot, velopackArgument; build-overlay.mjs bundles it as dist/boot.js.
 import { homedir } from 'node:os';
 import { join } from 'node:path';
 import { parseJson } from '@exile-workbench/contracts';
@@ -32,7 +32,7 @@ export type BootHost = {
   readonly exit: (code: number) => void;
 };
 
-/** R11. `load` runs the main module, at once: Electron's calls before `ready` sit in its top level. */
+/** `load` runs the main module, at once: Electron's calls before `ready` sit in its top level. */
 export const boot = (load: () => void, host: BootHost = systemHost()): void => {
   if (velopackArgument(host.args) !== null) {
     host.exit(0);
@@ -45,7 +45,7 @@ export const boot = (load: () => void, host: BootHost = systemHost()): void => {
 
 const Marker = z.looseObject({ packId: z.string() });
 
-/** Velopack names the shortcuts' id `velopack.<pack id>` (S38 R11); the pack passes the same one to vpk. */
+/** Velopack names the shortcuts' id `velopack.<pack id>`; the pack passes the same one to vpk. */
 const userModelId = (appPath: string): string | null => {
   const text = readText(join(installPaths(appPath).root, INSTALL_MARKER));
   const marker = text.ok ? parseJson(text.value, Marker, 'the install marker') : text;

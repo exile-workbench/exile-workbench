@@ -1,12 +1,12 @@
-# The ship build also maps the user's profile path out of the exe (S38 R6): scripts/cargo-legs.mjs adds it, no file can
+# The ship build also maps the user's profile path out of the exe: scripts/cargo-legs.mjs adds it, no file can
 # name the folder for every machine.
 [build]
 target-dir = "target"
-# The C runtime inside the exe (S38 R5a): a clean PC has no VCRUNTIME140.dll. It stays under [build]: cargo adds the
+# The C runtime inside the exe: a clean PC has no VCRUNTIME140.dll. It stays under [build]: cargo adds the
 # ship build's path flag to this list, but flags under [target] would replace it.
 rustflags = ["-C", "target-feature=+crt-static"]
 
-# libsqlite3-sys 0.40.0's bundled build reads these on top of its own defines (S9 R41): every
-# `schemaOptions` entry of packages/contracts/fixtures/backup/sqlite.json it lacks. AC60 proves the set.
+# libsqlite3-sys 0.40.0's bundled build reads these on top of its own defines: every
+# `schemaOptions` entry of packages/contracts/fixtures/backup/sqlite.json it lacks.
 [env]
 LIBSQLITE3_FLAGS = "-DSQLITE_ENABLE_FTS4 -DSQLITE_ENABLE_GEOPOLY -DSQLITE_ENABLE_MATH_FUNCTIONS -DSQLITE_ENABLE_PERCENTILE -DSQLITE_ENABLE_UPDATE_DELETE_LIMIT"

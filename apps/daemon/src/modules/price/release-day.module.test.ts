@@ -1,8 +1,8 @@
 // @layer module. Release-day rehearsal (PoE2 1.0, a new league named with spaces and capitals): POST /price through the
-// price module as registered over a temp store (its real 48 h cache query), S8's view of each league's newest stored
-// pass with pricing's `rateTableOf`, and S37's real fallback rates (`fallbackRatesOf`, `exchangeRateOf`), over a trade
+// price module as registered over a temp store (its real 48 h cache query), the ninja module's view of each league's newest stored
+// pass with pricing's `rateTableOf`, and the rates fallback's real fallback rates (`fallbackRatesOf`, `exchangeRateOf`), over a trade
 // client whose market is scripted per check. Rates: none from any source, then a wild first exchange quote, then
-// poe.ninja; the market: empty, then thin. S37 R1, R5, R9, R10, R13, D-S37-4; S4 R25-R29; S5 R14; S6 R14.
+// poe.ninja; the market: empty, then thin.
 import {
   CurrencyIdSchema,
   LeagueIdSchema,
@@ -149,7 +149,7 @@ describe('release day: a PoE2 price check in a new league', () => {
       `rates from 6 live trade exchange offers at ${utcText(NOW_MS - MINUTE_MS)}: neither poe.ninja nor the game's currency exchange has usable rates for ${NEW_LEAGUE} (poe.ninja: no servable PoE2 overview of the league)`,
     );
 
-    // Open decision: on poe.ninja's rates a thin answer stays a 48 h cache hit (S5 R14), even on a league's day one.
+    // Open decision: on poe.ninja's rates a thin answer stays a 48 h cache hit, even on a league's day one.
     // 16 min later the exchange read is past its 15 min: the market is thin now.
     r.wall.set(NOW_MS + 16 * MINUTE_MS);
     world.held = wildExchange(NEW_LEAGUE, r.wall.nowMs() - MINUTE_MS);
@@ -233,7 +233,7 @@ describe('release day: a PoE2 price check in a new league', () => {
     expect(r.sent).toEqual([]);
   });
 
-  // S5 R14 (14.12.2026): the pass names the rates of such an answer, not its price.
+  // The pass names the rates of such an answer, not its price.
   it('an answer off trade listings stays a cache hit when a newer pass is stored and when none is servable', async () => {
     const r = await rig(firstHourWorld(NEW_LEAGUE));
     const passOf = (at: number, sha: string) =>

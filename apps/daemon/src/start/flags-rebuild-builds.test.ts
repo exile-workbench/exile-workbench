@@ -1,4 +1,4 @@
-// @layer unit. S35 R12: `--rebuild builds` takes `--game` as `liquidity` does and refuses `--from`.
+// @layer unit. `--rebuild builds` takes `--game` as `liquidity` does and refuses `--from`.
 import { describe, expect, it } from 'vitest';
 import { parseRebuildFlags } from './flags.ts';
 

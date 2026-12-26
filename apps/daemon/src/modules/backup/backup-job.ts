@@ -1,14 +1,14 @@
-// The backup child job's spec per game (S10 R24, S26 R5): S9's ew-backup.exe once a day while the game is closed, paused while presence is unknown (E-S10-1).
+// The backup child job's spec per game: the store's ew-backup.exe once a day while the game is closed, paused while presence is unknown.
 import type { Game } from '@exile-workbench/contracts';
 import type { ChildSpec } from '@exile-workbench/workers';
 
 const DAY_MS = 86_400_000;
 
-// D-S25-3: PoE2's job keeps the name its `job_runs` history holds.
+// PoE2's job keeps the name its `job_runs` history holds.
 const JOB_NAME = { poe2: 'backup', poe1: 'backup-poe1' } as const satisfies Record<Game, string>;
 
 /**
- * R24's values, the same for both games but the name, the game and `--game` (S26 R5). `dir` is the folder
+ * The same for both games but the name, the game and `--game`. `dir` is the folder
  * `judgeTarget` passed, `enabled` reads the settings per call, `game` absent = `poe2`.
  */
 export const backupJobSpec = ({

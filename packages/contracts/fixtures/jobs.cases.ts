@@ -1,4 +1,4 @@
-// The jobs family's schema cases (S10 R1, R20, R21, R22): the hand-written jobs/jobs-answer.json, jobs/runs-answer.json
+// The jobs family's schema cases: the hand-written jobs/jobs-answer.json, jobs/runs-answer.json
 // and jobs/requests.json, one passing fixture per schema and the mutations each must refuse.
 import { parseWith } from '../src/common/parse.ts';
 import {

@@ -1,4 +1,4 @@
-//! The built program against a small HTTP server of the test's own (S40 AC34, AC35), over the wire
+//! The built program against a small HTTP server of the test's own, over the wire
 //! shapes of `packages/contracts/fixtures/pob/run.json`. Never the live daemon: each run gets its own
 //! `LOCALAPPDATA`, whose `settings.json` names the test's port.
 use serde_json::{Value, json};

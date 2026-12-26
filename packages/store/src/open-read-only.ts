@@ -1,4 +1,4 @@
-// openReadOnly (S9 R35): the stamp check, then one read-only connection and the heavy reads on it. No lock, migration, settings, writer, archive or worker.
+// openReadOnly: the stamp check, then one read-only connection and the heavy reads on it. No lock, migration, settings, writer, archive or worker.
 import { join } from 'node:path';
 import type { Game, Result } from '@exile-workbench/contracts';
 import type { StoreClocks, StoreLogger } from './deps.ts';

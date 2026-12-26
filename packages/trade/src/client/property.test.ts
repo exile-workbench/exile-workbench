@@ -1,4 +1,4 @@
-// @layer unit. R5 (AC5): a securable search body reaches the transport byte for byte, whatever its spelling.
+// @layer unit. A securable search body reaches the transport byte for byte, whatever its spelling.
 import { readFixture } from '@exile-workbench/config/testing';
 import { parseJson } from '@exile-workbench/contracts';
 import fc from 'fast-check';

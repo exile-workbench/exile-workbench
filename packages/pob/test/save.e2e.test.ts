@@ -1,4 +1,4 @@
-// @layer e2e. S43 AC37, AC49, R26, R29b: files `save` wrote, opened by a real PoB that has seen none of their builds, and a file the user's PoB has open.
+// @layer e2e. Files `save` wrote, opened by a real PoB that has seen none of their builds, and a file the user's PoB has open.
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join } from 'node:path';
 import { loadScaledMs } from '@exile-workbench/config/testing';

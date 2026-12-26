@@ -95,10 +95,6 @@ describe('what a change reaches with no import', () => {
   });
 
   it.each([
-    [
-      'apps/browser-ext/test/probe/stub-ext/manifest.json',
-      'apps/browser-ext/test/probe/platform.e2e.test.ts',
-    ],
     ['packages/store/src/agent/characters.ts', 'packages/store/src/market-watch/deferrals.test.ts'],
   ])('%s selects %s, which reads its folder', (changed, reader) => {
     expect(repo.files).toContain(changed);

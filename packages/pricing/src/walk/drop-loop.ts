@@ -1,4 +1,4 @@
-// R18-R20, R23: the drop loop (`src/Ladder/Suggest/SuggestLadder.Walk.cs:354-517`). It drops the least
+// The drop loop (`src/Ladder/Suggest/SuggestLadder.Walk.cs:354-517`). It drops the least
 // price-defining stats down to 2 active, relaxes identity rolls before any identity stat drops, enters floor
 // mode through `shouldEnterFloor` and hands the floor to `floorSweep` / `floorFallback`.
 import type { PopulationSwap } from '@exile-workbench/contracts';
@@ -31,8 +31,8 @@ import { guardRung } from './swap-guard.ts';
 
 /**
  * `held`: the walk holds `rung` (`stop` says why the loop ended). `swap-refused`: the rung before is back and
- * the walk stops. `floor`: the walk ends on the floor rung. `error`: a search failed (R40). The driver counts
- * `fetchFailures` (R40).
+ * the walk stops. `floor`: the walk ends on the floor rung. `error`: a search failed. The driver counts
+ * `fetchFailures`.
  */
 type DropLoopOutcome =
   | {
@@ -54,11 +54,11 @@ type DropLoopOutcome =
 type RungPlan = {
   readonly relaxing: readonly StatFilter[];
   readonly dropped: readonly StatFilter[];
-  /** S13 R36: the count oracle named the one dropped stat. */
+  /** The count oracle named the one dropped stat. */
   readonly byOracle?: true;
 };
 
-/** R18: 2 per search on a total of 0, 1 otherwise, every candidate after an unchanged drop with no stranger. */
+/** 2 per search on a total of 0, 1 otherwise, every candidate after an unchanged drop with no stranger. */
 const perSearchOf = (
   state: RunState,
   entry: { readonly total: number; readonly stranger: boolean; readonly candidates: number },
@@ -71,7 +71,7 @@ const perSearchOf = (
   return entry.total === 0 ? 2 : 1;
 };
 
-/** R18-R20: the relax or the drop of the next rung; floor mode once entered stays on. */
+/** The relax or the drop of the next rung; floor mode once entered stays on. */
 const planRung = (
   state: RunState,
   entry: { readonly total: number; readonly ownAccounts: readonly string[] },
@@ -177,7 +177,7 @@ type RungStep =
   | { readonly kind: 'stop' }
   | { readonly kind: 'end'; readonly outcome: DropLoopOutcome };
 
-/** After a bought rung: the anchor, the floor label or R23's rungs row and swap guard. */
+/** After a bought rung: the anchor, the floor label or the rungs row and swap guard. */
 function* settleRung(
   state: RunState,
   rung: { readonly plan: RungPlan; readonly before: Undo; readonly previous: FloorRung },
@@ -227,7 +227,7 @@ function* oneRung(
   if (plan.relaxing.length === 0 && plan.dropped.length === 0) {
     return { kind: 'stop' };
   }
-  // S13 R27: once per run, at the first single drop outside floor mode.
+  // Once per run, at the first single drop outside floor mode.
   if (
     state.policy.readsCountOracle &&
     !state.floorMode &&
@@ -273,7 +273,7 @@ function* oneRung(
 }
 
 /**
- * R18: runs while the held total is under `TARGET_COMPARABLES`, the budget has room, more than 2 stats are
+ * Runs while the held total is under `TARGET_COMPARABLES`, the budget has room, more than 2 stats are
  * active and no quorum stopped the walk. `ctx.held` is the rung the walk holds on entry.
  */
 export function* dropLoop(

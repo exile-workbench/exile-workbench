@@ -1,4 +1,4 @@
-// poe.ninja's stored prices of uniques on a PoE2 price answer (S6 R49, R50): what each unique an unidentified copy can be
+// poe.ninja's stored prices of uniques on a PoE2 price answer: what each unique an unidentified copy can be
 // sells for, and the price of an identified unique whose search found no market. Never the item's own price, and in no
 // stored run: read off the stored pass at each answer, nothing sent.
 import type { LeagueId, PriceAnswer, Result } from '@exile-workbench/contracts';
@@ -41,7 +41,7 @@ export const uniquesOnBaseOf =
     return found;
   };
 
-/** R49: the answer's `candidatePrices`, dearest first; absent when none has a price. */
+/** The answer's `candidatePrices`, dearest first; absent when none has a price. */
 export const candidatePricesOf = (
   prices: ReadonlyMap<string, UniquePrice>,
 ): Pick<PriceAnswer, 'candidatePrices'> =>
@@ -87,7 +87,7 @@ const unlistedLines = (
   return [`poe.ninja prices it at ${said}${listingsText(price.listings)}`];
 };
 
-/** R50: the search's answer with that line after its own warnings; a refusal comes back as it came. */
+/** The search's answer with that line after its own warnings; a refusal comes back as it came. */
 export const withUnlistedUnique = <E>(
   answered: Result<PriceAnswer, E>,
   input: Pick<PricingInput, 'item' | 'filters'>,

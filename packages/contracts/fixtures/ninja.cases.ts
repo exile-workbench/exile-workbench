@@ -1,5 +1,5 @@
-// The ninja family's schema cases (S1 R25 for S8): a trimmed copy of the recorded Currency overview, a hand-written pass
-// and price table, and their mutation tables. NinjaExchangeType is a member case in all-cases.ts. S17 adds the stash
+// The ninja family's schema cases: a trimmed copy of the recorded Currency overview, a hand-written pass
+// and price table, and their mutation tables. NinjaExchangeType is a member case in all-cases.ts. Also the stash
 // overview, the v2 pass and table beside the v1 ones, and the NinjaUniqueType member case.
 import { parseWith } from '../src/common/parse.ts';
 import { NinjaExchangeOverviewSchema } from '../src/ninja/overview.ts';

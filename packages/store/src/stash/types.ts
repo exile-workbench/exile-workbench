@@ -1,4 +1,4 @@
-// The stash store's types (S29 R9, R10, R15): the tabs GGG listed, the walks over them, each walk's items.
+// The stash store's types: the tabs GGG listed, the walks over them, each walk's items.
 import type { LeagueId, Result, StashSnapshotsAnswer } from '@exile-workbench/contracts';
 import type { StoreReadError, StoreWriteError } from '../errors.ts';
 
@@ -57,7 +57,7 @@ export type StashItemRow = StashItemDraft & {
   readonly matchKind: 'exact' | 'approx' | 'none';
 };
 
-/** R10: how a walk ended. */
+/** How a walk ended. */
 export type SnapshotClose = {
   readonly tabsWalked: number;
   readonly closedAtMs: number;
@@ -72,7 +72,7 @@ export type SnapshotClose = {
   | { readonly complete: false; readonly error: string }
 );
 
-/** R16: a closed snapshot whose items are held. `pruning`: marked, its delete not finished. */
+/** A closed snapshot whose items are held. `pruning`: marked, its delete not finished. */
 export type HeldSnapshot = {
   readonly id: number;
   readonly league: LeagueId;
@@ -81,7 +81,7 @@ export type HeldSnapshot = {
   readonly pruning: boolean;
 };
 
-/** The items page's key (R15): rows strictly after it. */
+/** The items page's key: rows strictly after it. */
 export type StashItemCursor = { readonly tabId: string; readonly itemId: string };
 
 /** `ctx.store.stash`: the stash module only. */
@@ -126,7 +126,7 @@ export type StashStore = {
     limit: number,
   ) => Result<readonly StashItemRow[], StoreReadError>;
   readonly newestComplete: (league: LeagueId) => Result<StashSnapshotRow | null, StoreReadError>;
-  /** R16: by id. */
+  /** By id. */
   readonly heldSnapshots: () => Result<readonly HeldSnapshot[], StoreReadError>;
   /** Marks the closed snapshot and deletes at most `limit` of its items, one transaction; answers how many. */
   readonly pruneItems: (

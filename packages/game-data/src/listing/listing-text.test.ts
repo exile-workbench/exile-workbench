@@ -1,4 +1,4 @@
-// @layer unit. S12b R26, AC44: the members trade2 put on the rows of 21-25.12.2026, each on a recorded row: what the copy names is written, what our own search added is not.
+// @layer unit. The members trade2 put on the rows of 21-25.12.2026, each on a recorded row: what the copy names is written, what our own search added is not.
 import { readFixture } from '@exile-workbench/config/testing';
 import { parseJsonText } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';

@@ -1,4 +1,4 @@
-// Stub for EE2's @/web/background/IPC in the core bundle (S6 R14): the daemon has no host process, and no request may leave it through EE2.
+// Stub for EE2's @/web/background/IPC in the core bundle: the daemon has no host process, and no request may leave it through EE2.
 /** EE2's Host: proxy refuses, events go nowhere. */
 export const Host = {
   proxy: async (): Promise<never> =>

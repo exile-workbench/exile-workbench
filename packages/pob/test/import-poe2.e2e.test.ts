@@ -1,4 +1,4 @@
-// @layer e2e. S43 R4 to R9, AC1, AC4, AC5: a made PoE2 character with a thing of each kind through the module's reader, a real PoB, the list of what is missing and the text before the numbers.
+// @layer e2e. A made PoE2 character with a thing of each kind through the module's reader, a real PoB, the list of what is missing and the text before the numbers.
 import { loadScaledMs } from '@exile-workbench/config/testing';
 import { describe, expect, it } from 'vitest';
 import type { Imported } from '../src/engine/protocol.ts';

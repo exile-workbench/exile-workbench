@@ -1,4 +1,4 @@
-// @layer module. The trade module (S3 R3, R25, R26): off with a named reason on a bad contact, the leagues read at start served from memory, the status part.
+// @layer module. The trade module: off with a named reason on a bad contact, the leagues read at start served from memory, the status part.
 import { readFixture } from '@exile-workbench/config/testing';
 import { parseJson } from '@exile-workbench/contracts';
 import {
@@ -19,7 +19,7 @@ import { useZodProvider } from '../../http/zod-provider.ts';
 import { testHubParts } from '../../hub-bus.testing.ts';
 import { testSettingsReader } from '../../settings-file.testing.ts';
 
-// A POESESSID of the cookie's form (32 hex): the session route refuses any other (S16 R44).
+// A POESESSID of the cookie's form (32 hex): the session route refuses any other.
 const SAVED_SESSION = '0123456789abcdef0123456789abcdef';
 
 const SESSION_VALUE = 'fixture-session-value-0123456789';
@@ -32,7 +32,7 @@ const TapeSchema = z.object({
   body: z.string(),
 });
 
-// The recorded leagues answer (probe 34 r1.json) as the transport's response.
+// The recorded leagues answer (r1.json) as the transport's response.
 const leaguesTape = (): z.infer<typeof TapeSchema> => {
   const tape = parseJson(
     readFixture('packages/contracts/fixtures/trade2/r1.json'),
@@ -96,7 +96,7 @@ type Harness = {
   readonly records: number[];
   readonly failures: Error[];
   readonly offs: string[];
-  /** S2 R35: the identities a session save told the bank about. */
+  /** The identities a session save told the bank about. */
   readonly changed: string[];
 };
 
@@ -251,7 +251,7 @@ describe('trade module', () => {
     expect(h.offs).toEqual([reason]);
     expect(h.failures).toEqual([]);
     expect(started.provides?.trade2).toBeUndefined();
-    // The cookie is stored and was never refused: S1's session reads true even with the module off.
+    // The cookie is stored and was never refused: the contract's session reads true even with the module off.
     expect(started.provides?.tradeStatus?.()).toEqual({ session: true, archiveDegraded: false });
     expect(started.stop).toBeUndefined();
     expect(h.sent).toEqual([]);
@@ -291,7 +291,7 @@ describe('trade module', () => {
     if (tradeStatus === undefined) {
       throw new Error('the module provided no status part');
     }
-    // A cookie is stored and nothing refused it yet: S1's boolean reads true before any answer.
+    // A cookie is stored and nothing refused it yet: the contract's boolean reads true before any answer.
     expect(tradeStatus()).toEqual({ session: true, archiveDegraded: false });
     await flush();
     // The start read answered 200: still stored and not refused.
@@ -322,7 +322,7 @@ describe('trade module', () => {
     // The start read answered 401: the cookie is stored but was refused on its last use.
     expect(started.provides?.trade2?.status().session).toBe('refused');
     expect(started.provides?.tradeStatus?.().session).toBe(false);
-    // PROPOSED 11.12.2026: stored but refused reads apart from no cookie at all.
+    // Stored but refused reads apart from no cookie at all.
     expect(started.provides?.tradeStatus?.().sessionRefused).toBe(true);
     const saved = await h.ctx.routes.inject({
       method: 'POST',
@@ -330,7 +330,7 @@ describe('trade module', () => {
       payload: { poesessid: SAVED_SESSION },
     });
     expect(saved.statusCode).toBe(200);
-    // S2 R35: the save reopens what the bank closed on the old cookie.
+    // The save reopens what the bank closed on the old cookie.
     expect(h.changed).toEqual(['own']);
     // A new cookie is not the refused one: the client's verdict resets to unknown.
     expect(started.provides?.trade2?.status().session).toBe('unknown');
@@ -347,7 +347,7 @@ describe('trade module', () => {
     const none = harness({ session: missingSession() });
     const started = await tradeModule.start(none.ctx, { contact: CONTACT });
     await flush();
-    // No cookie: the start read is refused no-session and sends nothing (R4).
+    // No cookie: the start read is refused no-session and sends nothing.
     expect(none.sent).toEqual([]);
     expect(started.provides?.tradeStatus?.().session).toBe(false);
     const saved = await none.ctx.routes.inject({

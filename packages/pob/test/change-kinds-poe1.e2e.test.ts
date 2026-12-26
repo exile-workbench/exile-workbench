@@ -1,4 +1,4 @@
-// @layer e2e. S41 AC5, R35: a build made by `change` of each kind and loaded by a fresh engine reads what `try` said of the same change, in PoE1.
+// @layer e2e. A build made by `change` of each kind and loaded by a fresh engine reads what `try` said of the same change, in PoE1.
 import { loadScaledMs } from '@exile-workbench/config/testing';
 import { describe, expect, it } from 'vitest';
 import { compareMade, on, ring } from './made-kinds.testkit.ts';

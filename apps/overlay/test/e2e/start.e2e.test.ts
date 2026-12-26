@@ -1,4 +1,4 @@
-// @layer e2e. S6 AC10: the unpackaged overlay (APT main + EE2 renderer) starts on the fake daemon, the price window opens on ring-rare.txt sent as copy-item's event and the panel draws the ok answer.
+// @layer e2e. The unpackaged overlay (APT main + EE2 renderer) starts on the fake daemon, the price window opens on ring-rare.txt sent as copy-item's event and the panel draws the ok answer.
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { get } from 'node:http';
 import { tmpdir } from 'node:os';
@@ -96,7 +96,7 @@ const PRICE_ROUTE = 'POST /price';
 const fixedRoutes = (): Record<string, FakeHandler> =>
   Object.fromEntries(FIXED_ROUTES.map(([route, body]) => [route, () => ({ status: 200, body })]));
 
-/** A home with the daemon's settings.json and token (X42) and an app folder that moves Electron's appData there, then runs APT main. */
+/** A home with the daemon's settings.json and token and an app folder that moves Electron's appData there, then runs APT main. */
 const makeHome = (daemon: FakeDaemon): { readonly home: string; readonly app: string } => {
   const home = mkdtempSync(join(tmpdir(), HOME_PREFIX));
   const roaming = join(home, 'Roaming');
@@ -386,7 +386,7 @@ describe('overlay start', () => {
       expect(body.game).toBe('poe2');
       expect(body.itemText.trim()).toBe(RING.trim());
 
-      // The record (AC10): the window as drawn, a PNG from main's capture.
+      // The record: the window as drawn, a PNG from main's capture.
       await session.evaluate(`console.log(${JSON.stringify(CAPTURE)})`);
       const png = await vi.waitFor(
         () => {

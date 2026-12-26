@@ -1,9 +1,9 @@
-// The overlay main log (S6 R27): one text file per UTC day, `<dir>\main-<YYYY-MM-DD>.log`, every line passed through one redaction step.
+// The overlay main log: one text file per UTC day, `<dir>\main-<YYYY-MM-DD>.log`, every line passed through one redaction step.
 import { appendFile, mkdir } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 
 const DAY_LENGTH = 10;
-// The daemon token's shape (X42): any 64-hex run is dropped, so no code path can write the token here.
+// The daemon token's shape: any 64-hex run is dropped, so no code path can write the token here.
 const TOKEN_SHAPE = /\b[0-9a-f]{64}\b/giu;
 
 /** Appends text to a file, creating it and its folder. Met by mount.ts over fs. */

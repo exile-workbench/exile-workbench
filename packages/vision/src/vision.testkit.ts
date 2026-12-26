@@ -1,4 +1,4 @@
-// Test kit of the vision rule: the fixture set's names (S39 AC3: the reward rows and the glass names the probe read), their records and lines placed by their centre. Test code only.
+// Test kit of the vision rule: the fixture set's names (the reward rows and the glass names the probe read), their records and lines placed by their centre. Test code only.
 import type { GemKind, ItemName } from '@exile-workbench/game-data';
 import type { ScreenLine } from './screen-lines.ts';
 

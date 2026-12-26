@@ -1,8 +1,8 @@
-//! Source rules a compiler flag cannot hold alone, for every crate of the workspace (S9 R32, R42, AC69, S39).
+//! Source rules a compiler flag cannot hold alone, for every crate of the workspace.
 use std::error::Error;
 use std::path::{Path, PathBuf};
 
-/// R32's list: name and the exact version requirement.
+/// The list: name and the exact version requirement.
 const DEPENDENCIES: [(&str, &str); 5] = [
     ("rusqlite", "=0.43.0"),
     ("libsqlite3-sys", "=0.40.0"),
@@ -10,7 +10,7 @@ const DEPENDENCIES: [(&str, &str); 5] = [
     ("sha2", "=0.11.1"),
     ("serde_json", "1.0.157"),
 ];
-/// The vision program's list (S39 D-S39-3).
+/// The vision program's list.
 const VISION_DEPENDENCIES: [(&str, &str); 2] = [("serde_json", "1.0.157"), ("windows", "=0.62.2")];
 const DEV_DEPENDENCIES: [(&str, &str); 1] = [("tempfile", "3.27.0")];
 

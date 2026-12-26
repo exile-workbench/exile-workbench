@@ -1,4 +1,4 @@
-//! The paced copy (S9 R36): chunks of at most 1 MiB, at most 8 MiB moved per second of
+//! The paced copy: chunks of at most 1 MiB, at most 8 MiB moved per second of
 //! monotonic time, the source and the read-back of the copy both counted.
 //!
 //! The machine this runs on hard-hangs under load, so the copy sleeps on the [`Clock`] before a
@@ -70,7 +70,7 @@ pub struct Copied {
 }
 
 impl Copied {
-    /// True when the copy holds exactly the bytes read (R10's length and sha256 check).
+    /// True when the copy holds exactly the bytes read (the length and sha256 check).
     pub fn matches(&self) -> bool {
         self.bytes == self.copy_bytes && self.source_sha256 == self.copy_sha256
     }

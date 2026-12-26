@@ -1,5 +1,5 @@
-// The migration lint (S5 R4, AC10): every migration is additive and keeps the table rules of the spec's `data` section.
-// eslint-disable-next-line no-restricted-imports -- the lint reads the handed migration folders' .sql files (S5 R4)
+// The migration lint: every migration is additive and keeps the table rules below.
+// eslint-disable-next-line no-restricted-imports -- the lint reads the handed migration folders' .sql files
 import { readdirSync, readFileSync } from 'node:fs';
 import type { MigrationFolder } from './migrations.ts';
 
@@ -157,7 +157,7 @@ const statementRules = (statement: string): LintRule[] => {
   if (/^CREATE\s+(?:TEMP\s+|TEMPORARY\s+)?TABLE\b/i.test(head)) {
     rules.push(...createTableRules(head));
   }
-  // R4 STRICT rule and R27: a virtual table cannot be STRICT, a trigger writes behind the writer.
+  // A virtual table cannot be STRICT, a trigger writes behind the writer.
   if (/^CREATE\s+VIRTUAL\s+TABLE\b/i.test(head)) {
     rules.push('virtual-table');
   }

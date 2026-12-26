@@ -1,4 +1,4 @@
-// tierWeight (S4 R9): how much a stat's best tier argues against dropping it (`src/Ladder/DropOrder.cs:114-143`).
+// tierWeight: how much a stat's best tier argues against dropping it (`src/Ladder/DropOrder.cs:114-143`).
 import { TIER_WEIGHT } from '../constants.ts';
 import type { StatFilter } from '../types.ts';
 

@@ -1,11 +1,11 @@
-// The my_listing_asks deriver (S12a R15, R35, S9 R24): a shop-watch fetch line at 200 and ok gives one ask row per
+// The my_listing_asks deriver: a shop-watch fetch line at 200 and ok gives one ask row per
 // non-null entry, whatever its account or ask, the live ingest and the rebuild alike.
 import { z } from 'zod';
 import { parseJson } from '@exile-workbench/contracts';
 import type { ArchiveRef } from '../archive/types.ts';
 import type { Deriver } from '../rebuild/deriver.ts';
 
-/** S28 R3: a game's walk writes its own archive, so one deriver reads both. */
+/** A game's walk writes its own archive, so one deriver reads both. */
 const ORIGINS: readonly string[] = ['shop-watch-poe2', 'shop-watch-poe1'] as const;
 
 /** A my_listing_asks row but `id`. */
@@ -16,7 +16,7 @@ export type MyListingAskRow = Readonly<
     Record<'amount' | 'indexed_at_ms', number | null>
 >;
 
-// The fetch record fields the rules read (S3 data), loose so the line's other members pass.
+// The fetch record fields the rules read, loose so the line's other members pass.
 const FetchRecordSchema = z.looseObject({
   kind: z.string(),
   status: z.number().nullable(),
@@ -66,7 +66,7 @@ const indexedOf = (indexed: string | undefined): number | null => {
   return Number.isFinite(ms) ? ms : null;
 };
 
-/** R35: `[]` unless a fetch of a shop-watch origin at 200, `ok`, with its league and a body. */
+/** `[]` unless a fetch of a shop-watch origin at 200, `ok`, with its league and a body. */
 const derive = (input: unknown, ref: ArchiveRef): readonly MyListingAskRow[] => {
   const parsed = FetchRecordSchema.safeParse(input);
   if (!parsed.success) {

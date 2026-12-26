@@ -1,4 +1,4 @@
-// S34 R13 (FR-7): two bodies of one shape ask one question when their weighted-sum groups differ by a few marginal ids
+// Two bodies of one shape ask one question when their weighted-sum groups differ by a few marginal ids
 // carrying at most 2 % of the group's weight and every shared weight moved less than 1 %.
 import { isWeightGroup } from './canonical.ts';
 
@@ -7,7 +7,7 @@ export const MAX_NEAR_ID_DIFFERENCE = 4;
 /** A rebuild moves weights in the third decimal. */
 export const NEAR_WEIGHT_TOLERANCE = 0.01;
 /**
- * R13 amended 19.12.2026: the ids PoB's cut moves are the light tail of the list; an id carrying more of the group's
+ * The ids PoB's cut moves are the light tail of the list; an id carrying more of the group's
  * weight sum than this can move the result set or its order, so its drop or add is a new question.
  */
 export const NEAR_DIFFERING_WEIGHT_SHARE = 0.02;

@@ -1,4 +1,4 @@
-// S35 R1-R10, S46: GET /v1/agent/character and GET /v1/agent/characters, wiring only (TS-MOD-17): the doors' deps from the
+// GET /v1/agent/character and GET /v1/agent/characters, wiring only (TS-MOD-17): the doors' deps from the
 // module's context, the one allowance the module holds, PoB2's settings path, home's guarded OAuth transport and the one
 // renewer of PoB2's pass with its ports (the fs adapter, the process read, the pob module's copy naming).
 import {
@@ -28,7 +28,7 @@ import { createFsAdapter, type FsAdapter } from '../../../adapters/fs.ts';
 import type { BaseContext } from '../../../define-module.ts';
 import { serveQueryDoor, type AgentRouteParts, type Scoped } from '../plugin.ts';
 
-/** S35 R3: the PoE2 doors' answer while the root built no OAuth transport (no contact or no DPAPI). */
+/** The PoE2 doors' answer while the root built no OAuth transport (no contact or no DPAPI). */
 export const NOT_WIRED = 'PoE2 character doors are not wired: no own transport';
 
 const storeOf = (ctx: BaseContext, game: Game) => {
@@ -49,14 +49,14 @@ type CharactersOwn = {
   readonly archive: AgentRouteParts['archive'];
 };
 
-/** S46: PoB2's image names: the portable one seen on the user's PC (18.12.2026) and the installed one. */
+/** PoB2's image names: the portable one and the installed one. */
 const POB2_EXES = ['Path{space}of{space}Building-PoE2.exe', 'Path of Building-PoE2.exe'] as const;
 
 const exesIn = async (fs: Pick<FsAdapter, 'listNames'>, dir: string): Promise<readonly string[]> =>
   (await fs.listNames(dir)).filter((name) => /\.exe$/iu.test(name));
 
 /**
- * S46 D-S46-2, review W3: PoB2 runs when one of its known names, or an exe of its folder (above Settings.xml's `src`) or
+ * PoB2 runs when one of its known names, or an exe of its folder (above Settings.xml's `src`) or
  * of its `runtime` folder runs. Any exe there counts, its updater included: a false "running" only holds the renewal back.
  * A listing that fails throws, and the renewer sends nothing then.
  */
@@ -68,7 +68,7 @@ export const pob2RunningOf =
     return await fs.processRunning([...new Set([...found, ...POB2_EXES])]);
   };
 
-/** S46 R7, review W2: the prune of PoB2's old Settings copies; what stays is logged by path and code, never by its bytes. */
+/** The prune of PoB2's old Settings copies; what stays is logged by path and code, never by its bytes. */
 export const pruneCopiesOf =
   (
     fs: Parameters<typeof pruneCopiesIn>[0]['files'],
@@ -98,7 +98,7 @@ const charactersDepsOf = (ctx: BaseContext, o: CharactersOwn): AgentCharactersDe
     }
     return oauth(call);
   };
-  // S46 R6: the daemon's one renewer (single flight), built once with the doors' deps.
+  // The daemon's one renewer (single flight), built once with the doors' deps.
   const renewer = createPob2Renewer({
     files: fs,
     pob2Running: pob2RunningOf(fs),
@@ -108,7 +108,7 @@ const charactersDepsOf = (ctx: BaseContext, o: CharactersOwn): AgentCharactersDe
     transportFor,
     setTimer: ctx.clock.setTimer,
     now: ctx.clock.monoMs,
-    // Review C1: a held Settings.xml is written and read again the way the pob module's saves are.
+    // A held Settings.xml is written and read again the way the pob module's saves are.
     patiently: async (call) => patiently(async (ms) => ctx.clock.sleep(ms), call),
   });
   return {
@@ -122,7 +122,7 @@ const charactersDepsOf = (ctx: BaseContext, o: CharactersOwn): AgentCharactersDe
       const read = await ctx.trade.session?.source();
       return read?.ok === true ? read.value : null;
     },
-    // S34 R8: the module's one appender, every door's `agent/<door>` line.
+    // The module's one appender, every door's `agent/<door>` line.
     appendLine: o.archive,
     poe2: {
       files: { kind: fs.kind, readRange: fs.readRange },

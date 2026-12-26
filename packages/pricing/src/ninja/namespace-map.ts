@@ -1,4 +1,4 @@
-// ee2NamespaceMap (S17 R18): EE2's `namespaceMap.json`, the one table that names each blob block's namespace, whether it
+// ee2NamespaceMap: EE2's `namespaceMap.json`, the one table that names each blob block's namespace, whether it
 // is an exchange block, and its poe.ninja link segment. The page keeps a block only when its type is listed (`EP:471-522`).
 import { NINJA_TYPES, type NinjaType } from '@exile-workbench/contracts';
 

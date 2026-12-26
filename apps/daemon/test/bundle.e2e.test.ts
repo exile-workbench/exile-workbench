@@ -1,4 +1,4 @@
-// @layer e2e. The bundle (S7 R10, R11, R15, AC11, AC16, S9 AC44, R46): dist/daemon.mjs reports the commit it was built from, a copy outside the repo runs on the pinned node.exe, dist/read-worker.mjs answers a read, only a fresh ew-backup.exe joins dist/, and the copy runs Path of Building (S40 R1, R2, R5, R27).
+// @layer e2e. The bundle: dist/daemon.mjs reports the commit it was built from, a copy outside the repo runs on the pinned node.exe, dist/read-worker.mjs answers a read, only a fresh ew-backup.exe joins dist/, and the copy runs Path of Building.
 // eslint-disable-next-line no-restricted-imports -- the test copies dist/ into its own temp folders and reads the token there
 import { cp, mkdir, mkdtemp, readdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
 import { once } from 'node:events';
@@ -115,7 +115,7 @@ const callerOf = async (port: number, dataDir: string) => {
 
 const LogLineSchema = z.looseObject({ msg: z.string(), readWorker: z.string().optional() });
 
-/** The read worker URL the store logged at open (S9 R18, `store.read_worker`) in the daemon's log files. */
+/** The read worker URL the store logged at open (`store.read_worker`) in the daemon's log files. */
 const loggedReadWorker = async (dataDir: string): Promise<string | undefined> => {
   const logs = join(dataDir, 'logs');
   const files = (await readdir(logs)).filter((name) => name.endsWith('.jsonl'));
@@ -129,7 +129,7 @@ const loggedReadWorker = async (dataDir: string): Promise<string | undefined> =>
     .at(0)?.readWorker;
 };
 
-// Starts the worker on the pinned node.exe from the dist copy (R33) and prints its first answer; the worker gets no --input-type.
+// Starts the worker on the pinned node.exe from the dist copy and prints its first answer; the worker gets no --input-type.
 const ASK_WORKER = `
 import { Worker } from 'node:worker_threads';
 const [url, path] = process.argv.slice(1);
@@ -191,7 +191,7 @@ describe.concurrent('bundle', () => {
         'packages/store/src/read-worker/worker.ts',
         'apps/daemon/hub/index.html',
         'scripts/fetch-node.mjs',
-        // S6 R14: the merge module; the supplement's files stand in the copied data/poe2 folder below.
+        // The merge module; the supplement's files stand in the copied data/poe2 folder below.
         'packages/game-data/build/supplement.ts',
         ...runtimeCopies().data.map((data) => data.from),
       ]),
@@ -235,7 +235,7 @@ describe.concurrent('bundle', () => {
       expect(
         await exists(join(first, 'node_modules', 'better-sqlite3', 'prebuilds', 'win32-x64.node')),
       ).toBe(true);
-      // S41 R3: without these two no engine of the pool takes a request.
+      // Without these two no engine of the pool takes a request.
       for (const game of ['poe1', 'poe2']) {
         expect(await exists(join(first, 'lua', 'reference', `${game}.xml`)), game).toBe(true);
       }
@@ -245,7 +245,7 @@ describe.concurrent('bundle', () => {
       );
       expect(reached.length).toBeGreaterThan(0);
       expect(reached.filter((name) => !isBuiltin(name) && !addons.has(name))).toEqual([]);
-      // S40 R24: the MCP server is inside, its client is the tests' alone.
+      // The MCP server is inside, its client is the tests' alone.
       expect(texts.join('')).toContain('subscriptions/listen refused');
       expect(texts.join('')).not.toContain('StreamableHTTPClientTransport');
       for (const text of texts) {
@@ -333,7 +333,7 @@ describe.concurrent('bundle', () => {
       for (const name of NATIVE_EXES) {
         expect(await readFile(join(outDir, name), 'utf8')).toBe(`bytes of ${name}`);
       }
-      // S39 R20: the copied vision program is the one its hash file vouches for.
+      // The copied vision program is the one its hash file vouches for.
       expect(findProgram(outDir, readDataFile)).toEqual({
         ok: true,
         value: join(outDir, 'ew-vision.exe'),

@@ -1,4 +1,4 @@
-// S34 R19: the agent door's call options on the paid ask: its trade calls at priority `agent` (S3's facade, a
+// The agent door's call options on the paid ask: its trade calls at priority `agent` (the trade client's facade, a
 // Decorator), its cache window `maxAgeMinutes` (0 = never replay). Absent, the overlay's ask is unchanged.
 import { createHash } from 'node:crypto';
 import type { LeagueId } from '@exile-workbench/contracts';
@@ -8,16 +8,16 @@ import type { LeaguesCaller } from './unlisted-league.ts';
 
 const MINUTE_MS = 60_000;
 
-/** S34 R19: the run's trade calls at priority `agent`, origin `agent-price`; the cache window is `maxAgeMinutes`. */
+/** The run's trade calls at priority `agent`, origin `agent-price`; the cache window is `maxAgeMinutes`. */
 export type AgentAsk = {
   readonly priority: 'agent';
   readonly tradeOrigin: 'agent-price';
   readonly maxAgeMinutes: number;
-  /** S42 D-S42-5: the most searches of the run, sweeps included, the held rolls' one retry (S4 R13) beside them; absent = S4's own budgets. */
+  /** The most searches of the run, sweeps included, the held rolls' one retry beside them; absent = the pricing run's own budgets. */
   readonly maxSearches?: number;
 };
 
-/** The run's pace as its context members: a player waits, so his run asks ahead (S4 R49); an agent's has its own search limit. */
+/** The run's pace as its context members: a player waits, so his run asks ahead; an agent's has its own search limit. */
 export const paceOf = (
   agent: AgentAsk | undefined,
 ): Pick<RunContext, 'maxSearches' | 'asksAhead'> => {
@@ -43,7 +43,7 @@ export const keyOf = (
 
 type TradeCalls = Pick<Trade2Client, 'search' | 'fetch'>;
 
-/** The facade the run sends through: the agent's priority on every call, else S3's as it is. */
+/** The facade the run sends through: the agent's priority on every call, else the trade client's as it is. */
 export const atPriority = (trade2: TradeCalls, agent: AgentAsk | undefined): TradeCalls =>
   agent === undefined
     ? trade2
@@ -57,8 +57,7 @@ export const cacheWindowMs = (agent: AgentAsk | undefined, overlayMs: number): n
   agent === undefined ? overlayMs : agent.maxAgeMinutes * MINUTE_MS;
 
 /**
- * The league-list read of a refused run (`leagueRefusal`): its league, and for an agent run its own priority and origin
- * (S34 R5); the overlay's read stays as it is.
+ * The league-list read of a refused run (`leagueRefusal`): its league, and for an agent run its own priority and origin; the overlay's read stays as it is.
  */
 export const asked = <R extends object>(
   ask: { readonly league: LeagueId; readonly agent?: AgentAsk },

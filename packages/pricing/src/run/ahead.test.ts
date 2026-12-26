@@ -1,4 +1,4 @@
-// @layer unit. S4 R49 (AC65-AC67): the walk's next search goes out beside an anchor or a quorum page, the run prices as one that
+// @layer unit. The walk's next search goes out beside an anchor or a quorum page, the run prices as one that
 // asks one command at a time, and a guess nobody asked is withdrawn, or in the spend when it was sent.
 import { flush } from '@exile-workbench/config/testing';
 import {
@@ -34,7 +34,7 @@ type Held = { readonly n: number; readonly signal: AbortSignal };
 type Script = {
   /** The name of a text's query and listings, by default the order it was first asked in. */
   readonly nameOf?: (text: string, n: number) => string;
-  /** Whether every ask of a text is his own. */
+  /** Whether every ask of a text is the user's own. */
   readonly isOwn?: (text: string) => boolean;
   readonly search?: (call: Held) => Promise<SearchAnswer | null> | null;
   readonly fetch?: (call: Held) => Promise<FetchAnswer | null> | null;
@@ -56,7 +56,7 @@ const marketOf = (totalOf: (text: string, n: number) => number, script: Script =
       ListingIdSchema.parse(`s${named(text, n)}x${String(k)}`),
     );
     for (const [k, id] of ids.entries()) {
-      // Every ninth ask is his own.
+      // Every ninth ask is the user's own.
       const account = k % 9 === 8 || script.isOwn?.(text) === true ? ME : 'Seller#2';
       const amount = 100 + Number(named(text, n)) + k;
       pool.set(id, listingOf({ id, amount, currency: 'chaos', indexed: FRESH, account }));
@@ -260,7 +260,7 @@ describe('ask ahead', () => {
   });
 
   it("the count oracle's page and the final page are followed by no guess", async () => {
-    // Rung 0 at 12 with his own asks and too few strangers is no quorum; the oracle asks, then the drop.
+    // Rung 0 at 12 with own asks and too few strangers is no quorum; the oracle asks, then the drop.
     const oracle = marketOf(totals(7, 113, 40));
     const run = await runOf(oracle.deps, 'ahead');
     const at = run.steps.findIndex((step) => step.kind === 'oracle');
@@ -292,7 +292,7 @@ describe('ask ahead', () => {
     for (let seed = 1; seed <= 200; seed += 1) {
       const market = () =>
         marketOf((text) => bands[hashOf(text, seed) % bands.length] ?? 0, {
-          // Named by the text, not by the order a guess moves; one page in six is his own asks alone.
+          // Named by the text, not by the order a guess moves; one page in six is own asks alone.
           nameOf: (text) => String(hashOf(text, seed + 7) % 100_000),
           isOwn: (text) => hashOf(text, seed + 13) % 6 === 0,
         });

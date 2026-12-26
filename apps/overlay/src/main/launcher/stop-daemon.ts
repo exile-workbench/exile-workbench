@@ -1,4 +1,4 @@
-// Stops the daemon of one data folder (S6 R25, S16 R33, both amended 23.12.2026): POST /shutdown, which only a daemon of this folder takes because the token lies in it, asked again until it is heard, then a wait for its process. The overlay's quit and the start check (build/running-daemon.mjs) share it. Exports EXIT_WITHIN_MS, askToStop, processGone, awaitStop, findDaemon, stopDaemon.
+// Stops the daemon of one data folder: POST /shutdown, which only a daemon of this folder takes because the token lies in it, asked again until it is heard, then a wait for its process. The overlay's quit and the start check (build/running-daemon.mjs) share it. Exports EXIT_WITHIN_MS, askToStop, processGone, awaitStop, findDaemon, stopDaemon.
 import { win32 } from 'node:path';
 import type { DaemonClient } from '../daemon-client/client.ts';
 import { placeOf } from './daemon-place.ts';
@@ -7,7 +7,7 @@ import type { LaunchOptions, LaunchPorts } from './launcher.ts';
 const POLL_MS = 250;
 const ASK_AGAIN_MS = 1000;
 /**
- * How long a stopping daemon's process may take to exit (S16 R30): S7 R8's stop ceiling, 5000 ms drain + the
+ * How long a stopping daemon's process may take to exit: the daemon's stop ceiling, 5000 ms drain + the
  * 20000 ms budget above the stores + 30000 ms per store (two). The port closes after the drain while daemon.lock stays
  * held, so only the process's end says the stop is over.
  */

@@ -1,4 +1,4 @@
-// The sales-watch tick (S12c R6-R12, R15, S28 R6): the spend gate, the headroom gate, then at most one history call at priority background, then
+// The sales-watch tick: the spend gate, the headroom gate, then at most one history call at priority background, then
 // one store write of every record and the stamps of fresh own keys, the tick line after the commit.
 import type { LeagueId, ListingId } from '@exile-workbench/contracts';
 import type { RateTable } from '@exile-workbench/pricing';
@@ -10,15 +10,15 @@ import type { HeadroomVerdict } from './headroom.ts';
 import { soldOf } from './peer.ts';
 import { ledgerRowsOf, tickLine } from './rows.ts';
 
-/** The PoE2 job's name and bank origin (X65), and of a tick that names no origin. */
+/** The PoE2 job's name and bank origin, and of a tick that names no origin. */
 export const SALES_ORIGIN = 'sales-watch-poe2';
-/** S28 R5: the PoE1 job's name and bank origin. */
+/** The PoE1 job's name and bank origin. */
 export const SALES_ORIGIN_POE1 = 'sales-watch-poe1';
 
 export type SalesTickDeps = {
-  /** S28 R5: the bank origin of the history call, absent = PoE2's. */
+  /** The bank origin of the history call, absent = PoE2's. */
   readonly origin?: string;
-  /** S28 R6: asked once, right before the history call; absent = send. */
+  /** Asked once, right before the history call; absent = send. */
   readonly headroom?: () => HeadroomVerdict;
   readonly history: () => ((input: HistoryInput) => Promise<HistoryResult>) | undefined;
   readonly store: Pick<SalesWatchStore, 'record' | 'newestStamps'>;
@@ -35,7 +35,7 @@ type Gate =
   | { readonly kind: 'failed' }
   | { readonly kind: 'send'; readonly league: LeagueId; readonly own: readonly OwnListing[] };
 
-// R6: the section, the league, the peer, a complete baseline, then one own listing that is not sold (gone ones count).
+// The section, the league, the peer, a complete baseline, then one own listing that is not sold (gone ones count).
 const targetOf = (
   deps: SalesTickDeps,
 ): { readonly reason: string } | { readonly league: LeagueId; readonly shop: ShopWatchPeer } => {
@@ -69,7 +69,7 @@ const gateOf = (deps: SalesTickDeps): Gate => {
     return { kind: 'failed' };
   }
   const stampOf = new Map<ListingId, SoldStamp>(stamps.value.map((s) => [s.listingId, s]));
-  // R15: the gate reads sold through the one rule, so a relisted listing keeps the call.
+  // The gate reads sold through the one rule, so a relisted listing keeps the call.
   const unsold = listings.value.some(
     (l) => soldOf(stampOf.get(l.listingId) ?? null, l.ask) === null,
   );
@@ -89,7 +89,7 @@ const errorOutcome = (
   const error = result.error;
   switch (error.kind) {
     case 'refused':
-      // R8: the bank's refusal (background off, budget, no account) yields with no retry inside the tick.
+      // The bank's refusal (background off, budget, no account) yields with no retry inside the tick.
       return 'yielded';
     case 'shape':
       deps.log.warn({
@@ -124,7 +124,7 @@ const recordOf = async (
   result: Extract<HistoryResult, { ok: true }>,
 ): Promise<TickOutcome> => {
   const { records, archived } = result.value;
-  // D-S12cP-8: a row needs its pointer (R14), so an answer whose append failed writes nothing.
+  // A row needs its pointer, so an answer whose append failed writes nothing.
   if (archived === null) {
     deps.log.warn({ event: 'sales-watch.unarchived', league: send.league });
     return 'failed';
@@ -160,7 +160,7 @@ const recordOf = async (
   return 'changed';
 };
 
-/** S28 R6: true when the tick leaves the history window to the other game, one line naming the headroom. */
+/** True when the tick leaves the history window to the other game, one line naming the headroom. */
 const heldBack = (deps: SalesTickDeps): boolean => {
   const verdict = deps.headroom?.() ?? { kind: 'send' };
   if (verdict.kind === 'send') {
@@ -173,7 +173,7 @@ const heldBack = (deps: SalesTickDeps): boolean => {
   return true;
 };
 
-/** One tick: the gate, at most one history call (R7), one write (R10, R11). */
+/** One tick: the gate, at most one history call, one write. */
 export const createSalesTick =
   (deps: SalesTickDeps): ((signal: AbortSignal) => Promise<TickOutcome>) =>
   async (signal) => {

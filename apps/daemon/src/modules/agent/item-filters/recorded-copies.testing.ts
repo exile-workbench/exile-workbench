@@ -1,4 +1,4 @@
-// S42 R34: every item copy the repo records of both games, and each as the CopyItem its writer takes: recordedCopies,
+// Every item copy the repo records of both games, and each as the CopyItem its writer takes: recordedCopies,
 // copyItemOf. Read by the writer's round-trip test.
 import { readFixture } from '@exile-workbench/config/testing';
 import { parseJson, type AgentItemKind, type Game, type Result } from '@exile-workbench/contracts';

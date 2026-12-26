@@ -1,4 +1,4 @@
-// @layer unit. S39 R9, R10, AC3: the folding, the score against values `rapidfuzz` gave, the acceptance rule, and the property that a name missing from the data is never answered with another one.
+// @layer unit. The folding, the score against values `rapidfuzz` gave, the acceptance rule, and the property that a name missing from the data is never answered with another one.
 import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { createNameIndex, foldName, isAccepted, type NameMatch } from './name-index.ts';

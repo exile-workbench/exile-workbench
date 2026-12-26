@@ -1,4 +1,4 @@
-// @layer e2e. S6 R42-R45, AC42-AC45, S20 R27, the built overlay of both games hidden on a fake daemon: the keyboard's place is
+// @layer e2e. The built overlay of both games hidden on a fake daemon: the keyboard's place is
 // visible and stays in the window after a search, the leagues box goes once the list can be read, a broken answer of the
 // trade site is a sentence and is asked for again, and a search nobody waits for reads no listing.
 import { loadScaledMs, readFixture } from '@exile-workbench/config/testing';

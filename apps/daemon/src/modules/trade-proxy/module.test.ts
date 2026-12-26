@@ -1,4 +1,4 @@
-// @layer module. S22 R10 (fix round W2): the module wires APT's /trade routes to tradeFor('poe1') and leagueOf('poe1'), never PoE2's client or league.
+// @layer module. The module wires APT's /trade routes to tradeFor('poe1') and leagueOf('poe1'), never PoE2's client or league.
 import { LeagueIdSchema, type Game } from '@exile-workbench/contracts';
 import type { TradeClientOf } from '@exile-workbench/trade';
 import { always, gameHarness, tapeAnswer } from '@exile-workbench/trade/testing';

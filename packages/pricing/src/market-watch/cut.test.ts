@@ -1,4 +1,4 @@
-// @layer unit. S12b R20, AC23: the next cut is a hint off the listing's age and the section's schedule.
+// @layer unit. The next cut is a hint off the listing's age and the section's schedule.
 import { describe, expect, it } from 'vitest';
 import { nextCut } from './cut.ts';
 

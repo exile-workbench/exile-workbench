@@ -1,4 +1,4 @@
-// @layer unit. The core's trace ids (R32 incidents): bounded per origin and per identity (review round 3).
+// @layer unit. The core's trace ids: bounded per origin and per identity.
 import { describe, expect, it } from 'vitest';
 import { TRACE_ORIGINS_KEPT } from './constants.ts';
 import { TraceIds } from './trace-ids.ts';

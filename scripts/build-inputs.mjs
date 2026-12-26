@@ -1,4 +1,4 @@
-// What a build read, written beside it (S16 R47): the bundlers' modules, the copied data, the repo files the build program loads and the workspace packages it cannot reach, so start-check.mjs can tell a commit that changes the build from one that does not.
+// What a build read, written beside it: the bundlers' modules, the copied data, the repo files the build program loads and the workspace packages it cannot reach, so start-check.mjs can tell a commit that changes the build from one that does not.
 // Exports RECORD_NAME, isInput, parseRecord, dirtyPaths, inputsPlugin, saveIds, loadIds, recordOf, writeRecord, dropRecord.
 import {
   existsSync,

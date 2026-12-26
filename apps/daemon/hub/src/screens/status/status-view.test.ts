@@ -1,4 +1,4 @@
-// @layer unit. S15a AC4-AC8, R6-R10: the Status panels' rows, Badges and head counts from one /status answer and its read time.
+// @layer unit. The Status panels' rows, Badges and head counts from one /status answer and its read time.
 import type {
   BankFamilyStatus,
   BankStatus,
@@ -121,7 +121,7 @@ describe('statusRows', () => {
       'Game',
     ]);
     expect(byLabel(rows, 'Session')).toMatchObject({ value: 'no session', variant: 'warn' });
-    // PROPOSED 11.12.2026: a stored cookie the site refused is not "no session".
+    // A stored cookie the site refused is not "no session".
     const refused = statusRows(status({ session: false, sessionRefused: true }), READ_AT, 'poe2');
     expect(byLabel(refused, 'Session')).toMatchObject({
       value: 'refused by the trade site',

@@ -1,4 +1,4 @@
-// @layer e2e. The user's clipboard is never a test's (21.12.2026): a page's navigator.clipboard write in the hidden overlay
+// @layer e2e. The user's clipboard is never a test's: a page's navigator.clipboard write in the hidden overlay
 // (PriceBlock.vue's click on an amount) is refused by the e2e wrapper's session handlers, and the run's end names it.
 import { loadScaledMs } from '@exile-workbench/config/testing';
 import { describe, expect, it } from 'vitest';

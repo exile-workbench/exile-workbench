@@ -1,4 +1,4 @@
-// The bank core (R9, R20, R26, R29): one instance over every identity, composing the limiters, the pump, observe, status and persistence.
+// The bank core: one instance over every identity, composing the limiters, the pump, observe, status and persistence.
 import type { BankStatus, Family, Priority } from '@exile-workbench/contracts';
 import { familyInputOf, known, mergedHistory, ownerOf, waitOn } from './bank-read.ts';
 import { createBackgroundCeiling, type BackgroundCeiling } from './background-ceiling.ts';
@@ -34,14 +34,14 @@ import type {
   WallClock,
 } from './types.ts';
 
-/** R22's forced save points: every gate, an observe that changed windows, and `stop()`. */
+/** The forced save points: every gate, an observe that changed windows, and `stop()`. */
 export type SavePoint = 'gate' | 'burn' | 'stop';
 
-/** The bank's live state as plain data, monotonic instants (Task 8's shapes). */
+/** The bank's live state as plain data, monotonic instants. */
 export type BankStateRead = {
   /** Per identity: its families but `history`, its account's history (`null` without one), ceiling, incidents. */
   readonly identities: ReadonlyMap<TransportIdentityId, BankStateV>;
-  /** The `history` family once per account (R9): the row saved under `bank_history:<account>`. */
+  /** The `history` family once per account: the row saved under `bank_history:<account>`. */
   readonly histories: ReadonlyMap<string, FamilyState>;
 };
 
@@ -52,14 +52,14 @@ export type BankStateAccess = {
   readonly install: (identity: TransportIdentityId, restored: RestoredState) => void;
 };
 
-/** The persistence port (R22, R23, R24). Task 20 implements it over the saver and `restore`. */
+/** The persistence port. Implemented over the saver and `restore`. */
 export type BankPersistence = {
-  /** The first store read. On a read error it resolves with `unread()` true and keeps retrying (R24). */
+  /** The first store read. On a read error it resolves with `unread()` true and keeps retrying. */
   readonly load: (access: BankStateAccess) => Promise<void>;
   readonly unread: () => boolean;
-  /** Saves a pass and answers the monotonic instant the save resolved or failed (R6). */
+  /** Saves a pass and answers the monotonic instant the save resolved or failed. */
   readonly settle: (batch: readonly BankRequest[]) => Promise<number>;
-  /** A forced save (R22). Never rejects: a failed save is counted in `health()`. */
+  /** A forced save. Never rejects: a failed save is counted in `health()`. */
   readonly saveOn: (point: SavePoint) => Promise<void>;
   readonly health: () => SaveHealth;
   /** Cancels the read retry. Called after the stop save. */
@@ -72,22 +72,22 @@ export type BankDeps = {
   readonly wall: WallClock;
   readonly log: BankLog;
   readonly persistence: BankPersistence;
-  /** R31 at start. Later changes arrive through `setBackgroundEnabled`. */
+  /** The switch at start. Later changes arrive through `setBackgroundEnabled`. */
   readonly backgroundEnabled: () => boolean;
-  /** S48 R23: the families with their seeds; absent = the built-in ones only. */
+  /** The families with their seeds; absent = the built-in ones only. */
   readonly families?: FamilyTable;
 };
 
-/** The spec's `Bank`, with the route's `origin` on an outside observe (X16) and the R31 toggle. */
+/** The `Bank`, with the route's `origin` on an outside observe and the background switch. */
 export type CoreBank = Omit<Bank, 'observe'> & {
   observe: (o: ObserveInput, meta?: { readonly origin: string }) => ObserveResult;
   setBackgroundEnabled: (opts: { readonly enabled: boolean }) => void;
-  /** R34: not saved, its owner names the origins at each start. */
+  /** Not saved, its owner names the origins at each start. */
   keepBackgroundSearch: BackgroundReserve['keep'];
   keepsBackgroundSearch: BackgroundReserve['keeps'];
 };
 
-/** R24: the grant of a stopped bank; S48 R25 answers it to a plugin's acquire with no bank registered. */
+/** The grant of a stopped bank; it also answers a plugin's acquire with no bank registered. */
 export const STOPPED_GRANT: Grant = { kind: 'stopped' } as const;
 
 const NOT_OBSERVED: ObserveResult = { observed: false, burned: 0 } as const;
@@ -156,13 +156,13 @@ class BankEngine {
     };
   }
 
-  // R24, R29: stopped first, then the identity, then the unread snapshot; the pump owns every other refusal.
+  // Stopped first, then the identity, then the unread snapshot; the pump owns every other refusal.
   async acquire(req: BankRequest, signal: AbortSignal, hooks?: AcquireHooks): Promise<Grant> {
     if (this.#stopping !== null) {
       return STOPPED_GRANT;
     }
     this.#identity(req.identity);
-    // S48 R23: a family no one declared has no window to pace it.
+    // A family no one declared has no window to pace it.
     if (!this.#families.has(req.family)) {
       throw new Error(`bank: unknown family "${req.family}". Fix: declare it at start.`);
     }
@@ -177,7 +177,7 @@ class BankEngine {
     return grant;
   }
 
-  // R20: one observe per answer; a gate evicts and saves, a window change saves and wakes the pump (R22, R26).
+  // One observe per answer; a gate evicts and saves, a window change saves and wakes the pump.
   observe(o: ObserveInput, meta: { readonly origin: string } | undefined): ObserveResult {
     if (this.#stopping !== null) {
       return NOT_OBSERVED;
@@ -200,7 +200,7 @@ class BankEngine {
     return { observed: out.observed, burned: out.burned };
   }
 
-  // The status is the first identity's (R30, S1's schema holds one).
+  // The status is the first identity's (the schema holds one).
   status(): BankStatus {
     const identity = this.#deps.identities[0];
     if (identity === undefined) {
@@ -209,13 +209,12 @@ class BankEngine {
     return this.#statusFor(identity);
   }
 
-  // S27 R11.
   statusOf(id: TransportIdentityId): BankStatus | null {
     const identity = this.#identities.get(id);
     return identity === undefined ? null : this.#statusFor(identity);
   }
 
-  // S27 R11, D-S27P-5: a family with no limiter yet is estimated from one discarded after the call, never installed.
+  // A family with no limiter yet is estimated from one discarded after the call, never installed.
   estimate(id: TransportIdentityId, family: Family, priority: Priority): number | null {
     const identity = this.#identities.get(id);
     const owner = identity === undefined ? null : ownerOf(identity, family);
@@ -260,7 +259,7 @@ class BankEngine {
     this.#pump.setBackgroundEnabled(opts);
   }
 
-  // R22, R29: release the queue, save once, then end the read retry. A second call shares the first.
+  // Release the queue, save once, then end the read retry. A second call shares the first.
   async stop(): Promise<void> {
     this.#stopping ??= this.#stopNow();
     await this.#stopping;
@@ -278,7 +277,7 @@ class BankEngine {
 
   #limiterFor(identity: TransportIdentityId, family: Family): FamilyLimiter | null {
     const { account } = this.#identity(identity);
-    // S48 R23: no limiter before the declaration, so none is ever paced by the saved window alone.
+    // No limiter before the declaration, so none is ever paced by the saved window alone.
     return this.#families.has(family) ? this.#registry.limiterFor(identity, account, family) : null;
   }
 
@@ -290,7 +289,7 @@ class BankEngine {
     return known(this.#incidents.get(identity), identity);
   }
 
-  // Made on first use: from the restored row when one was installed, else the family's seed (R7, R8).
+  // Made on first use: from the restored row when one was installed, else the family's seed.
   #newRegistry(): Registry {
     return createRegistry({ create: (owner) => this.#make(owner) });
   }
@@ -332,14 +331,14 @@ class BankEngine {
     return made;
   }
 
-  // The counters a limiter observed while the snapshot was unread (R12 strikes, R30 totals), taken once.
+  // The counters a limiter observed while the snapshot was unread (strikes, totals), taken once.
   #carry(key: string): FamilyCounters | undefined {
     const live = this.#carried.get(key);
     this.#carried.delete(key);
     return live;
   }
 
-  // Before any grant (R24), possibly after observes while unread: what they set merges in, a gate only extends (R12).
+  // Before any grant, possibly after observes while unread: what they set merges in, a gate only extends.
   // This identity's limiters are rebuilt from the merged rows on next use, the counters carried over.
   #install(id: TransportIdentityId, restored: RestoredState): void {
     const { account } = this.#identity(id);
@@ -403,7 +402,7 @@ class BankEngine {
     return { identities, histories };
   }
 
-  // R14 on every identity that spends the gated limiter: the account's identities for `history` (R9).
+  // Evicts on every identity that spends the gated limiter: the account's identities for `history`.
   #evict(identity: TransportIdentity, gated: GateSet): void {
     const sharing =
       gated.family === 'history' && identity.account !== null
@@ -424,7 +423,7 @@ class BankEngine {
     );
   }
 
-  // R32: one line per grant or refusal, none for `stopped`.
+  // One line per grant or refusal, none for `stopped`.
   #logGrant(req: BankRequest, grant: Grant): void {
     const subject = {
       identity: req.identity,
@@ -450,7 +449,7 @@ class BankEngine {
   }
 }
 
-/** Builds the bank and resolves once `persistence.load` has made its first read (R24). */
+/** Builds the bank and resolves once `persistence.load` has made its first read. */
 export const createBank = async (deps: BankDeps): Promise<CoreBank> => {
   if (deps.identities.length === 0) {
     throw new Error('createBank: no identity. Fix: pass at least the default identity.');

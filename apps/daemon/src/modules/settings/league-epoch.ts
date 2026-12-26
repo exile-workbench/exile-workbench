@@ -1,5 +1,5 @@
-// The league epoch (S16 A16, amendment of 11.12.2026): GGG's list carries no league identity, and a reused permanent name
-// can name a new economy (PoE2 1.0: `Standard`). Per game the set of listed permanent ids (A15) and the wall time of the
+// The league epoch: GGG's list carries no league identity, and a reused permanent name
+// can name a new economy (PoE2 1.0: `Standard`). Per game the set of listed permanent ids and the wall time of the
 // read that first held it, kept in PoE2's store meta; a price run stored before it is no cache hit.
 import { parseJsonText, type Game } from '@exile-workbench/contracts';
 import { isPermanentLeague } from '@exile-workbench/contracts/challenge-league';
@@ -57,7 +57,7 @@ const storedOf = (value: string | null): StoredEpoch => {
   return parsed?.success === true ? parsed.data : absentOf(value);
 };
 
-/** The epoch store over PoE2's meta (A5's store, beside the dismissal). */
+/** The epoch store over PoE2's meta, beside the dismissal. */
 export const metaEpochStore = (
   meta: Pick<BaseContext['store']['meta'], 'get' | 'putDurable'>,
 ): EpochStore => ({
@@ -68,7 +68,7 @@ export const metaEpochStore = (
   put: async (game, epoch) => meta.putDurable(EPOCH_KEY(game), JSON.stringify(epoch)),
 });
 
-/** The held epoch when its set is `set` already, else the set's new epoch (A16: read time, or 0 when adopted). */
+/** The held epoch when its set is `set` already, else the set's new epoch (the read's time, or 0 when adopted). */
 const nextEpoch = (
   held: LeagueEpoch | 'none',
   read: { readonly game: Game; readonly set: string; readonly atMs: number },
@@ -84,7 +84,7 @@ const nextEpoch = (
 type Held = { epoch: LeagueEpoch | 'none'; unwritten: boolean };
 
 /**
- * Review W1 (11.12.2026): the epoch is always a finite time, never "nothing servable" for good. An unreadable stored
+ * The epoch is always a finite time, never "nothing servable" for good. An unreadable stored
  * epoch counts as one at the keeper's start: everything recorded before this process started may be another economy,
  * anything after serves; the first read then starts a real one.
  */
@@ -102,7 +102,7 @@ export const createEpochKeeper = (
     return { epoch: stored, unwritten: false };
   };
   const held: Record<Game, Held> = { poe1: heldOf('poe1'), poe2: heldOf('poe2') };
-  /** W3: a failed write is logged and left `unwritten`, so the next read writes again. */
+  /** A failed write is logged and left `unwritten`, so the next read writes again. */
   const writeHeld = async (game: Game, epoch: LeagueEpoch): Promise<void> => {
     try {
       await store.put(game, epoch);
@@ -125,7 +125,7 @@ export const createEpochKeeper = (
         return;
       }
       const entry = held[game];
-      // A new set holds in memory at once (W1: the readers keep a finite epoch); its write is retried each read.
+      // A new set holds in memory at once (the readers keep a finite epoch); its write is retried each read.
       const epoch = nextEpoch(entry.epoch, { game, set: JSON.stringify(permanent), atMs });
       if (epoch !== entry.epoch) {
         entry.epoch = epoch;

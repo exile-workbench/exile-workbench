@@ -1,4 +1,4 @@
-// The Stash loader (S31 R5, R6): /status, then the tabs and every snapshot of the PoE1 league, one paint, and the tracked write, no vue.
+// The Stash loader: /status, then the tabs and every snapshot of the PoE1 league, one paint, and the tracked write, no vue.
 import {
   StashSnapshotsAnswerSchema,
   StashTabsAnswerSchema,
@@ -16,7 +16,7 @@ import { trackFailureText, type StashSnapshot, type StashTab } from './stash-vie
 
 /** The route's longest page. */
 const PAGE = 200;
-/** D23: the most walks the chart spans, about three weeks of one every ten minutes. */
+/** The most walks the chart spans, about three weeks of one every ten minutes. */
 const MOST = 3000;
 
 type Ready = {
@@ -47,7 +47,7 @@ export type StashWrites = {
 export type StashLoader = {
   /** /status, then both lists: mount, poll, resync and every stash.snapshot event. */
   readonly start: () => void;
-  /** R6: one PUT per press, none while the tab's last one is in flight. */
+  /** One PUT per press, none while the tab's last one is in flight. */
   readonly track: (tabId: string, next: { readonly tracked: boolean }) => void;
   readonly dispose: () => void;
   readonly state: () => StashState;
@@ -107,7 +107,7 @@ const older = (
     : null;
 };
 
-// D23: page after page down to the held rows, the league's end or the cap: the newest page alone on a refresh.
+// Page after page down to the held rows, the league's end or the cap: the newest page alone on a refresh.
 const readSnapshots = async (
   box: Box,
   mine: number,

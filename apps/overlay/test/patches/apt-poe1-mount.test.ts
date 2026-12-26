@@ -1,4 +1,4 @@
-// @layer module. S24 R5, AC3 (and the window's small faults ee2/0014 mends, S6 R35-R37): apt/0007 adds, in APT's renderer, the aliases @ew/price-panel and @ew/poe1-adapter
+// @layer module. Apt/0007 adds, in APT's renderer, the aliases @ew/price-panel and @ew/poe1-adapter
 // (Vite and tsconfig), dedupe vue, and in CheckedItem.vue the import, the registration and the PoE1 panel element
 // between <filters-block and <trade-listing; every alias resolves from the built copy to our folders.
 import { existsSync, readFileSync, rmSync } from 'node:fs';
@@ -38,7 +38,7 @@ describe('apt 0007 mount panel', () => {
     const patch = readFileSync(join(repo, 'patches', 'apt', PATCH), 'utf8');
     const files = [...patch.matchAll(/^diff --git a\/(\S+) /gmu)].map((m) => m[1]);
     expect(files).toEqual([
-      // S6 R56: the Cyrillic letters' open font.
+      // The Cyrillic letters' open font.
       'renderer/src/assets/font.css',
       'renderer/src/web/App.vue',
       'renderer/src/web/background/Leagues.ts',

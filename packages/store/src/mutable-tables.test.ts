@@ -1,4 +1,4 @@
-// @layer unit. S9 R3: the mutable-table contract test, the list against the full schema and the source scan, AC5, AC6.
+// @layer unit. The mutable-table contract test, the list against the full schema and the source scan.
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { fullSchemaDb } from '../testing/full-schema.ts';
@@ -31,7 +31,7 @@ const entry = (table: string, set: MutableTable['set']): MutableTable => ({
   why: 'test fixture',
 });
 
-/** R2's forms, each needing at least one GUARD_CASES row with this verdict. */
+/** The forms, each needing at least one GUARD_CASES row with this verdict. */
 const R2_FORMS: readonly { readonly sql: RegExp; readonly admitted: boolean }[] = [
   { sql: /^SELECT /, admitted: true },
   { sql: /^INSERT INTO /i, admitted: true },
@@ -166,7 +166,7 @@ describe('mutable-table contract', () => {
         'liquidity',
         'market-watch',
         'stash',
-        // S35 R12: the builds upserts by old id.
+        // The builds upserts by old id.
         'builds',
       ]),
     );
@@ -200,7 +200,7 @@ describe('mutable-table contract', () => {
       `pricing/price-evade.ts:13: UPDATE in folder pricing/: ${set}`,
       `pricing/price-evade.ts:14: UPDATE in folder pricing/: ${set}`,
       'pricing/price-evade.ts:15: REPLACE in folder pricing/: REPLACE is a hidden delete',
-      // Review W1, W2: a bare verb in a literal, an escape, a ternary or a call in the concatenation,
+      // A bare verb in a literal, an escape, a ternary or a call in the concatenation,
       // a builder word as a key, and two literals after a regex literal that holds a backtick.
       `pricing/price-evade.ts:27: UPDATE in folder pricing/: ${set}`,
       `pricing/price-evade.ts:30: UPDATE in folder pricing/: ${set}`,

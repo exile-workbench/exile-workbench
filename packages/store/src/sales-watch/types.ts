@@ -1,10 +1,10 @@
-// The sales-watch store's types (S12c R10, R11, R15, R18): the ledger write, its reads, and the peer the daemon's
-// salesWatch module provides (D-S12cP-9: S12b's files and define-module.ts import them from the store barrel).
+// The sales-watch store's types: the ledger write, its reads, and the peer the daemon's
+// salesWatch module provides (the files and define-module.ts import them from the store barrel).
 import type { LeagueId, ListingId, Result } from '@exile-workbench/contracts';
 import type { ArchiveRef } from '../archive/types.ts';
 import type { StoreReadError, StoreWriteError } from '../errors.ts';
 
-/** One history record as a `merchant_sales` row (R10), before its league and first_seen. */
+/** One history record as a `merchant_sales` row, before its league and first_seen. */
 export type LedgerRow = {
   readonly listingId: ListingId;
   readonly soldAt: number;
@@ -15,12 +15,12 @@ export type LedgerRow = {
   readonly rateExalted: number | null;
   /** The record's `item` object as JSON text. */
   readonly item: string;
-  /** The `trade2-history` line that held the record (R14). */
+  /** The `trade2-history` line that held the record. */
   readonly archive: ArchiveRef;
   readonly resultIndex: number;
 };
 
-/** One tick's write (R10, R11): every record of the answer, and the own listing ids a fresh row may stamp. */
+/** One tick's write: every record of the answer, and the own listing ids a fresh row may stamp. */
 export type SalesWrite = {
   readonly league: LeagueId;
   readonly firstSeen: number;
@@ -31,7 +31,7 @@ export type SalesWrite = {
 
 export type SalesWriteResult = { readonly inserted: number; readonly stamped: number };
 
-/** One `sold_stamps` row with its `merchant_sales` row's price (R15). */
+/** One `sold_stamps` row with its `merchant_sales` row's price. */
 export type SoldStamp = {
   readonly listingId: ListingId;
   readonly soldAt: number;
@@ -60,7 +60,7 @@ export type SaleRow = {
   readonly resultIndex: number;
 };
 
-/** The Sales route's page key (R18): rows strictly before it, newest first. */
+/** The Sales route's page key: rows strictly before it, newest first. */
 export type SalesCursor = { readonly soldAt: number; readonly listingId: ListingId };
 
 /** `ctx.store.salesWatch`: the sales-watch module only. */
@@ -81,7 +81,7 @@ export type SalesWatchStore = {
   >;
 };
 
-/** A listing's sale as the one sold rule answers it (R15). */
+/** A listing's sale as the one sold rule answers it. */
 export type Sold = {
   readonly listingId: ListingId;
   readonly soldAt: number;
@@ -90,7 +90,7 @@ export type Sold = {
   readonly chaosValue: number | null;
 };
 
-/** `ctx.peers.salesWatch` (R15): every reader of "sold" calls one of these. */
+/** `ctx.peers.salesWatch`: every reader of "sold" calls one of these. */
 export type SalesWatchPeer = {
   readonly soldOf: (league: LeagueId, listingId: ListingId) => Result<Sold | null, StoreReadError>;
   readonly soldMap: (league: LeagueId) => Result<ReadonlyMap<ListingId, Sold>, StoreReadError>;

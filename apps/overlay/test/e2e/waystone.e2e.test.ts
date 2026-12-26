@@ -1,4 +1,4 @@
-// @layer e2e. S20 R32, AC29: the built PoE2 overlay, every window hidden, on the fake daemon: the quick widget over a copied waystone draws the card under the price in every state, inside the game's window and with nothing cut.
+// @layer e2e. The built PoE2 overlay, every window hidden, on the fake daemon: the quick widget over a copied waystone draws the card under the price in every state, inside the game's window and with nothing cut.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { loadScaledMs } from '@exile-workbench/config/testing';

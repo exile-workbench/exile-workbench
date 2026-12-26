@@ -1,4 +1,4 @@
-// S1's page-price-item-poe2.json, read where S1 keeps it (never copied again).
+// The contracts' page-price-item-poe2.json, read where contracts keeps it (never copied again).
 import { z } from 'zod';
 import { looseSchema, type Loose } from './parts.ts';
 import { loadFixture } from './read.ts';

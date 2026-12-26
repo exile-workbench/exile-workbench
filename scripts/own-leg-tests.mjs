@@ -1,4 +1,4 @@
-// The test files with their own gate leg (budget S7 R16, native S9 R47): the vitest projects that hold them and
+// The test files with their own gate leg (budget, native): the vitest projects that hold them and
 // the one predicate the gate's main-run filters use. Exports BUDGET_PROJECT, OWN_LEG_PROJECTS, OWN_LEG_GLOBS, isOwnLegTest.
 import { NATIVE_TESTS } from './cargo-legs.mjs';
 

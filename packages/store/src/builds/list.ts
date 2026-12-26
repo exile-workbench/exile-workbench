@@ -1,4 +1,4 @@
-// R13's list over one league: each (account, name) once at its newest row (newest last_seen_at, then id), every filter on that
+// The list over one league: each (account, name) once at its newest row (newest last_seen_at, then id), every filter on that
 // row, ordered by level descending (null last), name, account, id, so a page never repeats or loses a row of equal keys.
 import type Database from 'better-sqlite3';
 import { sql, type CompiledQuery, type RawBuilder } from 'kysely';

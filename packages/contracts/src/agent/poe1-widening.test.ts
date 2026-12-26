@@ -1,4 +1,4 @@
-// @layer unit. S34 R18, R20, R22, AC25: the PoE1 widening of the search and price asks, and ratesFrom carried through unchanged.
+// @layer unit. The PoE1 widening of the search and price asks, and ratesFrom carried through unchanged.
 import { readFixture } from '@exile-workbench/config/testing';
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';
@@ -24,7 +24,7 @@ const at = (file: string, ...path: readonly string[]): Readonly<Record<string, u
   if (!isRecord(value)) {
     throw new Error(`${file} holds no object at ${path.join('/')}`);
   }
-  // S1 R28: a contract case is read without its comment.
+  // A contract case is read without its comment.
   return Object.fromEntries(Object.entries(value).filter(([key]) => key !== 'comment'));
 };
 

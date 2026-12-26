@@ -1,4 +1,4 @@
-// @layer unit. (S24 R22 amended): every 5 s the open windows decide; the overlay switches only when exactly
+// @layer unit. Every 5 s the open windows decide; the overlay switches only when exactly
 // the other game runs and its own does not, never while a price check is in flight or the panel is open (deferred until
 // idle), one log line per decision, through the tray's switch. Fake detection, clock and switch.
 import type { Result } from '@exile-workbench/contracts';

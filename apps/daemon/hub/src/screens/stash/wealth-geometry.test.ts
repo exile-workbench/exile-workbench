@@ -1,4 +1,4 @@
-// @layer unit. S31 R5: the wealth chart's geometry: x by time, a break at a gap or an unknown total, a line and no area.
+// @layer unit. The wealth chart's geometry: x by time, a break at a gap or an unknown total, a line and no area.
 import { describe, expect, it } from 'vitest';
 import type { ChartPoint } from './stash-view.ts';
 import { wealthGeometry } from './wealth-geometry.ts';

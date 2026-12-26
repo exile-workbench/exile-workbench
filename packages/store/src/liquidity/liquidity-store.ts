@@ -1,4 +1,4 @@
-// S13 R2, R15a, R16, R18: the liquidity part of the Store. Reads run timed on the main-thread read connection, every
+// The liquidity part of the Store. Reads run timed on the main-thread read connection, every
 // write goes through the Store's writer as one synchronous op, and a failed write is classified by the op's own throw.
 import type { Result } from '@exile-workbench/contracts';
 import type { ArchiveFs } from '../archive/port.ts';
@@ -18,7 +18,7 @@ import { rebuildOp, type ParseRun, type RebuildReport } from './rebuild-op.ts';
 import { readSeed } from './seed-lines.ts';
 import { readProgress, readView, type LiquidityProgress, type StoreLiquidityView } from './view.ts';
 
-/** `op`: the op itself threw (S5 R7's op-only class). `retry`: a store failure the next drain retries (S5 R20). */
+/** `op`: the op itself threw (the op-only class). `retry`: a store failure the next drain retries. */
 export type LearnFailure =
   | { readonly kind: 'op'; readonly detail: string }
   | { readonly kind: 'retry'; readonly code: string; readonly detail: string };
@@ -56,7 +56,7 @@ const readFailure = (error: unknown): Result<never, StoreReadError> => ({
   error: { code: 'store.read', detail: messageOf(error) },
 });
 
-/** Plan decision P5: the op's own throw decides the class, never the answer's code. */
+/** The op's own throw decides the class, never the answer's code. */
 const failureOf = (
   op: { readonly threw: () => boolean },
   error: { readonly code: string; readonly detail: string },
@@ -102,7 +102,7 @@ export const createLiquidityStore = (deps: LiquidityStoreDeps): LiquidityStore =
         : { ok: false, error: failureOf(op, written.error) };
     },
     rebuild: async (ctx) => {
-      // R16: the seed is read whole before the one op is submitted; no await runs inside it.
+      // The seed is read whole before the one op is submitted; no await runs inside it.
       const seed = await readSeed({ fs: deps.archiveFs, yieldMacrotask: deps.yieldMacrotask });
       if (!seed.ok) {
         return seed;
@@ -113,7 +113,7 @@ export const createLiquidityStore = (deps: LiquidityStoreDeps): LiquidityStore =
         nowMs: deps.clocks.nowMs(),
         parseRun: ctx.parseRun,
       });
-      // Plan decision P14: a durable op runs alone and a retryable failure (disk full) settles it at once.
+      // A durable op runs alone and a retryable failure (disk full) settles it at once.
       const written = await deps.writer.submitDurable({ ...op, durable: true });
       if (!written.ok) {
         return { ok: false, error: failureOf(op, written.error) };

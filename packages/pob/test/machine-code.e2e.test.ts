@@ -1,4 +1,4 @@
-// @layer e2e. S40 R1b, AC57: an engine keeps the machine code of PoB from request to request, on the real PoB of both games.
+// @layer e2e. An engine keeps the machine code of PoB from request to request, on the real PoB of both games.
 import { join } from 'node:path';
 import { loadScaledMs } from '@exile-workbench/config/testing';
 import { describe, expect, it } from 'vitest';

@@ -1,7 +1,7 @@
-// The bank's binding names (S2 spec `data`) and the S3 transport shapes S3 imports from here (S2 lands first).
+// The bank's types, and the transport shapes the trade client imports from here.
 import type { BankStatus, Family, Priority, Result } from '@exile-workbench/contracts';
 
-// eslint-disable-next-line sonarjs/redundant-type-aliases -- S2 data names the identity id type, S3 and the daemon module import it by name
+// eslint-disable-next-line sonarjs/redundant-type-aliases -- a name for the identity id: the client and the daemon import it
 export type TransportIdentityId = string;
 
 export type TransportIdentity = {
@@ -18,8 +18,8 @@ export type BankRequest = {
 };
 
 /**
- * An own answer names its request's origin and priority (R35, R36 key by them), so it is paired with its grant by
- * what it carries, never by the order answers arrive in. An outside answer's origin travels beside it (X16).
+ * An own answer names its request's origin and priority, so it is paired with its grant by
+ * what it carries, never by the order answers arrive in. An outside answer's origin travels beside it.
  */
 export type ObserveInput = {
   readonly identity: TransportIdentityId;
@@ -50,7 +50,7 @@ export type Grant =
   | { readonly kind: 'refused'; readonly retryAfterMs: number; readonly reason: RefusalReason }
   | { readonly kind: 'stopped' };
 
-// S3 spec `data`: the request a transport sends and its two outcomes.
+// The request a transport sends and its two outcomes.
 export type TransportRequest = {
   readonly method: 'GET' | 'POST';
   readonly path: string;
@@ -70,23 +70,23 @@ export type TransportResponse = {
 
 export type TransportFailure = {
   readonly kind: 'transport';
-  /** `one-sender`: a plugin's transport was not ready and sent nothing (S27 R17); no other transport answers it. */
+  /** `one-sender`: a plugin's transport was not ready and sent nothing; no other transport answers it. */
   readonly cause:
     'network' | 'timeout' | 'aborted' | 'too-large' | 'challenge' | 'http' | 'shape' | 'one-sender';
   readonly status: number | null;
   readonly detail: string;
   readonly retryAfterMs: number | null;
-  /** S3 R9, R19: the headers of an answer that has a status (a 3xx, a too-large body). */
+  /** The headers of an answer that has a status (a 3xx, a too-large body). */
   readonly headers?: Readonly<Record<string, string>>;
-  /** S3 R19: the body bytes read before a too-large stop. */
+  /** The body bytes read before a too-large stop. */
   readonly bytesRead?: number;
 };
 
 export type TradeTransport = {
   readonly identity: TransportIdentity;
-  /** The User-Agent it sends (S27 R17), for the archive record. Absent = it names none. */
+  /** The User-Agent it sends, for the archive record. Absent = it names none. */
   readonly userAgent?: string;
-  /** An abort of `signal` names why in its `reason` (S27 R17a, `SEND_ABORT`). */
+  /** An abort of `signal` names why in its `reason` (`SEND_ABORT`). */
   send: (
     req: TransportRequest,
     signal: AbortSignal,
@@ -94,7 +94,7 @@ export type TradeTransport = {
 };
 
 /**
- * S21 R12: `onAdmitted` runs once, synchronously, when the request is admitted, with the wait admission projected
+ * `onAdmitted` runs once, synchronously, when the request is admitted, with the wait admission projected
  * for it; `onGranted` once when it is granted. Neither runs for a refused, withdrawn or stopped request, and a throw
  * is caught and logged by the bank.
  */
@@ -108,11 +108,11 @@ export type Bank = {
   observe: (o: ObserveInput) => ObserveResult;
   /** The first (default) identity's status. */
   status: () => BankStatus;
-  /** S27 R11: an identity's status, null for an unknown one. */
+  /** An identity's status, null for an unknown one. */
   statusOf: (identity: TransportIdentityId) => BankStatus | null;
   /**
-   * S27 R11: the projected wait in ms (R18's rule) of one request of that priority on that identity's limiter now, null
-   * for an unknown identity, `history` with no account or a family no one declared (S48 R23). Changes no limiter.
+   * The projected wait in ms (the rule) of one request of that priority on that identity's limiter now, null
+   * for an unknown identity, `history` with no account or a family no one declared. Changes no limiter.
    */
   estimate: (identity: TransportIdentityId, family: Family, priority: Priority) => number | null;
   stop: () => Promise<void>;
@@ -120,13 +120,13 @@ export type Bank = {
 
 export type Cancel = () => void;
 
-/** In-process time (R33): ms on a clock that never steps, and the only timer source. */
+/** In-process time: ms on a clock that never steps, and the only timer source. */
 export type MonotonicClock = {
   now: () => number;
   setTimer: (ms: number, fn: () => void) => Cancel;
 };
 
-/** Epoch ms, read only to save and restore (R33). */
+/** Epoch ms, read only to save and restore. */
 export type WallClock = { now: () => number };
 
 export type BankLog = {
@@ -134,7 +134,7 @@ export type BankLog = {
   warn: (fields: Readonly<Record<string, unknown>>) => void;
 };
 
-/** One saved row (R9, R23): ids are identity ids, except `history`, keyed by account. */
+/** One saved row: ids are identity ids, except `history`, keyed by account. */
 export type RowKey = {
   readonly kind: 'snapshot' | 'history' | 'incidents' | 'rejected';
   readonly id: string;

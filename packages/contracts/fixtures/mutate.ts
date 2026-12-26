@@ -1,4 +1,4 @@
-// The mutation kit (S1 R25): a SchemaCase names a schema, its parse, its fixtures and mutation rows, and runCase reports each row as passed or failed.
+// The mutation kit: a SchemaCase names a schema, its parse, its fixtures and mutation rows, and runCase reports each row as passed or failed.
 // A fixture `file` is a repo-relative path read through readFixture, with an optional `#<JSON pointer>` (RFC 6901) into
 // the file's JSON. A string met on the pointer's way, the last step included, is decoded as JSON text, so
 // `trade2/b1.json#/body` is the recorded answer and `price/page-price-item-poe2.json#/cases/ringExalted` one case.

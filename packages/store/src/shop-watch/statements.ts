@@ -1,4 +1,4 @@
-// The shop-watch statements (S12a, ADR-0007): each built by a compile-only Kysely over the module's three tables and
+// The shop-watch statements (ADR-0007): each built by a compile-only Kysely over the module's three tables and
 // run on better-sqlite3 as compiled. Every value is bound; an id list is one `json_each` over a bound JSON array.
 import type Database from 'better-sqlite3';
 import {
@@ -34,7 +34,7 @@ const inIds = (column: string, idsJson: string) =>
 const pollsOf = (league: string, account: string) =>
   shopDb().selectFrom('shop_polls').where('league', '=', league).where('account', '=', account);
 
-// R22: the three judge reads, each a LIMIT on its own index. A partial index needs its predicate as a literal, so
+// The three judge reads, each a LIMIT on its own index. A partial index needs its predicate as a literal, so
 // `baseline = 1` and the limits are written in, never bound.
 export const baselineQuery = (league: string, account: string): CompiledQuery =>
   pollsOf(league, account)
@@ -114,7 +114,7 @@ export const listingsQuery = (q: {
     .compile();
 };
 
-/** R15: the newest ask per listing by at_ms, then id, whose account is the listing's own. */
+/** The newest ask per listing by at_ms, then id, whose account is the listing's own. */
 export const newestAsksQuery = (league: string, idsJson: string): CompiledQuery =>
   shopDb()
     .selectFrom((eb) =>
@@ -187,7 +187,7 @@ export const relistedQuery = (league: string, idsJson: string): CompiledQuery =>
     .orderBy('listing_id')
     .compile();
 
-// R17, R21: a sighting moves last_seen_ms and clears a gone stamp.
+// A sighting moves last_seen_ms and clears a gone stamp.
 export const seenQuery = (o: {
   readonly ts: number;
   readonly league: string;
@@ -200,7 +200,7 @@ export const seenQuery = (o: {
     .where(inIds('listing_id', o.idsJson))
     .compile();
 
-// R17: an id with no row gets one, first and last sighting this poll. WHERE true lets SQLite read the upsert clause.
+// An id with no row gets one, first and last sighting this poll. WHERE true lets SQLite read the upsert clause.
 export const addQuery = (o: {
   readonly league: string;
   readonly account: string;
@@ -216,7 +216,7 @@ export const addQuery = (o: {
     .onConflict((oc) => oc.doNothing())
     .compile();
 
-// R20: a stamp lands only on a row still listed.
+// A stamp lands only on a row still listed.
 export const stampQuery = (o: {
   readonly ts: number;
   readonly kind: GoneKind;

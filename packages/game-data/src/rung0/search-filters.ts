@@ -1,4 +1,4 @@
-// S6 R16, R18: EE2's active-preset filters as S4's PricingInput filters, the old door's per-path forms of them,
+// EE2's active-preset filters as the pricing run's PricingInput filters, the old door's per-path forms of them,
 // and a waystone's property rows: pricingFilters, searchFiltersOf, exactFilters, exchangeFilters, waystoneRows.
 import type { PricingInput } from '@exile-workbench/pricing';
 import { z } from 'zod';
@@ -66,7 +66,7 @@ const minMax = (n: z.infer<typeof Num> | undefined) =>
 
 /**
  * A copy with `Unidentified (Tier N)` gets EE2's `unidentifiedTier` instead of `unidentified`
- * (create-item-filters.ts:443-454) and is searched as unidentified (S19 R5). `disabled` reads only
+ * (create-item-filters.ts:443-454) and is searched as unidentified. `disabled` reads only
  * in `exactFilters`, where a unique's untiered `false` gives the same search: its item level is
  * never a disabled filter (:378-411).
  */
@@ -89,7 +89,7 @@ const gemOf = (f: z.infer<typeof Ee2FiltersSchema>): Pick<Filters, 'gemLevel' | 
   };
 };
 
-/** EE2's ItemFilters as S4 reads them; an absent member is null, an absent identified state false. */
+/** EE2's ItemFilters as the pricing run reads them; an absent member is null, an absent identified state false. */
 export const pricingFilters = (raw: unknown): Filters => {
   const parsed = Ee2FiltersSchema.safeParse(raw);
   if (!parsed.success) {
@@ -156,7 +156,7 @@ export const exactFilters = (f: Filters, rarity: string): Filters => {
   };
 };
 
-/** An exchange copy's filters: the old door built no item search for it, S4 reads only its identified state; the type names the record. */
+/** An exchange copy's filters: the old door built no item search for it, the pricing run reads only its identified state; the type names the record. */
 export const exchangeFilters = (exchange: ExchangeRecord): Filters =>
   pricingFilters({ searchExact: { baseType: exchange.refName } });
 

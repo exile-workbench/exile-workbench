@@ -1,11 +1,11 @@
-// The supervisor's quit (S6 R25, amended 23.12.2026): the daemon the overlay uses stops with it, started or reused, unless settings.json keeps it; one that outlives its stop is ended. Exports quitOf, isChilds.
+// The supervisor's quit: the daemon the overlay uses stops with it, started or reused, unless settings.json keeps it; one that outlives its stop is ended. Exports quitOf, isChilds.
 import type { DaemonClient } from '../daemon-client/client.ts';
 import { placeOf } from './daemon-place.ts';
 import { keepsRunning } from './launcher.ts';
 import { askToStop, awaitStop, findDaemon, stopDaemon } from './stop-daemon.ts';
 import type { Child, Core } from './supervisor-state.ts';
 
-// R26: whether an answer on the port can be this child's. The process daemon-place.json names is sure; without it, one
+// Whether an answer on the port can be this child's. The process daemon-place.json names is sure; without it, one
 // whose launch probe was refused. A daemon that took the probe and answered late, or has not yet, holds the port itself.
 export const isChilds = async (
   core: Core,
@@ -78,7 +78,7 @@ const stopFound = async (core: Core, client: DaemonClient): Promise<void> => {
   }
 };
 
-// S6 R25 (amended 23.12.2026): the daemon this overlay uses stops with it unless keepRunning, whoever started it and
+// The daemon this overlay uses stops with it unless keepRunning, whoever started it and
 // whatever the view says: a daemon replaced from outside leaves the view `failed` while the new one answers.
 export const quitOf = async (core: Core, detach: () => void): Promise<void> => {
   const child = core.child.get();
@@ -93,7 +93,7 @@ export const quitOf = async (core: Core, detach: () => void): Promise<void> => {
       await stopChild(core, child, client);
       return;
     }
-    // AC25: a process beside a late daemon goes first, or it would take the lock that daemon frees.
+    // A process beside a late daemon goes first, or it would take the lock that daemon frees.
     child.spawned.kill();
     await child.exited;
   }

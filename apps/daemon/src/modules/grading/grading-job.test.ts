@@ -1,4 +1,4 @@
-// @layer unit. S18 R1, R2, AC1: the grading child job's spec and the module's settings section.
+// @layer unit. The grading child job's spec and the module's settings section.
 import { describe, expect, it } from 'vitest';
 import { LeagueIdSchema, type LeagueId } from '@exile-workbench/contracts';
 import { gradingJobSpec } from './grading-job.ts';

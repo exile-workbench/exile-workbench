@@ -1,4 +1,4 @@
-// A refusal (R19): a reason with an integer retryAfterMs >= 0, and its client text "Retry after N seconds".
+// A refusal: a reason with an integer retryAfterMs >= 0, and its client text "Retry after N seconds".
 import type { RefusalReason } from './types.ts';
 
 export type Refusal = {
@@ -7,7 +7,7 @@ export type Refusal = {
   readonly retryAfterMs: number;
 };
 
-/** A refusal whose retryAfterMs is rounded up to an integer and floored at 0 (R19). */
+/** A refusal whose retryAfterMs is rounded up to an integer and floored at 0. */
 export const refuse = (reason: RefusalReason, retryAfterMs: number): Refusal => ({
   kind: 'refused',
   reason,

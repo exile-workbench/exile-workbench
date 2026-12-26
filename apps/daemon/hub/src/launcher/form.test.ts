@@ -1,4 +1,4 @@
-// @layer unit. S16 R17, R21, AC19: formOf maps each JSON Schema property to its field kind, an absent value shows the default, the body holds only schema properties; labelOf answers the mapped label or the key.
+// @layer unit. formOf maps each JSON Schema property to its field kind, an absent value shows the default, the body holds only schema properties; labelOf answers the mapped label or the key.
 import { readFileSync } from 'node:fs'; // eslint-disable-line no-restricted-imports, local/unit-layer-io -- a read only: the hub workspace has no readFixture (packages/config is not its dependency)
 import { parseJson } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';

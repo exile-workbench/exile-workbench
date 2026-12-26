@@ -1,4 +1,4 @@
-// POST /trade/session (S3 R27, AC31): stores the POESESSID through the session store. The value is never
+// POST /trade/session: stores the POESESSID through the session store. The value is never
 // logged or answered: a log line holds the route and the rule, a parse error is answered, never logged.
 import { ApiErrorSchema } from '@exile-workbench/contracts';
 import { isSessionIdForm, sessionIdOf } from '@exile-workbench/contracts/session-id';
@@ -74,7 +74,7 @@ const routes =
       ROUTE,
       { bodyLimit: BODY_LIMIT_BYTES, schema: { body: BodySchema, response: answers } },
       async (request, reply) => {
-        // Review W2: a pasted `POESESSID=` is taken off; a value not of the cookie's form is refused before the store.
+        // A pasted `POESESSID=` is taken off; a value not of the cookie's form is refused before the store.
         const value = sessionIdOf(request.body.poesessid);
         if (value !== '' && !value.includes(';') && !isSessionIdForm(value)) {
           log.info({ route: ROUTE, rule: 'format' });

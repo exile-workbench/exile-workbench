@@ -1,4 +1,4 @@
-// What the login window may show (S16 R51, R52): the trade site, its login page and the sign-in providers its login redirects to, and the one test of a URL against them. Pure; it sends nothing (A22).
+// What the login window may show: the trade site, its login page and the sign-in providers its login redirects to, and the one test of a URL against them. Pure; it sends nothing.
 
 /** Exact origins: scheme, host and port. */
 export type LoginPlaces = {
@@ -9,7 +9,7 @@ export type LoginPlaces = {
   readonly providerOrigins: readonly string[];
 };
 
-/** Each provider's evidence is in S16 R52. */
+/** Where each sign-in may lead. */
 export const TRADE_LOGIN = {
   site: 'https://www.pathofexile.com',
   loginUrl: 'https://www.pathofexile.com/login',
@@ -17,7 +17,7 @@ export const TRADE_LOGIN = {
   providerOrigins: ['https://steamcommunity.com', 'https://www.epicgames.com'],
 } as const satisfies LoginPlaces;
 
-/** The home account's site session (S16 R51): without `persist:` it lives in memory, so no file holds its cookies. */
+/** The home account's site session: without `persist:` it lives in memory, so no file holds its cookies. */
 export const HOME_PARTITION = 'ew-trade-login-home';
 
 const urlOf = (raw: string): URL | null => (URL.canParse(raw) ? new URL(raw) : null);
@@ -37,7 +37,7 @@ export const mayShow = (places: LoginPlaces, url: string): boolean =>
   isOn([...places.siteOrigins, ...places.providerOrigins], url);
 
 /**
- * The address typed in the bar (S16 R59): with no scheme it is an https one, and a link of an old mail with http is read as
+ * The address typed in the bar: with no scheme it is an https one, and a link of an old mail with http is read as
  * https where only that is a place. `mayShow` still judges it.
  */
 export const typedAddress = (places: LoginPlaces, typed: string): string => {

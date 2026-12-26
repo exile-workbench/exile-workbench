@@ -1,4 +1,4 @@
-// @layer module. S14 AC3-AC7, AC9, R3-R7: the Hub's documents and assets over the real server and guards: the token only in a top-level document load, exact asset routes, the exact open set, no CORS header.
+// @layer module. The Hub's documents and assets over the real server and guards: the token only in a top-level document load, exact asset routes, the exact open set, no CORS header.
 import type { FastifyInstance } from 'fastify';
 import { pino } from 'pino';
 import { afterEach, describe, expect, it } from 'vitest';

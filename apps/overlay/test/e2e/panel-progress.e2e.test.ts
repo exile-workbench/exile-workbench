@@ -1,4 +1,4 @@
-// @layer e2e. S21 R36, AC28: the built overlay, every window hidden on a fake daemon, draws a paid ask's progress from
+// @layer e2e. The built overlay, every window hidden on a fake daemon, draws a paid ask's progress from
 // the daemon's bus: the provisional headline with its chip, the search line and the trade-limit countdown, then the
 // final headline without the chip, then the quick widget's compact block, and the host stays untouched. The /bus is a
 // ws server in this file: a loopback front on the port the overlay is given answers the upgrade, checks the auth frame

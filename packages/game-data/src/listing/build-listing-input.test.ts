@@ -1,4 +1,4 @@
-// @layer module. S12b R26, AC29, AC37-AC39: buildListingInput over each recorded fetch row builds buildInput's PricingInput and rung0Hash over the same item's text, its own id excluded, for every class the trade site lists.
+// @layer module. buildListingInput over each recorded fetch row builds buildInput's PricingInput and rung0Hash over the same item's text, its own id excluded, for every class the trade site lists.
 // eslint-disable-next-line no-restricted-imports -- the test serves the generated data folder beside the bundle, which is no fixture
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -163,7 +163,7 @@ describe('buildListingInput', () => {
     ]);
   });
 
-  it("AC37: every stat id a recorded row searches is one of the row's own hashes, pseudo totals and granted skills aside", () => {
+  it("every stat id a recorded row searches is one of the row's own hashes, pseudo totals and granted skills aside", () => {
     let checked = 0;
     for (const { name, item } of ITEM_ROWS) {
       const built = data().buildListingInput({ listing: listingOf(item), league, trade });
@@ -200,7 +200,7 @@ describe('buildListingInput', () => {
     expect(socketsOf('rune')).toEqual({ min: 1, max: null, disabled: false });
   });
 
-  it('AC42: each recorded cut gem is searched by its own name, level, quality, sockets and corruption, as its Ctrl+D copy is', () => {
+  it('each recorded cut gem is searched by its own name, level, quality, sockets and corruption, as its Ctrl+D copy is', () => {
     const gems = PLAIN_ROWS.filter(({ item }) => item['frameTypeId'] === 'Gem');
     expect(gems).toHaveLength(10);
     for (const { name, item } of gems) {
@@ -236,7 +236,7 @@ describe('buildListingInput', () => {
     }
   });
 
-  it('AC42: a gem row rebuilt from a Ctrl+D copy searches what the copy does, and a twice corrupted one is corrupted', () => {
+  it('a gem row rebuilt from a Ctrl+D copy searches what the copy does, and a twice corrupted one is corrupted', () => {
     const copy = readFixture(
       'packages/game-data/test/fixtures/poe2/tfx/skill-gem-whirling-slash.txt',
     );
@@ -269,7 +269,7 @@ describe('buildListingInput', () => {
     expect(ofText(twice).input.filters.corrupted?.value).toBe(true);
   });
 
-  it('AC43: a soul core, a legacy rune, a Barya and an Ultimatum are searched as the price check searches them, a relic by its own modifiers, and an exchange kind builds its exchange record', () => {
+  it('a soul core, a legacy rune, a Barya and an Ultimatum are searched as the price check searches them, a relic by its own modifiers, and an exchange kind builds its exchange record', () => {
     const inputOf = (item: ItemRow['item']) => {
       const built = data().buildListingInput({ listing: listingOf(item), league, trade });
       return built.ok && built.value.kind === 'input' ? built.value.input : null;

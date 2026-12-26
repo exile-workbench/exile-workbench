@@ -1,4 +1,4 @@
-// settings.json (S5 R22, R23): loose module sections, serialized atomic updates, a bad file refused and never rewritten.
+// settings.json: loose module sections, serialized atomic updates, a bad file refused and never rewritten.
 import { join } from 'node:path';
 import { parseJson, type Result } from '@exile-workbench/contracts';
 import { z } from 'zod';
@@ -37,7 +37,7 @@ const hasOwn = (record: object, key: string): boolean => Object.hasOwn(record, k
 
 type Refusal = LooseRefusal;
 
-// R22: a section parses loose, its unknown members kept in the file (a rollback start reads a newer one).
+// A section parses loose, its unknown members kept in the file (a rollback start reads a newer one).
 const checkSection = (module: string, schema: z.ZodType, value: unknown): Refusal | null => {
   if (!isSection(value)) {
     return { zodPath: module, message: 'a section must be an object' };
@@ -47,7 +47,7 @@ const checkSection = (module: string, schema: z.ZodType, value: unknown): Refusa
 };
 
 const checkDoc = (raw: Section, schemas: LoadSettingsOptions['schemas']): Refusal | null => {
-  // A file with no `v` (written before S5, or by hand) is read as v 1; a different `v` is refused.
+  // A file with no `v` (an old one, or one written by hand) is read as v 1; a different `v` is refused.
   if (hasOwn(raw, 'v') && raw['v'] !== VERSION) {
     return { zodPath: 'v', message: `expected ${String(VERSION)}` };
   }
@@ -72,7 +72,7 @@ const refuse = (
   return { ok: false, error: { code: 'store.settings', detail: `${path}${where}: ${message}` } };
 };
 
-/** Reads the file once: absent = `{ v: 1 }`, not JSON or a known field failing = refused (R23). */
+/** Reads the file once: absent = `{ v: 1 }`, not JSON or a known field failing = refused. */
 const readDoc = (opts: LoadSettingsOptions, path: string): Result<SettingsDoc, SettingsError> => {
   let text: string | null;
   try {
@@ -128,7 +128,7 @@ const caughtAsWrite = async (
   }
 };
 
-/** Loads `<dataDir>/settings.json` (S5 R22, R23). Synchronous: the daemon refuses its start on an `Err`. */
+/** Loads `<dataDir>/settings.json`. Synchronous: the daemon refuses its start on an `Err`. */
 export const loadSettings = (opts: LoadSettingsOptions): Result<Settings, SettingsError> => {
   const path = join(opts.dataDir, SETTINGS_FILE);
   const loaded = readDoc(opts, path);
@@ -179,7 +179,7 @@ export const loadSettings = (opts: LoadSettingsOptions): Result<Settings, Settin
     ok: true,
     value: {
       read: () => state.published,
-      // R22: one update at a time in call order, each from the document the previous one published.
+      // One update at a time in call order, each from the document the previous one published.
       update: async (module, next) => {
         const run = state.tail.then(async () =>
           caughtAsWrite({ logger: opts.logger, path, module }, async () => apply(module, next)),

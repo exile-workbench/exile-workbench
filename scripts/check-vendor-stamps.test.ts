@@ -1,4 +1,4 @@
-// @layer module. Runbook vendor-repin: every derived game-data file records the vendor commits it was generated from; a pin moved without its generator is named with the command that fixes it (exit 0/1/2).
+// @layer module. Every derived game-data file records the vendor commits it was generated from; a pin moved without its generator is named with the command that fixes it (exit 0/1/2).
 import { fileURLToPath } from 'node:url';
 import { afterEach, describe, expect, it } from 'vitest';
 import { runScript, tempFolders } from '../apps/overlay/build/fake-vendor.ts';

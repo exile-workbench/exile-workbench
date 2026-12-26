@@ -1,4 +1,4 @@
-// @layer unit. S4 R31-R34, R36: the finish. An applied anchor over 1 or 2 stranger asks withholds its band as
+// @layer unit. The finish. An applied anchor over 1 or 2 stranger asks withholds its band as
 // info, over 3 it is the headline; a floor-mode walk answers the floor, never a price, as a check of the anchor.
 import { QueryIdSchema, type Trade2Listing } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';
@@ -54,7 +54,7 @@ const STALE_PAGE = Array.from({ length: 10 }, (_, n) =>
 const STALE_LINE =
   'Old listings: the newest of 10 similar items was listed or repriced 12 days ago, the middle one 12 days ago. They are still for sale, so expect no more than this. The cheapest asks 10 chaos. How fast it sells is not known.';
 
-/** The relaxed band as `summarise` answers it (R27 order: high is 15.399999999999999 in binary64). */
+/** The relaxed band as `summarise` answers it (its operation order: high is 15.399999999999999 in binary64). */
 const RELAXED = summarise(FINAL_PAGE, CTX).band ?? { low: Number.NaN, high: Number.NaN };
 
 const finalRung = (active: readonly StatFilter[]): HeldRung => ({
@@ -119,7 +119,7 @@ describe('finish', () => {
       expect(done.price).toBeNull();
       expect(done.band).toBeNull();
       expect(done.basis).toBeNull();
-      // No range is built from the identical asks: the range is the similar items' market (R31's relaxed band).
+      // No range is built from the identical asks: the range is the similar items' market (the relaxed band).
       expect(done.info).toStrictEqual({
         low: RELAXED.low,
         high: RELAXED.high,

@@ -1,4 +1,4 @@
-// @layer module (it loads the whole module registry, ~2 s of import). S16 R21: every field the Configure page renders for a section GET /settings lists (groups and their members included) has an English label, never its raw key, every section a title that is not its name and is no other's, the port field holds the port that is used, and no label is another's with only "PoE1 " put in front.
+// @layer module (it loads the whole module registry, ~2 s of import). Every field the Configure page renders for a section GET /settings lists (groups and their members included) has an English label, never its raw key, every section a title that is not its name and is no other's, the port field holds the port that is used, and no label is another's with only "PoE1 " put in front.
 import { describe, expect, it } from 'vitest';
 import { bodyOf, formOf, rowsOf, type Field } from '../../../hub/src/launcher/form.ts';
 import { labelOf, titleOf } from '../../../hub/src/launcher/labels.ts';

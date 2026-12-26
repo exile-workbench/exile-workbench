@@ -1,4 +1,4 @@
-// @layer unit (the real Store over in-memory SQLite migrated with the daemon's folders, fake clocks). S10 R10, R12, R16, R21: the store adapter's row mapping both ways.
+// @layer unit (the real Store over in-memory SQLite migrated with the daemon's folders, fake clocks). The store adapter's row mapping both ways.
 import type { JobRunRow } from '@exile-workbench/contracts';
 import { createTestStore, type TestStore } from '@exile-workbench/store/testing';
 import type { JobRunInsert } from '@exile-workbench/store';

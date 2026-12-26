@@ -1,4 +1,4 @@
-// Resync of a family's windows to one answer's headers (R5), a port of `Limiter.Resync` (`Limiter.cs:223-314`).
+// Resync of a family's windows to one answer's headers, a port of `Limiter.Resync` (`Limiter.cs:223-314`).
 import type { ParsedRate, ParsedWindow } from './headers.ts';
 import { createWindow, sameWindow, type LimitWindow } from './window.ts';
 
@@ -6,9 +6,9 @@ export type ResyncResult = {
   readonly windows: readonly LimitWindow[];
   readonly destroyed: number;
   readonly created: number;
-  /** Slot rows pushed across every window: the R32 resync line's `burned`. */
+  /** Slot rows pushed across every window: the resync log line's `burned`. */
   readonly burned: number;
-  /** The largest per-window push: the foreign burn's `requests`, 0 = no burn (R5). */
+  /** The largest per-window push: the foreign burn's `requests`, 0 = no burn. */
   readonly requests: number;
 };
 
@@ -34,7 +34,7 @@ const createFrom = (row: ParsedWindow, nowMs: number): LimitWindow => {
 
 /**
  * Destroys every window the answer does not publish, burns the server's excess on the kept ones and
- * creates the new ones with their inherited state. An answer without windows changes nothing (R8).
+ * creates the new ones with their inherited state. An answer without windows changes nothing.
  * Kept windows mutate in place, so a second resync of one answer at one instant pushes nothing.
  */
 export const resync = (

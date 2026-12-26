@@ -61,7 +61,7 @@ const OPS: readonly (readonly [string, string, string])[] = [
   ['promises.writeFile', `await writeFile(here('p.txt'), 'x')`, 'fs.promises.writeFile'],
   ['promises.mkdir', `await mkdir(here('pd'))`, 'fs.promises.mkdir'],
   ['promises.open w', `await open(here('po.txt'), 'a')`, 'fs.promises.open for write'],
-  // Review round: each case below went through the first guard.
+  // Each case below went through an earlier guard.
   [
     'Worker',
     `new Worker('const { workerData } = require("node:worker_threads"); require("node:fs").writeFileSync(workerData, "x")', { eval: true, workerData: tmpPrefix() + 'w.txt' }).unref()`,
@@ -154,10 +154,10 @@ const moduleFile = (): string =>
     `  const udp = createSocket('udp4'); udp.bind(0, '127.0.0.1'); await once(udp, 'listening'); udp.close();`,
     `  const worker = new Worker('1', { eval: true }); expect((await once(worker, 'exit'))[0]).toBe(0);`,
     `  expect(AbortSignal.timeout(1000).aborted).toBe(false);`,
-    // Review W3: timers/promises.setInterval is an async generator function, its wrap keeps call, bind and apply.
+    // timers/promises.setInterval is an async generator function, its wrap keeps call, bind and apply.
     `  expect([typeof ticks.call, typeof ticks.bind, typeof ticks.apply]).toEqual(['function', 'function', 'function']);`,
     `});`,
-    // W2: the guard keeps util.promisify.custom, so promisify gives the same result shape as without it.
+    // The guard keeps util.promisify.custom, so promisify gives the same result shape as without it.
     `it('promisify(execFile) and promisify(setTimeout) behave as without the guard', async () => {`,
     `  const { stdout } = await promisify(execFile)(process.execPath, ['-e', 'process.stdout.write("hi")']);`,
     `  expect(stdout).toBe('hi');`,

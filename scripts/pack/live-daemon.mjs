@@ -1,4 +1,4 @@
-// The pack's guard against a live daemon (S38 R19): the ship build rewrites apps/daemon/dist, so a node process running from this checkout's dist stops the pack before anything is built; a listing that fails or does not show the pack itself could not check. Exports refuseLiveDaemon.
+// The pack's guard against a live daemon: the ship build rewrites apps/daemon/dist, so a node process running from this checkout's dist stops the pack before anything is built; a listing that fails or does not show the pack itself could not check. Exports refuseLiveDaemon.
 import { spawnSync } from 'node:child_process';
 import process from 'node:process';
 import { DidNotRun } from './smoke-vision.mjs';

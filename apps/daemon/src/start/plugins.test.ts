@@ -1,4 +1,4 @@
-// @layer module. S48 R1-R4, R21, AC3, AC13, AC19 and S27's kept rules (R4-R6, R18): discovery over a temp data folder, the enable check, the import, the transports against one hand-driven 2000 ms timer, and the stops.
+// @layer module. Discovery over a temp data folder, the enable check, the import, the transports against one hand-driven 2000 ms timer, and the stops.
 import { join } from 'node:path';
 import { SEND_ABORT, type LocalModuleHost, type TransportIdentity } from '@exile-workbench/trade';
 import { afterEach, describe, expect, it, vi } from 'vitest';

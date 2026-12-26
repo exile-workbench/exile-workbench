@@ -1,4 +1,4 @@
-// @layer unit. S9 R23: reads in the calling thread keep the unknown-name, deadline, abort and longReads rules, timed on the fake monotonic clock.
+// @layer unit. Reads in the calling thread keep the unknown-name, deadline, abort and longReads rules, timed on the fake monotonic clock.
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';
 import { FakeMonoClock, FakeWallClock, fakeStoreClocks } from '../../testing/fake-clocks.ts';

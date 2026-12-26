@@ -1,5 +1,5 @@
-// @layer module. S18 R2, AC1: the source run's worker entry and rule folder exist, the bundle's sit in binDir.
-// eslint-disable-next-line no-restricted-imports -- AC1 checks the source-run paths exist on disk (S18 R2)
+// @layer module. The source run's worker entry and rule folder exist, the bundle's sit in binDir.
+// eslint-disable-next-line no-restricted-imports -- checks the source-run paths exist on disk
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';

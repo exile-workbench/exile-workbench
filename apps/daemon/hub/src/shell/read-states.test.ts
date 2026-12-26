@@ -1,4 +1,4 @@
-// @layer unit. S14 HS5: the two states of a screen's read, pending shown only past 300 ms and failed with what to do and a Retry.
+// @layer unit. The two states of a screen's read, pending shown only past 300 ms and failed with what to do and a Retry.
 // @vitest-environment happy-dom
 import { mount } from '@vue/test-utils';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';

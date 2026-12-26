@@ -79,7 +79,7 @@ has no LATERAL, DISTINCT ON or percentiles, so these queries are rewritten whate
 - **STRICT tables** for every SQLite table. DuckDB's SQLite scanner raises a type-mismatch error on a
   mistyped value.
 - **DuckDB arrives with the first analytics feature** (grading), not before. When it runs:
-  - it lives in a worker thread (amended: an S10 child process, see Amendments) with `memory_limit` and `threads` set, because the game shares the PC;
+  - it lives in a worker thread (amended: a child process, see Amendments) with `memory_limit` and `threads` set, because the game shares the PC;
   - it reads the archive files and a snapshot of the state file (`VACUUM INTO` / backup API),
     **never a live ATTACH**. A long reader blocks WAL checkpoints, DuckDB warns about several SQLite
     copies in one process, and its `sqlite` extension installs at runtime (an offline installation would fail);
@@ -119,6 +119,6 @@ archive files, fills SQLite and streams the images. It is of use only to who ran
 ## Amendments
 
 - The state snapshot, for the backup and for DuckDB, is `VACUUM INTO`, not the backup API. The backup API restarts on every write by another connection (better-sqlite3 api.md `.backup()`), and the daemon writes while the backup child runs.
-- The backup program is a Rust CLI, `ew-backup.exe`, with its own `VACUUM INTO` through rusqlite. The store's TS `snapshotStateFile` stays for DuckDB (S18) and S9 R39's measurement. A differential test keeps the two snapshots equal on the same input, and one fixture keeps their SQLite on the same major.minor.
+- The backup program is a Rust CLI, `ew-backup.exe`, with its own `VACUUM INTO` through rusqlite. The store's TS `snapshotStateFile` stays for DuckDB. A differential test keeps the two snapshots equal on the same input, and one fixture keeps their SQLite on the same major.minor.
 - `tools/export-pg` reads PostgreSQL through the `pg` package, not DuckDB's postgres extension. The read stays one read-only snapshot, and DuckDB stays out of the export.
-- DuckDB runs in an S10 child process (the daemon's `node.exe` running the bundle entry `grading-worker.mjs`), not a worker thread. `memory_limit`, `threads` and the idle exit stay.
+- DuckDB runs in a child process (the daemon's `node.exe` running the bundle entry `grading-worker.mjs`), not a worker thread. `memory_limit`, `threads` and the idle exit stay.

@@ -1,4 +1,4 @@
-// @layer unit. S48 manifest table, R1: plugin.json is strict, its name a LOCAL_ID, every path relative inside the plugin folder, its api an integer.
+// @layer unit. plugin.json is strict, its name a LOCAL_ID, every path relative inside the plugin folder, its api an integer.
 import { describe, expect, it } from 'vitest';
 import { parsePluginManifest } from './manifest.ts';
 

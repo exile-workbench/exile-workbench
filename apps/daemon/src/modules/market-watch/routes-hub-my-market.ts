@@ -1,4 +1,4 @@
-// GET /hub/data/my-market/items (S15b R5-R7, D-S15b-2, S28 R12): one game's listed listings, each its item summary from the
+// GET /hub/data/my-market/items: one game's listed listings, each its item summary from the
 // archive line its newest ask points at, each distinct line read once. Behind the daemon's token guard; a listings read failure answers 503.
 import {
   ApiErrorSchema,
@@ -22,7 +22,7 @@ import { poe1StoreUnavailable, UNAVAILABLE_STATUS } from './unavailable.ts';
 type ItemPorts = Pick<MarketWatchPorts, 'listings' | 'archiveRead'>;
 
 export type MyMarketItemsRouteDeps = ItemPorts & {
-  /** S28 R12: PoE1's ports, absent while its store is not open. */
+  /** PoE1's ports, absent while its store is not open. */
   readonly poe1?: ItemPorts;
   readonly log: (line: string) => void;
 };
@@ -30,7 +30,7 @@ export type MyMarketItemsRouteDeps = ItemPorts & {
 const unavailable = (): ApiError =>
   ApiErrorSchema.parse({ code: 'internal_error', message: 'the shop listings are unavailable' });
 
-/** One listing's item: null with no ask; 'unreadable' when its line or its result entry cannot be read (R7). */
+/** One listing's item: null with no ask; 'unreadable' when its line or its result entry cannot be read. */
 type Entry = ItemSummary | null | 'unreadable';
 
 const entryOf = async (
@@ -52,7 +52,7 @@ const answerOf = async (
   asked: { readonly all: readonly OwnListing[]; readonly limit: number },
 ): Promise<MyMarketItemsAnswer> => {
   const { kept: listings, mark } = newestOf(asked.all, asked.limit);
-  // Grouped by `<file>:<offset>`: a fetch line holds up to 10 listings, read once per request (R6).
+  // Grouped by `<file>:<offset>`: a fetch line holds up to 10 listings, read once per request.
   const lines = new Map<string, Promise<string | null>>();
   const lineOf = async (listing: OwnListing): Promise<string | null> => {
     const ref = listing.ask?.archive;
@@ -123,7 +123,7 @@ const routes =
     done();
   };
 
-/** Registers GET /hub/data/my-market/items in its own scope, under S14's screen data prefix. The token guard of createServer runs before it. */
+/** Registers GET /hub/data/my-market/items in its own scope, under the Hub shell's screen data prefix. The token guard of createServer runs before it. */
 export const registerMyMarketItemsRoute = async (
   app: FastifyInstance,
   deps: MyMarketItemsRouteDeps,

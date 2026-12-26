@@ -1,4 +1,4 @@
-// @layer unit. S8 final review W2: the ninja module over a fake context: enabled false, a built transport, poe2Running, acquireOf with no bank and the rng, its job defined through ctx.jobs (S10 R2).
+// @layer unit. The ninja module over a fake context: enabled false, a built transport, poe2Running, acquireOf with no bank and the rng, its job defined through ctx.jobs.
 import { LeagueIdSchema, type LeagueId } from '@exile-workbench/contracts';
 import type { TradeTransport } from '@exile-workbench/trade';
 import { createJob, type M2Job } from '@exile-workbench/workers';
@@ -62,11 +62,11 @@ const contextOf = (options: {
   readonly ninja: TradeTransport | null;
   readonly peers: Peers;
   readonly league?: LeagueId;
-  /** Every job the module defined through ctx.jobs.define (S10 R2). */
+  /** Every job the module defined through ctx.jobs.define. */
   readonly defined?: M2Job[];
 }): BaseContext => ({
   name: 'ninja',
-  // S17 Task 13: the module awaits its EE2 routes' register. pluginTimeout 0 keeps avvio off the real setTimeout (unit layer).
+  // The module awaits its EE2 routes' register. pluginTimeout 0 keeps avvio off the real setTimeout (unit layer).
   routes: useZodProvider(fastify({ pluginTimeout: 0 })),
   logger: pino({ level: 'silent' }),
   clock: options.clock,
@@ -266,7 +266,7 @@ describe('ninjaModule', () => {
     await started.stop?.();
   });
 
-  // S16 A16, review W3: the module wires the settings module's leagueEpochMs peer into its view.
+  // The module wires the settings module's leagueEpochMs peer into its view.
   it('A16: the view serves a stored pass until the PoE2 leagueEpochMs peer names a later epoch, then answers missing too-old', async () => {
     const { clock } = timerClock();
     const league = LeagueIdSchema.parse('Standard');

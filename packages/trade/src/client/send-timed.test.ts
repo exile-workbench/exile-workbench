@@ -1,4 +1,4 @@
-// @layer unit. S27 R17a / AC9: why the signal a transport holds was aborted: the timer, the caller's withdrawal or the daemon's stop.
+// @layer unit. Why the signal a transport holds was aborted: the timer, the caller's withdrawal or the daemon's stop.
 import { describe, expect, it } from 'vitest';
 import type { TransportRequest } from '../bank/types.ts';
 import { createFakeClock } from '../testing/fake-clock.ts';

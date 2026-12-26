@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// The Snapshots screen (S31 R7, R8): the stash walks newest first, the picked one's items, or what changed between two.
+// The Snapshots screen: the stash walks newest first, the picked one's items, or what changed between two.
 import type { HubGame } from '@exile-workbench/contracts';
 import { Button } from '@exile-workbench/ui/components/button';
 import { Panel } from '@exile-workbench/ui/components/panel';

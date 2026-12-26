@@ -1,4 +1,4 @@
-// The builds store (S35 R11-R15): the three upserts by old id in ops of at most 500 rows, each answering the rows it
+// The builds store: the three upserts by old id in ops of at most 500 rows, each answering the rows it
 // inserted or changed, and the list and summary reads on the read connection, each answering Err(store.read) on any failure.
 import type Database from 'better-sqlite3';
 import type { Result } from '@exile-workbench/contracts';
@@ -16,9 +16,9 @@ export type BuildsStoreDeps = {
   readonly writer: Pick<Writer, 'submit'>;
   /** Sees committed rows only (the read-only connection in the daemon). */
   readonly readDb: Database.Database;
-  /** S5 R25: times each read. */
+  /** Times each read. */
   readonly timed: <T>(name: string, read: () => T) => T;
-  /** R12: the archive the export-pg build streams are read from. */
+  /** The archive the export-pg build streams are read from. */
   readonly archiveFs: ArchiveFs;
   readonly yieldMacrotask: () => Promise<void>;
 };
@@ -28,7 +28,7 @@ const readFailed = (error: unknown): Result<never, StoreReadError> => ({
   error: { code: 'store.read', detail: error instanceof Error ? error.message : String(error) },
 });
 
-/** R12: read every line before the first op; each op commits whole, so a re-run completes a broken one. */
+/** Read every line before the first op; each op commits whole, so a re-run completes a broken one. */
 const rebuildOf =
   (deps: BuildsStoreDeps): BuildsStore['rebuild'] =>
   async () => {
@@ -62,7 +62,7 @@ const rebuildOf =
     };
   };
 
-// The ops go one after another; the first refused one ends the call with its error (each op commits whole, R12).
+// The ops go one after another; the first refused one ends the call with its error (each op commits whole).
 const upsertAll = async (
   writer: BuildsStoreDeps['writer'],
   table: Parameters<typeof upsertOps>[0],

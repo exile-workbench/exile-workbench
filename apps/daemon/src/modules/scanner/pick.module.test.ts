@@ -1,4 +1,4 @@
-// @layer module. S29 R2, AC2: the queries a tick re-fetches and the listings it asks of each, over a real store.
+// @layer module. The queries a tick re-fetches and the listings it asks of each, over a real store.
 import { QueryIdSchema } from '@exile-workbench/contracts';
 import { createJob, type InProcessSpec } from '@exile-workbench/workers';
 import { afterEach, describe, expect, it, vi } from 'vitest';

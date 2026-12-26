@@ -1,4 +1,4 @@
-// Preflight (R2, R2a, R37, R43): the refusals a ladder or exact run answers before its first search, then rung 0.
+// Preflight: the refusals a ladder or exact run answers before its first search, then rung 0.
 // The checks run in the seam's order: rates, the store, a sendable stat in ladder mode, the builder.
 import { CurrencyIdSchema, type Result, type Trade2SearchBody } from '@exile-workbench/contracts';
 import { noRatesRefusal } from '../ninja/refusal.ts';
@@ -17,7 +17,7 @@ const NOTHING_SPENT = (): { spend: { searches: 0; fetches: 0 }; steps: [] } => (
   steps: [],
 });
 
-/** R2: an id whose rate is null, zero, negative or not a number is missing (fail closed). */
+/** An id whose rate is null, zero, negative or not a number is missing (fail closed). */
 const missingRates = (rates: RunContext['rates'], required: readonly RateId[]): RateId[] => {
   const ids: RateId[] = [...required];
   if (rates === null) {
@@ -60,7 +60,7 @@ export const preflight = (
     };
     return { ok: false, error: refuse(core, NOTHING_SPENT()) };
   }
-  // R12: rung 0 searches every active (enabled) stat at its rolled bounds.
+  // Rung 0 searches every active (enabled) stat at its rolled bounds.
   const rung0 = policy.buildQuery(
     input,
     input.stats.filter((stat) => !stat.disabled),

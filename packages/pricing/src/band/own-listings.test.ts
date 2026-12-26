@@ -1,4 +1,4 @@
-// @layer unit. S4 Task 6 (R36, R37 / AC39, AC40): the own-listing predicate and the "only your own listings" sentences.
+// @layer unit. The own-listing predicate and the "only your own listings" sentences.
 import { CurrencyIdSchema, ListingIdSchema, type Trade2Listing } from '@exile-workbench/contracts';
 import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';

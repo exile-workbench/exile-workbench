@@ -1,4 +1,4 @@
-// @layer unit. S20 R32, AC27: the order, the marks, the numbers and the words of a waystone's danger.
+// @layer unit. The order, the marks, the numbers and the words of a waystone's danger.
 import type { WaystoneDanger, WaystoneModifier } from '@exile-workbench/contracts/pob';
 import { describe, expect, it } from 'vitest';
 import { viewOf } from './waystone-view.ts';

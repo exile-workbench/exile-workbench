@@ -1,4 +1,4 @@
-// @layer module. S48 R39 / AC41: ctx.buildSite never throws: what stands for the door when it is absent, throws, or the plugin failed or is switched off. The sites themselves: modules/agent/build-doors.module.test.ts.
+// @layer module. ctx.buildSite never throws: what stands for the door when it is absent, throws, or the plugin failed or is switched off. The sites themselves: modules/agent/build-doors.module.test.ts.
 import { describe, expect, it } from 'vitest';
 import type { LinkDoor } from './plugin-context-build-site.ts';
 import { world } from './plugin-context.testing.ts';

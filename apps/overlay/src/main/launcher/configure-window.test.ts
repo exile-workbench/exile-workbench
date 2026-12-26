@@ -1,4 +1,4 @@
-// @layer unit. S16 R13 to R15, AC16 to AC18: one locked-down Configure window over configureUrl, reused, hidden on close, destroyed on quit; navigation and window.open vetted; openHub opens only hubUrl. Electron faked.
+// @layer unit. One locked-down Configure window over configureUrl, reused, hidden on close, destroyed on quit; navigation and window.open vetted; openHub opens only hubUrl. Electron faked.
 import type electron from 'electron';
 import { describe, expect, expectTypeOf, it } from 'vitest';
 import {

@@ -1,4 +1,4 @@
-// @layer unit. S5 R10: readers skip a fragment or an unknown `v`, count it, never throw, and a pointer to such a line answers archive.unreadable.
+// @layer unit. Readers skip a fragment or an unknown `v`, count it, never throw, and a pointer to such a line answers archive.unreadable.
 import { describe, expect, it } from 'vitest';
 import { FakeMonoClock } from '../../testing/fake-clocks.ts';
 import { MemoryArchive } from '../../testing/memory-archive.ts';

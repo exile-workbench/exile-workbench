@@ -1,4 +1,4 @@
-// @layer e2e. S40 R20, S43 R38, S45 R8: the quest rewards of PoE2 on a real PoB. They are passives of the tree since its 0.28 and facts of a character: `plan` gives none back, `compare` sees no difference in them, `load` gives a file of an older PoB those it counted.
+// @layer e2e. The quest rewards of PoE2 on a real PoB. They are passives of the tree since its 0.28 and facts of a character: `plan` gives none back, `compare` sees no difference in them, `load` gives a file of an older PoB those it counted.
 import { loadScaledMs } from '@exile-workbench/config/testing';
 import { inflateSync } from 'node:zlib';
 import { describe, expect, it } from 'vitest';

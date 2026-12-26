@@ -1,7 +1,7 @@
-// @layer module. S6 R47, AC47: APT's real HostClipboard, patched and bundled, on a fake clipboard and fake time: presses in a
+// @layer module. APT's real HostClipboard, patched and bundled, on a fake clipboard and fake time: presses in a
 // row on a slow copy end on the item of the last press, the user's own clipboard comes back once, and the auto-copy of an
 // earlier item landing between a newer copy and its read takes nothing from it, and is written when no newer copy comes.
-// R55, AC65: the text is read only after Windows counted a change, and every 48 ms where the count cannot be read.
+// The text is read only after Windows counted a change, and every 48 ms where the count cannot be read.
 import { readFileSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { loadScaledMs } from '@exile-workbench/config/testing';

@@ -1,6 +1,6 @@
-// The migration runner (S5 R3): handed folders only, files by name, each file with its schema_migrations row in one transaction.
+// The migration runner: handed folders only, files by name, each file with its schema_migrations row in one transaction.
 import { createHash } from 'node:crypto';
-// eslint-disable-next-line no-restricted-imports -- packages have no fs adapter: the runner reads the handed migration folders here only (S5 R3)
+// eslint-disable-next-line no-restricted-imports -- packages have no fs adapter: the runner reads the handed migration folders here only
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type Database from 'better-sqlite3';
@@ -124,7 +124,7 @@ const readAll = (folders: readonly MigrationFolder[]): Result<MigrationFile[], S
   return { ok: true, value: all };
 };
 
-/** Applies the handed folders in order (S5 R3). Returns the files this call applied, in order. */
+/** Applies the handed folders in order. Returns the files this call applied, in order. */
 export const applyMigrations = (
   db: Database.Database,
   folders: readonly MigrationFolder[],

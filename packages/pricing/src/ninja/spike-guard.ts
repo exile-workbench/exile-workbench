@@ -1,4 +1,4 @@
-// S8 Task 5 (R13): the spike guard, applied once at write over the 6 newest earlier rows' price tables.
+// The spike guard, applied once at write over the 6 newest earlier rows' price tables.
 import type { NinjaPriceTable } from '@exile-workbench/contracts';
 
 type Lines = NinjaPriceTable['lines'];
@@ -45,12 +45,12 @@ const guardLine = (name: string, line: Line, { history, divineChaos }: GuardInpu
   if (line.divines <= SPIKE_FACTOR * dearest) {
     return line;
   }
-  // R11's own order: chaos = divines * divineChaos.
+  // In the operation order of derive.ts: chaos = divines * divineChaos.
   const chaos = dearest * divineChaos;
   return { ...line, divines: dearest, chaos, spike: { raw: line.divines, dearest } };
 };
 
-/** R13: `history` is the 6 newest earlier rows' parsed `prices`, newest first, `null` for a row that does not read. `divineChaos` is this pass's. */
+/** `history` is the 6 newest earlier rows' parsed `prices`, newest first, `null` for a row that does not read. `divineChaos` is this pass's. */
 export const applySpikeGuard = (
   lines: Lines,
   history: readonly (NinjaPriceTable | null)[],

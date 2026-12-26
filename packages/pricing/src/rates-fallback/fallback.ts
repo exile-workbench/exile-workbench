@@ -1,4 +1,4 @@
-// S37 R1, R5, R6, R9, R10, R13: the rate table a PoE2 run reads when poe.ninja has none: the held digest hour while
+// The rate table a PoE2 run reads when poe.ninja has none: the held digest hour while
 // servable, else the held live exchange read while servable, else why each is missing. Pure: the daemon holds the state.
 import type { CxDigest, RatesFrom } from '@exile-workbench/contracts';
 import { rebasedWarning } from '../ninja/rebase.ts';
@@ -9,20 +9,20 @@ import { MIN_EXCHANGE_OFFERS, type ExchangeRate } from './exchange-rate.ts';
 
 const HOUR_MS = 3_600_000;
 
-/** R5: a digest hour is served while less than this has passed since its end. */
+/** A digest hour is served while less than this has passed since its end. */
 export const DIGEST_SERVABLE_MS = 14_400_000;
 
-/** R9: a live exchange read is served while younger than this. */
+/** A live exchange read is served while younger than this. */
 export const EXCHANGE_SERVABLE_MS = 900_000;
 
-/** The digest hour the daemon holds: every league of one published hour (R3). */
+/** The digest hour the daemon holds: every league of one published hour. */
 export type HeldDigest = {
   readonly hourStartMs: number;
   readonly bodySha256: string;
   readonly digest: CxDigest;
 };
 
-/** The last live exchange refresh of a league (R7-R9): both rates, or why it failed. */
+/** The last live exchange refresh of a league: both rates, or why it failed. */
 export type HeldExchange =
   | {
       readonly kind: 'read';
@@ -37,7 +37,7 @@ export type HeldExchange =
 export type FallbackHeld = {
   readonly digest: HeldDigest | null;
   readonly exchange: HeldExchange | null;
-  /** S16 A16: the game's league epoch, null or absent with none: nothing recorded before it is servable. */
+  /** The game's league epoch, null or absent with none: nothing recorded before it is servable. */
   readonly notBeforeMs?: number | null;
 };
 
@@ -55,7 +55,7 @@ const utcText = (ms: number): string => {
   return `${date.split('-').toReversed().join('.')} ${time.slice(0, 5)} UTC`;
 };
 
-/** R6: chaos 1, divine and exalted from the source's two rates, every other currency unpriced (S4 R25). */
+/** Chaos 1, divine and exalted from the source's two rates, every other currency unpriced. */
 const tableOf = (rates: DigestRates, from: RatesFrom): RateTable => {
   const byId = new Map<string, number>([
     ['chaos', 1],
@@ -65,10 +65,10 @@ const tableOf = (rates: DigestRates, from: RatesFrom): RateTable => {
   return { rateOf: (currency) => byId.get(currency) ?? null, from };
 };
 
-/** S16 A16: the reason a source recorded before the game's league epoch is not servable. */
+/** The reason a source recorded before the game's league epoch is not servable. */
 const BEFORE_EPOCH = 'is from before the league list changed';
 
-/** When the rates are read: the wall clock and the game's league epoch (S16 A16), null with none. */
+/** When the rates are read: the wall clock and the game's league epoch, null with none. */
 type At = { readonly wallMs: number; readonly notBeforeMs: number | null };
 
 const beforeEpoch = (stampMs: number, at: At): boolean => stampMs < (at.notBeforeMs ?? -Infinity);
@@ -79,7 +79,7 @@ const digestSide = (held: HeldDigest | null, league: string, at: At): Side => {
   }
   const { wallMs } = at;
   const hourEnd = held.hourStartMs + HOUR_MS;
-  // A16: an hour that started before the epoch holds trades of the economy the name meant before.
+  // An hour that started before the epoch holds trades of the economy the name meant before.
   if (beforeEpoch(held.hourStartMs, at)) {
     return { why: `the held hour (${iso(hourEnd)}) ${BEFORE_EPOCH}` };
   }
@@ -133,7 +133,7 @@ const exchangeSide = (held: HeldExchange | null, league: string, at: At): Side =
 };
 
 /**
- * Review W3: a stored run priced on fallback rates is no cache hit once its source is past that source's servable
+ * A stored run priced on fallback rates is no cache hit once its source is past that source's servable
  * window, so a price cached on day one is not served for 48 h after poe.ninja is back. poe.ninja's rates never are.
  */
 export const fallbackRatesStale = (from: RatesFrom, wallMs: number): boolean => {
@@ -146,7 +146,7 @@ export const fallbackRatesStale = (from: RatesFrom, wallMs: number): boolean => 
   return windowMs !== null && wallMs - from.downloadedMs >= windowMs;
 };
 
-/** R1's fallback part: the digest first, then the live exchange; neither from before the league epoch (S16 A16). */
+/** The fallback part: the digest first, then the live exchange; neither from before the league epoch. */
 export const fallbackRatesOf = (
   held: FallbackHeld,
   league: string,
@@ -166,7 +166,7 @@ export const fallbackRatesOf = (
 
 const S8_PREFIX = 'no fresh poe2 rates (divine, exalted): ';
 
-/** S8's own reason the view gives no table, without its refusal prefix. */
+/** The view's own reason the view gives no table, without its refusal prefix. */
 const ninjaWhyOf = (view: NinjaView): string => {
   if (view.kind === 'ready') {
     return 'the pass has no positive divine rate';
@@ -176,8 +176,8 @@ const ninjaWhyOf = (view: NinjaView): string => {
 };
 
 /**
- * The run's rates (R1) and its market warnings (R10), or R13's refusal text naming all three sources. `text` is null
- * with no fallback at all (no rates-fallback module): the caller keeps its own S8 wording.
+ * The run's rates and its market warnings, or the refusal text naming all three sources. `text` is null
+ * with no fallback at all (no rates-fallback module): the caller keeps its own wording.
  */
 export type RunRates =
   | { readonly ok: true; readonly rates: RateTable; readonly warnings: readonly string[] }
@@ -190,7 +190,7 @@ export const runRatesOf = (input: {
 }): RunRates => {
   const { ninja, view, fallback } = input;
   if (ninja !== null) {
-    // S37 R11: rates off a table poe.ninja quoted in exalted say so.
+    // Rates off a table poe.ninja quoted in exalted say so.
     return {
       ok: true,
       rates: ninja,
@@ -201,7 +201,7 @@ export const runRatesOf = (input: {
     return { ok: false, text: null };
   }
   if (fallback.ok) {
-    // R10 (review W2): the view's reason rides along (no servable overview, unreadable, downloads off); a refused
+    // The view's reason rides along (no servable overview, unreadable, downloads off); a refused
     // Currency answer is not in the view, so it reads as no servable overview.
     return {
       ok: true,

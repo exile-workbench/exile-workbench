@@ -1,4 +1,4 @@
-// @layer e2e. S43 R37: a staff against two one-handed weapons and against a bow with a quiver on the real PoB: a weapon alone where it fits, else both hands together. The piece against a build that was changed by hand to the same weapons, and its own list through `try` and `change`.
+// @layer e2e. A staff against two one-handed weapons and against a bow with a quiver on the real PoB: a weapon alone where it fits, else both hands together. The piece against a build that was changed by hand to the same weapons, and its own list through `try` and `change`.
 import { loadScaledMs } from '@exile-workbench/config/testing';
 import { expect, it } from 'vitest';
 import { bothWays, bowAndQuiver, noOffHand, rare } from './compare-hands.testkit.ts';

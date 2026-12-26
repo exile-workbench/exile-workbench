@@ -1,4 +1,4 @@
-// @layer module. S30 R2, AC3: liquidityFor poe2 is the liquidity peer itself, and poe1 answers while its store is open only.
+// @layer module. liquidityFor poe2 is the liquidity peer itself, and poe1 answers while its store is open only.
 import type { Game } from '@exile-workbench/contracts';
 import { createTestStore, type TestStore } from '@exile-workbench/store/testing';
 import { afterEach, describe, expect, it } from 'vitest';

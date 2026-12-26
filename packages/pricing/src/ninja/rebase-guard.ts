@@ -1,5 +1,5 @@
-// rebaseRefusal (S37 R11, review C1, NC1): a pass that holds an exalted-quoted overview is re-based only at an
-// exalted per divine the core guard (S17 R11) would store as it came. At a rate the guard clamps (10x over or under the
+// rebaseRefusal: a pass that holds an exalted-quoted overview is re-based only at an
+// exalted per divine the core guard would store as it came. At a rate the guard clamps (10x over or under the
 // last 6 passes) nothing is re-based: with a divine-quoted Currency only the exalted-quoted types are left out and the
 // rest is stored (the guard then heals through the stored `core.raw`); with an exalted-quoted Currency the whole pass is.
 import type { NinjaExchangeOverview, NinjaPriceTable, NinjaType } from '@exile-workbench/contracts';

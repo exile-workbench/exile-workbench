@@ -1,4 +1,4 @@
-// @layer module. S35 R14, R15: snapshot is the league's newest ok run, latestRun its newest in any state, else the newest run of
+// @layer module. Snapshot is the league's newest ok run, latestRun its newest in any state, else the newest run of
 // any league; the counts come from snapshot's sightings, each character once, by count then name.
 import { describe, expect, it } from 'vitest';
 import { LeagueIdSchema } from '@exile-workbench/contracts';

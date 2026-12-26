@@ -1,4 +1,4 @@
-// The bundle steps' file helpers (S6 R14, S23 R5), one home for the EE2 and APT steps: posix, writeAtomic, readKey, CORE_BUILD, asciiText.
+// The bundle steps' file helpers, one home for the EE2 and APT steps: posix, writeAtomic, readKey, CORE_BUILD, asciiText.
 import { randomUUID } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { dirname, sep } from 'node:path';
@@ -22,7 +22,7 @@ export const readKey = (path: string): string | null =>
 /**
  * How esbuild makes a core, EE2's and APT's alike. Vue is the one file of its runtime in production mode: Node's own entry
  * is CommonJS and brings the template compiler with Babel's parser, 1.9 MB of source a core that renders nothing holds for as
- * long as the daemon runs. The `import.meta.env` members stand for the inject file's `ee2Env` (R14).
+ * long as the daemon runs. The `import.meta.env` members stand for the inject file's `ee2Env`.
  */
 export const CORE_BUILD: Readonly<BuildOptions> & { readonly write: false } = {
   bundle: true,

@@ -1,4 +1,4 @@
-// Admission (R15, R16, R17): a request is admitted with its deadline or refused before it joins the queue.
+// Admission: a request is admitted with its deadline or refused before it joins the queue.
 import type { GrantCeiling } from './background-ceiling.ts';
 import type { ForeignBurn } from './capacity.ts';
 import { BACKGROUND_REFUSAL_MS, WAIT_BOUND_MS } from './constants.ts';
@@ -13,15 +13,15 @@ export type AdmissionState = {
   readonly foreignBurns: readonly ForeignBurn[];
   /** Monotonic instant the family's gate ends, at or before now when not gated. */
   readonly gateUntilMs: number;
-  /** Queued jobs of the family with an equal or higher rank, served before this one (R17). */
+  /** Queued jobs of the family with an equal or higher rank, served before this one. */
   readonly aheadCount: number;
   readonly ceiling: GrantCeiling;
 };
 
-/** `deadline` is admittedAt + 30000 for click and agent, null for background (R17). */
+/** `deadline` is admittedAt + 30000 for click and agent, null for background. */
 export type Admitted = { readonly kind: 'admitted'; readonly deadline: number | null };
 
-/** The wait for this job: the queue ahead plus itself, from the gate left (R17, R18); S21 R12's onAdmitted reads it. */
+/** The wait for this job: the queue ahead plus itself, from the gate left; the onAdmitted reads it. */
 export const projectedWait = (req: BankRequest, state: AdmissionState, nowMs: number): number =>
   estimateWait(state.windows, {
     priority: req.priority,
@@ -31,7 +31,7 @@ export const projectedWait = (req: BankRequest, state: AdmissionState, nowMs: nu
     nowMs,
   });
 
-// Gated first, then the search ceiling, then the wait (R15, R16; Q9 dropped the empty-window clause).
+// Gated first, then the search ceiling, then the wait.
 const admitBackground = (
   req: BankRequest,
   state: AdmissionState,
@@ -50,7 +50,7 @@ const admitBackground = (
     : refuse('background-wait', waitMs);
 };
 
-// Click and agent skip the ceiling and are refused only past the wait bound (R16, R17).
+// Click and agent skip the ceiling and are refused only past the wait bound.
 const admitInteractive = (
   req: BankRequest,
   state: AdmissionState,

@@ -1,13 +1,13 @@
-// Archive appender (S5 R8, R9, R10, R12, R20): one LF-terminated line per call, one write at a time per stream in call order, 5000 ms bound from the call.
+// Archive appender: one LF-terminated line per call, one write at a time per stream in call order, 5000 ms bound from the call.
 import type { Result } from '@exile-workbench/contracts';
 import type { StoreClocks, StoreLogger } from '../deps.ts';
 import { DayFileCursor } from './day-file.ts';
 import type { ArchiveFs } from './port.ts';
 import type { ArchiveFailure, ArchiveRef } from './types.ts';
 
-// S5 R12: a line over 256 MiB is a bug upstream (S3 bounds a body at 32 MiB).
+// A line over 256 MiB is a bug upstream (the client bounds a body at 32 MiB).
 const MAX_LINE_BYTES = 268_435_456;
-// S5 timers table: the append bound runs from the call, the wait for the file included.
+// The append bound runs from the call, the wait for the file included.
 const APPEND_BOUND_MS = 5000;
 const LF = 0x0a;
 
@@ -17,15 +17,15 @@ export type AppenderDeps = {
   readonly fs: ArchiveFs;
   readonly clocks: StoreClocks;
   readonly logger: StoreLogger;
-  /** The writer's view of a finished write (R20): false on io, full or timeout, true on success. */
-  // eslint-disable-next-line no-restricted-syntax -- the S5 plan's Task 8 seam names onResult(ok: boolean, detail), the writer (Task 10) binds to it
+  /** The writer's view of a finished write: false on io, full or timeout, true on success. */
+  // eslint-disable-next-line no-restricted-syntax -- the archive's seam names onResult(ok: boolean, detail), the writer binds to it
   readonly onResult: (ok: boolean, detail: string) => void;
 };
 
 export type Appender = {
   /** Appends `line` (one JSON text, no LF) to `stream`'s day file. `signal` only withdraws a waiting append. */
   readonly append: (stream: string, line: string, signal: AbortSignal) => Promise<AppendResult>;
-  /** R19's stop: every queued and later append resolves `corrupt`. */
+  /** The stop: every queued and later append resolves `corrupt`. */
   readonly halt: (detail: string) => void;
   /** Waits for the running writes, then queued and later appends resolve `closed` and handles close. */
   readonly close: () => Promise<void>;
@@ -48,7 +48,7 @@ const describeError = (error: unknown): string => {
   return code === '' || message.startsWith(code) ? message : `${code} ${message}`;
 };
 
-/** UTF-8 bytes of `line` plus LF, or the refusal it gets before anything is queued (R12). */
+/** UTF-8 bytes of `line` plus LF, or the refusal it gets before anything is queued. */
 const encodeLine = (line: string): Result<Uint8Array, AppendResult> => {
   if (line.includes('\n')) {
     return { ok: false, error: refuse('corrupt', 'an archive line holds an LF') };
@@ -114,7 +114,7 @@ class PendingAppend {
   }
 }
 
-/** R8 for one stream: a FIFO whose next write starts only after the previous one settled and R10 ran. */
+/** One stream: a FIFO whose next write starts only after the previous one settled and its tail was mended. */
 class StreamWriter {
   public running: Promise<void> | null = null;
   private readonly ctx: StreamContext;
@@ -220,7 +220,7 @@ class StreamWriter {
       await this.ctx.fs.fsync(at.file);
       this.cursor.advance(entry.bytes.length);
       if (entry.timedOut) {
-        // R8: a write that returned after its bound still gets R10 before the next one.
+        // A write that returned after its bound still gets its tail mended before the next one.
         await this.cursor.recheck(at.file);
         return;
       }
@@ -234,7 +234,7 @@ class StreamWriter {
     }
   }
 
-  /** R10 after a failed write, then `full` for ENOSPC and `io` otherwise. The line is never written again. */
+  /** Mends the tail after a failed write, then `full` for ENOSPC and `io` otherwise. The line is never written again. */
   private async fail(entry: PendingAppend, file: string | null, error: unknown): Promise<void> {
     const detail = `${file ?? this.stream}: ${describeError(error)}`;
     if (file !== null) {

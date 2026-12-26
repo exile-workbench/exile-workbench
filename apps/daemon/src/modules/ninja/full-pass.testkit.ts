@@ -1,5 +1,5 @@
-// Test kit of the store-pass tests: the durable archive and the scripted fake store (S8), a pass over every exchange type
-// and one unique type from the recorded fixtures, and an earlier M1 row (S17). Test code only: nothing in the module imports it.
+// Test kit of the store-pass tests: the durable archive and the scripted fake store, a pass over every exchange type
+// and one unique type from the recorded fixtures, and an earlier row. Test code only: nothing in the module imports it.
 import { readFixture } from '@exile-workbench/config/testing';
 import {
   NINJA_EXCHANGE_TYPES,
@@ -20,7 +20,7 @@ type NinjaPassInsert = Parameters<NinjaStore['insertPass']>[0];
 export type InsertAnswer = Result<{ id: number }, StoreWriteError>;
 
 /**
- * S37 R11: a Currency answer quoted in exalted, the hand-written fixture with its divine row at `divineRow` and a
+ * A Currency answer quoted in exalted, the hand-written fixture with its divine row at `divineRow` and a
  * matching `core.rates.divine`, archived in its own durable archive.
  */
 export const exaltedCurrencyAnswer = (o: {
@@ -47,7 +47,7 @@ export const exaltedCurrencyAnswer = (o: {
   return { type: 'Currency', body, overview, ref, wallMs: o.wallMs } as const;
 };
 
-/** An archive whose every append is durable once it answers: the refs a row may point at (R10). */
+/** An archive whose every append is durable once it answers: the refs a row may point at. */
 export const durableArchive = () => {
   const durable: ArchiveRef[] = [];
   const state = { offset: 0 };
@@ -171,7 +171,7 @@ export const fullPass = (kit: Kit) => {
   return { league: kit.league, answers, missing: ['UniqueJewels'] as const };
 };
 
-/** An earlier row whose prices read at `divineChaos` chaos per divine: a v1 table, as M1 stored it. */
+/** An earlier row whose prices read at `divineChaos` chaos per divine: a v1 table. */
 export const earlierRow = (o: {
   readonly league: LeagueId;
   readonly id: number;

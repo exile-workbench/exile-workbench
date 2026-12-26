@@ -1,4 +1,4 @@
-// @layer e2e. The Configure page as a real process (S16 AC25): the bundle the vitest global setup builds serves /hub/launcher.html with the token once for a top-level load, and the page renders at 960x720 in a headless browser with no console error and one panel per settings section under the one that says what is missing.
+// @layer e2e. The Configure page as a real process: the bundle the vitest global setup builds serves /hub/launcher.html with the token once for a top-level load, and the page renders at 960x720 in a headless browser with no console error and one panel per settings section under the one that says what is missing.
 // eslint-disable-next-line no-restricted-imports -- the test reads its own temp data folder's token and removes the folder
 import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -73,7 +73,7 @@ describe('launcher page', () => {
       const sections = SettingsAnswerSchema.parse(parsed.ok ? parsed.value : null).sections.map(
         (section) => section.name,
       );
-      // S39 R25: the screen reader's switches stand there since its key is wired.
+      // The screen reader's switches stand there since its key is wired.
       expect(sections).toContain('vision');
 
       const browser = await openHubBrowser({
@@ -81,7 +81,7 @@ describe('launcher page', () => {
         ...SIZE,
       });
       if (browser.kind === 'no-browser') {
-        // eslint-disable-next-line vitest/no-disabled-tests -- AC25: no browser on the machine is 'did not run', a skip naming the paths searched, never a pass
+        // eslint-disable-next-line vitest/no-disabled-tests -- no browser on the machine is 'did not run', a skip naming the paths searched, never a pass
         context.skip(`did not run: no Chromium-family browser at ${browser.searched.join(', ')}`);
         return;
       }
@@ -89,7 +89,7 @@ describe('launcher page', () => {
         await expect
           .poll(async () => browser.evaluate(TITLES), { timeout: RENDER_MS, interval: 100 })
           .toEqual(['To price items Exile Workbench needs', ...sections.map(titleOf)]);
-        // D-S16-X11: a fresh data folder has no contact, so trade is off and the page reads no league list: no refused resource either.
+        // A fresh data folder has no contact, so trade is off and the page reads no league list: no refused resource either.
         expect(browser.consoleErrors()).toEqual([]);
       } finally {
         await browser.close();

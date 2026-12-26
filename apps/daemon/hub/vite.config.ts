@@ -1,4 +1,4 @@
-// The Hub's Vite build (S14 R29, HS7): every document at the root of dist/ is an input, served by the daemon at /hub/. No dev server: the daemon serves the build.
+// The Hub's Vite build: every document at the root of dist/ is an input, served by the daemon at /hub/. No dev server: the daemon serves the build.
 import { fileURLToPath } from 'node:url';
 import tailwindcss from '@tailwindcss/vite';
 import vue from '@vitejs/plugin-vue';
@@ -10,7 +10,7 @@ export default defineConfig({
   plugins: [
     vue(),
     tailwindcss(),
-    // S16 R47: what this build read, for the daemon build's record (tsdown.config.ts).
+    // What this build read, for the daemon build's record (tsdown.config.ts).
     inputsPlugin((ids) => {
       saveIds(fileURLToPath(new URL('../../../.build/hub-inputs.json', import.meta.url)), ids);
     }),

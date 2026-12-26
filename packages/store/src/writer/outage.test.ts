@@ -1,4 +1,4 @@
-// @layer unit. S5 R13, R20, R24: a retryable failure keeps the ops queued and writable false, retried after 30000 ms of monotonic time, the queue bound.
+// @layer unit. A retryable failure keeps the ops queued and writable false, retried after 30000 ms of monotonic time, the queue bound.
 import type Database from 'better-sqlite3';
 import { describe, expect, it } from 'vitest';
 import { flush } from '@exile-workbench/config/testing';
@@ -278,7 +278,7 @@ describe('writer outage', () => {
     expect(h.attempts()).toBe(1);
     expect(h.writer.state().writable).toBe(false);
 
-    // The durable's loop ended at its (fake) hop, so the next op starts its own batch on the next macrotask (R6).
+    // The durable's loop ended at its (fake) hop, so the next op starts its own batch on the next macrotask.
     const next = h.writer.submit(insertCheck('next'));
     await h.mono.advanceAsync(0);
     expect(await next).toEqual({ ok: true });

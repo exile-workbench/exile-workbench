@@ -1,4 +1,4 @@
-// A fake daemon bundle for the launcher's module test (S6 AC25), run by Node's type stripping: `node fake-bundle.ts --data-dir <dir>`.
+// A fake daemon bundle for the launcher's module test, run by Node's type stripping: `node fake-bundle.ts --data-dir <dir>`.
 // It reads daemon.port from <dir>/settings.json and its script from <dir>/fake-bundle.json:
 // `{ "fail": "<line>" }` writes the line to stderr and exits 1, else it writes <dir>/daemon-token,
 // answers GET /status (ready from the `readyAfterPolls`+1-th answer on) and on an authorised

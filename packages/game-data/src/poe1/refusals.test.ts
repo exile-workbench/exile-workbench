@@ -1,4 +1,4 @@
-// @layer module. S23 R9, AC7: the PoE1 first refusals: empty and 1048577 bytes bad-request, a plain copy not-advanced,
+// @layer module. The PoE1 first refusals: empty and 1048577 bytes bad-request, a plain copy not-advanced,
 // an unreadable line line-not-read naming that line.
 import { beforeAll, describe, expect, it } from 'vitest';
 import type { AptCore } from '../apt/core.ts';

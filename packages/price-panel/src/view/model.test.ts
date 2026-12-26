@@ -1,4 +1,4 @@
-// @layer unit. S21 R24, R26, R27, R28, R34: the shown block (the provisional's while running), the market strip's cells,
+// @layer unit. The shown block (the provisional's while running), the market strip's cells,
 // the steps' toggle and rows, and the progress line with its countdown on the renderer's clock.
 import {
   CurrencyIdSchema,

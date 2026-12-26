@@ -1,4 +1,4 @@
-// The bank's stop on invalid answers (R35, R36), a Decorator over the core bank: GGG restricts an address that sends
+// The bank's stop on invalid answers, a Decorator over the core bank: GGG restricts an address that sends
 // many invalid requests in a short time, so a refused credential is never offered again on a timer, and a run of
 // refused or malformed requests pauses its key.
 import {
@@ -20,15 +20,15 @@ import type {
   TransportIdentityId,
 } from './types.ts';
 
-/** R35: a credential refused, or a 403 the answer does not let us tell apart from it (no body reaches the bank). */
+/** A credential refused, or a 403 the answer does not let us tell apart from it (no body reaches the bank). */
 const REFUSED_CREDENTIAL: readonly number[] = [401, 403] as const;
-/** W5: the one answer that names the credential for sure; only its stop is saved across a restart. */
+/** The one answer that names the credential for sure; only its stop is saved across a restart. */
 const CREDENTIAL_REFUSED = 401;
-/** R36: the answers to a request GGG counts as invalid and we could have avoided; a 404 is a missing resource. */
+/** The answers to a request GGG counts as invalid and we could have avoided; a 404 is a missing resource. */
 const INVALID: readonly number[] = [400, 401, 403, 429] as const;
 /** Families answered by poe.ninja, not GGG: their errors say nothing of GGG's view of the address. */
 const OTHER_HOSTS: readonly Family[] = ['ninja', 'ninja-builds'] as const;
-/** R36: this many invalid answers inside the window pause their key. */
+/** This many invalid answers inside the window pause their key. */
 const INVALID_ANSWERS_MAX = 5;
 const INVALID_ANSWERS_WINDOW_MS = 600_000;
 const PAUSE_FIRST_MS = 60_000;
@@ -40,7 +40,7 @@ type Paused = { readonly untilMs: number; readonly lengthMs: number };
 
 const keyOf = (...parts: readonly string[]): string => parts.join('\u0000');
 
-/** One key's recent invalid answers and its pause (R36). */
+/** One key's recent invalid answers and its pause. */
 class InvalidRun {
   #invalidAtMs: number[] = [];
   #paused: Paused | null = null;
@@ -72,19 +72,19 @@ class InvalidRun {
   }
 }
 
-/** The bank every daemon request passes, with R35's credential change. */
+/** The bank every daemon request passes, with the credential change. */
 export type CheckedBank = CoreBank & {
-  /** R35: the identity's stored session changed: every key it refused or paused may send again. */
+  /** The identity's stored session changed: every key it refused or paused may send again. */
   readonly credentialChanged: (identity: TransportIdentityId) => void;
-  /** S48 R44: a person restored access where this key was refused: it may send again. Its pauses and gates stay. */
+  /** A person restored access where this key was refused: it may send again. Its pauses and gates stay. */
   readonly accessRestored: (key: FamilyKey) => void;
 };
 
-/** One family as one origin asks for it on one identity: what R35 closes. */
+/** One family as one origin asks for it on one identity: what a refused session closes. */
 export type FamilyKey = Pick<BankRequest, 'identity' | 'family' | 'origin'>;
 
 /**
- * R35 across a restart: each identity's refused keys saved beside a hash of the session they were refused under, never
+ * The closed families across a restart: each identity's refused keys saved beside a hash of the session they were refused under, never
  * the value. An identity whose session the host cannot name (`sessionOf` null) is neither saved nor restored.
  */
 export type RefusedKeep = {
@@ -114,11 +114,11 @@ const restoredKeys = (keep: RefusedKeep, identity: TransportIdentityId): readonl
 
 /**
  * The stops' state: refused keys (identity, family, origin) and runs per (identity, family, priority). Each priority
- * is its own track (W10): background noise or an agent's bad queries never pause the user's click. An answer is
+ * is its own track: background noise or an agent's bad queries never pause the user's click. An answer is
  * keyed by the origin and priority it carries, so no grant waits here for its answer and none can leak.
  */
 class Stops {
-  /** Refused keys, each true when a 401 closed it: only those outlive a restart (a 403 may be a bot check, W5). */
+  /** Refused keys, each true when a 401 closed it: only those outlive a restart (a 403 may be a bot check). */
   readonly refused: Map<string, boolean>;
   readonly runs = new Map<string, InvalidRun>();
   readonly #log: BankLog;
@@ -165,7 +165,7 @@ class Stops {
     }
   }
 
-  /** W3: what this identity's stops hold now, added to its status when any is. */
+  /** What this identity's stops hold now, added to its status when any is. */
   withStops(status: BankStatus, nowMs: number): BankStatus {
     const mine = keyOf(status.identity, '');
     const partsOf = (key: string): readonly string[] => key.slice(mine.length).split('\u0000');
@@ -209,7 +209,7 @@ class Stops {
     }
   }
 
-  /** W5: the identity's refused keys under the hash of its current session; nothing when the host cannot name it. */
+  /** The identity's refused keys under the hash of its current session; nothing when the host cannot name it. */
   #save(identity: TransportIdentityId): void {
     const session = this.#keep?.sessionOf(identity) ?? null;
     if (this.#keep === null || session === null) {
@@ -230,7 +230,7 @@ class Stops {
   }
 }
 
-/** Decorator over the core bank: R35 and R36 refuse before the queue and again after it, each refusal one R32 line. */
+/** Decorator over the core bank: refuses before the queue and again after it, each refusal one log line. */
 export const withInvalidAnswers = (
   bank: CoreBank,
   {
@@ -254,7 +254,7 @@ export const withInvalidAnswers = (
         return refused(req, before);
       }
       const grant = await bank.acquire(req, signal, hooks);
-      // W4: a request queued before an answer closed its key does not leave after it.
+      // A request queued before an answer closed its key does not leave after it.
       const after = grant.kind === 'granted' ? stops.refusalOf(req, mono.now()) : null;
       return after === null ? grant : refused(req, after);
     },
@@ -262,7 +262,7 @@ export const withInvalidAnswers = (
       stops.observe(o, mono.now());
       return bank.observe(o, meta);
     },
-    // W3: the identity's stops beside its status, the member absent while it has none.
+    // The identity's stops beside its status, the member absent while it has none.
     status: () => stops.withStops(bank.status(), mono.now()),
     statusOf: (identity) => {
       const status = bank.statusOf(identity);

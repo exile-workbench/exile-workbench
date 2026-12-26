@@ -1,6 +1,6 @@
-// S34 R18-R21 (task S34-C): the price door (Adapter over the price module's own paid ask): the game splits the ask,
+// The price door (Adapter over the price module's own paid ask): the game splits the ask,
 // a PoE1 `item` is read by readPoe1ItemJson, the ask runs under the 590 s deadline, its answer is the run's PriceAnswer
-// without `shown`, and a refusal is mapped once to S34 R6's rows with the spend the run paid.
+// without `shown`, and a refusal is mapped once to the rows with the spend the run paid.
 import type {
   AgentPriceItemAnswer,
   AgentPriceItemAnswerPoe1,
@@ -23,9 +23,9 @@ import { agentLine, type AgentArchiveLine } from '../archive-line.ts';
 import { readPoe1ItemJson } from './item-json.ts';
 
 const PATH = '/v1/agent/price/item';
-/** S34 R19: the cache window when the ask names none. */
+/** The cache window when the ask names none. */
 const DEFAULT_MAX_AGE_MINUTES = 60;
-/** S34 R21: PoE2's own prefix after the door's (400) or alone (503); PoE1 refusals carry none. */
+/** PoE2's own prefix after the door's (400) or alone (503); PoE1 refusals carry none. */
 const POE2_PREFIX = `${PATH} game poe2: `;
 /** A GGG status inside the price module's session text (`trade session refused (401)`). */
 const SESSION_STATUS = /\b(40[13])\b/;
@@ -35,7 +35,7 @@ type AgentPriceAskForm =
   | { readonly kind: 'itemText'; readonly itemText: string }
   | { readonly kind: 'json'; readonly item: AgentPriceItemForm };
 
-/** D46: a PoE1 GGG item the JSON alone does not refuse is not priced by this build (no PoE1 item shell). */
+/** A PoE1 GGG item the JSON alone does not refuse is not priced by this build (no PoE1 item shell). */
 const ITEM_FORM_NOT_PRICED =
   'the item form is not priced by this build: send itemText (Advanced Mod Descriptions)';
 
@@ -47,14 +47,14 @@ export type AgentPriceAsk = {
   readonly maxAgeMinutes: number;
   readonly excludeListingIds: readonly ListingId[];
   /**
-   * S42 D-S42-5: the most searches the run sends, the currency sweep included and the one retry of S4 R13 beside them;
+   * The most searches the run sends, the currency sweep included and the one retry of the lower rolls beside them;
    * absent = the price module's own budget.
    */
   readonly maxSearches?: number;
 };
 
 /**
- * S42 R2, R36: an ask of the daemon's own modules beside the wire's: a built form, so a fetched listing of either game,
+ * An ask of the daemon's own modules beside the wire's: a built form, so a fetched listing of either game,
  * with the listings left out of its asks and a search limit. No route takes it.
  */
 type AgentPriceFormRequest = {
@@ -73,11 +73,11 @@ type AgentPriceRequest = AgentPriceItemRequest | AgentPriceFormRequest;
 export type AgentPriceRan = Result<PriceAnswer, PriceRefusal>;
 
 export type AgentPriceDeps = {
-  /** `leagueOf(game)`: null = unset (R4). */
+  /** `leagueOf(game)`: null = unset. */
   readonly league: (game: Game) => LeagueId | null;
-  /** The price module's paid ask (R19); `signal` aborts when the caller left or the deadline fell. */
+  /** The price module's paid ask; `signal` aborts when the caller left or the deadline fell. */
   readonly ask: (ask: AgentPriceAsk, signal: AbortSignal) => Promise<AgentPriceRan>;
-  /** S34 R9: the module's hour counters, one instant per search and fetch the run sent. */
+  /** The module's hour counters, one instant per search and fetch the run sent. */
   readonly counters: { readonly search: HourCounter; readonly fetch: HourCounter };
   readonly monotonic: MonotonicClock['now'];
   readonly setTimer: MonotonicClock['setTimer'];
@@ -85,9 +85,9 @@ export type AgentPriceDeps = {
   readonly arrivedAt?: number;
   /** Wall ms, the archive line's `ts`. */
   readonly nowMs: () => number;
-  /** The session's secret values, scrubbed from GGG's echoed text before it is cut (R6); absent = none. */
+  /** The session's secret values, scrubbed from GGG's echoed text before it is cut; absent = none. */
   readonly secrets?: readonly string[];
-  /** R8: appends the call's line to `agent/price` of its game; absent = no appender composed. */
+  /** Appends the call's line to `agent/price` of its game; absent = no appender composed. */
   readonly archive?: (line: AgentArchiveLine) => void;
 };
 
@@ -103,7 +103,7 @@ const bad = (game: Game, text: string): AgentFailure => ({
 const isLimit = (n: number | undefined): boolean =>
   n === undefined || (Number.isInteger(n) && n > 0);
 
-/** The ask's form, or the 400 that refuses a PoE1 GGG item (R18) or a search limit that is none. */
+/** The ask's form, or the 400 that refuses a PoE1 GGG item or a search limit that is none. */
 const formOf = (request: AgentPriceRequest): Result<AgentPriceAskForm, AgentFailure> => {
   if ('form' in request) {
     return isLimit(request.maxSearches)
@@ -123,11 +123,11 @@ const formOf = (request: AgentPriceRequest): Result<AgentPriceAskForm, AgentFail
   return { ok: false, error: bad('poe1', read.ok ? ITEM_FORM_NOT_PRICED : read.error) };
 };
 
-/** The seconds a 429 refusal names, at least one (S1 R17). */
+/** The seconds a 429 refusal names, at least one. */
 const secondsOf = (refusal: PriceRefusal): number => refusal.retryAfterSec ?? 1;
 
 /**
- * A game's own 503 (R4, R21): PoE1 R6's row (`no league configured`, `archive unreachable`, or the price module's
+ * A game's own 503: PoE1 the row (`no league configured`, `archive unreachable`, or the price module's
  * text), PoE2 the same texts under its route and game prefix.
  */
 const unavailable = (game: Game, poe1: AgentFailure, poe2Text: string): AgentFailure =>
@@ -136,7 +136,7 @@ const unavailable = (game: Game, poe1: AgentFailure, poe2Text: string): AgentFai
 const noLeague = (game: Game): AgentFailure =>
   unavailable(game, { kind: 'no-league', game }, 'no poe2 league configured');
 
-/** A refused GGG session: its 401 or 403 when the text names one, else no session at all (R6). */
+/** A refused GGG session: its 401 or 403 when the text names one, else no session at all. */
 const sessionFailure = (text: string): AgentFailure => {
   const status = SESSION_STATUS.exec(text)?.[1];
   return status === undefined
@@ -144,7 +144,7 @@ const sessionFailure = (text: string): AgentFailure => {
     : { kind: 'session-refused', status: Number(status) };
 };
 
-/** The price module's refusal as the door's failure (R6, R21); GGG's text is scrubbed before it is cut. */
+/** The price module's refusal as the door's failure; GGG's text is scrubbed before it is cut. */
 const failureOf = (game: Game, refusal: PriceRefusal, secrets: readonly string[]): AgentFailure => {
   const { error } = refusal;
   switch (refusal.reason) {
@@ -191,7 +191,7 @@ const failureOf = (game: Game, refusal: PriceRefusal, secrets: readonly string[]
   }
 };
 
-/** The run's optional members R20 keeps, each only when the run carried it. */
+/** The run's optional members the door keeps, each only when the run carried it. */
 const optionalMembers = (
   answer: PriceAnswer,
 ): Pick<
@@ -205,7 +205,7 @@ const optionalMembers = (
   ...(answer.lowerRolls === undefined ? {} : { lowerRolls: answer.lowerRolls }),
 });
 
-/** R20: the run's answer without `shown` and the panel's members; PoE1 without `game`, `rates` and `ratesFrom`. */
+/** The run's answer without `shown` and the panel's members; PoE1 without `game`, `rates` and `ratesFrom`. */
 const toAgentPriceAnswer = (
   answer: PriceAnswer,
   form: AgentPriceAskForm['kind'],
@@ -270,7 +270,7 @@ const ran = async (
   };
 };
 
-/** What the ask leaves out and may spend: a PoE1 wire ask names neither (S34 R18), no wire ask names a limit. */
+/** What the ask leaves out and may spend: a PoE1 wire ask names neither, no wire ask names a limit. */
 const boundsOf = (
   request: AgentPriceRequest,
 ): Pick<AgentPriceAsk, 'excludeListingIds' | 'maxSearches'> => {
@@ -281,7 +281,7 @@ const boundsOf = (
   return { excludeListingIds: request.game === 'poe2' ? (request.excludeListingIds ?? []) : [] };
 };
 
-/** One agent price ask, answered within the price deadline (R7). */
+/** One agent price ask, answered within the price deadline. */
 const answerAsk = async (
   deps: AgentPriceDeps,
   request: AgentPriceRequest,
@@ -314,7 +314,7 @@ const answerAsk = async (
   });
 };
 
-/** R8: the call's line: its request with purpose and build, the status and body sent, the spend. */
+/** The call's line: its request with purpose and build, the status and body sent, the spend. */
 const lineOf = (
   deps: AgentPriceDeps,
   request: AgentPriceRequest,
@@ -334,7 +334,7 @@ const lineOf = (
   });
 };
 
-/** S34 R18-R21: one agent price ask; its archive line is appended once the answer is decided (R8). */
+/** One agent price ask; its archive line is appended once the answer is decided. */
 export const runAgentPrice = async (
   deps: AgentPriceDeps,
   request: AgentPriceRequest,

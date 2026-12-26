@@ -1,4 +1,4 @@
-// The three build upserts by old id (S35 R11, R12): one INSERT ... SELECT over a bound JSON array per op of at most 500 rows,
+// The three build upserts by old id: one INSERT ... SELECT over a bound JSON array per op of at most 500 rows,
 // a conflicting row rewritten only when a column differs, so a second run of the same rows changes nothing; no row is ever removed.
 import type Database from 'better-sqlite3';
 import { sql, type CompiledQuery } from 'kysely';
@@ -6,10 +6,10 @@ import type { SqlOp } from '../writer/ops.ts';
 import { buildsDb } from './sql.ts';
 import type { BuildCharacter, BuildRun, BuildSighting } from './types.ts';
 
-/** R12: at most this many rows in one op. */
+/** At most this many rows in one op. */
 export const BUILD_UPSERT_ROWS = 500;
 
-/** A queued op's fixed share of the queue bound beside its text bytes (S5 R20). */
+/** A queued op's fixed share of the queue bound beside its text bytes. */
 const OP_OVERHEAD_BYTES = 64;
 
 const runsQuery = (rowsJson: string): CompiledQuery =>
@@ -132,7 +132,7 @@ const upsertOp = (
   };
 };
 
-/** R12: the rows in order, cut into ops of at most BUILD_UPSERT_ROWS. */
+/** The rows in order, cut into ops of at most BUILD_UPSERT_ROWS. */
 export const upsertOps = (
   table: BuildTable,
   rows: readonly (BuildRun | BuildCharacter | BuildSighting)[],

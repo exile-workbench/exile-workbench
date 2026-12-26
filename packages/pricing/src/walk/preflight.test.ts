@@ -1,4 +1,4 @@
-// @layer unit. S4 Task 11 (R2, R2a, R37, R43 / AC2, AC3, AC7): the refusals before the first search, then rung 0.
+// @layer unit. The refusals before the first search, then rung 0.
 import { LeagueIdSchema } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';
 import type { RateTable } from '../ninja/types.ts';

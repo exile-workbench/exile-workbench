@@ -1,4 +1,4 @@
-// The APT core bundle's command (S23 R4, R5): node packages/game-data/build/bundle-apt-core.ts builds
+// The APT core bundle's command: node packages/game-data/build/bundle-apt-core.ts builds
 // packages/game-data/generated/apt/apt-core.mjs when it is missing or its key changed and prints its URL.
 // Exit 0 built or current, 1 a patch does not apply (named), 2 did not run (vendor/apt not checked out).
 import { resolve } from 'node:path';

@@ -1,8 +1,8 @@
-# PoE1 item copies (S23 Task 6)
+# PoE1 item copies
 
-Ctrl+Alt+C copies, one per R10 route (AC8) plus the three-unique base (AC9). A copied file is a byte copy of the old
-pricer's `test-items/` file (read-only reference), its sha256 below. A synthetic file is written for this plan
-(`"copies": "synthetic"`) from the game's copy layout; its text is not verified against a live copy.
+Ctrl+Alt+C copies, one per route of `src/poe1/route.ts` plus a base with three uniques. A copied file is a byte copy of the old
+pricer's `test-items/` file (read-only reference), its sha256 below. A synthetic file is written by hand from
+the game's copy layout; its text is not verified against a live copy.
 
 | File | Source | sha256 |
 |---|---|---|
@@ -21,4 +21,4 @@ pricer's `test-items/` file (read-only reference), its sha256 below. A synthetic
 | `13-normal-base.txt` | synthetic | `9da8ac3c64d77bd43ec005ce261dbd3da962f017f4806aa03640ee33ea5cdf42` |
 | `14-quest-item.txt` | synthetic | `25f4c866d59c78b0b6acf216e66514188b05ce86c2119031e5505408d5b452b0` |
 | `15-unid-unique-three.txt` | synthetic: 03 with the base line Blood Raiment | `8862412829dad91ad9ced3799d383e5fd54b65fa4c18eaf997b5fc3a414ed479` |
-| `16-viscera.txt` | synthetic, 09.12.2026 (S23 R10a): no live 3.30 copy yet. Layout from what APT's parser reads (`apt: Parser.ts` parseNamePlate with no rarity line, parseViscera's slot section, parseCategoryByHelpText's `VISCERA_HELP`, parseModifiers) and PoB1's reader (`vendor/pob1/src/Classes/Item.lua` "itemClass == Viscera and not rarity"); name, mod and roll range from `vendor/pob1/src/Data/Viscera.lua` (`Greater Brute's Arm`, `(4-6)% increased Strength`) and poe.ninja's Covens `Viscera` line of 09.12.2026 (`#% increased Strength`). The `{ Implicit Modifier — Attribute }` header is a guess; the line carries no ` (implicit)` suffix because APT at the pin reads no stat from a line ending in it under a header | `9af24b8dcf4fb08ea0779c19b051e13d681a0f5b59a83aa8c03997e6de9ec97a` |
+| `16-viscera.txt` | synthetic, 09.12.2026: no live 3.30 copy yet. Layout from what APT's parser reads (`apt: Parser.ts` parseNamePlate with no rarity line, parseViscera's slot section, parseCategoryByHelpText's `VISCERA_HELP`, parseModifiers) and PoB1's reader (`vendor/pob1/src/Classes/Item.lua` "itemClass == Viscera and not rarity"); name, mod and roll range from `vendor/pob1/src/Data/Viscera.lua` (`Greater Brute's Arm`, `(4-6)% increased Strength`) and poe.ninja's Covens `Viscera` line of 09.12.2026 (`#% increased Strength`). The `{ Implicit Modifier — Attribute }` header is a guess; the line carries no ` (implicit)` suffix because APT at the pin reads no stat from a line ending in it under a header | `9af24b8dcf4fb08ea0779c19b051e13d681a0f5b59a83aa8c03997e6de9ec97a` |

@@ -1,4 +1,4 @@
-// @layer unit. S48 R29, R30, D-S48-15 / AC25: the loaded build kept per game over a restart, and null for what was never loaded or cannot be read.
+// @layer unit. The loaded build kept per game over a restart, and null for what was never loaded or cannot be read.
 import { flush } from '@exile-workbench/config/testing';
 import type { LoadedBuild } from '@exile-workbench/contracts/pob';
 import { parseJsonText } from '@exile-workbench/contracts';

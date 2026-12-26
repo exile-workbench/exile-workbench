@@ -1,4 +1,4 @@
-// @layer unit. S13 R29, R30: the oracle's fill over the droppable stats and its skip reasons in order.
+// @layer unit. The oracle's fill over the droppable stats and its skip reasons in order.
 import { describe, expect, it } from 'vitest';
 import type { StatFilter } from '../types.ts';
 import type { PseudoReader } from './listing-read.ts';
@@ -25,7 +25,7 @@ const folding = (): PseudoReader => ({
 
 describe('oracle fill', () => {
   it('the droppable stats with exactly one trade id, stripped, not item.*, of a hashed domain form the fill in drop order, a count-group stat, an item.* id and a pseudo id with no reader are left out, and the same pseudo id joins the fill when a reader double folds it', () => {
-    // FoldableFillIds_Poe2_LeavesRuneAndPseudoTermsOutOfTheFill (`Poe2CountOracleTests.cs:86-98`), plus R29's cases.
+    // FoldableFillIds_Poe2_LeavesRuneAndPseudoTermsOutOfTheFill (`Poe2CountOracleTests.cs:86-98`), plus the cases.
     const droppable = [
       stat('explicit.stat_4220027924'),
       stat('rune.stat_2280525771'),

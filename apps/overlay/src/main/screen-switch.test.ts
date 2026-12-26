@@ -1,4 +1,4 @@
-// @layer unit. S39 R1, R25: the overlay takes Alt+G from the game only while the daemon's settings.json has the screen reader switched on; an unread or broken file reads as off, the default.
+// @layer unit. The overlay takes Alt+G from the game only while the daemon's settings.json has the screen reader switched on; an unread or broken file reads as off, the default.
 import { describe, expect, it } from 'vitest';
 import { isScreenReaderOn } from './screen-switch.ts';
 

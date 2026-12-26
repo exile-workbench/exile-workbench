@@ -1,4 +1,4 @@
-// Test rig (S29 Task 8): the scanner tick over a real test store with planted fetch lines and the real PoE1 client on a
+// Test rig: the scanner tick over a real test store with planted fetch lines and the real PoE1 client on a
 // scripted transport that answers every asked id, the gone ones as null and the skipped ones not at all.
 import {
   LeagueIdSchema,

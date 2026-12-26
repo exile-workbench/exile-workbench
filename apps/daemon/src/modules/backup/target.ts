@@ -1,4 +1,4 @@
-// The backup folder guard (S10 R23, S9 R43): the folder and the data folder compare as real paths through a port, rules in R23's order, as the Rust program's guard does.
+// The backup folder guard: the folder and the data folder compare as real paths through a port, the rules in the Rust guard's order.
 import { win32 } from 'node:path';
 import { INSTALL_MARKER } from '@exile-workbench/contracts/daemon-place';
 
@@ -101,7 +101,7 @@ const ruleOf = (
   if (isRoot(real)) {
     return 'root';
   }
-  // S38 R3a: Velopack deletes the install folder whole at an uninstall and at a reinstall, the copies with it.
+  // Velopack deletes the install folder whole at an uninstall and at a reinstall, the copies with it.
   if (installDir !== null && within(keyOf(realOf(installDir, realpath)), keyOf(real))) {
     return 'under-install';
   }
@@ -109,7 +109,7 @@ const ruleOf = (
   return compareRule(keyOf(real), keyOf(data));
 };
 
-/** S38 R10: an installed daemon runs from `<install>\\current\\daemon`, the marker in `current`; null in a checkout. */
+/** An installed daemon runs from `<install>\\current\\daemon`, the marker in `current`; null in a checkout. */
 export const installDirOf = (binDir: string, exists: (path: string) => boolean): string | null => {
   const current = win32.dirname(binDir);
   return exists(win32.join(current, INSTALL_MARKER)) ? win32.dirname(current) : null;
@@ -123,7 +123,7 @@ type TargetInput = {
   readonly realpath: RealPath;
 };
 
-/** R23: judges `dir` (absent = `<dataDir>\backups`) as the backup folder of `dataDir`. A port error other than an absent path throws. */
+/** Judges `dir` (absent = `<dataDir>\backups`) as the backup folder of `dataDir`. A port error other than an absent path throws. */
 export const judgeTarget = (o: TargetInput): TargetVerdict => {
   const dir = o.dir ?? win32.join(o.dataDir, 'backups');
   const rule = ruleOf(dir, o);

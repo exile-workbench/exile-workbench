@@ -1,4 +1,4 @@
-// The pricing store (S5 R13, R15): recordAsk writes one price_checks row per call, cachedAnswer reads the 48 h cache, then the held paid answers.
+// The pricing store: recordAsk writes one price_checks row per call, cachedAnswer reads the 48 h cache, then the held paid answers.
 import type Database from 'better-sqlite3';
 import type { Result } from '@exile-workbench/contracts';
 import type { StoreClocks } from '../deps.ts';
@@ -21,27 +21,27 @@ export type PricingDeps = {
   /** Sees committed rows only (the read-only connection in the daemon). */
   readonly readDb: Database.Database;
   readonly clocks: StoreClocks;
-  /** R25: times a read made outside the Store's timed reads (the read connection's `timed`). Untimed when absent. */
+  /** Times a read made outside the Store's timed reads (the read connection's `timed`). Untimed when absent. */
   readonly timed?: <T>(name: string, read: () => T) => T;
 };
 
 const untimed = <T>(_name: string, read: () => T): T => read();
 
 export type Pricing = {
-  /** `Ok` at the row's commit, `Err` at the first failed attempt while the op stays queued (R13). */
+  /** `Ok` at the row's commit, `Err` at the first failed attempt while the op stays queued. */
   readonly recordAsk: (rec: AskRecord) => Promise<Result<{ rowId: number }, StoreWriteError>>;
-  /** R14's row first (an `Err` stays an `Err`), then a held paid answer (R15): the newer by `ts`. */
+  /** The row first (an `Err` stays an `Err`), then a held paid answer: the newer by `ts`. */
   readonly cachedAnswer: (q: CachedQuery) => Result<CachedHit | null, StoreReadError>;
-  /** S12b R4, R12: the rows of the given ids, an unknown id absent. */
+  /** The rows of the given ids, an unknown id absent. */
   readonly checksByIds: (ids: readonly number[]) => Result<readonly CheckRow[], StoreReadError>;
-  /** S12b R12, R14: the row and the tail in one op, `Err` at the first failed attempt as recordAsk, no held answer. */
+  /** The row and the tail in one op, `Err` at the first failed attempt as recordAsk, no held answer. */
   readonly recordMarketWatchRun: (
     rec: AskRecord,
     tail: CheckTail,
   ) => Promise<Result<{ rowId: number }, StoreWriteError>>;
 };
 
-/** The market-watch store's pass tail, declared here by shape so neither store folder imports the other (D-S12bP-5). */
+/** The market-watch store's pass tail, declared here by shape so neither store folder imports the other. */
 export type CheckTail = {
   readonly bytes: number;
   readonly run: (db: Database.Database, checkId: number) => void;
@@ -63,7 +63,7 @@ const readError = (error: unknown): Result<never, StoreReadError> => ({
 const COMMITTED_SQL = `SELECT 1 FROM price_checks
   WHERE id = ? AND ts = ? AND item_hash = ? AND kind = 'run'`;
 
-/** A held answer whose op already settled Err (queued, or refused by R7) leaves at its commit: the read connection sees its row (R15). */
+/** A held answer whose op already settled Err (queued, or refused by the queue) leaves at its commit: the read connection sees its row. */
 const pruneCommitted = (
   memory: MemoryHits,
   readDb: Database.Database,
@@ -92,13 +92,13 @@ const askOpOf = (rec: AskRecord, held: HeldAnswer | null): AskOp => {
       base.run(db);
       inserted.rowId = lastRowId(db);
     },
-    // Present so the writer settles this call at the first failed attempt (R13), the answer stays held (R15).
+    // Present so the writer settles this call at the first failed attempt, the answer stays held.
     onFirstFailure: () => undefined,
   };
   return { op, inserted };
 };
 
-/** S12b R14: the price_checks insert and the tail with its row id in one op, so they commit or roll back together. */
+/** The price_checks insert and the tail with its row id in one op, so they commit or roll back together. */
 const recordWithTail = async (
   writer: Writer,
   rec: AskRecord,
@@ -118,7 +118,7 @@ const recordWithTail = async (
       tail.run(db, rowId);
       inserted.rowId = rowId;
     },
-    // As recordAsk: the writer settles this call at the first failed attempt while the op stays queued (R13).
+    // As recordAsk: the writer settles this call at the first failed attempt while the op stays queued.
     onFirstFailure: () => undefined,
   };
   const result = await writer.submit(op);

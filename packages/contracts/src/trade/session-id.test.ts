@@ -1,4 +1,4 @@
-// @layer unit. S16 R44 (review W2): the POESESSID's form and the pasted prefix.
+// @layer unit. The POESESSID's form and the pasted prefix.
 import { describe, expect, it } from 'vitest';
 import { isSessionIdForm, sessionIdOf } from './session-id.ts';
 

@@ -1,4 +1,4 @@
-// S6 R18: the rung-0 stat selection over the active preset's searchable rows, the old `cloneStats` then
+// The rung-0 stat selection over the active preset's searchable rows, the old `cloneStats` then
 // `unimpose` kept list, written new from that behaviour: selectRung0Stats.
 import type { Result } from '@exile-workbench/contracts';
 import { isCoarseRoll } from '@exile-workbench/contracts/coarse-roll';
@@ -82,8 +82,8 @@ const isHidden = (stat: Ee2Stat): boolean => stat.hidden !== undefined && stat.h
 const rollEnd = (end: RollEnd): number | null => (typeof end === 'number' ? end : null);
 
 /**
- * R18 (25.12.2026): EE2 and APT loosen a roll by 10 % and round down, so +2 became +1, half of it, and was priced as +1. A
- * min they put one step under a coarse roll is the roll itself, theirs kept beside it for an empty search (S4 R13).
+ * EE2 and APT loosen a roll by 10 % and round down, so +2 became +1, half of it, and was priced as +1. A
+ * min they put one step under a coarse roll is the roll itself, theirs kept beside it for an empty search.
  */
 const rollMins = ({
   min,
@@ -115,7 +115,7 @@ const toStatFilter = (stat: Ee2Stat, tradeIds: readonly string[]): StatFilter =>
         },
   option: optionOf(stat),
   sourceTiers: stat.sources.map((source) => source.modifier.info.tier ?? null),
-  // S13 R24: each source's modifier name beside its tier, in source order.
+  // Each source's modifier name beside its tier, in source order.
   sourceNames: stat.sources.map((source) => source.modifier.info.name ?? null),
   hidden: false,
   disabled: false,
@@ -149,11 +149,9 @@ export const presetRowsOf = (stats: readonly Ee2Stat[]): PresetRow[] =>
   );
 
 /**
- * The rows rung 0 searches, in the preset's order (S4's drop order reads it): only rows with a trade id;
- * a fractured row is always searched by its own id, though EE2 hides it inside a total (the user,
- * 23.12.2026: the fractured id is the market), and replaces a visible non-fractured twin of its stat ref;
- * other hidden rows and property rows EE2 disabled stay out; every kept row is enabled. The old
- * `unimpose` was withdrawn as a no-op, so the kept list is final.
+ * The rows rung 0 searches, in the preset's order (the pricing run's drop order reads it): only rows with a trade id;
+ * a fractured row is always searched by its own id, though EE2 hides it inside a total (its market is the fractured items), and replaces a visible non-fractured twin of its stat ref;
+ * other hidden rows and property rows EE2 disabled stay out; every kept row is enabled.
  */
 export const selectRung0Stats = (stats: readonly Ee2Stat[]): StatFilter[] => {
   const searchable = stats.flatMap((stat) =>

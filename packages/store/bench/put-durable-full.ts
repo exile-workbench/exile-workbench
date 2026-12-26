@@ -1,11 +1,11 @@
-// The durability measurement program (S9 R39): putDurable under synchronous FULL against NORMAL on a snapshot copy of the live state file. Runs once, in the user's benchmark window, never from a test, gate leg or script.
-// eslint-disable-next-line no-restricted-imports -- S9 R39: the game process check lists processes through tasklist
+// The durability measurement program: putDurable under synchronous FULL against NORMAL on a snapshot copy of the live state file. Runs once, in the user's benchmark window, never from a test, gate leg or script.
+// eslint-disable-next-line no-restricted-imports -- the game process check lists processes through tasklist
 import { execFile } from 'node:child_process';
-// eslint-disable-next-line no-restricted-imports -- S9 R39: the live file check, the temp data folder and the results section
+// eslint-disable-next-line no-restricted-imports -- the live file check, the temp data folder and the results section
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, parse, resolve } from 'node:path';
-// eslint-disable-next-line no-restricted-imports -- S9 R39: the real writer's timer adapter
+// eslint-disable-next-line no-restricted-imports -- the real writer's timer adapter
 import { setImmediate as nextMacrotask, setTimeout as wait } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
@@ -44,7 +44,7 @@ type Bench = {
   readonly writer: Writer;
   readonly meta: Meta;
   readonly clocks: StoreClocks;
-  /** Switches the writer's `durableFull` (R30) between the arms. */
+  /** Switches the writer's `durableFull` between the arms. */
   readonly setArm: (arm: { readonly full: boolean }) => void;
   readonly body: string;
   readonly value: string;
@@ -71,9 +71,9 @@ const logger = {
   },
 } as const satisfies StoreLogger;
 
-/** The real clocks (S5 R24's port): monotonic time from `performance`, timers from `node:timers/promises`. */
+/** The real clocks (the port): monotonic time from `performance`, timers from `node:timers/promises`. */
 const realClocks = (): StoreClocks => {
-  // eslint-disable-next-line no-restricted-properties -- S9 R39: the measurement times on the monotonic clock
+  // eslint-disable-next-line no-restricted-properties -- the measurement times on the monotonic clock
   const monoMs = (): number => performance.now();
   return {
     monoMs,
@@ -124,7 +124,7 @@ const parseArguments = (argv: readonly string[]): Result<Args, string> => {
 const listProcesses = async (): Promise<string> =>
   new Promise((done, fail) => {
     execFile(
-      // eslint-disable-next-line sonarjs/no-os-command-from-path -- S9 R39: the game process check is the system tasklist
+      // eslint-disable-next-line sonarjs/no-os-command-from-path -- the game process check is the system tasklist
       TASKLIST,
       ['/fo', 'csv', '/nh'],
       { windowsHide: true, timeout: TASKLIST_TIMEOUT_MS },
@@ -147,7 +147,7 @@ const gameProcesses = (tasklistCsv: string): readonly string[] =>
 const sameVolume = (a: string, b: string): boolean =>
   parse(resolve(a)).root.toLowerCase() === parse(resolve(b)).root.toLowerCase();
 
-/** R39's setup checks: exit 2 when any fails. */
+/** The setup checks: exit 2 when any fails. */
 const preflight = async (argv: readonly string[]): Promise<Result<Args, string>> => {
   const parsed = parseArguments(argv);
   if (!parsed.ok) {
@@ -179,7 +179,7 @@ const fetchBody = (): string => {
   return wrapper.value.body;
 };
 
-/** The listing_snapshots ingest op of the 10 fixture rows, a fresh archive ref per call (R27 inserts only absent keys). */
+/** The listing_snapshots ingest op of the 10 fixture rows, a fresh archive ref per call (ingest inserts only absent keys). */
 const batchOp = (body: string, n: number): SqlOp => {
   const bodyBytes = Buffer.byteLength(body, 'utf8');
   const queryId = QueryIdSchema.parse(`bench-q-${String(n)}`);
@@ -231,7 +231,7 @@ const oneCall = async (bench: Bench, n: number): Promise<Call> => {
   return { put: putEnd - start, batch: batchEnd - putEnd };
 };
 
-/** R39's arms: false and true alternating, 10 blocks of 100 calls each. */
+/** The arms: false and true alternating, 10 blocks of 100 calls each. */
 const runArms = async (bench: Bench): Promise<{ off: ArmSamples; on: ArmSamples }> => {
   const off: ArmSamples = { put: [], batch: [] };
   const on: ArmSamples = { put: [], batch: [] };

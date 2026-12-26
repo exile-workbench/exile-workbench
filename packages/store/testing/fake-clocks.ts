@@ -1,4 +1,4 @@
-// Hand-driven clocks for store tests (S5 R24): wall time moves freely, monotonic time only forward, timers fire on monotonic time.
+// Hand-driven clocks for store tests: wall time moves freely, monotonic time only forward, timers fire on monotonic time.
 import type { StoreClocks } from '../src/deps.ts';
 
 type Timer = {
@@ -113,6 +113,6 @@ export const fakeStoreClocks = (wall: FakeWallClock, mono: FakeMonoClock): Store
   nowMs: () => wall.nowMs(),
   monoMs: () => mono.monoMs(),
   setTimeout: (fn, ms) => mono.setTimeout(fn, ms),
-  // A counted microtask stands in for the hop; a test of AC54's ordering is @layer module and passes the real one.
+  // A counted microtask stands in for the hop; a test of the ordering is @layer module and passes the real one.
   yieldMacrotask: async () => mono.hop(),
 });

@@ -1,4 +1,4 @@
-// @layer e2e. S23 R7, R34, R35, AC5, AC28: the composed daemon (runMain) prices a PoE1 rare over fake GGG and a stored
+// @layer e2e. The composed daemon (runMain) prices a PoE1 rare over fake GGG and a stored
 // poe.ninja pass, records it in state-poe1.db only and answers the second ask cached; an APT bundle planted to throw
 // leaves the daemon up with one game-data.poe1-init-failed line, PoE1 asks refused no-game-data and PoE2 as before.
 // lift-verified 2026-11-29 no-restricted-imports fires on node:fs without it
@@ -88,7 +88,7 @@ const fakeGgg =
     );
   };
 
-/** A data folder with both leagues set, the stored PoE1 pass a run's rates come from (R27) and PoE2's cached belt run. */
+/** A data folder with both leagues set, the stored PoE1 pass a run's rates come from and PoE2's cached belt run. */
 const seededFolder = async (belt: BeltRung0): Promise<string> => {
   const dataDir = await mkdtemp(join(tmpdir(), 'ew-poe1-price-'));
   await writeFile(
@@ -107,7 +107,7 @@ const seededFolder = async (belt: BeltRung0): Promise<string> => {
   if (!poe1.ok) {
     throw new Error(poe1.error.detail);
   }
-  // poe.ninja's compact wire form: the fixture is stored pretty-printed (D-S23X-4).
+  // poe.ninja's compact wire form: the fixture is stored pretty-printed.
   const pretty = parseJsonText(
     readFixture('packages/contracts/fixtures/ninja-poe1/dense-overview.json'),
   );
@@ -355,7 +355,7 @@ describe('PoE1 price e2e', () => {
     expect(shapeOf(healthy.second)).toMatchObject({ status: 200, ok: true, cached: true });
     expect(healthy.poe1Rows).toEqual([
       { kind: 'run', league: LEAGUE_NAME },
-      // S5 R14: a cache hit is written as a replay of the run's row.
+      // A cache hit is written as a replay of the run's row.
       { kind: 'replay', league: LEAGUE_NAME },
       // The unidentified unique's candidates run.
       { kind: 'run', league: LEAGUE_NAME },

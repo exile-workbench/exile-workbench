@@ -1,4 +1,4 @@
-// @layer module. S27 R17 / AC9: the second candidate over the real bank, a stopped grant, and the chooser called once per fetch chunk.
+// @layer module. The second candidate over the real bank, a stopped grant, and the chooser called once per fetch chunk.
 import { readFixture } from '@exile-workbench/config/testing';
 import { parseJson, PriceRunSchema } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';

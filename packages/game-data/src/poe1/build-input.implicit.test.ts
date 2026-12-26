@@ -1,6 +1,6 @@
-// @layer module. S23 R11 with apt/0014 (09.12.2026): an advanced copy's implicit line keeps the game's " (implicit)" mark
+// @layer module. With apt/0014 an advanced copy's implicit line keeps the game's " (implicit)" mark
 // under its `{ Implicit Modifier }` header, and rung 0 reads its stat: 11-rare's +12% to Fire and Cold Resistances
-// counts in the total elemental resistance (45 + 31 + 12 + 12 = 100, not 76). Never silent, never guess: a line APT's
+// counts in the total elemental resistance (45 + 31 + 12 + 12 = 100, not 76). A line APT's
 // parser did not read (`unknownModifiers`, vendor/apt Parser.ts) is priced without it, and the build warnings name each
 // such line verbatim, once per occurrence, with its modifier type; a copy whose every line reads carries none.
 import { readFixture } from '@exile-workbench/config/testing';
@@ -55,7 +55,7 @@ describe('PoE1 implicit lines', () => {
     expect(warningsOf(rare)).toEqual([]);
   });
 
-  it('a PoE2 ring and boots cut short, inside a heading or inside a line, are partial for the price check alone, so no price of them is copied (S23 R37)', () => {
+  it('a PoE2 ring and boots cut short, inside a heading or inside a line, are partial for the price check alone, so no price of them is copied', () => {
     const boots = itemText('11-rare').replaceAll('\r\n', '\n');
     const ring = readFixture('packages/game-data/test/fixtures/poe2/tfx/ring-rare.txt');
     const asked = (text: string, allowPartial?: true) => {

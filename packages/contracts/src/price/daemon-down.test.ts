@@ -1,4 +1,4 @@
-// @layer unit. S16 R34, AC36 (amended 09.12.2026): main's 502 body carries the daemon's state typed: starting, restarting with its attempt, failed; anything else is refused.
+// @layer unit. main's 502 body carries the daemon's state typed: starting, restarting with its attempt, failed; anything else is refused.
 import { describe, expect, it } from 'vitest';
 import { DaemonUnavailableSchema } from './daemon-down.ts';
 

@@ -1,4 +1,4 @@
-// @layer unit. S4 R40, R43, R45-R47 (AC45, AC49, AC51, AC53, AC54): `runPricing` runs the walk's commands
+// @layer unit. `runPricing` runs the walk's commands
 // through fake deps on a fake clock, ends a run on a 429, an unwaited refusal or a stop whatever phase asked,
 // never rejects, and draws its run id from `ctx.rng` only.
 import {
@@ -180,7 +180,7 @@ const harness = (market: Market, respond: Respond | null, options: Options = {})
   return { deps, clock, calls, pages, steps };
 };
 
-/** The call errors the cases script (S3's shapes). */
+/** The call errors the cases script. */
 const E = {
   query: { kind: 'trade-error', status: 400, code: null, message: 'bad query', class: 'query' },
   session: { kind: 'trade-error', status: 401, code: null, message: 'login', class: 'session' },
@@ -354,7 +354,7 @@ describe('runPricing', () => {
       stop();
       throw new DOMException('This operation was aborted', 'AbortError');
     };
-    // The daemon stops while search 3 is in flight: S3 answers it aborted, or the promise rejects.
+    // The daemon stops while search 3 is in flight: the client answers it aborted, or the promise rejects.
     const aborted = scripted(FIVE, {
       n: 3,
       answer: (_m, stop) => {
@@ -382,7 +382,7 @@ describe('runPricing', () => {
     expect(waiting.deps.delay.mock.calls).toStrictEqual([[30_000, waiting.deps.signal]]);
     expect(waiting.calls).toHaveLength(3);
 
-    // R46: no deadline. Each paid call takes 60 s; the bank refuses call 3 at once and asks 120 s.
+    // No deadline. Each paid call takes 60 s; the bank refuses call 3 at once and asks 120 s.
     const slow = scripted(
       NINE,
       { n: 3, answer: fail(E.wait120) },

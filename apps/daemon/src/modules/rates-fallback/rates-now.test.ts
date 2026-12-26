@@ -1,4 +1,4 @@
-// @layer unit. S37 AC15 (R7a, 10.12.2026): a price ask that misses rates reads the live exchange at once at its own priority,
+// @layer unit. A price ask that misses rates reads the live exchange at once at its own priority,
 // one read per league however many asks miss, waits for it within its own cancel, and a league with no offers spends at
 // most one ask-triggered read per CLICK_READ_FLOOR_MS.
 import {
@@ -92,7 +92,7 @@ const sourceOf = (rates: ReturnType<ReturnType<typeof createRatesFallback>['rate
   rates.ok ? rates.table.from.source : rates.exchangeWhy;
 
 describe('the ask-triggered exchange read (S37 R7a)', () => {
-  // S16 A16: an exchange read held from before the league epoch serves nothing: the ask reads fresh, as on a first miss.
+  // An exchange read held from before the league epoch serves nothing: the ask reads fresh, as on a first miss.
   it('A16: a fresh-looking read from before the league epoch is not served; the ask reads again and is priced with the new read', async () => {
     const rig = rigOf();
     const epoch: { ms: number | null } = { ms: null };

@@ -1,4 +1,4 @@
-// @layer module. S43 R2, R53, AC44: the pob module with the agent module off, and each refusal of its doors as the commands read it.
+// @layer module. The pob module with the agent module off, and each refusal of its doors as the commands read it.
 import { bench } from '@exile-workbench/pob/testing';
 import { afterEach, describe, expect, it } from 'vitest';
 import { z } from 'zod';

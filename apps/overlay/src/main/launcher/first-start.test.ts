@@ -1,4 +1,4 @@
-// @layer unit. S38 R15-R17, AC10, AC14: the first start over the real supervisor and launcher wiring: a contact typed after a game switch restarts the reused daemon of this copy and waits for its process, never one of another build or folder; the wait goes on until the contact and the session both exist, then the chosen game's league is filled. Fake daemon process, network, Electron and clock.
+// @layer unit. The first start over the real supervisor and launcher wiring: a contact typed after a game switch restarts the reused daemon of this copy and waits for its process, never one of another build or folder; the wait goes on until the contact and the session both exist, then the chosen game's league is filled. Fake daemon process, network, Electron and clock.
 import { readFixture } from '@exile-workbench/config/testing';
 import { describe, expect, it } from 'vitest';
 import type { GameProfile } from '../host-config.ts';

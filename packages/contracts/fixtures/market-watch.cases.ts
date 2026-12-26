@@ -1,4 +1,4 @@
-// The market-watch family's schema cases (S12b R21): the hand-written market-watch/my-market.json, its two rows, and
+// The market-watch family's schema cases: the hand-written market-watch/my-market.json, its two rows, and
 // the mutations MyMarketAnswer must refuse.
 import { parseWith } from '../src/common/parse.ts';
 import { MyMarketAnswerSchema } from '../src/market-watch/my-market.ts';

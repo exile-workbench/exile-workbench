@@ -1,4 +1,4 @@
-// @layer unit. S7 R17a, S6 R14: a bundle's text as ASCII keeps its meaning, and the two places an escape would change it are refused.
+// @layer unit. A bundle's text as ASCII keeps its meaning, and the two places an escape would change it are refused.
 import { parseJsonText } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';
 import { asciiText } from './bundle-files.ts';

@@ -1,4 +1,4 @@
-// @layer unit. S16 R42 (amendment of 09.12.2026): main's POST /ew/league relays the panel's switch and dismiss to the
+// @layer unit. main's POST /ew/league relays the panel's switch and dismiss to the
 // daemon client with the game and league only; a body that is no league action is 400 with nothing sent, and a web
 // page's Origin is 403. Fake APT server and daemon client, no socket.
 import { EventEmitter } from 'node:events';

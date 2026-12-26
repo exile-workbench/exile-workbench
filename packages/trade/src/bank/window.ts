@@ -1,4 +1,4 @@
-// One rate-limit window (R4, R6): ascending release instants plus the slots a pass holds before its save resolves.
+// One rate-limit window: ascending release instants plus the slots a pass holds before its save resolves.
 import { DESYNC_PAD_MS, SELF_RULE } from './constants.ts';
 
 export type WindowSpec = {
@@ -11,11 +11,11 @@ export type WindowSpec = {
 /** A slot held at the pass, released once by `settle`. Compared by identity. */
 export type Slot = { readonly seq: number };
 
-// The window's identity is (rule, max, period): the timeout is not part of it (R4, `Limits.cs:406-421`).
+// The window's identity is (rule, max, period): the timeout is not part of it (`Limits.cs:406-421`).
 export const sameWindow = (a: WindowSpec, b: WindowSpec): boolean =>
   a.rule === b.rule && a.max === b.max && a.periodMs === b.periodMs;
 
-/** What a release adds to the period: 0 for a window of rule `self`, it has no server clock to drift from (R6). */
+/** What a release adds to the period: 0 for a window of rule `self`, it has no server clock to drift from. */
 export const padOf = (rule: string): number => (rule === SELF_RULE ? 0 : DESYNC_PAD_MS);
 
 // The index of the first release above `at`: releases at or before an instant are free.
@@ -60,7 +60,7 @@ export class LimitWindow {
     return slot;
   }
 
-  /** Stamps a held slot's release at `resolvedAt + period + pad` (R6). A slot not held here is ignored. */
+  /** Stamps a held slot's release at `resolvedAt + period + pad`. A slot not held here is ignored. */
   settle(slot: Slot, resolvedAtMs: number): void {
     if (!this.#pending.delete(slot)) {
       return;
@@ -68,12 +68,12 @@ export class LimitWindow {
     this.#insert(resolvedAtMs + this.periodMs + this.padMs);
   }
 
-  /** Drops a held slot that will never be sent (R17 refusal at resolution). A settled or unknown slot is ignored. */
+  /** Drops a held slot that will never be sent (refused at resolution). A settled or unknown slot is ignored. */
   free(slot: Slot): void {
     this.#pending.delete(slot);
   }
 
-  /** One slot the server counted and we never granted, released like a grant resolved now (R5). */
+  /** One slot the server counted and we never granted, released like a grant resolved now. */
   push(nowMs: number): void {
     this.#insert(nowMs + this.periodMs + this.padMs);
   }

@@ -1,4 +1,4 @@
-// The patched vendor trees of the patch tests (S6 R1, R2): applyPatches copies vendor/<name> at its checked-out pin to a temp folder and applies patches/<name>/*.patch in name order.
+// The patched vendor trees of the patch tests: applyPatches copies vendor/<name> at its checked-out pin to a temp folder and applies patches/<name>/*.patch in name order.
 import { existsSync, mkdtempSync, readdirSync } from 'node:fs';
 import { cp } from 'node:fs/promises';
 import { tmpdir } from 'node:os';

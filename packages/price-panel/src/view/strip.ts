@@ -1,4 +1,4 @@
-// The market strip (S21 R26): the cells of `shown.market`, each label word muted. Pure: no Vue.
+// The market strip: the cells of `shown.market`, each label word muted. Pure: no Vue.
 import type { Shown, ShownAlt, ShownUnit } from '@exile-workbench/contracts';
 
 /** One word run of a cell: a label word is drawn muted. */
@@ -16,7 +16,7 @@ const ASKS_TITLE =
 const value = (n: number | string): StripPart => ({ text: String(n), label: false });
 const label = (text: string): StripPart => ({ text, label: true });
 
-/** The strip's cells in order, none when the shown block has no market. `asks`: the market asks as the card converts them (S20 R33). */
+/** The strip's cells in order, none when the shown block has no market. `asks`: the market asks as the card converts them. */
 export const stripOf = (
   shown: Pick<Shown, 'unit' | 'market'>,
   unitName: (unit: ShownUnit) => string,

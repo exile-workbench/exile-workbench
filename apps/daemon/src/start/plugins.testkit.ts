@@ -1,4 +1,4 @@
-// Test kit of the plugin loader's tests (S48, S27): a hand-driven clock, temp data folders with plugin folders written into them, plugin objects and the loader over them. Test code only: nothing in the daemon imports it.
+// Test kit of the plugin loader's tests: a hand-driven clock, temp data folders with plugin folders written into them, plugin objects and the loader over them. Test code only: nothing in the daemon imports it.
 // eslint-disable-next-line no-restricted-imports -- the tests build and remove their own temp data folders
 import { access, cp, mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -74,7 +74,7 @@ export const tempFolders = () => {
   };
 };
 
-/** A manifest of the made-up plugin `name` (R19: fixtures name no real plugin). */
+/** A manifest of the made-up plugin `name` (fixtures name no real plugin). */
 export const manifestOf = (name: string, extra: Readonly<Record<string, unknown>> = {}) => ({
   name,
   version: '1.0.0',

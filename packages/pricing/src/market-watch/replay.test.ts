@@ -1,4 +1,4 @@
-// @layer unit. S12b R9, R10, R11, AC6, AC7, AC12: the replay run carries the source's identity and prices the one page.
+// @layer unit. The replay run carries the source's identity and prices the one page.
 import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';
@@ -33,7 +33,7 @@ const ringOf = (): PriceRun => {
   return parsed.value;
 };
 
-/** S1's recorded securable fetch page: its body parsed with S1's fetch schema. */
+/** A recorded securable fetch page: its body parsed with the fetch schema. */
 const fetchedPage = (): readonly Trade2Listing[] => {
   const record = parseJson(
     readFixture('packages/contracts/fixtures/trade2/f/fetch-securable.json'),
@@ -77,7 +77,7 @@ const CARRIED = [
   'populationSwap',
 ] as const;
 
-/** A page no currency sweep touched (S4 R48). */
+/** A page no currency sweep touched. */
 const UNSWEPT = { sweeps: [], unchecked: [] } as const;
 
 describe('replay assembly', () => {

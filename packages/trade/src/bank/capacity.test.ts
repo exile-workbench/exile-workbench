@@ -1,4 +1,4 @@
-// @layer unit. Window capacity per priority (R10): AC13 and AC14 the recorded trade2 search tier, AC15 the ninja window, AC17 the foreign burn horizons.
+// @layer unit. Window capacity per priority: the recorded trade2 search tier, the ninja window, the foreign burn horizons.
 import { readFixture } from '@exile-workbench/config/testing';
 import { parseJson } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';

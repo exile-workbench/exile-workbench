@@ -1,4 +1,4 @@
-// @layer module. S40 R29 / AC58-AC60: POST /pob/waystone over a played measurement: the build it picks, every state it answers, one measurement at a time with the newest ask first, and the guards.
+// @layer module. POST /pob/waystone over a played measurement: the build it picks, every state it answers, one measurement at a time with the newest ask first, and the guards.
 import { readFixture } from '@exile-workbench/config/testing';
 import { parseJson } from '@exile-workbench/contracts';
 import { WaystoneDangerSchema, type WaystoneDanger } from '@exile-workbench/contracts/pob';

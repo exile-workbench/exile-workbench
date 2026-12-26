@@ -1,4 +1,4 @@
-// @layer e2e. S32 R6, R7, R16, AC5: Pair on the temp daemon's own Hub page reaches the built extension, which proves the daemon and stores only a pending pairing; Confirm in the popup writes ew.pairing with the daemon's 127.0.0.1 origin and its token; the token never shows in the Hub's text or the daemon's log.
+// @layer e2e. Pair on the temp daemon's own Hub page reaches the built extension, which proves the daemon and stores only a pending pairing; Confirm in the popup writes ew.pairing with the daemon's 127.0.0.1 origin and its token; the token never shows in the Hub's text or the daemon's log.
 import { AxeBuilder } from '@axe-core/playwright';
 import { describe, it } from 'vitest';
 import { BARE_LEFT_CONFLICT } from '../../src/lib/settings/bind.ts';
@@ -146,7 +146,7 @@ describe.concurrent('pairing', () => {
             await shows('Paired');
             expect(await scan()).toEqual([]);
 
-            // The settings form (S33 R10) opens from its summary, closed by default; scanned open.
+            // The settings form opens from its summary, closed by default; scanned open.
             expect(await tabTo('Settings')).toBe(true);
             await popup.keyboard.press('Enter');
             await popup.getByLabel('Listing type').waitFor({ timeout: STEP_MS });

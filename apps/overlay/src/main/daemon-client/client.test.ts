@@ -1,4 +1,4 @@
-// @layer unit. S6 R26, R27: the daemon client names only 127.0.0.1, carries the token only in X-APT-Token, times hops but /price, and re-reads the token once on a 401; fake fetch, file read and deadline.
+// @layer unit. The daemon client names only 127.0.0.1, carries the token only in X-APT-Token, times hops but /price, and re-reads the token once on a 401; fake fetch, file read and deadline.
 import { TRADE2_CLICK_CALL_BOUND_MS, type Result } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';
 import { createDaemonClient, type DaemonClientDeps } from './client.ts';
@@ -108,7 +108,7 @@ describe('daemon client', () => {
       '{"running":true,"atMs":5,"game":"poe2"}',
       null,
     ]);
-    // The trade hop outlasts the daemon's longest click call plus 5000 ms, past the 37 s wait seen in game (in-game 01.11 D4).
+    // The trade hop outlasts the daemon's longest click call plus 5000 ms, past the 37 s wait seen in game.
     const tradeMs = TRADE2_CLICK_CALL_BOUND_MS + 5000;
     expect(tradeMs).toBeGreaterThan(37_421);
     expect(world.sent.map(({ init, timeoutMs }) => [init.signal ?? null, timeoutMs])).toEqual([

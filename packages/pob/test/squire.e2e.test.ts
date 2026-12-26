@@ -1,4 +1,4 @@
-// @layer e2e. S40 R16a, S41 R9a, S43 R7a: the Squire on a real PoB: his numbers and gear apart from the player's, a change on him, a build and an import that give him no gear.
+// @layer e2e. The Squire on a real PoB: his numbers and gear apart from the player's, a change on him, a build and an import that give him no gear.
 import { join } from 'node:path';
 import { loadScaledMs } from '@exile-workbench/config/testing';
 import { describe, expect, it } from 'vitest';

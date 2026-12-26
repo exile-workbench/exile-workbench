@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// The text field (S14 HS6): shadcn-vue's input, 32 px, on the control fill with the input border.
+// The text field: shadcn-vue's input, 32 px, on the control fill with the input border.
 import type { HTMLAttributes } from 'vue';
 import { cn } from '../../lib/cn.ts';
 

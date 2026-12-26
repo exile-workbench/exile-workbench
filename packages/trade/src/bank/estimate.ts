@@ -1,4 +1,4 @@
-// The wait estimate (R18), a port of `Limiter.EstimateWait` (`Limiter.cs:554-632`): the windows simulated forward at the priority's capacity.
+// The wait estimate, a port of `Limiter.EstimateWait` (`Limiter.cs:554-632`): the windows simulated forward at the priority's capacity.
 import { capacityFor, type CapacityInput } from './capacity.ts';
 import { GATE_CEILING_MS } from './constants.ts';
 import type { LimitWindow } from './window.ts';

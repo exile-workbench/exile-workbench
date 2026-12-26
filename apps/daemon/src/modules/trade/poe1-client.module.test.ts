@@ -1,4 +1,4 @@
-// @layer module. S22 R9, R12 (and S25 AC8, owed): the trade module's peer tradeFor(game), the PoE1 client over the one transport, session and bank peers, its records in the real PoE1 archive of the test store pair.
+// @layer module. The trade module's peer tradeFor(game), the PoE1 client over the one transport, session and bank peers, its records in the real PoE1 archive of the test store pair.
 // eslint-disable-next-line no-restricted-imports -- the test owns a temp data dir and reads the archive files back
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -13,7 +13,7 @@ import type { BaseContext } from '../../define-module.ts';
 import { basePeers, storeWith, testModuleContext } from '../../module-context.testing.ts';
 import { tradeModule } from './index.ts';
 
-// A POESESSID of the cookie's form (32 hex): the session route refuses any other (S16 R44).
+// A POESESSID of the cookie's form (32 hex): the session route refuses any other.
 const SAVED_SESSION = '0123456789abcdef0123456789abcdef';
 
 const OWN = { id: 'own', account: null, exit: 'direct' } as const;

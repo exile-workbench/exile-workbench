@@ -1,4 +1,4 @@
-// @layer module. The handed migration folders (S5 R3, R5): store first, then price, trade, ninja, liquidity, jobs, shop-watch, market-watch, sales-watch, scanner, stash, agent and builds, each an existing folder holding its 0001 file.
+// @layer module. The handed migration folders: store first, then price, trade, ninja, liquidity, jobs, shop-watch, market-watch, sales-watch, scanner, stash, agent and builds, each an existing folder holding its 0001 file.
 // eslint-disable-next-line no-restricted-imports -- the test lists the real migration folders on disk
 import { readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';

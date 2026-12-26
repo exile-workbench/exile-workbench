@@ -1,4 +1,4 @@
-// @layer unit. S48 R45 / AC49: the stored prices of uniques by name, over a store that holds passes, and why there are none.
+// @layer unit. The stored prices of uniques by name, over a store that holds passes, and why there are none.
 import { LeagueIdSchema, type LeagueId } from '@exile-workbench/contracts';
 import type { NinjaPassRow, NinjaStore } from '@exile-workbench/store';
 import { describe, expect, it } from 'vitest';

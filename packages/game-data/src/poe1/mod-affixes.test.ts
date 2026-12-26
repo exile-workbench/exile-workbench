@@ -1,4 +1,4 @@
-// @layer unit. S28 R4a: the PoE1 affix table over the committed data/poe1 tables: a line's stat is its row's, and a
+// @layer unit. The PoE1 affix table over the committed data/poe1 tables: a line's stat is its row's, and a
 // conqueror's mod rolls on its base by PoB's tag of the row's influence.
 import { readFixture } from '@exile-workbench/config/testing';
 import { parseJson } from '@exile-workbench/contracts';

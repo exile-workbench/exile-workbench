@@ -1,4 +1,4 @@
-// @layer unit. S6 R17: the uniques an unidentified unique can be, in table order, one per refName, at most 20, and the pick among them.
+// @layer unit. The uniques an unidentified unique can be, in table order, one per refName, at most 20, and the pick among them.
 import { describe, expect, it } from 'vitest';
 import { readUniqueRecords, uniqueCandidates } from './unique-candidates.ts';
 

@@ -1,4 +1,4 @@
-// The account page read outside the client (S27 R11b): the request and family of the client's `account` kind (S16 R24) and its classifier, for one identity's own transport.
+// The account page read outside the client: the request and family of the client's `account` kind and its classifier, for one identity's own transport.
 import type { Family, Result } from '@exile-workbench/contracts';
 import type { TransportFailure, TransportRequest, TransportResponse } from '../bank/types.ts';
 import { classify } from './classify.ts';

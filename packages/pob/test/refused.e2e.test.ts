@@ -1,4 +1,4 @@
-// @layer e2e. S41 AC9, AC13, AC26, AC51: what `rank` and `try` say of a change the real PoB does not take, or takes in part.
+// @layer e2e. What `rank` and `try` say of a change the real PoB does not take, or takes in part.
 import { join } from 'node:path';
 import { loadScaledMs } from '@exile-workbench/config/testing';
 import { beforeAll, describe, expect, it } from 'vitest';

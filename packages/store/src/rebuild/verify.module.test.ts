@@ -1,5 +1,5 @@
-// @layer module. S9 R26, AC34, AC50: verify over a temp data folder written by openStore, beside a live store that holds daemon.lock.
-// eslint-disable-next-line no-restricted-imports -- AC34, AC50 build temp data dirs, copy one and read the lock file (S9 constraints)
+// @layer module. Verify over a temp data folder written by openStore, beside a live store that holds daemon.lock.
+// eslint-disable-next-line no-restricted-imports -- the test builds temp data dirs, copy one and read the lock file
 import { cpSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -124,7 +124,7 @@ describe('verify', () => {
     const store = await openStore({
       dataDir,
       game: 'poe2',
-      // Every module's tables, as the daemon opens them: verify reads each DERIVERS table (S12a R35).
+      // Every module's tables, as the daemon opens them: verify reads each DERIVERS table.
       migrations: fullSchemaFolders(),
       clocks: fakeClocks(wall),
       logger: silent,
@@ -174,7 +174,7 @@ describe('verify', () => {
       exit: 0,
       files: [
         { file: DAY_27, expected: 14, found: 14, state: 'ok' },
-        // my_listing_asks (S12a R35): these lines are of origin test, so its file derives and holds no row.
+        // my_listing_asks: these lines are of origin test, so its file derives and holds no row.
         { file: DAY_27, expected: 0, found: 0, state: 'ok' },
       ],
       reason: null,
@@ -195,7 +195,7 @@ describe('verify', () => {
       exit: 1,
       files: [
         { file: DAY_27, expected: 14, found: 11, state: 'differs' },
-        // my_listing_asks (S12a R35): these lines are of origin test, so its file derives and holds no row.
+        // my_listing_asks: these lines are of origin test, so its file derives and holds no row.
         { file: DAY_27, expected: 0, found: 0, state: 'ok' },
       ],
       reason: null,
@@ -221,7 +221,7 @@ describe('verify', () => {
     expect(report.exit).toBe(0);
     expect(report.reason).toBeNull();
     expect(report.files[0]).toEqual({ file: DAY_27, expected: 10, found: 10, state: 'ok' });
-    // Then my_listing_asks' files (S12a R35): nothing derives from lines of origin test.
+    // Then my_listing_asks' files: nothing derives from lines of origin test.
     expect(report.files.slice(1).map((f) => [f.file, f.state])).toEqual([
       [DAY_28, 'open'],
       [DAY_27, 'ok'],

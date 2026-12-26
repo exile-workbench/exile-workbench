@@ -1,6 +1,6 @@
-// @layer module. S1 contract-wide guards: AC1 (every parse function refuses bad input as a contract ResultErr, never a throw),
-// AC2 (loose GGG answers keep unknown members, strict PriceAnswer refuses one, loose bank bodies pass one) and AC25
-// (every exported schema has a passing fixture and a passing mutation row in all-cases.ts).
+// @layer module. Contract-wide guards: every parse function refuses bad input as a contract ResultErr, never a throw,
+// loose GGG answers keep unknown members, strict PriceAnswer refuses one, loose bank bodies pass one, and
+// every exported schema has a passing fixture and a passing mutation row in all-cases.ts.
 import { readFixture } from '@exile-workbench/config/testing';
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';
@@ -48,8 +48,6 @@ const list = (value: unknown, where: string): readonly unknown[] => {
 /** Follows `path` through nested objects. */
 const at = (value: unknown, path: readonly string[]): Record<string, unknown> =>
   path.reduce((v, key) => record(record(v, key)[key], key), record(value, 'root'));
-
-// ---- AC1 ----
 
 type ParseFunction = {
   readonly name: string;
@@ -126,8 +124,6 @@ const refusalProblems = (parser: ParseFunction): string[] =>
     const outcome = outcomeOf(parser, input);
     return outcome === 'refused' ? [] : [`${parser.name}(${label}) ${outcome}`];
   });
-
-// ---- AC25 ----
 
 /** Every exported schema without a passing fixture or a passing mutation row, and every failing row, by name. */
 const coverageGaps = (

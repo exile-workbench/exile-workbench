@@ -1,6 +1,6 @@
-// The grading run (S18 R3-R5, R7, R12, R26, R27, S30 R7-R9): five steps with every port injected, `progress k/5` on stdout, JSON lines on stderr, exit 0, 1 or 2.
+// The grading run: five steps with every port injected, `progress k/5` on stdout, JSON lines on stderr, exit 0, 1 or 2.
 import { createHash } from 'node:crypto';
-// eslint-disable-next-line no-restricted-imports -- R5 sweeps the run's scratch folder, R7 reads the rule folder
+// eslint-disable-next-line no-restricted-imports -- sweeps the run's scratch folder, reads the rule folder
 import { mkdir, readdir, readFile, rm } from 'node:fs/promises';
 import { constants } from 'node:os';
 import { join } from 'node:path';
@@ -36,12 +36,12 @@ export type RunDeps = {
   readonly stdout: (line: string) => void;
   readonly stderr: (line: string) => void;
   readonly setPriority: (priority: number) => void;
-  /** The snapshot seam (an open spy in AC13); the real one by default. */
+  /** The snapshot seam; the real one by default. */
   readonly snapshot?: typeof snapshotStateFile;
   readonly openRead?: typeof openReadConnection;
   /** The exit sweep's remover (a throwing one in the cleanup test); `node:fs/promises` rm by default. */
   readonly rm?: typeof rm;
-  /** The sweep's and the report's file calls (the spy of S30 AC9); `node:fs/promises` by default. */
+  /** The sweep's and the report's file calls; `node:fs/promises` by default. */
   readonly fs?: ReportFs & {
     readonly readdir: (path: string) => Promise<string[]>;
     readonly rm: (
@@ -80,7 +80,7 @@ const silentStore = {
 
 const sha256 = (bytes: Uint8Array): string => createHash('sha256').update(bytes).digest('hex');
 
-/** R7: the lock and every rule file of `--rules`, checked by pricing's pure checkRule. */
+/** The lock and every rule file of `--rules`, checked by pricing's pure checkRule. */
 const ruleNames = async (dir: string): Promise<readonly string[]> => {
   try {
     const names = await readdir(dir);
@@ -115,7 +115,7 @@ const ruleStep = async ({
   if (!checked.ok) {
     throw new StepStop(2, checked.error.code, checked.error.detail);
   }
-  // D-S30X-4: a run never grades under the other game's rule.
+  // A run never grades under the other game's rule.
   const { file, rule } = checked.value;
   if (rule.game !== game) {
     throw new StepStop(
@@ -127,7 +127,7 @@ const ruleStep = async ({
   return checked.value;
 };
 
-/** R5: every file and folder in the run's scratch folder removed before step 1. */
+/** Every file and folder in the run's scratch folder removed before step 1. */
 const sweep = async (tmp: string, deps: RunDeps): Promise<void> => {
   const fs = deps.fs ?? { mkdir, readdir, rm };
   await fs.mkdir(tmp, { recursive: true });
@@ -139,7 +139,7 @@ const sweep = async (tmp: string, deps: RunDeps): Promise<void> => {
 /** The exit's remover. */
 const removerOf = (deps: RunDeps) => deps.rm ?? deps.fs?.rm ?? rm;
 
-/** What runs at exit, last opened first (R5). */
+/** What runs at exit, last opened first. */
 type Exits = (() => void | Promise<void>)[];
 
 const openDb = async (tmp: string): Promise<GradingDb> => {
@@ -150,7 +150,7 @@ const openDb = async (tmp: string): Promise<GradingDb> => {
   return opened.value;
 };
 
-/** R12: the copy is the only file the child reads; a missing or refused source did not run. */
+/** The copy is the only file the child reads; a missing or refused source did not run. */
 const snapshotStep = async (
   deps: RunDeps,
   args: GradingArgs,
@@ -242,7 +242,7 @@ const runSteps = async ({ deps, args, exits }: Steps): Promise<Record<string, un
   return reportStep({ deps, args }, report, runStamp(startedAt, runId));
 };
 
-/** R26: the report file. Its `grading.report` line waits until after the clean-up, so it stays the last stderr line (R27). */
+/** The report file. Its `grading.report` line waits until after the clean-up, so it stays the last stderr line. */
 const reportStep = async (
   at: { readonly deps: RunDeps; readonly args: GradingArgs },
   report: GradeReport,
@@ -267,7 +267,7 @@ const reportStep = async (
 const detailOf = (error: unknown): string =>
   error instanceof Error ? error.message : String(error);
 
-/** R5: the snapshot copy and DuckDB's temp folder go at exit, whatever the outcome. A step that throws is one warn: the exit code stands. */
+/** The snapshot copy and DuckDB's temp folder go at exit, whatever the outcome. A step that throws is one warn: the exit code stands. */
 const cleanUp = async (at: Steps): Promise<void> => {
   const remove = removerOf(at.deps);
   const tempDir = join(pathsOf(at.args).tmp, 'duckdb');

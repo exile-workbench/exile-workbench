@@ -1,4 +1,4 @@
-// @layer unit. S4 Task 8 (R4): the sent stat rows of a search body, `Poe2TradeRequest.cs:253-400`.
+// @layer unit. The sent stat rows of a search body, `Poe2TradeRequest.cs:253-400`.
 import { describe, expect, it } from 'vitest';
 import type { StatFilter } from '../types.ts';
 import { statRows, type StatRows } from './stat-rows.ts';

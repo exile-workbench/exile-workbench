@@ -1,4 +1,4 @@
-// Test support (S4 R13): whole runs over a pool of listings with rolls, each search answered by the mins it asks for.
+// Test support: whole runs over a pool of listings with rolls, each search answered by the mins it asks for.
 import type { PriceRun, Trade2Listing } from '@exile-workbench/contracts';
 import { z } from 'zod';
 import type { StatFilter } from '../types.ts';

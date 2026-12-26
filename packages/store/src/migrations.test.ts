@@ -1,4 +1,4 @@
-// @layer unit. S5 R3: the runner applies only the handed folders, files by name, each file with its schema_migrations row in one transaction.
+// @layer unit. The runner applies only the handed folders, files by name, each file with its schema_migrations row in one transaction.
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import Database from 'better-sqlite3';

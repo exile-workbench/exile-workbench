@@ -1,4 +1,4 @@
-// @layer unit. S38 R19: the pack refuses to build while a process runs this checkout's daemon from apps/daemon/dist, and a listing that fails, times out or does not show the pack itself did not run, never a pass.
+// @layer unit. The pack refuses to build while a process runs this checkout's daemon from apps/daemon/dist, and a listing that fails, times out or does not show the pack itself did not run, never a pass.
 import { describe, expect, it } from 'vitest';
 import { refuseLiveDaemon } from './live-daemon.mjs';
 import { DidNotRun } from './smoke-vision.mjs';

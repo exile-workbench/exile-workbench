@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// HubNav (S14 R21, R27): the 200 px nav on the kit's Rail, one group per shown section, each screen a 32 px row link; the current one with aria-current=page. One tab stop, the arrow keys move inside.
+// HubNav: the 200 px nav on the kit's Rail, one group per shown section, each screen a 32 px row link; the current one with aria-current=page. One tab stop, the arrow keys move inside.
 import type { HubGame } from '@exile-workbench/contracts';
 import { Rail, RailItem } from '@exile-workbench/ui/components/rail';
 import type { NavSection } from './nav.ts';

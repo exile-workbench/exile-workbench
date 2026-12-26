@@ -1,4 +1,4 @@
-// @layer module (Fastify's ready touches timers). S15b AC2, R1: sales-answer.ts keeps the query and cursor and no answer schema, and GET /sales answers through the contracts SalesAnswerSchema.
+// @layer module (Fastify's ready touches timers). sales-answer.ts keeps the query and cursor and no answer schema, and GET /sales answers through the contracts SalesAnswerSchema.
 import { ID_MAX_LENGTH, ListingIdSchema, SalesAnswerSchema } from '@exile-workbench/contracts';
 import { fastify, type RouteOptions } from 'fastify';
 import { describe, expect, it } from 'vitest';

@@ -1,4 +1,4 @@
-// Builds the APT core bundle for Node (S23 R4, R5) into packages/game-data/generated/apt/ when it is missing or its key
+// Builds the APT core bundle for Node into packages/game-data/generated/apt/ when it is missing or its key
 // changed: ensureAptCoreBundle. It patches its own copy of vendor/apt (generated/apt-tree/) with patches/apt/*.patch,
 // as apps/overlay/build/build-vendor.mjs does for .build/vendor/, and never reads .build/ (the daemon builds on a clean tree).
 import { spawnSync } from 'node:child_process';
@@ -16,7 +16,7 @@ const APT_STUBS = {
   '@/web/background/Prices': 'stubs-apt/prices.ts',
   '@/web/background/Leagues': 'stubs-apt/leagues.ts',
   './Cache': 'stubs/cache.ts',
-  // apt/0008's PoE1 mount imports (D-S24X-18): the daemon has no overlay.
+  // apt/0008's PoE1 mount imports: the daemon has no overlay.
   '@ew/poe1-adapter/quick-config': 'stubs-apt/poe1-adapter.ts',
   '@ew/poe1-adapter/register': 'stubs-apt/poe1-adapter.ts',
   '@ew/poe1-adapter/Poe1QuickWidget.vue': 'stubs-apt/poe1-adapter.ts',
@@ -50,7 +50,7 @@ const ENTRY = [
   ['createTradeRequest', 'web/price-check/trade/pathofexile-trade.ts'],
 ] as const;
 
-/** The English data APT's init reads, relative to renderer/public/data/ (R6: `en` only). */
+/** The English data APT's init reads, relative to renderer/public/data/ (`en` only). */
 const DATA_FILES = [
   'item-drop.json',
   'patrons.json',
@@ -64,7 +64,7 @@ const DATA_FILES = [
   'en/stats-matcher.index.bin',
 ] as const;
 
-/** A bundle step that failed: `code` 1 a patch does not apply (named), 2 the step did not run (R5, build-vendor's codes). */
+/** A bundle step that failed: `code` 1 a patch does not apply (named), 2 the step did not run (build-vendor's codes). */
 export class AptBundleError extends Error {
   readonly code: 1 | 2;
 
@@ -111,7 +111,7 @@ const aptPin = (at: Layout): string => {
 
 const sha256 = (bytes: Uint8Array): string => createHash('sha256').update(bytes).digest('hex');
 
-/** R5: sha256 over the APT pin, the bundle scripts, every stub file and each patch's name and sha256. */
+/** sha256 over the APT pin, the bundle scripts, every stub file and each patch's name and sha256. */
 export const aptCoreKey = (root: string): string => {
   const at = layout(root);
   const hash = createHash('sha256').update(`apt ${aptPin(at)}\n`);

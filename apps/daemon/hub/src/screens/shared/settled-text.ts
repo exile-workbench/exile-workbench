@@ -1,4 +1,4 @@
-// useSettledText (S15a R18, S15c R23): a search field's text over a filter kept in the address: the filter takes it without the spaces round it once the typing rests, and the field follows the filter when the address moves (Back, a nav link).
+// useSettledText: a search field's text over a filter kept in the address: the filter takes it without the spaces round it once the typing rests, and the field follows the filter when the address moves (Back, a nav link).
 import { onUnmounted, ref, watch, type Ref } from 'vue';
 
 const REST_MS = 300;

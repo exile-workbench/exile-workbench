@@ -33,11 +33,11 @@ import { CROWD, freeWorkers, giveWay, POB_WORKER_BYTES } from './lib/processors.
 
 /** @typedef {import('./gate.mjs').Leg} Leg */
 
-// The whole suite took about 15 minutes on this machine (21.12.2026): a hang guard, not a speed check.
+// The whole suite took about 15 minutes: a hang guard, not a speed check.
 const VITEST_LIMIT_MS = 1_500_000;
 // Windows refuses a command line past 32767 characters.
 const FILTER_CHARS = 24_000;
-// 22.12.2026, a loaded machine: 700 files with most of the e2e ones passed the 25 minutes.
+// On a loaded machine 700 files with most of the e2e ones passed the 25 minutes.
 const RUN_FILES = 400;
 
 /**

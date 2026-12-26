@@ -1,3 +1,2 @@
-// The kit's select (S14 HS6): one component over Reka's parts, fed by its options.
-/** @public HS6 seam for the screens. */
+// The kit's select: one component over Reka's parts, fed by its options.
 export { default as Select, type SelectOption } from './Select.vue';

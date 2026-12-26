@@ -1,10 +1,10 @@
-// Test support: fast-check arbitraries for the walk's stat sets and scripted markets (S4 Testing: a fixed seed,
+// Test support: fast-check arbitraries for the walk's stat sets and scripted markets (a fixed seed,
 // printed by fast-check in the failure message).
 import fc from 'fast-check';
 import type { Refused, StatFilter } from '../types.ts';
 import { listingOf, type Market } from './market.ts';
 
-/** The one seed every S4 property test runs on: `fc.assert(..., { seed: PROPERTY_SEED })`. */
+/** The one seed every property test runs on: `fc.assert(..., { seed: PROPERTY_SEED })`. */
 export const PROPERTY_SEED = 28_102_026;
 
 // Property rows `buildQuery` ports with a min and a max and no option (`query/stat-rows.ts`).

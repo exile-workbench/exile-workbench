@@ -1,6 +1,6 @@
-// ninja_passes writes and reads (S8 R10, data): one insert per complete pass through the writer, the newest rows per league,
-// one row's payload. Never deleted (S5 R27). The one UPDATE is S17 R15's cold move in the insert's op: a league's payloads past its
-// newest 7 become '' (X56, the MUTABLE_TABLES entry), every body already an archive line.
+// ninja_passes writes and reads (data): one insert per complete pass through the writer, the newest rows per league,
+// one row's payload. Never deleted. The one UPDATE is the cold move in the insert's op: a league's payloads past its
+// newest 7 become '' (the MUTABLE_TABLES entry), every body already an archive line.
 import type Database from 'better-sqlite3';
 import {
   DummyDriver,
@@ -19,7 +19,7 @@ import type { ModuleTables } from '../generated/module-tables.ts';
 import type { SqlOp } from '../writer/ops.ts';
 import type { Writer } from '../writer/writer.ts';
 
-/** The ninja module's tables (S5 R5): every query here compiles only against them. */
+/** The ninja module's tables: every query here compiles only against them. */
 type NinjaDb = Pick<DB, ModuleTables['ninja']>;
 
 /** One stored pass, as read. */
@@ -34,7 +34,7 @@ export type NinjaStoreDeps = {
   readonly writer: Writer;
   /** Sees committed rows only (the read-only connection in the daemon). */
   readonly readDb: Database.Database;
-  /** S5 R25: times each read on the read connection. Untimed when absent. */
+  /** Times each read on the read connection. Untimed when absent. */
   readonly timed?: <T>(name: string, read: () => T) => T;
 };
 
@@ -43,17 +43,17 @@ export type NinjaStore = {
   readonly insertPass: (row: NinjaPassInsert) => Promise<Result<{ id: number }, StoreWriteError>>;
   /** The newest `n` rows of `league`, by `ts` then `id`, both descending. */
   readonly newest: (league: string, n: number) => Result<NinjaPassRow[], StoreReadError>;
-  /** S17 R17: the row's payload, `''` once moved cold, null for an unknown id. */
+  /** The row's payload, `''` once moved cold, null for an unknown id. */
   readonly payloadOf: (id: number) => Result<string | null, StoreReadError>;
 };
 
-/** S17 R15: a league keeps its newest 7 payloads in SQLite. */
+/** A league keeps its newest 7 payloads in SQLite. */
 const HOT_PAYLOADS = 7;
 
-/** A queued op's fixed share of the queue bound beside its text bytes (S5 R20). */
+/** A queued op's fixed share of the queue bound beside its text bytes. */
 const OP_OVERHEAD_BYTES = 64;
 
-// A compile-only Kysely: no driver ever runs a query, the compiled SQL runs on better-sqlite3 (S5 R6).
+// A compile-only Kysely: no driver ever runs a query, the compiled SQL runs on better-sqlite3.
 const ninjaDb = (): Kysely<NinjaDb> =>
   new Kysely<NinjaDb>({
     dialect: {
@@ -112,8 +112,8 @@ const textBytes = (row: NinjaPassInsert): number =>
 type PassOp = { readonly op: SqlOp; readonly inserted: { id: number | null } };
 
 /**
- * S17 R15: the league's payloads past its newest 7 become `''`. The `''` is SQL text (the `sql` template), never a bound
- * parameter: the statement guard admits only the literal for an `'empty'` column (S9 R2).
+ * The league's payloads past its newest 7 become `''`. The `''` is SQL text (the `sql` template), never a bound
+ * parameter: the statement guard admits only the literal for an `'empty'` column.
  */
 const coldMove = (league: string) =>
   ninjaDb()
@@ -132,7 +132,7 @@ const coldMove = (league: string) =>
     )
     .compile();
 
-/** One op that inserts one `ninja_passes` row, keeping its rowid for the caller, then moves the league's cold payloads (R15). */
+/** One op that inserts one `ninja_passes` row, keeping its rowid for the caller, then moves the league's cold payloads. */
 const insertPassOp = (row: NinjaPassInsert): PassOp => {
   const compiled = ninjaDb().insertInto('ninja_passes').values(row).compile();
   const moved = coldMove(row.league);
@@ -150,7 +150,7 @@ const insertPassOp = (row: NinjaPassInsert): PassOp => {
   return { op, inserted };
 };
 
-// S17 R16: one row's payload, '' once moved cold, null for an unknown id.
+// One row's payload, '' once moved cold, null for an unknown id.
 const payloadReader =
   (readDb: NinjaStoreDeps['readDb'], timed: NonNullable<NinjaStoreDeps['timed']>) =>
   (id: number): Result<string | null, StoreReadError> =>

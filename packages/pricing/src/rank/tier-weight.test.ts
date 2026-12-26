@@ -1,4 +1,4 @@
-// @layer unit. S4 R9 / AC12: tierWeight's base by best tier, the untiered weights and the depth factor.
+// @layer unit. tierWeight's base by best tier, the untiered weights and the depth factor.
 import { describe, expect, it } from 'vitest';
 import type { StatFilter } from '../types.ts';
 import { tierWeight } from './tier-weight.ts';

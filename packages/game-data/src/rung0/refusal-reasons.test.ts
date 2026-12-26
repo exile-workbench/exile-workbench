@@ -1,9 +1,9 @@
-// @layer unit. S19 R9, AC10: buildInput's refusal reasons stay the M1 set, unidentified-rare included, each one of S1's PriceRefusalReason.
+// @layer unit. buildInput's refusal reasons are a closed set, each one of the contract's PriceRefusalReason.
 import { PriceRefusalReasonSchema, type PriceRefusalReason } from '@exile-workbench/contracts';
 import { describe, expect, expectTypeOf, it } from 'vitest';
 import type { ItemRefusal } from './refusals.ts';
 
-// The M1 set of X36's ItemRefusal reasons; S19 adds none and keeps unidentified-rare for the old fixtures.
+// unidentified-rare stays for the old fixtures.
 const M1_REASONS = [
   'not-advanced',
   'not-ported',

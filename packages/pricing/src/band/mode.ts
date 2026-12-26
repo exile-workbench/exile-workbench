@@ -1,4 +1,4 @@
-// R28: the most repeated exact ask among the kept asks.
+// The most repeated exact ask among the kept asks.
 import type { CurrencyId } from '@exile-workbench/contracts';
 import { MIN_COMPARABLES } from '../constants.ts';
 

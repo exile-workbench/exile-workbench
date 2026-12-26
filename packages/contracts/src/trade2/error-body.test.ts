@@ -1,4 +1,4 @@
-// @layer unit. S1 R5 / AC5: a trade error body is recognised before the success schema, and its code and message are read as the old parser did.
+// @layer unit. A trade error body is recognised before the success schema, and its code and message are read as the old parser did.
 import { readFixture } from '@exile-workbench/config/testing';
 import { describe, expect, it } from 'vitest';
 import { runCase } from '../../fixtures/mutate.ts';

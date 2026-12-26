@@ -1,4 +1,4 @@
-// @layer module. S42 R33, AC61: over the real PoE2 item table, the uniques that are no sure price by name.
+// @layer module. Over the real PoE2 item table, the uniques that are no sure price by name.
 import { beforeAll, describe, expect, it } from 'vitest';
 import { bundledBuildDeps } from './build-deps.testkit.ts';
 import type { ItemName } from './item-names.ts';

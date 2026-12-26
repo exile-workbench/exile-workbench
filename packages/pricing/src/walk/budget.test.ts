@@ -1,4 +1,4 @@
-// @layer unit. S4 R11: the search budget is 10 while the droppable set is empty and 5 otherwise.
+// @layer unit. The search budget is 10 while the droppable set is empty and 5 otherwise.
 import { describe, expect, it } from 'vitest';
 import { MAX_SEARCHES, MAX_SEARCHES_IDENTITY } from '../constants.ts';
 import type { StatFilter } from '../types.ts';

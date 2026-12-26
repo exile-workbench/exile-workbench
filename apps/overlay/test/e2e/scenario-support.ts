@@ -36,7 +36,7 @@ const PageCases = z.object({
   cases: z.object({ ringExalted: z.object({ response: z.looseObject({}) }) }),
 });
 
-/** The S4 contract's ok answer for ring-rare.txt (40 exalted). */
+/** The pricing run contract's ok answer for ring-rare.txt (40 exalted). */
 export const okResponse = (): Record<string, unknown> => {
   const text = readFileSync(
     join(
@@ -205,7 +205,7 @@ export const toScale = async (
 
 const OverlayManifest = z.object({ version: z.string() });
 
-/** APT's tray code ran, against the stub only: one tray, its icon loaded, named with the root package.json's version (S38 R4), no real tray called, nothing opened on the host. */
+/** APT's tray code ran, against the stub only: one tray, its icon loaded, named with the root package.json's version, no real tray called, nothing opened on the host. */
 export const expectStubbedTray = (
   audit: Pick<Audit, 'trays' | 'realTrayCalls' | 'externalOpened'>,
   game: E2eGame = 'poe2',
@@ -217,13 +217,13 @@ export const expectStubbedTray = (
     {
       imageEmpty: false,
       tooltip: title,
-      // S16 R11 (patch apt/0006): the launcher's two items right after the title and separator.
+      // The launcher's two items right after the title and separator.
       menu: [
         title,
         '-',
         'Configure Exile Workbench...',
         'Open Hub',
-        // S24 R10 (patch apt/0006): the switch to the other game's overlay.
+        // The switch to the other game's overlay.
         game === 'poe1' ? 'Switch to PoE2' : 'Switch to PoE1',
         'Settings/League',
         'Open in Browser',

@@ -1,9 +1,9 @@
-// The store types generator and its gate leg (S5 R5): migrates <tmp>/schema.db, runs the kysely-codegen CLI on it,
+// The store types generator and its gate leg: migrates <tmp>/schema.db, runs the kysely-codegen CLI on it,
 // and writes (or with --verify compares byte for byte) packages/store/src/generated/{db.generated.ts,module-tables.ts}.
 // Run: `node apps/daemon/scripts/gen-store-types.ts [--verify]`. Exit 0 clean, 1 stale, 2 crashed or unmapped output.
-// eslint-disable-next-line no-restricted-imports -- the gen script runs the kysely-codegen CLI, which opens its own connection (S5 R5)
+// eslint-disable-next-line no-restricted-imports -- the gen script runs the kysely-codegen CLI, which opens its own connection
 import { spawnSync } from 'node:child_process';
-// eslint-disable-next-line no-restricted-imports -- the gen script owns its temp dir and the generated files (S5 R5)
+// eslint-disable-next-line no-restricted-imports -- the gen script owns its temp dir and the generated files
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
@@ -29,7 +29,7 @@ const PRINT_WIDTH = 100;
 // A codegen run that never exits is killed and reported as exit 2, so the gate leg and its test end.
 const CODEGEN_TIMEOUT_MS = 60_000;
 const NAME = /^[a-z_][a-z0-9_]*$/;
-// A module name may be kebab-case (S12a's shop-watch): written as a quoted key.
+// A module name may be kebab-case (the shop-watch module's shop-watch): written as a quoted key.
 const MODULE_NAME = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/;
 
 const keyOf = (module: string): string => (NAME.test(module) ? module : `'${module}'`);

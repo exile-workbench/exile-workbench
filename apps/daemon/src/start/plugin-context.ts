@@ -1,4 +1,4 @@
-// The plugin context (S48 D-S48-2, D-S48-9, D-S48-11, R7, R9, R22): plugin-api's PluginContext over a module's parts, routes held to the plugin's prefix and schemas, every handler, job tick and bus listener logged with the plugin's name, public writes counted, and the switch-off.
+// The plugin context: plugin-api's PluginContext over a module's parts, routes held to the plugin's prefix and schemas, every handler, job tick and bus listener logged with the plugin's name, public writes counted, and the switch-off.
 import type { FastifyBaseLogger, FastifyInstance, RouteOptions } from 'fastify';
 import { isCommandName } from '@exile-workbench/contracts/pob';
 import { PrioritySchema } from '@exile-workbench/contracts';
@@ -35,7 +35,7 @@ import { gameReadsOf } from './plugin-context-build.ts';
 import { guardOf, type At, type Guard } from './plugin-context-guard.ts';
 import { jobsOf } from './plugin-context-jobs.ts';
 
-/** R25, R26, R44: what a plugin reaches of the bank. */
+/** What a plugin reaches of the bank. */
 export type PluginBank = Pick<CheckedBank, 'acquire' | 'observe' | 'accessRestored'>;
 
 export type PluginContextParts = {
@@ -49,39 +49,39 @@ export type PluginContextParts = {
   readonly store: PluginPublicStore;
   readonly pluginStore: PluginStore;
   readonly host: LocalModuleHost;
-  /** R23: the bank's family table, null with no trade context. */
+  /** The bank's family table, null with no trade context. */
   readonly families: FamilyTable | null;
-  /** R24: S40's command list, null with no pob module. */
+  /** The pob module's command list, null with no pob module. */
   readonly commands: () => CommandRegistry | null;
   /** Null until the bank module registered. */
   readonly bank: () => PluginBank | null;
-  /** D-S48-13: whether an identity is one this plugin's `transports` handed. */
+  /** Whether an identity is one this plugin's `transports` handed. */
   readonly holds: (identity: string) => boolean;
-  /** R27: the settings module's held list of a game, null with no settings module. */
+  /** The settings module's held list of a game, null with no settings module. */
   readonly leagues: (game: Game) => PluginLeagues | null;
-  /** R29: the pob module's loaded build of a game, null with no pob module. */
+  /** The pob module's loaded build of a game, null with no pob module. */
   readonly build: (game: Game) => PluginBuild | null;
-  /** R35: the characters module's list of a game, empty with no such module. */
+  /** The characters module's list of a game, empty with no such module. */
   readonly characters: (game: Game) => readonly PluginCharacter[];
-  /** R39: the agent module's link door, null with no such module. */
+  /** The agent module's link door, null with no such module. */
   readonly buildSite: () => LinkDoor | null;
-  /** R45: the ninja module's stored prices of uniques, `off` with no such module. */
+  /** The ninja module's stored prices of uniques, `off` with no such module. */
   readonly uniquePrices: (game: Game, names: readonly string[]) => PluginUniquePrices;
 };
 
 export type IssuedContext = {
   readonly ctx: PluginBaseContext;
-  /** The register window closed: routes refuse from now on (R7). */
+  /** The register window closed: routes refuse from now on. */
   readonly endWindow: () => void;
-  /** D-S48-11: a register past its bound; every member refuses. */
+  /** A register past its bound; every member refuses. */
   readonly switchOff: () => void;
-  /** R22: the public store writes so far. */
+  /** The public store writes so far. */
   readonly writes: () => number;
 };
 
 const SCHEMA_PARTS = ['params', 'querystring', 'response'] as const;
 
-/** D-S48-9: the route's url under the plugin's prefix, and zod schemas for params, query, body and every answer. */
+/** The route's url under the plugin's prefix, and zod schemas for params, query, body and every answer. */
 const routeProblem = (name: string, options: RouteOptions): string | null => {
   const prefixes = [`/v1/plugins/${name}/`, `/hub/data/plugin-${name}/`];
   if (!prefixes.some((prefix) => options.url.startsWith(prefix))) {
@@ -105,7 +105,7 @@ const routeProblem = (name: string, options: RouteOptions): string | null => {
     : `route ${options.url} with a schema that is not zod`;
 };
 
-// R7, D-S48-9: a route inside the window, under the prefix, with zod schemas; its throw logged with the plugin's name.
+// A route inside the window, under the prefix, with zod schemas; its throw logged with the plugin's name.
 const routeOf =
   (parts: PluginContextParts, guard: Guard, at: At) =>
   (options: RouteOptions): void => {
@@ -151,7 +151,7 @@ const CALL_OPTIONS = z.strictObject({
   priority: z.unknown().exactOptional(),
 });
 
-// Review W1: a plugin asks at background only, so the user's background switch and ceiling hold it like any job.
+// A plugin asks at background only, so the user's background switch and ceiling hold it like any job.
 const identityOf = (raw: unknown): Result<string, string> => {
   const parsed = CALL_OPTIONS.safeParse(raw ?? {});
   if (!parsed.success) {
@@ -164,7 +164,7 @@ const identityOf = (raw: unknown): Result<string, string> => {
     : { ok: false, error: `priority ${String(priority)} refused: background only` };
 };
 
-// R25, R26, R44, D-S48-13: the bank request of a plugin call, or the rule it breaks; only own declared families and identities.
+// The bank request of a plugin call, or the rule it breaks; only own declared families and identities.
 const bankCallOf = (
   parts: PluginContextParts,
   { guard, declared }: { readonly guard: Guard; readonly declared: ReadonlySet<string> },
@@ -200,7 +200,7 @@ const bankCallOf = (
   };
 };
 
-// R23: `plugin.<plugin>.<name>` declared in the bank's table inside the register window; a refusal fails the plugin.
+// `plugin.<plugin>.<name>` declared in the bank's table inside the register window; a refusal fails the plugin.
 const tradeOf = (parts: PluginContextParts, guard: Guard): PluginBaseContext['trade'] => {
   const declared = new Set<string>();
   const ruleOf = (name: string, window: WindowSpec): string | null => {
@@ -236,7 +236,7 @@ const tradeOf = (parts: PluginContextParts, guard: Guard): PluginBaseContext['tr
         throw new Error(`trade acquire: ${request.error}`);
       }
       const bank = parts.bank();
-      // Review W2: switch-off and fail abort `ending`, so a grant still queued in the bank is withdrawn.
+      // Switch-off and fail abort `ending`, so a grant still queued in the bank is withdrawn.
       const withdrawn = AbortSignal.any([signal, guard.ending.signal]);
       return bank === null ? STOPPED_GRANT : bank.acquire(request.value, withdrawn);
     },
@@ -258,7 +258,7 @@ const tradeOf = (parts: PluginContextParts, guard: Guard): PluginBaseContext['tr
   };
 };
 
-// R24: the plugin's input checks the arguments; its throw is logged with the plugin's name and answered as the fault.
+// The plugin's input checks the arguments; its throw is logged with the plugin's name and answered as the fault.
 const addedCommand = <I>(
   parts: PluginContextParts,
   guard: Guard,
@@ -295,7 +295,7 @@ const addedCommand = <I>(
   };
 };
 
-// R24: `<plugin>_<name>` added to S40's list inside the register window; a name the contract refuses, a clash or a late call fails the plugin.
+// `<plugin>_<name>` added to the pob module's list inside the register window; a name the contract refuses, a clash or a late call fails the plugin.
 const agentOf = (parts: PluginContextParts, guard: Guard): PluginBaseContext['agent'] => {
   const refuse = (rule: string): never => {
     const error = new Error(`agent command: ${rule}`);
@@ -329,7 +329,7 @@ const agentOf = (parts: PluginContextParts, guard: Guard): PluginBaseContext['ag
   };
 };
 
-// R22: each public write counted and logged with the member and table.
+// Each public write counted and logged with the member and table.
 const storesOf = (
   parts: PluginContextParts,
   guard: Guard,
@@ -369,7 +369,7 @@ export const issuePluginContext = (given: PluginContextParts): IssuedContext => 
   const { name, logger } = given;
   const at = { plugin: name };
   const guard = guardOf(logger, at);
-  // W5: a plugin failed by the daemon or by itself keeps its routes but its commands answer off.
+  // A plugin failed by the daemon or by itself keeps its routes but its commands answer off.
   const parts: PluginContextParts = {
     ...given,
     status: {

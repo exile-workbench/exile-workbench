@@ -1,4 +1,4 @@
-// @layer module. S28 R6, AC7: the history headroom gate of both registered jobs over a real bank on a fake clock, the published
+// @layer module. The history headroom gate of both registered jobs over a real bank on a fake clock, the published
 // history windows of 17.10.2026 (5:60, 10:600, 15:10800).
 import type { BankStatus } from '@exile-workbench/contracts';
 import type { TestStore } from '@exile-workbench/store/testing';

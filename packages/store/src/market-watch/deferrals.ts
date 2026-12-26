@@ -1,4 +1,4 @@
-// The market-watch deferrals (S12b R7, X49): one upserted row per listing, its misses and its deferral. This file
+// The market-watch deferrals: one upserted row per listing, its misses and its deferral. This file
 // holds the module's only mutable statement, the upsert MUTABLE_TABLES lists for market_watch_deferrals.
 import type Database from 'better-sqlite3';
 import {
@@ -22,21 +22,21 @@ import type { DB } from '../generated/db.generated.ts';
 import type { ModuleTables } from '../generated/module-tables.ts';
 import type { SqlOp } from '../writer/ops.ts';
 
-/** The market-watch module's tables (S5 R5): every query here compiles only against them. */
+/** The market-watch module's tables: every query here compiles only against them. */
 type MarketWatchDb = Pick<DB, ModuleTables['market-watch']>;
 
 export type Deferral = {
   readonly misses: number;
   /** Wall ms, 0 = not deferred. */
   readonly deferredUntil: number;
-  /** The last miss's class (R6). */
+  /** The last miss's class. */
   readonly reason: string;
 };
 
-/** A queued op's fixed share of the queue bound beside its text bytes (S5 R20). */
+/** A queued op's fixed share of the queue bound beside its text bytes. */
 const OP_OVERHEAD_BYTES = 64;
 
-// A compile-only Kysely: no driver ever runs a query, the compiled SQL runs on better-sqlite3 (S5 R6).
+// A compile-only Kysely: no driver ever runs a query, the compiled SQL runs on better-sqlite3.
 export const marketWatchDb = (): Kysely<MarketWatchDb> =>
   new Kysely<MarketWatchDb>({
     dialect: {
@@ -100,7 +100,7 @@ const opOf = (row: DeferRow): SqlOp => {
   };
 };
 
-/** R7: one more miss. `untilMs` is computed by the caller from the row's misses (pricing's `deferredUntilOf`). */
+/** One more miss. `untilMs` is computed by the caller from the row's misses (pricing's `deferredUntilOf`). */
 export const deferOp = (d: {
   readonly league: LeagueId;
   readonly listingId: ListingId;
@@ -109,7 +109,7 @@ export const deferOp = (d: {
   readonly nowMs: number;
 }): SqlOp => opOf({ ...d, misses: 'add-one' });
 
-/** R7: a pass that wrote a row clears the listing's misses and its deferral. */
+/** A pass that wrote a row clears the listing's misses and its deferral. */
 export const resetOp = (r: {
   readonly league: LeagueId;
   readonly listingId: ListingId;
@@ -139,7 +139,7 @@ const readError = (detail: string): Result<never, StoreReadError> => ({
   error: { code: 'store.read', detail },
 });
 
-/** Every deferral row of the league keyed by listing id. A negative misses reads as 0 and is logged (failure matrix). */
+/** Every deferral row of the league keyed by listing id. A negative misses reads as 0 and is logged. */
 export const deferralsOf = (
   readDb: Database.Database,
   league: LeagueId,

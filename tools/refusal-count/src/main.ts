@@ -1,4 +1,4 @@
-// S19 R15 refusal-count: the composition root. Opens the store read-only (S9 R35), prints refused price_checks grouped, or --add copies one check into the corpus.
+// refusal-count: the composition root. Opens the store read-only, prints refused price_checks grouped, or --add copies one check into the corpus.
 // eslint-disable-next-line no-restricted-imports -- the CLI's one disk edge: it writes the corpus file and its SOURCE row
 import { appendFile, readFile, unlink, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
@@ -30,14 +30,14 @@ const CHECK_TEXT = 'price.check-text';
 const USAGE = 'usage: refusal-count --data-dir <path> [--add <rowId>] [--corpus <dir>]\n';
 
 const cliClocks = (): StoreClocks => ({
-  // eslint-disable-next-line no-restricted-properties -- the CLI's one clock for openReadOnly (S9 R35)
+  // eslint-disable-next-line no-restricted-properties -- the CLI's one clock for openReadOnly
   nowMs: () => Date.now(),
-  // eslint-disable-next-line no-restricted-properties -- the CLI's one clock for openReadOnly (S9 R35)
+  // eslint-disable-next-line no-restricted-properties -- the CLI's one clock for openReadOnly
   monoMs: () => performance.now(),
   // openReadOnly runs no writer and no paced read, so it never takes the hop.
   yieldMacrotask: async () => Promise.resolve(),
   setTimeout: (fn, ms) => {
-    // eslint-disable-next-line no-restricted-globals -- the CLI's one clock for openReadOnly (S9 R35)
+    // eslint-disable-next-line no-restricted-globals -- the CLI's one clock for openReadOnly
     const t = setTimeout(fn, ms);
     return () => {
       clearTimeout(t);

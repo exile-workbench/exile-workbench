@@ -1,4 +1,4 @@
-// @layer unit. S4 Task 9: the scripted-walk driver, the market factories and the arbitraries the walk's
+// @layer unit. The scripted-walk driver, the market factories and the arbitraries the walk's
 // property tests run on.
 import { ListingIdSchema, QueryIdSchema, type ListingId } from '@exile-workbench/contracts';
 import fc from 'fast-check';

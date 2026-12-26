@@ -1,4 +1,4 @@
-// fillFirstStart (S16 R9, R25): once per overlay start, an empty league of the chosen game is filled with that game's first challenge league and an absent own-accounts list with the session's account, in one PUT of the trade section; each failure is one log line, nothing is retried. With no contact stored it fills nothing (S38 R15): first-start.ts asks for it.
+// fillFirstStart: once per overlay start, an empty league of the chosen game is filled with that game's first challenge league and an absent own-accounts list with the session's account, in one PUT of the trade section; each failure is one log line, nothing is retried. With no contact stored it fills nothing: first-start.ts asks for it.
 import {
   challengeLeagueOf,
   isPlainEmail,
@@ -22,7 +22,7 @@ type Answer = Awaited<ReturnType<DaemonClient['status']>>;
 
 export type FillResult =
   | { readonly kind: 'kept' }
-  /** S38 R15: no contact stored, so the trade module is off and neither member can be read. */
+  /** No contact stored, so the trade module is off and neither member can be read. */
   | { readonly kind: 'no-contact' }
   | {
       readonly kind: 'written';
@@ -76,7 +76,7 @@ const parsed = <T>(
   return value.ok ? value : { ok: false, error: `the answer fails ${name}` };
 };
 
-/** Each game's league ids in GGG's order: PoE2's answer is `{ result }`, PoE1's a bare list (S22 R6). */
+/** Each game's league ids in GGG's order: PoE2's answer is `{ result }`, PoE1's a bare list. */
 const leagueIds = async (
   client: FillClient,
   game: GameProfile,
@@ -97,7 +97,7 @@ const leagueIds = async (
   return answer.ok ? { ok: true, value: answer.value.result.map((league) => league.id) } : answer;
 };
 
-/** R9, S16 A2: the list's challenge league by the one chooser the daemon's league watch uses, else GGG's first, or why none. */
+/** The list's challenge league by the one chooser the daemon's league watch uses, else GGG's first, or why none. */
 const firstLeague = async (
   client: FillClient,
   game: GameProfile,
@@ -112,7 +112,7 @@ const firstLeague = async (
     : { ok: true, value: league };
 };
 
-/** R25: the session's account as GGG names it, or why none. */
+/** The session's account as GGG names it, or why none. */
 const sessionAccount = async (client: FillClient): Promise<Result<string, string>> => {
   const answer = parsed(
     bodyOf('GET /trade2/account', await client.account()),
@@ -168,7 +168,7 @@ const readStart = async (client: FillClient, game: GameProfile): Promise<Result<
   const league = status.value.config?.[MEMBER[game]] ?? '';
   return {
     ok: true,
-    // R25: a non-empty stored list is the user's typed override, never read over.
+    // A non-empty stored list is the user's typed override, never read over.
     value: {
       leagueMissing: league === '',
       accountMissing: accounts.success && accounts.data.length === 0,
@@ -209,7 +209,7 @@ const fillOf = async (
   };
 };
 
-/** R9, R25: the one fill of this overlay start. */
+/** The one fill of this overlay start. */
 export const fillFirstStart = async (deps: FillDeps): Promise<FillResult> => {
   const start = await readStart(deps.client, deps.game);
   if (!start.ok) {
@@ -238,7 +238,7 @@ export const fillFirstStart = async (deps: FillDeps): Promise<FillResult> => {
     'SettingsPutAnswer',
   );
   if (!put.ok) {
-    // R9: one line per filled member.
+    // One line per filled member.
     for (const [line, value] of [
       [LEAGUE_LINE, filled.league],
       [ACCOUNT_LINE, filled.account],

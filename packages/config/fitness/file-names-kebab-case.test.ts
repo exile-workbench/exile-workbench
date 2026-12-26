@@ -1,4 +1,4 @@
-// @layer module. R20, TS-SHAPE-12: file and folder names are kebab-case and .vue components PascalCase, walked from the repo and planted trees.
+// @layer module. TS-SHAPE-12: file and folder names are kebab-case and .vue components PascalCase, walked from the repo and planted trees.
 import { describe, expect, it } from 'vitest';
 import { repoRoot, tree } from './cruise.ts';
 import { badNames } from './file-names.ts';

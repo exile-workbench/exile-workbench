@@ -1,4 +1,4 @@
-// @layer unit. S15a AC2, AC3, AC27, R2, R3, R6, R9, R10: the Status screen keeps its last answer under a failed read, reads at mount, per 5000 ms and on resync, one read at a time, asks only /status, and paints the game it is given.
+// @layer unit. The Status screen keeps its last answer under a failed read, reads at mount, per 5000 ms and on resync, one read at a time, asks only /status, and paints the game it is given.
 // @vitest-environment happy-dom
 import type { HubGame, Status, StoreHealth } from '@exile-workbench/contracts';
 import { mount } from '@vue/test-utils';

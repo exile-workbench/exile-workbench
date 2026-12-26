@@ -1,4 +1,4 @@
-// @layer unit. S13 R22, AC23: the blended key's formula and bounds, on the fixed seed fast-check prints on failure.
+// @layer unit. The blended key's formula and bounds, on the fixed seed fast-check prints on failure.
 import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { PROPERTY_SEED } from '../testing/arbitraries.ts';

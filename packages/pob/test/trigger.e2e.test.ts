@@ -1,4 +1,4 @@
-// @layer e2e. S40 R13, R14: what PoB says of a triggered main skill in both games, and which options stand at its own default.
+// @layer e2e. What PoB says of a triggered main skill in both games, and which options stand at its own default.
 import { loadScaledMs } from '@exile-workbench/config/testing';
 import { describe, expect, it } from 'vitest';
 import type { BuildFacts } from '../src/engine/protocol.ts';

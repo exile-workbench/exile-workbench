@@ -1,4 +1,4 @@
-// price_checks writes and the 48 h cache read (S5 R13, R14, R16): Kysely builds, better-sqlite3 runs synchronously (R6).
+// price_checks writes and the 48 h cache read: Kysely builds, better-sqlite3 runs synchronously.
 import type Database from 'better-sqlite3';
 import {
   DummyDriver,
@@ -21,11 +21,11 @@ import type { DB } from '../generated/db.generated.ts';
 import type { ModuleTables } from '../generated/module-tables.ts';
 import type { SqlOp } from '../writer/ops.ts';
 
-/** The pricing module's tables (S5 R5): every query here compiles only against them, AC12 type-checks with it. */
+/** The pricing module's tables: every query here compiles only against them. */
 export type PriceDb = Pick<DB, ModuleTables['price']>;
 
 export type AskRecord = {
-  /** `replay` is a cache hit the price module answers (S5), `reprice` a market-watch replay (S12b E-S12b-11). */
+  /** `replay` is a cache hit the price module answers, `reprice` a market-watch replay. */
   readonly kind: 'run' | 'replay' | 'refused' | 'hung_up' | 'reprice';
   readonly ts: number;
   readonly runId: string | null;
@@ -37,15 +37,15 @@ export type AskRecord = {
   readonly rung0Hash: string | null;
   readonly category: string | null;
   readonly status: PriceStatus | null;
-  /** The canonical PriceRun JSON, stored byte-equal (R13, X19). */
+  /** The canonical PriceRun JSON, stored byte-equal. */
   readonly answer: string | null;
   readonly answerV: number | null;
   readonly refusal: string | null;
   readonly searches: number;
   readonly fetches: number;
-  /** S12a R30: the pricing rules version the run used, null on a refused or hung_up row. */
+  /** The pricing rules version the run used, null on a refused or hung_up row. */
   readonly rulesV: number | null;
-  /** S12a R29, R30: the own-accounts key the run used, null on a refused or hung_up row. */
+  /** The own-accounts key the run used, null on a refused or hung_up row. */
   readonly ownKey: string | null;
 };
 
@@ -53,7 +53,7 @@ export type CachedQuery = {
   readonly league: LeagueId;
   readonly rung0Hash: string;
   readonly windowMs: number;
-  /** S12a R31: a row hits only under the same rules version and own-accounts key. */
+  /** A row hits only under the same rules version and own-accounts key. */
   readonly rulesV: number;
   readonly ownKey: string;
 };
@@ -66,16 +66,16 @@ export type CachedHit = {
   readonly answerV: number;
   readonly status: PriceStatus;
   readonly fromMemory: boolean;
-  /** S21 R7: the origin of the check this hit repeats (the row's column, or the held op's). */
+  /** The origin of the check this hit repeats (the row's column, or the held op's). */
   readonly origin: string;
 };
 
-/** Rows past this many ms ahead of now are outside the cache window (R14's future clamp). */
+/** Rows past this many ms ahead of now are outside the cache window (the future clamp). */
 const FUTURE_CLAMP_MS = 60_000;
-/** A queued op's fixed share of the queue bound beside its text bytes (R20). */
+/** A queued op's fixed share of the queue bound beside its text bytes. */
 const OP_OVERHEAD_BYTES = 64;
 
-// A compile-only Kysely: no driver ever runs a query, the compiled SQL runs on better-sqlite3 (R6).
+// A compile-only Kysely: no driver ever runs a query, the compiled SQL runs on better-sqlite3.
 export const priceDb = (): Kysely<PriceDb> =>
   new Kysely<PriceDb>({
     dialect: {
@@ -118,7 +118,7 @@ const rowOf = (rec: AskRecord): Insertable<PriceDb['price_checks']> => ({
   own_key: rec.ownKey,
 });
 
-/** One op that inserts one `price_checks` row, never an update (R13). */
+/** One op that inserts one `price_checks` row, never an update. */
 export const insertAskOp = (rec: AskRecord): SqlOp => {
   const row = rowOf(rec);
   const textBytes = [
@@ -146,7 +146,7 @@ export const insertAskOp = (rec: AskRecord): SqlOp => {
   };
 };
 
-/** S12b R4, R12: the columns market-watch reads of a price_checks row it links to, `answer` as stored text. */
+/** The columns market-watch reads of a price_checks row it links to, `answer` as stored text. */
 export type CheckRow = {
   readonly id: number;
   readonly ts: number;
@@ -251,7 +251,7 @@ const CachedRowSchema = z.object({
   origin: z.string(),
 });
 
-/** The 48 h cache (R14): the newest matching `run` row, or `Err(store.read)` on any read failure, never a miss. */
+/** The 48 h cache: the newest matching `run` row, or `Err(store.read)` on any read failure, never a miss. */
 export const queryCached = (
   readDb: Database.Database,
   q: CachedQuery,
@@ -281,7 +281,7 @@ export const queryCached = (
   if (found === undefined) {
     return { ok: true, value: null };
   }
-  // A run row without its answer breaks R13: an error, so the caller buys no search on a broken archive.
+  // A run row without its answer breaks the archive rule: an error, so the caller buys no search on a broken archive.
   const parsed = CachedRowSchema.safeParse(found);
   if (!parsed.success) {
     return readError(`price_checks row unreadable: ${parsed.error.message}`);

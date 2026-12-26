@@ -1,4 +1,4 @@
-// A Windows exit code in words (S16 R28, amended 09.12.2026): an NTSTATUS crash code as hex with its name when known, as hex alone otherwise, any other code as its number. Exports exitCodeText.
+// A Windows exit code in words: an NTSTATUS crash code as hex with its name when known, as hex alone otherwise, any other code as its number. Exports exitCodeText.
 
 /** The NTSTATUS codes a crashed Node process ends with most often (ntstatus.h). */
 const NTSTATUS_NAMES = {

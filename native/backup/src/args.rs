@@ -1,6 +1,6 @@
-//! The command line (S9 R6): `--data-dir <abs> --backup-dir <dir> --game poe1|poe2`, each once,
-//! and the operator's switch `--no-cap` (R38), nothing else. The backup folder is judged by the
-//! target guard, not here (R43).
+//! The command line: `--data-dir <abs> --backup-dir <dir> --game poe1|poe2`, each once,
+//! and the operator's switch `--no-cap`, nothing else. The backup folder is judged by the
+//! target guard, not here.
 use std::ffi::{OsStr, OsString};
 use std::fmt;
 use std::path::PathBuf;
@@ -10,7 +10,7 @@ const BACKUP_DIR: &str = "--backup-dir";
 const GAME: &str = "--game";
 const NO_CAP: &str = "--no-cap";
 
-/// Whether R38's cap holds this run. S10's job never passes `--no-cap`.
+/// Whether the cap holds this run. The jobs module's job never passes `--no-cap`.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Cap {
     /// The daily run: at most the cap of archive and vision bytes.
@@ -19,7 +19,7 @@ pub enum Cap {
     Uncapped,
 }
 
-/// A game whose store the program copies: every path it builds comes from [`Game::folder`] (S26 R2).
+/// A game whose store the program copies: every path it builds comes from [`Game::folder`].
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Game {
     /// Path of Exile 1.

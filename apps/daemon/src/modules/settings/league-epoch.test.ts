@@ -1,4 +1,4 @@
-// @layer unit. S16 A16 (amendment of 11.12.2026, review W1-W4): the league epoch per game and its meta store.
+// @layer unit. The league epoch per game and its meta store.
 import type { Game, Result } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';
 import {
@@ -93,7 +93,7 @@ describe('league epoch', () => {
     expect(m.state.writes).toBe(0);
   });
 
-  // Review W1 (11.12.2026): a pending write never makes the epoch Infinity: the readers keep a finite time.
+  // A pending write never makes the epoch Infinity: the readers keep a finite time.
   it('W3, W1: a failed write is logged, never thrown, the new epoch holds in memory at once, and the next read writes it', async () => {
     const m = memory({ poe2: stored(BEFORE, 5) });
     const keeper = createEpochKeeper(m.store, m.warn, T);

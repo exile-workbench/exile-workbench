@@ -1,6 +1,6 @@
-// @layer module. S21 R7, R13, R14, R15, AC6, AC12, AC13, AC32: the paid ask over the real GameData input, S4 scripted
-// (its onCall order is AC9's) and the trade facade faked: the progress frames per ask id, the cached answer's source, the
-// provisional never stored, and a progress failure that changes nothing.
+// @layer module. The paid ask over the real GameData input, the pricing run scripted and the trade facade faked:
+// the progress frames per ask id, the cached answer's source, the provisional never stored, and a progress failure
+// that changes nothing.
 import { fileURLToPath } from 'node:url';
 import { readFixture } from '@exile-workbench/config/testing';
 import {
@@ -61,7 +61,7 @@ const PRICED: readonly Trade2Listing[] = Array.from({ length: 10 }, (_, k) => ({
   item: {},
 }));
 
-/** S4 scripted: three searches, each with one fetch whose page goes to onPage, onCall before each command. */
+/** The pricing run scripted: three searches, each with one fetch whose page goes to onPage, onCall before each command. */
 const scriptedS4 = (pages: readonly (readonly Trade2Listing[])[]) => {
   const runs = { n: 0 };
   const run: typeof runPricing = async (_input, ctx, deps) => {
@@ -82,7 +82,7 @@ const scriptedS4 = (pages: readonly (readonly Trade2Listing[])[]) => {
   return { run, runs };
 };
 
-/** S3's facade: search n waits `hold(n)` between its admission and its grant, `waitOf(n)` its projected wait. */
+/** The trade client's facade: search n waits `hold(n)` between its admission and its grant, `waitOf(n)` its projected wait. */
 const facade = (opts: {
   readonly waitOf: (n: number) => number;
   readonly hold: (n: number, signal: AbortSignal | undefined) => Promise<boolean>;
@@ -336,7 +336,7 @@ describe('paid ask progress', () => {
 
   describe('cached source', () => {
     it('the newer held quick answer, then its committed row, then a lone market-watch row answer cachedFrom quick, quick and market-watch', async () => {
-      // S5's hits in turn (AC6's store side, R7, is the store's queries and memory-hits tests): held, committed, lone.
+      // The store's hits in turn (the store side: its queries and memory-hits tests): held, committed, lone.
       const hit = ({ origin, fromMemory }: { origin: string; fromMemory: boolean }) => ({
         rowId: 7,
         ts: NOW_MS - 120_000,

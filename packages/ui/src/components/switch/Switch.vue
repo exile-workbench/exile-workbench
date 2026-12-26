@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// The switch (S14 HS6): shadcn-vue's switch on Reka's SwitchRoot and SwitchThumb, on the accent when on. A press counts 4 px around it. Busy, it takes no press and keeps the keyboard focus, which a disabled control loses.
+// The switch: shadcn-vue's switch on Reka's SwitchRoot and SwitchThumb, on the accent when on. A press counts 4 px around it. Busy, it takes no press and keeps the keyboard focus, which a disabled control loses.
 import { SwitchRoot, SwitchThumb } from 'reka-ui';
 import { computed, type HTMLAttributes } from 'vue';
 import { cn } from '../../lib/cn.ts';

@@ -1,4 +1,4 @@
-// Whether two texts are the same words (S39 R9): a name missing from the data stands a word away from its neighbour, a misread one a letter away in some word: foldText, isSameWords.
+// Whether two texts are the same words: a name missing from the data stands a word away from its neighbour, a misread one a letter away in some word: foldText, isSameWords.
 
 /** A shorter word is noise beside the name, or `of`; a numeral says everything. */
 const MIN_WORD = 3;
@@ -14,7 +14,7 @@ const withoutDoubt = (word: string): string => {
   return tier !== word && /^[ivx]+$/.test(tier) ? 'q' : word;
 };
 
-/** R9: lower case, accents folded, `0` read as `o`, `1`, `l` and the strokes `[`, `]`, `|` as `i`; the other marks between the words stay, but for a doubted tier. */
+/** Lower case, accents folded, `0` read as `o`, `1`, `l` and the strokes `[`, `]`, `|` as `i`; the other marks between the words stay, but for a doubted tier. */
 export const foldText = (text: string): string =>
   text
     .toLowerCase()

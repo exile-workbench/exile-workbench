@@ -1,9 +1,9 @@
-// The deriver contract (S9 R24, R27): a table derived from archive lines, and the op that inserts a derived row only when its archive key is absent.
+// The deriver contract: a table derived from archive lines, and the op that inserts a derived row only when its archive key is absent.
 import type Database from 'better-sqlite3';
 import type { ArchiveRef } from '../archive/types.ts';
 import type { SqlOp } from '../writer/ops.ts';
 
-/** One table derived from archive lines (S9 data). */
+/** One table derived from archive lines. */
 export type Deriver<Row> = {
   readonly table: string;
   readonly streams: readonly string[];
@@ -18,15 +18,15 @@ export type Deriver<Row> = {
 /** Values better-sqlite3 binds. No `bigint`: the op's byte count is a `JSON.stringify`, which throws on one. */
 export type DerivedRow = Readonly<Record<string, string | number | null>>;
 
-/** `inserted()` answers the rows the op's last `run` inserted (S9 R28's repair report). */
+/** `inserted()` answers the rows the op's last `run` inserted (the repair report). */
 export type DerivedOp = SqlOp & { readonly inserted: () => number };
 
-/** A queued op's fixed share of the queue bound beside its row bytes (S5 R20), as `trade/ingest.ts`. */
+/** A queued op's fixed share of the queue bound beside its row bytes, as `trade/ingest.ts`. */
 const OP_OVERHEAD_BYTES = 64;
 const IDENTIFIER = /^[a-z_][a-z0-9_]*$/u;
 
 /** Identifiers come from code: a bad one is a code bug, not data, so it throws. */
-export const quoted = (name: string): string => {
+const quoted = (name: string): string => {
   if (!IDENTIFIER.test(name)) {
     throw new Error(`deriver identifier ${JSON.stringify(name)} is not [a-z_][a-z0-9_]*`);
   }
@@ -40,7 +40,7 @@ const absenceColumns = (deriver: Deriver<DerivedRow>): readonly string[] => [
   deriver.lineIndexColumn,
 ];
 
-/** R27: the lookup columns narrow by their index, the pointer columns decide. */
+/** The lookup columns narrow by their index, the pointer columns decide. */
 export const absenceSql = <Row extends DerivedRow>(deriver: Deriver<Row>): string => {
   const where = absenceColumns(deriver)
     .map((column) => `${quoted(column)} = ?`)
@@ -83,7 +83,7 @@ const statements = (db: Database.Database, deriver: Deriver<DerivedRow>): Statem
   };
 };
 
-/** One archive line's derived rows as one op, or null for no rows (S9 R27). Runs inside the writer's transaction, no `await`. */
+/** One archive line's derived rows as one op, or null for no rows. Runs inside the writer's transaction, no `await`. */
 export const deriveOp = <Row extends DerivedRow>(
   deriver: Deriver<Row>,
   rows: readonly Row[],

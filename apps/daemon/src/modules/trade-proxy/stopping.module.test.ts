@@ -1,5 +1,5 @@
-// @layer module. S7 R8: while the daemon stops, a /trade2 route, whose 5xx range is the trade error body, answers the
-// S1 503 body byte for byte, never a 500 from its schema.
+// @layer module. While the daemon stops, a /trade2 route, whose 5xx range is the trade error body, answers the
+// daemon's 503 body byte for byte, never a 500 from its schema.
 import { pino } from 'pino';
 import { describe, expect, it } from 'vitest';
 import { createServer } from '../../http/server.ts';

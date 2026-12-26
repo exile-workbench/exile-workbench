@@ -1,4 +1,4 @@
-// @layer unit. S14 R21, R22, R25, R27: the shell's frame: the tab names the screen and the game, an unknown address is corrected, the load reads each path once, and the screen list's pending and failed states.
+// @layer unit. The shell's frame: the tab names the screen and the game, an unknown address is corrected, the load reads each path once, and the screen list's pending and failed states.
 // @vitest-environment happy-dom
 import type { HubScreensAnswer } from '@exile-workbench/contracts';
 import { mount } from '@vue/test-utils';

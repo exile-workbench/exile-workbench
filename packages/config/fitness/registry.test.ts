@@ -1,4 +1,4 @@
-// @layer module. R20, TS-MOD-12: every module folder under apps/daemon/src/modules/ is imported by modules.ts, read from dependency-cruiser's graph of those files in the repo and in planted trees.
+// @layer module. TS-MOD-12: every module folder under apps/daemon/src/modules/ is imported by modules.ts, read from dependency-cruiser's graph of those files in the repo and in planted trees.
 import { describe, expect, it } from 'vitest';
 import {
   REGISTRY,

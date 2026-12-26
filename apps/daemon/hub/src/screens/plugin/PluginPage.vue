@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// PluginPage (S48 R13, R31, R32): one page of a plugin mounted in a host element, in its own screen or in a slot of a built-in one; a page that fails shows its line here and nowhere else, with Retry. A daemon that does not answer is said as that, and the page opens at the next hello. One that was left before it settled shows nothing.
+// PluginPage: one page of a plugin mounted in a host element, in its own screen or in a slot of a built-in one; a page that fails shows its line here and nowhere else, with Retry. A daemon that does not answer is said as that, and the page opens at the next hello. One that was left before it settled shows nothing.
 import { StatusSchema } from '@exile-workbench/contracts';
 import type { PluginView } from '@exile-workbench/contracts/plugins';
 import { Banner } from '@exile-workbench/ui/components/banner';
@@ -21,7 +21,7 @@ import {
 const props = defineProps<{
   name: string;
   page: () => Promise<PageAnswer>;
-  /** R31: what a slot hands its view. Absent = the plugin's own screen. */
+  /** What a slot hands its view. Absent = the plugin's own screen. */
   view?: PluginView;
 }>();
 

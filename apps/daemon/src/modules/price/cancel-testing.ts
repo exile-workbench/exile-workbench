@@ -1,5 +1,5 @@
-// The cancelled-run test doubles (S6 R23a, D-172a): S2's queue as AC54 pins it, a counting fake GGG, S3's real client
-// over both, and the paid ask's rig with its stop signal, log lines and a hook on each S3 call's session read.
+// The cancelled-run test doubles: the bank's queue, a counting fake GGG, the trade client's real client
+// over both, and the paid ask's rig with its stop signal, log lines and a hook on each trade client call's session read.
 import { fileURLToPath } from 'node:url';
 import { LeagueIdSchema, type LeagueId } from '@exile-workbench/contracts';
 import { ensureEe2CoreBundle } from '@exile-workbench/game-data/build';
@@ -55,7 +55,7 @@ const ninjaOf = () => ninjaWith(archivedRates(NOW_MS));
 
 type Job = { readonly signal: AbortSignal; readonly grant: () => void };
 
-/** S2's queue as AC54 pins it: a queued acquire answers `stopped` on its signal's abort and leaves; `open` grants at once. */
+/** The bank's queue: a queued acquire answers `stopped` on its signal's abort and leaves; `open` grants at once. */
 const queueingBank = () => {
   const waiting: Job[] = [];
   const mode = { open: false, onGrant: (): void => undefined };
@@ -150,7 +150,7 @@ const fakeGgg = (answer: () => TransportResponse = NO_LISTINGS) => {
   };
 };
 
-/** Runs before each S3 call's session read, with the call's number from 1. */
+/** Runs before each trade client call's session read, with the call's number from 1. */
 type OnSession = { at: (n: number) => void };
 
 const clientOf = ({
@@ -191,7 +191,7 @@ const clientOf = ({
   });
 };
 
-/** S27: another identity every request is sent on first, and a bank that answers by identity. */
+/** Another identity every request is sent on first, and a bank that answers by identity. */
 type Other = { readonly transport: TradeTransport; readonly acquire: AcquireOf };
 type AcquireOf = (req: BankRequest) => Promise<Grant>;
 

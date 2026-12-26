@@ -1,4 +1,4 @@
-// @layer unit. S17 R18, AC19: EE2's namespace map names the 23 types of the blob in NINJA_TYPES order.
+// @layer unit. EE2's namespace map names the 23 types of the blob in NINJA_TYPES order.
 import { NINJA_TYPES, NINJA_UNIQUE_TYPES, parseJson } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';

@@ -1,7 +1,7 @@
-// R21: the floor sweep (`src/Ladder/Suggest/SuggestLadder.Floor.cs:37-190`). Each candidate is left out once
+// The floor sweep (`src/Ladder/Suggest/SuggestLadder.Floor.cs:37-190`). Each candidate is left out once
 // with every identity roll back at its softened value; the floor is the subset with the highest measured
-// band_low, as the item carries everything each subset carries. One search stays reserved for R22. The winner is
-// checked for asks the site's currency order hides (R48): a low that falls under another subset's loses to it.
+// band_low, as the item carries everything each subset carries. One search stays reserved for the final fetch. The winner is
+// checked for asks the site's currency order hides: a low that falls under another subset's loses to it.
 import {
   ChaosSchema,
   type Chaos,
@@ -21,13 +21,13 @@ import type { RunState } from './state.ts';
 
 /**
  * The summary context and the rung the walk held before the sweep (restored when nothing prices); its query id is
- * null when it answered 0 (S1 R6).
+ * null when it answered 0.
  */
 export type FloorContext = SummaryContext & { readonly held: FloorRung };
 
 /**
  * `floor`: the walk ends on `rung`. `unpriced`: the pre-sweep active set is back and `rung` is the pre-sweep
- * one. `error`: a search failed and the run ends by R40. `fetchFailures` is for the driver to count (R40).
+ * one. `error`: a search failed and the run ends by its class. `fetchFailures` is for the driver to count.
  */
 export type FloorOutcome =
   | { readonly kind: 'not-entered' }
@@ -35,7 +35,7 @@ export type FloorOutcome =
   | { readonly kind: 'unpriced'; readonly rung: FloorRung; readonly fetchFailures: number }
   | { readonly kind: 'error'; readonly error: CallError; readonly fetchFailures: number };
 
-/** R21's winner: the highest measured low, the first of a tie, never a failed or unpriced subset. */
+/** The winner: the highest measured low, the first of a tie, never a failed or unpriced subset. */
 export const pickBestFloor = (
   subsets: readonly { readonly low: number | null; readonly failed?: boolean }[],
 ): number | null => {
@@ -105,7 +105,7 @@ export function* floorSearch(
     queryId: result.answer.id ?? null,
     ids: result.answer.result,
     total: totalOf(result),
-    // A body the run already searched buys no row (R3).
+    // A body the run already searched buys no row.
     stepIndex: state.steps.length > rowsBefore ? rowsBefore : -1,
   };
 }
@@ -128,7 +128,7 @@ type Candidate = {
 const lowOf = ({ band }: Summary): Chaos | null =>
   band === null ? null : ChaosSchema.parse(band.low);
 
-/** Fetches a subset's first `SUBSET_PAGE` ids; null for a failed fetch (R40). */
+/** Fetches a subset's first `SUBSET_PAGE` ids; null for a failed fetch. */
 function* subsetPage(
   state: RunState,
   rung: FloorRung,
@@ -139,7 +139,7 @@ function* subsetPage(
   return completePage(yield* fetchStep(state, rung.queryId, rung.ids.slice(0, SUBSET_PAGE)));
 }
 
-/** StatFilter is immutable: a restored roll is a new object, so its map entries move with it (Task 12). */
+/** StatFilter is immutable: a restored roll is a new object, so its map entries move with it. */
 const moveEntries = (state: RunState, before: StatFilter, after: StatFilter): void => {
   const roll = state.identityRolls.get(before);
   if (roll !== undefined) {
@@ -153,7 +153,7 @@ const moveEntries = (state: RunState, before: StatFilter, after: StatFilter): vo
   }
 };
 
-/** The winner's page topped up to `FETCH_LIMIT` with one fetch; null for a failed one (R40). */
+/** The winner's page topped up to `FETCH_LIMIT` with one fetch; null for a failed one. */
 function* topUp(
   state: RunState,
   winner: Candidate,
@@ -167,7 +167,7 @@ function* topUp(
 }
 
 /**
- * R21, R48: the best subset once its page was topped up and checked for hidden asks. A sweep that lowers its low hands
+ * The best subset once its page was topped up and checked for hidden asks. A sweep that lowers its low hands
  * the pick to the next best; each subset is checked once, so this ends. Null when none prices.
  */
 function* sweptWinner(
@@ -229,7 +229,7 @@ const takeWinner = (
 };
 
 /**
- * R21: runs once, in floor mode, with no identity roll left to relax, at least 2 candidates (the active set in
+ * Runs once, in floor mode, with no identity roll left to relax, at least 2 candidates (the active set in
  * drop order) and room for at least 2 searches. It searches the first `room - 1` candidates.
  */
 export function* floorSweep(

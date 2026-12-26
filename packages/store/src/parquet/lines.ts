@@ -1,4 +1,4 @@
-// The stream line reader (S18 R11): every readable line of a stream's days in day order, from a fresh Parquet day or else the JSONL, in batches of at most one chunk.
+// The stream line reader: every readable line of a stream's days in day order, from a fresh Parquet day or else the JSONL, in batches of at most one chunk.
 import { join } from 'node:path';
 import { dayOf } from '../archive/day-file.ts';
 import type { ArchiveFs } from '../archive/port.ts';
@@ -10,7 +10,7 @@ import { parquetSourceBytes, sqlPath } from './compact.ts';
 // As readLinesPaced's chunk: a Parquet day is read in offset ranges of this many JSONL bytes.
 const RANGE_BYTES = 1_048_576;
 
-/** A line with its JSONL pointer: a Parquet file is never a pointer target (R11). */
+/** A line with its JSONL pointer: a Parquet file is never a pointer target. */
 export type StreamLine = { readonly file: string; readonly offset: number; readonly text: string };
 
 export type StreamLinesOptions = {
@@ -61,7 +61,7 @@ const fromJsonl = async (opts: StreamLinesOptions, day: string): Promise<void> =
   }
 };
 
-/** R11: a day reads from `<day>.parquet` when its `ew.source_bytes` equals the JSONL size, else from the JSONL, counting `stale` for a Parquet passed over. */
+/** A day reads from `<day>.parquet` when its `ew.source_bytes` equals the JSONL size, else from the JSONL, counting `stale` for a Parquet passed over. */
 export const streamLines = async (
   opts: StreamLinesOptions,
 ): Promise<{ readonly stale: number }> => {

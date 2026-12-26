@@ -1,4 +1,4 @@
-// @layer unit. S13 R22, R24, AC24: the blended key reads the value key's row before the trade id's.
+// @layer unit. The blended key reads the value key's row before the trade id's.
 import { describe, expect, it } from 'vitest';
 import { blendedKey, keyedStat } from './blend.ts';
 

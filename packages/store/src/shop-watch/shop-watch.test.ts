@@ -1,4 +1,4 @@
-// @layer unit. The shop-watch store's recordPoll (S12a R17) over a fake writer: the committed poll id, a refused op's error.
+// @layer unit. The shop-watch store's recordPoll over a fake writer: the committed poll id, a refused op's error.
 import { describe, expect, it } from 'vitest';
 import { LeagueIdSchema, ListingIdSchema } from '@exile-workbench/contracts';
 import { FakeMonoClock, FakeWallClock, fakeStoreClocks } from '../../testing/fake-clocks.ts';

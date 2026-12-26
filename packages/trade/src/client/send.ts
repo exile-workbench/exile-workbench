@@ -1,4 +1,4 @@
-// The single-request pipeline (S3 R4, R8, R9, R16-R18, R20, R21): the only place that calls `acquire`,
+// The single-request pipeline: the only place that calls `acquire`,
 // `send`, `observe` and the archive append, once each per request.
 import { TRADE_PATH_FAMILY } from '@exile-workbench/contracts';
 import type { Family, Game, LeagueId, Priority, QueryId, Result } from '@exile-workbench/contracts';
@@ -29,7 +29,7 @@ import type { ArchiveRef, ClientError, Parsed, Refused, SendKind, Withdrawable }
 import { bankRefusalReason, isRequestKind } from './types.ts';
 
 /**
- * R17: a request times out this long after it is handed to the transport. Verified live: not yet
+ * A request times out this long after it is handed to the transport. Verified live: not yet
  * (source: the old client's `TradeEgressPolicy.cs:26-28`).
  */
 export const REQUEST_TIMEOUT_MS = 30_000;
@@ -44,11 +44,11 @@ export type ObserveAnswer = (o: ObserveInput) => void;
 export type SendDeps = {
   readonly acquire: AcquireGrant;
   readonly observe: ObserveAnswer;
-  /** The transport the root built (S2 X14): home, every request's default. */
+  /** The transport the root built: home, every request's default. */
   readonly transport: TradeTransport;
-  /** S27 R15: the other transports a chooser may name. Absent = none. */
+  /** The other transports a chooser may name. Absent = none. */
   readonly others?: readonly TradeTransport[];
-  /** S27 R15: absent = every request goes on `transport`. */
+  /** Absent = every request goes on `transport`. */
   readonly choose?: TransportChooser;
   readonly session: SessionSource;
   readonly appendRecord: AppendTradeRecord;
@@ -57,10 +57,10 @@ export type SendDeps = {
   readonly clock: { readonly mono: MonotonicClock; readonly wall: WallClock };
   /** A unique record id per sent request. */
   readonly rng: () => string;
-  /** The User-Agent home's transport sends (R2), for the record's request headers. */
+  /** The User-Agent home's transport sends, for the record's request headers. */
   readonly userAgent: string;
   readonly log: Pick<BankLog, 'warn'>;
-  /** S22 R7 (D-S22-4): the game of every record; absent = `poe2`, as every trade2 caller builds it. */
+  /** The game of every record; absent = `poe2`, as every trade2 caller builds it. */
   readonly game?: Game;
 };
 
@@ -68,24 +68,24 @@ export type SendSpec<K extends SendKind> = {
   readonly kind: K;
   readonly priority: Priority;
   readonly origin: string;
-  /** Cancels the whole request (R16). */
+  /** Cancels the whole request. */
   readonly signal: AbortSignal;
-  /** Aborts only a waiting acquire; once granted, only `signal` cancels (Task 9, AC30). */
+  /** Aborts only a waiting acquire; once granted, only `signal` cancels. */
   readonly acquireSignal?: AbortSignal;
-  /** S21 R12: the bank's admission hooks, handed to acquire. */
+  /** The bank's admission hooks, handed to acquire. */
   readonly hooks?: AcquireHooks;
-  /** A validated request (R7): the path built by `paths.ts`, the body exact. */
+  /** A validated request: the path built by `paths.ts`, the body exact. */
   readonly request: TransportRequest;
   readonly league: LeagueId | null;
   readonly queryId: QueryId | null;
   readonly parentId: string | null;
   readonly chunk: { readonly index: number; readonly of: number } | null;
   /**
-   * R13: told a failed answer as soon as the bank has observed it, before the archive is awaited, so a stop reaches the
+   * Told a failed answer as soon as the bank has observed it, before the archive is awaited, so a stop reaches the
    * acquires that observe may release. Not told of an attempt home is asked once more for.
    */
   readonly onError?: (error: ClientError) => void;
-  /** S27 R16: the body names the user's own account, so the request leaves from home only. Required: no caller forgets it. */
+  /** The body names the user's own account, so the request leaves from home only. Required: no caller forgets it. */
   readonly namesOwnAccount: boolean;
 };
 
@@ -94,21 +94,21 @@ export type SendOutcomeAs<A> = {
   readonly result: Result<A, ClientError>;
   readonly archived: ArchiveRef | null;
   readonly recordId: string | null;
-  /** S27 R17: another identity's attempt ended in a way home is asked once more for. */
+  /** Another identity's attempt ended in a way home is asked once more for. */
   readonly retried: boolean;
 };
 
 export type SendOutcome<K extends SendKind> = SendOutcomeAs<Parsed<K>>;
 
-// The four path-named kinds take the table the extension's tap shares (S32 R11), the rest are booked here.
+// The four path-named kinds take the table the extension's tap shares, the rest are booked here.
 const FAMILY: Readonly<Record<SendKind, Family>> = {
   ...TRADE_PATH_FAMILY,
   leagues: 'trade-data',
   'trade-data': 'trade-data',
-  // S16 R24: no account family exists, the read rides the leagues' family.
+  // No account family exists, the read rides the leagues' family.
   account: 'trade-data',
   stash: 'stash-items',
-  // S35 R2: get-items is metered with the stash endpoint, the list and the passives on the character family.
+  // get-items is metered with the stash endpoint, the list and the passives on the character family.
   'character-list': 'character',
   'character-items': 'stash-items',
   'character-passives': 'character',
@@ -117,9 +117,9 @@ const FAMILY: Readonly<Record<SendKind, Family>> = {
 export const familyOf = (kind: SendKind): Family => FAMILY[kind];
 
 const ACCEPT = 'application/json';
-/** S22 R7: deps of no game are PoE2's. */
+/** Deps of no game are PoE2's. */
 const DEFAULT_GAME = 'poe2';
-/** S27 R17: the record of a non-home transport that names no User-Agent: never home's. */
+/** The record of a non-home transport that names no User-Agent: never home's. */
 const UNKNOWN_AGENT = 'unknown';
 
 const unsent = <A>(error: ClientError): SendOutcomeAs<A> => ({
@@ -135,7 +135,7 @@ const refused = (
   retryAfterMs: number | null = null,
 ): Refused => ({ kind: 'refused', reason, retryAfterMs, detail });
 
-/** S21 R12: a call's bank hooks as a SendSpec member, absent when it has none. */
+/** A call's bank hooks as a SendSpec member, absent when it has none. */
 export const hooksOf = (input: Withdrawable): { readonly hooks?: AcquireHooks } =>
   input.onAdmitted === undefined && input.onGranted === undefined
     ? {}
@@ -146,7 +146,7 @@ export const hooksOf = (input: Withdrawable): { readonly hooks?: AcquireHooks } 
         },
       };
 
-/** The one aborted failure every client path returns (R16). */
+/** The one aborted failure every client path returns. */
 export const abortedFailure = (detail: string): TransportFailure =>
   transportFailure('aborted', detail);
 
@@ -157,7 +157,7 @@ const isAborted = (signal: AbortSignal): boolean => signal.aborted;
 const isDone = <K extends SendKind>(spec: SendSpec<K>): boolean =>
   spec.signal.aborted || spec.acquireSignal?.aborted === true;
 
-/** R4: the refusal names the broken rule, never the value. */
+/** The refusal names the broken rule, never the value. */
 const sessionRefusal = async (session: SessionSource): Promise<Refused | null> => {
   const read = await session();
   if (!read.ok) {
@@ -176,10 +176,10 @@ type Asking = { readonly candidates: Candidates; readonly hooks: AcquireHooks | 
 
 const notGranted = (error: ClientError): Granted => ({ ok: false, error });
 
-/** S27 R16: the transports to ask, in order; the one call of the request's chooser. */
+/** The transports to ask, in order; the one call of the request's chooser. */
 const candidatesOf = <K extends SendKind>(deps: SendDeps, spec: SendSpec<K>): Candidates => {
   const kind: SendKind = spec.kind;
-  // S35 R2, X97: the character window stays on the default identity; no chooser is asked.
+  // The character window stays on the default identity; no chooser is asked.
   if (!isRequestKind(kind)) {
     return [deps.transport];
   }
@@ -197,17 +197,17 @@ const candidatesOf = <K extends SendKind>(deps: SendDeps, spec: SendSpec<K>): Ca
   });
 };
 
-/** S27 R17: home's session is checked only when home is asked; another identity's cookie is its transport's own. */
+/** home's session is checked only when home is asked; another identity's cookie is its transport's own. */
 const homeRefusal = async (deps: SendDeps, asked: TradeTransport): Promise<Refused | null> =>
   asked === deps.transport ? sessionRefusal(deps.session) : null;
 
-/** R8, R16: a grant, or the error the call returns without sending. S27 R17: the bank's refusal asks the second candidate once. */
+/** A grant, or the error the call returns without sending. The bank's refusal asks the second candidate once. */
 const grantFor = async <K extends SendKind>(
   deps: SendDeps,
   spec: SendSpec<K>,
   { candidates: [first, second], hooks }: Asking,
 ): Promise<Granted> => {
-  // R13: after a stop no further grant is asked.
+  // After a stop no further grant is asked.
   if (spec.acquireSignal?.aborted === true) {
     return notGranted(transportFailure('aborted', 'stopped before a grant'));
   }
@@ -249,7 +249,7 @@ const grantFor = async <K extends SendKind>(
   );
 };
 
-/** R4, R16, R21, R8 in order: every check that refuses before anything is sent. `only` = the one transport to ask (S27 R17's retry). */
+/** In order, every check that refuses before anything is sent. `only` = the one transport to ask (the retry). */
 const preflight = async <K extends SendKind>(
   deps: SendDeps,
   spec: SendSpec<K>,
@@ -258,7 +258,7 @@ const preflight = async <K extends SendKind>(
   if (spec.signal.aborted) {
     return notGranted(transportFailure('aborted', 'aborted before a grant'));
   }
-  // S21 R12: the admission hooks ran for the first grant, so a retry has none.
+  // The admission hooks ran for the first grant, so a retry has none.
   const asking: Asking =
     only === undefined
       ? { candidates: candidatesOf(deps, spec), hooks: spec.hooks }
@@ -278,7 +278,7 @@ const preflight = async <K extends SendKind>(
   return grantFor(deps, spec, asking);
 };
 
-/** R9: every answer is observed once, with `status: null` when none came. */
+/** Every answer is observed once, with `status: null` when none came. */
 const observeSent = (deps: SendDeps, spec: SendSpec<SendKind>, sent: Sent): void => {
   deps.observe({
     identity: deps.transport.identity.id,
@@ -310,7 +310,7 @@ const recordQueryId = <K extends SendKind, A extends object | string>(
     : null;
 };
 
-/** The search and exchange answers carry a schema-checked `id` (S1). The account page is text and carries none. */
+/** The search and exchange answers carry a schema-checked `id`. The account page is text and carries none. */
 const hasQueryId = (answer: object | string): answer is { readonly id: QueryId } =>
   typeof answer === 'object' && typeof Reflect.get(answer, 'id') === 'string';
 
@@ -370,17 +370,17 @@ type Attempt<K extends SendKind, A> = {
   readonly classifyAnswer: (response: TransportResponse) => ClassifiedAs<A>;
 };
 
-/** One granted send: the outcome, and whether home may be asked once more for it (S27 R17). */
+/** One granted send: the outcome, and whether home may be asked once more for it. */
 const attemptOn = async <K extends SendKind, A extends object | string>(
   client: SendDeps,
   granted: TradeTransport,
   { spec, classifyAnswer }: Attempt<K, A>,
 ): Promise<{ readonly outcome: SendOutcomeAs<A>; readonly retry: boolean }> => {
-  // S27 R17: the send, the observe and the record all name the granted identity, the record its User-Agent.
+  // The send, the observe and the record all name the granted identity, the record its User-Agent.
   const onHome = granted === client.transport;
   const userAgent = onHome ? client.userAgent : (granted.userAgent ?? UNKNOWN_AGENT);
   const deps: SendDeps = { ...client, transport: granted, userAgent };
-  // An abort while the grant was handed over: nothing is sent, the grant is observed unanswered (R9).
+  // An abort while the grant was handed over: nothing is sent, the grant is observed unanswered.
   if (isAborted(spec.signal)) {
     const aborted = transportFailure('aborted', 'aborted after the grant, nothing sent');
     observeSent(deps, spec, { ok: false, error: aborted });
@@ -394,7 +394,7 @@ const attemptOn = async <K extends SendKind, A extends object | string>(
   const durationMs = deps.clock.mono.now() - startedAt;
   observeSent(deps, spec, sent);
   const retry = !onHome && retriesOnHome(sent);
-  // R20: the transport was not ready and sent nothing, so no record and no count.
+  // The transport was not ready and sent nothing, so no record and no count.
   if (!sent.ok && sent.error.cause === 'one-sender') {
     if (!retry) {
       spec.onError?.(sent.error);
@@ -406,7 +406,7 @@ const attemptOn = async <K extends SendKind, A extends object | string>(
     spec.onError?.(judged.result.error);
   }
   deps.state.noteSent(spec.kind);
-  // R25: the session verdict is home's cookie's, so another identity's answer only counts.
+  // The session verdict is home's cookie's, so another identity's answer only counts.
   const error = judged.result.ok ? null : judged.result.error;
   deps.state.noteOutcome(
     judged.outcome,
@@ -416,7 +416,7 @@ const attemptOn = async <K extends SendKind, A extends object | string>(
   return { outcome: await archive(deps, spec, { judged, ts, durationMs }), retry };
 };
 
-/** S27 R17: home's own checks and grant, once, after a first attempt on another identity. */
+/** home's own checks and grant, once, after a first attempt on another identity. */
 const retriedOn = async <K extends SendKind, A extends object | string>(
   client: SendDeps,
   first: SendOutcomeAs<A>,
@@ -437,11 +437,11 @@ const retriedOn = async <K extends SendKind, A extends object | string>(
   if (first.recordId !== null) {
     return first;
   }
-  // Nothing was sent at all: home's refusal, or a withdrawn request's `aborted` (S3 R16a).
+  // Nothing was sent at all: home's refusal, or a withdrawn request's `aborted`.
   return isDone(spec) ? unsent(abortedFailure('withdrawn, nothing sent')) : second;
 };
 
-/** `sendOne` with the answer classified by `classifyAnswer` (S22 R6: PoE1's leagues list has its own schema). */
+/** `sendOne` with the answer classified by `classifyAnswer` (PoE1's leagues list has its own schema). */
 export const sendAs = async <K extends SendKind, A extends object | string>(
   client: SendDeps,
   spec: SendSpec<K>,

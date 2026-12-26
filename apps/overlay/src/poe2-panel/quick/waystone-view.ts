@@ -1,9 +1,9 @@
-// What the quick widget's waystone card shows (S20 R32), out of the daemon's answer: the order, the marks, the numbers and the sentences. Pure: no Vue. Exports viewOf, buildOf, isFollowed, DEADLY_FROM.
+// What the quick widget's waystone card shows, out of the daemon's answer: the order, the marks, the numbers and the sentences. Pure: no Vue. Exports viewOf, buildOf, isFollowed, DEADLY_FROM.
 import { MINUS, numberText } from '@exile-workbench/contracts/number-text';
 import type { WaystoneDanger, WaystoneModifier } from '@exile-workbench/contracts/pob';
 import { fmtAgo } from '@exile-workbench/contracts/time-text';
 
-/** In percent of the hits survived. The stash search of his deadly modifiers begins there too (S6 R53). */
+/** In percent of the hits survived. The stash search of his deadly modifiers begins there too. */
 export const DEADLY_FROM = 25;
 const PAINFUL_FROM = 10;
 const OLD_AFTER_MS = 86_400_000;

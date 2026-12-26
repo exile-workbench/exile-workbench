@@ -1,4 +1,4 @@
-// @layer module. S7 R8: while the daemon stops, a request past the guards answers 503 with the S1 body byte for byte,
+// @layer module. While the daemon stops, a request past the guards answers 503 with the contract body byte for byte,
 // on a route with a strict 503 and on one with none (an agent door: agent/stopping.module.test.ts; /trade2/*:
 // trade-proxy/routes.test.ts; the second /shutdown: test/shutdown.test.ts).
 import { ApiErrorSchema } from '@exile-workbench/contracts';

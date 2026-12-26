@@ -1,4 +1,4 @@
-// @layer unit. S37 AC10: RatesFrom names the fallback sources and still reads every stored run of S8's two.
+// @layer unit. RatesFrom names the fallback sources and still reads every stored run of the two.
 import { describe, expect, it } from 'vitest';
 import { RatesFromSchema } from './shared.ts';
 

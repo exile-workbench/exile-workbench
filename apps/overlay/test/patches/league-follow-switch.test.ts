@@ -1,13 +1,13 @@
 // @layer budget (two patched vendor trees and two esbuild bundles of their Leagues: over the module cap by the tree copies).
-// S16 R43, A7. Behaviour: the patched Leagues.ts of both overlays (APT, EE2) is bundled and its load() run against
+// The patched Leagues.ts of both overlays (APT, EE2) is bundled and its load() run against
 // followLeague's output: a renderer holding the old league selects the daemon's at that read, and a league GGG does not
 // list yet changes nothing. Text only: the 60000 ms re-read timer and the ew-league-switched listener are matched in the
-// patched OverlayWindow.vue (the timer is not run). Main's followed() (proxy-routes.ts:150-164) is covered by
-// src/main/proxy-routes-poe1.test.ts: the PoE1 list read asks /status (:108), the PoE2 list answers the daemon's league
-// (the S16 R43, AC46 case). Limit: APT drops the permanent Hardcore, every NoParties league and a non-event HardMode one
+// patched OverlayWindow.vue (the timer is not run). Main's followed() is covered by
+// src/main/proxy-routes-poe1.test.ts: the PoE1 list read asks /status, the PoE2 list answers the daemon's league.
+// Limit: APT drops the permanent Hardcore, every NoParties league and a non-event HardMode one
 // from its list (a challenge Hardcore league is followed); a daemon league it drops leaves the list empty, load() throws
 // and catches: the old league stays and an error shows.
-// S6 R52: the setup of the patched SettingsWindow.vue over the real Config.ts, its template not drawn: Save keeps a league that arrived while it was open.
+// The setup of the patched SettingsWindow.vue over the real Config.ts, its template not drawn: Save keeps a league that arrived while it was open.
 import { readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { loadScaledMs, readFixture } from '@exile-workbench/config/testing';

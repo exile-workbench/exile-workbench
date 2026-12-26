@@ -1,4 +1,4 @@
-// S34 R18-R21: POST /v1/agent/price/item: R1's peer, R3's strict body, then the price door over the price module's
+// POST /v1/agent/price/item: the peer, the strict body, then the price door over the price module's
 // own paid ask (the `agentPrice` peer), the configured league and the module's hour counters.
 import {
   AgentPriceItemAnswerPoe1Schema,
@@ -40,7 +40,7 @@ export const priceDoorOf = (parts: AgentRouteParts, deps: PriceRouteDeps) =>
               league: parts.leagueOf,
               counters: { search: parts.searches, fetch: parts.fetches },
               arrivedAt,
-              // R6: the session's values, scrubbed from GGG's echoed text, as the search door does.
+              // The session's values, scrubbed from GGG's echoed text, as the search door does.
               secrets: await parts.sessionSecrets(),
             },
             request,

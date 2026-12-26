@@ -1,8 +1,8 @@
-//! `ew-backup`: the Exile Workbench backup program (S9 R6, ADR-0012).
+//! `ew-backup`: the Exile Workbench backup program (ADR-0012).
 //!
 //! `ew-backup --data-dir <abs> --backup-dir <abs> --game poe1|poe2` copies the game's state snapshot,
 //! closed archive days and vision images, a PoE2 run also `settings.json`, into the backup folder.
-//! An operator's `--no-cap` lifts R38's per-run cap for one catch-up run; S10's job never passes it.
+//! An operator's `--no-cap` lifts the per-run cap for one catch-up run; the jobs module's job never passes it.
 //! stdout holds only `progress n/m` lines, stderr JSON log lines. Exit 0 every step passed, 1 a
 //! copy failed its check, 2 the run did not run.
 #![deny(unsafe_code)]
@@ -29,7 +29,7 @@ use ew_backup::sqlite::Rusqlite;
 use std::process::ExitCode;
 
 /// Builds the real ports and runs one backup. The arguments are read inside the run, after the
-/// priority is set (R37). stdout is written line by line, each progress line flushed (R14).
+/// priority is set. stdout is written line by line, each progress line flushed.
 fn main() -> ExitCode {
     let clock = SystemClock::new();
     let out = output::Output::new(

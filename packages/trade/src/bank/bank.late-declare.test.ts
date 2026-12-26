@@ -1,4 +1,4 @@
-// @layer unit. A plugin family declared after the bank restored its row, as the daemon starts (S48 R23, AC44): the declared window governs from the first grant, an undeclared family's row is kept.
+// @layer unit. A plugin family declared after the bank restored its row, as the daemon starts: the declared window governs from the first grant, an undeclared family's row is kept.
 import { describe, expect, it } from 'vitest';
 import { acquireNow, advance, request, WALL_START_MS, type Harness } from '../testing/fake-bank.ts';
 import {

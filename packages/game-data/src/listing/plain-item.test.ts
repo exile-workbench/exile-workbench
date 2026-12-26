@@ -1,4 +1,4 @@
-// @layer unit. S12b R26: the item text of a row GGG sends with no rarity, and what the gem schema lets through.
+// @layer unit. The item text of a row GGG sends with no rarity, and what the gem schema lets through.
 import { readFixture } from '@exile-workbench/config/testing';
 import { parseJsonText } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';

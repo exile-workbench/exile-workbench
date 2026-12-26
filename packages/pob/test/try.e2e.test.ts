@@ -1,4 +1,4 @@
-// @layer e2e. S41 AC1, AC2, AC14: what `try` leaves behind, in the store and in the engine, and what a removed passive takes along.
+// @layer e2e. What `try` leaves behind, in the store and in the engine, and what a removed passive takes along.
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { loadScaledMs } from '@exile-workbench/config/testing';
@@ -60,7 +60,7 @@ const WENT = 'passives that went: ';
 const namesIn = (text: string): readonly string[] =>
   text.split(text.includes('; ') ? '; ' : ', ').toSorted(ordinal);
 
-/** The stored builds without the numbers of their first measurement: the first control row writes those (R3). */
+/** The stored builds without the numbers of their first measurement: the first control row writes those. */
 const unmeasured = (stored: readonly (readonly [string, string])[]): readonly unknown[] =>
   stored.map(([file, text]) => {
     const build = parseJson(text, StoredSchema, 'stored build');
@@ -146,7 +146,7 @@ describe('the command', () => {
 });
 
 type Lasting = { readonly corpus: string; readonly change: Change };
-// What PoB does not put back by itself (E7, E8, E15). Every case of the corpus stands before another row in
+// What PoB does not put back by itself. Every case of the corpus stands before another row in
 // try-poe1.e2e.test.ts and try-poe2.e2e.test.ts. Here no pool stands between the engine and the test.
 const LASTING: Readonly<Record<Vendor, readonly Lasting[]>> = {
   pob1: [

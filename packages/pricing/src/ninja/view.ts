@@ -1,4 +1,4 @@
-// buildNinjaView (S8 R15, R29): ready from the newest servable stored pass, else from held Currency rates, else missing with its reason.
+// buildNinjaView: ready from the newest servable stored pass, else from held Currency rates, else missing with its reason.
 import {
   NINJA_EXCHANGE_TYPES,
   type LeagueId,
@@ -6,25 +6,25 @@ import {
 } from '@exile-workbench/contracts';
 import type { NinjaView } from './types.ts';
 
-/** A pass is served while its age (wall) is below this (R15). */
+/** A pass is served while its age (wall) is below this. */
 const MAX_SERVABLE_AGE_MS = 10800000;
 
-/** From this age a servable pass is due a refresh (R8). */
+/** From this age a servable pass is due a refresh. */
 const REFRESH_DUE_AGE_MS = 3600000;
 
-/** A stamp further ahead of the wall clock than this is not servable (R8). */
+/** A stamp further ahead of the wall clock than this is not servable. */
 const MAX_FUTURE_MS = 60000;
 
 type Missing = Extract<NinjaView, { kind: 'missing' }>;
 
-/** The newest stored row, its `prices` parsed by the caller once per row: `null` when it does not read (R30). */
+/** The newest stored row, its `prices` parsed by the caller once per row: `null` when it does not read. */
 type StoredPass = {
   readonly id: number;
   readonly firstDownloadMs: number;
   readonly table: NinjaPriceTable | null;
 };
 
-/** The pass under way's Currency body, derived alone (R15, R31). */
+/** The pass under way's Currency body, derived alone. */
 type HeldCurrency = { readonly downloadedMs: number; readonly table: NinjaPriceTable };
 
 type ViewInput = {
@@ -37,7 +37,7 @@ type ViewInput = {
   readonly fill: { readonly state: Missing['fill']; readonly waitMs: number | null };
   readonly wallMs: number;
   /**
-   * S16 A16: the game's league epoch, null or absent with none: a pass or held Currency downloaded before it priced
+   * The game's league epoch, null or absent with none: a pass or held Currency downloaded before it priced
    * another economy under the same league name and is not servable.
    */
   readonly notBeforeMs?: number | null;
@@ -48,11 +48,11 @@ const ageOf = (stampMs: number, wallMs: number): number | null => {
   return ageMs < MAX_SERVABLE_AGE_MS && -ageMs <= MAX_FUTURE_MS ? ageMs : null;
 };
 
-/** A16: the stamp's age while servable: under MAX_SERVABLE_AGE_MS, not far ahead, not before the league epoch. */
+/** The stamp's age while servable: under MAX_SERVABLE_AGE_MS, not far ahead, not before the league epoch. */
 const servableAge = (stampMs: number, input: ViewInput): number | null =>
   stampMs < (input.notBeforeMs ?? -Infinity) ? null : ageOf(stampMs, input.wallMs);
 
-/** R15, A16: a row past its age or from before the league epoch. */
+/** A row past its age or from before the league epoch. */
 const tooOld = (firstDownloadMs: number, input: ViewInput): boolean =>
   input.wallMs - firstDownloadMs >= MAX_SERVABLE_AGE_MS ||
   firstDownloadMs < (input.notBeforeMs ?? -Infinity);

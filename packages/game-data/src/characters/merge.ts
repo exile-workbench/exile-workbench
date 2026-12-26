@@ -1,4 +1,4 @@
-// The list of a game's characters (S48 R35, D-S48-19, D-S48-21) out of the two sources: the user's loaded ones, and those the client log showed.
+// The list of a game's characters out of the two sources: the user's loaded ones, and those the client log showed.
 import type { GameCharacter, LoadedCharacter } from '@exile-workbench/contracts/pob';
 import type { SeenCharacter } from './seen.ts';
 
@@ -18,7 +18,7 @@ const isOfClass = (
 
 /**
  * Whether a loaded build is of the character the log shows and not of an earlier one of its name. The clock can have been
- * set back between the two, so no time is trusted alone: class and level must fit as well (D-S48-21).
+ * set back between the two, so no time is trusted alone: class and level must fit as well.
  */
 const isOf = (seen: SeenCharacter, loaded: LoadedCharacter): boolean => {
   const { first, level, levelAtMs = seen.seenAtMs } = seen;

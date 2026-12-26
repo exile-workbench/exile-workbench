@@ -1,4 +1,4 @@
-// @layer unit. S24 R19, AC13: detection reads each open window's image name and title (`Path of Exile` for PoE1,
+// @layer unit. Detection reads each open window's image name and title (`Path of Exile` for PoE1,
 // `Path of Exile 2` for PoE2, a suffix allowed on a known game image); a failed read answers unknown.
 import type { Result } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';

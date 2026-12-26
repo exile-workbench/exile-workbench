@@ -1,4 +1,4 @@
-// The pob module (S40 R2, R5, R23, R24, R27): Path of Building's commands over HTTP and MCP, its state, its engines ended with the daemon. Off with its reason, it answers every command `off` and stops nothing else.
+// The pob module: Path of Building's commands over HTTP and MCP, its state, its engines ended with the daemon. Off with its reason, it answers every command `off` and stops nothing else.
 import type { Game, Result } from '@exile-workbench/contracts';
 import type {
   LoadedCharacter,
@@ -45,7 +45,7 @@ const FAULT_TEXT =
 
 type PobContext = BaseContext & { readonly settings: PobSettings };
 
-/** What a `load` of a character tells (S48 R30, R36). */
+/** What a `load` of a character tells. */
 type CharacterLoading = (game: Game) => (character: LoadedCharacter) => void;
 
 /** What the module runs, or why it runs nothing. */
@@ -123,7 +123,7 @@ const statusOf = (
 
 type RunCommand = Parameters<typeof createRunner>[0]['run'];
 
-// S48 R24: an added command (a plugin's) runs itself; any other goes to PoB, or answers off.
+// An added command (a plugin's) runs itself; any other goes to PoB, or answers off.
 const runOf = (opened: Opened, registry: CommandRegistry): RunCommand => {
   const pobRun: RunCommand = opened.ok
     ? opened.value.pob.run
@@ -205,7 +205,7 @@ export const pobDefinition = (seam: PobSeam = {}): ModuleDefinition<PobSettings>
     const opened: Opened = ctx.settings.enabled
       ? await (seam.open?.() ?? openModule(ctx, loading, seam.create ?? createPob))
       : { ok: false, error: 'switched off in Configure' };
-    // S48 R24: plugins add theirs after this register; both faces read the list per call.
+    // Plugins add theirs after this register; both faces read the list per call.
     const registry = createCommandRegistry();
     const fixed = seam.commands;
     const commands = fixed === undefined ? registry.listed : () => fixed;

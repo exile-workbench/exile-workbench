@@ -1,4 +1,4 @@
-// @layer unit. S6 R30, R31 (moved with the block, S21 AC29): PriceBlock draws every view of R30 with the answer's numbers, and a click on an amount copies it.
+// @layer unit. PriceBlock draws every view with the answer's numbers, and a click on an amount copies it.
 // @vitest-environment happy-dom
 import { mount } from '@vue/test-utils';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -35,7 +35,7 @@ const RING_EXALTED = {
   shown: { unit: 'exalted', price: 40, band: { low: 40, high: 40 }, info: null },
 } as const;
 
-/** S21 R2: the PoE2 adapter's unitName, the unit word itself. */
+/** The PoE2 adapter's unitName, the unit word itself. */
 const same = (unit: string): string => unit;
 
 const NO_PRICE = { price: null, divine: null, basis: null, band: null } as const;
@@ -246,7 +246,7 @@ describe('price panel', () => {
     expect(down.get('.ew-detail').text()).toBe(reason);
   });
 
-  // Every cause of each reason (review W1): S4's run (the site's 502, an archive refusal, a thrown run), the route's
+  // Every cause of each reason: the run (the site's 502, an archive refusal, a thrown run), the route's
   // missing game data, a refused cookie, no cookie, the trade module off. The sentence comes from the reason alone, so
   // it must hold for every one of them; the daemon's text under it names the cause.
   const UPSTREAM_LINE = 'The price check broke off: try again in a moment.';

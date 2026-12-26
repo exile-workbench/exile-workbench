@@ -1,4 +1,4 @@
-// The market-watch module (S12b, S28 R4): one job per game reprices the user's unsold listings off that game's shop peer and
+// The market-watch module: one job per game reprices the user's unsold listings off that game's shop peer and
 // price store API, and GET /my-market answers each listing's band, verdict and next cut.
 import type { Game, LeagueId } from '@exile-workbench/contracts';
 import {
@@ -49,7 +49,7 @@ type Side = {
   readonly game: Game;
   /** What each of the job's lines carries beyond its own fields. */
   readonly logged: Readonly<Record<string, unknown>>;
-  /** Both passes' row origin, absent = ROW_ORIGIN (S28 R4). */
+  /** Both passes' row origin, absent = ROW_ORIGIN. */
   readonly origin?: string;
   readonly section: () => boolean;
   readonly league: () => LeagueId | null;
@@ -78,11 +78,11 @@ const portsOf = (side: Side): MarketWatchPorts =>
     marketWatch: side.store.marketWatch,
     pricing: side.store.pricing,
     archive: side.store.archive,
-    // E-S12b-6: a listing with no stored run is priced from its trade2 row, D-S12b-X1 closed.
+    // A listing with no stored run is priced from its trade2 row.
     buildListingInput: side.buildListingInput,
   });
 
-/** The PoE2 side: the ctx members and peers S12b names. */
+/** The PoE2 side. */
 const poe2SideOf = (ctx: Ctx, section: () => boolean): Side => ({
   game: 'poe2',
   logged: {},
@@ -105,16 +105,16 @@ const poe2SideOf = (ctx: Ctx, section: () => boolean): Side => ({
       cold: {
         ninja,
         tierTable: () => (ctx.gameData.ok ? ctx.gameData.value.tierTable() : null),
-        // S13 R39: as the price module (price/index.ts), the oracle's pseudo reader.
+        // As the price module (price/index.ts), the oracle's pseudo reader.
         pseudoTables: () => (ctx.gameData.ok ? ctx.gameData.value.pseudoTables() : null),
-        // S13 R21: as the price module, the peer read at each use, an absent module the M1 path.
+        // As the price module: the peer is read at each use.
         liquidity: (l, category) => ctx.peers.liquidity?.view(l, category) ?? { view: new Map() },
       },
     };
   },
 });
 
-/** S28 R4: the PoE1 side, while its store is open; its cold start ranks by PoE1's learned view (S30 R4). */
+/** The PoE1 side, while its store is open; its cold start ranks by PoE1's learned view. */
 export const poe1SideOf = (ctx: Ctx, section: () => boolean): Side | undefined => {
   const store = ctx.storeFor?.('poe1');
   if (store?.ok !== true) {
@@ -130,7 +130,7 @@ export const poe1SideOf = (ctx: Ctx, section: () => boolean): Side | undefined =
     shop: () => ctx.peers.shopWatchFor?.('poe1'),
     sales: () => ctx.peers.salesWatchFor?.('poe1'),
     store: store.value,
-    // R4a: absent or failed PoE1 game data is no-input.
+    // Absent or failed PoE1 game data is no-input.
     buildListingInput: gameData === undefined ? null : buildListingInputOf(gameData),
     sources: (league) => {
       const client = ctx.peers.tradeFor?.('poe1');
@@ -292,7 +292,7 @@ export const marketWatchModule = defineModule({
     for (const job of jobs) {
       job.start();
     }
-    // S10 R14: the daemon's close waits for the jobs' stops.
+    // The daemon's close waits for the jobs' stops.
     return {
       stop: async () => {
         await Promise.all(jobs.map(async (job) => job.stop()));

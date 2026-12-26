@@ -1,4 +1,4 @@
-// @layer unit. The job abstraction (ADR-0003, S8 R27): AC32 first wake, jitter, back-off, yield, stand-down and presence on a fake clock and rng.
+// @layer unit. The job abstraction (ADR-0003): first wake, jitter, back-off, yield, stand-down and presence on a fake clock and rng.
 import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { flush } from '@exile-workbench/config/testing';

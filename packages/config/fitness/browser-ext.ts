@@ -1,4 +1,4 @@
-// S32 R18, R20: the extension's test sources launch only headless Playwright Chromium the R19 way and never run WXT's dev server, wxt.config.ts keeps webExt disabled, and every fixture of the extension names its provenance and holds no cookie or account name. Rules over { path, text } files, and the tree read they run on.
+// The extension's test sources launch only headless Playwright Chromium in a persistent context and never run WXT's dev server, wxt.config.ts keeps webExt disabled, and every fixture of the extension names its provenance and holds no cookie or account name. Rules over { path, text } files, and the tree read they run on.
 import { everyFile, lineOf, linesWith, type Finding, type TreeFile } from './local-modules.ts';
 
 const EXT = 'apps/browser-ext';
@@ -136,7 +136,7 @@ const fixtureFindings = (file: TreeFile): readonly Finding[] => [
   ...FIXTURE_RULES.flatMap(({ rule, pattern }) => linesWith(file, rule, pattern)),
 ];
 
-/** R20's source rules and R18's fixture rules over the files `extensionFiles` read; a tree without wxt.config.ts fails too. */
+/** The source rules and the fixture rules over the files `extensionFiles` read; a tree without wxt.config.ts fails too. */
 export const browserExtFindings = (files: readonly TreeFile[]): readonly Finding[] => [
   ...(files.some((f) => f.path === WXT_CONFIG) ? [] : [{ rule: RULES.webExt, at: WXT_CONFIG }]),
   ...files.flatMap((file): readonly Finding[] => {

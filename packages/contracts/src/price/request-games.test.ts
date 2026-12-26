@@ -1,4 +1,4 @@
-// @layer unit. S25 R10, AC6: PriceRequest is a union on game, each game with its own units, strict in every branch.
+// @layer unit. PriceRequest is a union on game, each game with its own units, strict in every branch.
 import { readFixture } from '@exile-workbench/config/testing';
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';

@@ -1,4 +1,4 @@
-// @layer unit. AC10 finds Electron's binary through path.txt and logs each failed CDP connect attempt with its real error and causes.
+// @layer unit. Finds Electron's binary through path.txt and logs each failed CDP connect attempt with its real error and causes.
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { describeError, electronBinary, loggingFailures } from './e2e-support.ts';

@@ -1,4 +1,4 @@
-// @layer unit. S31 AC3, R3: the My market loader's paths, badges and league per game, and the switch that drops the old game's rows.
+// @layer unit. The My market loader's paths, badges and league per game, and the switch that drops the old game's rows.
 import type { HubGame } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';
 import { noLeagueText } from '../../header-league.ts';

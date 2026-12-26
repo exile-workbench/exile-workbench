@@ -1,4 +1,4 @@
-// @layer module. S48 R17, R21 / AC10: the crash note the fatal path writes, and what the next start makes of it.
+// @layer module. The crash note the fatal path writes, and what the next start makes of it.
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import { createLife } from '../compose-life.ts';
@@ -55,7 +55,7 @@ describe('plugin crash', () => {
       safeStart: null,
       crashed: { acme: { atUtc: AT } },
     });
-    // R17: the reason outlives the start that applied the note.
+    // The reason outlives the start that applied the note.
     expect(later.off?.get('acme')).toBe(`crashed the daemon at ${AT}`);
     expect(loaded.entries.map((e) => [e.name, e.row.state(), e.row.error()])[0]).toEqual([
       'acme',

@@ -1,4 +1,4 @@
-// S32 R2, AC1 and S33 R19 (the pobb.in host and content script, the poe.ninja PoE1 economy content script and no poe.ninja host): the built manifest.json exactly, R2's members plus what WXT always writes (`version` from the root package.json, S38 R4, the action's `default_title` from `name`); the key comes from contracts (R4). Exports EXPECTED_MANIFEST.
+// The built manifest.json exactly: the members of wxt.config.ts plus what WXT always writes (`version` from the root package.json, the action's `default_title` from `name`); the key comes from contracts.
 import { EXTENSION_KEY } from '@exile-workbench/contracts/browser-ext';
 import product from '../../../package.json' with { type: 'json' };
 import { TRADE_SITE_ORIGIN as TRADE } from '../src/worker/family.ts';

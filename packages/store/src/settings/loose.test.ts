@@ -1,4 +1,4 @@
-// @layer unit. S5 R22, R23, TS-MOD-19: a section parses as its schema says, unknown keys at every depth named and left out, any other issue refuses.
+// @layer unit. TS-MOD-19: a section parses as its schema says, unknown keys at every depth named and left out, any other issue refuses.
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';
 import { parseLoose } from './loose.ts';

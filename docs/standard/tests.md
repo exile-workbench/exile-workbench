@@ -52,8 +52,8 @@ Review-only test rules (TS-TEST-13..17) are in `review.md`.
 - The answers lie in `<git common dir>/ew-pob-answers`, outside git, one store for all work trees, some 16 MB a game and the eight
   versions a game that were used last. A new machine or a changed `.lua` asks anew once, at the old price. Deleting the folder is always safe.
 - **The contract run.** `EW_POB_ENGINE=real` asks the real engine for everything and fails where it differs from what was kept
-  (numbers by C4 of the corpus spec). `vitestEnv` (`scripts/gate.mjs`) sets it, so the gate and the landing check are this run wherever the files run; `pnpm t` alone takes it out.
-- An engine of the product puts a loaded build back for the next request (S41 R1a), so a fault there could make an answer hang on what
+  (numbers within the corpus's tolerance). `vitestEnv` (`scripts/gate.mjs`) sets it, so the gate and the landing check are this run wherever the files run; `pnpm t` alone takes it out.
+- An engine of the product puts a loaded build back for the next request, so a fault there could make an answer hang on what
   came before it. A recording never holds such an answer: the engine behind the kept answers loads each build anew
   (`test/load-anew.lua`). The contract run asks the engine of the product, holds each answer against the recorded one and
   never keeps it. Where none is recorded, as after a changed `.lua`, an engine that loads anew answers beside it, 4 times a process,

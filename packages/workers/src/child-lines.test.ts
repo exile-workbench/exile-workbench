@@ -1,4 +1,4 @@
-// @layer unit. The child line reader (S10 R7): AC6's fixture cases and protocol warns, AC7's bounded tail, AC7b's levels and log cap.
+// @layer unit. The child line reader: the fixture cases and protocol warns, the bounded tail, the levels and log cap.
 import { readFixture } from '@exile-workbench/config/testing';
 import { parseJsonText } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';

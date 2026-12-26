@@ -86,7 +86,7 @@ export const sources = (result: Cruise): readonly string[] => result.modules.map
 
 /**
  * TS-MOD-12: every file of a module folder whose index.ts modules.ts does not import. A folder holding
- * only migrations/*.sql is not cruised, so it passes until its module lands (R20).
+ * only migrations/*.sql is not cruised, so it passes until its module lands.
  */
 export const unregisteredFiles = (result: Cruise): readonly string[] => {
   const registry = result.modules.find((m) => m.source === REGISTRY);

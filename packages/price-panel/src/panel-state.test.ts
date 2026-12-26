@@ -1,4 +1,4 @@
-// @layer unit. S6 R30, AC29: every answer and refusal of S1's page-price-item-poe2.json maps to the view R30 names,
+// @layer unit. Every answer and refusal of the page-price-item-poe2.json maps to its view,
 // and no view depends on the words of `error`.
 import { readFixture } from '@exile-workbench/config/testing';
 import { describe, expect, it } from 'vitest';

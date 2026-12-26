@@ -1,11 +1,11 @@
-// `daemon --import-session <file> [--replace]` (S27 R19): the user's cookie file read once into the DPAPI session store. One JSON line on stdout, exit 0, 1 (refused) or 2 (did not run); neither the value nor a caught message leaves it.
+// `daemon --import-session <file> [--replace]`: the user's cookie file read once into the DPAPI session store. One JSON line on stdout, exit 0, 1 (refused) or 2 (did not run); neither the value nor a caught message leaves it.
 import { join } from 'node:path';
 import type { Result } from '@exile-workbench/contracts';
 import { createSessionStore, SESSION_FILE, type Dpapi } from '@exile-workbench/trade';
 import { createFsAdapter } from '../adapters/fs.ts';
 import { attempt } from './attempt.ts';
 
-/** R19: the most bytes of the cookie file read. */
+/** The most bytes of the cookie file read. */
 const MAX_BYTES = 4096;
 
 export type ImportSessionOptions = {
@@ -32,7 +32,7 @@ const orNotRun = async <T>(rule: string, read: () => T | Promise<T>): Promise<St
   return step.ok ? step : notRun(step.error.rule);
 };
 
-// R19: at most 4096 bytes of UTF-8, a byte order mark and one trailing CR LF or LF dropped. The store's save checks the value rule (S3 R4).
+// At most 4096 bytes of UTF-8, a byte order mark and one trailing CR LF or LF dropped. The store's save checks the value rule.
 const textOf = (bytes: Uint8Array): Step<string> => {
   if (bytes.length > MAX_BYTES) {
     return refused('too-large');

@@ -1,4 +1,4 @@
-// @layer module. S13 AC14: the price module's paid ask handed the liquidity module's peer over a real store in a temp
+// @layer module. The price module's paid ask handed the liquidity module's peer over a real store in a temp
 // data folder, as the composition root wires them. The answer reaches the caller before the drain's learn op commits,
 // and the drain then consumes the run row.
 // eslint-disable-next-line no-restricted-imports -- the test builds and removes its own temp data folder

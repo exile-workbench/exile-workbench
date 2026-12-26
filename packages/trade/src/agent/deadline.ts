@@ -1,9 +1,9 @@
-// S34 R7, S35 R10: a door's run bounded on the monotonic clock from the request's arrival; at the deadline its signal aborts and the answer is the deadline row.
+// A door's run bounded on the monotonic clock from the request's arrival; at the deadline its signal aborts and the answer is the deadline row.
 import type { MonotonicClock } from '../bank/types.ts';
 import { SEND_ABORT } from '../client/send-timed.ts';
 import type { AgentFailure } from './refusal.ts';
 
-/** Below the old PoB client's own timeouts (90 s, 600 s for price: D-S34-3), so it always gets a typed answer. */
+/** Below the old PoB client's own timeouts (90 s, 600 s for price), so it always gets a typed answer. */
 export const AGENT_DEADLINE_MS: {
   readonly search: 85000;
   readonly characters: 85000;
@@ -25,7 +25,7 @@ export type DeadlineRun<T> = {
   readonly arrivedAt?: number;
   readonly caller: AbortSignal;
   readonly run: (signal: AbortSignal) => Promise<T>;
-  /** Asked once at the deadline: an answer the door can still give (R7's partial after a sent search), else null. */
+  /** Asked once at the deadline: an answer the door can still give (the partial after a sent search), else null. */
   readonly atDeadline?: () => T | null;
 };
 

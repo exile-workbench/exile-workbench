@@ -1,4 +1,4 @@
-// @layer e2e. AC19: the budget reporter over vitest's own objects: a file's import time counted, a red file with its reasons, a
+// @layer e2e. The budget reporter over vitest's own objects: a file's import time counted, a red file with its reasons, a
 // skipped test, a file with no header. What the gate makes of these lines: scripts/gate-verdicts.test.ts.
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';

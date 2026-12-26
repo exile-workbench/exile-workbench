@@ -1,23 +1,23 @@
-// The leagues and trade-data memory cache (S3 R26): fresh answers from memory, one shared read per key.
+// The leagues and trade-data memory cache: fresh answers from memory, one shared read per key.
 import { challengeLeagueOf, type Result } from '@exile-workbench/contracts';
 import type { MonotonicClock } from '../bank/types.ts';
 import { abortedFailure } from './send.ts';
 import type { ArchiveRef, CallInput, ClientError, ClientResult, TradeDataName } from './types.ts';
 
-/** R26: an answer younger than this on the monotonic clock is served with no request. */
+/** An answer younger than this on the monotonic clock is served with no request. */
 export const MEMO_FRESH_MS = 3_600_000;
 
 /**
- * R26 (amendment of 10.12.2026): a leagues answer that lists no challenge league is fresh this long, so a league GGG
- * opens shows within one watch read (S16 A1) instead of within the hour.
+ * A leagues answer that lists no challenge league is fresh this long, so a league GGG
+ * opens shows within one watch read instead of within the hour.
  */
 const MEMO_FRESH_NO_CHALLENGE_MS = 300_000;
 
-/** A leagues answer's freshness from its ids in GGG's order: S16 A2's `challengeLeagueOf` decides. */
+/** A leagues answer's freshness from its ids in GGG's order: `challengeLeagueOf` decides. */
 export const leaguesFreshMs = (ids: readonly string[]): number =>
   challengeLeagueOf(ids) === null ? MEMO_FRESH_NO_CHALLENGE_MS : MEMO_FRESH_MS;
 
-/** The keys R26 caches, all in family `trade-data`. */
+/** The cached keys, all in family `trade-data`. */
 export type MemoKey = 'leagues' | TradeDataName;
 
 /** One read: `sendOne`'s outcome narrowed to what the cache keeps. */
@@ -32,7 +32,7 @@ export type MemoRead<K extends MemoKey, A> = (
   call: CallInput,
 ) => Promise<MemoReadOutcome<A>>;
 
-/** R26: the held answer, its age and the failed read beside it (`Trade2LeaguesResult`, `Trade2DataResult`). */
+/** The held answer, its age and the failed read beside it (`Trade2LeaguesResult`, `Trade2DataResult`). */
 type MemoAnswer<A> = {
   readonly answer: A;
   readonly ageMs: number;
@@ -42,7 +42,7 @@ type MemoAnswer<A> = {
 export type MemoCache<K extends MemoKey, A> = {
   /**
    * `archived` is the read's ref on a fresh read, `null` on a memory hit or a caller's abort. `reread` skips the
-   * memory: the call joins or starts a read (S16 R38's refused switch).
+   * memory: the call joins or starts a read (the refused switch).
    */
   get: (
     key: K,
@@ -62,7 +62,7 @@ type Flight<A> = {
   readonly leave: (reason: unknown) => void;
 };
 
-/** The shared read, or `null` on the caller's own abort; the last waiter to leave cancels the read (R16). */
+/** The shared read, or `null` on the caller's own abort; the last waiter to leave cancels the read. */
 const awaitOrAbort = async <A>(
   flight: Flight<A>,
   signal: AbortSignal,
@@ -104,14 +104,14 @@ const newFlight = <A>(
     leave: (reason) => {
       waiters -= 1;
       if (waiters === 0) {
-        // S27 R17a: the last waiter's reason, so a stop reads as one at the transport.
+        // The last waiter's reason, so a stop reads as one at the transport.
         controller.abort(reason);
       }
     },
   };
 };
 
-/** A read's outcome as the caller's answer: a failure keeps the last good answer beside it (R26). */
+/** A read's outcome as the caller's answer: a failure keeps the last good answer beside it. */
 const answerOf = <A>(
   outcome: MemoReadOutcome<A>,
   kept: Held<A> | undefined,
@@ -136,7 +136,7 @@ const answerOf = <A>(
 
 /**
  * One cache for the keys of one answer type: the facade makes one for `leagues` and one for
- * `stats`/`items`, so each answer keeps its own S1 type.
+ * `stats`/`items`, so each answer keeps its own type.
  */
 export const createMemoCache = <K extends MemoKey, A>(deps: {
   readonly clock: MonotonicClock;
@@ -168,7 +168,7 @@ export const createMemoCache = <K extends MemoKey, A>(deps: {
     return flight;
   };
 
-  /** R21: a click never rides on a non-click read, which the archive gate may refuse. */
+  /** A click never rides on a non-click read, which the archive gate may refuse. */
   const flightFor = (key: K, input: CallInput): Flight<A> => {
     const shared = inFlight.get(key);
     const joinable =
@@ -193,7 +193,7 @@ export const createMemoCache = <K extends MemoKey, A>(deps: {
       if (hit !== null) {
         return hit;
       }
-      // R16: an abort before the call asks no grant and starts no read.
+      // An abort before the call asks no grant and starts no read.
       if (input.signal.aborted) {
         return { ok: false, error: abortedFailure('aborted before the call'), archived: null };
       }

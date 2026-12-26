@@ -1,4 +1,4 @@
-// @layer unit. The bank core (R9, R20, R26, R29, R33): AC12 history per account, AC48 chunks, AC58 wall steps, AC60 one runtime.
+// @layer unit. The bank core: history per account, chunks, wall steps, one runtime.
 import type { Family, Priority } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';
 import { flush } from '@exile-workbench/config/testing';
@@ -17,7 +17,7 @@ import type { BankRequest, Grant, TransportIdentity } from './types.ts';
 
 const OWN: TransportIdentity = { id: 'own', account: null, exit: 'direct' } as const;
 
-// The trade2 search tier, recorded 10.10.2026 (spec Evidence, the trade2 notes).
+// The trade2 search tier, recorded 10.10.2026.
 const searchHeaders = (used: number): Readonly<Record<string, string>> => ({
   'X-Rate-Limit-Rules': 'Account,Ip',
   'X-Rate-Limit-Account': '3:5:60',
@@ -28,7 +28,7 @@ const searchHeaders = (used: number): Readonly<Record<string, string>> => ({
     .join(','),
 });
 
-// The trade2 fetch tier, recorded 10.10.2026 (spec Evidence, the trade2 notes).
+// The trade2 fetch tier, recorded 10.10.2026.
 const fetchHeaders = (used: number): Readonly<Record<string, string>> => ({
   'X-Rate-Limit-Rules': 'Account,Ip',
   'X-Rate-Limit-Account': '6:4:10',
@@ -44,7 +44,7 @@ type FakePersistence = BankPersistence & {
   readonly points: readonly SavePoint[];
 };
 
-// The port, faked in the test: every settle and forced save reads the state as Task 20 would save it.
+// The port, faked in the test: every settle and forced save reads the state as the saver would save it.
 const fakePersistence = (clock: FakeClock): FakePersistence => {
   const reads: BankStateRead[] = [];
   const points: SavePoint[] = [];
@@ -251,7 +251,7 @@ describe('bank', () => {
     const run = async (steps: { readonly forwardMs: number; readonly backMs: number }) => {
       const h = await makeBank({ identities: [OWN] });
       await acquireNow(h, request('own', 'search'));
-      // A bare 429 right after the grant on the full cold seed: the tier term, a 5000 ms gate (R12).
+      // A bare 429 right after the grant on the full cold seed: the tier term, a 5000 ms gate.
       h.bank.observe({
         identity: 'own',
         family: 'search',

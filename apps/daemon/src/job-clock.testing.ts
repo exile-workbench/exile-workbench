@@ -1,4 +1,4 @@
-// Test kit of the daemon's job tests (ninja S8, S17; ninja-poe1 S23 R25): the shared hand-driven monotonic clock at
+// Test kit of the daemon's job tests: the shared hand-driven monotonic clock at
 // 200 flush ticks, a seeded rng and the rolling-window counts. Outside modules/, so every module's tests may import it. Test code only.
 import { fakeClock as sharedClock } from '@exile-workbench/config/testing';
 import type { MonotonicClock } from '@exile-workbench/workers';

@@ -1,4 +1,4 @@
-// @layer unit. S37 AC1, AC2 (R4): a league's rates off the real digest fixture, thin and foreign pairs left unread.
+// @layer unit. A league's rates off the real digest fixture, thin and foreign pairs left unread.
 import { readFixture } from '@exile-workbench/config/testing';
 import { CxDigestSchema, parseJson, type CxDigest } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';

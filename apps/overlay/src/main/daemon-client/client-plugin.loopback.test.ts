@@ -1,4 +1,4 @@
-// @layer module. S48 R14, D-S48-6: the daemon client's plugin hop adds the token from the token file, hands the answer back as bytes with no token in it, and sends nothing for a path outside the plugin routes; the real client against a loopback fake daemon.
+// @layer module. The daemon client's plugin hop adds the token from the token file, hands the answer back as bytes with no token in it, and sends nothing for a path outside the plugin routes; the real client against a loopback fake daemon.
 
 import { afterEach, describe, expect, it } from 'vitest';
 import {
@@ -32,7 +32,7 @@ describe('daemon client plugin hop', () => {
     };
     const fake = await startFakeDaemon({ [FILE_ROUTE]: file, [SAVE_ROUTE]: save });
     fakes.push(fake);
-    // The token file's text, as the cache reads it (X42); no disk in this test.
+    // The token file's text, as the cache reads it; no disk in this test.
     const client = createDaemonClient({
       dataDir: 'C:\\no-disk',
       port: fake.port,

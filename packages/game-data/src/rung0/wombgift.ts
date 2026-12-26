@@ -1,4 +1,4 @@
-// S19 R7 (E4): a Wombgift's exact filters game-data builds, since EE2 parses it with no rarity and makes no preset: wombgiftFilters, levelAfter.
+// A Wombgift's exact filters game-data builds, since EE2 parses it with no rarity and makes no preset: wombgiftFilters, levelAfter.
 import type { Result } from '@exile-workbench/contracts';
 import type { PricingInput } from '@exile-workbench/pricing';
 import type { ItemRefusal } from './refusals.ts';
@@ -9,7 +9,7 @@ type Filters = PricingInput['filters'];
 const ITEM_LEVEL = 'Item Level: ';
 const NO_LEVEL = 'item kind not ported: Wombgifts without an item level';
 
-// The behaviour of build-input.ts's private `lineAfter`: the first line with the prefix, the rest of it.
+// The first line with the prefix, the rest of it.
 const lineAfter = (text: string, prefix: string): string | null => {
   const line = text.split(/\r?\n/).find((l) => l.startsWith(prefix));
   return line === undefined ? null : line.slice(prefix.length);

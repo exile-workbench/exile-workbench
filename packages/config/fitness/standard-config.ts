@@ -18,7 +18,7 @@ const TOKEN = /`(tsc|eslint|depcruise):([^`]+)`/gu;
 const SAMPLES = [
   'apps/daemon/src/sample.ts',
   'apps/daemon/src/sample.test.ts',
-  'apps/hub/src/Sample.vue',
+  'apps/daemon/hub/src/Sample.vue',
 ] as const;
 
 // Parsed JSON, a required CJS module and an ESLint config are `any` at the edge: these two helpers hand them on as `unknown`.

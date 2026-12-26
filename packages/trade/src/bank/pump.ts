@@ -1,4 +1,4 @@
-// The pump (R11, R14, R17, R29, R31): admits, queues and grants every identity's jobs, one pass at a time, one wake timer.
+// The pump: admits, queues and grants every identity's jobs, one pass at a time, one wake timer.
 import type { Family } from '@exile-workbench/contracts';
 import { admit, projectedWait, type AdmissionState } from './admission.ts';
 import type { GrantCeiling } from './background-ceiling.ts';
@@ -10,7 +10,7 @@ import { refuse } from './refusal.ts';
 import type { BankRequest, Cancel, Grant, MonotonicClock, TransportIdentityId } from './types.ts';
 import type { Slot } from './window.ts';
 
-/** A gate R12 or R13 set (Task 5's `GateSet`, taken structurally): `appliedMs` is the refusals' retryAfter. */
+/** A gate that was set (`GateSet`, taken structurally): `appliedMs` is the refusals' retryAfter. */
 type PumpGate = {
   readonly identity: TransportIdentityId;
   readonly family: Family;
@@ -20,33 +20,33 @@ type PumpGate = {
 
 export type PumpDeps = {
   readonly mono: MonotonicClock;
-  /** The limiter of this identity's family, `null` for `history` without an account (R9) or a family no one declared (S48 R23). */
+  /** The limiter of this identity's family, `null` for `history` without an account or a family no one declared. */
   readonly limiterFor: (identity: TransportIdentityId, family: Family) => FamilyLimiter | null;
-  /** The ceiling as `origin` may spend it (R16, R34). */
+  /** The ceiling as `origin` may spend it. */
   readonly ceilingFor: (identity: TransportIdentityId, origin: string) => GrantCeiling;
-  /** Saves the pass's state and returns the monotonic instant the save resolved or failed (R6, R22, R24). */
+  /** Saves the pass's state and returns the monotonic instant the save resolved or failed. */
   readonly settle: (batch: readonly BankRequest[]) => Promise<number>;
-  /** R31 at start, false when absent. */
+  /** The background switch at start, false when absent. */
   readonly backgroundEnabled?: boolean;
 };
 
 export type Pump = {
   /**
-   * Admits (R15 to R17, R31) and queues the request; resolves with its grant, refusal or `stopped`. `onAdmitted`
-   * (S21 R12) runs once, synchronously, when the request is admitted, with the wait admission projected for it.
+   * Admits and queues the request; resolves with its grant, refusal or `stopped`. `onAdmitted`
+   *  runs once, synchronously, when the request is admitted, with the wait admission projected for it.
    */
   enqueue: (
     req: BankRequest,
     signal: AbortSignal,
     onAdmitted?: (waitMs: number) => void,
   ) => Promise<Grant>;
-  /** Evicts per R14 after a gate. */
+  /** Evicts the queue after a gate. */
   onGate: (gate: PumpGate) => void;
-  /** R31: turning it off refuses every queued background job but the `ninja` family's `background-off`. */
+  /** Turning it off refuses every queued background job but the `ninja` family's `background-off`. */
   setBackgroundEnabled: (opts: { readonly enabled: boolean }) => void;
   /** Runs a pass now, after an observe that changed windows. */
   wake: () => void;
-  /** R29: every queued, in-flight and later job answers `stopped`. */
+  /** Every queued, in-flight and later job answers `stopped`. */
   stop: () => void;
   queued: (identity: TransportIdentityId, family: Family) => number;
 };
@@ -64,14 +64,14 @@ const STOPPED: Grant = { kind: 'stopped' } as const;
 
 type Outcome = 'aborted' | 'stopped' | 'late' | 'granted';
 
-/** R31: poe.ninja is not GGG and its prices are asked at `background`, so the switch never holds the `ninja` family (S8 Q3). */
+/** poe.ninja is not GGG and its prices are asked at `background`, so the switch never holds the `ninja` family. */
 const isUnderSwitch = (req: BankRequest): boolean =>
   req.priority === 'background' && req.family !== 'ninja';
 
 const isBackgroundSearch = (req: BankRequest): boolean =>
   req.priority === 'background' && req.family === 'search';
 
-// The job's wait for `count` grants from `gateUntilMs` on (R17, R18).
+// The job's wait for `count` grants from `gateUntilMs` on.
 const projected = (job: Job, at: { count: number; gateUntilMs: number }, nowMs: number): number =>
   estimateWait(job.limiter.windows, {
     priority: job.req.priority,
@@ -159,16 +159,16 @@ class PumpEngine {
       this.#onAbort(job);
     };
     signal.addEventListener('abort', onAbort, { once: true });
-    // S21 R12: the same projection admission read, before any pass can grant it.
+    // The same projection admission read, before any pass can grant it.
     onAdmitted?.(projectedWait(req, state, nowMs));
     this.#schedulePass();
     const grant = await made.promise;
-    // A listener left on an answered job keeps its signal (an AbortSignal.any of the daemon's stop) alive (D-172a).
+    // A listener left on an answered job keeps its signal (an AbortSignal.any of the daemon's stop) alive.
     signal.removeEventListener('abort', onAbort);
     return grant;
   }
 
-  // R11: one pass a microtask later, so every request enqueued in this tick shares it.
+  // One pass a microtask later, so every request enqueued in this tick shares it.
   #schedulePass(): void {
     if (this.#passScheduled) {
       return;
@@ -180,7 +180,7 @@ class PumpEngine {
     });
   }
 
-  // R14: background always, a click or agent job when its projected wait now passes its deadline.
+  // Background always, a click or agent job when its projected wait now passes its deadline.
   onGate(gate: PumpGate): void {
     if (this.#stopped) {
       return;
@@ -189,7 +189,7 @@ class PumpEngine {
     const nowMs = this.#deps.mono.now();
     // The gate in force: a longer gate kept by extend-only outlasts this answer's applied gate.
     const evicted = refuse('evicted', Math.max(gate.appliedMs, gate.gateUntilMs - nowMs));
-    // Background first, so a click or agent projection no longer counts it (AC24).
+    // Background first, so a click or agent projection no longer counts it.
     const background = queue.evictWhere(
       (j) => j.family === gate.family && j.req.priority === 'background',
     );
@@ -246,7 +246,7 @@ class PumpEngine {
     return made;
   }
 
-  // R11: every queued job whose family has capacity, in serve order, then one save for the pass.
+  // Every queued job whose family has capacity, in serve order, then one save for the pass.
   runPass(): void {
     if (this.#stopped || this.#passRunning) {
       return;
@@ -267,7 +267,7 @@ class PumpEngine {
       return;
     }
     this.#passRunning = true;
-    // A save that rejects breaks the port's contract: it counts as failed now, so the pass never hangs (R24).
+    // A save that rejects breaks the port's contract: it counts as failed now, so the pass never hangs.
     void this.#deps.settle(batch.map((h) => h.job.req)).then(
       (resolvedAt) => {
         this.#resolvePass(batch, resolvedAt);
@@ -278,7 +278,7 @@ class PumpEngine {
     );
   }
 
-  // One queued job in a pass: refused at its deadline (R17) or the ceiling (R16), held when its family has capacity.
+  // One queued job in a pass: refused at its deadline or the ceiling, held when its family has capacity.
   #consider(queue: Queue<Job>, job: Job): Held | null {
     const nowMs = this.#deps.mono.now();
     if (job.deadline !== null && nowMs >= job.deadline) {
@@ -312,7 +312,7 @@ class PumpEngine {
     return job.deadline !== null && resolvedAt > job.deadline ? 'late' : 'granted';
   }
 
-  // The pass's save resolved at `resolvedAt`: stamp, free or refuse each held job (R6, R17, R29).
+  // The pass's save resolved at `resolvedAt`: stamp, free or refuse each held job.
   #resolvePass(batch: readonly Held[], resolvedAt: number): void {
     this.#passRunning = false;
     for (const { job, slots } of batch) {
@@ -352,7 +352,7 @@ class PumpEngine {
     }
   }
 
-  // Its current estimate: the queue ahead of it plus itself (R17).
+  // Its current estimate: the queue ahead of it plus itself.
   #waitOf(job: Job, nowMs: number): number {
     const count = this.queueFor(job.req.identity).ahead(job).length + 1;
     return projected(job, { count, gateUntilMs: job.limiter.gateUntil }, nowMs);
@@ -363,7 +363,7 @@ class PumpEngine {
     this.#cancelTimer = null;
   }
 
-  // The wake: the earliest queued estimate or deadline, at least 1 ms (timer table).
+  // The wake: the earliest queued estimate or deadline, at least 1 ms.
   #arm(): void {
     this.#clearTimer();
     if (this.#stopped || this.#passRunning) {

@@ -1,4 +1,4 @@
-// @layer unit (in-memory SQLite migrated with every module's folders, a writer over a memory archive and fake clocks). S10 R10, R12, R18, R21: the job_runs insert and its reads.
+// @layer unit (in-memory SQLite migrated with every module's folders, a writer over a memory archive and fake clocks). The job_runs insert and its reads.
 import Database from 'better-sqlite3';
 import { describe, expect, it } from 'vitest';
 import { FakeMonoClock, FakeWallClock, fakeStoreClocks } from '../../testing/fake-clocks.ts';

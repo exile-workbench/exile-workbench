@@ -1,4 +1,4 @@
-// Adapter: the open windows of this desktop, read in process from user32 and kernel32 through koffi (S24 R19, 24.12.2026): a read costs a few milliseconds and starts no process, so the overlay may poll it while he plays. Exports createOpenWindows, koffiOf and builtKoffi.
+// Adapter: the open windows of this desktop, read in process from user32 and kernel32 through koffi: a read costs a few milliseconds and starts no process, so the overlay may poll it during play. Exports createOpenWindows, koffiOf and builtKoffi.
 import { createRequire } from 'node:module';
 import { win32 } from 'node:path';
 import type koffiModule from 'koffi';

@@ -1,8 +1,8 @@
-// The saved rows (spec `data`, R22, R33): the bank's plain-data state in monotonic instants and its wall-clock encoding.
+// The saved rows: the bank's plain-data state in monotonic instants and its wall-clock encoding.
 import type { BankIncidentV1, Family } from '@exile-workbench/contracts';
 import type { WindowSpec } from './window.ts';
 
-/** Wire rows, wall epoch ms (spec `data`). */
+/** Wire rows, wall epoch ms. */
 type WindowRowV1 = WindowSpec & { readonly releasesMs: readonly number[] };
 type ForeignBurnV1 = { readonly atMs: number; readonly requests: number };
 type FamilyRowV1 = {
@@ -23,7 +23,7 @@ type BankHistoryV1 = {
   readonly family: FamilyRowV1;
 };
 
-/** In-memory state, monotonic instants (R33). Task 20 maps the limiters to and from it. */
+/** In-memory state, monotonic instants. The bank maps the limiters to and from it. */
 export type WindowState = WindowSpec & { readonly releasesMs: readonly number[] };
 export type ForeignBurnState = { readonly atMs: number; readonly requests: number };
 /** `gateUntilMs` 0 = no gate. */
@@ -35,7 +35,7 @@ export type FamilyState = {
 /** One ring entry: `BankIncidentV1` with the monotonic `atMs` in place of the wall `tsMs`. */
 export type IncidentState = Omit<BankIncidentV1, 'tsMs'> & { readonly atMs: number };
 type HistoryState = { readonly account: string; readonly family: FamilyState };
-/** One identity's state. `families` never holds `history`: that row is the account's (R9). */
+/** One identity's state. `families` never holds `history`: that row is the account's. */
 export type BankStateV = {
   readonly families: ReadonlyMap<Family, FamilyState>;
   readonly history: HistoryState | null;
@@ -49,7 +49,7 @@ export type EncodedRows = {
   readonly incidents: readonly BankIncidentV1[];
 };
 
-// R33: mono -> wall at save. Rounded up, so a restored release or gate never frees early.
+// Mono -> wall at save. Rounded up, so a restored release or gate never frees early.
 const wallOf =
   (wallNow: number, monoNow: number) =>
   (monoMs: number): number =>
@@ -82,7 +82,7 @@ const byName = (a: FamilyRowV1, b: FamilyRowV1): number => {
   return a.name < b.name ? -1 : 1;
 };
 
-/** The rows of one identity at `wallNow` (R22): families sorted by name, so equal state encodes to equal bytes. */
+/** The rows of one identity at `wallNow`: families sorted by name, so equal state encodes to equal bytes. */
 export const encodeSnapshot = (
   state: BankStateV,
   wallNow: number,

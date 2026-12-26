@@ -1,6 +1,5 @@
-// One live exchange refresh (S37 R7-R9, R7a): two bulk-exchange reads through the trade2 client at the caller's priority
-// (the tick's background, an ask's click or agent), exalted per divine then chaos per exalted, each read off its offers
-// by S37 R8.
+// One live exchange refresh: two bulk-exchange reads through the trade2 client at the caller's priority
+// (the tick's background, an ask's click or agent), exalted per divine then chaos per exalted, each read off its offers.
 import { createHash } from 'node:crypto';
 import {
   CurrencyIdSchema,
@@ -13,7 +12,7 @@ import type { ClientError, Trade2Client } from '@exile-workbench/trade';
 
 const ORIGIN = 'rates-fallback';
 
-/** R7: the body of one read, `securable` as the client demands (`validate.ts:25-27`). */
+/** The body of one read, `securable` as the client demands. */
 export const exchangeBody = (have: string, want: string): string =>
   JSON.stringify({
     query: { status: { option: 'securable' }, have: [have], want: [want] },

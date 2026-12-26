@@ -1,10 +1,10 @@
-// A trade error in a league the trade site no longer lists (live 09.12.2026: every search in an ended league answered
+// A trade error in a league the trade site no longer lists (seen live: every search in an ended league answered
 // 400 `Invalid query`, whatever the body): the refusal is no-league and names the league and the listed ones.
 import type { LeagueId, PoeLeaguesAnswer, Trade2LeaguesAnswer } from '@exile-workbench/contracts';
 import type { PricingRefusal } from '@exile-workbench/pricing';
 import type { ClientResult, Trade2Client } from '@exile-workbench/trade';
 
-/** A run's own caller label for the list read: S34 R5, an agent run asks at its own priority and origin. */
+/** A run's own caller label for the list read: an agent run asks at its own priority and origin. */
 export type LeaguesCaller = { readonly priority: 'agent'; readonly origin: string };
 
 /** The league ids the trade site lists, null when unknown; the read ends when the run's signal aborts. */
@@ -13,7 +13,7 @@ export type ListedLeagues = (
   caller?: LeaguesCaller,
 ) => Promise<readonly string[] | null>;
 
-/** A game client's leagues read (S3 R26, S22 R5): the held answer and the failed refresh beside it. */
+/** A game client's leagues read: the held answer and the failed refresh beside it. */
 type LeaguesRead<A> = (
   input: Parameters<Trade2Client['leagues']>[0],
 ) => Promise<ClientResult<{ readonly answer: A; readonly lastError: unknown }>>;

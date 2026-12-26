@@ -1,4 +1,4 @@
-// @layer unit. S27 R19, AC10: the import-session command line, its data folder rules and its refusals, which never quote an argument.
+// @layer unit. The import-session command line, its data folder rules and its refusals, which never quote an argument.
 import { describe, expect, it } from 'vitest';
 import { parseImportSessionFlags, type FlagsInput } from './flags.ts';
 

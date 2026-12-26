@@ -1,4 +1,4 @@
-//! `help` and `help <command>`: the daemon's list and one command's arguments, in words (S40 R25).
+//! `help` and `help <command>`: the daemon's list and one command's arguments, in words.
 use crate::args::describe;
 use crate::daemon::Command;
 use serde_json::Value;

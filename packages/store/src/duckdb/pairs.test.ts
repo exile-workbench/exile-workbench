@@ -1,4 +1,4 @@
-// @layer module. S18 R15-R18: the new-arm candidate queries over s_ tables seeded as the snapshot loader leaves them.
+// @layer module. The new-arm candidate queries over s_ tables seeded as the snapshot loader leaves them.
 import { describe, expect, it } from 'vitest';
 import { PRICE_RUN_VERSION } from '@exile-workbench/contracts';
 import { fullSchemaDb } from '../../testing/full-schema.ts';

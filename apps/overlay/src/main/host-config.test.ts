@@ -1,4 +1,4 @@
-// @layer unit. S6 R12: buildHostConfig fills EE2's members with EE2's defaults, drops APT-only members and fills PoE2's paths.
+// @layer unit. buildHostConfig fills EE2's members with EE2's defaults, drops APT-only members and fills PoE2's paths.
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import {

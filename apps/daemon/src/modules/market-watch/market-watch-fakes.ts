@@ -1,5 +1,5 @@
 // Test doubles of the market-watch module tests: the recorded fetch page, a rate table, a source run, a fake replay
-// transport counting what it was sent. Every value is read from S1's recorded fixtures, never typed by hand.
+// transport counting what it was sent. Every value is read from the contract's recorded fixtures, never typed by hand.
 import { readFixture } from '@exile-workbench/config/testing';
 import {
   CurrencyIdSchema,
@@ -38,7 +38,7 @@ export const drive = async <T>(
   return work;
 };
 
-/** S1's recorded securable fetch page (10 listings). */
+/** The contract's recorded securable fetch page (10 listings). */
 export const recordedListings = (): readonly Trade2Listing[] => {
   const record = parseJson(
     readFixture('packages/contracts/fixtures/trade2/f/fetch-securable.json'),
@@ -164,7 +164,7 @@ export const fakeTransport = (
   return t;
 };
 
-/** S3's call error as S4's deps carry it. */
+/** The trade client's call error as the pricing run's deps carry it. */
 type CallError = Extract<Awaited<ReturnType<ReplayDeps['search']>>, { ok: false }>['error'];
 
 export const bankRefusal = (): Result<never, CallError> => ({

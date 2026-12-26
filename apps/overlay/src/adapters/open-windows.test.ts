@@ -1,4 +1,4 @@
-// @layer module. S24 R19 (24.12.2026): the real windows of this desktop, read in process through koffi.
+// @layer module. The real windows of this desktop, read in process through koffi.
 import { createRequire } from 'node:module';
 import { describe, expect, it } from 'vitest';
 import { createOpenWindows, koffiOf } from './open-windows.ts';

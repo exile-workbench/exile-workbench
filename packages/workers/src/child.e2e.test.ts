@@ -1,5 +1,5 @@
-// @layer e2e. The node spawn adapter on real scripted children (S10 R6, R6b, R7, R8, R9, AC5, AC6, AC8, AC9): the spawn options, progress lines, the timeout kill and the exit codes.
-// eslint-disable-next-line no-restricted-imports -- AC5 reads the workers sources for a setPriority call (S10 R6)
+// @layer e2e. The node spawn adapter on real scripted children: the spawn options, progress lines, the timeout kill and the exit codes.
+// eslint-disable-next-line no-restricted-imports -- the test reads the workers sources for a setPriority call
 import { readdir, readFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -18,12 +18,12 @@ const JOB = 'backup';
 const TEST_TIMEOUT_MS = loadScaledMs(20_000);
 const RUN_TIMEOUT_MS = 15_000;
 
-// A real clock: the child is a real process, so its waits run on real time (AC8's 1,000 ms timeout).
+// A real clock: the child is a real process, so its waits run on real time.
 const realClock: MonotonicClock = {
-  // eslint-disable-next-line no-restricted-properties -- the e2e runner's monotonic clock around a real child (S10 AC8)
+  // eslint-disable-next-line no-restricted-properties -- the e2e runner's monotonic clock around a real child
   now: () => performance.now(),
   setTimer: (ms, fn): Cancel => {
-    // eslint-disable-next-line no-restricted-globals -- the e2e runner's real timer around a real child (S10 AC8)
+    // eslint-disable-next-line no-restricted-globals -- the e2e runner's real timer around a real child
     const timer = setTimeout(fn, ms);
     return () => {
       clearTimeout(timer);
@@ -34,7 +34,7 @@ const realClock: MonotonicClock = {
 type Entry = { readonly level: 'info' | 'warn' | 'error'; readonly fields: LineFields };
 type Recorded = { readonly cmd: string; readonly args: readonly string[]; readonly opts: unknown };
 
-// spawnTracked behind a recorder: a leaked child fails its test, and AC5 reads the options as passed.
+// spawnTracked behind a recorder: a leaked child fails its test, and a case reads the options as passed.
 // `breakStreams` destroys the child's stdout and stderr with an error once the adapter has wrapped them.
 const recordingSpawn = (
   o: { readonly breakStreams?: true } = {},

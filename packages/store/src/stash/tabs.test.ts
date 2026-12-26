@@ -1,4 +1,4 @@
-// @layer unit. S29 R9, R15: the one upsert of the listed tabs, the user's tracked choice kept, the idempotent setTracked.
+// @layer unit. The one upsert of the listed tabs, the user's tracked choice kept, the idempotent setTracked.
 import { describe, expect, it, vi } from 'vitest';
 import { LeagueIdSchema } from '@exile-workbench/contracts';
 import { FakeMonoClock, FakeWallClock, fakeStoreClocks } from '../../testing/fake-clocks.ts';

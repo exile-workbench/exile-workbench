@@ -1,4 +1,4 @@
-// @layer unit. S9 R28: the store-rejected key reader over MemoryArchive on the fake monotonic clock, both row shapes.
+// @layer unit. The store-rejected key reader over MemoryArchive on the fake monotonic clock, both row shapes.
 import { describe, expect, it } from 'vitest';
 import { flush } from '@exile-workbench/config/testing';
 import { FakeMonoClock, FakeWallClock, fakeStoreClocks } from '../../testing/fake-clocks.ts';

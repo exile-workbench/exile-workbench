@@ -1,4 +1,4 @@
-// poe1RatesOf (S23 R27): the PoE1 rates off the stored pass, as APT reads them (`apt: Prices.ts:60-63`): divine is
+// poe1RatesOf: the PoE1 rates off the stored pass, as APT reads them (`apt: Prices.ts:60-63`): divine is
 // `ITEM` `Divine Orb` with no variant, taken only at 30 chaos or more; chaos is 1.
 import { CurrencyIdSchema, type RatesFrom } from '@exile-workbench/contracts';
 import type { RateTable } from '../ninja/types.ts';

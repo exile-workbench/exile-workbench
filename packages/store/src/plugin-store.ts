@@ -1,4 +1,4 @@
-// The plugin store (S48 D-S48-4, R5): one plugin's own store.sqlite in its data folder, migrated by S5's runner as `plugin:<name>`, handed as four synchronous members.
+// The plugin store: one plugin's own store.sqlite in its data folder, migrated by the runner as `plugin:<name>`, handed as four synchronous members.
 import { join } from 'node:path';
 import Database from 'better-sqlite3';
 import type { Result } from '@exile-workbench/contracts';
@@ -9,7 +9,7 @@ import { applyMigrations } from './migrations.ts';
 /** A value SQLite binds: what better-sqlite3 takes as a parameter. */
 type PluginSqlValue = string | number | bigint | Uint8Array | null;
 
-/** D-S48-4: what a plugin's context hands as `pluginStore`, over its own file only, synchronous as better-sqlite3 is. */
+/** What a plugin's context hands as `pluginStore`, over its own file only, synchronous as better-sqlite3 is. */
 export type PluginStore = {
   readonly run: (
     sql: string,
@@ -60,7 +60,7 @@ const membersOf = (db: Database.Database): OpenedPluginStore => ({
 });
 
 /**
- * Applies the plugin's migration folder to `db` with module `plugin:<name>` (S5 R3: one transaction per file, so a
+ * Applies the plugin's migration folder to `db` with module `plugin:<name>` (one transaction per file, so a
  * failed file leaves the earlier ones applied) and hands the members over `db` alone. On a failure `db` stays the
  * caller's to close.
  */

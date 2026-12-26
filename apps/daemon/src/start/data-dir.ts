@@ -1,4 +1,4 @@
-// The data folder (S7 R1): created when absent and proven writable before the store opens, and the repo root a --data-dir must stay out of.
+// The data folder: created when absent and proven writable before the store opens, and the repo root a --data-dir must stay out of.
 import { dirname, join } from 'node:path';
 import { describeFsError, type FsAdapter } from '../adapters/fs.ts';
 import { startError, type StartStep } from './flags.ts';

@@ -1,4 +1,4 @@
-// @layer unit. S29 R11, R15: each route answer and the event parse, a PUT body of "yes" or with a second member and a snapshots answer carrying items are refused.
+// @layer unit. Each route answer and the event parse, a PUT body of "yes" or with a second member and a snapshots answer carrying items are refused.
 import { describe, expect, it } from 'vitest';
 import { runCase } from '../../fixtures/mutate.ts';
 import { stashCases, stashSnapshotsAnswerCase } from '../../fixtures/stash.cases.ts';

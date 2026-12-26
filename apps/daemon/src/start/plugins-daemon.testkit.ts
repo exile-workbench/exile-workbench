@@ -1,4 +1,4 @@
-// The composed-daemon plugin tests' shared parts (S48): a GET route of a plugin, the spy importer, /status read strict and the enabled section.
+// The composed-daemon plugin tests' shared parts: a GET route of a plugin, the spy importer, /status read strict and the enabled section.
 import type { JsonObject, Status } from '@exile-workbench/contracts';
 import { parseJson, StatusSchema } from '@exile-workbench/contracts';
 import type { RouteOptions } from 'fastify';

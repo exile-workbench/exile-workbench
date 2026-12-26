@@ -1,4 +1,4 @@
-// @layer unit. S15a R27, AC28 (the switch part): a job row's switch from its owner's settings section, and the body a press writes.
+// @layer unit. A job row's switch from its owner's settings section, and the body a press writes.
 import type { SettingsSection, WorkerRow } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';
 import { switchBody, switchNote, switchOf } from './switch-view.ts';

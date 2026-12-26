@@ -1,4 +1,4 @@
-// @layer unit. S4 R11, R3: a search is counted before it is yielded, one past the budget is never
+// @layer unit. A search is counted before it is yielded, one past the budget is never
 // yielded, and a body or id list the run already holds is answered at 0 spend.
 import {
   ListingIdSchema,

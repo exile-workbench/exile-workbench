@@ -1,4 +1,4 @@
-// @layer unit. S5 R8, R9, R10, R12: one line per append in call order, the day file never goes back, torn tails closed with LF, oversize refused.
+// @layer unit. One line per append in call order, the day file never goes back, torn tails closed with LF, oversize refused.
 import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';

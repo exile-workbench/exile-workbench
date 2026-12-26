@@ -1,5 +1,5 @@
-// @layer module. S19 R1, AC1: the refusal corpus holds 52 byte copies of the old archive's refused panel asks, each listed in SOURCE.md with its row and a sha256 equal to the file's bytes.
-// eslint-disable-next-line no-restricted-imports -- S19 AC1 lists the corpus folder and hashes each file's bytes, which readFixture (a decoded string) cannot
+// @layer module. The refusal corpus holds 52 byte copies of the old archive's refused panel asks, each listed in SOURCE.md with its row and a sha256 equal to the file's bytes.
+// eslint-disable-next-line no-restricted-imports -- the test lists the corpus folder and hashes each file's bytes, which readFixture (a decoded string) cannot
 import { readdirSync, readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';

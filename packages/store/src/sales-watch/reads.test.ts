@@ -1,4 +1,4 @@
-// @layer unit. S12c R15, R18: the newest stamp per listing and the Sales page by its cursor, each with its query plan.
+// @layer unit. The newest stamp per listing and the Sales page by its cursor, each with its query plan.
 import type Database from 'better-sqlite3';
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';

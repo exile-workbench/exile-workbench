@@ -1,4 +1,4 @@
-// @layer module. S18 R31, R34, AC29, AC33: step 4 under rule v2 over archived searches: the vanish source reads repeated pages, and every pair names its rule.
+// @layer module. Step 4 under rule v2 over archived searches: the vanish source reads repeated pages, and every pair names its rule.
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';
 import { parseJson } from '@exile-workbench/contracts';

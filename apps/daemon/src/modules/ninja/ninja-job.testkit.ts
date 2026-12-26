@@ -1,5 +1,5 @@
 // Test kit of the composed ninja job tests: one job over a fake store, a fake monotonic clock, a seeded rng and scripted
-// poe.ninja answers (S8, S37 R11). Test code only: nothing in the module imports it.
+// poe.ninja answers. Test code only: nothing in the module imports it.
 import type { LeagueId, Result } from '@exile-workbench/contracts';
 import type { NinjaPassRow, NinjaStore } from '@exile-workbench/store';
 import type { TransportFailure, TransportRequest, TransportResponse } from '@exile-workbench/trade';
@@ -37,8 +37,7 @@ const defineOn =
 /** An archive line's place. */
 const refAt = (offset: number) => ({ file: 'ninja/x.jsonl', offset, length: 1 });
 
-/** A fake pass store over 
-ows, newest first. */
+/** A fake pass store over `rows`, newest first. */
 const storeOver = (rows: NinjaPassRow[]): Pick<NinjaStore, 'insertPass' | 'newest'> => ({
   newest: (_league, n) => ({ ok: true, value: rows.toSorted((a, b) => b.id - a.id).slice(0, n) }),
   insertPass: async (row) => {
@@ -61,7 +60,7 @@ export const jobRig = (o: {
   readonly answer?: (type: string) => Answer;
   readonly independentRate?: () => number | null;
   readonly seed?: number;
-  /** S16 A16: the league epoch, null = none (the default). */
+  /** The league epoch, null = none (the default). */
   readonly notBeforeMs?: () => number | null;
 }) => {
   const fake = fakeClock(MONO0);

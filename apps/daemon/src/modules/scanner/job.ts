@@ -1,4 +1,4 @@
-// The scanner's PoE1 job spec (S29 R1): in-process, every 10 min with no back-off, paused while PoE2 runs (S28 R7).
+// The scanner's PoE1 job spec: in-process, every 10 min with no back-off, paused while PoE2 runs.
 import type { LeagueId } from '@exile-workbench/contracts';
 import type { InProcessSpec, TickOutcome } from '@exile-workbench/workers';
 import { SCANNER_ORIGIN } from './tick.ts';

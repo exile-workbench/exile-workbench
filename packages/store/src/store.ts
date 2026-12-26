@@ -1,5 +1,5 @@
-// The Store object (S5 outputs, S8 R10, S10 R5): archive, pricing, ninja, jobs, trade, meta, settings, health() and close() built from open handles. openStore and createTestStore both assemble it here.
-// eslint-disable-next-line no-restricted-imports -- health().bytes needs the state file and WAL sizes, read on the refresh timer only (S5 R21)
+// The Store object: archive, pricing, ninja, jobs, trade, meta, settings, health() and close() built from open handles. openStore and createTestStore both assemble it here.
+// eslint-disable-next-line no-restricted-imports -- health().bytes needs the state file and WAL sizes, read on the refresh timer only
 import { stat } from 'node:fs/promises';
 import type Database from 'better-sqlite3';
 import type { Game, StoreHealth } from '@exile-workbench/contracts';
@@ -14,7 +14,6 @@ import { ownGameOnly } from './archive/game-guard.ts';
 import type { ArchiveFs } from './archive/port.ts';
 import { createReader } from './archive/reader.ts';
 import { createClose } from './close.ts';
-import { createExportPgStore, type ExportPgStore } from './export-pg/export-pg.ts';
 import type { StoreClocks, StoreLogger } from './deps.ts';
 import { createHealth, type Health } from './health.ts';
 import { createJobsStore, type JobsStore } from './jobs/jobs.ts';
@@ -46,35 +45,33 @@ export type Store = {
   readonly archive: Archive;
   readonly pricing: Pricing;
   readonly ninja: NinjaStore;
-  /** S10 R5: job_runs and job_state. */
+  /** job_runs and job_state. */
   readonly jobs: JobsStore;
-  /** S13: mod_liquidity, liquidity_samples and liquidity_runs. */
+  /** mod_liquidity, liquidity_samples and liquidity_runs. */
   readonly liquidity: LiquidityStore;
   readonly trade: TradeStore;
-  /** S12a: my_listings, my_listing_asks and shop_polls, for the shop-watch module only. */
+  /** my_listings, my_listing_asks and shop_polls, for the shop-watch module only. */
   readonly shopWatch: ShopWatchStore;
-  /** S12b: market_watch_deferrals, market_watch_runs and market_vanishes, for the market-watch module only. */
+  /** market_watch_deferrals, market_watch_runs and market_vanishes, for the market-watch module only. */
   readonly marketWatch: MarketWatchStore;
-  /** S12c: merchant_sales and sold_stamps, for the sales-watch module only. */
+  /** merchant_sales and sold_stamps, for the sales-watch module only. */
   readonly salesWatch: SalesWatchStore;
-  /** S29: scan_runs and scan_vanishes, for the scanner module only. */
+  /** scan_runs and scan_vanishes, for the scanner module only. */
   readonly scanner: ScannerStore;
-  /** S29: stash_tabs, stash_snapshots and stash_snapshot_items, for the stash module only. */
+  /** stash_tabs, stash_snapshots and stash_snapshot_items, for the stash module only. */
   readonly stash: StashStore;
-  /** S34, S35: agent_searches and agent_characters, for the agent module only. */
+  /** agent_searches and agent_characters, for the agent module only. */
   readonly agent: AgentStore;
-  /** S35: build_runs, build_characters and build_sightings, for the builds module only. */
+  /** build_runs, build_characters and build_sightings, for the builds module only. */
   readonly builds: BuildsStore;
   readonly meta: Meta;
   readonly settings: Settings;
-  /** S9 R17: the registered heavy reads, on worker threads or in this thread (R23). */
+  /** The registered heavy reads, on worker threads or in this thread. */
   readonly reads: Reads;
   readonly rebuild: StoreRebuild;
-  /** S11: the export-pg tool's appends, import ops and verification reads. */
-  readonly exportPg: ExportPgStore;
-  /** From memory only (R21). */
+  /** From memory only. */
   readonly health: () => StoreHealth;
-  /** R18. A second call waits for the first and does nothing more. */
+  /** A second call waits for the first and does nothing more. */
   readonly close: () => Promise<void>;
 };
 
@@ -88,18 +85,18 @@ export type AssembleOptions = {
   readonly logger: StoreLogger;
   /** The state file's path (StoreHealth.path). */
   readonly path: string;
-  /** R19: the check to run after ready on an unclean start, null on a clean one (cleanStart true, quickCheck skipped). */
+  /** The check to run after ready on an unclean start, null on a clean one (cleanStart true, quickCheck skipped). */
   readonly quickCheck: QuickCheckRun | null;
-  /** S9 R30: putDurable under synchronous FULL, read once at open. */
+  /** putDurable under synchronous FULL, read once at open. */
   readonly durableFull: boolean;
-  /** S9 R18: the worker entry, null runs heavy reads in this thread (R23). */
+  /** The worker entry, null runs heavy reads in this thread. */
   readonly readWorker: { readonly url: URL } | null;
-  /** S9 R29: false never starts the tail repair (a store opened for --rebuild repair). */
+  /** False never starts the tail repair (a store opened for --rebuild repair). */
   readonly tailRepair: boolean;
   readonly derivers: readonly Deriver<DerivedRow>[];
-  /** A test seam (S9 R2): the op a trade record's line becomes. Absent: the live listing ingest. */
+  /** A test seam: the op a trade record's line becomes. Absent: the live listing ingest. */
   readonly ingest?: IngestOp;
-  /** S25 R12: the state file's game, the only one its archive takes. Absent = poe2 (the M1 and M2 callers). */
+  /** The state file's game, the only one its archive takes. Absent = poe2. */
   readonly game?: Game;
 };
 
@@ -116,7 +113,7 @@ const sizeOf = async (file: string): Promise<number> => {
   }
 };
 
-/** R21: the state file plus its WAL, 0 for a memory database. */
+/** The state file plus its WAL, 0 for a memory database. */
 const statBytesOf =
   (db: Database.Database, path: string): (() => Promise<number>) =>
   async () =>
@@ -130,7 +127,7 @@ type Gate = {
   readonly settled: () => Promise<void>;
 };
 
-/** R18 step 1: new ops refused, appends already accepted tracked until they settle. */
+/** New ops refused, appends already accepted tracked until they settle. */
 const createGate = (): Gate => {
   let open = true;
   const running = new Set<Promise<unknown>>();
@@ -180,7 +177,7 @@ const closedWriter = (writer: Writer, gate: Gate): Writer => {
   };
 };
 
-/** R25: each read the Store hands out runs timed on the read connection, under `<module>.<query>`. */
+/** Each read the Store hands out runs timed on the read connection, under `<module>.<query>`. */
 const createReads = (
   opts: AssembleOptions,
   writers: { readonly gated: Writer; readonly closeWriter: Writer },
@@ -204,7 +201,7 @@ const createReads = (
       db,
       reader: readDb.db,
       writer,
-      // R18: a value handed to put before close keeps its follow-up ops past the gate.
+      // A value handed to put before close keeps its follow-up ops past the gate.
       closeWriter: writers.closeWriter,
       clocks,
       logger,
@@ -236,7 +233,7 @@ const createReads = (
   return { ...reads, ninja, jobs, shopWatch, marketWatch, salesWatch };
 };
 
-/** S29's scanner and stash members, each timing its own reads. */
+/** The scanner and stash members, each timing its own reads. */
 const createS29 = (
   writer: Writer,
   readDb: ReadConnection,
@@ -245,7 +242,7 @@ const createS29 = (
   return { scanner: createScannerStore(deps), stash: createStashStore(deps) };
 };
 
-/** M3d's agent and builds members, the agent ones timing their own reads. */
+/** The agent and builds members, the agent ones timing their own reads. */
 const createM3d = (
   writer: Writer,
   readDb: ReadConnection,
@@ -331,43 +328,6 @@ const startHealth = (
   return health;
 };
 
-/** S11: the export-pg member, its appends through the close gate as the archive's. */
-const createExportPg = (
-  opts: AssembleOptions,
-  gate: Gate,
-  parts: {
-    readonly appender: Appender;
-    readonly gated: Writer;
-    readonly reader: ReturnType<typeof createReader>;
-  },
-): ExportPgStore =>
-  createExportPgStore({
-    append: async (stream, line, signal) =>
-      gate.open()
-        ? gate.track(async () => parts.appender.append(stream, line, signal))
-        : { ok: false, error: { kind: 'archive', cause: 'closed', detail: CLOSED_DETAIL } },
-    submitDurable: async (op) => parts.gated.submitDurable(op),
-    read: parts.reader.read,
-    readDb: opts.readDb.db,
-    fs: opts.archiveFs,
-    clocks: opts.clocks,
-    yieldMacrotask: opts.clocks.yieldMacrotask,
-  });
-
-/** S13's liquidity and S11's exportPg members. */
-const createToolParts = (
-  opts: AssembleOptions,
-  gate: Gate,
-  parts: {
-    readonly appender: Appender;
-    readonly gated: Writer;
-    readonly reader: ReturnType<typeof createReader>;
-  },
-): { readonly liquidity: LiquidityStore; readonly exportPg: ExportPgStore } => ({
-  liquidity: createLiquidity(opts, parts.gated),
-  exportPg: createExportPg(opts, gate, parts),
-});
-
 const createLiquidity = (opts: AssembleOptions, gated: Writer): LiquidityStore =>
   createLiquidityStore({
     writer: gated,
@@ -378,7 +338,7 @@ const createLiquidity = (opts: AssembleOptions, gated: Writer): LiquidityStore =
   });
 
 export const assembleStore = (raw: AssembleOptions): Store => {
-  // S9 R2: every part writes through the guarded handle, close keeps the raw one (its schema_version read).
+  // Every part writes through the guarded handle, close keeps the raw one (its schema_version read).
   const opts = { ...raw, db: armGuard(raw.db) };
   const { db, readDb, archiveFs, clocks, logger, path } = opts;
   const gate = createGate();
@@ -414,7 +374,7 @@ export const assembleStore = (raw: AssembleOptions): Store => {
     appendsSettled: gate.settled,
     writer,
     meta,
-    // The flag goes through the meta module (R27) over the ungated writer.
+    // The flag goes through the meta module over the ungated writer.
     markClean: async () =>
       markCleanShutdown(createMeta({ db, reader: readDb.db, writer, clocks, logger })),
     health,
@@ -430,7 +390,7 @@ export const assembleStore = (raw: AssembleOptions): Store => {
     ...parts,
     ...createS29(gated, readDb),
     ...createM3d(gated, readDb, opts),
-    ...createToolParts(opts, gate, { appender, gated, reader }),
+    liquidity: createLiquidity(opts, gated),
     settings: opts.settings,
     reads: m2.reads,
     rebuild: m2.rebuild,

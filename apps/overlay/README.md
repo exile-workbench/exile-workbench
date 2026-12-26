@@ -1,6 +1,6 @@
 # Overlay
 
-APT main hosting EE2's renderer and our price panel (S6). Vendored trees: [`VENDOR.md`](VENDOR.md).
+APT main hosting EE2's renderer and our price panel. Vendored trees: [`VENDOR.md`](VENDOR.md).
 
 - Build: `node apps/overlay/build/build-overlay.mjs`. It brands the exes first
   (`.build/bin/electron/exile-workbench.exe`, `.build/bin/exile-workbench-daemon.exe`, icon from
@@ -9,14 +9,13 @@ APT main hosting EE2's renderer and our price panel (S6). Vendored trees: [`VEND
 - Start: `pwsh -File scripts/start-overlay.ps1` runs `.build/bin/electron/exile-workbench.exe .build/vendor/apt/main`.
   The overlay starts the daemon on the branded node copy, and refuses it when its stamp does not match
   `tools/node/node.sha256`. A build is redone first only when a file it reads changed since
-  (`build-inputs.json` beside each build, S16 R47).
-- The user's shortcut opens their installed copy (`%LOCALAPPDATA%\Programs\ExileWorkbench\current`, S38 R20 to R25), never the
-  checkout. An installer puts it there.
-  While it is open, `start-overlay.ps1` refuses.
+  (`build-inputs.json` beside each build).
+- The user's shortcut opens their installed copy (`%LOCALAPPDATA%\Programs\ExileWorkbench\current`), never the
+  checkout. While it is open, `start-overlay.ps1` refuses.
 
 ## If a game release changes the window title
 
-- Game detection (`src/main/game-choice/detect.ts`, S24 R19) reads each window's process image and title. A known client
+- Game detection (`src/main/game-choice/detect.ts`) reads each window's process image and title. A known client
   image (`PathOfExile`, `_x64`, `_KG`, `_x64_KG`, `Steam`, `_x64Steam` `.exe`) is the game when its title is
   `Path of Exile 2` / `Path of Exile`, or that name followed by a non-alphanumeric character (`Path of Exile 2 (1.0.0)`,
   `Path of Exile 2 - Conquerors of Wraeclast`); PoE2 is tried first, and `Path of Exile 20` or `Path of Exile 3` is

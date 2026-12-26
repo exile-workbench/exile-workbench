@@ -1,4 +1,4 @@
-// @layer module. S6 R10: the patched APT AppTray names the tray "Exile Workbench v<overlay version>" in its tooltip and menu title, never APT's name or Electron's version, and loads its icon from main/dist; real AppTray.ts, Electron faked.
+// @layer module. The patched APT AppTray names the tray "Exile Workbench v<overlay version>" in its tooltip and menu title, never APT's name or Electron's version, and loads its icon from main/dist; real AppTray.ts, Electron faked.
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';

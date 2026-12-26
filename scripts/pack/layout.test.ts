@@ -1,4 +1,4 @@
-// @layer module. S38 R3, R5, AC1, AC2, AC4's stage: the pack id never collides with a data folder, the names the rule holds are the ones the daemon and the overlay use, and the stage copies only what ships, with the two generated manifests.
+// @layer module. The stage: the pack id never collides with a data folder, the names the rule holds are the ones the daemon and the overlay use, and the stage copies only what ships, with the two generated manifests.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';

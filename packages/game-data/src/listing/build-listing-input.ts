@@ -1,6 +1,6 @@
-// S12b R26: a trade2 fetch row to the PricingInput the item's own text builds (Adapter): the row is written as
+// A trade2 fetch row to the PricingInput the item's own text builds (Adapter): the row is written as
 // the Advanced Mod Description text EE2 reads, then buildInput's rung-0 steps run over it unchanged and the
-// listing's own id is kept out of its comparables (old `AgentPriceRoutes.cs:1093-1110`).
+// listing's own id is kept out of its comparables.
 import type { LeagueId, ListingId, Result } from '@exile-workbench/contracts';
 import {
   buildInput,
@@ -20,7 +20,7 @@ export type ListingRequest = {
   readonly trade: TradeOptions;
 } & Pick<BuildRequest, 'passLine'>;
 
-/** Bump it when a listing once refused may build, or its cause is named another way: an older refused row counts as no run (S12b R3). */
+/** Bump it when a listing once refused may build, or its cause is named another way: an older refused row counts as no run. */
 export const LISTING_INPUT_VERSION = 6;
 
 const refuse = (
@@ -66,7 +66,7 @@ const writtenOf = (listing: unknown): Result<Written, string> => {
     : text;
 };
 
-/** R26: the listing's rung-0 input with its own id in excludeListingIds, or buildInput's refusal of the same item with its listing cause. */
+/** The listing's rung-0 input with its own id in excludeListingIds, or buildInput's refusal of the same item with its listing cause. */
 export const buildListingInput = (
   deps: BuildDeps,
   req: ListingRequest,

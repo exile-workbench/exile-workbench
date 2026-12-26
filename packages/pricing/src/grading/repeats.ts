@@ -1,4 +1,4 @@
-// The vanish truth of rule v2 (S18 R31, R32): which asks of a check's page a later search of the same body proves gone, and whether asks at or under our answer vanish more often than dearer ones.
+// The vanish truth of rule v2: which asks of a check's page a later search of the same body proves gone, and whether asks at or under our answer vanish more often than dearer ones.
 import { z } from 'zod';
 import { ChaosSchema, parseJson, type Chaos } from '@exile-workbench/contracts';
 import { beatsChance, chanceOf, shuffledOf, type Chance, type ShuffleRule } from './chance.ts';
@@ -70,7 +70,7 @@ const columnOf = <T>(text: string | null, schema: z.ZodType<T>, name: string): T
 const WITNESSES = 2;
 
 /**
- * R31: the asks the later search decides. A later page cut off by the page limit decides an ask only when it reaches past
+ * The asks the later search decides. A later page cut off by the page limit decides an ask only when it reaches past
  * that ask's price: two asks the first page ranks as dearer must still be listed after every still-listed ask at or under
  * the price. trade2 orders equal prices at random, so an ask ranked after it at its own price proves nothing.
  */
@@ -127,7 +127,7 @@ const silentOf = (pair: PagePair): 'uniform' | 'oneSided' | null => {
   return upTo.asks === 0 || over.asks === 0 ? 'oneSided' : null;
 };
 
-/** R31, R32: one pair per check whose page a later search decides, no stretch of time of one search used twice in an arm. */
+/** One pair per check whose page a later search decides, no stretch of time of one search used twice in an arm. */
 export const repeatPairs = (
   rows: readonly RepeatIn[],
   rule: { readonly id: string },
@@ -180,7 +180,7 @@ const gapOf = (pair: Pick<PagePair, 'asks' | 'low'>): number => {
 };
 
 /**
- * R32: the vanish rate of asks at or under our answer minus that of dearer asks, each page compared with itself and
+ * The vanish rate of asks at or under our answer minus that of dearer asks, each page compared with itself and
  * weighted by its two sides (Mantel-Haenszel). 0 = the answer splits nothing, 1 = everything up to it sold and nothing over it.
  */
 export const pageScore = (pairs: readonly Pick<PagePair, 'asks' | 'low'>[]): number => {
@@ -227,7 +227,7 @@ const relabelled = (pair: PagePair, rng: () => number): PagePair => {
   return { ...pair, asks: pair.asks.map((a, i) => ({ ...a, gone: gone[i] === true })) };
 };
 
-/** The grade of one arm's pages, decided from `bar` pages and only when the score beats its shuffles (R33). */
+/** The grade of one arm's pages, decided from `bar` pages and only when the score beats its shuffles. */
 export const pageGradeOf = (
   pairs: readonly PagePair[],
   bar: number,

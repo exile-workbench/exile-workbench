@@ -1,7 +1,7 @@
 <script setup lang="ts">
-// The panel's compact league notice (S16 R41, amendment of 09.12.2026): one line above the price block when the game's
+// The panel's compact league notice: one line above the price block when the game's
 // league is new, no longer listed or its list unknown, with Switch and Dismiss through main. No modal. A done switch
-// is emitted, so the check asks again in the new league (review W3).
+// is emitted, so the check asks again in the new league.
 import type { Game, LeagueWatch } from '@exile-workbench/contracts';
 import {
   GAME_LABEL,
@@ -38,12 +38,12 @@ const notice = computed(() =>
         game: GAME_LABEL[props.game],
         watch: held.value ?? NO_WATCH,
         phase: phase.value,
-        // The panel holds no wall clock: the unknown-since time carries its date (S16 R41).
+        // The panel holds no wall clock: the unknown-since time carries its date.
         nowMs: null,
       }),
 );
 
-/** Review W7: a throw on the way is the quiet `unread` line, never lost. */
+/** A throw on the way is the quiet `unread` line, never lost. */
 const unread = (e: unknown): void => {
   phase.value = { kind: 'unread', reason: e instanceof Error ? e.message : String(e) };
 };
@@ -66,7 +66,7 @@ const onSwitch = (league: string): void => {
       phase.value = done.phase;
       held.value = done.watch;
       if (done.phase.kind === 'switched') {
-        // Review (b): the overlay window's header re-reads the league now, not at its next minute (ee2/0010, apt/0013).
+        // The overlay window's header re-reads the league now, not at its next minute (ee2/0010, apt/0013).
         globalThis.dispatchEvent(new Event('ew-league-switched'));
         emit('switched', league);
       }

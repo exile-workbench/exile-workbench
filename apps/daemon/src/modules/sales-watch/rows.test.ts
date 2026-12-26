@@ -1,4 +1,4 @@
-// @layer unit. S12c R10, R12 / AC12, AC15: the ledger rows of the synthetic history answer and the tick line.
+// @layer unit. The ledger rows of the synthetic history answer and the tick line.
 import { readFixture } from '@exile-workbench/config/testing';
 import {
   CurrencyIdSchema,

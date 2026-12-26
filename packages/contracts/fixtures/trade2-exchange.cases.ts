@@ -1,11 +1,11 @@
-// Mutation tables (S1 R25) for Trade2ExchangeAnswer and Trade2LeaguesAnswer over the scrubbed trade2 recordings.
+// Mutation tables for Trade2ExchangeAnswer and Trade2LeaguesAnswer over the scrubbed trade2 recordings.
 import { parseTrade2Exchange, Trade2ExchangeAnswerSchema } from '../src/trade2/exchange.ts';
 import { parseTrade2Leagues, Trade2LeaguesAnswerSchema } from '../src/trade2/leagues.ts';
 import type { SchemaCase } from './mutate.ts';
 
 const TRADE2 = 'packages/contracts/fixtures/trade2';
 
-// The first result key of r9-E2 (scrubbed), the entry every row edits.
+// The first result key of a recorded exchange answer (scrubbed), the entry every row edits.
 const KEY = '845088dce0a8372112d69a3938df014a4c2ffb666b3b06e7307715';
 
 export const trade2ExchangeAnswerCase: SchemaCase = {
@@ -75,7 +75,7 @@ export const trade2LeaguesAnswerCase: SchemaCase = {
   ],
 } as const;
 
-/** Every trade2 exchange and leagues case, read by the case-coverage test (Task 13). */
+/** Every trade2 exchange and leagues case, read by the case-coverage test. */
 export const trade2ExchangeCases: readonly SchemaCase[] = [
   trade2ExchangeAnswerCase,
   trade2LeaguesAnswerCase,

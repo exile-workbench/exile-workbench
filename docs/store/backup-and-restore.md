@@ -1,4 +1,4 @@
-# Backup and restore (S9 R6, R26, R28, R31, S26)
+# Backup and restore
 
 The archive is the source of truth for listings and paid answers. The state file is a cache of it
 plus what only the state file holds. A backup copies both, a restore puts a verified copy back and
@@ -18,7 +18,7 @@ Files under `<backup-dir>` (default `<dataDir>\backups`; name a folder on anothe
 | `backup.lock` | the program's own lock, held open with share mode none |
 | `*.tmp`, `*.tmp-wal`, `*.tmp-shm`, `*.tmp-journal` | a copy in flight, never a final name, removed by the next run's preflight |
 
-PoE1's copies (`--game poe1`, S26 R1-R4) lie under `poe1/` the same way: `poe1/state/state-poe1-<day>.db`,
+PoE1's copies (`--game poe1`) lie under `poe1/` the same way: `poe1/state/state-poe1-<day>.db`,
 `poe1/archive/`, `poe1/vision/`, with their own lock `poe1/backup.lock`, so the two games' runs never wait for
 each other. A PoE1 run copies no `settings.json`: both games share the file, the PoE2 run copies it.
 
@@ -27,7 +27,7 @@ never removes `.bad-*` files, archive copies, vision copies or settings copies. 
 
 ## A backup by hand
 
-S10's daily job runs the program, `backup-poe1` for PoE1 while its store is open (S26 R5). A hand run, from `dist\`, with absolute paths:
+The jobs module's daily job runs the program, `backup-poe1` for PoE1 while its store is open. A hand run, from `dist\`, with absolute paths:
 
 ```powershell
 .\ew-backup.exe --data-dir <dataDir> --backup-dir <backup-dir> --game <poe2|poe1>
@@ -52,7 +52,7 @@ The program runs beside a running daemon: it opens nothing under `<dataDir>` for
 daemon --rebuild verify [--game poe1|poe2] [--from YYYY-MM-DD]
 ```
 
-Without `--game` it checks PoE2 (S26 R8). It needs no lock and runs beside a running daemon. One JSON report line on stdout, logs on stderr.
+Without `--game` it checks PoE2. It needs no lock and runs beside a running daemon. One JSON report line on stdout, logs on stderr.
 Exit 0 no file differs, 1 a closed day file differs or rows have no day file, 2 it did not run (state
 file absent or unstamped, archive unreadable). Today's open day file is reported `open` and never
 sets exit 1.
@@ -83,4 +83,4 @@ For PoE1 the same steps with `poe1` in every folder and file name, and step 6 as
 
 - `price_checks` rows written after the copy: they are not derived from the archive.
 - `meta` values written after the copy.
-- The bank's state after the copy: a bank cold start reads the copy's snapshot (S2 R23).
+- The bank's state after the copy: a bank cold start reads the copy's snapshot.

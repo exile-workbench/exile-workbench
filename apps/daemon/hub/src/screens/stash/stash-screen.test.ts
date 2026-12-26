@@ -1,4 +1,4 @@
-// @layer unit. S31 AC5, AC6, R5, R6, R8: the Stash screen over a fake daemon: total, chart, tabs, the tracked switch's every outcome and the empty states.
+// @layer unit. The Stash screen over a fake daemon: total, chart, tabs, the tracked switch's every outcome and the empty states.
 // @vitest-environment happy-dom
 import { mount } from '@vue/test-utils';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -168,7 +168,7 @@ describe('Stash screen', () => {
     wrapper.unmount();
   });
 
-  // S29 R14: the total sums the priced items and is null only with no pass; the snapshot's counts (TS-MOD-27) tell a pass
+  // The total sums the priced items and is null only with no pass; the snapshot's counts (TS-MOD-27) tell a pass
   // that priced none of the items (a new league's first pass) from a stash worth nothing.
   it('a walk with no pass reads unknown, a dash and no poe.ninja pass to price it; a pass that priced none of N reads unknown and says so; and the chart leaves it out', async () => {
     const noPass = await mounted({

@@ -1,4 +1,4 @@
-// S13 R21, R40: the liquidity view of one (league, category) and the drain's progress, read on the handed connection.
+// The liquidity view of one (league, category) and the drain's progress, read on the handed connection.
 import type Database from 'better-sqlite3';
 import { z } from 'zod';
 
@@ -8,7 +8,7 @@ export type StoreLiquidityView = ReadonlyMap<
   { readonly ewma: number; readonly samples: number }
 >;
 
-/** R40: the current generation, its newest consumed check id and its unreadable count. */
+/** The current generation, its newest consumed check id and its unreadable count. */
 export type LiquidityProgress = {
   readonly gen: number;
   readonly lastCheckId: number;
@@ -29,7 +29,7 @@ const GenRowSchema = z.object({ gen: z.number().nullable() }).optional();
 const LastRowSchema = z.object({ last: z.number().nullable() }).optional();
 const CountRowSchema = z.object({ n: z.number() }).optional();
 
-/** R21: a primary-key prefix read; a null category reads nothing (E-S13-6). */
+/** A primary-key prefix read; a null category reads nothing. */
 export const readView = (
   db: Database.Database,
   league: string,

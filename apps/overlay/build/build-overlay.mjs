@@ -1,4 +1,4 @@
-// The unpackaged overlay (S6 R10, R12, Task 23): builds the patched trees, then EE2's renderer into APT main's static
+// The unpackaged overlay: builds the patched trees, then EE2's renderer into APT main's static
 // root (.build/vendor/apt/main/dist/poe2, apt/0003) and APT main into dist/main.js, the layout mount.ts's paths assume,
 // and installs the Electron binary when pnpm left it out (electron has no postinstall).
 // Usage: node apps/overlay/build/build-overlay.mjs [--root <dir>]. Exit 0 built, 1 a build step failed (named), 2 did not run.
@@ -79,7 +79,7 @@ const isPackageEntry = (name) => !name.startsWith('.');
 
 /**
  * The copied trees have no install: each resolves its packages through the overlay's, whose manifest lists APT main's
- * addons and EE2's renderer runtime (Task 1). One junction per package onto its real folder: pnpm's links are
+ * addons and EE2's renderer runtime. One junction per package onto its real folder: pnpm's links are
  * relative, so a junction over the whole node_modules would point them outside the store. No admin right needed.
  * @param {{ readonly root: string, readonly tree: string }} link
  */
@@ -116,7 +116,7 @@ const tailwindConfig = (renderer) => {
 };
 
 /**
- * Our panel's sheet (S20 R5, R6, S21 R32): the price panel package's, Tailwind 4, scoped to .ew-ui, handed to EE2's build
+ * Our panel's sheet: the price panel package's, Tailwind 4, scoped to .ew-ui, handed to EE2's build
  * as `panel.css?raw`; it also scans the PoE2 mount's own .vue files (the quick widget's title row). Its error text
  * already starts with `panel.css:`.
  * @param {string} root
@@ -141,9 +141,9 @@ const modulesOf = (metafile) =>
     .map((path) => resolve(path));
 
 /**
- * Our rows under EE2's English items and stats in the patched copy (S6 R14, amended 13.12.2026), before its index
+ * Our rows under EE2's English items and stats in the patched copy, before its index
  * files are made: the user's panel reads the same tables as the daemon. Answers the files of ours it read, for the
- * build's record (S16 R47): they are read as text, so no bundler names them.
+ * build's record: they are read as text, so no bundler names them.
  * @param {{ readonly root: string, readonly renderer: string }} at
  * @returns {readonly string[]}
  */
@@ -159,7 +159,7 @@ export const supplementData = ({ root, renderer }) => {
  * EE2's renderer with its own (patched) Vite config, into APT main's static root.
  * @param {string} root
  * @param {string} panelCss
- * @param {string[]} read the module ids of the build so far (S16 R47)
+ * @param {string[]} read the module ids of the build so far
  */
 const buildRenderer = async (root, panelCss, read) => {
   const renderer = join(root, '.build', 'vendor', 'ee2', 'renderer');
@@ -202,11 +202,10 @@ const buildRenderer = async (root, panelCss, read) => {
 };
 
 /**
- * APT's renderer with its own (patched) Vite config and Tailwind 3, into APT main's static root for the PoE1 profile
- * (S24 R1): its vite.config.mts runs the make-index-files step itself (makeIndexFilesPlugin).
+ * APT's renderer with its own (patched) Vite config and Tailwind 3, into APT main's static root for the PoE1 profile: its vite.config.mts runs the make-index-files step itself (makeIndexFilesPlugin).
  * @param {string} root
  * @param {string} panelCss
- * @param {string[]} read the module ids of the build so far (S16 R47)
+ * @param {string[]} read the module ids of the build so far
  */
 export const buildAptRenderer = async (root, panelCss, read) => {
   const renderer = join(root, '.build', 'vendor', 'apt', 'renderer');
@@ -239,7 +238,7 @@ export const buildAptRenderer = async (root, panelCss, read) => {
   }
 };
 
-/** The product's version, the root package.json's (S38 R4), the one the tray names (tray-title.ts). @param {string} root */
+/** The product's version, the root package.json's, the one the tray names (tray-title.ts). @param {string} root */
 const overlayVersion = (root) => {
   const path = join(root, 'package.json');
   /** @type {unknown} */
@@ -296,7 +295,7 @@ const checkVersionDefined = (mainJs) => {
       `${mainJs} still names EW_OVERLAY_VERSION: the version define was not applied`,
     );
   }
-  // S16 R33: start-check.mjs reads this revision; a main.js without one would be rebuilt at every start.
+  // start-check.mjs reads this revision; a main.js without one would be rebuilt at every start.
   if (embeddedRevision(text) === null) {
     throw new Refusal(
       `${mainJs} names no build revision: the EW_OVERLAY_BUILD define was not applied`,
@@ -307,12 +306,12 @@ const checkVersionDefined = (mainJs) => {
 /** Both bundles of our code name the same version and revision. @param {string} root @param {string} revision */
 const buildDefines = (root, revision) => ({
   EW_OVERLAY_VERSION: JSON.stringify(overlayVersion(root)),
-  // S16 R33: the revision start-check.mjs compares with the checkout, in the daemon's EW_BUILD form.
+  // The revision start-check.mjs compares with the checkout, in the daemon's EW_BUILD form.
   EW_OVERLAY_BUILD: JSON.stringify({ revision }),
 });
 
 /**
- * The packed program's entry beside main.js (S38 R11): only an installed copy's package.json names it. The main module
+ * The packed program's entry beside main.js: only an installed copy's package.json names it. The main module
  * is loaded by a plain require, so its calls before Electron's `ready` still run in time.
  * @param {string} root
  * @param {{ readonly dist: string, readonly define: Record<string, string> }} out
@@ -329,7 +328,7 @@ const buildBoot = async (root, { dist, define }) => {
     platform: 'node',
     external: [...mainExternal(), './main.js'],
     outfile: join(dist, 'boot.js'),
-    // Nothing in boot.ts reads the revision; the pack refuses a part of another commit by this line (S38 R2).
+    // Nothing in boot.ts reads the revision; the pack refuses a part of another commit by this line.
     banner: { js: `// build ${define['EW_OVERLAY_BUILD'] ?? ''}` },
     metafile: true,
     logLevel: 'error',
@@ -339,7 +338,7 @@ const buildBoot = async (root, { dist, define }) => {
 
 /**
  * APT main as its build/script.mjs --prod does, with our main package bundled in through apt/0001-0004. The last step:
- * it leaves the whole build's record (S16 R47) beside main.js.
+ * it leaves the whole build's record beside main.js.
  * @param {string} root
  * @param {string[]} read the module ids of the build so far
  */
@@ -484,7 +483,7 @@ const main = async () => {
     // The branded exes first: a copy a running app holds fails the build before the vendor trees or main.js change.
     buildIcons(root);
     brandExes(root, await buildElectron(root));
-    // From here to buildMain's record the build counts as unfinished (S16 R33).
+    // From here to buildMain's record the build counts as unfinished.
     dropRecord(join(root, '.build', 'vendor', 'apt', 'main', 'dist'));
     buildVendor(root);
     const panelCss = await buildPanelCss(root);

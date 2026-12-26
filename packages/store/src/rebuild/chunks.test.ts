@@ -1,4 +1,4 @@
-// @layer unit. S9 R29, AC58: day files are read in paced chunks of whole lines over MemoryArchive on the fake monotonic clock.
+// @layer unit. Day files are read in paced chunks of whole lines over MemoryArchive on the fake monotonic clock.
 import { describe, expect, it } from 'vitest';
 import { flush } from '@exile-workbench/config/testing';
 import { FakeMonoClock, FakeWallClock, fakeStoreClocks } from '../../testing/fake-clocks.ts';

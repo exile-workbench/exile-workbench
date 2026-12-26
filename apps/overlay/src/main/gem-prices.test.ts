@@ -1,4 +1,4 @@
-// @layer unit. S39 R26, AC18: what a waiting gem's row says once the trade site answered, refused or did not: its price in the list's own units, or the reason in a few words.
+// @layer unit. What a waiting gem's row says once the trade site answered, refused or did not: its price in the list's own units, or the reason in a few words.
 import { PRICE_REFUSAL_STATUS } from '@exile-workbench/contracts';
 import { listAnswerOf, type VisionNamed } from '@exile-workbench/contracts/vision';
 import { describe, expect, it } from 'vitest';

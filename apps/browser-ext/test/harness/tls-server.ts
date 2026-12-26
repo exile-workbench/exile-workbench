@@ -1,4 +1,4 @@
-// The e2e harness's HTTPS server (S32 R19): the mapped GGG host's stand-in on 127.0.0.1 port 0, its certificate made in memory per run by selfsigned (D-S32-10), answering each request from a fixed route list and recording what it got. Exports startTlsServer and its route types.
+// The e2e harness's HTTPS server: the mapped GGG host's stand-in on 127.0.0.1 port 0, its certificate made in memory per run by selfsigned, answering each request from a fixed route list and recording what it got.
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { createServer } from 'node:https';
 import { closeServer, listenLoopback } from '@exile-workbench/config/testing';
@@ -33,7 +33,7 @@ const NOT_FOUND = {
   body: '',
 } as const satisfies TlsAnswer;
 
-/** The answer that is no answer: the server destroys the socket (S32 R13, AC14: a request that errors before any HTTP answer). */
+/** The answer that is no answer: the server destroys the socket (a request that errors before any HTTP answer). */
 export const RESET: TlsAnswer = { status: 0, headers: {}, body: '' } as const;
 
 const matches = (route: TlsRoute, method: string, path: string): boolean =>

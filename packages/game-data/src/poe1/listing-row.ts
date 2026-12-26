@@ -1,4 +1,4 @@
-// S28 R4a: a PoE1 trade fetch row at the trust boundary: the members the listing input reads, parsed once, and
+// A PoE1 trade fetch row at the trust boundary: the members the listing input reads, parsed once, and
 // `extended.text` (base64 of the plain Ctrl+C copy) decoded strictly: parsePoe1Row, sectionsOf, textOf.
 import { Trade2ListingSchema, type ListingId, type Result } from '@exile-workbench/contracts';
 import { z } from 'zod';

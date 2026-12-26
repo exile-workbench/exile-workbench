@@ -1,4 +1,4 @@
-// Logs rows (S15a R18): the table rows of a logs answer, its notes and the UTC day label. Pure: no Vue, no clock.
+// Logs rows: the table rows of a logs answer, its notes and the UTC day label. Pure: no Vue, no clock.
 import type { LogLevelWord, LogsAnswer } from '@exile-workbench/contracts';
 import { fmtClockSec } from '../../shell/time.ts';
 import { countText, MISSING } from '../shared/text.ts';

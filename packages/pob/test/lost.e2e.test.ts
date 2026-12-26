@@ -1,4 +1,4 @@
-// @layer e2e. S40 R11a, AC53, AC54: what a build's text names is held against what PoB took: an unknown gem, an item PoB cannot read, the main skill. That no other build has a loss is checked over the corpus (`compareBuilds`).
+// @layer e2e. What a build's text names is held against what PoB took: an unknown gem, an item PoB cannot read, the main skill. That no other build has a loss is checked over the corpus (`compareBuilds`).
 import { loadScaledMs } from '@exile-workbench/config/testing';
 import { describe, expect, it } from 'vitest';
 import type { Lost } from '../src/engine/protocol.ts';

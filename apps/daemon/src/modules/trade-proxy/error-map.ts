@@ -1,7 +1,7 @@
-// S6 R24's table: every client outcome other than Ok as GGG's error shape `{ error: { code, message } }`, its status and headers.
+// Every client outcome other than Ok as GGG's error shape `{ error: { code, message } }`, its status and headers.
 import type { ClientError } from '@exile-workbench/trade';
 
-/** A transport that was not ready (S27 R17) sent nothing. */
+/** A transport that was not ready sent nothing. */
 export const ONE_SENDER_MESSAGE = 'the connection to the trade site is not ready: nothing was sent';
 export const NOT_SECURABLE_MESSAGE = 'instant buyout only: status must be securable';
 
@@ -18,7 +18,7 @@ const refusal = (status: number, code: number, message: string): ProxyRefusal =>
   body: { error: { code, message } },
 });
 
-/** R24: a league other than the configured one, answered before any grant. */
+/** A league other than the configured one, answered before any grant. */
 export const otherLeague = (configured: string | null): ProxyRefusal =>
   refusal(
     400,
@@ -26,17 +26,17 @@ export const otherLeague = (configured: string | null): ProxyRefusal =>
     configured === null ? 'no league is configured' : `this overlay prices ${configured} only`,
   );
 
-/** S22 R11: no `trade.poe1League` set, answered before any grant (`otherLeague`'s unset text is trade2's). */
+/** No `trade.poe1League` set, answered before any grant (`otherLeague`'s unset text is trade2's). */
 export const noPoe1League = (): ProxyRefusal => refusal(400, 2, 'no PoE1 league configured');
 
-/** A body over the cap (R24). */
+/** A body over the cap. */
 export const bodyTooLarge = (): ProxyRefusal => refusal(413, 2, 'request body too large');
 
 /** A fetch naming more ids than the route takes: refused before any grant. */
 export const tooManyIds = (max: number): ProxyRefusal =>
   refusal(400, 2, `at most ${String(max)} ids per fetch`);
 
-/** An input the route's schema refused (TS-MOD-26 bounds): R24's invalid-input row, refused before any grant. */
+/** An input the route's schema refused (TS-MOD-26 bounds): the invalid-input row, refused before any grant. */
 export const inputRefused = (message: string): ProxyRefusal => refusal(400, 2, message);
 
 /** No trade module registered: the client facade is absent. */
@@ -50,7 +50,7 @@ export const unknownData = (name: string): ProxyRefusal =>
 const retryAfter = (ms: number | null): Readonly<Record<string, string>> =>
   ms === null ? {} : { 'retry-after': String(Math.ceil(ms / 1000)) };
 
-/** Maps one client error by R24's table. */
+/** Maps one client error by the table. */
 export const errorAnswer = (error: ClientError): ProxyRefusal => {
   if (error.kind === 'trade-error') {
     return refusal(error.status, error.code ?? 1, error.message);

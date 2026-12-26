@@ -1,5 +1,5 @@
 // @layer budget (one patched APT tree and one esbuild bundle of its Config and Leagues: over the module cap by the bundle).
-// S24 R9, AC6: the patched APT renderer loads a stored language other than en as en with realm pc-ggg, and a fresh
+// The patched APT renderer loads a stored language other than en as en with realm pc-ggg, and a fresh
 // profile selects the first challenge league GGG lists, wherever Standard stands in the list.
 import { rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';

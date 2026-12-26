@@ -1,4 +1,4 @@
-// S12b R26: a trade2 row GGG sends with no rarity, a cut gem or a currency item (a soul core, a rune, a Barya): its schema,
+// A trade2 row GGG sends with no rarity, a cut gem or a currency item (a soul core, a rune, a Barya): its schema,
 // and its item text as the recorded copies of `test/fixtures/poe2/tfx` write it (Adapter): plainKindOf, PlainItemSchemas, plainTextOf, and gemTextOf of a gem known by its name.
 import { z } from 'zod';
 import type { GemKind } from '../item-names.ts';

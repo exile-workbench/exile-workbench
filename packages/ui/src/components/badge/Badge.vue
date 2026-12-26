@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// Badge (S14 HS6): shadcn-vue's badge on Reka UI's Primitive, the six variants from the kit's recipes.
+// Badge: shadcn-vue's badge on Reka UI's Primitive, the six variants from the kit's recipes.
 import { Primitive, type PrimitiveProps } from 'reka-ui';
 import type { HTMLAttributes } from 'vue';
 import { cn } from '../../lib/cn.ts';

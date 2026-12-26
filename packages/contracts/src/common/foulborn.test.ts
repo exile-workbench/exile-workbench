@@ -1,4 +1,4 @@
-// @layer unit. S23 R14, AC10: a Foulborn name with U+0020 or U+00A0 after the prefix reads undecorated, any other name as it is.
+// @layer unit. A Foulborn name with U+0020 or U+00A0 after the prefix reads undecorated, any other name as it is.
 import { describe, expect, it } from 'vitest';
 import { undecoratedName } from './foulborn.ts';
 

@@ -1,4 +1,4 @@
-// The Snapshots loader (S31 R7, R8): /status, one page of 50 walks of the PoE1 league, and the picked one's items or the diff of two, no vue.
+// The Snapshots loader: /status, one page of 50 walks of the PoE1 league, and the picked one's items or the diff of two, no vue.
 import {
   StashSnapshotItemsAnswerSchema,
   StashSnapshotsAnswerSchema,
@@ -38,7 +38,7 @@ export type SnapshotDetail =
   | { readonly kind: 'none' }
   | { readonly kind: 'loading' }
   | { readonly kind: 'error'; readonly text: string }
-  /** S29 R16: the picked snapshots whose items are no longer kept, oldest first. */
+  /** The picked snapshots whose items are no longer kept, oldest first. */
   | { readonly kind: 'pruned'; readonly gone: readonly StashSnapshot[] }
   | {
       readonly kind: 'items';
@@ -190,7 +190,7 @@ const paintDetail = (box: Box, mine: number, detail: SnapshotDetail): void => {
 /** A snapshot's whole list, null when its items are no longer kept. */
 type ItemList = readonly StashItem[] | null;
 
-// D-S31-2: a snapshot's whole list, page by page, dropped when the pick moved on.
+// A snapshot's whole list, page by page, dropped when the pick moved on.
 const readItems = async (
   box: Box,
   mine: number,

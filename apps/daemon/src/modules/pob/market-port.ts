@@ -1,4 +1,4 @@
-// S42 R1, R3, R4 (Adapter): the market's port over the daemon's own parts: the peer `agentDoors`, the item copy writer and
+// The market's port over the daemon's own parts: the peer `agentDoors`, the item copy writer and
 // the item names. marketPortOf. Nothing here sends: a door does, through the bank.
 import type { Game, Spend } from '@exile-workbench/contracts';
 import type {
@@ -90,7 +90,7 @@ const refusedBy = (failure: Failure, spend: Spend): MarketRefusal => {
     : { ...said, kind: 'ggg', text: ggg };
 };
 
-/** R4: one of the four texts, or the door's own words. */
+/** One of the four texts, or the door's own words. */
 const refusalOf = (
   ctx: PortContext,
   game: Game,
@@ -132,7 +132,7 @@ const doorCall =
     return outcome.ok ? outcome.answer : refusalOf(ctx, wanted.game, outcome);
   };
 
-/** A listing goes as the row it was fetched in, its own id left out of the asks that are counted (R36). */
+/** A listing goes as the row it was fetched in, its own id left out of the asks that are counted. */
 const formOf = (form: PriceAsk['form']): Pick<FormRequest, 'form' | 'excludeListingIds'> => {
   if (form.kind === 'text') {
     return { form: { kind: 'itemText', itemText: form.itemText } };

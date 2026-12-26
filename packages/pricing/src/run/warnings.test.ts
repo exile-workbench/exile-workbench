@@ -1,4 +1,4 @@
-// @layer unit. S4 R7, R25, R29, R32, R38, R39, R40: the warning lines, pinned as the spec writes them, in the
+// @layer unit. The warning lines, pinned word for word, in the
 // old door's order (the unid line first, the answer's lines after).
 import { ChaosSchema } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';

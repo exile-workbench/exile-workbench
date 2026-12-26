@@ -1,5 +1,5 @@
-// @layer module. S5 R22, R23: loose sections, serialized updates, a bad settings.json refused untouched (AC45, AC53, AC46).
-// eslint-disable-next-line no-restricted-imports -- AC46 runs against a real temp data dir (S5 constraints)
+// @layer module. Loose sections, serialized updates, a bad settings.json refused untouched.
+// eslint-disable-next-line no-restricted-imports -- the test runs against a real temp data dir
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -285,7 +285,7 @@ describe('settings', () => {
         nodeSettingsFs.rename(from, to);
       },
     };
-    // Not UTF-8: `{"v":1,"vision":{"note":"caf<0xE9>"}}` must not decode lossily (R23).
+    // Not UTF-8: `{"v":1,"vision":{"note":"caf<0xE9>"}}` must not decode lossily.
     const latin1 = Buffer.concat([
       Buffer.from('{"v":1,"vision":{"note":"caf'),
       Buffer.from([0xe9]),

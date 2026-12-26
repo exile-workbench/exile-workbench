@@ -1,5 +1,5 @@
 // The vitest globalSetup that holds, for the whole run, every port fetch and Chromium refuse ("bad port", ERR_UNSAFE_PORT). Where the OS hands
-// out ports from 1024 up, a daemon, a stub or a hidden browser's DevTools started on port 0 met one now and then (24.12.2026: two of four full runs).
+// out ports from 1024 up, a daemon, a stub or a hidden browser's DevTools started on port 0 met one now and then.
 import { createServer, type Server } from 'node:net';
 import { createClock } from '../src/adapters/clock.ts';
 import { REFUSED_PORTS } from '../src/main/page-port.ts';

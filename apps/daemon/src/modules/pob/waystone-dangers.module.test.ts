@@ -1,4 +1,4 @@
-// @layer module. S40 R30 / AC62, AC63: GET /pob/waystone/dangers over a played measurement: nothing before the first ask, one modifier at a time, none while a price or a copied waystone is asked for, another build from the start, a break told once and gone on with, a modifier refused twice counted as not measured.
+// @layer module. GET /pob/waystone/dangers over a played measurement: nothing before the first ask, one modifier at a time, none while a price or a copied waystone is asked for, another build from the start, a break told once and gone on with, a modifier refused twice counted as not measured.
 import { readFixture } from '@exile-workbench/config/testing';
 import { DANGERS_WITHOUT_NUMBER, WORST_ROLLS } from '@exile-workbench/pob';
 import { afterEach, describe, expect, it, vi } from 'vitest';

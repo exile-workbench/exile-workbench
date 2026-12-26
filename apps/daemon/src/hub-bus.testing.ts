@@ -1,4 +1,4 @@
-// testHubParts (S14 Task 9): the hub, bus, hubBuild and hubHost members of a hand-built module context, over a real registry and bus with a silent log, no Hub build and no hub host.
+// testHubParts: the hub, bus, hubBuild and hubHost members of a hand-built module context, over a real registry and bus with a silent log, no Hub build and no hub host.
 import type { Result } from '@exile-workbench/contracts';
 import { createBus, type BusContext } from './bus.ts';
 import type { HubHost } from './define-module.ts';

@@ -1,4 +1,4 @@
-// @layer module. S16 AC20 to AC24 (component, D-S16-X8: the SFC and kit imports alone pass the unit ceiling): the Configure page over a fake HUB_DEPS (HS9): Save and its chips and banner, the league field, the own-account chip, the re-reads and Open Hub.
+// @layer module. The Configure page over a fake HUB_DEPS: Save and its chips and banner, the league field, the own-account chip, the re-reads and Open Hub.
 // @vitest-environment happy-dom
 import type { BusFrame, SettingsSection } from '@exile-workbench/contracts';
 import { NO_CONTACT_ERROR } from '@exile-workbench/contracts/status';
@@ -283,7 +283,7 @@ describe('launcher app', () => {
     ]);
   });
 
-  // D-S16-X11: trade off (no contact in the settings answer) makes no leagues read, the field says why.
+  // Trade off (no contact in the settings answer) makes no leagues read, the field says why.
   const tradeOffHint =
     'a list to pick from comes here from the trade site once your e-mail is saved and the daemon has restarted';
   const NO_CONTACT = 'Your e-mail: type it under Trade site, Contact, and press Save.';
@@ -331,7 +331,7 @@ describe('launcher app', () => {
     // With no e-mail nobody asks for the list: that it is unknown is no news.
     expect(wrapper.text()).not.toContain('league list unknown');
     expect(wrapper.text()).toContain(tradeOffHint);
-    // S38 AC11: the page says what a first start lacks, and nothing once it is stored (below).
+    // The page says what a first start lacks, and nothing once it is stored (below).
     expect(wrapper.text()).toContain(NO_CONTACT);
     expect(wrapper.findComponent(Select).exists()).toBe(false);
   });

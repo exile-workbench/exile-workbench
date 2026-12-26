@@ -1,4 +1,4 @@
-// @layer unit. S6 R31, AC30: auto-copy puts `<shown.price> <shown.unit>` through set-clipboard after an ok answer, and
+// @layer unit. auto-copy puts `<shown.price> <shown.unit>` through set-clipboard after an ok answer, and
 // nothing for a null price, a cached re-open or a false setting.
 import { readFixture } from '@exile-workbench/config/testing';
 import fc from 'fast-check';
@@ -79,7 +79,7 @@ describe('auto-copy', () => {
     expect(copied(okReply(trash), { suggestAutoCopy: true, askedAgain: true })).toEqual([]);
   });
 
-  // A stack copies the price of one exactly; the card's total stays as it is. Review W6: three digits
+  // A stack copies the price of one exactly; the card's total stays as it is. Three digits
   // that count at any size, in the card's unit, never more than the price has.
   const stackCopy = async (one: {
     readonly chaos: number;

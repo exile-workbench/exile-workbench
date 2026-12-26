@@ -1,4 +1,4 @@
-// The ninja module (S8): the poe.ninja PoE2 job over the bank, the store and the clocks, its view for S4 and its /status parts.
+// The ninja module: the poe.ninja PoE2 job over the bank, the store and the clocks, its view for the pricing run and its /status parts.
 import { randomUUID } from 'node:crypto';
 import { z } from 'zod';
 import type { HubScreen, LeagueId } from '@exile-workbench/contracts';
@@ -18,7 +18,7 @@ import { registerEconomyRoute } from './routes-hub-economy.ts';
 import { createNinjaStatus } from './status.ts';
 import { uniquePricesOf } from './unique-prices.ts';
 
-/** R9: only a PoE2 report that the game runs counts; unknown counts as not running. */
+/** Only a PoE2 report that the game runs counts; unknown counts as not running. */
 export const poe2Running = (game: GameView): boolean | null => {
   if (game.running === null || game.game === undefined) {
     return null;
@@ -35,18 +35,18 @@ export const acquireOf =
       : peers.bankAcquire(req, signal);
 
 /**
- * S37 R11 (10.12.2026): the rates fallback's exalted per divine of a PoE2 league, read per pass (rates-fallback
- * registers after this module); no module or nothing served = none, so the pass is stored unconfirmed.
- */
-/**
- * The job's reads of other modules' peers, each at use: the independent rate (S37 R11) and the PoE2 league epoch (S16
- * A16, the price cache's one source): a pass from before the epoch is no rate and no history.
+ * The job's reads of other modules' peers, each at use: the independent rate and the PoE2 league epoch
+ * (the price cache's one source): a pass from before the epoch is no rate and no history.
  */
 const peerReadsOf = (peers: Pick<Peers, 'ratesFallback' | 'leagueEpochMs'>) => ({
   independentRate: independentRateFrom(peers),
   notBeforeMs: () => peers.leagueEpochMs?.('poe2') ?? null,
 });
 
+/**
+ * The rates fallback's exalted per divine of a PoE2 league, read per pass (rates-fallback
+ * registers after this module); no module or nothing served = none, so the pass is stored unconfirmed.
+ */
 const independentRateFrom =
   (peers: Pick<Peers, 'ratesFallback'>) =>
   (league: LeagueId): number | null => {
@@ -54,7 +54,7 @@ const independentRateFrom =
     return fallback === undefined ? null : independentRateOf(fallback.ratesOf(league));
   };
 
-/** S6 Task 30: game-data's tradeTagToRefName for the job, none on a failed init (the pass store derives with an empty map, X23). */
+/** game-data's tradeTagToRefName for the job, none on a failed init (the pass store derives with an empty map). */
 export const tradeTagsOf = (
   gameData: BaseContext['gameData'],
 ): { readonly tradeTagToRefName?: GameData['tradeTagToRefName'] } =>
@@ -62,7 +62,7 @@ export const tradeTagsOf = (
 
 const NOT_BUILT = 'this page is not built yet';
 
-/** S15c R17: the four Market screens, in the old nav order. */
+/** The four Market screens, in the old nav order. */
 const MARKET_SCREENS = [
   {
     id: 'economy',
@@ -89,7 +89,7 @@ const linesVaryIn = (gameData: BaseContext['gameData']): ((name: string) => bool
   return (name) => varying.has(name);
 };
 
-/** S15c R12, R16, R17: the Economy lines over the stored passes, then the Market screens. The clock adapter's sleep(0) is one event-loop turn between two parses (the lint rule refuses setImmediate, D-S15c-X3). */
+/** The Economy lines over the stored passes, then the Market screens. The clock adapter's sleep(0) is one event-loop turn between two parses (the lint rule refuses setImmediate). */
 const registerMarket = async (ctx: BaseContext): Promise<void> => {
   await registerEconomyRoute(ctx.routes, {
     newest: ctx.store.ninja.newest,
@@ -97,7 +97,7 @@ const registerMarket = async (ctx: BaseContext): Promise<void> => {
     yieldTurn: async () => ctx.clock.sleep(0),
     notBeforeMs: () => ctx.peers.leagueEpochMs?.('poe2') ?? null,
     linesVary: linesVaryIn(ctx.gameData),
-    // S31 R9, read per request: ninja-poe1 registers after this module.
+    // Read per request: ninja-poe1 registers after this module.
     poe1: poe1EconomySourceOf(ctx),
   });
   for (const screen of MARKET_SCREENS) {
@@ -105,7 +105,7 @@ const registerMarket = async (ctx: BaseContext): Promise<void> => {
   }
 };
 
-/** S48 R45: what a plugin asks of the stored passes. */
+/** What a plugin asks of the stored passes. */
 const storedPricesOf = (ctx: BaseContext): NonNullable<Peers['uniquePrices']> =>
   uniquePricesOf({
     store: ctx.store.ninja,
@@ -114,7 +114,7 @@ const storedPricesOf = (ctx: BaseContext): NonNullable<Peers['uniquePrices']> =>
     linesVary: linesVaryIn(ctx.gameData),
   });
 
-// S6 Task 30: the configured league from the context; a failed game-data init leaves tradeTagToRefName absent, the pass store derives with an empty map (X23).
+// The configured league from the context; a failed game-data init leaves tradeTagToRefName absent, the pass store derives with an empty map.
 export const ninjaModule = defineModule({
   name: 'ninja',
   optional: true,
@@ -123,7 +123,7 @@ export const ninjaModule = defineModule({
   register: async (ctx) => {
     const { enabled } = ctx.settings;
     const job = createNinjaJob({
-      // S10 R2: the job lives in the jobs module's registry, so its row is that module's `workers` peer.
+      // The job lives in the jobs module's registry, so its row is that module's `workers` peer.
       define: ctx.jobs.define,
       clock: { now: ctx.clock.monoMs, setTimer: ctx.clock.setTimer },
       wallMs: ctx.clock.nowMs,
@@ -149,7 +149,7 @@ export const ninjaModule = defineModule({
       },
     });
     const status = createNinjaStatus({ league: ctx.poe2League, passAgeOf: job.passAgeOf });
-    // S17 R20-R23: the EE2 reads, behind the daemon's token, over the view, the stored payload and the job's blob memo.
+    // The EE2 reads, behind the daemon's token, over the view, the stored payload and the job's blob memo.
     await registerEe2Routes(ctx.routes, {
       view: job.view,
       payloadOf: ctx.store.ninja.payloadOf,
@@ -163,7 +163,7 @@ export const ninjaModule = defineModule({
     await registerMarket(ctx);
     job.start();
     return {
-      // S10 R14: the daemon's close waits for the job's stop.
+      // The daemon's close waits for the job's stop.
       stop: job.stop,
       provides: {
         ninja: {

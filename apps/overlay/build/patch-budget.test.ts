@@ -1,6 +1,5 @@
-// @layer module. S6 R2, AC2; S24 R10, AC3: each vendor carries at most 15 patches (the 13 ee2 names R2, R30, S16 R43, EE2 aa52f640 and R14
-// list, the 15 apt names of S6, S24, S16 R43, S23 R11 and the tray facts), each at most 200 changed lines (added plus removed) under a header naming its purpose and
-// its requirement (S6's or S24's), read from patches/ and checked against planted sets.
+// @layer module. Each vendor carries at most 15 patches, each at most 200 changed lines (added plus removed) under a header naming
+// its purpose, read from patches/ and checked against planted sets.
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -13,7 +12,7 @@ const MAX_PATCHES = 15;
 const MAX_CHANGED = 200;
 const PATCHES = fileURLToPath(new URL('../../../patches/', import.meta.url));
 
-// The M1 set R2 names, in name order.
+// The first set, in name order.
 const m1 = () => ({
   ee2: [
     '0001-mount-panel.patch',
@@ -23,21 +22,21 @@ const m1 = () => ({
     '0005-trade-data-retry.patch',
     '0006-english-only.patch',
     '0007-first-league.patch',
-    // S6 R30, D-172b: the trade listing only on the Search click.
+    // The trade listing only on the Search click.
     '0008-search-on-click.patch',
-    // S6 R27: the Rate limiting popup reads the daemon bank through main's /ew/status.
+    // The Rate limiting popup reads the daemon bank through main's /ew/status.
     '0009-bank-rate-limits.patch',
-    // S16 R43 (amendment of 09.12.2026): the league list read each minute, so EE2's league follows the daemon's.
+    // The league list read each minute, so EE2's league follows the daemon's.
     '0010-league-follows-daemon.patch',
-    // S6 R14 (13.12.2026): the property rows EE2 computes, as a 1.0 item is listed.
+    // The property rows EE2 computes, as a 1.0 item is listed.
     '0012-item-property-rows.patch',
-    // S6 R14 (13.12.2026): lines of a 1.0 copy EE2 reads wrong.
+    // Lines of a 1.0 copy EE2 reads wrong.
     '0013-item-line-reading.patch',
-    // S6 R34-R37 (20.12.2026): the price window in a low viewport, one tab per double click, an empty answer, the settings.
+    // The price window in a low viewport, one tab per double click, an empty answer, the settings.
     '0014-price-window.patch',
-    // S6 R39-R46 (20.12.2026): the price window in use: the filters' keys, the focus, the trade list's errors.
+    // The price window in use: the filters' keys, the focus, the trade list's errors.
     '0015-price-window-use.patch',
-    // S6 R53 (24.12.2026): the ready deadly stash search as his build has it.
+    // The ready deadly stash search as the loaded build has it.
     '0016-deadly-search.patch',
   ],
   apt: [
@@ -46,22 +45,22 @@ const m1 = () => ({
     '0003-poe2-renderer.patch',
     '0004-set-clipboard.patch',
     '0005-events-origin.patch',
-    // S16 R11, D-S16-6: the tray's launcher items.
+    // The tray's launcher items.
     '0006-tray-launcher.patch',
-    // S24 R5-R9 (M3a): the PoE1 panel and quick price, a securable search, the hidden reasons' texts, English first league.
+    // The PoE1 panel and quick price, a securable search, the hidden reasons' texts, English first league.
     '0007-mount-panel.patch',
     '0008-quick-price.patch',
     '0009-securable.patch',
     '0010-hidden-reasons.patch',
     '0011-english-first-league.patch',
-    // S23 R14: a Foulborn unique's search sets foulborn_item true.
+    // A Foulborn unique's search sets foulborn_item true.
     '0012-foulborn-filter.patch',
-    // S16 R43 (amendment of 09.12.2026): the league list read each minute, so APT's league follows the daemon's.
+    // The league list read each minute, so APT's league follows the daemon's.
     '0013-league-follows-daemon.patch',
-    // S23 R11, S6 R18 (09.12.2026): an implicit line's " (implicit)" mark is cut before its stat is matched, so rung 0
+    // An implicit line's " (implicit)" mark is cut before its stat is matched, so rung 0
     // counts it.
     '0014-implicit-line.patch',
-    // S6 R10: /config hands the renderer the overlay's version and build revision, never Electron's.
+    // /config hands the renderer the overlay's version and build revision, never Electron's.
     '0015-host-version.patch',
   ],
 });
@@ -85,7 +84,7 @@ const changedLines = (text: string) => {
   return changed;
 };
 
-/** The header: everything before the first `diff --git`, opening `<vendor>/<stem>: <purpose>` and naming an S6 or S24 requirement. */
+/** The header: everything before the first `diff --git`, opening `<vendor>/<stem>: <purpose>` and naming an overlay or the PoE1 overlay requirement. */
 const headerFault = (vendor: string, { name, text }: Patch) => {
   const at = text.indexOf('diff --git ');
   const header = at < 0 ? '' : text.slice(0, at);
@@ -163,7 +162,7 @@ describe('patch budget', () => {
     expect(ee2.patches.map((p) => p.name)).toEqual(m1().ee2);
     expect(apt.patches.map((p) => p.name)).toEqual(m1().apt);
     expect(m1().apt).toHaveLength(15);
-    // A sixteenth APT name is not the list R10 names.
+    // A sixteenth APT name is not in the list.
     const sixteenthApt = planted({ vendor: 'apt', name: '0016-one-more.patch', changed: 2 });
     expect([...apt.patches, sixteenthApt].map((p) => p.name)).not.toEqual(m1().apt);
     expect(breaches([{ vendor: 'apt', patches: [...apt.patches, sixteenthApt] }])).toEqual([

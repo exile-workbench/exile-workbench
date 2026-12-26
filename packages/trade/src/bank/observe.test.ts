@@ -1,4 +1,4 @@
-// @layer unit. Observe (R12, R13, R20, R27): AC22 strikes and counters, AC23 a restriction on a 200, AC34 resync and status null, AC50 a trade error answer.
+// @layer unit. Observe: strikes and counters, a restriction on a 200, resync and status null, a trade error answer.
 import { readFixture } from '@exile-workbench/config/testing';
 import { parseJson } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';
@@ -76,7 +76,7 @@ describe('observe', () => {
     expect(shape()).toEqual([['Ip-Patch', 5, 10_000, 3]]);
   });
 
-  // S2 R13: "An answer other than 429 MUST reset the family's strikes to 0", a header-less maintenance 503 included.
+  // "An answer other than 429 MUST reset the family's strikes to 0", a header-less maintenance 503 included.
   it('patch day: a 429, an HTML 503 maintenance page, a 429 read strikes 1, 0, 1 and gate the second 429 as a first strike', () => {
     const { answer, limiter } = rig(createFamilyLimiter({ family: 'search' }));
     const strikes = (status: number, at: number): readonly [number, number | null] => {

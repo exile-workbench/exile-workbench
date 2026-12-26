@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// The 7-day sparkline (S15c R31): the known span's runs with their area, a zero hairline where the series crosses zero, an empty box with fewer than two known points.
+// The 7-day sparkline: the known span's runs with their area, a zero hairline where the series crosses zero, an empty box with fewer than two known points.
 import { computed } from 'vue';
 import { sparklineGeometry } from './sparkline-geometry.ts';
 

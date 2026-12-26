@@ -1,4 +1,4 @@
-// The trade module's adapters (S3 R8, R9, R20, R21): the bank peers, the session source and S5's archive mapped onto the client's function types.
+// The trade module's adapters: the bank peers, the session source and the store's archive mapped onto the client's function types.
 import { randomUUID } from 'node:crypto';
 import {
   userAgentOf,
@@ -10,7 +10,7 @@ import type { FastifyBaseLogger } from 'fastify';
 import type { Clock } from '../../adapters/clock.ts';
 import type { BaseContext, Peers } from '../../define-module.ts';
 
-/** A missing bank (not registered) answers `stopped`, so nothing is sent (R8). */
+/** A missing bank (not registered) answers `stopped`, so nothing is sent. */
 const acquireOf =
   (peers: Peers): Trade2ClientDeps['acquire'] =>
   async (req, signal, hooks) =>
@@ -18,7 +18,7 @@ const acquireOf =
       ? Promise.resolve({ kind: 'stopped' })
       : peers.bankAcquire(req, signal, hooks);
 
-/** R9: every answer reaches the bank when one runs. */
+/** Every answer reaches the bank when one runs. */
 const observeOf =
   (peers: Peers): Trade2ClientDeps['observe'] =>
   (o) => {
@@ -43,8 +43,8 @@ export type ClientParts = {
 };
 
 /**
- * The client's deps from the module context: the own transport the root built (X14). `archive` is the
- * game's (S22 R7): PoE2's `ctx.store.archive` unless the caller names PoE1's.
+ * The client's deps from the module context: the own transport the root built. `archive` is the
+ * game's: PoE2's `ctx.store.archive` unless the caller names PoE1's.
  */
 export const clientDepsOf = (
   ctx: BaseContext,

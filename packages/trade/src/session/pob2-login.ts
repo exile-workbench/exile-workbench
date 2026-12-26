@@ -1,18 +1,18 @@
-// S35 R3, R4 (D-S35-2, D-S35-5), S46 R1 (D2): Path of Building 2's own GGG login, read per call from its Settings.xml (`<Accounts
+// Path of Building 2's own GGG login, read per call from its Settings.xml (`<Accounts
 // lastToken lastRefreshToken tokenExpiry>`, vendor/pob2 src/Modules/Main.lua:593-595, :789) and never kept; the refresh token is read
-// only for an expired pass (S46 renews it), and `withPob2Pass` rewrites those three values and no other byte (D-S46-1).
+// only for an expired pass (pob2-renew.ts renews it), and `withPob2Pass` rewrites those three values and no other byte.
 import { dirname, join } from 'node:path';
 
-/** R4: at most this many bytes of Settings.xml are read; a longer file is unreadable. */
-/** Settings.xml is read up to this size (S46 R7 skips a larger copy). */
+/** At most this many bytes of Settings.xml are read; a longer file is unreadable. */
+/** Settings.xml is read up to this size (a larger copy is skipped). */
 export const MAX_SETTINGS_BYTES = 1_048_576;
 /** The manifest is a few hundred bytes; more is not PoB2's. */
 const MAX_MANIFEST_BYTES = 65_536;
 
-/** D-S46-1: the three attributes of `<Accounts>` PoB2 keeps its pass in (vendor/pob2 src/Classes/PoEAPI.lua:77-82). */
+/** The three attributes of `<Accounts>` PoB2 keeps its pass in (vendor/pob2 src/Classes/PoEAPI.lua:77-82). */
 const PASS_NAMES = ['lastToken', 'lastRefreshToken', 'tokenExpiry'] as const;
 
-/** R3: the User-Agent's version when PoB2's manifest cannot say. */
+/** The User-Agent's version when PoB2's manifest cannot say. */
 const POB2_FALLBACK_VERSION = '2';
 
 /** The two reads this file does, met by the daemon's fs adapter (`FsAdapter.kind`, `FsAdapter.readRange`). */
@@ -23,7 +23,7 @@ export type Pob2Files = {
 
 export type Pob2LoginFailure = 'no-path' | 'missing' | 'unreadable' | 'expired';
 
-/** R4, R5: the texts the door answers with 503 (the old service's, `old: Workers/Pob2Login.cs:31-45`). */
+/** The texts the door answers with 503 (the old service's, `old: Workers/Pob2Login.cs:31-45`). */
 export const POB2_LOGIN_TEXT: Readonly<Record<Pob2LoginFailure | 'refused', string>> = {
   'no-path': "PoB2's settings path is not set: set agent.pob2Settings to PoB2's Settings.xml",
   missing: 'PoB2 holds no GGG login: open Path of Building 2, Import tab, log in once',
@@ -38,7 +38,7 @@ export const POB2_LOGIN_TEXT: Readonly<Record<Pob2LoginFailure | 'refused', stri
 export type Pob2LoginRead =
   | { readonly ok: true; readonly token: string; readonly expiresAt: number }
   | { readonly ok: false; readonly failure: Exclude<Pob2LoginFailure, 'expired'> }
-  /** S46 R1: an expired pass carries PoB2's refresh token, null when the file holds none. */
+  /** An expired pass carries PoB2's refresh token, null when the file holds none. */
   | { readonly ok: false; readonly failure: 'expired'; readonly refreshToken: string | null };
 
 type Bounded =
@@ -59,7 +59,7 @@ const readBoundedOrThrow = async (
     return kind === 'absent' ? { kind: 'absent' } : UNREADABLE;
   }
   const bytes = await files.readRange(path, 0, max + 1);
-  // ignoreBOM keeps a BOM in the text, so the text encodes back to the file's bytes (S46 writes it back).
+  // ignoreBOM keeps a BOM in the text, so the text encodes back to the file's bytes.
   return bytes.byteLength > max
     ? UNREADABLE
     : {
@@ -217,7 +217,7 @@ const isPlainXml = (text: string): boolean =>
 const expiryOf = (raw: string | undefined): number =>
   raw !== undefined && /^\d{1,15}$/.test(raw) ? Number(raw) : Number.NaN;
 
-/** R4: the token and its expiry (Unix seconds), compared with `nowSec`; read again on every call. */
+/** The token and its expiry (Unix seconds), compared with `nowSec`; read again on every call. */
 export const readPob2Login = async (
   files: Pob2Files,
   path: string | null,
@@ -260,7 +260,7 @@ export const readPob2Text = async (files: Pob2Files, path: string): Promise<stri
   return read.kind === 'text' && isPlainXml(read.text) ? read.text : null;
 };
 
-/** S46: the same, but a read that fails throws with its code, so the caller can read a held file again. */
+/** The same, but a read that fails throws with its code, so the caller can read a held file again. */
 export const readPob2TextOrThrow = async (
   files: Pob2Files,
   path: string,
@@ -311,7 +311,7 @@ const escapeValue = (value: string): string =>
     .replaceAll("'", '&apos;');
 
 /**
- * D-S46-1: `xml` with the values of `lastToken`, `lastRefreshToken` and `tokenExpiry` of `<Accounts>` replaced and every other
+ * `xml` with the values of `lastToken`, `lastRefreshToken` and `tokenExpiry` of `<Accounts>` replaced and every other
  * byte kept; null when the tag is not readable or any of the three is missing or written twice (nothing is added).
  */
 export const withPob2Pass = (xml: string, pass: Pob2Pass): string | null => {
@@ -333,7 +333,7 @@ export const withPob2Pass = (xml: string, pass: Pob2Pass): string | null => {
     .reduce((text, s) => `${text.slice(0, s.from)}${s.value}${text.slice(s.to)}`, xml);
 };
 
-/** R3: PoB2's version from `manifest.xml` beside its `src` folder (Settings.xml's folder's parent), `2` when it cannot be read. */
+/** PoB2's version from `manifest.xml` beside its `src` folder (Settings.xml's folder's parent), `2` when it cannot be read. */
 export const readPob2Version = async (
   files: Pob2Files,
   settingsPath: string | null,

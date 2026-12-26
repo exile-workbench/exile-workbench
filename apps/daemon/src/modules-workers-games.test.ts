@@ -1,4 +1,4 @@
-// @layer module. S28 R3, R4, R5, R7, R8, AC3: the registry holds each worker's PoE2 job always and its PoE1 job exactly while
+// @layer module. The registry holds each worker's PoE2 job always and its PoE1 job exactly while
 // storeFor('poe1') is Ok, the PoE1 ones off on an empty settings.json, and /status lists each with its game.
 import { LeagueIdSchema } from '@exile-workbench/contracts';
 import { createTestStore, type TestStore } from '@exile-workbench/store/testing';

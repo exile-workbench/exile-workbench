@@ -1,4 +1,4 @@
-// @layer module. S40 R31, AC64, AC65: which character is imported, when and how often, what an ended login leaves, and no name in the log.
+// @layer module. Which character is imported, when and how often, what an ended login leaves, and no name in the log.
 import { fakeClock, flush } from '@exile-workbench/config/testing';
 import { LeagueIdSchema } from '@exile-workbench/contracts';
 import type { GameCharacter } from '@exile-workbench/contracts/pob';

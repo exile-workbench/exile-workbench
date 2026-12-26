@@ -1,4 +1,4 @@
-// @layer module. S16 AC57 (component, as launcher.test.ts): the Log in button of a Configure page the overlay opened, over the shared fake daemon.
+// @layer module. The Log in button of a Configure page the overlay opened, over the shared fake daemon.
 // @vitest-environment happy-dom
 import { Badge } from '@exile-workbench/ui/components/badge';
 import { mount } from '@vue/test-utils';

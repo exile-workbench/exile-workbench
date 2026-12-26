@@ -1,4 +1,4 @@
-// R29: an ask's age in days from its `listing.indexed` stamp, and whether it is fresh.
+// An ask's age in days from its `listing.indexed` stamp, and whether it is fresh.
 import { FRESH_MAX_DAYS } from '../constants.ts';
 
 const DAY_MS = 86_400_000;
@@ -25,7 +25,7 @@ export const ageInDays = (indexed: string | undefined, nowMs: number): number =>
 export const isFresh = (indexed: string | undefined, nowMs: number): boolean =>
   ageInDays(indexed, nowMs) <= FRESH_MAX_DAYS;
 
-/** What R29's old market warning names, ages in days (null when no kept ask is dated). */
+/** What the old market warning names, ages in days (null when no kept ask is dated). */
 type OldMarket = {
   readonly comparables: number;
   readonly youngestDays: number | null;
@@ -35,7 +35,7 @@ type OldMarket = {
 };
 
 /**
- * R29 (ADR-0011): a stale page still prices, its old asks are a ceiling. Ages are whole days elapsed. No sale
+ * A stale page still prices, its old asks are a ceiling. Ages are whole days elapsed. No sale
  * speed is stated: old asks say nothing about how fast an item sells.
  */
 export const oldMarketWarning = (market: OldMarket): string => {

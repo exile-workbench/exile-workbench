@@ -1,4 +1,4 @@
-// S27 R21: no env, flag, route or setting names a local module. Rules over { path, text } files, and the walks of apps/ and packages/ they run on.
+// No env, flag, route or setting names a local module. Rules over { path, text } files, and the walks of apps/ and packages/ they run on.
 // eslint-disable-next-line no-restricted-imports -- every file of the tree is the subject of this check
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -7,7 +7,7 @@ export type TreeFile = { readonly path: string; readonly text: string };
 /** The file and line a rule broke on, never the matched text. */
 export type Finding = { readonly rule: string; readonly at: string };
 
-/** The one non-test source that names the list file: S48 R15's retirement of it. */
+/** The one non-test source that names the list file: the retirement of it. */
 const OWNER = 'apps/daemon/src/start/plugins-migration.ts';
 const LIST_FILE = /local-modules\.json/gu;
 // process.env.X, env['X'].
@@ -16,7 +16,7 @@ const ENV_READ = /\benv(?:\?\.|\.|\[\s*['"`])[\w-]{0,40}local[-_]?modules?/giu;
 const FLAG_OPTION = /local[-_]?modules?[\w-]{0,40}['"]?:\s{0,20}\{\s{0,40}type:/giu;
 const FLAG_WRITTEN = /--[\w-]{0,40}local[-_]?modules?/giu;
 const NAME = /localModules/gu;
-/** S48 R15 retired `Status.localModules`: no source but this rule may name it. */
+/** `Status.localModules` is retired: no source but this rule may name it. */
 const NAMES_IT = ['packages/config/fitness/local-modules.ts'] as const;
 
 const SOURCE = /\.(?:ts|mts|mjs|vue|json)$/u;
@@ -104,7 +104,7 @@ export const linesWith = (file: TreeFile, rule: string, everyMatch: RegExp): rea
   return [...lines].map((line) => ({ rule, at: `${file.path}:${String(line)}` }));
 };
 
-/** R21's env, flag, file-name and allow-list rules. */
+/** The env, flag, file-name and allow-list rules. */
 export const localModuleFindings = (files: readonly TreeFile[]): readonly Finding[] =>
   files.flatMap((file) => [
     ...linesWith(file, 'env names local modules', ENV_READ),

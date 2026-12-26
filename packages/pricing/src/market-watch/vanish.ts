@@ -1,4 +1,4 @@
-// The market-watch vanish diff (S12b R13, R15): the source run's stranger listings a complete replay of the same
+// The market-watch vanish diff: the source run's stranger listings a complete replay of the same
 // modVector no longer lists. Pure: the dedupe against stored rows is the store's (market_vanishes).
 import type { PriceRun } from '@exile-workbench/contracts';
 
@@ -32,11 +32,11 @@ export const vanishedOf = (d: {
   readonly source: PriceRun;
   readonly replay: PriceRun;
   readonly search: { readonly result: readonly string[]; readonly total: number | null };
-  /** The peer's own listings, gone or not (R15). */
+  /** The peer's own listings, gone or not. */
   readonly ownIds: ReadonlySet<string>;
 }): VanishCandidate[] => {
   const { total, result } = d.search;
-  // A capped or partial page cannot prove an absence (E-S12b-9).
+  // A capped or partial page cannot prove an absence.
   if (total === null || total > result.length) {
     return [];
   }

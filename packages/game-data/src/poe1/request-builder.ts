@@ -1,5 +1,5 @@
-// The PoE1 search body (S23 R20, R11): APT's own createTradeRequest from the bundle over the input's APT filters and the
-// rung's active stats, the same builder rung 0 used, so a replay sends the same text. Pattern: Adapter (S4's
+// The PoE1 search body: APT's own createTradeRequest from the bundle over the input's APT filters and the
+// rung's active stats, the same builder rung 0 used, so a replay sends the same text. Pattern: Adapter (the pricing run's
 // StatFilter and identified state onto APT's types): createPoe1RequestBuilder.
 import { parseJson, Trade2SearchBodySchema } from '@exile-workbench/contracts';
 import type { Poe1RequestBuilder, PricingInput } from '@exile-workbench/pricing';
@@ -14,9 +14,9 @@ const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null && !Array.isArray(value);
 
 /**
- * APT's `StatFilter` of one active S4 stat: the walk's bounds, enabled. `roll.value` (read only by an
+ * APT's `StatFilter` of one active stat of the pricing run: the walk's bounds, enabled. `roll.value` (read only by an
  * `{empty_if_100}` id) is the lower bound.
- * yagni: S4's StatFilter carries no rolled value; carry APT's row beside it once an `{empty_if_100}` id is searched.
+ * yagni: the pricing run's StatFilter carries no rolled value; carry APT's row beside it once an `{empty_if_100}` id is searched.
  */
 const aptStatOf = (stat: StatFilter) => ({
   tradeId: [...stat.tradeIds],
@@ -42,7 +42,7 @@ const aptStatOf = (stat: StatFilter) => ({
 });
 
 /**
- * APT's filters with S4's identified state (`searchFiltersOf`) and the securable status (R11): an enabled
+ * APT's filters with the pricing run's identified state (`searchFiltersOf`) and the securable status: an enabled
  * `unidentified` makes APT write `identified` where it writes it (`apt: pathofexile-trade.ts:416-418`), a
  * disabled one none.
  */
@@ -61,7 +61,7 @@ const aptFiltersOf = (
 };
 
 /**
- * APT at the pin writes `identified: "false"` for every enabled filter; S4's identified copy (`value: false`) is
+ * APT at the pin writes `identified: "false"` for every enabled filter; the pricing run's identified copy (`value: false`) is
  * written `"true"` in that same position, as the old fork's `String(!filters.unidentified.value)` wrote it.
  */
 const writeIdentified = (body: unknown, input: PricingInput): void => {

@@ -1,15 +1,15 @@
-// S13 R28, R31: the count oracle's stripped trade id and its count body (`Ladder/Suggest/CountOracle.cs:70-144`).
+// The count oracle's stripped trade id and its count body (`Ladder/Suggest/CountOracle.cs:70-144`).
 import type { Trade2SearchBody } from '@exile-workbench/contracts';
 
 type StatGroup = Readonly<Record<string, unknown>>;
 
-/** R28: `{div_by_100}explicit.stat_N` is `explicit.stat_N` on the wire. */
+/** `{div_by_100}explicit.stat_N` is `explicit.stat_N` on the wire. */
 export const strippedTradeId = (id: string): string =>
   id.startsWith('{') ? id.slice(id.indexOf('}') + 1) : id;
 
 type CountOracleBody = {
   readonly body: Trade2SearchBody;
-  /** The walk's memo key (R32). */
+  /** The walk's memo key. */
   readonly text: string;
   /** The ids of the filters moved into the count group, in their order. */
   readonly fill: readonly string[];
@@ -26,7 +26,7 @@ const isFillFilter = (entry: unknown, fill: ReadonlySet<string>): entry is StatG
   fill.has(entry['id']);
 
 /**
- * R31: the request with its leading `and` group's fill filters folded into one `count` group at `min: F - 1`, after
+ * The request with its leading `and` group's fill filters folded into one `count` group at `min: F - 1`, after
  * what remains of the `and` group; every later group unchanged. Null under two fill filters or with no leading `and`.
  */
 export const countOracleBody = (

@@ -24,7 +24,7 @@ Status: accepted.
 - **TypeScript with the official `@modelcontextprotocol/sdk`.** Every alternative still reaches PoB through FFI or a process
   boundary. Rejected: Python with lupa (a stock LuaJIT), a server inside LuaJIT (no SDK), Rust with mlua (a second language for no gain).
 
-## Amendment (26.12.2026): a second host, the MCP server on its own
+## Amendment: a second host, the MCP server on its own
 
 `apps/pob-mcp` serves the same commands to an MCP client over standard input and output, for a user without Exile Workbench.
 

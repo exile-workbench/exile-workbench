@@ -17,7 +17,7 @@ export const LoginRunSchema = z.strictObject({
     siteOrigins: z.array(z.string()),
     providerOrigins: z.array(z.string()),
   }),
-  /** S16 R57: the window of a plugin's identity through the stub proxy; absent = home's window. */
+  /** The window of a plugin's identity through the stub proxy; absent = home's window. */
   identity: z
     .strictObject({
       plugin: z.string(),

@@ -1,13 +1,12 @@
 # Starts the live daemon on this machine, hidden, from apps/daemon/dist, and waits for its /status.
 # It starts through ShellExecute (Start-Process with no redirection), so it inherits no handle of the caller: a
-# background call running this script ends with the script, never with the daemon. 12.12.2026: a redirected start
-# kept a landing's call alive 30 minutes after the landing had failed. The daemon keeps its own log in its data folder.
-# The daemon starts and stops with the overlay (S6 R25, 23.12.2026): with no overlay open this starts nothing, so a rollout
+# background call running this script ends with the script, never with the daemon. The daemon keeps its own log in its data folder.
+# The daemon starts and stops with the overlay: with no overlay open this starts nothing, so a rollout
 # while Exile Workbench is closed leaves it closed. settings.json's daemon.keepRunning, or -Alone, starts it without one:
 # it runs until an overlay that is opened later quits, or until stop-daemon.ps1.
 # PowerShell exception: Start-Process is the one-line detached start of a process on Windows.
 # Usage: pwsh -File scripts/live/start-daemon.ps1 [-Alone]. Prints "up=True|False" and why. Exit 0 up, 1 not up in 60 s,
-# 2 not built, 3 not started: no overlay runs, the open one is another copy's, or an installed copy exists (S38 R25; -Alone passes the last).
+# 2 not built, 3 not started: no overlay runs, the open one is another copy's, or an installed copy exists (-Alone passes the last).
 #Requires -Version 7.6
 [CmdletBinding()]
 param([switch]$Alone)
@@ -18,7 +17,7 @@ Set-StrictMode -Version 3.0
 $root = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 $up = { try { (Invoke-WebRequest http://127.0.0.1:17860/status -TimeoutSec 3).StatusCode -eq 200 } catch { $false } }
 if (& $up) {
-  # Named, so that a start of this checkout's never passes for one while the installed copy's answers (S38 R25).
+  # Named, so that a start of this checkout's never passes for one while the installed copy's answers.
   $holder = Get-NetTCPConnection -LocalPort 17860 -State Listen -ErrorAction SilentlyContinue | Select-Object -First 1
   $command = if ($null -ne $holder) { (Get-CimInstance Win32_Process -Filter "ProcessId=$($holder.OwningProcess)").CommandLine } else { 'its process is not known' }
   "up=True (already running: $command)"

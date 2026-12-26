@@ -1,4 +1,4 @@
-// The characters module (S48 R35 to R38): the user's loaded characters and those each game's client log showed, as one list a game behind the peer `characters`, the log read by one in-process job.
+// The characters module: the user's loaded characters and those each game's client log showed, as one list a game behind the peer `characters`, the log read by one in-process job.
 import type { Game } from '@exile-workbench/contracts';
 import { charactersOf, LogStateSchema } from '@exile-workbench/game-data';
 import type { z } from 'zod';
@@ -62,7 +62,7 @@ export const charactersDefinition = (
   register: async (ctx) => {
     const { enabled } = ctx.settings;
     const logs = { poe1: watchOf('poe1', ctx, files), poe2: watchOf('poe2', ctx, files) } as const;
-    // R38: a log nobody asks about is not read. The pob module asks about PoE2's.
+    // A log nobody asks about is not read. The pob module asks about PoE2's.
     const isAsked = (game: Game): boolean =>
       (ctx.daemon.view().plugins?.ready ?? 0) > 0 ||
       (game === 'poe2' && ctx.peers.followsPlayed === true);

@@ -1,4 +1,4 @@
-// @layer module. S3 Task 17, review part C: the registry's status, bank and trade modules start through registerModules and the trade module's leagues read at start goes through the real bank.
+// @layer module. The registry's status, bank and trade modules start through registerModules and the trade module's leagues read at start goes through the real bank.
 import { readFixture } from '@exile-workbench/config/testing';
 import { parseJson, type Result } from '@exile-workbench/contracts';
 import type { StoreReadError } from '@exile-workbench/store';
@@ -49,7 +49,7 @@ const TapeSchema = z.object({
   body: z.string(),
 });
 
-// The recorded leagues answer (probe 34 r1.json) as the own transport's response.
+// The recorded leagues answer (r1.json) as the own transport's response.
 const leaguesTransport = (sent: TransportRequest[]): TradeTransport => ({
   identity: { id: 'own', account: null, exit: 'direct' },
   send: async (req) => {

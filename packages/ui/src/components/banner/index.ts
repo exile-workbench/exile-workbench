@@ -1,2 +1,2 @@
-// The kit's banner composite (S14 HS6, R34).
+// The kit's banner composite.
 export { default as Banner } from './Banner.vue';

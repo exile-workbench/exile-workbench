@@ -1,4 +1,4 @@
-// @layer unit. S15a AC27, R3, R19: the Budget screen asks only /status and, for the other identities (S31 R10, D25), /bank/identities, at mount, per 5000 ms and on resync, and paints the bank's panels.
+// @layer unit. The Budget screen asks only /status and, for the other identities, /bank/identities, at mount, per 5000 ms and on resync, and paints the bank's panels.
 // @vitest-environment happy-dom
 import type { Status } from '@exile-workbench/contracts';
 import { mount } from '@vue/test-utils';

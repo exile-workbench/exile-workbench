@@ -1,4 +1,4 @@
-// @layer unit. (moved with the limits view, S21 AC29): the limits view shows the daemon bank's search and fetch windows and next slot, read through main's /ew/status.
+// @layer unit. (moved with the limits view): the limits view shows the daemon bank's search and fetch windows and next slot, read through main's /ew/status.
 // @vitest-environment happy-dom
 import type { BankFamilyStatus, Status } from '@exile-workbench/contracts';
 import { mount } from '@vue/test-utils';

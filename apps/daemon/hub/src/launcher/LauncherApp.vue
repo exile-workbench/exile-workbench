@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// The Configure page (S16 R16, R22): GET /settings at mount, on each settings.changed and on each resync, what a first start lacks as one block, one panel per section in the answer's order, and Open Hub.
+// The Configure page: GET /settings at mount, on each settings.changed and on each resync, what a first start lacks as one block, one panel per section in the answer's order, and Open Hub.
 import {
   SettingsAnswerSchema,
   Trade2LeaguesAnswerSchema,
@@ -26,13 +26,13 @@ const sections = ref<readonly SettingsSection[]>([]);
 const listed = ref<readonly string[] | null>(null);
 const failure = ref<string | null>(null);
 const leaguesAsked = ref(false);
-// S16 R41, R44: the league notices of both games and the session flag, from /status.
+// The league notices of both games and the session flag, from /status.
 const leagueSwitch = createLeagueSwitch(deps);
 const NOTICE_GAMES = ['poe2', 'poe1'] as const;
 const search = window.location.search;
 const login = canLogIn(search);
 const trade = computed(() => sections.value.find((section) => section.name === 'trade'));
-// S38 R16: what pricing still lacks, named once the settings were read.
+// What pricing still lacks, named once the settings were read.
 const missing = computed(() =>
   sections.value.length === 0
     ? []
@@ -48,7 +48,7 @@ const tradeOff = computed(
 );
 const leagues = computed(() => (tradeOff.value ? 'trade-off' : listed.value));
 
-// R19: GGG's ids in GGG's order, null (a plain input) when the list failed; a failure clears the latch so the next reload asks again (B-W1).
+// GGG's ids in GGG's order, null (a plain input) when the list failed; a failure clears the latch so the next reload asks again.
 const loadLeagues = async (): Promise<void> => {
   const answer = await deps.read('/trade2/data/leagues', Trade2LeaguesAnswerSchema);
   listed.value = answer.kind === 'ok' ? answer.value.result.map((league) => league.id) : null;
@@ -99,7 +99,7 @@ useResync(reload);
 onMounted(reload);
 
 const openHub = (): void => {
-  // R22: the Configure window's handler opens it in the default browser (R14).
+  // The Configure window's handler opens it in the default browser.
   window.open('/hub/');
 };
 </script>

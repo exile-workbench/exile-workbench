@@ -1,4 +1,4 @@
-// @layer unit. S40 R29, R31: which build a waystone is measured on, whether an older Path of Building imported it, and its estimated resistance penalty.
+// @layer unit. Which build a waystone is measured on, whether an older Path of Building imported it, and its estimated resistance penalty.
 import { describe, expect, it } from 'vitest';
 import { waystoneBuildOf } from './waystone-build.ts';
 import { build, buildsMeasuredBy, buildsOf, IMPORT } from './waystone.testkit.ts';

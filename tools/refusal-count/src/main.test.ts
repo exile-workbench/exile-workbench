@@ -1,4 +1,4 @@
-// @layer unit. S19 R15, AC16: main over a fake read-only store prints the group lines and answers its exit codes.
+// @layer unit. Main over a fake read-only store prints the group lines and answers its exit codes.
 import { describe, expect, it } from 'vitest';
 import { main, type MainDeps } from './main.ts';
 

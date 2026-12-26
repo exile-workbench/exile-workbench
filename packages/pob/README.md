@@ -1,19 +1,34 @@
 # pob
 
-Runs Path of Building itself and answers a build's numbers (spec S40). It knows no
+Runs Path of Building itself and answers a build's numbers. It knows no
 daemon, no store and no trade: the clock, the log, the doors to a site and the settings come in as dependencies.
 
-| Folder         | Holds                                                                                                                                  |
-| -------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| `src/host/`    | what a program does to run the commands: opens Path of Building (`open.ts`), runs a command with its log line, shows them as MCP tools |
-| `build/`       | what the build of such a program puts beside it                                                                                        |
-| `src/engine/`  | the Lua host, PoB's boot file, the engine child and the messages to it (`protocol.ts`)                                                 |
-| `src/changes/` | a change, a candidate and a list by name in the caller's words (`change.ts`)                                                           |
-| `src/items/`   | the id of an item text                                                                                                                 |
-| `src/measure/` | a measured candidate as data (`row.ts`)                                                                                                |
-| `src/builds/`  | a held build (`build.ts`): reading, its id, the store                                                                                  |
-| `src/answers/` | what a command answers (`answer.ts`), the basis and the headline                                                                       |
-| `src/why/`     | what makes a number: the formulas (`formulas.ts`), their proof, the sources                                                            |
+| Folder          | Holds                                                                                                                                  |
+| --------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/host/`     | what a program does to run the commands: opens Path of Building (`open.ts`), runs a command with its log line, shows them as MCP tools |
+| `build/`        | what the build of such a program puts beside it                                                                                        |
+| `src/commands/` | the commands, one file each, and their list (`registry.ts`)                                                                            |
+| `src/engine/`   | the Lua host, PoB's boot file, the engine child and the messages to it (`protocol.ts`), the pool of engines (`pool.ts`)                |
+| `src/changes/`  | a change, a candidate and a list by name in the caller's words (`change.ts`)                                                           |
+| `src/measure/`  | the one way a candidate is measured (`measure.ts`), its row (`row.ts`), the order of rows                                              |
+| `src/compare/`  | what a row says beside its numbers: what breaks, why nothing moved, what two builds differ in                                          |
+| `src/answers/`  | what a command answers (`answer.ts`), the basis and the headline                                                                       |
+| `src/why/`      | what makes a number: the formulas (`formulas.ts`), their proof, the sources                                                            |
+| `src/builds/`   | a held build (`build.ts`): reading, its id, the store                                                                                  |
+| `src/lines/`    | the builds of one character over time, and what an earlier one hands on                                                                |
+| `src/same/`     | whether two texts are the same build, and what differs                                                                                 |
+| `src/import/`   | a character of GGG's JSON, a link or a ladder build made into a build, with what is missing                                            |
+| `src/save/`     | a build written into a file, an old file never lost (`replace.ts`), the export code                                                    |
+| `src/items/`    | the item texts and their ids                                                                                                           |
+| `src/market/`   | the commands `upgrades` and `price`: plans, searches, prices, stored listings                                                          |
+| `src/plan/`     | where passive points go                                                                                                                |
+| `src/waystone/` | what the modifiers of a PoE2 waystone cost a build                                                                                     |
+| `src/config/`   | the config options and what on a character can produce each                                                                            |
+| `src/defence/`  | the report of `defence`                                                                                                                |
+| `src/guide/`    | the guide's own item beside the ones that are tried                                                                                    |
+| `src/runs/`     | work that outlives the call that started it                                                                                            |
+| `src/doors/`    | the port to the characters, links and ladder builds of the daemon                                                                      |
+| `src/files/`    | one file at a time, its errors named                                                                                                   |
 
 - One process holds one PoB: `openLua` refuses a second one, since PoB owns the working folder and its DLLs.
 - PoB writes no file: every attempt is refused and counted. Its prints go to a list of the last 200 lines.
@@ -55,7 +70,7 @@ Never in `apply`: a load or a save; a `pcall` around PoB; the quick calculator; 
 pick of PoB's that the change does not name. `apply` does not rebuild: one rebuild follows the whole list.
 `changes.rebuild()` is for a kind that cannot go on without the numbers.
 
-The next request may stand on the same build, put back (S41 R1a). So a file keeps nothing of a build in a table of its own,
+The next request may stand on the same build, put back. So a file keeps nothing of a build in a table of its own,
 but in one of `changes.marks()`, which is emptied with it.
 
 A table sent out is a record, a list is marked with `encode.list`, "there is none" is `encode.null`.

@@ -1,4 +1,4 @@
-// @layer unit. S37 R7-R9, AC6: two background bulk-exchange reads, exalted per divine then chaos per exalted, a securable
+// @layer unit. Two background bulk-exchange reads, exalted per divine then chaos per exalted, a securable
 // body each; a failed read holds the failure and sends no second read.
 import { Trade2ExchangeAnswerSchema, LeagueIdSchema } from '@exile-workbench/contracts';
 import type { Trade2Client } from '@exile-workbench/trade';

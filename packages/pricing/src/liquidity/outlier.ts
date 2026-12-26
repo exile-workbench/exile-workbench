@@ -1,4 +1,4 @@
-// S13 R6: the old modified z-score outlier verdict over a key's accepted history (`Store/ArchiveMath.cs:20-90`).
+// The old modified z-score outlier verdict over a key's accepted history (`Store/ArchiveMath.cs:20-90`).
 import { median as sortedMedian } from '../numbers/robust.ts';
 
 /** Below this many history ratios there is nothing to judge against. */
@@ -16,7 +16,7 @@ export const median = (values: readonly number[]): number =>
 type OutlierVerdict =
   { readonly outlier: false } | { readonly outlier: true; readonly median: number };
 
-/** R6's three tests in order: the MAD z-score, the mean-deviation z-score, then the flat-history factor. */
+/** The three tests in order: the MAD z-score, the mean-deviation z-score, then the flat-history factor. */
 export const outlierVerdict = (history: readonly number[], ratio: number): OutlierVerdict => {
   if (history.length < MIN_HISTORY) {
     return { outlier: false };

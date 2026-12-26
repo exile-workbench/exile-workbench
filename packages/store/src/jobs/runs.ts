@@ -1,4 +1,4 @@
-// job_runs writes and reads (S10 R10, R12, R18, R21): one insert per ended child run through the writer, the newest rows of one job on the (job, id) index. Rows are append-only (CR1).
+// job_runs writes and reads: one insert per ended child run through the writer, the newest rows of one job on the (job, id) index. Rows are append-only.
 import type Database from 'better-sqlite3';
 import {
   type CompiledQuery,
@@ -16,11 +16,11 @@ import type { ModuleTables } from '../generated/module-tables.ts';
 import type { SqlOp } from '../writer/ops.ts';
 import type { Writer } from '../writer/writer.ts';
 
-/** The jobs module's tables (S5 R5): every query here compiles only against them. */
+/** The jobs module's tables: every query here compiles only against them. */
 type JobsDb = Pick<DB, ModuleTables['jobs']>;
 
 // lift-verified 2026-10-30 naming-convention fires 14 times without it
-/* eslint-disable @typescript-eslint/naming-convention -- S10 data: the row types carry the job_runs column names, declared field by field so no generated type reaches the store index (TS-DATA-6) */
+/* eslint-disable @typescript-eslint/naming-convention -- the row types carry the job_runs column names, declared field by field so no generated type reaches the store index (TS-DATA-6) */
 /** One stored run, as read: the rowid and the 13 columns of `job_runs`. */
 export type JobRunRecord = {
   readonly id: number;
@@ -78,28 +78,28 @@ export type JobRunsDeps = {
   readonly writer: Writer;
   /** Sees committed rows only (the read-only connection in the daemon). */
   readonly readDb: Database.Database;
-  /** S5 R25: times each read on the read connection. Untimed when absent. */
+  /** Times each read on the read connection. Untimed when absent. */
   readonly timed?: <T>(name: string, read: () => T) => T;
 };
 
 export type JobRuns = {
   /** `Ok` with the row's id once its batch commits, `Err` when the writer refuses or the database rejects it. */
   readonly insertRun: (row: JobRunInsert) => Promise<Result<{ id: number }, StoreWriteError>>;
-  /** The newest `n` rows of `job`, by `id` descending (R12). */
+  /** The newest `n` rows of `job`, by `id` descending. */
   readonly newestRuns: (job: string, n: number) => Result<JobRunRecord[], StoreReadError>;
-  /** The newest row of `job` that ended `changed`, `null` with none (R18). */
+  /** The newest row of `job` that ended `changed`, `null` with none. */
   readonly newestChanged: (job: string) => Result<JobRunRecord | null, StoreReadError>;
-  /** Up to `limit` rows of `job` with an id below `before` (from the newest when absent), by `id` descending (R21). */
+  /** Up to `limit` rows of `job` with an id below `before` (from the newest when absent), by `id` descending. */
   readonly runsPage: (
     job: string,
     page: { readonly limit: number; readonly before?: number },
   ) => Result<JobRunRecord[], StoreReadError>;
 };
 
-/** A queued op's fixed share of the queue bound beside its text bytes (S5 R20). */
+/** A queued op's fixed share of the queue bound beside its text bytes. */
 const OP_OVERHEAD_BYTES = 64;
 
-// A compile-only Kysely: no driver ever runs a query, the compiled SQL runs on better-sqlite3 (S5 R6).
+// A compile-only Kysely: no driver ever runs a query, the compiled SQL runs on better-sqlite3.
 const jobsDb = (): Kysely<JobsDb> =>
   new Kysely<JobsDb>({
     dialect: {

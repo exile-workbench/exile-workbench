@@ -1,4 +1,4 @@
-// Pairs from candidates (S18 R16-R23, S30 R9): each truth source's rule over the candidate rows the store's SELECTs pick (D-S18P-3); a truth is never one of our answers (R22).
+// Pairs from candidates: each truth source's rule over the candidate rows the store's SELECTs pick; a truth is never one of our answers.
 import { z } from 'zod';
 import { parseJson, type Game } from '@exile-workbench/contracts';
 import { canonicalModVector } from '../market-watch/vanish.ts';
@@ -21,7 +21,7 @@ export type GradedCheck = {
   readonly modVector: string | null;
 };
 
-/** An earlier check's band.low of the same item hash and the rates it was shown under (R18, C-S1). */
+/** An earlier check's band.low of the same item hash and the rates it was shown under. */
 type EarlierBand = {
   readonly ts: number;
   readonly low: number;
@@ -39,7 +39,7 @@ export type VanishIn = {
   readonly check: GradedCheck | null;
 };
 
-/** S30 R9: a PoE1 scan vanish and the check its query id matched. */
+/** A PoE1 scan vanish and the check its query id matched. */
 export type ScanVanishIn = {
   readonly askAmount: number | null;
   readonly askCurrency: string | null;
@@ -95,7 +95,7 @@ export const itemName = (text: string): string => {
 // Float noise of amount times rate, never a price difference.
 const ECHO_EPSILON = 1e-9;
 
-/** R18 (C-S1): the ask through an earlier check's own rates equals that check's band.low, so the note is our answer copied back. PoE1 asks the divine rate only (S30 R9). */
+/** The ask through an earlier check's own rates equals that check's band.low, so the note is our answer copied back. PoE1 asks the divine rate only. */
 const echoes = (ask: NoteAsk, check: NoteIn, game: Game): boolean =>
   check.earlier.some((band) => {
     const rated = band.rateExalted !== null || game === 'poe1';
@@ -165,7 +165,7 @@ const VectorSchema = z.array(
   z.object({ id: z.string().nullable(), text: z.string(), min: z.number().nullable() }),
 );
 
-/** The `mod_vector` column text of a check's answer vector, as S12b writes it; null when it does not parse. */
+/** The `mod_vector` column text of a check's answer vector, as the market watch writes it; null when it does not parse. */
 const canonical = (vector: string | null): string | null => {
   const parsed = vector === null ? null : parseJson(vector, VectorSchema, 'ModVector');
   return parsed?.ok === true ? canonicalModVector({ modVector: parsed.value }) : null;
@@ -188,7 +188,7 @@ type Vanished =
 
 const left = (count: string): Vanished => ({ check: null, count });
 
-/** S30 R9: a scan row holds no mod vector, its query id is the match; its ask converts by its check's rates. */
+/** A scan row holds no mod vector, its query id is the match; its ask converts by its check's rates. */
 const scanVerdict = (row: ScanVanishIn): Vanished => {
   if (row.check === null) {
     return left('scanUnpaired');
@@ -210,7 +210,7 @@ const marketVerdict = (row: VanishIn): Vanished => {
 };
 
 /**
- * R16 (rule v1): per graded check one pair, its truth the median ask of its vanish rows on the same mod vector. S30 R9: with
+ * Per graded check one pair, its truth the median ask of its vanish rows on the same mod vector. With
  * `scans` (PoE1) a check's scan asks join that pool, and the counts name the rows used per table.
  */
 export const vanishPairs = (
@@ -257,11 +257,11 @@ const ledgerVerdict = (row: LedgerIn): Verdict => {
   return truth === null ? counted('unconverted') : newPair(row.check, 'ledger', truth);
 };
 
-/** R17: one pair per sale through the newest run's graded check at or before it. */
+/** One pair per sale through the newest run's graded check at or before it. */
 export const ledgerPairs = (rows: readonly LedgerIn[]): SourceOut =>
   collect(rows, ['exported', 'unmatched', 'noPrice', 'unconverted'], ledgerVerdict);
 
-/** R18: one pair per candidate check, its truth the note in its own item text. */
+/** One pair per candidate check, its truth the note in its own item text. */
 export const notePairs = (rows: readonly NoteIn[], game: Game = 'poe2'): SourceOut =>
   collect(rows, ['unconverted', 'echo'], (check) => {
     const ask = noteAsk(check.itemText);
@@ -272,7 +272,7 @@ export const notePairs = (rows: readonly NoteIn[], game: Game = 'poe2'): SourceO
     return echoes(ask, check, game) ? counted('echo') : newPair(check, 'note', truth);
   });
 
-/** R20: one pair per old item key's candidate, its truth the note through that check's rates. */
+/** One pair per old item key's candidate, its truth the note through that check's rates. */
 export const oldNotePairs = (rows: readonly OldIn[]): SourceOut =>
   collect(rows, ['unconverted'], (check) => {
     const ask = check.note === null ? null : noteAsk(`Note: ${check.note}`);
@@ -300,7 +300,7 @@ const harvestVerdict = (check: HarvestIn, maxAgeMs: number): Verdict => {
     : oldPair(check, truth, { source: 'harvest', low: check.low });
 };
 
-/** R21: per listing the latest harvest check against its latest ask at most harvestMaxAgeMs before it (inclusive). */
+/** Per listing the latest harvest check against its latest ask at most harvestMaxAgeMs before it (inclusive). */
 export const harvestPairs = (rows: readonly HarvestIn[], rule: TruthRule): SourceOut =>
   collect(rows, ['noPrice', 'unmatched', 'stale', 'unconverted'], (check) =>
     harvestVerdict(check, rule.harvestMaxAgeMs),

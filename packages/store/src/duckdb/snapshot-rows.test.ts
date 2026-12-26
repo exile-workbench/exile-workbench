@@ -1,4 +1,4 @@
-// @layer module. S18 R13, AC14: the snapshot loader fills each s_ table with the league's rows of a fully migrated copy, and an absent table reads empty.
+// @layer module. The snapshot loader fills each s_ table with the league's rows of a fully migrated copy, and an absent table reads empty.
 import { describe, expect, it } from 'vitest';
 import type Database from 'better-sqlite3';
 import { fullSchemaDb } from '../../testing/full-schema.ts';

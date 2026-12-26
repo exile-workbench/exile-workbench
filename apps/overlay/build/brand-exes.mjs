@@ -95,7 +95,7 @@ const assertFree = (path) => {
   }
 };
 
-/** S7 R11: the existing pin check, run before anything is branded; returns the pinned hash. @param {ReturnType<typeof brandedPaths>} paths */
+/** The existing pin check, run before anything is branded; returns the pinned hash. @param {ReturnType<typeof brandedPaths>} paths */
 const verifyPinnedNode = (paths) => {
   const run = spawnSync(
     process.execPath,

@@ -1,4 +1,4 @@
-// Test doubles for S22's per-game client tests: a game's client over the fakes of `testing.ts`, and the tapes as answers.
+// Test doubles for the per-game client tests: a game's client over the fakes of `testing.ts`, and the tapes as answers.
 import { readFixture } from '@exile-workbench/config/testing';
 import { parseJson, type Game } from '@exile-workbench/contracts';
 import { z } from 'zod';
@@ -86,5 +86,5 @@ export const clickCall = (): CallInput => ({
   signal: new AbortController().signal,
 });
 
-/** S2 R16's own hourly ceiling, empty, for a job that must fit its passes into it. */
+/** The own hourly ceiling, empty, for a job that must fit its passes into it. */
 export const emptyBackgroundCeiling = (): BackgroundCeiling => createBackgroundCeiling();

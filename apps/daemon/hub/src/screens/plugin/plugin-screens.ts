@@ -1,4 +1,4 @@
-// The plugin screen kind (S48 R13, D-S48-5): every screen a plugin's step registered (module `plugin.<id>`) mounts the one generic PluginScreen with the plugin's name; SCREENS keeps the built-in screens only.
+// The plugin screen kind: every screen a plugin's step registered (module `plugin.<id>`) mounts the one generic PluginScreen with the plugin's name; SCREENS keeps the built-in screens only.
 import { h, type Component, type FunctionalComponent } from 'vue';
 import type { HubGame } from '@exile-workbench/contracts';
 import type { RegisteredScreen } from '../../shell/nav.ts';

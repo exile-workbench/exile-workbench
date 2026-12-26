@@ -1,4 +1,4 @@
-// @layer unit. S6 R8, AC8: any stored language other than en loads as en with realm pc-ggg and the default trade site.
+// @layer unit. Any stored language other than en loads as en with realm pc-ggg and the default trade site.
 import { describe, expect, it } from 'vitest';
 import { normalizeLanguage } from './english-only.ts';
 

@@ -1,3 +1,3 @@
-// Planted for the browser-ext fitness test (S32 AC18): a slowed-down launch.
+// Planted for the browser-ext fitness test: a slowed-down launch.
 export const open = async (dir: string) =>
   chromium.launchPersistentContext(dir, { channel: 'chromium', headless: true, slowMo: 50 });

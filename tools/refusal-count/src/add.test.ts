@@ -1,6 +1,6 @@
-// @layer module. S19 R15, AC16: --add copies a row's text into a temp corpus byte for byte and appends its SOURCE.md row.
+// @layer module. --add copies a row's text into a temp corpus byte for byte and appends its SOURCE.md row.
 import { createHash } from 'node:crypto';
-// eslint-disable-next-line no-restricted-imports -- the test builds and reads a temp corpus folder (S19 R15), never the committed one
+// eslint-disable-next-line no-restricted-imports -- the test builds and reads a temp corpus folder, never the committed one
 import { appendFile, mkdtemp, readFile, rm, unlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';

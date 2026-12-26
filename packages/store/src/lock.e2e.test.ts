@@ -1,5 +1,5 @@
-// @layer e2e. daemon.lock across real processes (S5 R2, AC3-AC5): a held lock refuses a second process for at least 10 s, a killed holder frees it, a bad lock file is moved aside.
-// eslint-disable-next-line no-restricted-imports -- the test builds and reads its own temp data folder (S5 constraints: AC3-AC5)
+// @layer e2e. daemon.lock across real processes: a held lock refuses a second process for at least 10 s, a killed holder frees it, a bad lock file is moved aside.
+// eslint-disable-next-line no-restricted-imports -- the test builds and reads its own temp data folder
 import { mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -10,7 +10,7 @@ import { afterAll, describe, it } from 'vitest';
 type ChildProcess = ReturnType<typeof spawnTracked>;
 
 const HOLDER = fileURLToPath(new URL('../testing/lock-holder.ts', import.meta.url));
-// S5 R2's window, unscaled. The margin and the test timeout scale with the gate's load factor.
+// The lock window, unscaled. The margin and the test timeout scale with the gate's load factor.
 const LOCK_TIMEOUT_MS = 10_000;
 const LOAD_MARGIN_MS = loadScaledMs(5000);
 const KILL_AFTER_MS = 2000;
@@ -69,7 +69,7 @@ const outcome = (run: Run): { readonly code: string; readonly waitedMs: number }
 
 const delay = async (ms: number): Promise<void> =>
   new Promise((resolve) => {
-    // eslint-disable-next-line no-restricted-globals -- AC4 kills the holder about 2 s into the open child's retry window
+    // eslint-disable-next-line no-restricted-globals -- the test kills the holder about 2 s into the open child's retry window
     setTimeout(resolve, ms);
   });
 
@@ -142,7 +142,7 @@ describe.concurrent('lock', () => {
 
       expect(code).toBe(0);
       expect(result).toBe('locked');
-      // S5 R2's 10000 ms window plus a load margin: the second process's own wait includes its retry
+      // The 10000 ms window plus a load margin: the second process's own wait includes its retry
       // ticks and the kill's delivery, which stretch on a loaded machine while the lock logic is right.
       expect(waitedMs).toBeLessThan(LOCK_TIMEOUT_MS + LOAD_MARGIN_MS);
     },

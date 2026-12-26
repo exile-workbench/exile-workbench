@@ -1,4 +1,4 @@
-// @layer module. S15c R19, R23, R25, R27, R28, R30 (amended 20.12.2026): what the Economy screen says while its bounds, its rows or its pass are not there, and the address another browser opens.
+// @layer module. What the Economy screen says while its bounds, its rows or its pass are not there, and the address another browser opens.
 // @vitest-environment happy-dom
 import { RangeSlider } from '@exile-workbench/ui/components/range-slider';
 import { flushPromises, mount, type VueWrapper } from '@vue/test-utils';

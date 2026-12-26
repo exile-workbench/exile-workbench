@@ -1,4 +1,4 @@
-// @layer e2e. S44 R1 to R5, AC3, AC27: the engine's `explain` on a real PoB of each game.
+// @layer e2e. The engine's `explain` on a real PoB of each game.
 import { loadScaledMs } from '@exile-workbench/config/testing';
 import { beforeAll, describe, expect, it } from 'vitest';
 import {

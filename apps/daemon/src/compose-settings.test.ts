@@ -1,4 +1,4 @@
-// @layer module. S16 R2, AC28: the composed daemon (runMain) over a temp data folder hands every module one settings reader over the store's published document, and the writer only to the module named settings.
+// @layer module. The composed daemon (runMain) over a temp data folder hands every module one settings reader over the store's published document, and the writer only to the module named settings.
 // eslint-disable-next-line no-restricted-imports -- the test builds and removes its own temp data folder, writes its settings.json and reads its token
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';

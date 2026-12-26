@@ -1,4 +1,4 @@
-// @layer unit. S6 R35, AC36: a double click opens one tab, another link or a later click opens its own.
+// @layer unit. A double click opens one tab, another link or a later click opens its own.
 import { describe, expect, it } from 'vitest';
 import { createOpenOnce } from './open-once.ts';
 

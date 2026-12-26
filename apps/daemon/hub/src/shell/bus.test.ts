@@ -1,4 +1,4 @@
-// @layer unit. S14 AC27, R24: the bus client on a fake socket and clock: auth first, live after hello, bounded backoff, no socket while hidden, resyncs on gaps and hellos, a throwing handler never stops the next.
+// @layer unit. The bus client on a fake socket and clock: auth first, live after hello, bounded backoff, no socket while hidden, resyncs on gaps and hellos, a throwing handler never stops the next.
 import { describe, expect, it } from 'vitest';
 import { backoffMs, type SocketLike } from '@exile-workbench/contracts/hub/bus-client';
 import { createBusClient } from './bus.ts';

@@ -1,4 +1,4 @@
-// @layer unit. S6 R53, AC55: the deadly search of a build: which modifiers it holds, that it lights their waystones and no other by the search's rules, that it fits the box, and what it says of all it leaves out.
+// @layer unit. The deadly search of a build: which modifiers it holds, that it lights their waystones and no other by the search's rules, that it fits the box, and what it says of all it leaves out.
 import { readFixture } from '@exile-workbench/config/testing';
 import { parseJson } from '@exile-workbench/contracts';
 import { WaystoneDangersSchema, type WaystoneDangers } from '@exile-workbench/contracts/pob';
@@ -14,7 +14,7 @@ import {
 
 type Ok = Extract<WaystoneDangers, { status: 'ok' }>;
 
-/** What the daemon measured on the user's level 65 Stormweaver on 24.12.2026. */
+/** What the daemon measured on a level 65 Stormweaver. */
 const stormweaver = (): Ok => {
   const text = readFixture('apps/overlay/test/fixtures/waystone-dangers-stormweaver.json');
   const read = parseJson(text, WaystoneDangersSchema, 'WaystoneDangers');

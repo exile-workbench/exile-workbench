@@ -1,7 +1,7 @@
 // @layer module. One patched APT server.ts bundle, real, over loopback on an ephemeral port, Electron and the uploads stubbed:
-// S6 R13: its `/events` WebSocket takes the overlay's own page only, so a page elsewhere cannot send set-clipboard or
-// update-host-config. S6 R51: a config save reaches the other pages and never comes back to the page that sent it (APT's
-// real ConfigStore.ts, its folder in the tree). S6 R10 (patch apt/0015): its `/config` hands the renderer the
+// its `/events` WebSocket takes the overlay's own page only, so a page elsewhere cannot send set-clipboard or
+// update-host-config. A config save reaches the other pages and never comes back to the page that sent it (APT's
+// real ConfigStore.ts, its folder in the tree). Its `/config` hands the renderer the
 // overlay's own version and build revision (build-overlay.mjs's defines), never Electron's version, and the bundle keeps
 // the revision in the form start-check.mjs reads.
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';

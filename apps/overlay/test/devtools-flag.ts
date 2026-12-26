@@ -1,4 +1,4 @@
-// The DevTools switch of a test's hidden Electron (S6 R46): with port 0 Chromium may open one Node's WebSocket refuses (6697 was met), and no test attaches. Exports devtoolsFlag.
+// The DevTools switch of a test's hidden Electron: with port 0 Chromium may open one Node's WebSocket refuses (6697 was met), and no test attaches. Exports devtoolsFlag.
 import { createServer } from 'node:http';
 import { listenForPage } from '../src/main/page-port.ts';
 

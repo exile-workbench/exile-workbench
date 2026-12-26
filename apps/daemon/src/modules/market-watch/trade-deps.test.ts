@@ -1,5 +1,5 @@
-// @layer module (a fake S3 client recording every call, and S3's real client over a counting transport and a test
-// store). S12b R18, R27, AC5: every request at priority background, origin market-watch-poe2, a fetch naming its
+// @layer module (a fake trade client recording every call, and the real client over a counting transport and a test
+// store). Every request at priority background, origin market-watch-poe2, a fetch naming its
 // search record, the first 20 ids fetched as two requests of 10.
 import { describe, expect, it } from 'vitest';
 import { createTestStore } from '@exile-workbench/store/testing';
@@ -25,7 +25,7 @@ import { gateMsOf, MARKET_WATCH_ORIGIN, tradeDeps } from './trade-deps.ts';
 
 const LEAGUE = LeagueIdSchema.parse('Rise of the Abyssal');
 const QUERY = QueryIdSchema.parse('q-mw');
-/** The ring run's stored body: a body S1's search-body schema accepts. */
+/** The ring run's stored body: a body the contract's search-body schema accepts. */
 const bodyOf = (): string => {
   const run = parseJson(
     readFixture('packages/contracts/fixtures/price/run-ring.json'),
@@ -143,7 +143,7 @@ const entry = (id: string): Readonly<Record<string, unknown>> => ({
   item: { name: `Item ${id}` },
 });
 
-/** S3's real client over a transport answering a search of `n` ids and each fetch page, counting both. */
+/** The real client over a transport answering a search of `n` ids and each fetch page, counting both. */
 const realClientRig = (n: number) => {
   const store = createTestStore({ folders: migrationFolders(), now: 1_793_016_000_000 });
   const sent: TransportRequest[] = [];

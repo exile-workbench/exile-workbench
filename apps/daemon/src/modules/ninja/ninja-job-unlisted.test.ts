@@ -1,4 +1,4 @@
-// @layer unit. Amendment 11.12.2026 (S8 R27 amendment, approved): a league with no stored pass whose Currency answers
+// @layer unit. A league with no stored pass whose Currency answers
 // 200 with no lines (poe.ninja does not list it yet) is asked again after the 300000 ms pass hold, not stood down, for at
 // most 14400000 ms; a real failure and a listed league that loses its lines keep the 3-failure stand-down.
 import { LeagueIdSchema } from '@exile-workbench/contracts';
@@ -66,7 +66,7 @@ describe('ninja job, a league poe.ninja does not list yet', () => {
       const perHour = sends.map((s) => sends.filter((t) => t >= s && t - s < HOUR_MS).length);
       expect(Math.max(...perHour)).toBeLessThanOrEqual(12);
       expect(r.logs.filter((l) => l['event'] === 'ninja.unlisted-retry')).toHaveLength(1);
-      // Review W1: the view says unlisted, not a fill under way.
+      // The view says unlisted, not a fill under way.
       expect(r.job.view(LEAGUE)).toMatchObject({ kind: 'missing', fill: 'unlisted' });
       await r.job.stop();
     }

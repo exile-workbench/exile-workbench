@@ -1,4 +1,4 @@
-// @layer unit. S13 R34, AC31, AC35: the hashed ids and best rolls a trade2 listing carries for the count oracle.
+// @layer unit. The hashed ids and best rolls a trade2 listing carries for the count oracle.
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';
 import { loadFullLadderInputs } from '../testing/old-pricer/full-ladder-inputs.ts';
@@ -35,7 +35,7 @@ const byId = (a: string, b: string): number => (a < b ? -1 : 1);
 const sortedRolls = (rolls: ReadonlyMap<string, number>) =>
   [...rolls].map(([id, roll]) => ({ id, roll })).toSorted((a, b) => (a.id < b.id ? -1 : 1));
 
-/** `utilityMods` is a PoE1 array: PoE2 reads no utility line (R34), so its PoE1 expectation is left out. */
+/** `utilityMods` is a PoE1 array: PoE2 reads no utility line, so its PoE1 expectation is left out. */
 const POE1_ONLY_DOMAIN = 'utility.';
 
 // The fixture's sign table (`signStats`), as its expectations read it: a `reduced` line of Movement Speed or Action

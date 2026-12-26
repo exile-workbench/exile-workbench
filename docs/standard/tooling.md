@@ -1,29 +1,27 @@
 # Tooling: what `packages/config` holds
 
-Every checkable rule lives in `packages/config` (ADR-0007). The configs below were run in
-a scratch project against the pinned versions: every rule id resolved, every option passed its schema,
-every restricted selector fired on a planted violation (README, "Verification").
+Every checkable rule lives in `packages/config` (ADR-0007).
 
 ## Versions (exact, `pnpm` catalog)
 
 | Package | Version | Role |
 |---|---|---|
 | `typescript` | 7.0.2 | `tsc`: typecheck and build gate |
-| `@typescript/typescript6` | 6.0.2 | the TS API for typescript-eslint, vue-tsc and the type-reading fitness tests, aliased as `typescript` inside `packages/config` with a literal version, `"typescript": "npm:@typescript/typescript6@6.0.2"` (`@catalog:` inside an `npm:` alias is refused by pnpm, SP3) |
-| `@typescript/old` | 6.0.3 | pinned exact by the pnpm override `"@typescript/old": "npm:typescript@6.0.3"` (an alias, not a registry name: `"6.0.3"` alone fails `ERR_PNPM_FETCH_404`, SP3): `@typescript/typescript6` asks for `typescript@^6`, which resolved 6.0.3. pnpm is required: npm loads TS 7 into typescript-eslint and vue-tsc (the skeleton spike) |
+| `@typescript/typescript6` | 6.0.2 | the TS API for typescript-eslint, vue-tsc and the type-reading fitness tests, aliased as `typescript` inside `packages/config` with a literal version, `"typescript": "npm:@typescript/typescript6@6.0.2"` (`@catalog:` inside an `npm:` alias is refused by pnpm) |
+| `@typescript/old` | 6.0.3 | pinned exact by the pnpm override `"@typescript/old": "npm:typescript@6.0.3"` (an alias, not a registry name: `"6.0.3"` alone fails `ERR_PNPM_FETCH_404`): `@typescript/typescript6` asks for `typescript@^6`, which resolved 6.0.3. pnpm is required: npm loads TS 7 into typescript-eslint and vue-tsc |
 | `eslint`, `@eslint/js` | 10.13.0, 10.0.1 | linter, core rules |
 | `typescript-eslint` | 8.72.0 | parser, `strict-type-checked` (not semver-stable, so exact) |
 | `eslint-plugin-sonarjs` | 4.2.2 | complexity and bug patterns |
 | `@vitest/eslint-plugin` | 1.6.28 | test rules |
 | `@eslint-community/eslint-plugin-eslint-comments` | 4.8.1 | disable-comment rules |
 | `eslint-plugin-vue`, `vue-eslint-parser` | 10.11.1, 10.4.1 | Vue rules |
-| `vue-tsc` | 3.3.13 | template typecheck: the gate's `vue-tsc` leg runs it on each tsconfig whose `extends` names `tsconfig/vue.json`, and the `tsc` leg skips those (D25) |
+| `vue-tsc` | 3.3.13 | template typecheck: the gate's `vue-tsc` leg runs it on each tsconfig whose `extends` names `tsconfig/vue.json`, and the `tsc` leg skips those |
 | `eslint-config-prettier` | 10.1.8 | turns off rules Prettier owns |
 | `prettier` | 3.9.10 | format |
 | `dependency-cruiser` | 18.7.0 | boundaries |
 | `knip` | 6.43.0 | unused files, exports, dependencies |
-| `jscpd` | 5.4.2 | duplication scan (scheduled) |
-| `kysely-codegen` | 0.20.0 | row types, `--verify` leg. Its peer range says `better-sqlite3 <13.0.0`: the workspace sets `peerDependencyRules.allowedVersions` `{ "kysely-codegen>better-sqlite3": "13.1.1" }`, and `typescript` is a direct dependency of the package that runs it (it loads TS at run time, SP1) |
+| `jscpd` | 5.4.2 | duplication scan |
+| `kysely-codegen` | 0.20.0 | row types, `--verify` leg. Its peer range says `better-sqlite3 <13.0.0`: the workspace sets `peerDependencyRules.allowedVersions` `{ "kysely-codegen>better-sqlite3": "13.1.1" }`, and `typescript` is a direct dependency of the package that runs it (it loads TS at run time) |
 
 ## Layout
 
@@ -32,7 +30,7 @@ packages/config/
   tsconfig/base.json  tsconfig/package.json  tsconfig/app.json  tsconfig/vue.json
   eslint/index.js        the flat config below
   eslint/selectors.js    the restricted-syntax lists, composed per file group
-  eslint/rules/<name>.js the custom rules, each with a RuleTester test beside it
+  eslint/unit-layer-rule.js the one rule of our own: what a unit test may not import (TS-TEST-22)
   depcruise.cjs          dependency-cruiser rules
   knip.json  prettier.json
   testing/               vitest setup (network guard), readFixture()
@@ -63,8 +61,7 @@ Root files only point here: `eslint.config.js` re-exports `@exile-workbench/conf
 
 `tsconfig/package.json` adds `"isolatedDeclarations": true, "declaration": true`. `tsconfig/app.json`
 adds nothing yet. `tsconfig/vue.json` adds `"lib": ["es2024", "dom"]`, `"jsx": "preserve"` and
-`"vueCompilerOptions": { "strictTemplates": true }`. TS 7.0.2 `tsc.exe` and TS 6 both accepted every
-flag (a planted unknown flag failed with TS5023 in both).
+`"vueCompilerOptions": { "strictTemplates": true }`.
 
 ## ESLint flat config (`eslint/index.js`)
 
@@ -136,8 +133,6 @@ rules: {
   // disable comments
   '@eslint-community/eslint-comments/require-description': ['error', { ignore: [] }],
   '@eslint-community/eslint-comments/no-unlimited-disable': 'error',
-  // custom (packages/config/eslint/rules)
-  'ew/readonly-signatures': 'error', 'ew/zod-safe-parse-at-boundary': 'error', 'ew/max-inheritance-depth': 'error',
 }
 // **/*.test.ts block: plugin @vitest/eslint-plugin as `vitest`
 //   'vitest/no-focused-tests': 'error', 'vitest/no-disabled-tests': 'error',
@@ -173,27 +168,26 @@ Every message of a restricted entry is written as `"<why>. Fix: <how>."` (TS-TOO
 |---|---|---|
 | `**/*.test.ts` | `max-lines-per-function` | a `describe` block is long by nature |
 | `**/*.test.ts` | `sonarjs/no-floating-point-equality` | specs pin doubles bit-exact (`toBe` = `Object.is`) |
-| `packages/pricing/src/walk/**/*.ts` | `no-param-reassign` property writes through `state` (`ignorePropertyModificationsFor: ['state']`) | S4's `RunState` is the run's one mutable record |
+| `packages/pricing/src/walk/**/*.ts` | `no-param-reassign` property writes through `state` (`ignorePropertyModificationsFor: ['state']`) | the pricing run's `RunState` is the run's one mutable record |
 | `apps/daemon/src/modules/**` | `sonarjs/cognitive-complexity` set to 5 | TS-MOD-17 |
 | `**/*.config.{ts,js}`, `**/*.vue` | `no-restricted-exports` | the tool needs a default export |
-| `apps/browser-ext/src/entrypoints/**/*.ts` | `no-restricted-exports` | WXT reads each entry point's default export (S32 R1) |
-| `apps/browser-ext/test/**` | the `fs` and network patterns; in `*.test.ts` the GGG host selector | the e2e harness owns its temp profiles and serves the mapped GGG host from loopback (S32 R19) |
-| `apps/browser-ext/src/worker/{family.ts,family.test.ts,tap.ts}` | the GGG host selector | the tap matches the trade answers the page already got by the GGG host, it never sends to it (S32 R11) |
-| `apps/browser-ext/src/entrypoints/trade.content.ts` | the GGG host selector | the content script's match patterns name the trade pages it runs on, it never sends to the host (S32 R15) |
-| `apps/browser-ext/src/entrypoints/popup/main.ts`, `apps/browser-ext/src/entrypoints/background.ts` | `globalThis.fetch`, `Date.now`, the `moduleLoad` list | the extension's composition roots: they start at load and hand the fetch and the clock to the units they wire (S32 R16, Task 13); every other extension file is refused them |
-| `apps/browser-ext/src/entrypoints/background.ts` | `no-console` except `console.debug` | the worker's dropped-event and refusal lines go to its own console at debug level (S32 R12, AC13) |
-| `apps/browser-ext/test/probe/stub-ext/*.js` | `no-restricted-syntax`, with `chrome` as a global | the probe's plain MV3 stub registers its listeners at load (S32 Task 3) |
+| `apps/browser-ext/src/entrypoints/**/*.ts` | `no-restricted-exports` | WXT reads each entry point's default export |
+| `apps/browser-ext/test/**` | the `fs` and network patterns; in `*.test.ts` the GGG host selector | the e2e harness owns its temp profiles and serves the mapped GGG host from loopback |
+| `apps/browser-ext/src/worker/{family.ts,family.test.ts,tap.ts}` | the GGG host selector | the tap matches the trade answers the page already got by the GGG host, it never sends to it |
+| `apps/browser-ext/src/entrypoints/trade.content.ts` | the GGG host selector | the content script's match patterns name the trade pages it runs on, it never sends to the host |
+| `apps/browser-ext/src/entrypoints/popup/main.ts`, `apps/browser-ext/src/entrypoints/background.ts` | `globalThis.fetch`, `Date.now`, the `moduleLoad` list | the extension's composition roots: they start at load and hand the fetch and the clock to the units they wire; every other extension file is refused them |
+| `apps/browser-ext/src/entrypoints/background.ts` | `no-console` except `console.debug` | the worker's dropped-event and refusal lines go to its own console at debug level |
 | `**/*.vue` | `sonarjs/file-header`, the `localeCompare` entry | VUE exemptions |
 | `apps/*/src/adapters/clock.ts` | timer globals and `globalThis` timers, `Date.now`, `performance.now`, `process.hrtime`, `Math.random`, the `timers` pattern | the one clock and rng adapter |
 | `apps/*/src/adapters/fs.ts`, `packages/config/testing/fixtures.ts`, `browser-profiles.ts` | the `fs` pattern | the fs adapter, the fixture helper and the e2e drivers' temp profile sweep |
-| `packages/trade/src/http/**` | `fetch`, `globalThis.fetch`, the network pattern, the GGG host selector | the own-transport file (S3 R24) |
-| vendored overlay code (S6 names the paths) | the GGG host selector | upstream as-is (ADR-0005) |
+| `packages/trade/src/http/**` | `fetch`, `globalThis.fetch`, the network pattern, the GGG host selector | the own-transport file |
+| vendored overlay code | the GGG host selector | upstream as-is (ADR-0005) |
 | `packages/contracts/src/**` | the `.brand()` selector | the one home of brands |
 | `packages/contracts/src/result.ts`, `json.ts` | the `Result` selector, `JSON.parse` | their one home |
 | `apps/daemon/src/settings/**` | `process.env` | the settings loader |
 | the child-process job runner | the `child_process` pattern | the one runner |
 | `scripts/**` | `no-console`, `process.exit` | CLI output |
-| `scripts/pack-installer.mjs`, `scripts/pack/**` | the fs, child process and net import bans | S38: the installer's pack copies and reads built files, runs the builds, cargo and vpk, and smokes the packed daemon on loopback |
+| `scripts/pack-installer.mjs`, `scripts/pack/**` | the fs, child process and net import bans | the installer's pack copies and reads built files, runs the builds, cargo and vpk, and smokes the packed daemon on loopback |
 | `scripts/parts/**` | the `fs` pattern | a part's repository is laid out in a temp folder, and its tests plant small repositories |
 | `packages/config/testing/children.test.ts` | the `fs` pattern | it writes the nested suite's temp files |
 | `packages/config/testing/children.ts` | the `child_process` pattern | the one test-side child runner |
@@ -225,12 +219,11 @@ module rule.
 | `contracts-is-a-leaf` | `^packages/contracts/`, pathNot `\.test\.ts$` and `^packages/contracts/fixtures/` (tests and fixtures may use the shared testing helpers) | `^packages/`, pathNot `^packages/contracts/` |
 | `domain-packages-not-store` | `^packages/(trade\|pricing\|game-data\|vision)/` | `^packages/store/` |
 | `sql-only-in-store` | pathNot `^packages/store/` | `(^\|/)node_modules/(kysely\|better-sqlite3)/\|^(node:)?sqlite$` |
-| `auto-switch-starts-no-process` | `^apps/overlay/src/(main/game-choice/auto-switch\|adapters/open-windows)\.ts$` | `^(node:)?child_process$`, `reachable: true` (S24 R22) |
+| `auto-switch-starts-no-process` | `^apps/overlay/src/(main/game-choice/auto-switch\|adapters/open-windows)\.ts$` | `^(node:)?child_process$`, `reachable: true` |
 | `pricing-imports-contracts-and-config-only` | `^packages/pricing/` | `^packages/`, pathNot `^packages/(pricing\|contracts\|config)/` |
 | `own-transport-only-through-barrel` | pathNot `^packages/trade/src/index\.ts$` and `^packages/trade/src/http/` | `^packages/trade/src/http/(own\|ninja)\.ts$` |
 | `browser-ext-imports-contracts-and-wxt-only` | `^apps/browser-ext/src/`, pathNot `\.test\.ts$` | pathNot `^apps/browser-ext/src/`, `^packages/contracts/`, `(^\|/)node_modules/(wxt\|@wxt-dev/[^/]+)/`, `^@exile-workbench/contracts$` |
 | `browser-ext-no-node-builtin` | `^apps/browser-ext/src/`, pathNot `\.test\.ts$` | `dependencyTypes: ['core']` |
-| `pg-only-in-export-pg` | pathNot `^tools/export-pg/src/pg/` | `(^\|/)node_modules/(pg\|pg-[a-z-]+\|pgpass)/\|^pg$` |
 | `duckdb-only-in-store-duckdb` | pathNot `^packages/store/src/duckdb/` | `(^\|/)node_modules/@duckdb/\|^@duckdb/node-api$` |
 | `grading-store-only-in-grading-worker` | pathNot `^apps/daemon/src/modules/grading/worker/` and `^packages/store/src/(duckdb\|parquet)/` | `^packages/store/src/(duckdb\|parquet)/\|^@exile-workbench/store/duckdb$` |
 | `grading-no-network` | `^(apps/daemon/src/modules/grading/\|packages/store/src/(duckdb\|parquet)/\|packages/pricing/src/grading/)` | `^@exile-workbench/trade$\|^packages/trade/\|^(node:)?(net\|http\|https)$\|(^\|/)node_modules/undici/` |
@@ -243,7 +236,7 @@ module rule.
 | `one-library-per-job` | any | `(^\|/)node_modules/(axios\|got\|node-fetch\|yup\|joi\|valibot\|superstruct\|io-ts\|ajv\|winston\|bunyan\|moment\|lodash\|inversify\|tsyringe\|awilix\|neverthrow\|effect)/` |
 | `not-to-unresolvable` | any | `couldNotResolve: true` |
 
-depcruise exits with the violation count (10 in the probe), so the gate maps any non-zero exit to 1
+depcruise exits with the violation count, so the gate maps any non-zero exit to 1
 and a crash or a missing config to 2.
 
 ## knip (`knip.json`)
@@ -298,9 +291,8 @@ Prettier only warns on an unknown option and exits 0, so an unknown option passe
 | TS-TOOL-8 | Every file is Prettier-formatted | Formatting is generated, never discussed | `codegen-check` | `prettier --check` on changed files in the loop, all files in the full run |
 | TS-TOOL-9 | Every dependency is an exact version, and a version used by two packages comes from the pnpm catalog | `strict-type-checked` and transitive tools are not semver-stable. One version per tool | `test:deps-pinned` | enforced under other names: `packages/config/fitness/version-pins.test.ts` "has exact pins, shared versions in the catalog, and Node and pnpm pinned, every package read" and "a range, a tag, a name two packages share outside the catalog and an inexact override are each named"; it reads every `package.json`, `pnpm-workspace.yaml` and the overrides |
 | TS-TOOL-10 | Node and pnpm are pinned (`engines`, `packageManager`) | The daemon runs on a pinned Node (ADR-0003) | `test:toolchain-pinned` | enforced under other names: `packages/config/fitness/version-pins.test.ts` "a root with engines.node 24 and a pnpm packageManager passes" and "a root with neither field names both", and the repo case above: root `package.json` `engines.node` names Node 24 and `packageManager` pins `pnpm@<x.y.z>`. Today's values: `>=24 <25` and `pnpm@12.10.1` (the pnpm that wrote `pnpm-lock.yaml`) |
-| TS-TOOL-11 | A dependency's licence is on the allowlist (MIT, Apache-2.0, BSD-2/3, ISC, 0BSD) or listed with its reason | The repo is MIT and goes public | `test:dependency-licences` | sonarjs is a proposed dev-only exception (Open question 3). `@resvg/resvg-js` (and its `@resvg/resvg-js-win32-x64-msvc` binary) is MPL-2.0, a dev-only, build-time exception: `apps/overlay/build/brand-icons.mjs` rasterises the brand SVG with it, no shipped code links it, and MPL is file-level copyleft that leaves our files MIT |
+| TS-TOOL-11 | A dependency's licence is on the allowlist (MIT, Apache-2.0, BSD-2/3, ISC, 0BSD) or listed with its reason | The repo is MIT and public | `test:dependency-licences` | sonarjs is a dev-only exception. `@resvg/resvg-js` (and its `@resvg/resvg-js-win32-x64-msvc` binary) is MPL-2.0, a dev-only, build-time exception: `apps/overlay/build/brand-icons.mjs` rasterises the brand SVG with it, no shipped code links it, and MPL is file-level copyleft that leaves our files MIT |
 | TS-TOOL-12 | Dependency advisories are scanned | The .NET `NuGetAuditMode=all` | `test:dependency-audit` | `pnpm audit --json` read by `scripts/dependency-audit.mjs`: a high or critical advisory fails it, no report (registry unreachable) or an unknown severity did not run. Root script `pnpm test:dependency-audit`, run by hand, no scheduled runner yet. |
 | TS-TOOL-13 | No unused file | Dead code drifts and misleads agents | `knip` | `rules.files` |
 | TS-TOOL-14 | No unused export or exported type | A public surface only where a consumer exists | `knip` | `rules.exports`, `rules.types`, `includeEntryExports` |
 | TS-TOOL-15 | No unused and no unlisted dependency | The graph and the lockfile tell the truth | `knip` | `rules.dependencies`, `devDependencies`, `unlisted` |
-| TS-TOOL-17 | The root `CLAUDE.md` stays at most 100 lines | Bloated instructions get ignored (ADR-0007) | `test:claude-md-size` | |

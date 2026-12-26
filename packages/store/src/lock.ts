@@ -1,6 +1,6 @@
-// daemon.lock (S5 R2): an exclusive SQLite lock held from open to close; a non-database lock file is moved aside, never deleted.
+// daemon.lock: an exclusive SQLite lock held from open to close; a non-database lock file is moved aside, never deleted.
 import Database from 'better-sqlite3';
-// eslint-disable-next-line no-restricted-imports -- packages have no fs adapter: the store creates dataDir and moves a bad daemon.lock aside here only (S5 R2)
+// eslint-disable-next-line no-restricted-imports -- packages have no fs adapter: the store creates dataDir and moves a bad daemon.lock aside here only
 import { linkSync, mkdirSync, statSync, unlinkSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Result } from '@exile-workbench/contracts';
@@ -14,13 +14,13 @@ export type LockError = {
 export type Lock = { readonly release: () => void };
 
 /**
- * One store opened on a held lock (S25 R5): `leave` once it closed, or at once when its open failed. `holderClosing`
- * answers true once the holder's close began: an open that finishes after it has no closer left (fix-round W1).
+ * One store opened on a held lock: `leave` once it closed, or at once when its open failed. `holderClosing`
+ * answers true once the holder's close began: an open that finishes after it has no closer left.
  */
 export type Enlisted = { readonly leave: () => void; readonly holderClosing: () => boolean };
 
 /**
- * The holder store's daemon.lock as a second open takes it (S25 R3-R5): opaque outside the store.
+ * The holder store's daemon.lock as a second open takes it: opaque outside the store.
  * `enlist` answers null once the holder's close began, so no store opens on a lock about to go.
  */
 export type HeldLock = { readonly enlist: () => Enlisted | null };
@@ -31,7 +31,7 @@ export type SharedLock = {
   readonly releaseAfterShared: (closeHolder: () => Promise<void>) => Promise<void>;
 };
 
-/** S25 R5: the holder's close waits for every store enlisted on its lock to close, closes itself, then releases. */
+/** The holder's close waits for every store enlisted on its lock to close, closes itself, then releases. */
 export const shareLock = (lock: Lock): SharedLock => {
   const open = new Set<Promise<undefined>>();
   const state = { closing: false };
@@ -52,7 +52,7 @@ export const shareLock = (lock: Lock): SharedLock => {
   const releaseAfterShared = async (closeHolder: () => Promise<void>): Promise<void> => {
     state.closing = true;
     try {
-      // No store enlisted: the holder's close starts in this call, so an op handed after it is refused (S5 R18 step 1).
+      // No store enlisted: the holder's close starts in this call, so an op handed after it is refused.
       if (open.size > 0) {
         await Promise.all(open);
       }
@@ -77,7 +77,7 @@ export type LockOptions = {
 
 const LOCK_FILE = 'daemon.lock';
 const BAD_NAME_TRIES = 10;
-// S5 R2: a held lock is retried every 250 ms until 10000 ms have passed on the monotonic clock.
+// A held lock is retried every 250 ms until 10000 ms have passed on the monotonic clock.
 const RETRY_MS = 250;
 const LOCK_TIMEOUT_MS = 10_000;
 
@@ -176,7 +176,7 @@ const ensureDataDir = (dataDir: string): Result<true, LockError> => {
 
 type Settled = Result<Lock, LockError> | { readonly ok: false; readonly notADatabase: true };
 
-// S5 R2: tries at 0, 250, ... ms; store.locked once 10000 ms have passed on the monotonic clock since
+// Tries at 0, 250, ... ms; store.locked once 10000 ms have passed on the monotonic clock since
 // startMs. One window covers the whole open: the retry after a bad lock moved aside continues it.
 type RetryWindow = {
   readonly path: string;

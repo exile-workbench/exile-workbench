@@ -1,4 +1,4 @@
-// The grading child's entry (S18 R3, D-S18-1): binds the real ports, runs the five steps and sets the exit code; S10's job runner starts it.
+// The grading child's entry: binds the real ports, runs the five steps and sets the exit code; the jobs module's job runner starts it.
 import { setPriority } from 'node:os';
 import { createClock, nextMacrotask } from '../../../adapters/clock.ts';
 import { runGrading, type ExitCode } from './run.ts';
@@ -28,5 +28,5 @@ const main = async (): Promise<ExitCode> => {
   });
 };
 
-// R3: the exit code with a normal return, never process.exit: pending stderr lines still flush.
+// The exit code with a normal return, never process.exit: pending stderr lines still flush.
 process.exitCode = await main();

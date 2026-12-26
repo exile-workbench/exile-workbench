@@ -1,4 +1,4 @@
-// @layer unit. S43 R16, R17, R18, AC14, AC69: which links are read, to which raw address, and which are refused with nothing to send.
+// @layer unit. Which links are read, to which raw address, and which are refused with nothing to send.
 import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { readLink, sameTarget, type BuildSiteLink } from './read-link.ts';
@@ -11,7 +11,7 @@ const addressOf = (text: string): string => {
 
 const HTTP = 'http:';
 
-// Each names another host, or a host of the table in a form R17 does not take.
+// Each names another host, or a host of the table in a form that is not taken.
 const OTHER_HOSTS: readonly string[] = [
   'https://pobb.in.evil.example/abc',
   'https://evil-pobb.in/abc',
@@ -134,7 +134,7 @@ describe('a link', () => {
     ['https://poedb.tw/pob/ab12', 'poe1 poedb.tw/pob/ab12/raw'],
     ['https://poe2db.tw/pob/ab12', 'poe2 poe2db.tw/pob/ab12/raw'],
     [`https://pobb.in/${'a'.repeat(100)}`, `null pobb.in/pob/${'a'.repeat(100)}`],
-    // The spec's edges: white space around, capitals in the host, http, a query, a fragment.
+    // Edges: white space around, capitals in the host, http, a query, a fragment.
     ['\r\n  HTTPS://pobb.in/ab12 \n', 'null pobb.in/pob/ab12'],
     [`${HTTP}//PoBb.In/ab12?utm=1&to=https://evil.example#x`, 'null pobb.in/pob/ab12'],
   ])('%j is read as %j', (text, wanted) => {

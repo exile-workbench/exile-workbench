@@ -1,4 +1,4 @@
-//! The words after the command's name, read by the JSON schema of its arguments (S40 R25).
+//! The words after the command's name, read by the JSON schema of its arguments.
 use crate::Failure;
 use crate::daemon::{Command, Members};
 use serde_json::value::{RawValue, to_raw_value};
@@ -399,7 +399,7 @@ mod tests {
         Ok(())
     }
 
-    /// S48 R24: a plugin's command is `<plugin>_<name>`, found by its whole name like a built-in.
+    /// A plugin's command is `<plugin>_<name>`, found by its whole name like a built-in.
     #[test]
     fn a_plugin_command_is_found_by_its_whole_name() {
         let command = |name: &str| Command {

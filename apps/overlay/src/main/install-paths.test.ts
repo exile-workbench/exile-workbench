@@ -1,4 +1,4 @@
-// @layer unit. S6 Task 23: the repo root is the folder holding pnpm-workspace.yaml, whether Electron got APT main's folder or its dist file's folder.
+// @layer unit. The repo root is the folder holding pnpm-workspace.yaml, whether Electron got APT main's folder or its dist file's folder.
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { installPaths } from './install-paths.ts';

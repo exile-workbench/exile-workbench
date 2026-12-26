@@ -1,5 +1,5 @@
-// @layer module. S26 R5-R7, AC5, AC6: the registry holds PoE2's `backup` always and PoE1's `backup-poe1` beside it exactly while storeFor('poe1') is Ok, neither when the folder is refused, and /status lists each with its game.
-// eslint-disable-next-line no-restricted-imports -- the backup folder judge runs on a real temp data folder (S10 R23)
+// @layer module. The registry holds PoE2's `backup` always and PoE1's `backup-poe1` beside it exactly while storeFor('poe1') is Ok, neither when the folder is refused, and /status lists each with its game.
+// eslint-disable-next-line no-restricted-imports -- the backup folder judge runs on a real temp data folder
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, win32 } from 'node:path';
@@ -58,7 +58,7 @@ describe('backup per game', () => {
       game,
     ];
     expect(fake.spawned).toEqual([argvOf('poe2'), argvOf('poe1')]);
-    // R14: the module's own stop ends both running children and writes both rows.
+    // The module's own stop ends both running children and writes both rows.
     await both.stopOf('backup')();
     expect(new Map(both.inserted.map((row) => [row.job, row.stopped_by]))).toEqual(
       new Map([

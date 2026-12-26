@@ -1,4 +1,4 @@
-// @layer module. S28 R1, R11 over S27 R16: PoE1's own-shop search and history leave from home only and never ask the chooser, a PoE1 market search asks it with game poe1.
+// @layer module. PoE1's own-shop search and history leave from home only and never ask the chooser, a PoE1 market search asks it with game poe1.
 import { readFixture } from '@exile-workbench/config/testing';
 import { CurrencyIdSchema } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';

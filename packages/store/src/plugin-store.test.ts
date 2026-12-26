@@ -1,4 +1,4 @@
-// @layer unit. S48 D-S48-4, R5: a plugin's own store, migrated by S5's runner as `plugin:<name>`, one transaction per file, over its own database only.
+// @layer unit. A plugin's own store, migrated by the runner as `plugin:<name>`, one transaction per file, over its own database only.
 import { fileURLToPath } from 'node:url';
 import Database from 'better-sqlite3';
 import { describe, expect, it } from 'vitest';

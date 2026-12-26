@@ -1,4 +1,4 @@
-// The rows each identity restored (R23), a plugin family's held as saved until its plugin declares it (S48 R23): the bank loads before the plugins register.
+// The rows each identity restored, a plugin family's held as saved until its plugin declares it: the bank loads before the plugins register.
 import type { Family } from '@exile-workbench/contracts';
 import { mergedHistory } from './bank-read.ts';
 import type { FamilyTable } from './families.ts';
@@ -38,14 +38,14 @@ export class RestoredRows {
     this.#takeDeclared(id);
   }
 
-  /** What a limiter observed while the snapshot was unread joins its family's row (R12). */
+  /** What a limiter observed while the snapshot was unread joins its family's row. */
   mergeRow(id: TransportIdentityId, family: Family, live: FamilyState): void {
     const row = this.of(id)?.families.get(family);
     const seeds = this.#deps.table.seedWindowsFor(family);
     this.#families.get(id)?.set(family, mergeFamily(row, live, seeds));
   }
 
-  /** As `mergeRow`, for the history of the identity's account (R9). */
+  /** As `mergeRow`, for the history of the identity's account. */
   mergeHistory(id: TransportIdentityId, live: FamilyState): void {
     const merged = mergedHistory([this.#histories.get(id) ?? null, live]);
     if (merged !== undefined) {

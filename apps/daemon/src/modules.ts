@@ -1,4 +1,4 @@
-// The module registry (TS-MOD-12, S7 R7): every module folder, listed once, in registry order, and the register run over it. Stop runs in the reverse order.
+// The module registry (TS-MOD-12): every module folder, listed once, in registry order, and the register run over it. Stop runs in the reverse order.
 import type { JobRegistry } from '@exile-workbench/workers';
 import { createBus, type Bus } from './bus.ts';
 import type { BaseContext, DaemonModule, GameView, ModuleRow, Peers } from './define-module.ts';
@@ -39,41 +39,41 @@ export const MODULES: readonly DaemonModule[] = [
   bankModule,
   tradeModule,
   ninjaModule,
-  // S23 R25: after ninja and before price, whose PoE1 asks read its pass.
+  // After ninja and before price, whose PoE1 asks read its pass.
   ninjaPoe1Module,
-  // S37: optional, after trade and ninja and before price, whose PoE2 asks read its peer.
+  // optional, after trade and ninja and before price, whose PoE2 asks read its peer.
   ratesFallbackModule,
-  // S10 R14: after jobs, so its stop (awaiting the backup run's row) runs before the registry's.
+  // After jobs, so its stop (awaiting the backup run's row) runs before the registry's.
   backupModule,
-  // S18 R1: optional, after jobs, the grading-poe2 child job.
+  // optional, after jobs, the grading-poe2 child job.
   gradingModule,
   tradeProxyModule,
-  // S13: before price, whose dependsOn names it.
+  // Before price, whose dependsOn names it.
   liquidityModule,
   priceModule,
-  // S39 R20: optional, after ninja and ninja-poe1, whose held passes price what it reads.
+  // optional, after ninja and ninja-poe1, whose held passes price what it reads.
   visionModule,
-  // S12a R2: after jobs and trade, the trade2 client's provider.
+  // After jobs and trade, the trade2 client's provider.
   shopWatchModule,
-  // S12b R16: after shop-watch, the shop peer's provider.
+  // After shop-watch, the shop peer's provider.
   marketWatchModule,
-  // S29 R1: optional, after jobs and trade, the scanner-poe1 job.
+  // optional, after jobs and trade, the scanner-poe1 job.
   scannerModule,
-  // S12c R19: after shop-watch, the shopWatch peer's provider.
+  // After shop-watch, the shopWatch peer's provider.
   salesWatchModule,
-  // S35 R11, S34 R1: builds, then agent after every door's peer module, both optional; before settings, so stash stays the last before hub (D-S15d-X1).
+  // builds, then agent after every door's peer module, both optional; before settings, so stash stays the last before hub.
   buildsModule,
   agentModule,
-  // S40 R2: optional, needs no other module. Before settings, as the two above.
+  // optional, needs no other module. Before settings, as the two above.
   pobModule,
-  // S48 R35: optional, after jobs; it reads the pob module's characters at each call.
+  // optional, after jobs; it reads the pob module's characters at each call.
   charactersModule,
-  // S16 R1: optional, the one writer of settings.json, before lifecycle.
+  // optional, the one writer of settings.json, before lifecycle.
   settingsModule,
   lifecycleModule,
-  // S15d R5, S29 R6: the Wealth screens and the stash-watch-poe1 job, after lifecycle and before hub (D-S15d-X1).
+  // The Wealth screens and the stash-watch-poe1 job, after lifecycle and before hub.
   stashModule,
-  // S14 R1: optional and last, its failure never blocks the start.
+  // Optional and last, its failure never blocks the start.
   hubModule,
 ] as const;
 
@@ -88,13 +88,13 @@ export type ModuleRun = {
   readonly contextFor: (
     name: string,
   ) => Omit<BaseContext, 'peers' | 'status' | 'jobs' | 'hub' | 'bus'>;
-  /** S14: the run's screen list and bus; absent = a fresh pair the run owns alone (tests). */
+  /** The run's screen list and bus; absent = a fresh pair the run owns alone (tests). */
   readonly hub?: { readonly registry: ScreenRegistry; readonly bus: Bus };
   readonly settingsFor: (name: string) => unknown;
   /** Hands a module's stop to the close stack: it runs in reverse registry order. */
   readonly onStop: (name: string, stop: () => Promise<void>) => void;
   /**
-   * S27, S48 D-S48-8: every module registered; the root binds the plugins' bank to the peers and runs the plugin step
+   * Every module registered; the root binds the plugins' bank to the peers and runs the plugin step
    * over the run's job registry. Absent = nothing to bind.
    */
   readonly onRegistered?: (peers: Peers, registry: () => JobRegistry | null) => void;
@@ -156,7 +156,7 @@ const OPTIONAL_PEERS = Object.keys(OPTIONAL_PEER_SET).filter(isOptionalPeer);
 const messageOf = (error: unknown): string =>
   error instanceof Error ? error.message : String(error);
 
-// S10 R3, D-S10P-6: a registry from any module but `jobs` would let it reach every module's jobs, so that register throws.
+// A registry from any module but `jobs` would let it reach every module's jobs, so that register throws.
 const acceptedRegistry = (
   module: string,
   registry: JobRegistry | undefined,
@@ -197,11 +197,11 @@ const ownHub = (): NonNullable<ModuleRun['hub']> => ({
   bus: createBus({ nowMs: () => 0, log: { warn: () => undefined, info: () => undefined } }),
 });
 
-// R7: a throwing optional module is failed and the start goes on, a throwing required one fails it.
+// A throwing optional module is failed and the start goes on, a throwing required one fails it.
 export const registerModules = async (run: ModuleRun): Promise<StartStep<undefined>> => {
   const provided: Partial<Peers> = {};
   const peers = peersOver(provided);
-  // S10 D-S10P-6: the one job registry of the run, handed back by the `jobs` module only.
+  // The one job registry of the run, handed back by the `jobs` module only.
   const slot: { registry: JobRegistry | null } = { registry: null };
   const hub = run.hub ?? ownHub();
   const seen = new Set<string>();
@@ -255,7 +255,7 @@ export const registerModules = async (run: ModuleRun): Promise<StartStep<undefin
       base.logger.warn({ err: error }, 'optional module failed to register');
     }
   }
-  // S14 R8: the root closes the screen list after the plugin step (S48 D-S48-8).
+  // The root closes the screen list after the plugin step.
   run.onRegistered?.(peers, () => slot.registry);
   return { ok: true, value: undefined };
 };

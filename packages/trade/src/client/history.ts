@@ -1,7 +1,7 @@
-// The merchant history call (S12c R2-R5): GET /api/trade2/history/<league> on S3's single-request path,
+// The merchant history call: GET /api/trade2/history/<league> on the single-request path,
 // acquire (family history) -> send -> observe -> classify -> archive, so every answer that reached GGG has
-// its archive line before the caller reads it (E-S12c-4).
-// The path: verified live 2026-10-17 (`old: TradeEgressClient.cs:384-390`, probe 42), no realm segment.
+// its archive line before the caller reads it.
+// The path: verified live 2026-10-17 (`old: TradeEgressClient.cs:384-390`), no realm segment.
 // The answer: the PoE1 shape, verified live 2026-09-01 (`old: docs/pricing-mastery/research/sales-ledger/2026-09-01-history-Allflame.json`).
 import type { Result, Trade2HistoryRecord, TradeError } from '@exile-workbench/contracts';
 import type { TransportFailure } from '../bank/types.ts';
@@ -12,8 +12,8 @@ import { validateLeague } from './validate.ts';
 
 export type HistoryInput = CallInput & { readonly league: string };
 
-/** R4: a 200 the schema refuses is `shape`, its detail naming the first failing record index and member. */
-export type HistoryError =
+/** A 200 the schema refuses is `shape`, its detail naming the first failing record index and member. */
+type HistoryError =
   TradeError | Refused | TransportFailure | { readonly kind: 'shape'; readonly detail: string };
 
 export type HistoryResult = Result<
@@ -21,7 +21,7 @@ export type HistoryResult = Result<
   HistoryError
 >;
 
-/** One `sendOne` per call, no cache (R7). */
+/** One `sendOne` per call, no cache. */
 export const createHistory =
   (deps: SendDeps): ((input: HistoryInput) => Promise<HistoryResult>) =>
   async (input) => {

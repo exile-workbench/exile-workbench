@@ -1,4 +1,4 @@
-// The PoE1 affix table of gen-poe1-tiers.mjs (S28 R4a): data/poe1/mod-affixes.json, every named prefix and suffix of PoB1's mod tables with its level, group, bases and roll ranges, each base's own implicit wording, and whether a unique's line scales; and the Lua line readers both tables use.
+// The PoE1 affix table of gen-poe1-tiers.mjs: data/poe1/mod-affixes.json, every named prefix and suffix of PoB1's mod tables with its level, group, bases and roll ranges, each base's own implicit wording, and whether a unique's line scales; and the Lua line readers both tables use.
 
 /** @param {string} text */
 export const lf = (text) => text.replace(/\r\n/g, '\n');

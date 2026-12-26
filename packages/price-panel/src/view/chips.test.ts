@@ -1,5 +1,5 @@
-// @layer unit. S21 R23, R34: every chip row of the one lookup with its exact text, title and tone, the age and source
-// words, and an answer with none of the new members showing only S20's chips.
+// @layer unit. Every chip row of the one lookup with its exact text, title and tone, the age and source
+// words, and an answer with none of the new members showing only the chips.
 import { readFixture } from '@exile-workbench/config/testing';
 import {
   parseJson,
@@ -142,8 +142,8 @@ describe('chips', () => {
     ]);
   });
 
-  // The flag compares the commonest ask with the middle one (S4 R28); an anchor's price is the cheapest exact match,
-  // at least twice the cheap end of the asks compared (S4 R31), and a thin anchor shows no price.
+  // The flag compares the commonest ask with the middle one; an anchor's price is the cheapest exact match,
+  // at least twice the cheap end of the asks compared, and a thin anchor shows no price.
   it('asks far apart names the cheap end only when the price is the low end of the compared asks', () => {
     const titleOf = (basis: PriceAnswer['basis']) =>
       chipsOf('ok', { ...ringAnswer(), basis, facts: FACTS }, null).find((c) => c.id === 'fixing')
@@ -209,7 +209,7 @@ describe('chips', () => {
     expect(chipsOf('ok', ringAnswer(), null).map((c) => c.id)).not.toContain('trash');
   });
 
-  // A partial price (modifier lines left out) and its frames (review W1).
+  // A partial price (modifier lines left out) and its frames.
   it('a partial price shows one amber chip in place of the view chip (S20 R21); a running frame marked partial shows it too, an unmarked one none', () => {
     const partial: PriceAnswer = { ...ringAnswer(), partial: true };
 

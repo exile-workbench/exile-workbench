@@ -1,4 +1,4 @@
-// @layer module. S42 R2, R4, R36, AC37, AC58: what the five door routes answer, count and archive, and the same doors asked through
+// @layer module. What the five door routes answer, count and archive, and the same doors asked through
 // `agentDoors`, over the daemon's real server, a real trade client on a fake GGG and a hand-driven clock. No request leaves.
 import { ListingIdSchema } from '@exile-workbench/contracts';
 import type { Bank } from '@exile-workbench/trade';

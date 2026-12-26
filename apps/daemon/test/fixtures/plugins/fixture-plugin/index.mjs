@@ -1,4 +1,4 @@
-// A plugin for tests (S48, S27's transports): its case is the fixture.json beside it, and it logs its start and stop through its host.
+// A plugin for tests (the bank's transports): its case is the fixture.json beside it, and it logs its start and stop through its host.
 import fixture from './fixture.json' with { type: 'json' };
 
 /** @type {NonNullable<import('@exile-workbench/plugin-api').PluginDefinition<unknown>['transports']>} */
@@ -17,5 +17,5 @@ const start = async (host) => {
   });
 };
 
-// eslint-disable-next-line no-restricted-exports -- S48 D-S48-1: a plugin is its entry's default export
+// eslint-disable-next-line no-restricted-exports -- a plugin is its entry's default export
 export default { name: fixture.name, transports: start };

@@ -1,5 +1,5 @@
-// The node spawn adapter (S10 R6, R6b, R26): Adapter of `node:child_process` onto the runner's Spawn port.
-// eslint-disable-next-line no-restricted-imports -- the production spawn of the job child (S10 R6, R26)
+// The node spawn adapter: Adapter of `node:child_process` onto the runner's Spawn port.
+// eslint-disable-next-line no-restricted-imports -- the production spawn of the job child
 import { spawn, type ChildProcess, type SpawnOptions } from 'node:child_process';
 import type { ChildHandle, Spawn } from './child.ts';
 
@@ -37,7 +37,7 @@ const toHandle = (child: ChildProcess): ChildHandle => {
     say: (text) => {
       child.stdin?.end(text);
     },
-    // libuv ends the child with TerminateProcess(handle, 1) on Windows (R8).
+    // libuv ends the child with TerminateProcess(handle, 1) on Windows.
     kill: () => {
       child.kill();
     },
@@ -45,8 +45,8 @@ const toHandle = (child: ChildProcess): ChildHandle => {
 };
 
 /**
- * The production Spawn (R6): the exe and the argument array as given. `detached: false` puts the child in libuv's
- * global job with kill-on-close (R6b), and no priority is set (E-S10-10).
+ * The production Spawn: the exe and the argument array as given. `detached: false` puts the child in libuv's
+ * global job with kill-on-close, and no priority is set.
  */
 export const createNodeSpawn =
   (spawnFn: NodeSpawnFn = spawn): Spawn =>

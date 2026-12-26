@@ -1,4 +1,4 @@
-// @layer e2e. S41 R8, R2, R23: the kind `gem` and the list `supports` on a real PoB of each game, the corpus cases against their expected files.
+// @layer e2e. The kind `gem` and the list `supports` on a real PoB of each game, the corpus cases against their expected files.
 import { loadScaledMs } from '@exile-workbench/config/testing';
 import { describe, expect, it } from 'vitest';
 import {

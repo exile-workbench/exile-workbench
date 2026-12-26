@@ -1,4 +1,4 @@
-// @layer unit. The mutation kit (S1 R25): runCase passes a parsing fixture and a mutation refused at its path, and reports every other row as not passing.
+// @layer unit. The mutation kit: runCase passes a parsing fixture and a mutation refused at its path, and reports every other row as not passing.
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';
 import { LeagueIdSchema } from '../src/common/ids.ts';
@@ -7,7 +7,7 @@ import { runCase, type SchemaCase } from './mutate.ts';
 
 const R1 = 'packages/contracts/fixtures/trade2/r1.json#/body';
 
-// A tiny leagues schema over Task 1's r1.json: six leagues, each strict, the root loose.
+// A tiny leagues schema over r1.json: six leagues, each strict, the root loose.
 const leaguesSchema = z.looseObject({
   result: z
     .array(z.strictObject({ id: LeagueIdSchema, realm: z.string(), text: z.string() }))

@@ -1,4 +1,4 @@
-// @layer unit. S16 R12, AC15: a tray click before the launch settled shows the daemon is still starting, after a failed launch that it is not running with its reason, and the set actions once the launch runs.
+// @layer unit. A tray click before the launch settled shows the daemon is still starting, after a failed launch that it is not running with its reason, and the set actions once the launch runs.
 import { describe, expect, it } from 'vitest';
 import {
   notRunningActions,

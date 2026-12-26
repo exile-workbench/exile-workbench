@@ -1,4 +1,4 @@
-// @layer e2e. S40 AC2 and the engine child on the PoE1 corpus: numbers, facts, changes, the stored save.
+// @layer e2e. The engine child on the PoE1 corpus: numbers, facts, changes, the stored save.
 import { loadScaledMs } from '@exile-workbench/config/testing';
 import { describe, it } from 'vitest';
 import {

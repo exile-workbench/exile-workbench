@@ -1,4 +1,4 @@
-// readToken (S14 HS5, HS7, R19): the token from the document's ew-token meta, read once, the element removed, held in memory only.
+// readToken: the token from the document's ew-token meta, read once, the element removed, held in memory only.
 const META = 'meta[name="ew-token"]';
 
 // The one copy of the token: set only by readToken, never written to storage, a cookie or the URL.

@@ -1,6 +1,6 @@
-// @layer e2e. S24 R25 (AC19's start half), R2, R3, R21: the built overlay started hidden with --game=poe1 serves APT's
+// @layer e2e. The built overlay started hidden with --game=poe1 serves APT's
 // own renderer build (main/dist/poe1), keeps its data in the ExileWorkbench-overlay-poe1 folder, logs the choice and
-// posts presence with game poe1, sees no window of the desktop (R19, R22), and the host stays untouched.
+// posts presence with game poe1, sees no window of the desktop, and the host stays untouched.
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { loadScaledMs } from '@exile-workbench/config/testing';
@@ -62,7 +62,7 @@ describe('PoE1 start, every window hidden', () => {
         },
         { timeout: START_MS, interval: 25 },
       );
-      // Presence's one source is the game window's attach (S24 R18): the wrapper reports one, no window is found.
+      // Presence's one source is the game window's attach: the wrapper reports one, no window is found.
       // Presence subscribes once the launcher reports the daemon running, so the attach repeats until a post arrives.
       await vi.waitFor(
         async () => {

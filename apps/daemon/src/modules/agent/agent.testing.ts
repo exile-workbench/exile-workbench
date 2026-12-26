@@ -31,7 +31,7 @@ const PORT = 17_861;
 export const HOST = '127.0.0.1:17861';
 export const POE1_LEAGUE = 'Mercenaries';
 
-/** Every route of S34, S35 and S43 the module serves. */
+/** Every route the agent module serves. */
 export const AGENT_ROUTES = [
   { method: 'GET', url: '/v1/status' },
   { method: 'POST', url: '/v1/agent/trade/search' },
@@ -98,7 +98,7 @@ type ServeOptions = {
   readonly context?: Partial<BaseContext>;
   /** What the stand-in trade module provides (`tradeFor`). */
   readonly trade?: Partial<Peers>;
-  /** What the stand-in ninja module provides (`ninja`: S8's view and the agent rates over it). */
+  /** What the stand-in ninja module provides (`ninja`: the ninja module's view and the agent rates over it). */
   readonly ninja?: Partial<Peers>;
   /** The agent module's own context parts (its trade, peers, clock) and settings section. */
   readonly agentContext?: Partial<BaseContext>;

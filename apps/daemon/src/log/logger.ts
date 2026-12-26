@@ -1,4 +1,4 @@
-// The daemon logger: Fastify's pino writing JSON lines to logs/daemon-<UTC day>.jsonl, every line through one redaction step (S7 R21).
+// The daemon logger: Fastify's pino writing JSON lines to logs/daemon-<UTC day>.jsonl, every line through one redaction step.
 import { join } from 'node:path';
 import { destination, pino, stdSerializers } from 'pino';
 import type { DestinationStream, Level, Logger } from 'pino';
@@ -23,7 +23,7 @@ type DayStream = DestinationStream & { readonly dropped: () => number; readonly 
 const REDACTED = '[redacted]';
 const MAX_DEPTH = 8;
 const TOKEN_SHAPE = /^[0-9a-f]{64}$/;
-// Header names whose values are secrets or request-identifying (S1 R26: no header value in a log): dropped wherever they are a key.
+// Header names whose values are secrets or request-identifying (no header value in a log): dropped wherever they are a key.
 const SECRET_KEY = /^(x-apt-token|cookie|set-cookie|authorization|proxy-authorization|host)$/i;
 // Keys whose raw value goes to a serializer: the serializer's output is scrubbed instead.
 const SERIALIZED_KEYS = ['req', 'res', 'err'] as const;

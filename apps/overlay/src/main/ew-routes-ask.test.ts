@@ -1,4 +1,4 @@
-// @layer unit. S21 R9, AC30, AC33: main forwards the renderer's x-ew-ask to the daemon client only when it is one value
+// @layer unit. Main forwards the renderer's x-ew-ask to the daemon client only when it is one value
 // passing AskIdSchema, drops any other with no other change, and its arrival log line never holds the ask id. Fake server,
 // request and client: no socket.
 import { describe, expect, it } from 'vitest';

@@ -1,5 +1,5 @@
-// @layer module. S37 R12, review W4: only the price module reads the ratesFallback peer (and the module that provides it),
-// so market-watch, sales-watch, stash and the agent doors keep S8's table alone; S37 R11 (10.12.2026): the ninja module
+// @layer module. Only the price module reads the ratesFallback peer (and the module that provides it),
+// so market-watch, sales-watch, stash and the agent doors keep the table alone; the ninja module
 // reads it too, only to check a new league's pass, never to serve a rate. A planted reader proves the check can fail.
 import { describe, expect, it } from 'vitest';
 import { repoRoot } from './cruise.ts';

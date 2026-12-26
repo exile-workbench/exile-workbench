@@ -1,4 +1,4 @@
-// @layer unit. Input validation before any grant (S3 R6, R7): AC6 the securable rule, AC7 every invalid input named by its field.
+// @layer unit. Input validation before any grant: the securable rule, every invalid input named by its field.
 import { describe, expect, it } from 'vitest';
 import {
   validateAccountName,
@@ -61,7 +61,7 @@ describe('validate', () => {
     );
     expect(validateSearchBody('{}')).toEqual(notSecurable);
 
-    // The text passes through byte for byte (R5), whitespace and escapes kept.
+    // The text passes through byte for byte, whitespace and escapes kept.
     const text = ' {\n "query" : {"status": {"option": "secur\\u0061ble"}}, "x": "\\u00e9"} ';
     expect(validateSearchBody(text)).toEqual({ ok: true, value: text });
     expect(validateExchangeBody(searchBody('securable'))).toEqual({

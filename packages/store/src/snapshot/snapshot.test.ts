@@ -1,5 +1,5 @@
-// @layer module. S9 R4 / AC7 / AC8: VACUUM INTO a temp state file, one consistent state, dest refused when it exists, the copy in rollback-journal mode.
-// eslint-disable-next-line no-restricted-imports -- AC7 and AC8 build temp state files and read them back (S9 constraints)
+// @layer module. VACUUM INTO a temp state file, one consistent state, dest refused when it exists, the copy in rollback-journal mode.
+// eslint-disable-next-line no-restricted-imports -- the test builds temp state files and read them back
 import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { tmpdir } from 'node:os';
@@ -78,8 +78,7 @@ describe('snapshot', () => {
 
   // better-sqlite3 runs VACUUM INTO synchronously on this thread, so the second connection (same
   // thread, its own handle on the WAL source) commits 5 transactions before the snapshot and 5 after.
-  // No child or worker: true concurrency is SQLite's own guarantee (sqlite.org lang_vacuum,
-  // "consistent snapshot"), and a helper file for it lies outside this task's files.
+  // True concurrency is SQLite's own guarantee (sqlite.org lang_vacuum, "consistent snapshot").
   it("a VACUUM INTO while another connection commits 1000 rows in 10 transactions passes checkIntegrity, holds the row count of one committed state, and leaves the source, its WAL and its folder listing unchanged but for the other connection's commits", async () => {
     const dir = tempDir();
     const destDir = tempDir();
@@ -117,7 +116,7 @@ describe('snapshot', () => {
     }
   });
 
-  // Q1 on this machine: VACUUM INTO runs on the read-only connection, the fallback does not run.
+  // VACUUM INTO runs on the read-only connection, the fallback does not run.
   it('an existing dest answers dest-exists with the file unchanged, and on a read-only source either VACUUM INTO succeeds or the read-write fallback does, the copy passes checkIntegrity and the test names the path that ran', async () => {
     const dir = tempDir();
     const source = walSource(dir);

@@ -1,7 +1,7 @@
-// @layer e2e. The backup job end to end (S10 R24, R22, R6, AC24): the bundled daemon over temp folders, presence closed, POST /jobs/backup/run runs dist/ew-backup.exe and its row reads run-now, changed, exit 0, progress m/m.
+// @layer e2e. The backup job end to end: the bundled daemon over temp folders, presence closed, POST /jobs/backup/run runs dist/ew-backup.exe and its row reads run-now, changed, exit 0, progress m/m.
 // eslint-disable-next-line no-restricted-imports -- the test copies dist/ and the exe into its own temp folders, writes their settings.json and reads the token and the backup it made
 import { copyFile, cp, mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises';
-// eslint-disable-next-line no-restricted-imports -- AC24 polls the daemon's runs every 250 ms of real time around a real child
+// eslint-disable-next-line no-restricted-imports -- polls the daemon's runs every 250 ms of real time around a real child
 import { setTimeout as sleep } from 'node:timers/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -24,7 +24,7 @@ const DIST = testDaemonDist();
 const REPO = fileURLToPath(new URL('../../../', import.meta.url));
 const NODE_EXE = join(REPO, 'tools', 'node', 'node.exe');
 const READY = /daemon\.ready: 127\.0\.0\.1:(\d+)/u;
-// One release build at most per run (S9 Task 24's tests share the stamp).
+// One release build at most per run (the backup tests share the stamp).
 const BUILD_TIMEOUT_MS = 1_800_000;
 const RUN_TIMEOUT_MS = loadScaledMs(90_000);
 const POLL_MS = 250;

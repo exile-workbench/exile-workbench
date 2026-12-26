@@ -1,4 +1,4 @@
-// The four system lines of the game's client log that name a character (S48 R37, D-S48-20): a level gained, a death, a suicide and the answer of `/whois`, as facts that hold no text of the line but the name, class and league.
+// The four system lines of the game's client log that name a character: a level gained, a death, a suicide and the answer of `/whois`, as facts that hold no text of the line but the name, class and league.
 
 type LogWords =
   | {

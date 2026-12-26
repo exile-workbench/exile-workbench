@@ -1,4 +1,4 @@
-// @layer unit. S3 R2, R3, R19: the own transport's headers, contact check, redirect and body limit through a fake http.
+// @layer unit. The own transport's headers, contact check, redirect and body limit through a fake http.
 import { describe, expect, it } from 'vitest';
 import type { TransportIdentity, TransportRequest } from '../bank/types.ts';
 import { createOwnTransport, MAX_BODY_BYTES, TRADE_HOST, type OwnTransportOptions } from './own.ts';

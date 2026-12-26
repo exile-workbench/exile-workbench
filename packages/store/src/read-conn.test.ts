@@ -1,5 +1,5 @@
-// @layer budget (AC48 names 30 days, a database of 300 MB: writing it is 1.5 s, and only its size shows what a read of it takes). S5 R25, AC48: reads timed on the monotonic clock, and every M1 read query under 1000 ms over 30 days of the growth model in a temp-file database.
-// eslint-disable-next-line no-restricted-imports -- AC48 is one of the ACs the S5 constraints allow a temp directory
+// @layer budget (30 days, a database of 300 MB: writing it is 1.5 s, and only its size shows what a read of it takes). Reads timed on the monotonic clock, and every read query under 1000 ms over 30 days of the growth model in a temp-file database.
+// eslint-disable-next-line no-restricted-imports -- the budget is of a real file in a temp directory
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -38,10 +38,10 @@ const silent = {
 } as const satisfies StoreLogger;
 
 const realMonoMs = (): number =>
-  // eslint-disable-next-line no-restricted-properties -- AC48 measures each read on the real monotonic clock (S5 R25)
+  // eslint-disable-next-line no-restricted-properties -- the test measures each read on the real monotonic clock
   performance.now();
 
-// AC48's second half runs on the real monotonic clock: the reads are measured, not simulated. No timer is used.
+// The second half runs on the real monotonic clock: the reads are measured, not simulated. No timer is used.
 const realClocks = (): StoreClocks => ({
   nowMs: () => NOON_26,
   monoMs: realMonoMs,
@@ -93,7 +93,7 @@ describe('read connection', () => {
       expect(seed.asks).toBe(DAYS * 300);
       expect(seed.listingRows).toBe(DAYS * 6000);
 
-      // R1's pragmas: the production writer connection beside the reads.
+      // The pragmas of the production writer connection beside the reads.
       writeDb.pragma('journal_mode = WAL');
       writeDb.pragma('synchronous = NORMAL');
       const opened = openReadConnection(path, realClocks(), silent);

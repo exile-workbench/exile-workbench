@@ -1,4 +1,4 @@
-// @layer unit. The archive record builder (R19, R20): exact text, header allow-list, base64, too-large, no secrets.
+// @layer unit. The archive record builder: exact text, header allow-list, base64, too-large, no secrets.
 import { LeagueIdSchema, QueryIdSchema } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';
 import { buildRecord, type RecordAnswer, type RecordInput } from './record.ts';

@@ -1,4 +1,4 @@
-// @layer e2e. S44 AC10, AC22, AC28, AC33: the things an answer of `why` names on the real PoB, how each is taken off, and the lines that give nothing or were read in part.
+// @layer e2e. The things an answer of `why` names on the real PoB, how each is taken off, and the lines that give nothing or were read in part.
 import { loadScaledMs } from '@exile-workbench/config/testing';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { ordinal } from '../src/builds/build-id.ts';

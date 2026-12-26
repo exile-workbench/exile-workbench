@@ -1,4 +1,4 @@
-// @layer unit. S4 R5, R10, R11, R14, R20 (AC8, AC14, AC15, AC18): properties of `priceWalk` over arbitrary stat
+// @layer unit. Properties of `priceWalk` over arbitrary stat
 // sets and scripted markets, on the fixed seed fast-check prints on failure.
 import { LeagueIdSchema, type PriceRun } from '@exile-workbench/contracts';
 import fc from 'fast-check';
@@ -72,7 +72,7 @@ const arbWalkMarket = (): fc.Arbitrary<Market> =>
 const searchesOf = (commands: readonly Command[]): Extract<Command, { kind: 'search' }>[] =>
   commands.filter((command) => command.kind === 'search');
 
-/** The rungs' searches and the currency sweeps' (R48), which have their own allowance. */
+/** The rungs' searches and the currency sweeps', which have their own allowance. */
 const splitOf = (
   commands: readonly Command[],
 ): { readonly rungs: number; readonly sweeps: number } => {
@@ -103,7 +103,7 @@ const unmovable = (stat: StatFilter, n: number): StatFilter => {
   return { ...stat, roll: { ...roll, min: 0, max: null }, option: null };
 };
 
-/** AC8: every search of the walk of `input` carries `identified.option` as `String(!unidentified.value)`. */
+/** Every search of the walk of `input` carries `identified.option` as `String(!unidentified.value)`. */
 const identifiedProperty = (inputs: fc.Arbitrary<PricingInput>) =>
   fc.property(inputs, arbWalkMarket(), (input, market) => {
     const want = String(!input.filters.unidentified.value);
@@ -201,7 +201,7 @@ describe('priceWalk properties', () => {
           expect(row.softened ?? []).not.toEqual([]);
         }
         const texts = searchesOf(commands).map((search) => search.text);
-        // R48: a sweep the bank refused was never sent (the market's one error is a refusal), so it is no spend.
+        // A sweep the bank refused was never sent (the market's one error is a refusal), so it is no spend.
         const unsent = state.steps.filter(
           (step) => step.kind === 'currency-sweep' && step.verdict === 'failed',
         ).length;

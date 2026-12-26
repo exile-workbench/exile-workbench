@@ -1,4 +1,4 @@
-// @layer unit. S6 R28, AC28: with APT Plus.exe in the process list the overlay registers no hotkey and shows the notice; fake process list and UI.
+// @layer unit. With APT Plus.exe in the process list the overlay registers no hotkey and shows the notice; fake process list and UI.
 import type { Result } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';
 import { guardOldOverlay, OLD_OVERLAY_NOTICE } from './old-overlay.ts';

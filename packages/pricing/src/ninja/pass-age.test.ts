@@ -1,4 +1,4 @@
-// @layer unit. S8 Task 10 (R33): the interested time since the newest stored pass, summed over spans, on injected monotonic time.
+// @layer unit. The interested time since the newest stored pass, summed over spans, on injected monotonic time.
 import { describe, expect, it } from 'vitest';
 import { createPassAge } from './pass-age.ts';
 

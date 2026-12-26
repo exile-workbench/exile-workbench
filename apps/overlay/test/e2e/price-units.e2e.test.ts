@@ -1,4 +1,4 @@
-// @layer e2e. S20 R33, AC33: the built PoE2 overlay, hidden on the fake daemon, draws a price in the largest unit it reaches with
+// @layer e2e. The built PoE2 overlay, hidden on the fake daemon, draws a price in the largest unit it reaches with
 // the smaller ones in brackets, in the quick widget and in the price window at 1080p scaled 100, 150 and 225 %: every amount
 // whole, nothing past the card. Only the real page shows a cut; the words of each price: packages/price-panel/src/price-units.test.ts.
 import { loadScaledMs } from '@exile-workbench/config/testing';

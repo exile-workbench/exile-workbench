@@ -1,4 +1,4 @@
-// The door to the build sites (S43 R15, R19, R20, R21): a link in, the build's code or a named refusal out; one request a host at a time, the starts 2 s apart, none inside a site's wait.
+// The door to the build sites: a link in, the build's code or a named refusal out; one request a host at a time, the starts 2 s apart, none inside a site's wait.
 import type { Game, Result } from '@exile-workbench/contracts';
 import { withDeadline } from '../agent/deadline.ts';
 import { TOO_MANY_REQUESTS } from '../bank/constants.ts';
@@ -16,7 +16,7 @@ import type { Waits } from './waits.ts';
 /** The whole call, the wait for its turn included. */
 const BUILD_SITE_DOOR_MS = 60_000;
 
-/** R21: from the start of one request to a host to the start of the next. */
+/** From the start of one request to a host to the start of the next. */
 const BUILD_SITE_GAP_MS = 2000;
 
 // More than this many starts of one host do not fit into the door's time: a later call is refused at once.
@@ -31,7 +31,7 @@ type BuildSiteAnswer = {
   /** The export code or the XML, as the site sent it. */
   readonly code: string;
   readonly fetchedAt: string;
-  /** R19: the game the link named, only when the build is of the other one. */
+  /** The game the link named, only when the build is of the other one. */
   readonly linkGame?: Game;
   /** The game whose address gave it, only for a link with an address per game. */
   readonly askedAs?: Game;
@@ -53,7 +53,7 @@ type BuildSiteRefusal = {
 
 export type BuildSiteOutcome = BuildSiteAnswer | BuildSiteRefusal;
 
-/** R21: one line per request. An id of several parts can hold its author's name, so only its last part stands here. */
+/** One line per request. An id of several parts can hold its author's name, so only its last part stands here. */
 export type BuildSiteArchiveLine = {
   readonly site: SiteName;
   readonly id: string;
@@ -67,7 +67,7 @@ export type BuildSiteDoorDeps = {
   readonly readLink: (text: string) => LinkRead;
   /** The transport of this link's host, its redirects held to this link (`sameTarget`). */
   readonly send: (link: BuildSiteLink, signal: AbortSignal) => Promise<Sent>;
-  /** S40's reader of a code or an XML: the game of the build, null when the text is none. */
+  /** The reader of a code or an XML: the game of the build, null when the text is none. */
   readonly opens: (text: string) => { readonly game: Game } | null;
   readonly waits: Waits;
   readonly clock: { readonly mono: MonotonicClock; readonly wall: WallClock };

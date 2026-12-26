@@ -1,5 +1,5 @@
-// @layer e2e. AC38: `--rebuild repair` while a real child holds daemon.lock exits 2 with store-locked and leaves the state file unchanged (S9 R28).
-// eslint-disable-next-line no-restricted-imports -- the test builds and reads its own temp data folder (S9 constraints: AC38)
+// @layer e2e. `--rebuild repair` while a real child holds daemon.lock exits 2 with store-locked and leaves the state file unchanged.
+// eslint-disable-next-line no-restricted-imports -- the test builds and reads its own temp data folder
 import { mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';

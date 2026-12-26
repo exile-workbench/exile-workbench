@@ -1,4 +1,4 @@
-// @layer unit. S24 R29: the old PoE1 panel's trash rule: a band low at or under 2 chaos, never on a run with no band, an
+// @layer unit. The old PoE1 panel's trash rule: a band low at or under 2 chaos, never on a run with no band, an
 // insufficient one or a stackable, and never for PoE2.
 import { ChaosSchema } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';

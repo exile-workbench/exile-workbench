@@ -1,10 +1,10 @@
-// The job abstraction's pure schedule math (ADR-0003 "Background work", S8 R27): first wake, jitter, back-off, stand-down, presence.
+// The job abstraction's pure schedule math (ADR-0003 "Background work"): first wake, jitter, back-off, stand-down, presence.
 
 export type TickOutcome = 'changed' | 'unchanged' | 'yielded' | 'failed';
 
 export type PresenceState = 'running' | 'closed' | 'unknown';
 
-/** `pause-while-other-game` (S28 R7): the registry maps the report by the job's game, the gate reads it as the other two. */
+/** `pause-while-other-game`: the registry maps the report by the job's game, the gate reads it as the other two. */
 export type PresencePolicy =
   'ignore' | 'pause-while-playing' | 'only-while-closed' | 'pause-while-other-game';
 

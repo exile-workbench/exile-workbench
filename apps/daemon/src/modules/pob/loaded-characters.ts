@@ -1,4 +1,4 @@
-// The keeper of the loaded characters (S48 R36): the last build of each of the user's characters a `load` read, per game, in memory and in the daemon's meta store over a restart.
+// The keeper of the loaded characters: the last build of each of the user's characters a `load` read, per game, in memory and in the daemon's meta store over a restart.
 import type { Game } from '@exile-workbench/contracts';
 import type { LoadedCharacter } from '@exile-workbench/contracts/pob';
 import { z } from 'zod';
@@ -20,9 +20,9 @@ type Deps = {
   ) => void;
 };
 
-/** R36: how many are kept a game. */
+/** How many are kept a game. */
 export const MAX_LOADED = 40;
-/** R36: how long one code may be, and how long all of a game's together: both are one value of the store. */
+/** How long one code may be, and how long all of a game's together: both are one value of the store. */
 export const MAX_CODE = 262_144;
 export const MAX_CODES = 2_097_152;
 

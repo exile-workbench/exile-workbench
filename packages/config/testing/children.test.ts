@@ -1,4 +1,4 @@
-// @layer module. AC23: a nested vitest run whose test or afterAll hook leaves a node.exe child running fails, names the child's pid, and the child is gone afterwards.
+// @layer module. A nested vitest run whose test or afterAll hook leaves a node.exe child running fails, names the child's pid, and the child is gone afterwards.
 import { once } from 'node:events';
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';

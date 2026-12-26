@@ -1,4 +1,4 @@
-// A game stat description -> EE2's matchers (S6 R14, amended 13.12.2026): the port of vendor/ee2/dataParser/src/stores/helpers (description.py, hash_computer.py) over PoB2's exported StatDescriptions. Exports hashOf, describedStats, matchersOf.
+// A game stat description -> EE2's matchers: the port of vendor/ee2/dataParser/src/stores/helpers (description.py, hash_computer.py) over PoB2's exported StatDescriptions. Exports hashOf, describedStats, matchersOf.
 import { Buffer } from 'node:buffer';
 
 import { parseLua } from './poe2-lua.mjs';

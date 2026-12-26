@@ -22,7 +22,7 @@ const EXTENSION_CONFIG = `${EXTENSION}wxt.config.ts`;
 const OVERLAY_APP = 'apps/overlay/test/e2e/overlay-app.ts';
 const PATCHED_TREE = 'apps/overlay/test/harness/patched-tree.ts';
 const PATCH = /^patches\/(apt|ee2)\/([^/]+\.patch)$/u;
-/** The module that builds each vendor's core for the daemon, patches and all (S6 R14, S23 R4). */
+/** The module that builds each vendor's core for the daemon, patches and all. */
 const CORES = Object.freeze({
   apt: 'packages/game-data/build/ensure-apt-bundle.ts',
   ee2: 'packages/game-data/build/ensure-bundle.ts',
@@ -147,7 +147,7 @@ const walk = (repo, touched) =>
       (touched.includes(from) || !BUILDS.some(({ program }) => program === from)),
   );
 
-/** Whether a build reads a file, by its own record's rule (S16 R47): the unknown counts. @param {LoadedRepo} repo @param {Build} build */
+/** Whether a build reads a file, by its own record's rule: the unknown counts. @param {LoadedRepo} repo @param {Build} build */
 const inputRule = (repo, { program, packages, also }) => {
   const record = recordOf({
     root: repo.root,

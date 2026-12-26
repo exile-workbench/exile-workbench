@@ -1,4 +1,4 @@
-// @layer unit. The job registry (S10 R1-R5, R16, R20): AC3, AC4, AC5 (the bare name), AC16 on a fake Spawn, fake ports and a fake clock.
+// @layer unit. The job registry: (the bare name), on a fake Spawn, fake ports and a fake clock.
 import type { JobRunRow } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';
 import { fakeClock } from '@exile-workbench/config/testing';

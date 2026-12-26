@@ -1,4 +1,4 @@
-// R25-R30: one fetched page as a band, a mode, a freshness verdict and tau*.
+// One fetched page as a band, a mode, a freshness verdict and tau*.
 import type { CurrencyId, Trade2Listing } from '@exile-workbench/contracts';
 import {
   BAND_HIGH_Q,
@@ -30,7 +30,7 @@ export type SummaryContext = {
 };
 
 export type Summary = {
-  /** A stale page keeps its status, band and headline (R29, ADR-0011): it only adds the old market warning. */
+  /** A stale page keeps its status, band and headline (ADR-0011): it only adds the old market warning. */
   readonly status: 'ok' | 'insufficient_data';
   readonly band: { readonly low: number; readonly high: number } | null;
   readonly mode: Mode | null;
@@ -44,7 +44,7 @@ export type Summary = {
   /** The median age of the dated kept asks, null when none is dated. */
   readonly medianAgeDays: number | null;
   readonly outliersRemoved: number;
-  /** tau*: information only, never the headline (R30). */
+  /** tau*: information only, never the headline. */
   readonly marketAsks: number | null;
   readonly droppedMine: number;
   readonly warnings: readonly string[];
@@ -52,7 +52,7 @@ export type Summary = {
 
 const ascending = (values: readonly number[]): number[] => values.toSorted((a, b) => a - b);
 
-/** UTF-16 code unit order (R25 "ordinal"), never the locale's. */
+/** UTF-16 code unit order (ordinal), never the locale's. */
 const ordinal = (a: string, b: string): number => {
   if (a === b) {
     return 0;
@@ -60,7 +60,7 @@ const ordinal = (a: string, b: string): number => {
   return a < b ? -1 : 1;
 };
 
-/** R25's one warning over the stranger asks no rate converts, currencies in ordinal order. */
+/** The one warning over the stranger asks no rate converts, currencies in ordinal order. */
 const unpricedWarning = (currencies: readonly string[]): string[] => {
   if (currencies.length === 0) {
     return [];

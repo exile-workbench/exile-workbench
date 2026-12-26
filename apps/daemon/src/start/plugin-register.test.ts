@@ -1,4 +1,4 @@
-// @layer unit. S48 R25 (review W2 follow-up): a plugin failed by the loader's own step after its context was issued has that context switched off, so a grant it queued is withdrawn.
+// @layer unit. A plugin failed by the loader's own step after its context was issued has that context switched off, so a grant it queued is withdrawn.
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';
 import { registerPlugins } from './plugin-register.ts';

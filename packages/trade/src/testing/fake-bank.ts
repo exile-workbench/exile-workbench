@@ -1,4 +1,4 @@
-// The bank over the fake store, clock and log, as the persistence tests build it (R6, R12, R22, R24): exports WALL_START_MS, fetchHeaders, makeBank, request, acquireNow, advance. Test code only.
+// The bank over the fake store, clock and log, as the persistence tests build it: exports WALL_START_MS, fetchHeaders, makeBank, request, acquireNow, advance. Test code only.
 import type { Family, Priority } from '@exile-workbench/contracts';
 import { flush } from '@exile-workbench/config/testing';
 import { createBank, type BankPersistence, type CoreBank } from '../bank/bank.ts';
@@ -12,7 +12,7 @@ import { createFakeStore, type FakeStore } from './fake-store.ts';
 const OWN: TransportIdentity = { id: 'own', account: 'acc', exit: 'direct' } as const;
 export const WALL_START_MS = 1_800_000_000_000;
 
-// The trade2 fetch tier, recorded 10.10.2026 (spec Evidence, the trade2 notes).
+// The trade2 fetch tier, recorded 10.10.2026.
 export const fetchHeaders = (used: number): Readonly<Record<string, string>> => ({
   'X-Rate-Limit-Rules': 'Account,Ip',
   'X-Rate-Limit-Account': '6:4:10',
@@ -37,7 +37,7 @@ export const makeBank = async (opts: {
   readonly script?: (store: FakeStore) => void;
   /** Home alone when absent. */
   readonly identities?: readonly TransportIdentity[];
-  /** S48 R23: the built-in families only when absent. */
+  /** The built-in families only when absent. */
   readonly families?: FamilyTable;
 }): Promise<Harness> => {
   const identities = opts.identities ?? [OWN];

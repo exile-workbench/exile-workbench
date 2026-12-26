@@ -1,4 +1,4 @@
-// The archive append of one record, bounded (S3 R20, R21).
+// The archive append of one record, bounded.
 import type { Result } from '@exile-workbench/contracts';
 import type { MonotonicClock } from '../bank/types.ts';
 import type { TradeArchiveRecord } from './record.ts';
@@ -11,7 +11,7 @@ export type AppendTradeRecord = (
   signal: AbortSignal,
 ) => Promise<Result<ArchiveRef, ArchiveFailure>>;
 
-/** R20, R21: the append, counted failed when it has not finished in 5 000 ms. */
+/** The append, counted failed when it has not finished in 5 000 ms. */
 export const appendTimed = async (
   append: AppendTradeRecord,
   clock: Pick<MonotonicClock, 'setTimer'>,

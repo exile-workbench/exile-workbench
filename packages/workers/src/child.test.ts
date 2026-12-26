@@ -1,4 +1,4 @@
-// @layer unit. The child runner (S10 R6, R8, R11, R14, R25): AC11's game kill, the close waits, the linger and the spawn request on a fake Spawn and a fake clock.
+// @layer unit. The child runner: the game kill, the close waits, the linger and the spawn request on a fake Spawn and a fake clock.
 import { describe, expect, it, vi } from 'vitest';
 import { flush } from '@exile-workbench/config/testing';
 import { createLineReader, type LineFields } from './child-lines.ts';
@@ -249,7 +249,7 @@ describe('child runner', () => {
     await shutdown.fake.advance(1);
     expect((await shutdown.run.done).ending).toEqual({ kind: 'killed', by: 'shutdown' });
 
-    // An owner kill in its 10,000 ms wait: the daemon's stop bounds the rest to 3,000 ms, the user's ending stays.
+    // A user's kill in its 10,000 ms wait: the daemon's stop bounds the rest to 3,000 ms, the user's ending stays.
     const owner = start({});
     owner.run.cancel('owner');
     await owner.fake.advance(5000);
@@ -326,7 +326,7 @@ describe('child runner', () => {
     s.run.cancel('shutdown');
     expect(s.fake.pending()).toBe(0);
 
-    // A shutdown asked before the linger bounds `closed` too: at the shutdown kill's wait, or at the cut or uncut owner wait.
+    // A shutdown asked before the linger bounds `closed` too: at the shutdown kill's wait, or at the cut or uncut wait of a user's kill.
     const cases: readonly { readonly ownerFirstMs: number | null; readonly closedAt: number }[] = [
       { ownerFirstMs: null, closedAt: 3000 },
       { ownerFirstMs: 5000, closedAt: 8000 },

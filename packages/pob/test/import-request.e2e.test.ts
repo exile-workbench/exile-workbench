@@ -1,4 +1,4 @@
-// @layer e2e. S43 R6, AC73: the engine's `import` on a real PoB, with PoB's own PoE1 sample and a PoE2 character in the shapes of PoB's import tests.
+// @layer e2e. The engine's `import` on a real PoB, with PoB's own PoE1 sample and a PoE2 character in the shapes of PoB's import tests.
 import { loadScaledMs } from '@exile-workbench/config/testing';
 import { describe, expect, it } from 'vitest';
 import type { Imported } from '../src/engine/protocol.ts';

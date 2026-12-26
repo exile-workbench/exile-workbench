@@ -1,4 +1,4 @@
-// @layer unit. S9 R18-R22, R34: the read pool over fake workers, every bound proven on fake monotonic time.
+// @layer unit. The read pool over fake workers, every bound proven on fake monotonic time.
 import { describe, expect, it } from 'vitest';
 import type { Result } from '@exile-workbench/contracts';
 import { flush } from '@exile-workbench/config/testing';

@@ -1,4 +1,4 @@
-// @layer module. S12c R18 / AC21: GET /sales through createServer's guards and inject, over the real test store.
+// @layer module. GET /sales through createServer's guards and inject, over the real test store.
 import {
   ApiErrorSchema,
   LeagueIdSchema,

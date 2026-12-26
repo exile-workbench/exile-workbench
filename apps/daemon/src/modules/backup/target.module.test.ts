@@ -1,5 +1,5 @@
-// @layer module. The backup folder guard on real temp folders (S10 R23, AC23) with the real port fs.realpathSync.native and the one temp junction the spec allows.
-// eslint-disable-next-line no-restricted-imports -- AC23 builds temp data folders and one temp junction, and judges them through fs.realpathSync.native (S10 R23)
+// @layer module. The backup folder guard on real temp folders with the real port fs.realpathSync.native and one temp junction.
+// eslint-disable-next-line no-restricted-imports -- builds temp data folders and one temp junction, and judges them through fs.realpathSync.native
 import {
   lstatSync,
   mkdirSync,

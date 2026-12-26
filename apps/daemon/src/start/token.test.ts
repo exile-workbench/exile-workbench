@@ -1,4 +1,4 @@
-// @layer module. The daemon token (S7 R4, AC5, AC6): kept, refused unchanged, created once with a user-only ACL, the temp file always removed, the token never in a message.
+// @layer module. The daemon token: kept, refused unchanged, created once with a user-only ACL, the temp file always removed, the token never in a message.
 // eslint-disable-next-line no-restricted-imports -- the test builds and reads its own temp data folders
 import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';

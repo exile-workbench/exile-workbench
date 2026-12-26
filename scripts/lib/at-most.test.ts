@@ -1,4 +1,4 @@
-// @layer unit. S7 R18: the type checks of a full run take turns, and none is left out.
+// @layer unit. The type checks of a full run take turns, and none is left out.
 import { describe, expect, it } from 'vitest';
 import { atMost } from './at-most.mjs';
 

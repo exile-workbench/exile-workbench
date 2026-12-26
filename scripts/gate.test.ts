@@ -1,4 +1,4 @@
-// @layer e2e. AC20: the real gate over a planted clean repo, and the walks and the routing that decide what its type check reads. A red tree:
+// @layer e2e. The real gate over a planted clean repo, and the walks and the routing that decide what its type check reads. A red tree:
 // gate-static.test.ts. Every verdict as data: gate-verdicts.test.ts.
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -132,7 +132,7 @@ describe('gate', () => {
     }
   });
 
-  // D25: a tsconfig that extends tsconfig/vue.json goes to vue-tsc, every other one stays on plain tsc.
+  // A tsconfig that extends tsconfig/vue.json goes to vue-tsc, every other one stays on plain tsc.
   const extending = (base: unknown): string =>
     `${JSON.stringify({ extends: base, include: ['*.ts', '*.vue'] })}\n`;
 

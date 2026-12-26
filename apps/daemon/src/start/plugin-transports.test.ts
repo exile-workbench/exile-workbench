@@ -1,4 +1,4 @@
-// @layer module. S48 R4, AC5 (S27 R4, R17, R18 kept): a plugin's transports beyond their rules, the User-Agent kept, the frozen identity, and the choosers combined.
+// @layer module. A plugin's transports beyond their rules, the User-Agent kept, the frozen identity, and the choosers combined.
 import type { LocalModuleHost } from '@exile-workbench/trade';
 import { afterEach, describe, expect, it } from 'vitest';
 import {

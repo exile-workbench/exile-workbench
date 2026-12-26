@@ -1,4 +1,4 @@
-// Test doubles of a price check's parts: a store's health, a rate table, S8's ninja peer with no pass, and a ladder input as game data hands it.
+// Test doubles of a price check's parts: a store's health, a rate table, the ninja module's ninja peer with no pass, and a ladder input as game data hands it.
 import type { Game, LeagueId, StoreHealth } from '@exile-workbench/contracts';
 import type { PricingInput, RateTable } from '@exile-workbench/pricing';
 import type { Peers } from './define-module.ts';
@@ -37,7 +37,7 @@ export const archivedRates = (
   from: { source: 'archived', downloadedMs: nowMs - 1000, bodySha256: 'f'.repeat(64) },
 });
 
-/** S8's peer with rates and no pass: what a PoE2 ladder run reads of it. */
+/** The ninja module's peer with rates and no pass: what a PoE2 ladder run reads of it. */
 export const ninjaWith = (rates: RateTable | null): NonNullable<Peers['ninja']> => ({
   view: (league) => ({
     kind: 'missing',

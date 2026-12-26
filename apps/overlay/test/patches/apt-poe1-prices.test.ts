@@ -1,5 +1,5 @@
 // @layer budget (one patched APT tree and one esbuild bundle of its Prices: over the module cap by the tree copy).
-// S24 R30: a price download the newer one supersedes ends silently, any other failure is warned once and keeps the prices.
+// A price download the newer one supersedes ends silently, any other failure is warned once and keeps the prices.
 import { rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import process from 'node:process';

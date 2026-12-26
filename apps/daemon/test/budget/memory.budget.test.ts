@@ -1,4 +1,4 @@
-// The memory budget (S7 R17, AC18): the bundle's Windows WorkingSet64 after ready plus 60000 ms idle is at or under 150 MB, printed with the value.
+// The memory budget: the bundle's Windows WorkingSet64 after ready plus 60000 ms idle is at or under 150 MB, printed with the value.
 // @layer budget
 // eslint-disable-next-line no-restricted-imports -- the test makes its own temp data folder and reads the token there
 import { mkdtemp, readFile, rm, stat } from 'node:fs/promises';

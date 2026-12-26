@@ -1,9 +1,12 @@
-// @layer unit. S13 R8, AC9: the old in-place flip of `accepted` and R8's appended rebase copies fold any sample
+// @layer unit. The old in-place flip of `accepted` and the appended rebase copies fold any sample
 // stream to equal accepted histories and rows, on the fixed seed fast-check prints on failure.
 import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { PROPERTY_SEED } from '../testing/arbitraries.ts';
-import { HISTORY_WINDOW, learnRung, type LearnInput, type LearnStep } from './learn.ts';
+import { learnRung, type LearnInput, type LearnStep } from './learn.ts';
+
+/** The learn op of the store reads the key's newest 200 accepted ratios. */
+const HISTORY_WINDOW = 200;
 
 type Sample = { ratio: number; accepted: boolean };
 type Row = { ewma: number; samples: number } | null;
@@ -43,7 +46,7 @@ const oldFold = (samples: Sample[], step: LearnStep): void => {
   }
 };
 
-/** R8's store: the rejected rows stay at 0 and one accepted copy per run sample is appended. */
+/** As the store does: the rejected rows stay at 0 and one accepted copy per run sample is appended. */
 const newFold = (samples: Sample[], step: LearnStep): void => {
   if (step.kind === 'skip') {
     return;

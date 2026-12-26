@@ -1,11 +1,11 @@
-// priceExchange (S8 R20, R25, R26, S17 R13): the 0-search price of an exchange record off the view's exchange line.
+// priceExchange: the 0-search price of an exchange record off the view's exchange line.
 import type { CurrencyId, Result } from '@exile-workbench/contracts';
 import { lookupExchangeLine } from './lookup.ts';
 import { noRatesRefusal } from './refusal.ts';
 import type { ExchangePart, ExchangeRefusal, NinjaView } from './types.ts';
 import { exchangeWarnings, isStack } from './warnings.ts';
 
-/** S4's exchange record (S8 inputs, X25). */
+/** The exchange record. */
 type ExchangeRecord = {
   readonly refName: string;
   readonly tradeTag: CurrencyId | null;

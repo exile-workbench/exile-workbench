@@ -1,4 +1,4 @@
-// The mode of the rung-0 search (S6 R16, S19 R5): the five exact paths, the waystone's fallback, the no-trade-id refusal: chooseMode.
+// The mode of the rung-0 search: the five exact paths, the waystone's fallback, the no-trade-id refusal: chooseMode.
 import type { Result } from '@exile-workbench/contracts';
 import type { ItemRefusal } from './refusals.ts';
 
@@ -61,7 +61,7 @@ const exact = (path: ModeChoice['path']): ModeChoice => ({
 /**
  * The exact paths in the old order: a normal base, an unidentified unique its base resolved, a
  * waystone (fallbackWithoutStats with a property row), an identified unique whose ladder keeps no stat
- * while every shown row has a trade2 id; any other exact is an unidentified rare or magic item (S19 R5). The ladder refuses a
+ * while every shown row has a trade2 id; any other exact is an unidentified rare or magic item. The ladder refuses a
  * shown row with no trade2 id.
  */
 export const chooseMode = (f: ModeFacts): Result<ModeChoice, ItemRefusal> => {

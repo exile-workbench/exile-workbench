@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// One segment (S14 HS6): the picked one is painted with the selected fill and full ink by aria-pressed, never by Reka's
+// One segment: the picked one is painted with the selected fill and full ink by aria-pressed, never by Reka's
 // data-state, which a TooltipTrigger around the segment overwrites with its own. Weak ink inside the picked one rises to text-2.
 import { ToggleGroupItem } from 'reka-ui';
 import type { HTMLAttributes } from 'vue';

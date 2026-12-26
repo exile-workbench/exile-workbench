@@ -1,4 +1,4 @@
-// @layer module. S14 AC2, AC11, R1, R2, R9: the hub module marks itself off with the listing's reason and answers 404 with no build, and GET /hub/screens lists the registered screens in order with their modules.
+// @layer module. The hub module marks itself off with the listing's reason and answers 404 with no build, and GET /hub/screens lists the registered screens in order with their modules.
 import type { HubScreen } from '@exile-workbench/contracts';
 import type { FastifyInstance } from 'fastify';
 import { pino } from 'pino';

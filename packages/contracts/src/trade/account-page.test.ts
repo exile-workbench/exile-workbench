@@ -1,4 +1,4 @@
-// @layer unit. S16 AC26: the first view-profile link names the session's account, a slug off the form or no link names none.
+// @layer unit. The first view-profile link names the session's account, a slug off the form or no link names none.
 import { readFixture } from '@exile-workbench/config/testing';
 import { describe, expect, it } from 'vitest';
 import { accountOf } from './account-page.ts';

@@ -1,4 +1,4 @@
-// Moves a vendor pin (S6 R1, ADR-0005): checks out vendor/<name> at the commit, stages the new pin and applies patches/<name>/*.patch in name order on a scratch worktree of it, naming each that fails.
+// Moves a vendor pin (ADR-0005): checks out vendor/<name> at the commit, stages the new pin and applies patches/<name>/*.patch in name order on a scratch worktree of it, naming each that fails.
 // Usage: node scripts/vendor-sync.mjs <vendor> <commit> [--root <dir>]. Exit 0 every patch applies, 1 the pin moved and the named patches fail, 2 did not run.
 import { spawnSync } from 'node:child_process';
 import { existsSync, mkdtempSync, readdirSync, rmSync } from 'node:fs';

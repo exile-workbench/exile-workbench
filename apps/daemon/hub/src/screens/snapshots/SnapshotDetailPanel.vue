@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// The picked snapshot's items, or the diff of two (S31 R7): windowed rows, an approximate or missing price marked, pruned items named.
+// The picked snapshot's items, or the diff of two: windowed rows, an approximate or missing price marked, pruned items named.
 import { Badge } from '@exile-workbench/ui/components/badge';
 import { Banner } from '@exile-workbench/ui/components/banner';
 import { TableHead } from '@exile-workbench/ui/components/table-head';

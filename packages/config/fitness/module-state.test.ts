@@ -1,4 +1,4 @@
-// @layer module. R20, TS-SHAPE-13/14: the repo's no-restricted-syntax settings, resolved for a daemon file and a test file, flag module-level mutable state and leave state inside a factory alone.
+// @layer module. TS-SHAPE-13/14: the repo's no-restricted-syntax settings, resolved for a daemon file and a test file, flag module-level mutable state and leave state inside a factory alone.
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Linter } from 'eslint';

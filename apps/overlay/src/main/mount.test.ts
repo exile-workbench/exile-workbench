@@ -1,4 +1,4 @@
-// @layer module. S6 R28: a mount whose start threw answers the old-overlay check as a failure, never a rejection, and leaves no unhandled rejection; fake Electron app. S16 R9, R10, R12, R23: the launcher wiring after the launch settles, over a fake client, Electron and clock.
+// @layer module. A mount whose start threw answers the old-overlay check as a failure, never a rejection, and leaves no unhandled rejection; fake Electron app. The launcher wiring after the launch settles, over a fake client, Electron and clock.
 import { readFixture } from '@exile-workbench/config/testing';
 import { afterEach, describe, expect, it } from 'vitest';
 import { createClock } from '../adapters/clock.ts';
@@ -96,7 +96,7 @@ const fakeClient = (calls: string[]) => {
       calls.push('saveSession');
       return Promise.resolve(answer(200, '{"ok":true}'));
     },
-    // S48 R40: no plugin offers a sign-in here.
+    // No plugin offers a sign-in here.
     plugin: async () => Promise.resolve({ kind: 'unreachable' as const, cause: 'no plugin here' }),
     hubUrl: HUB_URL,
     configureUrl: CONFIGURE_URL,
@@ -115,7 +115,7 @@ const launcherWorld = (origin: 'started' | 'reused') => {
     wireLauncher(launch, {
       electron: launcherElectron(opened),
       options: { log: (line) => lines.push(line) },
-      // S16 R30: the supervisor's deliberate restart, which tells a reused daemon only (supervisor.test.ts).
+      // The supervisor's deliberate restart, which tells a reused daemon only (supervisor.test.ts).
       restart: async (why) => {
         calls.push(`restart ${why}`);
         return Promise.resolve({ ok: true, value: undefined });

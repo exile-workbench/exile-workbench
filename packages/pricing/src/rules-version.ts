@@ -1,12 +1,12 @@
-// The pricing rules version (S12a R28): part of the 48 h price cache key, bumped by hand whenever a
+// The pricing rules version: part of the 48 h price cache key, bumped by hand whenever a
 // pricing golden file moves, so an answer computed under old rules is never served.
 import { createHash } from 'node:crypto';
 import type { Game } from '@exile-workbench/contracts';
 
-/** PoE2's, the manifest's: bump with any change to summarise, band or walk semantics (E-S12a-11). 2: the currency sweep (S4 R48). */
+/** PoE2's, the manifest's: bump with any change to summarise, band or walk semantics. 2: the currency sweep. */
 export const PRICING_RULES_VERSION = 2;
 
-/** S30 R3 (D21): PoE1's 2 is the learned liquidity and its oracle, so no older PoE1 row is a hit or one arm with a newer. */
+/** PoE1's 2 is the learned liquidity and its oracle, so no older PoE1 row is a hit or one arm with a newer. */
 const RULES_VERSIONS: Readonly<Record<Game, number>> = {
   poe1: 2,
   poe2: PRICING_RULES_VERSION,

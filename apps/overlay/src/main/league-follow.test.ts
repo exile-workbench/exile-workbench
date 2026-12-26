@@ -1,4 +1,4 @@
-// @layer unit. S16 R43, AC46 (amendment of 09.12.2026): the renderer's league list filtered to the daemon's league.
+// @layer unit. The renderer's league list filtered to the daemon's league.
 import { describe, expect, it } from 'vitest';
 import { configuredLeagueOf, followLeague } from './league-follow.ts';
 

@@ -1,4 +1,4 @@
-// @layer module. my_listing_asks live through the archive ingest and rebuilt by S9's repair (S12a R15, R35, AC16, AC37).
+// @layer module. my_listing_asks live through the archive ingest and rebuilt by the repair.
 import type Database from 'better-sqlite3';
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';
@@ -151,7 +151,7 @@ const askRows = (db: Database.Database): Record<string, unknown>[] =>
     .parse(db.prepare('SELECT * FROM my_listing_asks ORDER BY archive_offset, result_index').all())
     .map((row) => Object.fromEntries(Object.entries(row).filter(([column]) => column !== 'id')));
 
-/** S9's repair over the harness archive, its ops run in a transaction each, the pauses fired on the fake clock. */
+/** The repair over the harness archive, its ops run in a transaction each, the pauses fired on the fake clock. */
 const repair = async (h: Harness): Promise<RepairReport> => {
   const submit = async (op: SqlOp): Promise<{ ok: true; value: undefined }> => {
     h.db.transaction(() => {

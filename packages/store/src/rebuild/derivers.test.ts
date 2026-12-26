@@ -1,4 +1,4 @@
-// @layer unit. S9 R24, AC32: every DERIVERS table carries the pointer and line index columns, and its lookup plans as an index search.
+// @layer unit. Every DERIVERS table carries the pointer and line index columns, and its lookup plans as an index search.
 import type Database from 'better-sqlite3';
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';

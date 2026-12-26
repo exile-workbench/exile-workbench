@@ -1,4 +1,4 @@
-//! Time: the [`Clock`] port and its real adapter [`SystemClock`] (S9 R34).
+//! Time: the [`Clock`] port and its real adapter [`SystemClock`].
 //!
 //! Waits, paces and deadlines use monotonic time, day names and timestamps the wall clock. The
 //! two are apart: a wall clock step never moves a wait. The fake is `mem_fs::FakeClock`.

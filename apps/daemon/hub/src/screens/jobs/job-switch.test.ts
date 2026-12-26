@@ -1,4 +1,4 @@
-// @layer unit. S15a R27, AC28 (the switch part): one PUT per press with the other members kept, the restart note while pending, a refusal as the banner with the switch on.
+// @layer unit. One PUT per press with the other members kept, the restart note while pending, a refusal as the banner with the switch on.
 // @vitest-environment happy-dom
 import type { SettingsSection, WorkerRow } from '@exile-workbench/contracts';
 import { mount } from '@vue/test-utils';

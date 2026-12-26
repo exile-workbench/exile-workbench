@@ -1,6 +1,6 @@
 # vision-grade
 
-Grades the screen reader's rule over labelled frames (S39 AC16). It is not in the gate: the frames are the user's own
+Grades the screen reader's rule over labelled frames. It is not in the gate: the frames are the user's own
 screens and stay outside the repository. It reads two files and the vendored item tables, writes nothing, sends nothing
 and prints names and numbers only.
 

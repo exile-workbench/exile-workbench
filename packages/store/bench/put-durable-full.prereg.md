@@ -1,4 +1,4 @@
-# Pre-registration: putDurable under synchronous FULL (S9 R39)
+# Pre-registration: putDurable under synchronous FULL
 
 Fixed before the run. `put-durable-full.ts` runs once, in the user's benchmark window, never from a
 test, a gate leg or a package script. It writes the numbers and the rule's answer into `## Results`.
@@ -28,14 +28,13 @@ test, a gate leg or a package script. It writes the numbers and the rule's answe
 
 - `putDurable`: monotonic ms from the `putDurable` call to its resolve.
 - Batch: monotonic ms from the `putDurable` resolve to the queued batch op's resolve. The durable op
-  runs ahead of the queue (S5 R20), so this is the batch's own run after it.
+  runs ahead of the queue, so this is the batch's own run after it.
 - Per arm: p50, p99 (nearest rank) and max of both.
 
 ## Rule
 
-- Switch on when, under `true`, the `putDurable` p99 <= 60 ms (S5 R20's bound, `S5:328`), its max <=
-  250 ms (S2 R24's race, `S2:102`) and the batch p99 <= 50 ms (S5's batch budget, `S5:328`). Else keep
-  it off and record the numbers in this file.
+- Switch on when, under `true`, the `putDurable` p99 <= 60 ms, its max <= 250 ms (the bank waits no longer for a
+  save) and the batch p99 <= 50 ms (the writer's batch budget). Else keep it off and record the numbers in this file.
 - Exit 0 when the rule passes, 1 when it fails, 2 when it did not run (the game running, a missing
   live file, a failed snapshot or write). On 0 the user sets `store.durableFull: true`.
 

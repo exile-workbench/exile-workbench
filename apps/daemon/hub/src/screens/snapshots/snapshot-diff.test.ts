@@ -1,4 +1,4 @@
-// @layer unit. S31 AC7, R7: the diff of two snapshots by (name, type line), an unpriced item's change unknown.
+// @layer unit. The diff of two snapshots by (name, type line), an unpriced item's change unknown.
 import { describe, expect, it } from 'vitest';
 import { diffSnapshots, type StashItem } from './snapshot-diff.ts';
 

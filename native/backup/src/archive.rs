@@ -1,4 +1,4 @@
-//! The archive copies (S9 R10): each closed day file of `archive\<game>\<stream>\` that has no copy
+//! The archive copies: each closed day file of `archive\<game>\<stream>\` that has no copy
 //! of its size is copied, oldest day first across streams. Copies are never removed or shortened.
 use crate::args::Game;
 use crate::copy::{Job, Kind, Problem};
@@ -48,7 +48,7 @@ pub fn list_or_empty(fs: &impl Fs, dir: &Path) -> Result<Vec<Entry>, FsError> {
 /// Lists the closed day files of every stream against `today`: a file is closed when its name is
 /// older than max(`today`, the newest name in its folder), so a stepped-back clock never closes
 /// the day the daemon still writes. A folder holding no day file and at least one folder is a
-/// group (S11 R27): each of its sub-folders is a stream `<group>\<sub>`, one level deep.
+/// group: each of its sub-folders is a stream `<group>\<sub>`, one level deep.
 pub fn plan(fs: &impl Fs, data_dir: &Path, backup_dir: &Path, game: Game, today: &str) -> Plan {
     let mut plan = Plan::default();
     let mut found: Vec<(String, String, Job)> = Vec::new();
@@ -317,7 +317,7 @@ mod tests {
         Ok(())
     }
 
-    /// S36 AC13: the PoE1 export's streams group under `poe1\archive\export-pg\<table>` as PoE2's do.
+    /// The PoE1 export's streams group under `poe1\archive\export-pg\<table>` as PoE2's do.
     #[test]
     fn groups_poe1_export_pg_days() -> Result<(), Box<dyn Error>> {
         let world = World::new();

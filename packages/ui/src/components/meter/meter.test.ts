@@ -1,4 +1,4 @@
-// @layer unit. S15a AC29, R28: the meter clamps its percent, reports it to assistive tech and colours the bar by its tone.
+// @layer unit. The meter clamps its percent, reports it to assistive tech and colours the bar by its tone.
 // @vitest-environment happy-dom
 import { mount } from '@vue/test-utils';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';

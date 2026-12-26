@@ -1,4 +1,4 @@
-// @layer unit. Save latency and deadlines through the bank (R6, R17, R24): AC61 a stalled save, AC62 every save stalled on the cold seed.
+// @layer unit. Save latency and deadlines through the bank: a stalled save, every save stalled on the cold seed.
 import { describe, expect, it } from 'vitest';
 import { flush } from '@exile-workbench/config/testing';
 import { createBank, type CoreBank } from './bank.ts';
@@ -10,11 +10,11 @@ import { createFakeStore, type FakeStore } from '../testing/fake-store.ts';
 
 const OWN: TransportIdentity = { id: 'own', account: 'acc', exit: 'direct' } as const;
 const START_WALL_MS = 1_800_000_000_000;
-// One request's transit each way, inside the model's 30 to 200 ms (spec, revision 4 model).
+// One request's transit each way, inside the model's 30 to 200 ms.
 const TRANSIT_MS = 100;
 const STEP_MS = 5;
 
-// The trade2 search tier, recorded 10.10.2026 (spec Evidence, the trade2 notes).
+// The trade2 search tier, recorded 10.10.2026.
 const TIER = {
   Account: [{ max: 3, periodSec: 5, timeoutSec: 60 }],
   Ip: [
@@ -156,7 +156,7 @@ describe('bank timing', () => {
       3, 8, 15, 60, 600,
     ]);
 
-    // Every save stalls past the 250 ms attempt timeout (R24): a second pass for b would end at 11000.
+    // Every save stalls past the 250 ms attempt timeout: a second pass for b would end at 11000.
     rig.store.scriptPutDurable(Array.from({ length: 4 }, () => ({ delayMs: 2000 })));
     click(rig, 'a', server);
     click(rig, 'b', server);
@@ -166,7 +166,7 @@ describe('bank timing', () => {
       { kind: 'granted' },
       { kind: 'granted' },
     ]);
-    // a and b arrived in one tick and shared one pass, so one save failed.
+    // Both arrived in one tick and shared one pass, so one save failed.
     expect(
       rig.log.lines
         .filter((l) => l.fields['event'] === 'bank.save.failed')
@@ -198,7 +198,7 @@ describe('bank timing', () => {
         click(rig, `c${String(n)}`);
       }
       await run(rig, 35000 - lateArrivalMs);
-      // I4: no grant later than 30000 ms after its admission.
+      // No grant later than 30000 ms after its admission.
       for (const answer of rig.answers.filter((a) => a.grant?.kind === 'granted')) {
         expect(answer.at - answer.admittedAt).toBeLessThanOrEqual(30000);
       }
@@ -229,7 +229,7 @@ describe('bank timing', () => {
       grant: { kind: 'refused', reason: 'wait-bound' },
       at: 30500,
     });
-    // A refusal at resolution comes after the deadline by construction, at most 500 ms (R24).
+    // A refusal at resolution comes after the deadline by construction, at most 500 ms.
     expect(late.sends).toEqual(['c1', 'c2', 'c3', 'c4', 'c5']);
   });
 });

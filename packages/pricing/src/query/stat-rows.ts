@@ -1,4 +1,4 @@
-// The sent stat rows of a search body (S4 R4): `Poe2TradeRequest.cs:253-400`, in the order it writes them.
+// The sent stat rows of a search body: `Poe2TradeRequest.cs:253-400`, in the order it writes them.
 import type { Result } from '@exile-workbench/contracts';
 import type { StatFilter } from '../types.ts';
 import type { NotPorted } from './item-filters.ts';

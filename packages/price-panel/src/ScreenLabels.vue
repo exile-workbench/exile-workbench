@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// What an Alt+G press draws over the game (S39 R13-R19): a label beside each row of its list, or one box by the cursor. The
+// What an Alt+G press draws over the game: a label beside each row of its list, or one box by the cursor. The
 // layer takes no mouse: the game keeps it. Places and words come from view/screen.ts, colours from the kit's theme.
 import { cn } from '@exile-workbench/ui/recipes';
 import { computed, onMounted, onUnmounted, shallowRef } from 'vue';
@@ -28,7 +28,7 @@ ensurePanelStyle(globalThis.document);
 const SOURCE = 'from screen';
 const PLATE = 'absolute flex items-center gap-2 overflow-hidden whitespace-nowrap rounded-md px-2';
 const PLAIN = 'bg-card text-card-foreground';
-// R18: the dearest row stands out by fill, weight and a soft shadow.
+// The dearest row stands out by fill, weight and a soft shadow.
 const DEAREST = 'bg-ew-accent text-ew-bg shadow-lg';
 
 const measured = (): Viewport => ({

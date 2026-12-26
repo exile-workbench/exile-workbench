@@ -1,4 +1,4 @@
-// @layer unit. S4 R24, R37, R38: the tail. No held search or a held total of 0 is no market, a run never a
+// @layer unit. The tail. No held search or a held total of 0 is no market, a run never a
 // refusal; the final page comes from a held page at 0 fetches or one fetch; a page with no convertible stranger
 // ask is no market with the sentence naming why.
 import { QueryIdSchema, type Trade2Listing } from '@exile-workbench/contracts';

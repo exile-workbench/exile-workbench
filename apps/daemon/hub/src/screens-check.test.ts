@@ -1,4 +1,4 @@
-// @layer unit. S14 R10: the screens contract check fails naming an id registered with no component and a component with no registration.
+// @layer unit. The screens contract check fails naming an id registered with no component and a component with no registration.
 import { describe, expect, it } from 'vitest';
 import { checkScreens } from './screens-check.ts';
 

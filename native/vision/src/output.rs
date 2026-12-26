@@ -1,4 +1,4 @@
-//! The stdout lines and the exit codes (S39, "The program's contract").
+//! The stdout lines and the exit codes.
 use crate::reader::{Area, TextLine};
 use serde_json::{Value, json};
 use std::io::{self, Write};
@@ -7,11 +7,11 @@ use std::io::{self, Write};
 /// `packages/contracts/src/vision/`.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum ErrorCode {
-    /// The game window is not the foreground window (R5).
+    /// The game window is not the foreground window.
     NotInFront,
-    /// The picture is too flat to read (R7).
+    /// The picture is too flat to read.
     BadPicture,
-    /// The PC has no `en-US` recogniser (R8).
+    /// The PC has no `en-US` recogniser.
     NoEnglishOcr,
     /// The command line is none of the contract's forms.
     BadArgs,
@@ -66,7 +66,7 @@ impl ErrorCode {
     }
 }
 
-/// A run's failure. `detail` never holds a window title, a path or a text that was read (R23).
+/// A run's failure. `detail` never holds a window title, a path or a text that was read.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Failure {
     /// What failed.
@@ -122,7 +122,7 @@ pub enum Line<'a> {
     },
     /// `--check`: the recogniser is there.
     Ready,
-    /// The picture was written (R24).
+    /// The picture was written.
     Kept,
     /// The run ended without its answer.
     Error(&'a Failure),

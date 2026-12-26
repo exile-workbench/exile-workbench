@@ -1,5 +1,5 @@
-// @layer module. S5 R22 / AC44: the settings write is tmp, fsync, rename; a kill before the rename leaves the old file whole.
-// eslint-disable-next-line no-restricted-imports -- AC44 runs against a real temp data dir (S5 constraints)
+// @layer module. The settings write is tmp, fsync, rename; a kill before the rename leaves the old file whole.
+// eslint-disable-next-line no-restricted-imports -- the test runs against a real temp data dir
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';

@@ -1,4 +1,4 @@
-// @layer module. S6 R27, AC27: the renderer's /config and every /ew/* answer hold no token, and the day's main log holds none after 10 price calls.
+// @layer module. The renderer's /config and every /ew/* answer hold no token, and the day's main log holds none after 10 price calls.
 import { EventEmitter } from 'node:events';
 import {
   appendFileSync,
@@ -127,7 +127,7 @@ describe('ew routes', () => {
     }
     const log = readFileSync(join(rig.logs, DAY_FILE), 'utf8');
     expect(log.match(/ew: POST \/ew\/price -> 200/gu)).toHaveLength(10);
-    // The Rate limiting popup reads /ew/status once a second: an answered read logs nothing (review C1).
+    // The Rate limiting popup reads /ew/status once a second: an answered read logs nothing.
     expect(log).not.toContain('ew: GET /ew/status');
     expect(log).not.toContain(rig.fake.token);
     // APT's own listener never sees /ew/ (its static handler would open the path as a file).
@@ -190,7 +190,7 @@ describe('ew routes', () => {
       'ew: price ask caller=? item=Helmets | Superior Sandsworn Tiara',
     ]);
     expect(lines.join('\n')).not.toContain('Quality');
-    // The daemon stores the caller (in-game 01.11 D7): only a known one is passed on, a forged one never.
+    // The daemon stores the caller: only a known one is passed on, a forged one never.
     expect(rig.priceCallers).toEqual(['quick', null, null]);
   });
 

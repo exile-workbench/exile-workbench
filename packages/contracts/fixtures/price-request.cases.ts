@@ -1,4 +1,4 @@
-// Schema cases of S1 R11 and R17: PriceRequest over the page door's requests and PriceRefusal over its errors, each with the reason R17 gives it.
+// Schema cases: PriceRequest over the page door's requests and PriceRefusal over its errors, each with its reason.
 // A page request names its item text by `itemTextFixture` (a file of the old pricer's tests): asPriceRequest stands a text in for it and adds game.
 import { parseWith } from '../src/common/parse.ts';
 import type { PriceRefusalReason } from '../src/price/refusal.ts';
@@ -47,7 +47,7 @@ export const priceRequestCases: readonly SchemaCase[] = [
         op: 'set',
         value: 'Standard',
       },
-      // S25 R10: poe1 is a game of the union now, so M1's `game poe1` row became a poe2 body with unit `poe1`, refused at the unit.
+      // poe1 is a game of the union, so this row is a poe2 body with unit `poe1`, refused at the unit.
       {
         fixture: 'ringExalted',
         label: 'unit poe1',
@@ -82,7 +82,7 @@ export const priceRequestCases: readonly SchemaCase[] = [
   },
 ] as const;
 
-/** The R17 reason of each `errors` case of the page door's test file (AC17). */
+/** The reason of each `errors` case of the page door's test file. */
 export const PAGE_ERROR_REASONS: Readonly<Record<string, PriceRefusalReason>> = {
   unitAbsent: 'bad-request',
   unitUnknown: 'bad-request',
@@ -111,7 +111,7 @@ const refusalMutations: readonly MutationRow[] = [
   { fixture: 'response', label: 'an unknown member', path: ['status'], op: 'set', value: 503 },
 ] as const;
 
-// One case per errors entry: its response with the R17 reason added (a reason the value names wins, so a mutation reaches it).
+// One case per errors entry: its response with its reason added (a reason the value names wins, so a mutation reaches it).
 const refusalCase = ([label, reason]: readonly [string, PriceRefusalReason]): SchemaCase => ({
   name: `PriceRefusal ${label}`,
   schema: PriceRefusalSchema,

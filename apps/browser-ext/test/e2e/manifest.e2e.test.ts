@@ -1,4 +1,4 @@
-// @layer e2e. S32 R2, R3, R4, R20, AC1, AC3, AC8 (the bundle scan): the build this run made holds exactly the expected manifest, no built file loads remote code or evaluates a string, the content bundle names no storage, pairing key or token header, the GGG API appears only as the tap's filter, in the worker and in the popup, which asks the league lists by it, and the loaded extension's id is EXTENSION_ID.
+// @layer e2e. The build this run made holds exactly the expected manifest, no built file loads remote code or evaluates a string, the content bundle names no storage, pairing key or token header, the GGG API appears only as the tap's filter, in the worker and in the popup, which asks the league lists by it, and the loaded extension's id is EXTENSION_ID.
 import { loadScaledMs, slotPerTest } from '@exile-workbench/config/testing';
 import { readdir, readFile } from 'node:fs/promises';
 import { join, relative } from 'node:path';
@@ -52,7 +52,7 @@ describe('built manifest', () => {
       expect(remote).toEqual([]);
 
       const content = files.filter((f) => f.path.startsWith('content-scripts/'));
-      // Exactly the bundles the manifest's content scripts load (S33 adds pobb.in's).
+      // Exactly the bundles the manifest's content scripts load.
       expect(new Set(content.map((f) => f.path))).toEqual(
         new Set(EXPECTED_MANIFEST.content_scripts.flatMap((script) => script.js)),
       );
@@ -61,7 +61,7 @@ describe('built manifest', () => {
       );
       expect(leaks).toEqual([]);
 
-      // The manifest's host permissions are R2's own; among the code, only the worker and the popup name the API.
+      // Among the code, only the worker and the popup name the API.
       const api = files
         .filter((f) => f.path !== 'manifest.json')
         .map((f) => ({

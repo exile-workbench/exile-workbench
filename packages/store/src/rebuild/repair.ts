@@ -1,4 +1,4 @@
-// Repair from the archive (S9 R27, R28): every derived row of every day file from `from` through the writer, one archive line per op, store-rejected keys skipped, an unfinished run reported as incomplete.
+// Repair from the archive: every derived row of every day file from `from` through the writer, one archive line per op, store-rejected keys skipped, an unfinished run reported as incomplete.
 import type Database from 'better-sqlite3';
 import { z } from 'zod';
 import { parseJson } from '@exile-workbench/contracts';
@@ -18,7 +18,7 @@ export type RebuildDeps = {
   readonly clocks: StoreClocks;
   readonly logger: StoreLogger;
   readonly yieldMacrotask: () => Promise<void>;
-  /** Checked before each chunk and each op (R29): true reads and queues nothing more. */
+  /** Checked before each chunk and each op: true reads and queues nothing more. */
   readonly stopped: () => boolean;
   /** Defaults to DERIVERS. */
   readonly derivers?: readonly Deriver<DerivedRow>[];
@@ -30,7 +30,7 @@ type RepairRefusal = {
   readonly offset: number;
   readonly error: StoreWriteError;
 };
-/** Set when the run did not finish: a later repair or unclean start resumes, every op is idempotent (R27). */
+/** Set when the run did not finish: a later repair or unclean start resumes, every op is idempotent. */
 type RepairIncomplete = {
   readonly reason: string;
   readonly file: string | null;
@@ -48,7 +48,7 @@ export type RepairPlan = { readonly deriver: Deriver<DerivedRow>; readonly from:
 
 const DAY_FILE = /^(\d{4}-\d{2}-\d{2})\.jsonl$/u;
 const REJECTED_FILE = /^store-rejected: (store-rejected\/[^:\s]+): /u;
-// R28: a queue_full answer waits 1000 ms, doubling to at most 30000 ms, at most 10 tries per op.
+// A queue_full answer waits 1000 ms, doubling to at most 30000 ms, at most 10 tries per op.
 const FIRST_WAIT_MS = 1000;
 const MAX_WAIT_MS = 30_000;
 const MAX_TRIES = 10;
@@ -92,7 +92,7 @@ class Incomplete extends Error {
   }
 }
 
-/** D6: an unreadable store-rejected file stops the run before any op, its file named. */
+/** An unreadable store-rejected file stops the run before any op, its file named. */
 const rejectedOf = async (deps: RebuildDeps, plan: RepairPlan): Promise<ReadonlySet<string>> => {
   try {
     return await readRejectedKeys({
@@ -128,7 +128,7 @@ const workOf = async (deps: RebuildDeps, plans: readonly RepairPlan[]): Promise<
   return work;
 };
 
-/** R28: only store.queue_full is retried, on the injected clock. 'stopped' when stopped() turned true before a try. */
+/** Only store.queue_full is retried, on the injected clock. 'stopped' when stopped() turned true before a try. */
 const submitRetried = async (
   deps: RebuildDeps,
   op: DerivedOp,
@@ -214,7 +214,7 @@ class RepairRun {
     }
   }
 
-  /** One line, one op, its submit awaited before the next line. A rejected-key line is skipped (AC35). */
+  /** One line, one op, its submit awaited before the next line. A rejected-key line is skipped. */
   private async feedLine(work: Work, line: PacedLine): Promise<number> {
     if (this.incomplete !== null || work.rejected.has(archiveKey(line.ref.file, line.ref.offset))) {
       return 0;
@@ -255,13 +255,13 @@ class RepairRun {
   }
 }
 
-/** The loop repair and the tail repair share (R28, R29). A throw becomes `incomplete`, never a success. */
+/** The loop repair and the tail repair share. A throw becomes `incomplete`, never a success. */
 export const runRepair = async (
   deps: RebuildDeps,
   plans: readonly RepairPlan[],
 ): Promise<RepairReport> => new RepairRun(deps).run(plans);
 
-/** R28: every deriver's day files from `from`, rows inserted per file. */
+/** Every deriver's day files from `from`, rows inserted per file. */
 export const repairFromArchive = async (
   deps: RebuildDeps,
   from: string | null,

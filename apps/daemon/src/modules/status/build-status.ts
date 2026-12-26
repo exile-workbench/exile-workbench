@@ -1,4 +1,4 @@
-// buildStatus (S1 R18, R19): the strict Status from synchronous in-memory reads, a throwing part shown as its empty value with its owner module failed.
+// buildStatus: the strict Status from synchronous in-memory reads, a throwing part shown as its empty value with its owner module failed.
 import type {
   BankStatus,
   Result,
@@ -16,37 +16,37 @@ type DaemonSelf = {
   readonly ready: boolean;
 };
 
-/** Every read is synchronous and in memory: none may touch the disk or the store (R18). */
+/** Every read is synchronous and in memory: none may touch the disk or the store. */
 export type StatusSources = {
   readonly daemon: () => DaemonSelf;
   readonly config: () => Status['config'];
   readonly session: () => boolean;
-  /** PROPOSED 11.12.2026: true = a stored cookie the site refused; undefined (or absent) = the member left out. */
+  /** True = a stored cookie the site refused; undefined (or absent) = the member left out. */
   readonly sessionRefused?: () => Status['sessionRefused'];
   readonly store: () => StoreHealth | null;
-  /** S25 R11: the PoE1 store's health, null when its open failed; undefined (or absent) = a PoE2-only daemon, the member left out. */
+  /** The PoE1 store's health, null when its open failed; undefined (or absent) = a PoE2-only daemon, the member left out. */
   readonly storePoe1?: () => StoreHealth | null | undefined;
 
-  /** S48 R11: the plugins' counts; absent (or undefined) = the member left out. */
+  /** The plugins' counts; absent (or undefined) = the member left out. */
   readonly plugins?: () => Status['plugins'];
   readonly bank: () => BankStatus | null;
   readonly modules: () => readonly ModuleRow[];
   readonly workers: () => readonly WorkerStatus[];
-  /** S8 spec Q9. Absent reads null, as with no ninja module. */
+  /** Absent reads null, as with no ninja module. */
   readonly ninja?: () => Status['ninja'];
-  /** S13 R40: the drain's memory. Absent reads null, as with no liquidity module. */
+  /** The drain's memory. Absent reads null, as with no liquidity module. */
   readonly liquidity?: () => Status['liquidity'];
-  /** S30 R1: PoE1's drain, null with none; undefined (or absent) = no liquidity module, the member left out. */
+  /** PoE1's drain, null with none; undefined (or absent) = no liquidity module, the member left out. */
   readonly liquidityPoe1?: () => Status['liquidityPoe1'];
-  /** S16 R37: both games' league watches; undefined (or absent) = no settings module, the member left out. */
+  /** Both games' league watches; undefined (or absent) = no settings module, the member left out. */
   readonly leagues?: () => Status['leagues'];
   readonly game: () => Status['game'];
   readonly violations: () => Status['contracts']['violations'];
-  /** S34 R10: the agent doors' counters; undefined (or absent) = no agent module, the member left out. */
+  /** The agent doors' counters; undefined (or absent) = no agent module, the member left out. */
   readonly agent?: () => Status['agent'];
 };
 
-// The module whose row a throwing source fails (R18). The daemon's own reads belong to the status module.
+// The module whose row a throwing source fails. The daemon's own reads belong to the status module.
 const OWNER = {
   daemon: 'status',
   config: 'status',
@@ -78,7 +78,7 @@ const NO_GAME = { running: null, reportedAtMs: null } as const satisfies Status[
 
 const noNinja = (): Status['ninja'] => null;
 const notRefused = (): undefined => undefined;
-/** PROPOSED 11.12.2026: the member only when true, so every Status without a refused cookie stays as it was. */
+/** The member only when true, so every Status without a refused cookie stays as it was. */
 const refusedPart = (refused: Status['sessionRefused']): Pick<Status, 'sessionRefused'> =>
   refused === undefined ? {} : { sessionRefused: refused };
 const noStorePoe1 = (): undefined => undefined;
@@ -125,7 +125,7 @@ const failRows = (
   return shown;
 };
 
-// S48 R11: the daemon always sends the counts; a view without them leaves them out.
+// The daemon always sends the counts; a view without them leaves them out.
 const countParts = (plugins: Status['plugins']): Pick<Status, 'plugins'> =>
   plugins === undefined ? {} : { plugins };
 
@@ -172,22 +172,22 @@ export const buildStatus = (sources: StatusSources): Status => {
     session,
     ...refusedPart(sessionRefused),
     store,
-    // S25 R11: the daemon always sends it (null when the PoE1 store did not open, or its read threw).
+    // The daemon always sends it (null when the PoE1 store did not open, or its read threw).
     ...(storePoe1 === undefined ? {} : { storePoe1 }),
     ...counts,
     modules: failRows(rows, failures),
     workers,
     ninja,
     liquidity,
-    // S30 R1: sent while the liquidity module runs (null with no PoE1 drain, or its read threw).
+    // Sent while the liquidity module runs (null with no PoE1 drain, or its read threw).
     ...(liquidityPoe1 === undefined ? {} : { liquidityPoe1 }),
     budget,
     paused: null,
     game,
     contracts: { violations },
-    // S34 R10: sent while the agent module runs.
+    // Sent while the agent module runs.
     ...(agent === undefined ? {} : { agent }),
-    // S16 R37: sent while the settings module runs.
+    // Sent while the settings module runs.
     ...(leagues === undefined ? {} : { leagues }),
   };
 };

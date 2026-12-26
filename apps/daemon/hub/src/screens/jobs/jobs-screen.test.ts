@@ -1,4 +1,4 @@
-// @layer unit. S15a AC24, AC25, AC27, AC28 (the screen part), R3, R23, R24, R27: the Jobs screen over a fake HUB_DEPS that routes and records every request.
+// @layer unit. The Jobs screen over a fake HUB_DEPS that routes and records every request.
 // @vitest-environment happy-dom
 import type { VueWrapper } from '@vue/test-utils';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';

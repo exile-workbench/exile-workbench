@@ -1,4 +1,4 @@
-// @layer unit. S16 R50, R51, R54: what the launcher's wiring hands the login window and the Configure page. A fake builder and window; the window itself is login-window.e2e.test.ts's.
+// @layer unit. What the launcher's wiring hands the login window and the Configure page. A fake builder and window; the window itself is login-window.e2e.test.ts's.
 import { describe, expect, it } from 'vitest';
 import type { LauncherWindow } from './configure-window.ts';
 import type { TradeLoginDeps } from './login-window.ts';

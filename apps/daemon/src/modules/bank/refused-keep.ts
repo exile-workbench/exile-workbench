@@ -1,4 +1,4 @@
-// S2 R35 across a restart: the refused keys in S5's meta, saved under an HMAC-SHA-256 of the own stored session with a
+// The refused keys across a restart: kept in the store's meta, saved under an HMAC-SHA-256 of the own stored session with a
 // per-install random key (the daemon token's file path, `bank-refused-key`), never the value and never a bare hash.
 import { createHmac } from 'node:crypto';
 import type { Meta } from '@exile-workbench/store';
@@ -13,11 +13,11 @@ import { createTokenDeps, loadOrCreateToken } from '../../start/token.ts';
 /** The per-install key's file in the data folder: made once with a user-only ACL, never logged. */
 const KEY_FILE = 'bank-refused-key';
 
-/** S5 meta key of an identity's refused keys, beside the bank's own rows. */
+/** The store meta key of an identity's refused keys, beside the bank's own rows. */
 const refusedKey = (identity: string): string => `bank_refused:${identity}`;
 
 /**
- * `dataDir`'s key: when it cannot be read or made, nothing is saved or restored (as before W5). A row saved under the
+ * `dataDir`'s key: when it cannot be read or made, nothing is saved or restored. A row saved under the
  * old unsalted hash never matches, so the first request after the upgrade is sent once more.
  */
 export const refusedKeepOf = async (

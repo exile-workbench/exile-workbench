@@ -1,10 +1,10 @@
-// The daemon's view of itself (S1 R18, S7 R7): what GET /status reads per request, from memory only. The store's health is measured off the request path.
+// The daemon's view of itself: what GET /status reads per request, from memory only. The store's health is measured off the request path.
 import type { Status, StoreHealth } from '@exile-workbench/contracts';
 import type { Clock } from './adapters/clock.ts';
 import type { DaemonView } from './define-module.ts';
 import type { RegistryRow } from './modules.ts';
 
-/** S5's store as the status part sees it: `health()` measures, so only `refresh` calls it. */
+/** The store as the status part sees it: `health()` measures, so only `refresh` calls it. */
 export type StoreHealthSource = { readonly health: () => StoreHealth };
 
 export type StorePart = {
@@ -28,7 +28,7 @@ export const createStorePart = (source: StoreHealthSource | null): StorePart => 
   };
 };
 
-/** S1 Status.store: S5's health() (memory only) re-read at the /status poll cadence (S5 R21 table). */
+/** The contract Status.store: the store's health() (memory only) re-read at the /status poll cadence. */
 const STORE_REFRESH_MS = 5000;
 
 type StoreRefreshDeps = {
@@ -74,10 +74,10 @@ export type DaemonViewDeps = {
   readonly state: { readonly port: number; readonly ready: boolean };
   readonly rows: readonly RegistryRow[];
   readonly store: StorePart;
-  /** S25 R6, R11: the PoE1 store's part, null when its open failed; absent = a PoE2-only view (the member left out). */
+  /** The PoE1 store's part, null when its open failed; absent = a PoE2-only view (the member left out). */
   readonly storePoe1?: StorePart | null;
 
-  /** S48 R11: the plugins' counts; absent = a view without them (the member left out). */
+  /** The plugins' counts; absent = a view without them (the member left out). */
   readonly pluginCounts?: (() => NonNullable<DaemonView['plugins']>) | undefined;
 };
 
@@ -95,7 +95,7 @@ export const createDaemonView =
     modules: deps.rows.map((row) => ({ ...row })),
   });
 
-/** The stores' health parts on their refresh timers (S25 R6: PoE1's null when it did not open), each stop handed to `onStop`. */
+/** The stores' health parts on their refresh timers (PoE1's null when it did not open), each stop handed to `onStop`. */
 export const keepHealthParts = (
   sources: { readonly store: StoreHealthSource; readonly poe1: StoreHealthSource | null },
   deps: Omit<StoreRefreshDeps, 'source'>,

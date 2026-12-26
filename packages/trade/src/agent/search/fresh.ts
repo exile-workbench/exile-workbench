@@ -1,4 +1,4 @@
-// S34 R5, R6, R15: the search door's sends through the game's trade client (priority `agent`, origin `agent-search`, so
+// The search door's sends through the game's trade client (priority `agent`, origin `agent-search`, so
 // each answer is recorded as every request is), and the one reading of a client error as the door's failure.
 import type { Game, Trade2Listing } from '@exile-workbench/contracts';
 import type { RefusalReason } from '../../bank/types.ts';
@@ -11,14 +11,14 @@ export type SearchSender = Pick<Trade2Client, 'search' | 'fetch'>;
 
 const AGENT_SEARCH_CALL = { priority: 'agent', origin: 'agent-search' } as const;
 
-/** R6: a 429's retry is never under a second, whatever the gate answers. */
+/** A 429's retry is never under a second, whatever the gate answers. */
 const RATE_LIMIT_FLOOR_MS = 1000;
 
 export type FailureContext = {
   readonly game: Game;
-  /** S2's gate for the family after a GGG 429 (ms). */
+  /** The bank's gate for the family after a GGG 429 (ms). */
   readonly gateMs: (family: 'search' | 'fetch') => number;
-  /** The session values GGG may echo: scrubbed before any cut (S35 R5). */
+  /** The session values GGG may echo: scrubbed before any cut. */
   readonly secrets: readonly string[];
 };
 
@@ -63,7 +63,7 @@ const refusedFailure = (
   }
 };
 
-/** R6's rows for one client error of a `family` send. */
+/** The rows for one client error of a `family` send. */
 export const failureOf = (
   error: ClientError,
   family: 'search' | 'fetch',
@@ -95,10 +95,10 @@ export const failureOf = (
     : { kind: 'trade-error', message };
 };
 
-/** R11 (D-S34-4): the text of a body that is not `securable`, both games. */
+/** The text of a body that is not `securable`, both games. */
 export const NOT_SECURABLE = 'bad agent search: query.status.option must be "securable"';
 
-/** R15: a bank-refused fetch reads `Retry after <n> seconds` (the old PoB client waits it out by this text); any other its refusal's text. */
+/** A bank-refused fetch reads `Retry after <n> seconds` (the old PoB client waits it out by this text); any other its refusal's text. */
 export const fetchErrorOf = (failure: AgentFailure): string => {
   const answer = toAgentAnswer(failure);
   return failure.kind === 'bank-refused' && answer.body.retryAfterSec !== undefined
@@ -111,7 +111,7 @@ export type Sent<T> =
 
 type SendOptions = {
   readonly league: string;
-  /** The daemon's stop: a granted request completes and is archived (R7). */
+  /** The daemon's stop: a granted request completes and is archived. */
   readonly stop: AbortSignal;
   /** The caller's and the deadline's: aborts only a grant still queued, so it is withdrawn unsent. */
   readonly withdraw: AbortSignal;

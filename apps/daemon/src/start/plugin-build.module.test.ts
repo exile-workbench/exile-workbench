@@ -1,4 +1,4 @@
-// @layer module. S48 R29, R30, R35, R36 / AC24, AC40: a plugin of the composed daemon reads the build the pob module keeps, and the characters of both sources.
+// @layer module. A plugin of the composed daemon reads the build the pob module keeps, and the characters of both sources.
 import { parseJsonText } from '@exile-workbench/contracts';
 import type { PluginContext, PluginDefinition } from '@exile-workbench/plugin-api';
 import { afterEach, describe, expect, it } from 'vitest';

@@ -1,4 +1,4 @@
-// @layer unit. S15c R18, AC23: Item, Dust and Meta paint their not-built note and read nothing.
+// @layer unit. Item, Dust and Meta paint their not-built note and read nothing.
 // @vitest-environment happy-dom
 import { mount } from '@vue/test-utils';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';

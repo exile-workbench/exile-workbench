@@ -1,5 +1,5 @@
-// @layer module. S23 R7, AC29: an APT bundle that throws at load leaves gameDataOf('poe1') Err with one
-// game-data.poe1-init-failed line naming the cause, and gameDataOf('poe2') Ok. S7 R9: the line EE2 writes at each start of our own stub is no news.
+// @layer module. An APT bundle that throws at load leaves gameDataOf('poe1') Err with one
+// game-data.poe1-init-failed line naming the cause, and gameDataOf('poe2') Ok. The line EE2 writes at each start of our own stub is no news.
 import type { Result } from '@exile-workbench/contracts';
 import type { GameData } from '@exile-workbench/game-data';
 import { describe, expect, it } from 'vitest';

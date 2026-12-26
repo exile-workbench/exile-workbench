@@ -1,5 +1,5 @@
-// The settings module (S16 R1 to R6): GET /settings and PUT /settings/:section, the one writer of settings.json. Optional: a failed register never blocks the start.
-// S16 R36-R39 (amendment of 09.12.2026): the league watch over both games' trade-site lists and the switch and dismiss routes.
+// The settings module: GET /settings and PUT /settings/:section, the one writer of settings.json. Optional: a failed register never blocks the start.
+// The league watch over both games' trade-site lists and the switch and dismiss routes.
 import type { Game, Result } from '@exile-workbench/contracts';
 import type { ClientError } from '@exile-workbench/trade';
 import { z } from 'zod';
@@ -22,7 +22,7 @@ import { registerSettingsRoutes } from './routes.ts';
 import { scheduleLeagueReads } from './league-reads.ts';
 import { sectionsOf } from './sections.ts';
 
-/** R2: only this module's context carries the writer. */
+/** Only this module's context carries the writer. */
 const hasUpdate = (file: SettingsFileReader | SettingsFile): file is SettingsFile =>
   'update' in file;
 
@@ -41,7 +41,7 @@ const errorTextOf = (error: ClientError): string => {
   }
 };
 
-/** R36's schedule reads at `agent` through the memo; R38's forced read rides the click's priority past it. */
+/** The schedule reads at `agent` through the memo; the forced read rides the click's priority past it. */
 const CALL_OF = {
   watch: { priority: 'agent', origin: ORIGIN },
   switch: { priority: 'click', origin: ORIGIN, reread: true },
@@ -49,12 +49,12 @@ const CALL_OF = {
 
 type Ctx = Pick<BaseContext, 'peers' | 'leagueOf' | 'poe2League' | 'clock' | 'store' | 'logger'>;
 
-/** R36: a game's list through its trade client (the memo and the bank), never another path. */
+/** A game's list through its trade client (the memo and the bank), never another path. */
 const readListOf =
   (ctx: Ctx, signal: AbortSignal) =>
   async (game: Game, mode: ListReadMode): Promise<Result<ListRead, string>> => {
     const call = { ...CALL_OF[mode], signal };
-    // Each game's answer shape: PoE2's { result }, PoE1's bare list (S22 R6).
+    // Each game's answer shape: PoE2's { result }, PoE1's bare list.
     const read =
       game === 'poe2'
         ? await ctx.peers
@@ -100,7 +100,7 @@ const leagueOfCtx =
   (game: Game): string | null =>
     ctx.leagueOf?.(game) ?? (game === 'poe2' ? ctx.poe2League() : null);
 
-/** A5: the dismissed name per game, held in memory, stored in PoE2's meta. */
+/** The dismissed name per game, held in memory, stored in PoE2's meta. */
 const dismissedOf = (ctx: Ctx) => {
   const read = (game: Game): string | null => {
     const got = ctx.store.meta.get(DISMISSED_KEY(game));
@@ -131,7 +131,7 @@ export const settingsModule = defineModule({
       sections: sectionsOf(file.schemas),
       publish: ctx.bus.publish,
     });
-    // S48 R12: the Plugins screen writes the `plugins` section through these routes.
+    // The Plugins screen writes the `plugins` section through these routes.
     ctx.hub.screen({
       id: 'plugins',
       section: 'run',
@@ -161,7 +161,7 @@ export const settingsModule = defineModule({
       leagueOf,
       publish: ctx.bus.publish,
     });
-    // R36: at register, then every LEAGUE_READ_EVERY_MS; a read in flight ends with the module's stop.
+    // At register, then every LEAGUE_READ_EVERY_MS; a read in flight ends with the module's stop.
     const stopReads = scheduleLeagueReads({
       refresh: watch.refresh,
       setTimer: ctx.clock.setTimer,

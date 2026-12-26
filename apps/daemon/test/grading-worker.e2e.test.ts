@@ -1,5 +1,5 @@
-// @layer e2e. S18 R29, AC28: the bundle the vitest global setup builds keeps DuckDB out of daemon.mjs, ships grading-worker.mjs with its rule folder, and the worker on the pinned node.exe grades a seeded temp data folder into one report.
-// eslint-disable-next-line no-restricted-imports -- AC28 reads the built dist/ and its own temp data folder's report
+// @layer e2e. The bundle the vitest global setup builds keeps DuckDB out of daemon.mjs, ships grading-worker.mjs with its rule folder, and the worker on the pinned node.exe grades a seeded temp data folder into one report.
+// eslint-disable-next-line no-restricted-imports -- reads the built dist/ and its own temp data folder's report
 import { access, mkdtemp, readdir, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -57,7 +57,7 @@ describe('grading worker bundle', () => {
     'dist/daemon.mjs holds no @duckdb/, dist/grading-worker.mjs and dist/grading/rules.lock.json exist, and the worker under the pinned node.exe over a seeded temp data folder exits 0 and writes one report',
     async (context) => {
       if (!(await exists(NODE_EXE))) {
-        // eslint-disable-next-line vitest/no-disabled-tests -- AC28: no pinned node.exe is 'did not run', a skip naming the path, never a pass
+        // eslint-disable-next-line vitest/no-disabled-tests -- no pinned node.exe is 'did not run', a skip naming the path, never a pass
         context.skip(`did not run: ${NODE_EXE} is missing (node scripts/fetch-node.mjs)`);
         return;
       }

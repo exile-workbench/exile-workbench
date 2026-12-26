@@ -1,4 +1,4 @@
-// @layer unit. S21 R8, AC7: PriceProgressSchema accepts its frames, refuses each bad row at its path, and its largest frame fits the bus.
+// @layer unit. PriceProgressSchema accepts its frames, refuses each bad row at its path, and its largest frame fits the bus.
 import { readFixture } from '@exile-workbench/config/testing';
 import { describe, expect, it } from 'vitest';
 import { PRICE_PROGRESS_FRAMES, priceProgressCases } from '../../fixtures/all-cases.ts';

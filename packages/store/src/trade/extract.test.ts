@@ -1,4 +1,4 @@
-// @layer unit. S5 R11, data listing_snapshots: mod_lines order and shape, seller_online, flags.
+// @layer unit. mod_lines order and shape, seller_online, flags.
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';
 import { parseJson } from '@exile-workbench/contracts';

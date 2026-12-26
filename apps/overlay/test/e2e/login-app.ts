@@ -1,4 +1,4 @@
-// The hidden login window for login-window.e2e.test.ts (S16 AC52 to AC56): bundles login-main.ts, starts it in Electron over the servers of login-servers.ts and hands back the pages' CDP sessions and what main saw. Exports bundleLogin, launchLogin.
+// The hidden login window for login-window.e2e.test.ts: bundles login-main.ts, starts it in Electron over the servers of login-servers.ts and hands back the pages' CDP sessions and what main saw. Exports bundleLogin, launchLogin.
 import {
   existsSync,
   mkdirSync,
@@ -47,7 +47,7 @@ export const bundleLogin = async (): Promise<string> => {
   return outfile;
 };
 
-// S16 R57: a live stub proxy knows the site by its name alone; with a dead one the loopback address shows a direct fallback.
+// A live stub proxy knows the site by its name alone; with a dead one the loopback address shows a direct fallback.
 const siteOf = (
   { site, proxy }: LoginServers,
   setup: LoginSetup,
@@ -180,7 +180,7 @@ export type LoginAppRun = Pick<
     readonly stop: () => Promise<void>;
   };
 
-/** S16 R59: the address bar is a page of its own beside the site's. */
+/** The address bar is a page of its own beside the site's. */
 export const onBar = (url: string): boolean => url.startsWith('data:text/html');
 
 /** Types an address in the bar as the user does and presses Go. */

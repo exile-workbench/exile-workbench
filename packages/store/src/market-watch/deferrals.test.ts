@@ -1,4 +1,4 @@
-// @layer unit (in-memory SQLite migrated with every module's folders, the ops run on the guarded writer handle). S12b R7, AC27: the deferral upserts and their read.
+// @layer unit (in-memory SQLite migrated with every module's folders, the ops run on the guarded writer handle). The deferral upserts and their read.
 import { fileURLToPath } from 'node:url';
 import type Database from 'better-sqlite3';
 import { describe, expect, it, vi } from 'vitest';
@@ -135,7 +135,7 @@ describe('market-watch deferrals', () => {
         'liquidity',
         'market-watch',
         'stash',
-        // S35 R12: the builds upserts by old id.
+        // The builds upserts by old id.
         'builds',
       ]),
     );

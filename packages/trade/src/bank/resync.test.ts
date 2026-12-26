@@ -1,4 +1,4 @@
-// @layer unit. Resync of a family's windows to an answer's headers (R5): AC7 the delta rule and its idempotence, AC8 the cold seed's first header set.
+// @layer unit. Resync of a family's windows to an answer's headers: the delta rule and its idempotence, the cold seed's first header set.
 import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import type { ParsedRate, ParsedWindow } from './headers.ts';

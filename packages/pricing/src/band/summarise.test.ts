@@ -1,4 +1,4 @@
-// @layer unit. S4 Task 5 (R25-R30 / AC28-AC31): conversion, the MAD filter, band, mode, freshness and tau*.
+// @layer unit. Conversion, the MAD filter, band, mode, freshness and tau*.
 import {
   CurrencyIdSchema,
   ListingIdSchema,
@@ -89,7 +89,7 @@ describe('chaos conversion', () => {
       expect(seen).not.toContain(unpriced);
     }
     expect(s.droppedMine).toBe(1);
-    // Undated asks are never fresh: the page is stale too (R29).
+    // Undated asks are never fresh: the page is stale too.
     expect(s.warnings).toStrictEqual([
       'listings left out because poe.ninja has no rate for their currency: 5, in annul (1), exalted (2), orb-z (1), orba (1)',
       'Listing age unknown: none of the 5 similar items has a readable date, so none is proven old. They are still for sale, so expect no more than this. The cheapest asks 10 chaos. How fast it sells is not known.',
@@ -124,7 +124,7 @@ describe('summarise fixtures', () => {
       );
       const got = pinned(summarise(listings, { nowMs: inputs.nowMs, rates, ownAccounts: [] }));
       const old = answers[i]?.expected;
-      // R29 departs from the old pricer (ADR-0011): its stale pages answered insufficient_data, ours stay ok.
+      // This departs from the old pricer (ADR-0011): its stale pages answered insufficient_data, ours stay ok.
       // The fixture bytes stay the old pricer's (PROVENANCE.md), the departure is applied here.
       const expected = old?.stale === true ? { ...old, status: 'ok' } : old;
       // toStrictEqual compares numbers with Object.is: === for every non-NaN number.
@@ -149,7 +149,7 @@ describe('summarise PoE2 ring page', () => {
     expect(s.comparables).toBe(10);
     expect(s.freshCount).toBe(0);
     expect(s.stale).toBe(true);
-    // The old door answered insufficient_data here (door.json); R29 keeps it ok (ADR-0011).
+    // The old door answered insufficient_data here (door.json); ours stays ok (ADR-0011).
     expect(s.status).toBe('ok');
     expect(String(s.marketAsks)).toBe('0.9763060000000001');
   });

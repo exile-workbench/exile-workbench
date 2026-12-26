@@ -1,4 +1,4 @@
-// @layer module. S20 R30, AC23: main's /ew/my-market reads reach the daemon's two stored-row routes for PoE2 with the token, any other query, method or page is refused with nothing sent, and no trade route is ever asked.
+// @layer module. main's /ew/my-market reads reach the daemon's two stored-row routes for PoE2 with the token, any other query, method or page is refused with nothing sent, and no trade route is ever asked.
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { aptServer, type AptServer, type Ask } from '../../test/apt-server.ts';
 import { clientOnFake } from '../../test/fake-daemon-client.ts';

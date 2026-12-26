@@ -1,4 +1,4 @@
-// The user action `set-clipboard { text }` (S6 R13, patch apt/0004): main writes `text` to the system clipboard. Electron's main-process clipboard needs no focused window, so the panel's auto-copy works while the overlay lacks focus, where the renderer's `navigator.clipboard` is refused.
+// The user action `set-clipboard { text }` (patch apt/0004): main writes `text` to the system clipboard. Electron's main-process clipboard needs no focused window, so the panel's auto-copy works while the overlay lacks focus, where the renderer's `navigator.clipboard` is refused.
 import electron from 'electron';
 
 const USER_ACTION = 'CLIENT->MAIN::user-action';
@@ -28,7 +28,7 @@ const textOf = (payload: unknown): string | null => {
 /**
  * Registers the action on APT's pipe. Other user actions, and a payload without a string `text`, are left alone. While a
  * price press reads the clipboard `held` keeps the text and answers true: written now it would hide the newer copy; the
- * reader writes it when the press brings no copy (S6 R47).
+ * reader writes it when the press brings no copy.
  */
 export const attachSetClipboard = (
   bus: UserActionBus,

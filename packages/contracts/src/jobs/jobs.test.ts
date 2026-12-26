@@ -1,4 +1,4 @@
-// @layer unit. S10 R1, R20, R21: the worker row, the runs query and the two job answers parse strict and refuse their mutations at their paths.
+// @layer unit. The worker row, the runs query and the two job answers parse strict and refuse their mutations at their paths.
 import { describe, expect, it } from 'vitest';
 import {
   jobRunRowCase,

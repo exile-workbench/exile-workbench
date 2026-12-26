@@ -1,4 +1,4 @@
-// @layer module. S29 R9-R11, AC6, AC8, AC12: the walk over the synthetic 4-tab stash, its close and its event.
+// @layer module. The walk over the synthetic 4-tab stash, its close and its event.
 import type { StashSnapshotEvent } from '@exile-workbench/contracts';
 import type { TestStore } from '@exile-workbench/store/testing';
 import { afterEach, describe, expect, it, vi } from 'vitest';

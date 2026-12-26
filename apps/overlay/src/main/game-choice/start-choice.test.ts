@@ -1,4 +1,4 @@
-// @layer unit. (S24 R20 amended): the first start with no choice file, no flag and no single game running
+// @layer unit. The first start with no choice file, no flag and no single game running
 // runs poe1 and asks PoE1 or PoE2 once after ready; the answer is the choice, PoE2 relaunches through the tray's switch,
 // a closed box keeps poe1. A choice file on disk never asks. Fake Electron app, open windows, disk and question.
 import { afterEach, describe, expect, it } from 'vitest';

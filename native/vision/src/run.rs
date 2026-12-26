@@ -1,4 +1,4 @@
-//! One run of the program over its ports (S39, "The program's contract").
+//! One run of the program over its ports.
 use crate::args::{self, Command, Source};
 use crate::keep;
 use crate::output::{ErrorCode, Failure, Line, write_line};
@@ -13,7 +13,7 @@ use std::time::SystemTime;
 
 /// The exit code when stdout is gone: nobody reads the answer.
 const STDOUT_GONE: u8 = 2;
-/// The verdict that writes the picture (R24).
+/// The verdict that writes the picture.
 const KEEP: &str = "keep";
 /// No verdict is longer: a caller that sends no line end cannot fill the memory.
 const VERDICT_LIMIT: u64 = 64;

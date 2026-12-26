@@ -1,4 +1,4 @@
-// @layer module (createServer's guards and inject over fake ports). S15b AC5-AC7, R5-R7: GET /hub/data/my-market/items.
+// @layer module (createServer's guards and inject over fake ports). GET /hub/data/my-market/items.
 import { readFixture } from '@exile-workbench/config/testing';
 import {
   ApiErrorSchema,
@@ -51,11 +51,11 @@ const listing = (
         },
 });
 
-// An archived fetch record line: S3's record whose body is the fetch answer text.
+// An archived fetch record line: the trade client's record whose body is the fetch answer text.
 const lineOf = (result: readonly unknown[]): string =>
   JSON.stringify({ body: JSON.stringify({ result }) });
 
-// S1's recorded securable fetch page: its result entries, as the archive holds them.
+// The contract's recorded securable fetch page: its result entries, as the archive holds them.
 const recordedResult = (): readonly unknown[] => {
   const record = parseJson(
     readFixture('packages/contracts/fixtures/trade2/f/fetch-securable.json'),

@@ -1,6 +1,6 @@
-// The scripted trade2 market of ADR-0008 (test-only, S12a constraints): a fake ownShopSearch and fetch over a listing
+// The scripted trade2 market of ADR-0008 (test-only): a fake ownShopSearch and fetch over a listing
 // list, pages by price sort and inclusive `min` cursor, scripted refusals and null fetch entries, every call counted.
-// It holds no network import (AC36).
+// It holds no network import.
 import {
   CurrencyIdSchema,
   ListingIdSchema,

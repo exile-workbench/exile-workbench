@@ -1,4 +1,4 @@
-// The game-data start step (S6 R14, Q2, S23 R7): each game's GameData over the data folder, built eagerly once; a failed init is a value, the start goes on.
+// The game-data start step: each game's GameData over the data folder, built eagerly once; a failed init is a value, the start goes on.
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { Game, Result } from '@exile-workbench/contracts';
@@ -7,7 +7,7 @@ import { readDataFile } from '../adapters/fs.ts';
 
 /**
  * Where game-data's files are: `dir` holds `data/poe2` and `data/poe1`, `bundleUrl` is EE2's core with its `data/` beside
- * it, `aptBundleUrl` APT's core with its own `data/` beside it (S23 R4). No `aptBundleUrl` = no PoE1 game data.
+ * it, `aptBundleUrl` APT's core with its own `data/` beside it. No `aptBundleUrl` = no PoE1 game data.
  */
 export type GameDataFiles = {
   readonly dir: string;
@@ -26,7 +26,7 @@ const initFailed = (error: unknown): Result<GameData, string> => ({
 const CONSOLE_METHODS = ['error', 'warn', 'log', 'info'] as const;
 
 // EE2's init writes to the console (its stubbed trade data): while it runs those lines go to the daemon log,
-// so stderr keeps only the daemon's own lines (S7 R9). The start awaits the init before anything else runs.
+// so stderr keeps only the daemon's own lines. The start awaits the init before anything else runs.
 const consoleTo = async <T>(log: (line: string) => void, run: () => Promise<T>): Promise<T> => {
   const target = console;
   const saved = CONSOLE_METHODS.map((method) => [method, target[method].bind(target)] as const);
@@ -100,7 +100,7 @@ export const gameDataLog =
     }
   };
 
-/** Q2: built eagerly, once, before any module registers; a failed init leaves `price` failed and the start goes on. */
+/** Built eagerly, once, before any module registers; a failed init leaves `price` failed and the start goes on. */
 const loadGameData = async (
   files: GameDataFiles,
   logger: GameDataLogger,
@@ -119,7 +119,7 @@ const causeOf = (error: unknown): string =>
     : messageOf(error);
 
 /**
- * S23 R7: the PoE1 GameData over APT's core, built once at start; a bundle that fails to load or init is a value and one
+ * The PoE1 GameData over APT's core, built once at start; a bundle that fails to load or init is a value and one
  * `game-data.poe1-init-failed` line, and PoE2 is untouched.
  */
 export const loadPoe1GameData = async (
@@ -149,13 +149,13 @@ export const loadPoe1GameData = async (
   return gameData;
 };
 
-/** S23 R7: `ctx.gameDataOf`: each game's GameData or its init error. */
+/** `ctx.gameDataOf`: each game's GameData or its init error. */
 export const gameDataOfFrom =
   (games: { readonly [G in Game]: Result<GameData, string> }) =>
   (game: Game): Result<GameData, string> =>
     games[game];
 
-/** S6 R14, S23 R7: each game's GameData, built once at start; a PoE1 init error leaves PoE2 as it was. */
+/** Each game's GameData, built once at start; a PoE1 init error leaves PoE2 as it was. */
 export const loadGamesData = async (files: GameDataFiles, logger: GameDataLogger) => {
   const gameData = await loadGameData(files, logger);
   const poe1 = await loadPoe1GameData(files, logger);

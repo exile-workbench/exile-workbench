@@ -1,4 +1,4 @@
-// @layer unit. Describe and the account check over the scripted trade2 market (S12a R13, R14, AC13, AC15).
+// @layer unit. Describe and the account check over the scripted trade2 market.
 import { ListingIdSchema, LeagueIdSchema, type ListingId } from '@exile-workbench/contracts';
 import type { OwnAsk, ShopWatchStore } from '@exile-workbench/store';
 import type { ClientError } from '@exile-workbench/trade';

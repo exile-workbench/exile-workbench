@@ -1,4 +1,4 @@
-// Stub for EE2's @/web/background/TradeData in the core bundle (S6 R14): no trade data offline, so EE2's init skips the live trade lookups and no retry timer starts.
+// Stub for EE2's @/web/background/TradeData in the core bundle: no trade data offline, so EE2's init skips the live trade lookups and no retry timer starts.
 type TradeData = {
   load: () => Promise<void>;
   error: { value: string };

@@ -1,4 +1,4 @@
-// Run by the packed node.exe, never by the checkout's (S38 R8): loads every native module of the packed daemon from the daemon's own folder and uses each once. Usage: node native-probe.cjs <daemon folder> <a new database file>. Prints one line per module; anything wrong is an uncaught error, exit 1.
+// Run by the packed node.exe, never by the checkout's: loads every native module of the packed daemon from the daemon's own folder and uses each once. Usage: node native-probe.cjs <daemon folder> <a new database file>. Prints one line per module; anything wrong is an uncaught error, exit 1.
 const probe = async () => {
   const { default: console } = await import('node:console');
   const { createRequire } = await import('node:module');

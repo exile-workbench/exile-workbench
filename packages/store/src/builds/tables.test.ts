@@ -1,4 +1,4 @@
-// @layer module. S35 R11 (AC11): build_runs, build_characters and build_sightings migrate in both game stores over existing data, their upserts are admitted only from packages/store/src/builds, and Store.builds answers empty over an empty store.
+// @layer module. build_runs, build_characters and build_sightings migrate in both game stores over existing data, their upserts are admitted only from packages/store/src/builds, and Store.builds answers empty over an empty store.
 import { fileURLToPath } from 'node:url';
 import Database from 'better-sqlite3';
 import { describe, expect, it } from 'vitest';

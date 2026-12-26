@@ -1,4 +1,4 @@
-// @layer unit. The backup child job's spec (S10 R24) and the module's settings section (S10 R23).
+// @layer unit. The backup child job's spec and the module's settings section.
 import { describe, expect, it } from 'vitest';
 import { backupJobSpec } from './backup-job.ts';
 import { BackupSettingsSchema } from './settings.ts';

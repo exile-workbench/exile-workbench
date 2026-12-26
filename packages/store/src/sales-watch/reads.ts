@@ -1,4 +1,4 @@
-// The sales-watch reads (S12c R15, R18): the newest stamp per listing with its ledger row, and the Sales page by the
+// The sales-watch reads: the newest stamp per listing with its ledger row, and the Sales page by the
 // `(sold_at, listing_id)` cursor, each one statement compiled by the folder's compile-only Kysely.
 import type Database from 'better-sqlite3';
 import { sql, type CompiledQuery } from 'kysely';
@@ -45,7 +45,7 @@ const SaleRowSchema = z.object({
 
 const KeyRowSchema = z.object({ listing_id: z.string(), sold_at: z.number() });
 
-/** R15: per listing the newest sold_stamps row by sold_at, joined to its merchant_sales row on the full key. */
+/** Per listing the newest sold_stamps row by sold_at, joined to its merchant_sales row on the full key. */
 export const newestStampsQuery = (league: string, idsJson: string | null): CompiledQuery =>
   salesDb()
     .selectFrom((eb) => {
@@ -111,7 +111,7 @@ export const newestStamps = (
       },
     }));
 
-/** R18: rows strictly before the cursor, newest `(sold_at, listing_id)` first. */
+/** Rows strictly before the cursor, newest `(sold_at, listing_id)` first. */
 export const salesPageQuery = (
   league: string,
   before: SalesCursor | null,

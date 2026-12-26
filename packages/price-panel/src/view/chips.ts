@@ -1,5 +1,5 @@
-// The status row's chips (S21 R23): one lookup keyed by chip id, each row reading structured members only (S1 R17), so a
-// later spec adds a row (M3a X88) without touching the others. Pure: no Vue.
+// The status row's chips: one lookup keyed by chip id, each row reading structured members only, so a
+// later kind adds a row without touching the others. Pure: no Vue.
 import type { PriceAnswer, PriceProgress } from '@exile-workbench/contracts';
 import type { PanelView } from '../panel-state.ts';
 import { VIEW_LABELS, VIEW_TONES, type Tone } from './model.ts';
@@ -36,14 +36,14 @@ export const UNID_TITLE =
 // The warnings name each left-out line; this says what that does to the price.
 export const PARTIAL_TITLE =
   'some lines of this item are not known yet (named below), so the price leaves them out: it can be far too low when one of them is what makes the item valuable; it is never copied for you';
-/** S24 R29; the old title's "nothing was copied" is left out: S6 R31 copies every priced answer. */
+/** The title says nothing about copying: every priced answer is copied. */
 export const TRASH_TITLE = 'the market clears this at a chaos or two: not worth the time to list';
-/** S20 R26: what the answer is, over the price; every other chip says how it was reached and stands under it. */
+/** What the answer is, over the price; every other chip says how it was reached and stands under it. */
 const STATUS_CHIPS = ['view', 'partial', 'trash', 'provisional', 'cached'] as const;
 
 const factsOf = (input: ChipInput) => input.answer?.facts;
 
-/** S20 R21: a price without some of the item's lines, final or provisional: the block marks its headline `at least`. */
+/** A price without some of the item's lines, final or provisional: the block marks its headline `at least`. */
 export const isFloor = ({ answer, progress }: Pick<ChipInput, 'answer' | 'progress'>): boolean =>
   (answer?.partial ?? progress?.partial) === true;
 
@@ -51,7 +51,7 @@ const ROWS: Readonly<Record<string, Row>> = {
   view: {
     cls: 'ew-view',
     tone: ({ view }) => VIEW_TONES[view],
-    // S20 R21: a partial price shows one amber chip, never the green one beside it.
+    // A partial price shows one amber chip, never the green one beside it.
     of: ({ view, answer, progress }) =>
       view === 'idle' || (isFloor({ answer, progress }) && (answer?.shown.price ?? null) !== null)
         ? null
@@ -135,7 +135,7 @@ const ROWS: Readonly<Record<string, Row>> = {
   rolls: {
     cls: 'ew-fact ew-fact-rolls',
     tone: 'muted',
-    // S24 R28: a soften chip names the same relaxation with its factor, so this one stands aside.
+    // A soften chip names the same relaxation with its factor, so this one stands aside.
     of: (input) =>
       factsOf(input)?.loweredMins === true && (factsOf(input)?.soften ?? null) === null
         ? {
@@ -224,7 +224,7 @@ const ROWS: Readonly<Record<string, Row>> = {
   fixing: {
     cls: 'ew-fact ew-fact-fixing',
     tone: 'warn',
-    // S4 R28: the commonest ask is far from the middle one, nothing more; what was left out is the strip's to count.
+    // The commonest ask is far from the middle one, nothing more; what was left out is the strip's to count.
     of: (input) =>
       factsOf(input)?.priceFixing === true
         ? {
@@ -255,7 +255,7 @@ export const chipsOf = (
   });
 };
 
-/** S16 R34, W5: a restarting daemon's view chip says restarting, agreeing with its line. */
+/** A restarting daemon's view chip says restarting, agreeing with its line. */
 export const withDaemonChip = (
   chips: readonly Chip[],
   daemon: { readonly restarting: boolean },

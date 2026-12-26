@@ -1,4 +1,4 @@
-// Budget panels (S15a R19, R20): background searches, saved state, families, windows and incidents from /status.budget and its read time. Pure: no Vue, no clock.
+// Budget panels: background searches, saved state, families, windows and incidents from /status.budget and its read time. Pure: no Vue, no clock.
 import type {
   BankFamilyStatus,
   BankIdentitiesAnswer,
@@ -41,7 +41,7 @@ export const meterTone = (used: number, max: number): MeterTone => {
 const pctOf = (used: number, max: number): number =>
   max <= 0 ? 100 : Math.min(100, Math.max(0, Math.round((used / max) * 100)));
 
-/** S2 R34: `, 1 reserved` while slots are kept for shop-watch, so 7 / 8 that refuses the market says why. */
+/** `, 1 reserved` while slots are kept for shop-watch, so 7 / 8 that refuses the market says why. */
 export const reservedOf = (bg: BankStatus['backgroundSearches']): string =>
   bg.reserved > 0 ? `, ${countText(bg.reserved)} reserved` : '';
 
@@ -72,7 +72,7 @@ type FamilyRow = {
   readonly spend: readonly string[];
 };
 
-// S48 R23: a plugin family's row is keyed by a pattern, so an entry's value reads as possibly absent.
+// A plugin family's row is keyed by a pattern, so an entry's value reads as possibly absent.
 const familiesOf = (budget: BankStatus): readonly (readonly [string, BankFamilyStatus])[] =>
   Object.entries(budget.families).flatMap(([name, f]) =>
     f === undefined ? [] : [[name, f] as const],
@@ -149,13 +149,13 @@ const incidentRows = (budget: BankStatus): Pane<IncidentRow> =>
 
 type StopRow = {
   readonly family: string;
-  /** The closed origin (R35), or the paused track (R36). */
+  /** The closed origin, or the paused track. */
   readonly scope: string;
   readonly state: Chip;
   readonly opens: string;
 };
 
-/** S2 R35, R36: every closed origin, then every paused track, as the bank answered them. */
+/** Every closed origin, then every paused track, as the bank answered them. */
 const stopRows = (budget: BankStatus, readAt: number): Pane<StopRow> => {
   const refused = (budget.stops?.refused ?? []).map((s) => ({
     family: s.family,
@@ -179,7 +179,7 @@ export type IdentityRow = {
   readonly gated: string;
 };
 
-/** S31 R10: every identity but the first, the default one the panels show. */
+/** Every identity but the first, the default one the panels show. */
 export const identityRows = (answer: BankIdentitiesAnswer): readonly IdentityRow[] =>
   answer.identities.slice(1).map(({ id, bank }) => {
     const gated = familiesOf(bank).flatMap(([name, f]) => (f.gatedMs > 0 ? [name] : []));

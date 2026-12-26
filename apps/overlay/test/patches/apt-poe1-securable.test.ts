@@ -1,6 +1,6 @@
 // @layer budget (one patched APT tree and one esbuild bundle of its two body builders: over the module cap by the bundle).
-// S24 R7, AC4: the patched APT renderer's search body and bulk exchange body carry status.option securable whatever the
-// listing filters hold, so the daemon's refusal of a non-instant search (S22 R4) never fires on APT's own window.
+// The patched APT renderer's search body and bulk exchange body carry status.option securable whatever the
+// listing filters hold, so the daemon's refusal of a non-instant search never fires on APT's own window.
 import { readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -13,7 +13,7 @@ const repo = fileURLToPath(new URL('../../../../', import.meta.url));
 const PATCH = '0009-securable.patch';
 const SECURABLE = '"status":{"option":"securable"}';
 
-/** game-data's APT stubs (S23 R4): no host process, no request leaves the bundle. */
+/** game-data's APT stubs: no host process, no request leaves the bundle. */
 const stubAliases = () => {
   const stubs = join(repo, 'packages', 'game-data', 'build', 'stubs-apt');
   return {

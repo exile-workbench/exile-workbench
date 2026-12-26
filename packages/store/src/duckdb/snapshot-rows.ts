@@ -1,4 +1,4 @@
-// The snapshot loader (S18 R13): the league's rows of five tables of the snapshot copy (six for PoE1, S30 R9), read by better-sqlite3 and appended into DuckDB `s_<table>` tables; an absent table reads empty.
+// The snapshot loader: the league's rows of five tables of the snapshot copy (six for PoE1), read by better-sqlite3 and appended into DuckDB `s_<table>` tables; an absent table reads empty.
 import type { Game } from '@exile-workbench/contracts';
 import type { ReadConnection } from '../read-conn.ts';
 import type { DbCell, GradingDb } from './open.ts';
@@ -11,7 +11,7 @@ type Column = {
 
 export type SnapshotRead = {
   readonly table: string;
-  /** Each SQLite column the SELECT reads and its type in `db.generated.ts` (R14 pins them). */
+  /** Each SQLite column the SELECT reads and its type in `db.generated.ts` (a test pins them). */
   readonly reads: Readonly<Record<string, string>>;
   readonly columns: readonly Column[];
   /** One `?`: the league. */
@@ -132,7 +132,7 @@ export const SNAPSHOT_READS: readonly SnapshotRead[] = [
   },
 ] as const;
 
-/** S29's scan vanishes: the one place grading names that table's SQLite columns. */
+/** The scan's vanishes: the one place grading names that table's SQLite columns. */
 const SCAN_VANISHES: SnapshotRead = {
   table: 'scan_vanishes',
   reads: {
@@ -154,7 +154,7 @@ const SCAN_VANISHES: SnapshotRead = {
     'SELECT listing_id, query_id, vanished_at_ms AS ts, ask_amount, ask_currency FROM scan_vanishes WHERE league = ? ORDER BY id',
 } as const;
 
-/** S30 R9: the user's own listings, so that none of them is a stranger's vanish. */
+/** The user's own listings, so that none of them is a stranger's vanish. */
 const MY_LISTINGS: SnapshotRead = {
   table: 'my_listings',
   reads: { listing_id: 'string', league: 'string' },
@@ -162,14 +162,14 @@ const MY_LISTINGS: SnapshotRead = {
   select: 'SELECT listing_id FROM my_listings WHERE league = ? ORDER BY listing_id',
 } as const;
 
-/** S30 R9: a PoE1 check's answer names its query, the one match of a scan vanish. */
+/** A PoE1 check's answer names its query, the one match of a scan vanish. */
 const withQueryId = (read: SnapshotRead): SnapshotRead => ({
   ...read,
   columns: [...read.columns, col('query_id', 'VARCHAR')],
   select: `${CHECKS_SELECT}, json_extract(answer, '$.queryId') AS query_id ${CHECKS_FROM}`,
 });
 
-/** The tables a game's grading reads: PoE2's list as S18 wrote it, PoE1's with the query ids, the scan vanishes and the own listings. */
+/** The tables a game's grading reads: PoE2's list, PoE1's with the query ids, the scan vanishes and the own listings. */
 export const snapshotReadsOf = (game: Game): readonly SnapshotRead[] =>
   game === 'poe2'
     ? SNAPSHOT_READS
@@ -197,7 +197,7 @@ const loadOne = async (
   read: SnapshotRead & { readonly league: string; readonly into: string },
 ): Promise<number> => {
   const names = read.columns.map((c) => c.name);
-  // yagni: one league's rows of one table in memory (budget 10,000 checks, S18 constraints); page by rowid when a league outgrows it.
+  // yagni: one league's rows of one table in memory (budget 10,000 checks); page by rowid when a league outgrows it.
   const rows = conn.db.prepare(read.select).raw(true).all(read.league);
   for (let at = 0; at < rows.length; at += BATCH_ROWS) {
     const batch = rows
@@ -222,7 +222,7 @@ export const loadTable = async (input: {
   return present(conn, read.table) ? loadOne(conn, db, { ...read, league, into }) : null;
 };
 
-/** Creates and fills each `s_<table>` with the league's rows of the snapshot copy (R13). */
+/** Creates and fills each `s_<table>` with the league's rows of the snapshot copy. */
 export const loadSnapshotRows = async (input: {
   readonly conn: ReadConnection;
   readonly db: GradingDb;

@@ -1,4 +1,4 @@
-// @layer unit. S3 R14 / AC14: a fetch answer is matched to the asked ids by entry id, nulls go to missing, strays to warnings.
+// @layer unit. A fetch answer is matched to the asked ids by entry id, nulls go to missing, strays to warnings.
 import { readFixture } from '@exile-workbench/config/testing';
 import {
   ListingIdSchema,
@@ -25,7 +25,7 @@ const unwrap = <T>(r: { ok: true; value: T } | { ok: false; error: unknown }): T
   return r.value;
 };
 
-/** r5.json's recorded answer, parsed with S1's fetch schema. */
+/** r5.json's recorded answer, parsed with the fetch schema. */
 const r5Answer = (): Trade2FetchAnswer => {
   const tape = unwrap(
     parseJson(

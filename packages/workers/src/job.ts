@@ -1,4 +1,4 @@
-// The one background job abstraction (ADR-0003 "Background work", S8 R27, S10 R13-R19): a state machine over an injected monotonic clock, for in-process ticks and child runs.
+// The one background job abstraction (ADR-0003 "Background work"): a state machine over an injected monotonic clock, for in-process ticks and child runs.
 import type { Game, ProgressLine, WorkerStatus } from '@exile-workbench/contracts';
 import type { LineReaderDeps } from './child-lines.ts';
 import {
@@ -28,12 +28,12 @@ import {
 export type Cancel = ClockCancel;
 export type MonotonicClock = Clock;
 
-/** The M1 row: the registry adds `kind` and `progress` (Task 15). */
+/** The engine's row: the registry adds `kind` and `progress`. */
 export type JobStatus = Omit<WorkerStatus, 'kind' | 'progress'>;
 
 export type JobKind = 'in-process' | 'child';
 
-/** M1's job spec (S8 R27): ninja's, which passes no `kind`. */
+/** An in-process job's spec: `kind` may be left out. */
 export type M1JobSpec = {
   readonly name: string;
   readonly game: Game | null;
@@ -45,13 +45,13 @@ export type M1JobSpec = {
   readonly degradedAfterMs: number;
   readonly presence: { readonly policy: PresencePolicy; readonly unknown: 'run' | 'pause' };
   readonly enabled: () => boolean;
-  /** `trigger`: what started the tick. The engine always hands it (S29 R8, the user's Run now). */
+  /** `trigger`: what started the tick. The engine always hands it (the user's Run now). */
   readonly tick: (signal: AbortSignal, trigger?: Trigger) => Promise<TickOutcome>;
-  /** The job's own warning for its status row, null = none; absent = never (review W3, amendment 11.12.2026). */
+  /** The job's own warning for its status row, null = none; absent = never. */
   readonly warning?: () => string | null;
 };
 
-/** `kind` optional: M1's spec (ninja, `job.test.ts`) reads as in-process. */
+/** `kind` optional: without it the job is in-process. */
 export type InProcessSpec = M1JobSpec & { readonly kind?: 'in-process' };
 
 export type ChildSpec = Omit<M1JobSpec, 'tick'> & {
@@ -74,15 +74,15 @@ type JobLog = LineReaderDeps['log'];
 
 export type JobDeps = {
   readonly clock: MonotonicClock;
-  /** Epoch ms: status stamps, row stamps and the define reads (R25); every wait runs on `clock`. */
+  /** Epoch ms: status stamps, row stamps and the define reads; every wait runs on `clock`. */
   readonly wallMs: () => number;
   /** Uniform in [0, 1). */
   readonly rng: () => number;
   /** Absent = `unknown`. An `ignore` job never reads it. */
   readonly presence?: () => PresenceState;
-  /** Absent = no durable stand-down (M1). */
+  /** Absent = no durable stand-down. */
   readonly state?: JobStatePort;
-  /** Read and written by child jobs only (E-S10-4). */
+  /** Read and written by child jobs only. */
   readonly history?: JobHistoryPort;
   readonly log?: JobLog;
   /** What a stop aborts the tick's signal with; absent = the signal's own default reason. */
@@ -91,7 +91,7 @@ export type JobDeps = {
 
 export type ChildJobDeps = JobDeps & {
   readonly spawn: Spawn;
-  /** The resolved exe (R5). */
+  /** The resolved exe. */
   readonly exe: string;
   readonly history: JobHistoryPort;
   readonly log: JobLog;
@@ -107,10 +107,10 @@ type JobCore = {
   readonly status: () => JobStatus;
 };
 
-/** S10's job: `stop` settles once the run's row is written, at most 3,000 ms close plus 2,000 ms row (R14). */
+/** A job with a durable stop: `stop` settles once the run's row is written, at most 3,000 ms close plus 2,000 ms row. */
 export type M2Job = JobCore & { readonly stop: () => Promise<void> };
 
-/** M1's facade, held by ninja until step 19c: `stop` starts the engine's stop and answers nothing. */
+/** The in-process facade, ninja's: `stop` starts the engine's stop and answers nothing. */
 export type Job = JobCore & { readonly stop: () => void };
 
 type Tick = { readonly promise: Promise<TickOutcome>; readonly abort: AbortController };
@@ -179,14 +179,14 @@ class JobEngine {
       ms: firstWakeMs({ intervalMs: this.#spec.intervalMs, rng: this.#deps.rng }),
       trigger: 'schedule',
     };
-    // A restored stand-down holds the first wake too (R15).
+    // A restored stand-down holds the first wake too.
     const held = this.#standDownUntil === null ? 0 : this.#standDownUntil - now;
     this.arm(Math.max(first.ms, held), first.trigger);
   }
 
-  // R14: the in-process tick is dropped at once, a child is killed and its row written within 3,000 + 2,000 ms.
+  // The in-process tick is dropped at once, a child is killed and its row written within 3,000 + 2,000 ms.
   async stop(): Promise<void> {
-    // Every stop drops the in-process tick, one a runNow started after an earlier stop included (M1).
+    // Every stop drops the in-process tick, one a runNow started after an earlier stop included.
     this.#tick?.abort.abort(this.#deps.stopReason);
     this.#tick = null;
     if (this.#stop !== null) {
@@ -206,14 +206,14 @@ class JobEngine {
     if (!o.force && (this.#standDownUntil !== null || !this.gateOpen())) {
       return 'yielded';
     }
-    // A stopped child starts no run (R14), and E-S10-6: no force runs a closed-only child while the game runs or presence is unknown.
+    // A stopped child starts no run, and no force runs a closed-only child while the game runs or presence is unknown.
     if (this.#child !== null && (this.#stop !== null || this.closedOnlyRefusal() !== null)) {
       return 'yielded';
     }
     return this.startRun('run-now');
   }
 
-  // R17: answers at once, never waits for the run.
+  // Answers at once, never waits for the run.
   request(o: { readonly force: boolean }): RunRequest {
     if (this.#tick !== null || this.#run !== null) {
       return RUNNING;
@@ -267,7 +267,7 @@ class JobEngine {
     };
   }
 
-  // M1 (in-process): no tick within the bound. R18 (child): no `changed` run within it, the seeded age reaching it included.
+  // In-process: no tick within the bound. Child: no `changed` run within it, the seeded age reaching it included.
   private overdue(now: number): boolean {
     const bound = this.#spec.degradedAfterMs;
     if (this.#child === null) {
@@ -314,7 +314,7 @@ class JobEngine {
     });
   }
 
-  // R13: a child keeps its trigger and retries after gatedRetryMs; an in-process job waits its next interval (M1).
+  // A child keeps its trigger and retries after gatedRetryMs; an in-process job waits its next interval.
   private armGated(trigger: Trigger): void {
     if (this.#child === null) {
       this.arm(this.nextWaitMs(), 'schedule');
@@ -329,14 +329,14 @@ class JobEngine {
     const until = this.#standDownUntil;
     if (until !== null) {
       const left = until - this.#deps.clock.now();
-      // The stand-down joins the wake gate (R15): a restored one holds every wake until its end.
+      // The stand-down joins the wake gate: a restored one holds every wake until its end.
       if (left > 0) {
         this.arm(left, this.#trigger);
         return;
       }
       this.endStandDown();
     }
-    // A lingering child (Task 12) blocks a second spawn beside it.
+    // A lingering child blocks a second spawn beside it.
     if (this.#run !== null || !this.gateOpen()) {
       this.armGated(this.#trigger);
       return;
@@ -435,7 +435,7 @@ class JobEngine {
     if (this.#standDownUntil !== null) {
       this.arm(Math.max(0, this.#standDownUntil - now), 'schedule');
     } else if (o.stoppedBy === 'game') {
-      this.armGated(o.trigger); // R13: a game kill keeps the slot owed
+      this.armGated(o.trigger); // A game kill keeps the slot owed
     } else {
       this.arm(this.nextWaitMs(), 'schedule');
     }
@@ -454,7 +454,7 @@ const coreOf = (engine: JobEngine): JobCore => ({
   status: () => engine.status(),
 });
 
-/** M1's job (S8 R27) over the engine: `stop` drops the tick at once and answers nothing (ninja until step 19c). */
+/** An in-process job over the engine: `stop` drops the tick at once and answers nothing. */
 export const createJob = (spec: M1JobSpec, deps: JobDeps): Job => {
   const engine = new JobEngine({ ...spec, kind: 'in-process' }, deps, null);
   return {
@@ -466,7 +466,7 @@ export const createJob = (spec: M1JobSpec, deps: JobDeps): Job => {
   };
 };
 
-/** A child job (S10 R6-R19): one spawned child per run, its row before its outcome, a stop that waits for the row. */
+/** A child job: one spawned child per run, its row before its outcome, a stop that waits for the row. */
 export const createChildJob = (spec: ChildSpec, deps: ChildJobDeps): M2Job => {
   const engine = new JobEngine(spec, deps, { spec, deps });
   return {

@@ -1,4 +1,4 @@
-// @layer e2e. S43 R36, R40, AC74: the two facts a comparison of builds stands on, read off a real PoB of each game.
+// @layer e2e. The two facts a comparison of builds stands on, read off a real PoB of each game.
 import { loadScaledMs } from '@exile-workbench/config/testing';
 import { describe, expect, it } from 'vitest';
 import type { BuildFacts } from '../src/engine/protocol.ts';

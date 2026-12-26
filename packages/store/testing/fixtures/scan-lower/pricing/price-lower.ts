@@ -1,4 +1,4 @@
-// Scan fixture (S9 R3): lower-case SQL words outside meta, each a failure, and two non-SQL controls that are no hit.
+// Scan fixture: lower-case SQL words outside meta, each a failure, and two non-SQL controls that are no hit.
 export const priceLower: readonly string[] = [
   'delete from "price_checks"',
   'insert or replace into "price_checks" ("id") values (1)',

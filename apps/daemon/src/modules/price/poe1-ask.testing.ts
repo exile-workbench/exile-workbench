@@ -1,4 +1,4 @@
-// The PoE1 paid ask's test parts (S23, S30): a ladder input, a priced run, a stored-pass market, a paid ask over a memory
+// The PoE1 paid ask's test parts: a ladder input, a priced run, a stored-pass market, a paid ask over a memory
 // store, game data building one input, and POST /price served on inject.
 import { readFixture } from '@exile-workbench/config/testing';
 import {
@@ -34,7 +34,7 @@ export const inputOf = (): PricingInput => ({
   aptFilters: {},
 });
 
-/** A priced PoE1 run as S4 answers it: the recorded ring run moved to the PoE1 league. */
+/** A priced PoE1 run as the pricing run answers it: the recorded ring run moved to the PoE1 league. */
 export const pricedRun = (): Awaited<ReturnType<typeof runPricing>> => {
   const run = parseJson(
     readFixture('packages/contracts/fixtures/price/run-ring.json'),

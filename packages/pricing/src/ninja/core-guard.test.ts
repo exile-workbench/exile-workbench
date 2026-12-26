@@ -1,4 +1,4 @@
-// @layer unit. S17 R11, AC12: the core-rate guard, chaos and exalted per divine, each against the 6 newest earlier rows.
+// @layer unit. The core-rate guard, chaos and exalted per divine, each against the 6 newest earlier rows.
 import {
   NinjaPriceTableSchema,
   type CoreGuard,

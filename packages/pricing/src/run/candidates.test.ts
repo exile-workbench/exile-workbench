@@ -1,4 +1,4 @@
-// @layer unit. S4 Task 23 (X47, S6 R22): the candidates run of an unidentified unique on a shared base.
+// @layer unit. The candidates run of an unidentified unique on a shared base.
 import { LeagueIdSchema, PriceRunSchema, type PriceRun } from '@exile-workbench/contracts';
 import { describe, expect, it, vi } from 'vitest';
 import { poe1Policy } from '../policy/poe1.ts';

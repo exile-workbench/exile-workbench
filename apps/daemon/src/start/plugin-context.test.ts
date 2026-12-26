@@ -1,4 +1,4 @@
-// @layer module. S48 R7, R9, R22, D-S48-11 / AC4, AC14, AC16: the issued context over a real Fastify instance and fake parts: routes held to the prefix and schemas, every throw logged with the plugin's name, public writes counted, the switch-off.
+// @layer module. The issued context over a real Fastify instance and fake parts: routes held to the prefix and schemas, every throw logged with the plugin's name, public writes counted, the switch-off.
 import type { Archive } from '@exile-workbench/store';
 import type { JobSpec } from '@exile-workbench/workers';
 import { POB_COMMANDS } from '@exile-workbench/pob';

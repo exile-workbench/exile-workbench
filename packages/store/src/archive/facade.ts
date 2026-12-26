@@ -1,4 +1,4 @@
-// The archive facade (S5 R8, R11, R20, R21): a trade record's line first, then its listing op from the resolved ref, answer lines, reads, the writable check.
+// The archive facade: a trade record's line first, then its listing op from the resolved ref, answer lines, reads, the writable check.
 import type { Result } from '@exile-workbench/contracts';
 import type { StoreClocks } from '../deps.ts';
 import type { IngestOp } from '../trade/ingest.ts';
@@ -13,7 +13,7 @@ export type ArchiveDeps = {
   readonly writer: Writer;
   readonly ingest: IngestOp;
   readonly clocks: StoreClocks;
-  /** R21's check (Task 16), attached by the store's assembly. Absent: the writer's state answers. */
+  /** The writable check, attached by the store's assembly. Absent: the writer's state answers. */
   readonly writable?: (signal: AbortSignal) => Promise<boolean>;
 };
 
@@ -24,14 +24,14 @@ export type Archive = {
     answer: ArchiveAnswer,
     signal: AbortSignal,
   ) => Promise<AppendResult>;
-  /** S34 R8: one JSON line on a stream no listing op reads (the agent doors' `agent/<door>` streams). */
+  /** One JSON line on a stream no listing op reads (the agent doors' `agent/<door>` streams). */
   readonly appendLine: (stream: string, line: object, signal: AbortSignal) => Promise<AppendResult>;
   readonly read: (ref: ArchiveRef) => Promise<Result<string, ArchiveReadError>>;
   readonly writable: (signal: AbortSignal) => Promise<boolean>;
 };
 
-// data: one stream per S3 record kind and game. `trade-data` is S3's fifth kind, the spec's stream list omits it.
-// S22 R7: PoE1's streams are the trade2 names with prefix `trade-`, so no PoE1 record reaches a PoE2 stream.
+// One stream per record kind and game.
+// PoE1's streams are the trade2 names with prefix `trade-`, so no PoE1 record reaches a PoE2 stream.
 const STREAM_OF = {
   poe2: {
     search: 'trade2-search',
@@ -40,10 +40,10 @@ const STREAM_OF = {
     leagues: 'trade2-leagues',
     'trade-data': 'trade2-data',
     history: 'trade2-history',
-    // S16 R24: the session's /my-account page read.
+    // The session's /my-account page read.
     account: 'trade2-account',
     stash: 'trade2-stash',
-    // S35 R2: PoE1 only; PoE2's characters go through the OAuth transport, never this client.
+    // PoE1 only; PoE2's characters go through the OAuth transport, never this client.
     'character-list': 'trade2-character-list',
     'character-items': 'trade2-character-items',
     'character-passives': 'trade2-character-passives',
@@ -57,7 +57,7 @@ const STREAM_OF = {
     history: 'trade-history',
     account: 'trade-account',
     stash: 'trade-stash',
-    // S35 R2: the character window.
+    // The character window.
     'character-list': 'trade-character-list',
     'character-items': 'trade-character-items',
     'character-passives': 'trade-character-passives',
@@ -73,7 +73,7 @@ export const createArchive = (deps: ArchiveDeps): Archive => ({
       JSON.stringify(record),
       signal,
     );
-    // R8: the row's pointer comes only from the resolved ref. The op's outcome is the writer's.
+    // The row's pointer comes only from the resolved ref. The op's outcome is the writer's.
     const ops = appended.ok ? deps.ingest(record, appended.value) : [];
     for (const op of ops) {
       // submit answers a Result and never rejects: the catch only satisfies the promise rule.

@@ -1,4 +1,4 @@
-// The list finder (S39 R13): the rows `<count>x <name>`, `Skill: <name>` and `Support: <name>` of PoE2's reward panel, known by their common right edge; a row whose name or count is not certain stays in the list as `?`: decideList. The cursor is not used.
+// The list finder: the rows `<count>x <name>`, `Skill: <name>` and `Support: <name>` of PoE2's reward panel, known by their common right edge; a row whose name or count is not certain stays in the list as `?`: decideList. The cursor is not used.
 import { MAX_VISION_ROWS } from '@exile-workbench/contracts/vision';
 import type { GemKind } from '@exile-workbench/game-data';
 import { notSure, type ListDecision, type ListRow, type NotSure } from './decision.ts';

@@ -1,4 +1,4 @@
-// @layer unit. S48 R36 / AC36: the loaded characters kept per game over a restart, the last load of each name.
+// @layer unit. The loaded characters kept per game over a restart, the last load of each name.
 import { flush } from '@exile-workbench/config/testing';
 import type { LoadedCharacter } from '@exile-workbench/contracts/pob';
 import { describe, expect, it } from 'vitest';

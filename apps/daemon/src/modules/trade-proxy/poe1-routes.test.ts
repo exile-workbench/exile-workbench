@@ -1,4 +1,4 @@
-// @layer module. S22 R10-R12 (AC9, AC10): the /trade/* routes over the real PoE1 client with a fake bank, transport, session and archive.
+// @layer module. The /trade/* routes over the real PoE1 client with a fake bank, transport, session and archive.
 import { parseJson, type Family } from '@exile-workbench/contracts';
 import {
   createTradeClient,
@@ -81,7 +81,7 @@ const rig = async (o: { readonly league: string | null; readonly grant?: Grant }
   await registerPoe1TradeRoutes(app, {
     client: () => client,
     league: () => o.league,
-    // R12: each family's last headers, named by family so the route's family shows.
+    // Each family's last headers, named by family so the route's family shows.
     rateHeaders: (family) => ({ 'x-rate-limit-policy': `trade-${family}-request-limit` }),
   });
   return { app, grants, sent };

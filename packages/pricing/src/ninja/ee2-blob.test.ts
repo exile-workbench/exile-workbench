@@ -1,4 +1,4 @@
-// @layer unit. S17 R19, R25, R29 (AC20, AC21, AC28): the EE2 blob, read back by the page's own cut rules, over tables
+// @layer unit. The EE2 blob, read back by the page's own cut rules, over tables
 // derived from the recorded fixtures.
 import { readFixture } from '@exile-workbench/config/testing';
 import {
@@ -272,7 +272,7 @@ describe('ee2Blob', () => {
       '{"name":"Rare Find","variant":"Crude Bow","primaryValue":3,"detailsId":"","listingCount":2,"thin":true,"sparkline":{"totalChange":null,"data":[]}}',
     );
 
-    // A unique line at value 0 is in the blob (the page shows it), never in the table's uniques (R7).
+    // A unique line at value 0 is in the blob (the page shows it), never in the table's uniques.
     expect(blob).toContain('{"name":"Zero Find","variant":"Crude Bow","primaryValue":0,');
     expect(tableOf(texts).uniques['Zero Find']).toBeUndefined();
 

@@ -1,4 +1,4 @@
-// @layer unit. S23 AC18 (R23, D-173): a PoE1 run's applied anchor over 2 stranger asks withholds the price; the identical
+// @layer unit. A PoE1 run's applied anchor over 2 stranger asks withholds the price; the identical
 // asks stand beside the similar-items band in shown.info, in its own unit, and no range is built from them.
 import {
   ChaosSchema,

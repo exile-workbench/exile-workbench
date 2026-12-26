@@ -1,4 +1,4 @@
-// S9 R2: the writer connection and its Statements behind Proxies (Proxy pattern) that apply the statement guard.
+// The writer connection and its Statements behind Proxies (Proxy pattern) that apply the statement guard.
 import type Database from 'better-sqlite3';
 import type { MutableTable } from '../mutable-tables.ts';
 import { judgeStatement, StatementRefused, type Verdict } from './statement-guard.ts';
@@ -104,7 +104,7 @@ const guardStatement = (statement: Database.Statement): Database.Statement => {
 };
 
 /**
- * S9 R2: the writer connection behind a Proxy. `prepare`, `exec` and `pragma` judge their text first (cached per text),
+ * The writer connection behind a Proxy. `prepare`, `exec` and `pragma` judge their text first (cached per text),
  * state reads and `close` pass, `then` and every symbol key answer undefined, any other member throws `StatementRefused`,
  * and so does every other trap. `prepare` answers a guarded Statement. better-sqlite3's native-handle symbol is a
  * non-configurable own property: reading it throws the Proxy invariant's TypeError instead of answering undefined.

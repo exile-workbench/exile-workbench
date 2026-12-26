@@ -1,4 +1,4 @@
-// The PoE1 GameData (S23 R8, X84): over the APT core loaded once, its items table, PoB1's tier tables and APT's pseudo
+// The PoE1 GameData: over the APT core loaded once, its items table, PoB1's tier tables and APT's pseudo
 // rules: createPoe1GameData (Factory). Every read happens here, once; the tier tables on their first ask.
 import { CurrencyIdSchema, type CurrencyId } from '@exile-workbench/contracts';
 import { z } from 'zod';
@@ -47,7 +47,7 @@ const currencyKeyed = (map: ReadonlyMap<string, string>): ReadonlyMap<CurrencyId
     }),
   );
 
-/** X36's GameData for PoE1; a bundle that does not load or init rejects (the daemon answers R7's refusal). */
+/** The GameData of PoE1; a bundle that does not load or init rejects (the daemon answers the refusal). */
 export const createPoe1GameData = async (deps: Deps): Promise<GameData> => {
   const core = await createAptCoreLoader({
     bundleUrl: deps.bundleUrl,

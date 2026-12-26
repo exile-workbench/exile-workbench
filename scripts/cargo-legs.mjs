@@ -1,9 +1,9 @@
-// The gate's cargo legs and the backup exe's freshness stamp (S9 R46, R47, E26, E27): exports resolveCargo, the selection predicates, the leg tables, ensureBackupExe, nativeBuild and runCargoLegs.
-// The gate (Task 24) hands its own `run`; ensureBackupExe falls back to the real process, git and disk below when a caller hands none.
-// eslint-disable-next-line no-restricted-imports -- R46: the default build runs git and cargo when no `run` is handed
+// The gate's cargo legs and the backup exe's freshness stamp: exports resolveCargo, the selection predicates, the leg tables, ensureBackupExe, nativeBuild and runCargoLegs.
+// The gate hands its own `run`; ensureBackupExe falls back to the real process, git and disk below when a caller hands none.
+// eslint-disable-next-line no-restricted-imports -- the default build runs git and cargo when no `run` is handed
 import { execFile, spawn } from 'node:child_process';
 import { createHash } from 'node:crypto';
-// eslint-disable-next-line no-restricted-imports -- R46: the default stamp read and write and the exe check
+// eslint-disable-next-line no-restricted-imports -- the default stamp read and write and the exe check
 import {
   existsSync,
   globSync,
@@ -47,7 +47,7 @@ const DNR = 'DID-NOT-RUN';
 const TAIL_LINES = 60;
 const BUILD_TIMEOUT_MS = 1_800_000;
 const STAMP_LENGTH = 64;
-/** What the release programs were built of (R46), from a tree's root. @public */
+/** What the release programs were built of, from a tree's root. @public */
 export const BUILD_STAMP = 'native/target/release/ew-backup.src-sha256';
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
 const VITEST = join(ROOT, 'node_modules', 'vitest', 'vitest.mjs');
@@ -60,10 +60,10 @@ const CARGO_PREFIXES = Object.freeze([
 const CARGO_FILES = Object.freeze(['scripts/cargo-legs.mjs']);
 const SNAPSHOT_PREFIX = 'packages/store/src/snapshot/';
 
-/** The programs of the cargo workspace (S9 R46, S39 D-S39-3, S40 D-S40-7): one build makes all, one stamp covers all. @type {readonly string[]} */
+/** The programs of the cargo workspace: one build makes all, one stamp covers all. @type {readonly string[]} */
 export const NATIVE_EXES = Object.freeze(['ew-backup.exe', 'ew-vision.exe', 'ew-pob.exe']);
 
-/** R47's four cargo legs, run in this order one at a time, each in `<root>\native`. @type {readonly CargoLeg[]} */
+/** The four cargo legs, run in this order one at a time, each in `<root>\native`. @type {readonly CargoLeg[]} */
 export const CARGO_LEGS = Object.freeze([
   Object.freeze({ leg: 'cargo-fmt', args: Object.freeze(['fmt', '--check']) }),
   Object.freeze({
@@ -77,7 +77,7 @@ export const CARGO_LEGS = Object.freeze([
   }),
 ]);
 
-/** R46's native tests: the leg `native-tests` runs them as their own vitest run, the main vitest leg leaves them out. @type {readonly string[]} */
+/** The native tests: the leg `native-tests` runs them as their own vitest run, the main vitest leg leaves them out. @type {readonly string[]} */
 export const NATIVE_TESTS = Object.freeze([
   'apps/daemon/test/backup-exe.e2e.test.ts',
   'apps/daemon/test/backup-parity.e2e.test.ts',
@@ -86,8 +86,8 @@ export const NATIVE_TESTS = Object.freeze([
 ]);
 
 /**
- * R47: a JSON fixture read at run time is invisible to `vitest --changed`, so a touched file under a
- * fixture folder selects its readers through this map (S10 adds its rows in its wire-up).
+ * A JSON fixture read at run time is invisible to `vitest --changed`, so a touched file under a
+ * fixture folder selects its readers through this map (the jobs module adds its rows in its wire-up).
  * @type {Readonly<Record<string, readonly string[]>>}
  */
 export const FIXTURE_READERS = Object.freeze({
@@ -103,10 +103,10 @@ export const FIXTURE_READERS = Object.freeze({
   'packages/contracts/fixtures/pob/': Object.freeze(['packages/contracts/src/pob/pob.test.ts']),
 });
 
-// S10 R24: the backup module, the jobs module and store, and the workers' child, spawn and registry files run in the backup job e2e, which `vitest --changed` cannot pick when it is left out.
+// The backup module, the jobs module and store, and the workers' child, spawn and registry files run in the backup job e2e, which `vitest --changed` cannot pick when it is left out.
 const BACKUP_JOB_PREFIXES = Object.freeze([
   'apps/daemon/src/modules/backup/',
-  // S39 AC11: the fixture pictures' decisions come from the rule and the module's reading of the output.
+  // The fixture pictures' decisions come from the rule and the module's reading of the output.
   'apps/daemon/src/vision-output.ts',
   'packages/vision/src/',
   'packages/workers/src/child',
@@ -127,7 +127,7 @@ const cargoPath = (path) =>
   CARGO_FILES.includes(path) || CARGO_PREFIXES.some((p) => path.startsWith(p));
 
 /**
- * R46: `CARGO` from the environment, else `<USERPROFILE>\.cargo\bin\cargo.exe` when it exists, else a
+ * `CARGO` from the environment, else `<USERPROFILE>\.cargo\bin\cargo.exe` when it exists, else a
  * `why` naming both places.
  * @param {{ env: Readonly<Record<string, string | undefined>>, exists: (path: string) => boolean }} deps @returns {Cargo}
  */
@@ -147,9 +147,9 @@ export const resolveCargo = ({ env, exists }) => {
   return { ok: false, why: `cargo not found: CARGO is not set and ${fallback} does not exist` };
 };
 
-/** This machine's cargo (R46). @returns {Cargo} */
+/** This machine's cargo. @returns {Cargo} */
 export const machineCargo = () =>
-  // eslint-disable-next-line no-restricted-properties -- R46: CARGO and USERPROFILE name the cargo to run
+  // eslint-disable-next-line no-restricted-properties -- CARGO and USERPROFILE name the cargo to run
   resolveCargo({ env: process.env, exists: existsSync });
 
 // rustc takes any delimiter and spacing around `!`: `include_str! ["x"]` names the same file.
@@ -159,7 +159,7 @@ const INCLUDE_LITERAL = /\binclude(?:_str|_bytes)?\s*!\s*[([{]\s*"([^"\\]+)"\s*[
 const PATH_ATTRIBUTE = /#\s*(?:!\s*)?\[\s*path\b/u;
 
 /**
- * R47: the files the crate compiles in through `include!`, `include_str!` or `include_bytes!`, each plain
+ * The files the crate compiles in through `include!`, `include_str!` or `include_bytes!`, each plain
  * string literal resolved against its .rs file. Any other argument (a raw string, `concat!`) or a target
  * that is absolute or outside the repo makes the list unknown, so the legs run.
  * @param {readonly Source[]} sources repo-relative .rs paths and their text @returns {Includes}
@@ -199,20 +199,20 @@ const realSources = (root) => {
 };
 
 /**
- * R47: includeTargets over the tree's crate. An unreadable crate is an unknown list, never an empty one.
+ * includeTargets over the tree's crate. An unreadable crate is an unknown list, never an empty one.
  * @param {string} root @param {(root: string) => readonly Source[]} [read] @returns {Includes}
  */
 export const nativeIncludes = (root, read = realSources) => {
   try {
     return includeTargets(read(root));
   } catch (error) {
-    // eslint-disable-next-line no-restricted-syntax -- R47: the refusal is the Result's ok:false, which runs the legs, never an empty list
+    // eslint-disable-next-line no-restricted-syntax -- the refusal is the Result's ok:false, which runs the legs, never an empty list
     return { ok: false, why: `native/ sources unreadable: ${messageOf(error)}` };
   }
 };
 
 /**
- * R47: a full run, an unknown include list, or a touched path under `native/` or the backup, vision and pob fixtures,
+ * A full run, an unknown include list, or a touched path under `native/` or the backup, vision and pob fixtures,
  * `scripts/cargo-legs.mjs`, or a file the crate includes.
  * @param {Selection} s @returns {boolean}
  */
@@ -225,9 +225,9 @@ export const cargoLegsNeeded = ({ touched, full, includes }) => {
 };
 
 /**
- * R47: the cargo legs' selection, an unknown or a native-test pick of `vitest --changed` (a change to a
+ * The cargo legs' selection, an unknown or a native-test pick of `vitest --changed` (a change to a
  * file a native test imports), a touched native test, or a touched path under `packages/store/src/snapshot/`,
- * the backup module or the workers' child files (S10 R24).
+ * the backup module or the workers' child files.
  * @param {Selection} s @returns {boolean}
  */
 export const nativeTestsNeeded = (s) =>
@@ -249,7 +249,7 @@ const messageOf = (error) => (error instanceof Error ? error.message : String(er
 const tailOf = (r) =>
   [r.stdout, r.stderr, r.error ?? ''].join('\n').trimEnd().split('\n').slice(-TAIL_LINES);
 
-// eslint-disable-next-line no-restricted-properties -- R47: a leg's wall time is what the gate reports beside its status
+// eslint-disable-next-line no-restricted-properties -- a leg's wall time is what the gate reports beside its status
 const nowMs = () => performance.now();
 
 // Cargo's own line for a subcommand it cannot start (`cargo deny` not installed): the leg never ran.
@@ -267,7 +267,7 @@ const runLeg = async (name, start1) => {
   try {
     r = await start1();
   } catch (error) {
-    // eslint-disable-next-line no-restricted-syntax -- R47: a run that throws is DID-NOT-RUN, which fails the gate with exit 2, never a silent value
+    // eslint-disable-next-line no-restricted-syntax -- a run that throws is DID-NOT-RUN, which fails the gate with exit 2, never a silent value
     return { leg: name, status: DNR, ms: 0, detail: [`run threw: ${messageOf(error)}`] };
   }
   const ms = Math.round(nowMs() - start);
@@ -318,7 +318,7 @@ const verdictBeforeRun = ({ name, needed, byChange, skip, crate, cargo }) => {
 };
 
 /**
- * R47: the four cargo legs one after another (never in parallel, the machine hard-hangs under parallel
+ * The four cargo legs one after another (never in parallel, the machine hard-hangs under parallel
  * compiles), then `native-tests`. A touched list that is not an array is DID-NOT-RUN; a FAIL stops nothing.
  * `vitestRun` starts the native-tests vitest run (the gate's vitest environment), `run` when absent. `nativeLeg` stands in for it.
  * @param {Selection & { root: string, cargo: Cargo, run: RunFn, vitestRun?: RunFn, nativeLeg?: NativeLeg, crate: Crate }} options @returns {Promise<readonly Leg[]>}
@@ -377,7 +377,7 @@ const byPath = (a, b) => {
 };
 
 /**
- * R46: sha256 over the tracked files' paths and bytes, sorted by path. Each file adds its path, a NUL,
+ * sha256 over the tracked files' paths and bytes, sorted by path. Each file adds its path, a NUL,
  * its byte length and a NUL before its bytes, so no two trees share a stream.
  * @param {readonly TrackedFile[]} files
  */
@@ -420,7 +420,7 @@ const realRun = async (cmd, args, cwd) =>
 const realHashFiles = async (root) =>
   new Promise((done, fail) => {
     execFile(
-      // eslint-disable-next-line sonarjs/no-os-command-from-path -- R46: the developer's git lists the tracked files
+      // eslint-disable-next-line sonarjs/no-os-command-from-path -- the developer's git lists the tracked files
       'git',
       ['ls-files', '-z', 'native'],
       { cwd: root, windowsHide: true, timeout: 60_000 },
@@ -474,14 +474,14 @@ export const REAL_DISK = Object.freeze({
 });
 
 /**
- * S38 R6: rustc writes each crate's source path into the exe's panic messages, and cargo keeps the crates under the user's
+ * Rustc writes each crate's source path into the exe's panic messages, and cargo keeps the crates under the user's
  * profile, so an unmapped build carries the Windows user name. trim-paths would do it, cargo 1.99 has it unstable.
  */
 const HOME_FLAG = JSON.stringify(`--remap-path-prefix=${homedir()}=~`);
 const REMAP_HOME = `build.rustflags=[${HOME_FLAG}]`;
 
 /**
- * R46: the exe is fresh when `native/target/release/ew-backup.src-sha256` holds the hash of the tracked
+ * The exe is fresh when `native/target/release/ew-backup.src-sha256` holds the hash of the tracked
  * `native/` files and every NATIVE_EXES file sits beside it. Fresh answers at once; stale without `build`
  * answers stale and starts nothing; stale with `build` runs `cargo build --release --locked -j 4` (REMAP_HOME) in `native/`
  * and writes the stamp only after exit 0. An unreadable stamp or one of another length is stale.
@@ -534,7 +534,7 @@ export const ensureBackupExe = async (options) => {
 const BUILD_EXITS = Object.freeze({ FRESH: 0, BUILT: 0, FAIL: 1 });
 
 /**
- * R47, the daily full run: R46's release build alone, after the cargo legs. The native tests then find their programs fresh in the main
+ * The daily full run: the release build alone, after the cargo legs. The native tests then find their programs fresh in the main
  * vitest run and start no cargo beside it.
  * @param {string} root @param {(options: EnsureOptions) => Promise<ExeState>} [ensure] @returns {NativeLeg}
  */

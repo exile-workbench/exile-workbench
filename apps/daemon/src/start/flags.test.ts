@@ -1,4 +1,4 @@
-// @layer module. Flags and the data folder (S7 R1, R3, AC2, AC4's default, S9 R28): parseFlags, parseRebuildFlags, resolvePort, ensureDataDir and findRepoRoot.
+// @layer module. Flags and the data folder (the default): parseFlags, parseRebuildFlags, resolvePort, ensureDataDir and findRepoRoot.
 // eslint-disable-next-line no-restricted-imports -- the test builds and removes its own temp data folders
 import { mkdir, mkdtemp, rm, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir, userInfo } from 'node:os';

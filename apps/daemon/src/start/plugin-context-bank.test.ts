@@ -1,4 +1,4 @@
-// @layer module. S48 R25, R26, R27, D-S48-13 / AC20, AC21, AC22: a plugin acquires and observes on its own declared families and identities only, never unpaced, and reads the held league list.
+// @layer module. A plugin acquires and observes on its own declared families and identities only, never unpaced, and reads the held league list.
 import type { PluginAcquireOptions } from '@exile-workbench/plugin-api';
 import type { BankRequest, FamilyKey, Grant, ObserveInput } from '@exile-workbench/trade';
 import { describe, expect, it } from 'vitest';
@@ -202,7 +202,7 @@ describe('R44: a person restored access to a family', () => {
 });
 
 describe('review W2: a queued grant never reaches a plugin switched off or failed', () => {
-  // The bank holds the acquire until its signal aborts, as a queued job is withdrawn (S2 R24).
+  // The bank holds the acquire until its signal aborts, as a queued job is withdrawn.
   const holding = () => {
     const signals: AbortSignal[] = [];
     const bank = {

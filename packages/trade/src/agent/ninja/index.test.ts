@@ -1,4 +1,4 @@
-// @layer unit. S34 R23, R4, AC23 (the door's part): PoE2 prices off the price check's table in request order, lines in
+// @layer unit. PoE2 prices off the price check's table in request order, lines in
 // divines with chaos and exalted at the pass's own rates; PoE1 prices in chaos off the stored pass's quote, divine at the
 // pass's rate; the prose bound, the league, a missing pass and a missing module refuse.
 import { describe, expect, it, vi } from 'vitest';
@@ -57,7 +57,7 @@ const line = (variant: string, divines: number, listingCount: number): NinjaUniq
   thin: listingCount < 10,
 });
 
-// A stub answering S17's quote for the one name it knows; the real quote's parity is the route module test's.
+// A stub answering the quote for the one name it knows; the real quote's parity is the route module test's.
 const quote: AgentUniqueQuote = (_table, query) =>
   query.name === 'Rampart Raptor'
     ? {

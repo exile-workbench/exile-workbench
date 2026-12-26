@@ -1,4 +1,4 @@
-//! The daemon's HTTP door (S40 R23, R26): where it listens, its token, the command list and a run.
+//! The daemon's HTTP door: where it listens, its token, the command list and a run.
 //!
 //! Found as the overlay finds it: `%LOCALAPPDATA%\ExileWorkbench` holds `settings.json`, whose
 //! `daemon.port` may move the port, and `daemon-token`. Only 127.0.0.1 is called, past any proxy and
@@ -108,7 +108,7 @@ fn text_of(members: &Members, name: &str) -> Option<String> {
     serde_json::from_str(members.get(name)?.get()).ok()
 }
 
-/// R23's union: the answer, or the refusal. `None` when the body is neither.
+/// The union: the answer, or the refusal. `None` when the body is neither.
 fn parse_answer(body: &str) -> Option<Result<Answer, Failure>> {
     let members: Members = serde_json::from_str(body).ok()?;
     let text = |name| text_of(&members, name);
@@ -263,7 +263,7 @@ mod tests {
         assert_eq!(config.max_redirects(), 0);
         let limits = config.timeouts();
         assert_eq!(limits.connect, Some(Duration::from_secs(5)));
-        // A run waits for its answer with no limit (S40 R19).
+        // A run waits for its answer with no limit.
         let answer = [
             limits.global,
             limits.per_call,

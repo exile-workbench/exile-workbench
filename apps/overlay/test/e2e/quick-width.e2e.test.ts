@@ -1,4 +1,4 @@
-// @layer e2e. S21 R30, S24 R6a: the quick widget of each game's built overlay, every window hidden on the fake daemon, stays
+// @layer e2e. The quick widget of each game's built overlay, every window hidden on the fake daemon, stays
 // between its 22rem and 26rem with a crowded answer: the chips take further rows, a long warning wraps, nothing is cut.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';

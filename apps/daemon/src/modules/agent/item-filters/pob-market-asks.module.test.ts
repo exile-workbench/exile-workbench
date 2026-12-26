@@ -1,4 +1,4 @@
-// @layer module. S34 R24, S42 R9, R10 (PoE2 1.0): the filters door over the real PoE2 GameData with
+// @layer module. The filters door over the real PoE2 GameData with
 // the asks the PoB market sends for a worn unique and its must lines. Asked with no base or with no unique name, EE2
 // found no item record and the door refused "line not read", for no base with an empty line.
 import type { Result } from '@exile-workbench/contracts';

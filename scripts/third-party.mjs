@@ -1,4 +1,4 @@
-// Writes THIRD_PARTY.md, the list of every third-party part of the product with its licence and link (S38 R26), from the installed packages, the cargo workspace, vendor/ and scripts/pack/parts.mjs.
+// Writes THIRD_PARTY.md, the list of every third-party part of the product with its licence and link, from the installed packages, the cargo workspace, vendor/ and scripts/pack/parts.mjs.
 // Usage: node scripts/third-party.mjs [--check]. Exit 0 written or current, 1 stale or a part is named nowhere, 2 did not run.
 import console from 'node:console';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';

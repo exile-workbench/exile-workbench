@@ -1,4 +1,4 @@
-// @layer e2e. S40 AC21, AC25, AC26, AC45, AC46: `change` on the real PoB, its answer and the build it stores against the corpus.
+// @layer e2e. `change` on the real PoB, its answer and the build it stores against the corpus.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { loadScaledMs } from '@exile-workbench/config/testing';

@@ -1,4 +1,4 @@
-// @layer module. S27 R3 / AC15: what the own store answers a local module's compare: absent, readable, or unreadable and never absent.
+// @layer module. What the own store answers a local module's compare: absent, readable, or unreadable and never absent.
 // eslint-disable-next-line no-restricted-imports -- the test builds and removes its own temp data folder
 import { writeFile } from 'node:fs/promises';
 import { join } from 'node:path';

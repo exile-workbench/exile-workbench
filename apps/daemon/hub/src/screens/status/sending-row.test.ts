@@ -1,4 +1,4 @@
-// @layer unit. S15a R6, S3 R3: the Status page says why nothing is sent.
+// @layer unit. The Status page says why nothing is sent.
 import { CONTACT_WAITS_ERROR, NO_CONTACT_ERROR } from '@exile-workbench/contracts/status';
 import { describe, expect, it } from 'vitest';
 import { statusOf } from '../../hub-daemon.testing.ts';

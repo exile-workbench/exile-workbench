@@ -1,4 +1,4 @@
-// @layer unit. S13 R1: the liquidity schema, its one mutable entry and the guard over the append-only tables, AC1-AC2.
+// @layer unit. The liquidity schema, its one mutable entry and the guard over the append-only tables.
 import type Database from 'better-sqlite3';
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';

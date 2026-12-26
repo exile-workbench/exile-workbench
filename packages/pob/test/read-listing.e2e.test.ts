@@ -1,4 +1,4 @@
-// @layer e2e. S42 "What S42 adds to S41's open lists": a listing as PoB's own reader writes it, on a real PoB, with no request started.
+// @layer e2e. A listing as PoB's own reader writes it, on a real PoB, with no request started.
 import { join } from 'node:path';
 import { loadScaledMs, readFixture } from '@exile-workbench/config/testing';
 import { parseJson } from '@exile-workbench/contracts';

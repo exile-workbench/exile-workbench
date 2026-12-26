@@ -1,4 +1,4 @@
-// @layer unit. The gate a 429 sets (R12): AC20 the tier term and the clamp, AC21 the bare-429 fallback, AC63 two in-flight bare 429s.
+// @layer unit. The gate a 429 sets: the tier term and the clamp, the bare-429 fallback, two in-flight bare 429s.
 import { readFixture } from '@exile-workbench/config/testing';
 import { parseJson } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';

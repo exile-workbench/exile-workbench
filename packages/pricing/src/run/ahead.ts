@@ -1,4 +1,4 @@
-// The search asked ahead (S4 R49): while an anchor or a quorum page loads, the search the walk most likely asks next is
+// The search asked ahead: while an anchor or a quorum page loads, the search the walk most likely asks next is
 // sent beside it. The walk is a pure generator, so its next command is read by replaying it over the run's answers with a
 // page of one unpriced stranger in the place of the one still loading. The walk itself never knows: it asks its search
 // and is handed the answer already on its way. A guess it does not ask is withdrawn, and counted when it was sent.
@@ -94,7 +94,7 @@ const nextSearch = (
 
 /**
  * A search the bank never let out, or withdrew: nothing was paid. On a stopped run a withdrawn one counts like every call
- * of the walk: the caller takes the withdrawn calls out itself (S6 R23a).
+ * of the walk: the caller takes the withdrawn calls out itself.
  */
 const neverSent = (answer: SearchAnswer, signal: AbortSignal): boolean => {
   const { kind } = classify(answer, 'search', () => 0);
@@ -175,11 +175,11 @@ export const aheadOf = (run: AheadRun): Ahead => {
     },
     search: async (text, signal) => {
       const { guess } = held;
-      // A stopped run asks the search itself, which answers the stop: never a page the guess brought before it (R46).
+      // A stopped run asks the search itself, which answers the stop: never a page the guess brought before it.
       if (guess?.text === text && !signal.aborted) {
         held.guess = null;
         const answer = await guess.answer;
-        // The bank refused the guess when the page went out. Asked now, the search may pass, and waits by R44 if not.
+        // The bank refused the guess when the page went out. Asked now, the search may pass, and waits if not.
         return classify(answer, 'search', deps.gateMs).kind === 'wait'
           ? deps.search(text, signal)
           : answer;

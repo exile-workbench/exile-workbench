@@ -1,4 +1,4 @@
-// The refusal reads (S19 R15): the refused checks newest first and one check's text, compiled by Kysely, run on the handed connection.
+// The refusal reads: the refused checks newest first and one check's text, compiled by Kysely, run on the handed connection.
 import { z } from 'zod';
 import type { HeavyRead } from '../read-worker/types.ts';
 import { priceDb } from './queries.ts';

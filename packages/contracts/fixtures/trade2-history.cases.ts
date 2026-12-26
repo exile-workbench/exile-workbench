@@ -1,4 +1,4 @@
-// Mutation table (S1 R25) for Trade2HistoryAnswer (S12c R1) over the hand-written history fixture (not a recording, not in MANIFEST.json).
+// Mutation table for Trade2HistoryAnswer over the hand-written history fixture (not a recording, not in MANIFEST.json).
 import { parseTrade2History, Trade2HistoryAnswerSchema } from '../src/trade2/history.ts';
 import type { SchemaCase } from './mutate.ts';
 

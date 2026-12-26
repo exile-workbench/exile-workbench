@@ -1,4 +1,4 @@
-// The Configure page's entry (S16 R16, S14 HS7): the token is read before anything mounts, HUB_DEPS is the page's own reads and bus, then LauncherApp mounts on #app.
+// The Configure page's entry: the token is read before anything mounts, HUB_DEPS is the page's own reads and bus, then LauncherApp mounts on #app.
 import { createApp } from 'vue';
 import { nowMs } from '../adapters/clock.ts';
 import { hubFetch, hubRead } from '../shell/api.ts';

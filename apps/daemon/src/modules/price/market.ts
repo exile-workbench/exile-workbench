@@ -1,5 +1,5 @@
-// A paid run's market and game parts (S6 R23, S23 R27-R29, R20): S8's PoE2 view or the stored PoE1 pass, the PoE1
-// policy's ports on the run context, and S21's page progress per game: marketFor, poe1ContextOf, pageProgressOf.
+// A paid run's market and game parts: the ninja module's PoE2 view or the stored PoE1 pass, the PoE1
+// policy's ports on the run context, and the price panel's page progress per game: marketFor, poe1ContextOf, pageProgressOf.
 import type { LeagueId, Result } from '@exile-workbench/contracts';
 import { runRatesOf } from '@exile-workbench/pricing';
 import type {
@@ -18,14 +18,14 @@ import { refusalReply, type RefusalReply } from './refusal.ts';
 type Game = {
   readonly ninja: Peers['ninja'];
   readonly poe1?: Poe1PaidDeps | undefined;
-  /** S37: absent = no rates-fallback module, S8's table alone. */
+  /** Absent = no rates-fallback module, the ninja module's table alone. */
   readonly ratesFallback?: Peers['ratesFallback'];
 };
 
 const NO_RATES = 'no poe.ninja rates for the league yet';
 const STOPPING = 'the daemon is stopping';
 
-/** S8's view of the league, its rate table and priceExchange, else S37's fallback; no rates refuses no-rates. */
+/** The ninja module's view of the league, its rate table and priceExchange, else the rates fallback's fallback; no rates refuses no-rates. */
 const marketOf = (game: Game, league: LeagueId): Result<Market, string> => {
   const { ninja, ratesFallback } = game;
   if (ninja === undefined) {
@@ -33,7 +33,7 @@ const marketOf = (game: Game, league: LeagueId): Result<Market, string> => {
   }
   const view = ninja.view(league);
   const table = ninja.rateTableOf(view);
-  // S37 N2: the fallback is asked only when poe.ninja has no table, so a poe.ninja-priced run is no exchange demand.
+  // The fallback is asked only when poe.ninja has no table, so a poe.ninja-priced run is no exchange demand.
   const fallback = table === null ? (ratesFallback?.ratesOf(league) ?? null) : null;
   const run = runRatesOf({ ninja: table, view, fallback });
   if (!run.ok) {
@@ -43,7 +43,7 @@ const marketOf = (game: Game, league: LeagueId): Result<Market, string> => {
   return { ok: true, value: { view, rates, priceExchange: ninja.priceExchange, warnings } };
 };
 
-/** The run's market: PoE1's stored pass (S23 R27-R29) or S8's PoE2 view; the error is the no-rates text. */
+/** The run's market: PoE1's stored pass or the ninja module's PoE2 view; the error is the no-rates text. */
 export const marketFor = (
   game: Game,
   league: LeagueId,
@@ -56,7 +56,7 @@ export const marketFor = (
   return market.ok ? market : { ok: false, error: market.error.text };
 };
 
-/** What `marketNow` reads of a paid ask: R7a's ask, its mode and what its `hung_up` row names. */
+/** What `marketNow` reads of a paid ask: the ask, its mode and what its `hung_up` row names. */
 type WaitingAsk = RatesAsk &
   Omit<GoneAsk, 'origin' | 'category'> & {
     readonly input: {
@@ -66,9 +66,9 @@ type WaitingAsk = RatesAsk &
   };
 
 /**
- * S37 R7a: a paid run's market after its rates miss, if any, triggered the exchange read at the run's priority; the
- * wait ends with the read or the run's signal (its cancel or the daemon's stop), then `marketFor` reads afresh. Review
- * W3, R23a: a caller gone during the wait is its `hung_up` row and HUNG_UP, a daemon stop `stopping`, never no-rates.
+ * A paid run's market after its rates miss, if any, triggered the exchange read at the run's priority; the
+ * wait ends with the read or the run's signal (its cancel or the daemon's stop), then `marketFor` reads afresh.
+ * A caller gone during the wait is its `hung_up` row and HUNG_UP, a daemon stop `stopping`, never no-rates.
  */
 export const marketNow = async <
   D extends Game & GoneDeps & { readonly signal: AbortSignal },
@@ -105,15 +105,15 @@ export const marketNow = async <
   return { ok: false, answer: await run.fail(deps, ask, refusalReply('no-rates', market.error)) };
 };
 
-/** S23 R3, R20: a PoE1 run's tables and APT's body builder on its context. */
+/** A PoE1 run's tables and APT's body builder on its context. */
 export const poe1ContextOf = (
   poe1: Poe1PaidDeps | undefined,
 ): Pick<RunContext, 'poe1TierTable' | 'poe1Request'> =>
   poe1 === undefined ? {} : { poe1TierTable: poe1.tierTable(), poe1Request: poe1.request };
 
 /**
- * S21 R13's progress: a PoE2 page's provisional by S4's rule; a PoE1 run's calls only (S21's provisional reads the
- * exalted rate a PoE1 pass has none of, D-S23X-30).
+ * The progress: a PoE2 page's provisional by the pricing run's rule; a PoE1 run's calls only (the price panel's provisional reads the
+ * exalted rate a PoE1 pass has none of).
  */
 export const pageProgressOf = (
   progress: FlightProgress,
@@ -138,15 +138,14 @@ export const pageProgressOf = (
 };
 
 /**
- * S13 R21: the learned liquidity of the run's league and category, read once per run. Absent = no liquidity module
- * (the M1 path, plan decision P3).
+ * The learned liquidity of the run's league and category, read once per run. Absent = no liquidity module.
  */
 export type RunLiquidity = (
   league: LeagueId,
   category: string | null,
 ) => { readonly view: LiquidityView } | { readonly unreadable: string };
 
-/** S13 R21, R23: the run context's liquidity members from one read, none without a liquidity dep. */
+/** The run context's liquidity members from one read, none without a liquidity dep. */
 export const liquidityOf = (
   liquidity: RunLiquidity | undefined,
   league: LeagueId,

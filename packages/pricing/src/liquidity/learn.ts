@@ -1,4 +1,4 @@
-// S13 R4-R10: the pure learner of one rung: its key, its ratio, the outlier verdict, the EWMA and the re-base.
+// The pure learner of one rung: its key, its ratio, the outlier verdict, the EWMA and the re-base.
 import type { PriceRung } from '@exile-workbench/contracts';
 import { median, outlierVerdict } from './outlier.ts';
 
@@ -33,15 +33,13 @@ export type LearnStep =
       readonly run: number;
     };
 
-/** E-S13-11: the op reads the key's newest 200 accepted ratios. */
-export const HISTORY_WINDOW = 200;
-// R7, `PgArchiveStore.Writes.cs:260-270`: the old upsert's literals, 0.7 old and 0.3 new.
+// `PgArchiveStore.Writes.cs:260-270`: the old upsert's literals, 0.7 old and 0.3 new.
 const EWMA_KEEP = 0.7;
 const EWMA_NEW = 0.3;
-/** R8: the third rejected sample in a row re-bases the row on the run. */
+/** The third rejected sample in a row re-bases the row on the run. */
 const REBASE_RUN = 3;
 
-/** R4: `droppedKey` when present and non-empty, else `droppedId`, null when that is empty. */
+/** `droppedKey` when present and non-empty, else `droppedId`, null when that is empty. */
 export const rungKeyOf = (rung: LearnRung): string | null => {
   if (rung.droppedKey !== undefined && rung.droppedKey !== '') {
     return rung.droppedKey;
@@ -49,13 +47,13 @@ export const rungKeyOf = (rung: LearnRung): string | null => {
   return rung.droppedId === '' ? null : rung.droppedId;
 };
 
-/** R5: null on a 0 to 0 rung, else `(totalAfter + 1) / (totalBefore + 1)`. */
+/** Null on a 0 to 0 rung, else `(totalAfter + 1) / (totalBefore + 1)`. */
 const rungRatio = (rung: LearnRung): number | null =>
   rung.totalBefore === 0 && rung.totalAfter === 0
     ? null
     : (rung.totalAfter + 1) / (rung.totalBefore + 1);
 
-/** R6-R8: one rung's step against the key's stored state. */
+/** One rung's step against the key's stored state. */
 export const learnRung = (input: LearnInput, rung: LearnRung): LearnStep => {
   if (rungKeyOf(rung) === null) {
     return { kind: 'skip', why: 'no-key' };

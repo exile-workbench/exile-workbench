@@ -1,4 +1,4 @@
-// @layer unit. S5 R13, R14, R16: one price_checks row per ask, the PriceRun kept byte-equal and whole, the cache read before held answers.
+// @layer unit. One price_checks row per ask, the PriceRun kept byte-equal and whole, the cache read before held answers.
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';
 import { readFixture } from '@exile-workbench/config/testing';

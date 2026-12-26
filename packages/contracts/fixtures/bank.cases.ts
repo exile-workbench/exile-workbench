@@ -1,4 +1,4 @@
-// The bank family's schema cases (S1 R25): the hand-written status and route fixtures and their mutation tables.
+// The bank family's schema cases: the hand-written status and route fixtures and their mutation tables.
 import { BankIdentitiesAnswerSchema } from '../src/bank/identities.ts';
 import {
   BankGrantAnswerSchema,
@@ -209,7 +209,7 @@ export const bankRouteRefusalCase: SchemaCase = {
   ],
 } as const;
 
-/** S27 R12: the identities answer with the own identity alone and with two of a local module. */
+/** The identities answer with the home identity alone and with two of a local module. */
 const bankIdentitiesCase: SchemaCase = {
   name: 'BankIdentitiesAnswer',
   schema: BankIdentitiesAnswerSchema,

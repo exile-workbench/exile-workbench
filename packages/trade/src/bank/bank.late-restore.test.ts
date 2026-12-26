@@ -1,4 +1,4 @@
-// @layer unit. The late restore (R12, R24, AC45): what the bank observed while the snapshot was unread merges into the rows it reads later.
+// @layer unit. The late restore: what the bank observed while the snapshot was unread merges into the rows it reads later.
 import { describe, expect, it } from 'vitest';
 import {
   acquireNow,

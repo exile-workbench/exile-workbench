@@ -1,4 +1,4 @@
-// @layer module. TS-SHAPE-15 and TS-VUE-2 (D24): the moduleLoad selectors skip `.vue` files, where the top level of `<script setup>` is the setup body; every other restricted selector still holds there, and a `.ts` file keeps the moduleLoad selectors.
+// @layer module. TS-SHAPE-15 and TS-VUE-2: the moduleLoad selectors skip `.vue` files, where the top level of `<script setup>` is the setup body; every other restricted selector still holds there, and a `.ts` file keeps the moduleLoad selectors.
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Linter } from 'eslint';

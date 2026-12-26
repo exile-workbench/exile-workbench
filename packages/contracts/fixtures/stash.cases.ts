@@ -1,4 +1,4 @@
-// The stash family's schema cases (S29 R15, S1 R25): GGG's synthetic list answer and the hand-written route answers, one passing fixture per schema and the mutations each must refuse.
+// The stash family's schema cases: GGG's synthetic list answer and the hand-written route answers, one passing fixture per schema and the mutations each must refuse.
 import { parseWith } from '../src/common/parse.ts';
 import { StashItemsAnswerSchema } from '../src/stash/items-answer.ts';
 import {

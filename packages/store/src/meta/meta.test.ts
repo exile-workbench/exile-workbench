@@ -1,4 +1,4 @@
-// @layer module. S5 R17, R20, R27: meta get, coalesced put, putDurable ahead of the queue, bank_snapshot counters.
+// @layer module. Meta get, coalesced put, putDurable ahead of the queue, bank_snapshot counters.
 import type Database from 'better-sqlite3';
 import { describe, expect, it, vi } from 'vitest';
 import { FakeMonoClock, FakeWallClock, fakeStoreClocks } from '../../testing/fake-clocks.ts';
@@ -193,7 +193,7 @@ describe('meta', () => {
     h.meta.put('store_other', 'c');
     await pump(h, h.meta.closeFlush());
 
-    // Each refused key is written twice: the first attempt and its one retry (R17).
+    // Each refused key is written twice: the first attempt and its one retry.
     expect(h.metaWrites()).toBe(5);
     const counters = h.meta.counters();
     expect(counters.failed).toBe(1);

@@ -1,4 +1,4 @@
-// @layer unit. S4 Task 3 (R13, AC17): softened against the old ladder's 40 softenMin vectors, and the step tables.
+// @layer unit. Softened against the old ladder's 40 softenMin vectors, and the step tables.
 import { describe, expect, it } from 'vitest';
 import { loadLadderPure } from '../testing/old-pricer/ladder-pure.ts';
 import { softened, softenSteps, type SoftenPath } from './soften.ts';

@@ -1,4 +1,4 @@
-// @layer module. S23 R37, AC31 in PoE2: every outcome with a price names a PoE1 copy, a gem searched by its name included,
+// @layer module. PoE2: every outcome with a price names a PoE1 copy, a gem searched by its name included,
 // and no whole PoE2 fixture is doubted.
 import { readFixture } from '@exile-workbench/config/testing';
 import { LeagueIdSchema } from '@exile-workbench/contracts';

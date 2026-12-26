@@ -1,4 +1,4 @@
-// @layer e2e. S44 AC2, AC12, AC26, AC30: every formula of PoE1 against the numbers of a real PoB, on each build of the corpus, on its changed states and with typed modifiers.
+// @layer e2e. Every formula of PoE1 against the numbers of a real PoB, on each build of the corpus, on its changed states and with typed modifiers.
 import { loadScaledMs } from '@exile-workbench/config/testing';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { corpusBuilds } from '../../../tools/pob-corpus/src/builds.ts';
@@ -340,7 +340,7 @@ describe('what the enemy lets through', () => {
         .map(({ label, value }) => `${label}: ${Number(value).toFixed(3)}`),
     );
 
-  // The three figures PoB prints of them, as the spec recorded them.
+  // The three figures PoB prints of them.
   it.each([
     ['p1-vortex', 'ColdHitAverage', 'cold damage the enemy lets through: 1.551'],
     ['p1-cospri-coc', 'ColdHitAverage', 'cold damage the enemy lets through: 1.800'],

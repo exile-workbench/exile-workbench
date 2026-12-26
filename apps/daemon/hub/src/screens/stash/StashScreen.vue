@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// The Stash screen (S31 R5, R6, R8): the wealth total, its chart and the tracked tabs, read at mount, per 60 s, on a resync and on every stash.snapshot event.
+// The Stash screen: the wealth total, its chart and the tracked tabs, read at mount, per 60 s, on a resync and on every stash.snapshot event.
 import type { HubGame } from '@exile-workbench/contracts';
 import { Badge } from '@exile-workbench/ui/components/badge';
 import { Panel } from '@exile-workbench/ui/components/panel';

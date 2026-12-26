@@ -1,4 +1,4 @@
-// APT's parsed item as the panel's item (S24 R12, R13): the raw clipboard text APT main handed the renderer, unchanged.
+// APT's parsed item as the panel's item: the raw clipboard text APT main handed the renderer, unchanged.
 // No unique is resolved here: `unidUnique` comes only from the panel's pick. Exports panelItemOf.
 import type { PanelItem } from '@exile-workbench/price-panel/adapter';
 

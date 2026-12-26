@@ -1,4 +1,4 @@
-// @layer unit. R4's session value rule: the one definition the client and the session route use.
+// @layer unit. The session value rule: the one definition the client and the session route use.
 import { describe, expect, it } from 'vitest';
 import { sessionValueProblem } from './rules.ts';
 

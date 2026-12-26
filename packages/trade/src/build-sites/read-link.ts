@@ -1,4 +1,4 @@
-// Reading a build link (S43 R17, R18): the site and the id are taken out of it by one anchored pattern, the address to request comes from the table. No URL parser is asked: it repairs what must be refused here.
+// Reading a build link: the site and the id are taken out of it by one anchored pattern, the address to request comes from the table. No URL parser is asked: it repairs what must be refused here.
 import type { Game } from '@exile-workbench/contracts';
 import { allSites, hostOf, pathOf, type BuildSite, type SiteName } from './sites.ts';
 
@@ -30,7 +30,7 @@ export type LinkRead =
     }
   | LinkRefusal;
 
-/** Where a redirect leads: `path` is null when R18 does not allow it, `host` is for the refusal's words. */
+/** Where a redirect leads: `path` is null when it is not allowed, `host` is for the refusal's words. */
 export type RedirectTarget = { readonly path: string | null; readonly host: string };
 
 type Site = ReturnType<typeof allSites>[number];

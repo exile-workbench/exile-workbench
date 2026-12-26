@@ -1,4 +1,4 @@
-// @layer module. S40 R2, R5, R23, R24, R27, AC32, AC33, AC35, AC36: the pob module over a fake Pob: both faces give one text, the guards, the body's limit, a module that is off, a command that throws, two runs at once, a caller that leaves, the stop and the state of its own route.
+// @layer module. The pob module over a fake Pob: both faces give one text, the guards, the body's limit, a module that is off, a command that throws, two runs at once, a caller that leaves, the stop and the state of its own route.
 import {
   MAX_POB_RUN_REQUEST_BYTES,
   PobCommandsAnswerSchema,

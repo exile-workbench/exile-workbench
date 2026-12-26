@@ -1,4 +1,4 @@
-// @layer unit. S14 R22: a screen's filter lives in the address: read with its default, written without it, and never written by a screen the page has left.
+// @layer unit. A screen's filter lives in the address: read with its default, written without it, and never written by a screen the page has left.
 // @vitest-environment happy-dom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { useQueryState } from './query-state.ts';

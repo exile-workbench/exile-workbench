@@ -1,4 +1,4 @@
-// @layer module. S23 R1, R2, AC1: gen-poe1-tiers --check exits 0 on the committed tables, 1 naming the key of one edited weight in a copy, and 2 with vendor/pob1 absent.
+// @layer module. gen-poe1-tiers --check exits 0 on the committed tables, 1 naming the key of one edited weight in a copy, and 2 with vendor/pob1 absent.
 // eslint-disable-next-line no-restricted-imports -- the test copies the committed tables into a temp folder to edit one weight
 import { copyFileSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';

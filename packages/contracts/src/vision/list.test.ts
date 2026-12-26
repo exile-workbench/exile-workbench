@@ -1,4 +1,4 @@
-// @layer unit. S39 R18, R26: the worth of a counted row, and the mark of the dearest row while some prices are still waited for and once they came.
+// @layer unit. The worth of a counted row, and the mark of the dearest row while some prices are still waited for and once they came.
 import { describe, expect, it } from 'vitest';
 import { ChaosSchema, DivineSchema } from '../common/amounts.ts';
 import { listAnswerOf, rowWith } from './list.ts';

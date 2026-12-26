@@ -1,4 +1,4 @@
-// @layer unit. S4 R17, AC21: a rung of MIN_COMPARABLES..TARGET_COMPARABLES-1 is fetched once and stops
+// @layer unit. A rung of MIN_COMPARABLES..TARGET_COMPARABLES-1 is fetched once and stops
 // the walk when STOP_COMPARABLES stranger asks survive the MAD filter.
 import { QueryIdSchema, type Trade2SearchBody } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';

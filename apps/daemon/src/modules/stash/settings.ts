@@ -1,4 +1,4 @@
-// The stash module's settings section (S29 R6, R8): the watch is off by default (E3, CR22).
+// The stash module's settings section: the watch is off by default.
 import { z } from 'zod';
 
 export const StashSettingsSchema = z.strictObject({

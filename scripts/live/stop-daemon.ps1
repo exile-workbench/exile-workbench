@@ -1,6 +1,6 @@
 # Stops this checkout's daemon on the live port through its own /shutdown route and waits for its PROCESS to exit: the port
-# closes right after the drain while daemon.lock is held until the exit; the daemon's stop ceiling is 85 s (S7 R8).
-# A daemon of another copy, the user's installed one above all, is named and left alone (S38 R25).
+# closes right after the drain while daemon.lock is held until the exit; the daemon's stop ceiling is 85 s.
+# A daemon of another copy, the user's installed one above all, is named and left alone.
 # PowerShell exception: thin glue over one HTTP call and a process wait.
 # Usage: pwsh -File scripts/live/stop-daemon.ps1. Prints "down=True|False". Exit 0 down or never this checkout's, 1 still up.
 #Requires -Version 7.6

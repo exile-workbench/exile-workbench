@@ -1,4 +1,4 @@
-// Paid-run progress (S21 R13, R15): one snapshot per flight, changed by the run's onCall, the bank's two hooks and each
+// Paid-run progress: one snapshot per flight, changed by the run's onCall, the bank's two hooks and each
 // fetched page's provisional, published as one `price.progress` frame per waiting ask id at each change; a joiner gets
 // the snapshot at once, a flight settled or cancelled and an ask that left get nothing. Every callback and the publish
 // catch a throw, logged once per flight as `price.progress-failed`: progress never fails, stops or changes the run.
@@ -9,14 +9,14 @@ import type { LEFT, SingleFlight } from './single-flight.ts';
 type Snapshot = Omit<PriceProgress, 'ask'>;
 type Family = 'search' | 'fetch';
 
-/** The bank's admission hooks (S2 R12) for the calls of one family. */
+/** The bank's admission hooks for the calls of one family. */
 export type ProgressHooks = {
   readonly onAdmitted: (waitMs: number) => void;
   readonly onGranted: () => void;
 };
 
 export type FlightProgress = {
-  /** S4's onCall (R10): the phase and `search n of budget`, the wait cleared. */
+  /** The pricing run's onCall: the phase and `search n of budget`, the wait cleared. */
   readonly onCall: NonNullable<PricingDeps['onCall']>;
   readonly hooksFor: (family: Family) => ProgressHooks;
   /** A fetched page: its provisional, computed inside the guard, replaces the shown one when non-null. */
@@ -138,7 +138,7 @@ const openFlight = (deps: ProgressDeps, ask: Asker, nowMs: () => number): Flight
   const { change, listen, close } = publisherOf(deps);
   // A partial ask's hash is its own: every caller of this flight is partial, from its first frame.
   const mark = ask.ignored === undefined ? {} : ({ partial: true } as const);
-  // Until when each family's last admitted request waits: a search asked ahead (S4 R49) waits beside the page of the
+  // Until when each family's last admitted request waits: a search asked ahead waits beside the page of the
   // phase, so each keeps its own and the frame holds the phase's.
   const until: Record<Family, number> = { search: 0, fetch: 0 };
   const now: { family: Family } = { family: 'search' };
@@ -226,7 +226,7 @@ export const createProgressBoard = (deps: ProgressDeps, nowMs: () => number): Pr
   };
 };
 
-/** S4's two progress callbacks (R10, R13): onCall as is, each fetched page's provisional by S4's own rule (R11). */
+/** The pricing run's two progress callbacks: onCall as is, each fetched page's provisional by the pricing run's own rule. */
 export const runProgressOf = (
   progress: FlightProgress,
   page: () => ProvisionalContext,

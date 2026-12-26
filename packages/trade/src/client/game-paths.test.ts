@@ -1,4 +1,4 @@
-// @layer unit. S22 R1, AC1: the request paths per game, PoE1 under /api/trade/ with the trade2 paths' refusals, PoE2 today's paths.
+// @layer unit. The request paths per game, PoE1 under /api/trade/ with the trade2 paths' refusals, PoE2 today's paths.
 import { describe, expect, it } from 'vitest';
 import { pathsFor } from './game-paths.ts';
 import { exchangePath, fetchPath, leaguesPath, searchPath } from './paths.ts';

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// PoE2's quick price widget (S6 R32): the shared QuickShell over the PoE2 adapter, a waystone's danger under its price (S20 R32). ee2/0003 registers it by this path.
+// PoE2's quick price widget: the shared QuickShell over the PoE2 adapter, a waystone's danger under its price. ee2/0003 registers it by this path.
 import { isWaystone } from '@exile-workbench/contracts/pob';
 import { poe2Adapter } from '../poe2-adapter.ts';
 import type { QuickHost, QuickWidgetConfig } from './quick-config.ts';

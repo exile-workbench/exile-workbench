@@ -1,4 +1,4 @@
-// summarise.json: the old summarise() answers per archived and synthetic case (AC17, AC28).
+// summarise.json: the old summarise() answers per archived and synthetic case.
 import { z } from 'zod';
 import { bandSchema, modeSchema, type Band, type Mode } from './parts.ts';
 import { loadFixture, oldPricerPath } from './read.ts';

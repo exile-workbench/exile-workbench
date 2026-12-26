@@ -1,4 +1,4 @@
-// What the rung-0 route reads of EE2's parsed item and of the copy's plate lines (moved out of build-input.ts to keep it under its line budget): ItemSchema, lineAfter.
+// What the rung-0 route reads of EE2's parsed item and of the copy's plate lines: ItemSchema, lineAfter.
 import { z } from 'zod';
 import type { UnknownModifier } from './refusals.ts';
 

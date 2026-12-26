@@ -1,6 +1,6 @@
-// S35 R3-R8 (D-S35-5), S46 R2: the PoE2 character doors over GGG's OAuth API with PoB2's own login, read per call (an expired
+// The PoE2 character doors over GGG's OAuth API with PoB2's own login, read per call (an expired
 // pass renewed first) and held only for this call; every GGG text is scrubbed of the token (and the cookie) before it is cut.
-// Live acceptance by GGG: L20, not verified.
+// Not verified live: whether GGG accepts the call.
 import {
   AgentCharacterPoe2AnswerSchema,
   parseJsonText,
@@ -42,9 +42,9 @@ export type Poe2CharacterDeps = {
   readonly settingsPath: () => string | null;
   readonly acquire: (req: BankRequest, signal: AbortSignal) => Promise<Grant>;
   readonly observe: (o: ObserveInput) => void;
-  /** R3: the OAuth transport for one call's token. */
+  /** The OAuth transport for one call's token. */
   readonly transportFor: (call: OAuthCall) => TradeTransport;
-  /** S46 R2: the daemon's one renewer of PoB2's expired pass (`createPob2Renewer`, its PoB2-running port included). */
+  /** The daemon's one renewer of PoB2's expired pass (`createPob2Renewer`, its PoB2-running port included). */
   readonly renew: Pob2Renewer['renew'];
 };
 
@@ -122,7 +122,7 @@ const fetchPoe2 = async (
           : { kind: 'egress', what: scrubCut(`${API}: ${sent.error.detail}`, secrets) },
     };
   }
-  // R5: GGG's bytes go to the row and the answer, so an echo of the token or the cookie is replaced here.
+  // GGG's bytes go to the row and the answer, so an echo of the token or the cookie is replaced here.
   const text = scrub(new TextDecoder().decode(sent.value.body), secrets);
   if (sent.value.status !== 200) {
     return {
@@ -145,7 +145,7 @@ const unavailable = (text: string): Result<never, AgentFailure> => ({
   error: { kind: 'unavailable', text },
 });
 
-/** R4, S46 R2: the login, an expired one renewed first (no refresh token = the login ended), else its 503 before any grant. */
+/** The login, an expired one renewed first (no refresh token = the login ended), else its 503 before any grant. */
 const loginOf = async (
   deps: Poe2CharacterDeps,
   nowSec: number,
@@ -187,7 +187,7 @@ const bodyOf = async (
   call: CharacterCall,
   half: 'list' | 'body',
 ): Promise<Result<HalfText, AgentFailure>> => {
-  // Review W7: a name whose path the transport would refuse costs no login read, grant or allowance turn.
+  // A name whose path the transport would refuse costs no login read, grant or allowance turn.
   if (!isPoe2CharacterPath(poe2CharacterRequest(call.name).path)) {
     return { ok: false, error: { kind: 'bad-request', text: NOT_A_NAME } };
   }
@@ -217,7 +217,7 @@ const jsonOf = (text: string): Readonly<Record<string, unknown>> | null => {
   return json.ok && isObject(json.value) ? json.value : null;
 };
 
-/** R6: the list from GGG's `{characters: [...]}`. */
+/** The list from GGG's `{characters: [...]}`. */
 export const poe2List = async (
   ctx: Poe2Context,
   call: CharacterCall,
@@ -230,7 +230,7 @@ export const poe2List = async (
   return listRunOf(call, { list: list.value, characters, shape: SHAPE });
 };
 
-/** R6: one character, `items` its `equipment`, `passives` its `passives` (null when absent), `body` GGG's answer verbatim. */
+/** One character, `items` its `equipment`, `passives` its `passives` (null when absent), `body` GGG's answer verbatim. */
 export const poe2Character = async (
   ctx: Poe2Context,
   call: CharacterCall,

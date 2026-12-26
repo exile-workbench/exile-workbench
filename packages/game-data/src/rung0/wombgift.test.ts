@@ -1,4 +1,4 @@
-// @layer unit. S19 R7: a Wombgift's own exact filters (base, item level minimum, no rarity, no category), and its refusal when the copy has no item level.
+// @layer unit. A Wombgift's own exact filters (base, item level minimum, no rarity, no category), and its refusal when the copy has no item level.
 import { describe, expect, it } from 'vitest';
 import { wombgiftFilters } from './wombgift.ts';
 

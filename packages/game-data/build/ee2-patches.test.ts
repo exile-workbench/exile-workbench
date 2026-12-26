@@ -1,4 +1,4 @@
-// @layer module. S6 R14 amendment (11.12.2026): every patches/ee2 file is classified daemon or overlay-only, a daemon
+// @layer module. Every patches/ee2 file is classified daemon or overlay-only, a daemon
 // patch touches no Vue file, and the EE2 core bundle's key moves with a daemon patch's bytes and not with an overlay one's.
 import {
   appendFileSync,

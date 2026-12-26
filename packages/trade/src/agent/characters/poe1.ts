@@ -1,4 +1,4 @@
-// S35 R2, R5, R6, R8: the PoE1 character doors over GGG's character window with the user's session cookie, priority
+// The PoE1 character doors over GGG's character window with the user's session cookie, priority
 // agent on the default identity; the character is two halves, each answered from a fresh row or fetched.
 import {
   AgentCharacterAnswerSchema,
@@ -34,7 +34,7 @@ export type Poe1CallFailure =
   /** Sent, and no answer GGG gave can be named (a network fault, a timeout, a body of no known shape). */
   | { readonly kind: 'egress'; readonly what: string };
 
-/** R2: the three calls of the PoE1 client (families character, stash-items, character), origin agent-character. */
+/** The three calls of the PoE1 client (families character, stash-items, character), origin agent-character. */
 export type Poe1CharacterDeps = {
   readonly list: (account: string, signal: AbortSignal) => Promise<Poe1CallResult>;
   readonly items: (account: string, name: string, signal: AbortSignal) => Promise<Poe1CallResult>;
@@ -49,7 +49,7 @@ export type Poe1Context = {
   readonly deps: Poe1CharacterDeps;
   readonly archive: CharacterArchive;
   readonly allowance: CharacterAllowance;
-  /** The cookie (and any other secret) GGG may echo: scrubbed before any cut (R5). */
+  /** The cookie (and any other secret) GGG may echo: scrubbed before any cut. */
   readonly secrets: readonly string[];
   readonly signal: AbortSignal;
 };
@@ -65,7 +65,7 @@ const NOT_FOUND = {
   passives: 'character not found',
 } as const;
 
-/** R5, R8: a call's failure; `partial` = another half already proved the character, so a 404 is no `not found`. */
+/** A call's failure; `partial` = another half already proved the character, so a 404 is no `not found`. */
 const failureOf = (
   half: Poe1Half,
   failure: Poe1CallFailure,
@@ -114,7 +114,7 @@ const callHalf = async (
 
 type Halves = Partial<Record<Poe1Half, HalfText>>;
 
-/** R2, R7: the fresh halves, then one admission for the rest, then each missing half in order; the first failure stops. */
+/** The fresh halves, then one admission for the rest, then each missing half in order; the first failure stops. */
 const halvesOf = async (
   ctx: Poe1Context,
   call: CharacterCall,
@@ -164,7 +164,7 @@ const failed = <A>(failure: AgentFailure, halves: Halves): CharacterRun<A> => ({
   halves,
 });
 
-/** R6: get-characters answers a bare array. */
+/** get-characters answers a bare array. */
 export const poe1List = async (
   ctx: Poe1Context,
   call: CharacterCall,
@@ -177,7 +177,7 @@ export const poe1List = async (
   return listRunOf(call, { list, characters: jsonOf(list.text), shape: SHAPE('list') });
 };
 
-/** R6: `character` from get-items' own `character` object, `items` and `passives` GGG's bodies verbatim. */
+/** `character` from get-items' own `character` object, `items` and `passives` GGG's bodies verbatim. */
 export const poe1Character = async (
   ctx: Poe1Context,
   call: CharacterCall,

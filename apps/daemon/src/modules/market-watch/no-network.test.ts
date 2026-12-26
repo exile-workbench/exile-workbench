@@ -1,6 +1,6 @@
-// @layer module. S12b AC31 (R1-R27): no S12b test reaches GGG. No test file of the module or the S12b folders imports
-// a transport factory or an HTTP client, and the module's trade tests build trade2 over S3's fake client or server.
-// eslint-disable-next-line no-restricted-imports -- the check reads the S12b test files from disk
+// @layer module. No test of the market-watch module reaches GGG: no test file of its folders imports
+// a transport factory or an HTTP client, and the module's trade tests build trade2 over the trade client's fake client or server.
+// eslint-disable-next-line no-restricted-imports -- the check reads the market-watch module test files from disk
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';

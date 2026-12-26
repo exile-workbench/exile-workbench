@@ -1,5 +1,4 @@
-// @layer unit. S15c Task 3 (R4 to R11): the pure Economy index over stored passes.
-// S15c AC4, S15c AC5, S15c AC6, S15c AC7, S15c AC8, S15c AC9, S15c AC10, S15c AC11, S15c AC12, S15c AC13 (R4 to R11).
+// @layer unit. The pure Economy index over stored passes.
 import {
   EconomyQuerySchema,
   NinjaPriceTableSchema,

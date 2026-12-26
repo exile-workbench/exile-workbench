@@ -1,4 +1,4 @@
-// @layer unit. The tick outcome (S12a R3, AC11): which first-page failures yield, which fail, and changed by stock hash.
+// @layer unit. The tick outcome: which first-page failures yield, which fail, and changed by stock hash.
 import type { ClientError } from '@exile-workbench/trade';
 import { describe, expect, it } from 'vitest';
 import { firstPageOutcome, pollOutcome } from './outcome.ts';

@@ -1,10 +1,10 @@
-// @layer module. S34 R10 (AC10, D-S34-5, D-S34-7): GET /v1/status is /status plus config.league and the strict agent
-// member, behind the token; the old PoB client's presence read decides running or idle from its game member.
+// @layer module. GET /v1/status is /status plus config.league and the strict agent
+// member, behind the token; a client's presence read decides running or idle from its game member.
 import { AgentStatusV1Schema, StatusSchema, type Status } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';
 import { HOST, POE1_LEAGUE, serveAgent } from './agent.testing.ts';
 
-/** The old PoB client `services/aptClient.ts:584-605` (gamePresenceFrom), the decision over a body it read. */
+/** A client's decision over a body it read. */
 const presenceOf = (
   body: {
     readonly game?: { readonly running?: boolean | null; readonly reportedAtMs?: number | null };
@@ -52,7 +52,7 @@ describe('GET /v1/status', () => {
       characterCallsThisHour: 0,
       characterCap: 20,
     });
-    // D-S34-5: the strict schema above refuses any member outside the contract, an egress list included.
+    // The strict schema above refuses any member outside the contract, an egress list included.
     expect(v1Answer.json()).toEqual(v1);
     expect([bare.statusCode, bare.json()]).toEqual([
       401,

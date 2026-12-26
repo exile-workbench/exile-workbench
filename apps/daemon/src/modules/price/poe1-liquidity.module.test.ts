@@ -1,4 +1,4 @@
-// @layer module. S30 R3, AC4: POST /price through the price module as registered, over the rows a real PoE1 store learned
+// @layer module. POST /price through the price module as registered, over the rows a real PoE1 store learned
 // and the recorded market of the old ladder's `oracle-agreed` case. The PoE1 run
 // ranks by its game's rows, asks the count oracle and calls its game's learnSoon after its row; PoE2's answer is the same
 // bytes with and without PoE1 rows (its price fixtures are replayed unedited by their own suites).
@@ -205,7 +205,7 @@ describe('PoE1 price with learned liquidity', () => {
       `text of ${RECORDED_DROP}`,
       'blended',
     ]);
-    // The second search is the oracle's count group over the droppable stats, as S13's PoE2 cases send it.
+    // The second search is the oracle's count group over the droppable stats, as the liquidity module's PoE2 cases send it.
     const ids = statsOf(c).flatMap((s) => s.tradeIds);
     const [, second] = rig.sent.map((text) => groupsOf(text));
     expect(second).toEqual([['count', expect.arrayContaining(ids)]]);

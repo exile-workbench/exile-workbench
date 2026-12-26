@@ -1,4 +1,4 @@
-// S3 R27, S7 SP2: DPAPI user scope through koffi. Both output blobs are copied out, then LocalFree'd.
+// DPAPI user scope through koffi. Both output blobs are copied out, then LocalFree'd.
 import type { Result } from '@exile-workbench/contracts';
 import koffi from 'koffi';
 import type { Dpapi } from './types.ts';

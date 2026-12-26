@@ -1,4 +1,4 @@
-// Step 4 of the grading run (S18 R15-R22, R31, S30 R9): loads the snapshot rows, the old checks' stream and the archived searches into DuckDB, picks each source's candidates and makes their pairs, arm by arm.
+// Step 4 of the grading run: loads the snapshot rows, the old checks' stream and the archived searches into DuckDB, picks each source's candidates and makes their pairs, arm by arm.
 import { z } from 'zod';
 import {
   parseJson,
@@ -45,10 +45,10 @@ import {
 } from '@exile-workbench/store/duckdb';
 import type { StoreClocks } from '@exile-workbench/store';
 
-/** S11's export stream of the old pricer's checks (S11 R6). */
+/** The archive stream of the old pricer's checks. */
 export const OLD_STREAM = 'export-pg/agent_price_items';
 
-/** The archive's PoE2 search answers (S5 R8). */
+/** The archive's PoE2 search answers. */
 export const SEARCH_STREAM = 'trade2-search';
 
 /** The members of a TradeArchiveRecord the repeats read. */
@@ -61,7 +61,7 @@ const SearchLineSchema = z.object({
   body: z.string().nullable(),
 });
 
-/** R31 reads a page's order as its prices' order, so only this sort takes part. */
+/** The vanish truth reads a page's order as its prices' order, so only this sort takes part. */
 const ByPriceSchema = z.object({ sort: z.object({ price: z.literal('asc') }) });
 
 const EnvelopeSchema = z.object({
@@ -94,7 +94,7 @@ type Made = { readonly pairs: readonly Pair[]; readonly counts: Readonly<Record<
 
 /**
  * One SourcePairs per arm the source's pairs name. The source's counts mostly name no check, so no arm:
- * they sit on `countsArm` (D-S18-X3), which is always listed, with or without pairs.
+ * they sit on `countsArm`, which is always listed, with or without pairs.
  */
 const byArm = <P extends { readonly arm: string }>(
   source: string,
@@ -158,7 +158,7 @@ const loadStream = async <T>(
   return { unparsed, stale };
 };
 
-/** As S12b R13's complete search: `total` known and every ask of it on the page. */
+/** A complete search: `total` known and every ask of it on the page. */
 const holdsMarket = ({ result, total }: Trade2SearchAnswer): boolean =>
   total !== null && total <= result.length;
 
@@ -195,13 +195,13 @@ const searchOf =
         ];
   };
 
-/** S30 R9: PoE1's vanish truth reads scan_vanishes beside market_vanishes, PoE2's as S18 wrote it. */
+/** PoE1's vanish truth reads scan_vanishes beside market_vanishes; PoE2 has no scanner. */
 const vanishSource = async (db: GradingDb, game: Game): Promise<Made> =>
   game === 'poe2'
     ? vanishPairs(await vanishCandidates(db))
     : vanishPairs(await vanishCandidates(db, game), await scanVanishCandidates(db));
 
-/** R34: every truth pair names the rule that made it, as `repeatPairs` does its own. */
+/** Every truth pair names the rule that made it, as `repeatPairs` does its own. */
 const ruled = (made: SourcePairs, rule: string): SourcePairs =>
   'pages' in made ? made : { ...made, pairs: made.pairs.map((p) => ({ ...p, rule })) };
 
@@ -251,7 +251,7 @@ export const gradeStep = async (input: GradeStepInput): Promise<GradeStepOutput>
     harvest: async () =>
       byArm('harvest', harvestPairs(await harvestCandidates(db, league), rule), armOf('old')),
   };
-  // D-S18-8: only the sources the rule file names are graded.
+  // Only the sources the rule file names are graded.
   const sources: SourcePairs[] = [];
   for (const name of rule.sources) {
     sources.push(...(await makers[name]()).map((made) => ruled(made, rule.id)));

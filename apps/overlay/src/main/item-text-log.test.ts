@@ -1,4 +1,4 @@
-// @layer unit. F3b: every item-text event APT main sends is logged with its target and the item's class and name, and still sent unchanged, the page a broadcast skips included.
+// @layer unit. Every item-text event APT main sends is logged with its target and the item's class and name, and still sent unchanged, the page a broadcast skips included.
 import { describe, expect, it } from 'vitest';
 import { itemHead } from './ew-routes.ts';
 import { logItemText, type EventPipe } from './item-text-log.ts';

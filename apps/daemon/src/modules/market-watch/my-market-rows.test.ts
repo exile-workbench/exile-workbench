@@ -1,4 +1,4 @@
-// @layer unit. S12b R21: the My market rows over a hand-built view and stored rows.
+// @layer unit. The My market rows over a hand-built view and stored rows.
 import { describe, expect, it } from 'vitest';
 import { LeagueIdSchema, ListingIdSchema, PRICE_RUN_VERSION } from '@exile-workbench/contracts';
 import { LISTING_INPUT_VERSION } from '@exile-workbench/game-data';
@@ -98,7 +98,7 @@ describe('my market rows', () => {
       deferredUntil: NOW + HOUR,
       priced: 'replay',
     });
-    // The row carries R19's verdict over the newest run and the listing's own ask.
+    // The row carries the verdict over the newest run and the listing's own ask.
     expect(first.verdict).toEqual(
       repriceVerdict({
         run,

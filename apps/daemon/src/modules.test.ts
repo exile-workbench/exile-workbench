@@ -1,4 +1,4 @@
-// @layer module. The registry run (S7 R7): a peer key one module already provided refuses the start, naming the module and the key, and a job registry only `jobs` may hand back (S10 R3).
+// @layer module. The registry run: a peer key one module already provided refuses the start, naming the module and the key, and a job registry only `jobs` may hand back.
 import type { JobRegistry } from '@exile-workbench/workers';
 import { fastify, type FastifyInstance } from 'fastify';
 import { pino } from 'pino';
@@ -187,7 +187,7 @@ describe('modules', () => {
     await requiredStack.closeAll();
     expect(stopped).toEqual(['impostor', 'jobs']);
 
-    // An optional impostor is failed and the start goes on (S7 R7), its stop still on the stack.
+    // An optional impostor is failed and the start goes on, its stop still on the stack.
     stopped.splice(0);
     const optional = [
       registryOwner({ name: 'jobs', optional: false, stopped }),

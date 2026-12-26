@@ -1,4 +1,4 @@
-// The closed-day judge (S18 R8): which JSONL day files of a stream folder are closed, by S9 R10's rule, and which folders under archive/poe2 are streams.
+// The closed-day judge: which JSONL day files of a stream folder are closed, by the rule, and which folders under archive/poe2 are streams.
 import { dayOf } from '../archive/day-file.ts';
 
 /** Day names and stream paths are ASCII: ordinal order, never the machine locale's. */

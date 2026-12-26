@@ -1,4 +1,4 @@
-// The daemon day file's tail (S15a R12-R15): the file names, one line parsed, the level and needle filter, and the backward scan over a byte port.
+// The daemon day file's tail: the file names, one line parsed, the level and needle filter, and the backward scan over a byte port.
 import {
   LOG_LEVEL_WORDS,
   parseJsonText,
@@ -36,7 +36,7 @@ export const logFileName = (day: string): string => `daemon-${day}.jsonl`;
 // ISO days compare by code unit order, no locale: the later day first.
 const newestFirst = (a: string, b: string): number => Number(a < b) - Number(a > b);
 
-/** The days of the names that are day files, newest first (R12): any other name is skipped. */
+/** The days of the names that are day files, newest first: any other name is skipped. */
 export const logDaysOf = (names: readonly string[]): string[] =>
   names
     .map((name) => LOG_FILE_PATTERN.exec(name)?.[1])
@@ -68,7 +68,7 @@ const restOf = (members: Record<string, unknown>): string =>
 const isObject = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null && !Array.isArray(value);
 
-/** One day file line as a LogLine (R14), null for a line that is not an object, has no finite time or an unknown level. */
+/** One day file line as a LogLine, null for a line that is not an object, has no finite time or an unknown level. */
 export const parseLogLine = (text: string, offset: number): LogLine | null => {
   const parsed = parseJsonText(text);
   if (!parsed.ok || !isObject(parsed.value)) {
@@ -93,7 +93,7 @@ export const parseLogLine = (text: string, offset: number): LogLine | null => {
 
 const levelRank = (level: LogLevelWord): number => LOG_LEVEL_WORDS.indexOf(level);
 
-/** A line at or above the minimum level whose msg, module or rest, each alone and lower-cased, holds the needle (R15). */
+/** A line at or above the minimum level whose msg, module or rest, each alone and lower-cased, holds the needle. */
 export const matchesLog = (
   line: LogLine,
   q: { readonly level: LogLevelWord; readonly contains?: string },
@@ -181,7 +181,7 @@ const createScan = (q: TailQuery): Scan => {
   return { chunk, atStart, full, answer };
 };
 
-/** The last n matches of a day file, oldest first, read backwards in chunks up to the byte cap (R13). */
+/** The last n matches of a day file, oldest first, read backwards in chunks up to the byte cap. */
 export const readLogTail = async (port: TailPort, q: TailQuery): Promise<TailAnswer> => {
   const scan = createScan(q);
   const size = await port.size();

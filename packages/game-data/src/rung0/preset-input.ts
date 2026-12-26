@@ -1,11 +1,11 @@
-// S6 R18: the active preset EE2's createPresets makes with S4's trade options, and the rung-0 stats the
+// The active preset EE2's createPresets makes with the pricing run's trade options, and the rung-0 stats the
 // PricingInput carries from it: presetInput.
 import type { CurrencyId, LeagueId, Result } from '@exile-workbench/contracts';
 import type { PricingInput } from '@exile-workbench/pricing';
 import { z } from 'zod';
 import { ee2StatsOf, selectRung0Stats } from './stat-selection.ts';
 
-/** X38, the daemon settings section `price.trade`. */
+/** The daemon settings section `price.trade`. */
 export type TradeOptions = {
   readonly collapse: 'api' | 'app';
   readonly currency: CurrencyId | null;
@@ -25,7 +25,7 @@ export type PresetInput = {
   readonly filters: unknown;
   /** The active preset's stat rows, as built. */
   readonly presetStats: readonly unknown[];
-  /** The rung-0 selection, empty on the D564 base path and the waystone path (R16 gives them their rows). */
+  /** The rung-0 selection, empty for a plain base and a waystone (`searchOfMode` gives them their rows). */
   readonly stats: PricingInput['stats'];
 };
 
@@ -45,7 +45,7 @@ const ItemSchema = z.union([
 const WAYSTONE = 'Map';
 const TABLET = 'TowerAugment';
 
-/** The createPresets options: S4's trade options, instant buyout only (X40), the old harness's `OPTS` otherwise. */
+/** The createPresets options: the pricing run's trade options, instant buyout only, the old harness's `OPTS` otherwise. */
 const presetOptions = (req: PresetRequest) => ({
   league: req.league,
   currency: req.trade.currency ?? undefined,
@@ -57,7 +57,7 @@ const presetOptions = (req: PresetRequest) => ({
   defaultAllSelected: false,
 });
 
-/** D564 (a normal base other than a waystone or a tablet) and the waystone path carry no selected stat. */
+/** A normal base other than a waystone or a tablet, and the waystone path, carry no selected stat. */
 const carriesOwnRows = (item: z.infer<typeof ItemSchema>): boolean =>
   item.category === WAYSTONE || (item.rarity === 'Normal' && item.category !== TABLET);
 

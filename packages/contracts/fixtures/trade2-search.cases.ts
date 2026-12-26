@@ -1,4 +1,4 @@
-// Mutation tables (S1 R25) for Trade2SearchAnswer, TradeErrorBody and Trade2SearchBody over the scrubbed trade2 recordings.
+// Mutation tables for Trade2SearchAnswer, TradeErrorBody and Trade2SearchBody over the scrubbed trade2 recordings.
 import { parseWith } from '../src/common/parse.ts';
 import { parseTradeErrorBody, TradeErrorBodySchema } from '../src/trade2/error-body.ts';
 import { parseTrade2Search, Trade2SearchAnswerSchema } from '../src/trade2/search.ts';
@@ -106,7 +106,7 @@ export const trade2SearchBodyCase: SchemaCase = {
   ],
 } as const;
 
-/** Every trade2 search case, read by the case-coverage test (Task 13). */
+/** Every trade2 search case, read by the case-coverage test. */
 export const trade2SearchCases: readonly SchemaCase[] = [
   trade2SearchAnswerCase,
   tradeErrorBodyCase,

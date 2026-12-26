@@ -1,5 +1,5 @@
-// @layer module. S34 R23, AC23: the ninja door over the real server, its PoE2 table derived from the recorded pass by the
-// pricing package's own builders and priced through S17's uniqueQuote, its PoE1 pass stored as the ninja-poe1 module
+// @layer module. The ninja door over the real server, its PoE2 table derived from the recorded pass by the
+// pricing package's own builders and priced through the ninja module's uniqueQuote, its PoE1 pass stored as the ninja-poe1 module
 // stores one (splitDense, poe1RatesOf) and priced through quotePoe1Ninja; each fixture's request answers its response.
 import { readFixture } from '@exile-workbench/config/testing';
 import {
@@ -57,7 +57,7 @@ const exchange = (file: string): NinjaExchangeOverview =>
 const stash = (file: string) =>
   parsed(readFixture(`${FIXTURES}${file}`), NinjaStashOverviewSchema, file);
 
-/** The pass the fixture names: S8's `ninja/poe2-*` overviews and S17's two unique overviews, stamped overviewTs. */
+/** The pass the fixture names: the `ninja/poe2-*` overviews and the two unique overviews, stamped overviewTs. */
 const poe2View = (): NinjaView => {
   const kinds = parsed(
     readFixture(`${FIXTURES}poe2-exchange-kinds.json`),

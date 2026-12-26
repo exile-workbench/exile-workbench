@@ -1,4 +1,4 @@
-// @layer unit. The own-accounts key of the price cache (S12a R29, AC30): membership only, order, duplicates and empty names do not move it.
+// @layer unit. The own-accounts key of the price cache: membership only, order, duplicates and empty names do not move it.
 import { describe, expect, it } from 'vitest';
 import { ownAccountsKey } from './cache-key.ts';
 

@@ -1,4 +1,4 @@
-// A hand-driven monotonic and wall clock for bank tests (R33): nothing moves until the test advances it.
+// A hand-driven monotonic and wall clock for bank tests: nothing moves until the test advances it.
 import type { Cancel, MonotonicClock, WallClock } from '../bank/types.ts';
 
 export type FakeClock = {

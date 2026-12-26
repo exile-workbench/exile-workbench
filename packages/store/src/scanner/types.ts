@@ -1,8 +1,8 @@
-// The scanner store's types (S29 R2, R4, R5): what a tick re-fetches, what it writes and the vanishes another module reads.
+// The scanner store's types: what a tick re-fetches, what it writes and the vanishes another module reads.
 import type { LeagueId, ListingId, QueryId, Result } from '@exile-workbench/contracts';
 import type { StoreReadError, StoreWriteError } from '../errors.ts';
 
-/** One listing of a picked query: its newest snapshot's time and ask, which a vanish row carries (R4). */
+/** One listing of a picked query: its newest snapshot's time and ask, which a vanish row carries. */
 type PickedListing = {
   readonly listingId: ListingId;
   readonly lastSeenAtMs: number;
@@ -10,7 +10,7 @@ type PickedListing = {
   readonly askCurrency: string | null;
 };
 
-/** One query a tick re-fetches (R2), its listings by their lowest result index. */
+/** One query a tick re-fetches, its listings by their lowest result index. */
 export type PickedQuery = {
   readonly queryId: QueryId;
   readonly firstTs: number;
@@ -31,7 +31,7 @@ export type PickInput = {
   readonly ownAccounts: readonly string[];
 };
 
-/** One query's scan (R4): only a complete one names vanished listings. */
+/** One query's scan: only a complete one names vanished listings. */
 export type ScanRunWrite = {
   readonly scannedAtMs: number;
   readonly league: LeagueId;

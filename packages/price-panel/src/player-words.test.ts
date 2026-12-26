@@ -1,4 +1,4 @@
-// @layer unit. S20 R20-R26, AC14-AC18: the card says each fact once and in a player's words: a sentence per refusal reason with the daemon's text under it, "Try again" where a second try can help, a wait that counts down and goes away, a stack's total, a partial price as a floor, no band of one number.
+// @layer unit. The card says each fact once and in a player's words: a sentence per refusal reason with the daemon's text under it, "Try again" where a second try can help, a wait that counts down and goes away, a stack's total, a partial price as a floor, no band of one number.
 // @vitest-environment happy-dom
 import {
   candidatesTail,

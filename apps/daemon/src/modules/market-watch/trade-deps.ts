@@ -1,19 +1,19 @@
-// The market-watch trade adapter (S12b R18, R25, R27, D-S12bP-1): S3's facade in S4's shape at priority `background`,
-// the job's origin. S4's driver only calls `search` and `fetch`, so this is where the priority reaches
+// The market-watch trade adapter: the trade client's facade in the pricing run's shape at priority `background`,
+// the job's origin. The pricing run's driver only calls `search` and `fetch`, so this is where the priority reaches
 // every acquire. Adapter: the shape of the price module's own (`modules/price/ask.ts`, tradeDeps).
 import type { BankStatus, LeagueId } from '@exile-workbench/contracts';
 import type { PricingDeps } from '@exile-workbench/pricing';
 import type { Trade2Client } from '@exile-workbench/trade';
 import type { Peers } from '../../define-module.ts';
 
-/** The bank origin of the PoE2 job's requests (S12b outputs), and of a call that names none. */
+/** The bank origin of the PoE2 job's requests, and of a call that names none. */
 export const MARKET_WATCH_ORIGIN = 'market-watch-poe2';
-/** S28 R4: the PoE1 job's bank origin and the origin of every price_checks row it writes (D-S28P-9). */
+/** The PoE1 job's bank origin and the origin of every price_checks row it writes. */
 export const MARKET_WATCH_ORIGIN_POE1 = 'market-watch-poe1';
-/** S2's least gate after a GGG 429. */
+/** The bank's least gate after a GGG 429. */
 const MIN_GATE_MS = 1000;
 
-/** A fetch names the search record of its query (S3 R13 `parentId`). */
+/** A fetch names the search record of its query (`parentId`). */
 export const tradeDeps = (
   trade2: Pick<Trade2Client, 'search' | 'fetch'>,
   league: LeagueId,
@@ -35,14 +35,14 @@ export const tradeDeps = (
   };
 };
 
-/** S2's gate for the family after a GGG 429, at least 1000 ms (as `modules/price/ask.ts`). */
+/** The bank's gate for the family after a GGG 429, at least 1000 ms (as `modules/price/ask.ts`). */
 export const gateMsOf =
   (bankStatus: Peers['bankStatus']): PricingDeps['gateMs'] =>
   (family) =>
     Math.max(MIN_GATE_MS, bankStatus()?.families[family]?.gatedMs ?? MIN_GATE_MS);
 
 /**
- * How many background searches an origin the bank keeps no slot for could send now (S2 R16, R34); no limit is known
+ * How many background searches an origin the bank keeps no slot for could send now; no limit is known
  * while there is no bank status, and the bank itself answers then.
  */
 export const searchRoomOf =

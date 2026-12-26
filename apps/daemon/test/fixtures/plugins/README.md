@@ -1,6 +1,6 @@
 # Plugin test fixtures
 
-Public test fixtures of the plugin loader (S48 with S27's transports). They hold no private name: ids `a-1`, `a-2`, accounts `x#1`, `y#2`.
+Public test fixtures of the plugin loader (the plugin contract with the bank's transports). They hold no private name: ids `a-1`, `a-2`, accounts `x#1`, `y#2`.
 
 - `fixture-plugin/index.mjs` takes its case from the `fixture.json` beside it and needs nothing else.
 - `hanging-plugin/index.mjs` never finishes its top-level `await`.

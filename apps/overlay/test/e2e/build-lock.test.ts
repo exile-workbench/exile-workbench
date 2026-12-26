@@ -1,5 +1,5 @@
 // @layer unit. The e2e build lock (build-lock.ts takeLock) on an in-memory lock file whose peer acts at a forced point:
-// each interleaving of the gate's panel-render ENOENT (11.12.2026) and its Windows EPERM forms runs in order, on a fake
+// each interleaving of the gate's panel-render ENOENT and its Windows EPERM forms runs in order, on a fake
 // clock, with no real race, file or timer.
 import { describe, expect, it } from 'vitest';
 import {

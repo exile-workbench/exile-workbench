@@ -1,4 +1,4 @@
-// The e2e harness's temp daemon (S32 R19, CR20): the bundle the vitest global setup builds (testDaemonDist), started through spawnTracked on port 0 over a temp data folder, as apps/daemon/test/hub.e2e.test.ts starts it: no local module, never port 17860, never the real data folder. stop ends it and removes the folder. Exports startTempDaemon, withTempDaemon.
+// The e2e harness's temp daemon: the bundle the vitest global setup builds (testDaemonDist), started through spawnTracked on port 0 over a temp data folder, as apps/daemon/test/hub.e2e.test.ts starts it: no local module, never port 17860, never the real data folder. stop ends it and removes the folder.
 import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';

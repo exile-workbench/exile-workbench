@@ -1,4 +1,4 @@
-// @layer unit. S15a R8, R21, R22 (amended 20.12.2026): a job's readable name, its outcome and its pause in plain words.
+// @layer unit. A job's readable name, its outcome and its pause in plain words.
 import { describe, expect, it } from 'vitest';
 import { fmtClock } from '../../shell/time.ts';
 import { jobName, outcomeChip, pausedText } from './job-words.ts';

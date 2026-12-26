@@ -1,4 +1,4 @@
-// sectionsOf (S16 R3): each settings section's JSON Schema, built once at register by the installed zod, a section with no property left out.
+// sectionsOf: each settings section's JSON Schema, built once at register by the installed zod, a section with no property left out.
 import type { JsonObject, Result } from '@exile-workbench/contracts';
 import { z } from 'zod';
 
@@ -29,11 +29,11 @@ const jsonSchemaOf = (schema: z.ZodType): Result<JsonObject, string> => {
   }
 };
 
-/** R3: the sections in the map's order (daemon first, then the modules), each with at least one property or no schema. */
+/** The sections in the map's order (daemon first, then the modules), each with at least one property or no schema. */
 export const sectionsOf = (schemas: ReadonlyMap<string, z.ZodType>): readonly SectionSchema[] =>
   [...schemas].flatMap(([name, schema]): SectionSchema[] => {
     const json = jsonSchemaOf(schema);
-    // R3: a conversion that throws lists the section with `schema: null`, its value still shown.
+    // A conversion that throws lists the section with `schema: null`, its value still shown.
     if (!json.ok) {
       return [{ name, schema: null }];
     }

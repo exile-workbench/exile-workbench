@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// The Hub shell (S14 R21-R27, HS9): provides HUB_DEPS, reads the screens and the league, paints the 48 px header (title, live chip, game switch, league, Stop daemon), the 200 px nav and the routed screen. The header and the nav stay in view while the window scrolls. Stop replaces the page.
+// The Hub shell: provides HUB_DEPS, reads the screens and the league, paints the 48 px header (title, live chip, game switch, league, Stop daemon), the 200 px nav and the routed screen. The header and the nav stay in view while the window scrolls. Stop replaces the page.
 import { HubScreensAnswerSchema, StatusSchema, type HubGame } from '@exile-workbench/contracts';
 import { Badge } from '@exile-workbench/ui/components/badge';
 import { Banner } from '@exile-workbench/ui/components/banner';
@@ -30,7 +30,7 @@ import { shareReads } from './shell/shared-reads.ts';
 import StopButton from './shell/StopButton.vue';
 import StoppedPage from './shell/StoppedPage.vue';
 
-// The bus client and the reads: the page's own by default; a test hands fakes (HS9).
+// The bus client and the reads: the page's own by default; a test hands fakes.
 const props = defineProps<{ bus?: BusClient; deps?: HubDeps }>();
 
 const bus = props.bus ?? pageBus();
@@ -51,7 +51,7 @@ const list = ref<
 const config = ref<LeagueConfig | null>(null);
 const failure = ref<string | null>(null);
 const stopped = ref(false);
-// S16 R41: the active game's league notice under the header.
+// The active game's league notice under the header.
 const leagueSwitch = createLeagueSwitch(deps);
 const noticeGames = computed(() => [game.value] as const);
 
@@ -87,13 +87,13 @@ const retry = (): void => {
 };
 const offSettings = deps.on('settings.changed', reload);
 
-// S48 R13: a ready plugin's screen after the built-in ones; keyed on the ids' text, so a resync remounts nothing.
+// A ready plugin's screen after the built-in ones; keyed on the ids' text, so a resync remounts nothing.
 const pluginIds = computed(() => pluginScreenIds(screens.value).join('\n'));
 const loaders = computed(() => ({
   ...SCREENS,
   ...pluginLoaders(pluginIds.value.split('\n').filter((id) => id !== '')),
 }));
-// R21: a page that is not built is no menu entry, unless a plugin's view stands in for it.
+// A page that is not built is no menu entry, unless a plugin's view stands in for it.
 const isEmpty = (screen: RegisteredScreen): boolean => screen.noData[game.value] !== undefined;
 const pluginRows = usePluginRows(
   deps,
@@ -109,14 +109,14 @@ const listed = computed(() =>
   ),
 );
 const nav = computed(() => navOf(listed.value, Object.keys(loaders.value), game.value));
-// The routed screen when it is registered under its section, else the first shown one (R22).
+// The routed screen when it is registered under its section, else the first shown one.
 const current = computed(() => {
   const asked = screens.value.find(
     (screen) => screen.id === route.value.id && screen.section === route.value.section,
   );
   return asked ?? landing(route.value, nav.value);
 });
-// R22: an address that names no shown screen becomes that of the screen shown instead, and one that names no known game takes the game shown. Not on a later list that lost the
+// An address that names no shown screen becomes that of the screen shown instead, and one that names no known game takes the game shown. Not on a later list that lost the
 // screen: the place stays, and a plugin back from a restart opens there again.
 const named = computed(() => ({
   section: route.value.section,

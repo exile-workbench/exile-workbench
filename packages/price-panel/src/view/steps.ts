@@ -1,4 +1,4 @@
-// The ladder's steps (S21 R27): the toggle's text and one row per step. Pure: no Vue.
+// The ladder's steps: the toggle's text and one row per step. Pure: no Vue.
 import type { PriceStep, Spend } from '@exile-workbench/contracts';
 import { countText } from './units.ts';
 

@@ -1,4 +1,4 @@
-// @layer e2e. The gate's cargo wiring (S9 R47, AC68): the main vitest leg leaves the native tests to their own leg, the change list keeps both paths of a move and non-ASCII names and starts at the last full-green commit (TS-TEST-21), and the crate's include targets are found in this tree.
+// @layer e2e. The gate's cargo wiring: the main vitest leg leaves the native tests to their own leg, the change list keeps both paths of a move and non-ASCII names and starts at the last full-green commit (TS-TEST-21), and the crate's include targets are found in this tree.
 import { matchesGlob, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';

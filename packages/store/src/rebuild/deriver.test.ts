@@ -1,4 +1,4 @@
-// @layer unit. S9 R24, R27: a derived op inserts a row only when its archive key is absent, checked through the lookup index.
+// @layer unit. A derived op inserts a row only when its archive key is absent, checked through the lookup index.
 import Database from 'better-sqlite3';
 import { describe, expect, it } from 'vitest';
 import type { ArchiveRef } from '../archive/types.ts';

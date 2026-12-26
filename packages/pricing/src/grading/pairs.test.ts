@@ -1,4 +1,4 @@
-// @layer unit. S18 R16-R23, AC23: each truth source's pairs and counts from its candidates, and no truth moves with our own answers.
+// @layer unit. Each truth source's pairs and counts from its candidates, and no truth moves with our own answers.
 import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import {

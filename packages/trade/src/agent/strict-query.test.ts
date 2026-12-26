@@ -1,4 +1,4 @@
-// @layer unit. S34 R3, S35 R1: a door query is read from the raw string, so a member given twice is seen and refused.
+// @layer unit. A door query is read from the raw string, so a member given twice is seen and refused.
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';
 import { readAgentQuery } from './strict-query.ts';

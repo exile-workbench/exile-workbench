@@ -1,4 +1,4 @@
-// What each Hub seed shares (S31 AC1): the leagues, the stores' types, the unique kinds and the op guard. Test code only.
+// What each Hub seed shares: the leagues, the stores' types, the unique kinds and the op guard. Test code only.
 import { LeagueIdSchema, type Game, type LeagueId, type Result } from '@exile-workbench/contracts';
 import type { openPoe1Store } from '../src/start/store.ts';
 

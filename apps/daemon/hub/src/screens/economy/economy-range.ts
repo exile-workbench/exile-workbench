@@ -1,4 +1,4 @@
-// useEconomyRange (S15c R23, R30): the price range in the unit the table shows over a floor and a cap kept in chaos, written 250 ms after it settles.
+// useEconomyRange: the price range in the unit the table shows over a floor and a cap kept in chaos, written 250 ms after it settles.
 import { stepFor } from '@exile-workbench/ui/components/range-slider';
 import { computed, onUnmounted, ref, type ComputedRef, type Ref } from 'vue';
 import { ceilingOf } from './economy-view.ts';
@@ -56,7 +56,7 @@ export const useEconomyRange = (
     window.clearTimeout(timer.value);
     moved.value = {};
   };
-  // R30: the range reaches the address 250 ms after it settles: the floor asks the daemon, the cap filters here.
+  // The range reaches the address 250 ms after it settles: the floor asks the daemon, the cap filters here.
   const onRange = ([lo, hi]: [number, number]): void => {
     const [loBefore, hiBefore] = range.value;
     moved.value = {

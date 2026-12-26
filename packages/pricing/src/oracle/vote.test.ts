@@ -1,4 +1,4 @@
-// @layer unit. S13 R34, R35, AC31, AC34: the missing fill terms of a listing and the vote over a fetched page.
+// @layer unit. The missing fill terms of a listing and the vote over a fetched page.
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';
 import { loadFullLadderInputs } from '../testing/old-pricer/full-ladder-inputs.ts';

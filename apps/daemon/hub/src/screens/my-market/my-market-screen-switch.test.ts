@@ -1,4 +1,4 @@
-// @layer unit. S31 R4: a game switch on the mounted My market screen drops the held rows and the late PoE2 answers, and paints the PoE1 rows only.
+// @layer unit. A game switch on the mounted My market screen drops the held rows and the late PoE2 answers, and paints the PoE1 rows only.
 // @vitest-environment happy-dom
 import { mount } from '@vue/test-utils';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';

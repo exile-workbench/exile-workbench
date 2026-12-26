@@ -1,4 +1,4 @@
-// definePlugin (S48 D-S48-1, ADR-0013): a plugin's default export checked as plugin-api's PluginDefinition, defineModule's shape with S48's changes.
+// definePlugin (ADR-0013): a plugin's default export checked as plugin-api's PluginDefinition, defineModule's shape with the plugin contract's changes.
 import { z } from 'zod';
 import type { Result } from '@exile-workbench/contracts';
 import type { PluginContext, PluginHost, PluginTransports } from '@exile-workbench/plugin-api';
@@ -6,7 +6,7 @@ import type { PluginContext, PluginHost, PluginTransports } from '@exile-workben
 /** The plugin context without the settings: the root adds them after its own parse. */
 export type PluginBaseContext = Omit<PluginContext<unknown>, 'settings'>;
 
-/** A checked definition, its settings closed over. `start` answers `unknown`: the root checks what came back (R6). */
+/** A checked definition, its settings closed over. `start` answers `unknown`: the root checks what came back. */
 export type LoadedPlugin = {
   readonly name: string;
   readonly dependsOn: readonly string[];
@@ -55,7 +55,7 @@ const shapeError = (issues: readonly z.core.$ZodIssue[]): string =>
     .join('; ')}`;
 
 /**
- * Checks a plugin entry's default export (R4 `shape`, R8 `settings default`) against the manifest's name. A refusal is
+ * Checks a plugin entry's default export against the manifest's name. A refusal is
  * the row's error text; nothing of the plugin runs here.
  */
 export const definePlugin = (

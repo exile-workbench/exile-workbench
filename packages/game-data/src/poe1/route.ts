@@ -1,5 +1,4 @@
-// The PoE1 rung-0 route (S23 R9, R10, R12, R13): the first refusals, APT's parse, then the old PoE1 order
-// (`old: renderer/src/web/price-check/price-suggest/can-suggest.ts:84-169` suggestMode), written new: routePoe1.
+// The PoE1 rung-0 route: the first refusals, APT's parse, then the search an item takes: routePoe1.
 import type { Result } from '@exile-workbench/contracts';
 import { z } from 'zod';
 import type { AptCore } from '../apt/core.ts';
@@ -50,7 +49,7 @@ const FactsSchema = z.looseObject({
 });
 type Facts = z.infer<typeof FactsSchema>;
 
-// old: can-suggest.ts:60 EXACT_BY_NAME.
+// Searched by the name of their record alone.
 const EXACT_BY_NAME: readonly string[] = Object.freeze(['Forbidden Tome', 'Mercenary Warrant']);
 /** APT's one record of every Viscera (`apt: Parser.ts` parseCategoryByHelpText, `items.ndjson` `Viscera`). */
 const VISCERA = 'Viscera';
@@ -84,7 +83,7 @@ const notPorted = (facts: Facts): Routed => ({
 
 type Request = { readonly itemText: string; readonly unidUnique: string | null };
 
-/** Route (3): an unidentified unique by S6 R17's candidates; an unidentified base by its base; any other one not-ported. */
+/** Route (3): an unidentified unique by its candidates; an unidentified base by its base; any other one not-ported. */
 const unidentified = (facts: Facts, request: Request, uniques: readonly UniqueRecord[]): Routed => {
   if (facts.rarity === 'Unique') {
     const picked = uniqueCandidates(
@@ -113,7 +112,7 @@ const byKind = (facts: Facts): Routed | null => {
   if (EXACT_BY_NAME.includes(facts.info.refName)) {
     return exact('by-name', facts);
   }
-  // R10a: a rarity-less Viscera is searched as APT searches it, by its slot category and its modifier.
+  // A rarity-less Viscera is searched as APT searches it, by its slot category and its modifier.
   if (facts.info.refName === VISCERA) {
     return exact('viscera', facts);
   }
@@ -140,7 +139,7 @@ const byRarity = (facts: Facts): Routed => {
 };
 
 /**
- * R10 in the old order: a trade tag, then `exchangeable`, before rarity (currency and fragments parse as Normal or
+ * The routes in their order: a trade tag, then `exchangeable`, before rarity (currency and fragments parse as Normal or
  * rarity-less); then unidentified, the kinds priced by type, and the rarity switch.
  */
 export const routePoe1 = (

@@ -1,4 +1,4 @@
-// @layer unit. S6 R46, AC46: the overlay's page server never keeps a port Chromium refuses to open a page on.
+// @layer unit. The overlay's page server never keeps a port Chromium refuses to open a page on.
 import { EventEmitter } from 'node:events';
 import { describe, expect, it } from 'vitest';
 import { listenForPage, type PageServer } from './page-port.ts';

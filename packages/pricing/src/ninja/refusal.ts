@@ -1,14 +1,14 @@
-// refusalOfMissingView (S8 R19, R21): S1's refusal of a view with no rates, worded as page-price-item-poe2.json words it.
+// refusalOfMissingView: the refusal of a view with no rates, worded as page-price-item-poe2.json words it.
 import type { Game } from '@exile-workbench/contracts';
 import type { ExchangeRefusal, NinjaView } from './types.ts';
 
 type Missing = Extract<NinjaView, { kind: 'missing' }>;
 type RateId = 'divine' | 'exalted';
 
-/** A fill's download after its hold ends, added to the hold left (R19). */
+/** A fill's download after its hold ends, added to the hold left. */
 const FILL_DOWNLOAD_MS = 30000;
 
-/** The overview a run of the game reads; PoE2's words are page-price-item-poe2.json's (S23 W3: PoE1 says PoE1). */
+/** The overview a run of the game reads; PoE2's words are page-price-item-poe2.json's (PoE1 says PoE1). */
 const GAME_NAME = { poe1: 'PoE1', poe2: 'PoE2' } as const satisfies Record<Game, string>;
 const overviewOf = (game: Game): string => `no servable ${GAME_NAME[game]} overview of the league`;
 
@@ -31,7 +31,7 @@ export const noRatesRefusal = (
   text: `no fresh ${game} rates (${missing.join(', ')}): ${why ?? overviewOf(game)}`,
 });
 
-/** Review W1 (amendment 11.12.2026): the job retries an unlisted league at its 300000 ms pass hold. */
+/** The job retries an unlisted league at its 300000 ms pass hold. */
 const UNLISTED = 'poe.ninja does not list the league yet, asked again every 5 min';
 
 const whyOf = (view: Missing, reason: keyof typeof WHY): string => {

@@ -1,11 +1,11 @@
-// The shop-watch peer (S12a R26, R27): S12b and S12c read the user's shop through it. `lastBaseline` and `account`
-// answer from memory, updated only by a committed poll (R18), `listings` reads the store for the watched account.
+// The shop-watch peer: market-watch and sales-watch read the user's shop through it. `lastBaseline` and `account`
+// answer from memory, updated only by a committed poll, `listings` reads the store for the watched account.
 import type { LeagueId } from '@exile-workbench/contracts';
 import type { ShopPollView, ShopWatchPeer, ShopWatchStore } from '@exile-workbench/store';
 
 export type ShopWatchPeerDeps = {
   readonly store: Pick<ShopWatchStore, 'listings'>;
-  /** The watched account at define (R1), null when none. */
+  /** The watched account at define, null when none. */
   readonly account: () => string | null;
   /** The newest baseline row at define, null when none or unread. */
   readonly initial: ShopPollView | null;

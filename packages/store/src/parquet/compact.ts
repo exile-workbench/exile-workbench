@@ -1,5 +1,5 @@
-// Parquet compaction (S18 R9, R10): each closed JSONL day becomes `<day>.parquet` beside it, a derived line store (offset, length, line) rebuilt when its source size moved.
-// eslint-disable-next-line no-restricted-imports -- R9 sweeps stale .parquet.tmp files and renames a finished Parquet over the old one, beside the JSONL the ArchiveFs port reads
+// Parquet compaction: each closed JSONL day becomes `<day>.parquet` beside it, a derived line store (offset, length, line) rebuilt when its source size moved.
+// eslint-disable-next-line no-restricted-imports -- it sweeps stale .parquet.tmp files and renames a finished Parquet over the old one, beside the JSONL the ArchiveFs port reads
 import { readdir, rename, rm } from 'node:fs/promises';
 import { join } from 'node:path';
 import type { ArchiveFs } from '../archive/port.ts';
@@ -8,7 +8,7 @@ import type { GradingDb } from '../duckdb/open.ts';
 import { readLinesPaced } from '../rebuild/chunks.ts';
 import { closedDays, streamFolders } from './closed.ts';
 
-/** R10: no new day starts once a run has read this many JSONL bytes. */
+/** No new day starts once a run has read this many JSONL bytes. */
 export const CAP_BYTES = 268_435_456;
 
 const GAP_CHUNK = 1_048_576;
@@ -57,7 +57,7 @@ const archiveFiles = async (root: string): Promise<readonly string[]> => {
   }
 };
 
-/** An unreadable or absent Parquet is rebuilt (R9) or passed over (R11): never an error of the run. */
+/** An unreadable or absent Parquet is rebuilt or passed over: never an error of the run. */
 const unreadable = (): null => null;
 
 /** The `ew.source_bytes` of a Parquet file, null when it is absent or unreadable. */
@@ -115,7 +115,7 @@ const gapLines = async (
 
 type Loaded = { readonly lines: number; readonly skipped: number };
 
-/** Appends the day's readable lines into `ew_lines` one paced chunk at a time and counts the gap lines (R9). */
+/** Appends the day's readable lines into `ew_lines` one paced chunk at a time and counts the gap lines. */
 const loadDay = async (opts: CompactOptions, file: string, size: number): Promise<Loaded> => {
   await opts.db.run(`DROP TABLE IF EXISTS ${TABLE}`);
   await opts.db.run(`CREATE TABLE ${TABLE} ("offset" BIGINT, length INTEGER, line VARCHAR)`);
@@ -159,7 +159,7 @@ const metadata = (day: string, size: number, loaded: Loaded): string =>
 
 type DayOutcome = 'compacted' | 'failed';
 
-/** R9: any error removes the tmp, keeps an older Parquet and counts failed: the next run tries again. */
+/** Any error removes the tmp, keeps an older Parquet and counts failed: the next run tries again. */
 const failedDay = async (
   tmp: string,
 ): Promise<{ readonly outcome: DayOutcome; readonly skipped: number }> => {
@@ -196,7 +196,7 @@ const compactDay = async (
   }
 };
 
-/** R9, R10: sweeps stale tmp files, then compacts closed days oldest first (day, then stream) until the read cap. */
+/** Sweeps stale tmp files, then compacts closed days oldest first (day, then stream) until the read cap. */
 export const compactArchive = async (opts: CompactOptions): Promise<CompactCounts> => {
   const files = await archiveFiles(opts.archiveRoot);
   for (const file of files.filter((f) => f.endsWith('.parquet.tmp'))) {

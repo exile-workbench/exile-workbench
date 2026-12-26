@@ -217,7 +217,7 @@ export const scriptedMarket = (
       return { ok: false, error: entry };
     }
     const result = listings.slice(0, Math.min(entry, MAX_SEARCH_IDS)).map((listing) => listing.id);
-    // trade2 names no query id for an empty answer (S1 R6).
+    // trade2 names no query id for an empty answer.
     const id = entry === 0 ? {} : { id: QueryIdSchema.parse(`q${String(searches)}`) };
     return {
       ok: true,

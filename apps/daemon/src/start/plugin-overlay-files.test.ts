@@ -1,4 +1,4 @@
-// @layer module. S48 D-S48-6, R14 / AC7 (daemon half): the overlay files of a ready plugin, only the manifest's, over a real Fastify instance and a temp plugin folder.
+// @layer module. The overlay files of a ready plugin, only the manifest's, over a real Fastify instance and a temp plugin folder.
 import { join } from 'node:path';
 import {
   PluginPanelsAnswerSchema,

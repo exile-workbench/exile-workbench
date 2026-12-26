@@ -1,4 +1,4 @@
-// The PoE1 LadderPolicy (S23 R19, R20). Pattern: Strategy (the PoE1 one, `old: Ladder/Suggest/Poe1LadderPolicy.cs:13-55`):
+// The PoE1 LadderPolicy. Pattern: Strategy (the PoE1 one, `old: Ladder/Suggest/Poe1LadderPolicy.cs:13-55`):
 // chaos with the divine rate beside it, pseudo, tier weights over PoB1's tables, the graded amulet carry list, the
 // old identity rule (`old: Ladder/Suggest/StatRanking.cs:21-58`), and APT's own body builder handed in as a port.
 import { TRASH_MAX_CHAOS } from '../constants.ts';
@@ -43,7 +43,7 @@ const AMULET_CARRY_HASHES: readonly string[] = [
   '67169579',
 ] as const;
 
-/** `DropOrder.cs` CategoryTag: the class tag a category's bases carry, the jewel unions of #228 included. */
+/** `DropOrder.cs` CategoryTag: the class tag a category's bases carry, the jewel unions included. */
 const CATEGORY_TAG: Readonly<Record<string, string>> = {
   Boots: 'boots',
   Gloves: 'gloves',
@@ -76,7 +76,7 @@ const CATEGORY_TAG: Readonly<Record<string, string>> = {
 const ONE_HAND = ['one_hand_weapon', 'onehand', 'weapon'] as const;
 const TWO_HAND = ['two_hand_weapon', 'twohand', 'weapon'] as const;
 
-/** `DropOrder.cs` WeaponTags (#389): the tags every PoB base of a weapon category carries after its class tag. */
+/** `DropOrder.cs` WeaponTags: the tags every PoB base of a weapon category carries after its class tag. */
 const WEAPON_TAGS: Readonly<Record<string, readonly string[]>> = {
   'One-Handed Sword': ONE_HAND,
   'Two-Handed Sword': TWO_HAND,
@@ -94,7 +94,7 @@ const WEAPON_TAGS: Readonly<Record<string, readonly string[]>> = {
   Warstaff: ['staff', 'attack_staff', ...TWO_HAND],
 } as const;
 
-/** `DropOrder.cs` BaseTag (#230, #410): per-base tags ahead of the class union, as PoB's `Bases/jewel.lua` tags them. */
+/** `DropOrder.cs` BaseTag: per-base tags ahead of the class union, as PoB's `Bases/jewel.lua` tags them. */
 const BASE_TAG: Readonly<Record<string, string>> = {
   'Crimson Jewel': 'crimson_jewel',
   'Viridian Jewel': 'viridian_jewel',
@@ -175,10 +175,10 @@ export const poe1Policy: LadderPolicy = {
   unitCurrency: 'chaos',
   requiredRates: ['divine'],
   trashMaxChaos: TRASH_MAX_CHAOS,
-  // R48: PoE1 prices as before, its site order was never measured wrong.
+  // PoE1 prices as before, its site order was never measured wrong.
   sweepCurrencies: [],
   usesPseudo: true,
-  // Declared as the old policy does (`Poe1LadderPolicy.cs:33`), and read since S30 R3.
+  // Declared as the old policy does (`Poe1LadderPolicy.cs:33`).
   usesCountOracle: true,
   readsCountOracle: true,
   usesWeights: true,

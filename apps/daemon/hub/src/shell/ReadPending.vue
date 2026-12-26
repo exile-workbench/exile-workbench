@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// ReadPending (S14 HS5): what a screen shows while its first read is under way. It paints nothing for 300 ms, so a quick read never flickers: show it with v-if for as long as the read is pending.
+// ReadPending: what a screen shows while its first read is under way. It paints nothing for 300 ms, so a quick read never flickers: show it with v-if for as long as the read is pending.
 import { onMounted, onUnmounted, ref } from 'vue';
 
 const SHOW_AFTER_MS = 300;

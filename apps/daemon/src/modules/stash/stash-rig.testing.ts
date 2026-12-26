@@ -1,4 +1,4 @@
-// Test rig (S29 Task 11): the stash tick over a real test store and the real PoE1 client on a scripted transport that
+// Test rig: the stash tick over a real test store and the real PoE1 client on a scripted transport that
 // answers the synthetic 4-tab stash.
 import {
   LeagueIdSchema,

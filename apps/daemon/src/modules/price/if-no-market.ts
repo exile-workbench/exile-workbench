@@ -1,4 +1,4 @@
-// The paid ask of a built input (S19 D18, 14.12.2026): its search, then, when that finds no market, its ask of the poe.ninja
+// The paid ask of a built input: its search, then, when that finds no market, its ask of the poe.ninja
 // pass, each through the one paid ask with its own hash and row; the answer names the lines of the ask it came from: paidOrPass.
 import type { PriceAnswer, Result } from '@exile-workbench/contracts';
 import type { Rung0Outcome } from '@exile-workbench/game-data';
@@ -24,7 +24,7 @@ export const paidOrPass = async (
     input: ifNoMarket.input,
     rung0Hash: ifNoMarket.rung0Hash,
   });
-  // The pass's answer spends nothing (S1 R16): the search before it is named here, its spend is in its own row.
+  // The pass's answer spends nothing: the search before it is named here, its spend is in its own row.
   const { searches } = searched.value.spend;
   const first = `the trade search before it found no market (searches: ${String(searches)})`;
   return withWarningsAfter(byPass, [first, ...ifNoMarket.warnings]);

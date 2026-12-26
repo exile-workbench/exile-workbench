@@ -1,4 +1,4 @@
-// @layer unit. S16 R35, AC37 (amended 09.12.2026): a price ask answered "the daemon is starting" re-asks once by itself when /ew/status answers 200 (a 1 s poll on a fake clock, at most 180 reads); a closed panel, a failed daemon or an answered ask never re-asks.
+// @layer unit. A price ask answered "the daemon is starting" re-asks once by itself when /ew/status answers 200 (a 1 s poll on a fake clock, at most 180 reads); a closed panel, a failed daemon or an answered ask never re-asks.
 import { readFixture } from '@exile-workbench/config/testing';
 import { parseJson, PriceRequestSchema, type DaemonDown } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';
@@ -10,7 +10,7 @@ import { createPriceDoor, type DoorOutcome } from './price-door.ts';
 const isRecord = (value: unknown): value is Readonly<Record<string, unknown>> =>
   typeof value === 'object' && value !== null && !Array.isArray(value);
 
-/** The S1 fixture's ok answer as the JSON text main answers. */
+/** The fixture's ok answer as the JSON text main answers. */
 const okBody = async (label = 'ringExalted'): Promise<string> => {
   const page: unknown = await new Response(
     readFixture('packages/contracts/fixtures/price/page-price-item-poe2.json'),

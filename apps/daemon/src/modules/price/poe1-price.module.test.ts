@@ -1,4 +1,4 @@
-// @layer module. S23 R34, AC29: POST /price for poe1 over the PoE1 route's own store, league and paid ask: two asks of
+// @layer module. POST /price for poe1 over the PoE1 route's own store, league and paid ask: two asks of
 // one item share one run, no PoE1 league answers no-league, no PoE1 store answers 503 with 0 grants, and the last caller
 // hanging up cancels the run and records hung_up client-gone in the PoE1 file only.
 import { itemHash, PRICE_RUN_VERSION, type Result } from '@exile-workbench/contracts';
@@ -38,7 +38,7 @@ const stillClockAt = (nowMs: number) =>
 const TOKEN = 'd7'.repeat(32);
 const RARE = 'Item Class: Rings\nRarity: Rare\nDoom Loop\nRuby Ring\n';
 
-/** A run refused the way S4 answers a stop: what the fake run returns once it is let go or cancelled. */
+/** A run refused the way the pricing run answers a stop: what the fake run returns once it is let go or cancelled. */
 const stopped = (): Awaited<ReturnType<typeof runPricing>> => ({
   ok: false,
   error: {

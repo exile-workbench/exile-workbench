@@ -1,4 +1,4 @@
-// @layer unit. S8 Task 21: the ninja and workers peers reach modules started before and after their provider.
+// @layer unit. The ninja and workers peers reach modules started before and after their provider.
 import { fastify } from 'fastify';
 import { pino } from 'pino';
 import { describe, expect, it } from 'vitest';

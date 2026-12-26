@@ -1,4 +1,4 @@
-// The poe.ninja transport (S8 R7, X28): one GET with the daemon's User-Agent, the body cap and the 30000 ms timeout.
+// The poe.ninja transport: one GET with the daemon's User-Agent, the body cap and the 30000 ms timeout.
 import type { Result } from '@exile-workbench/contracts';
 import type {
   MonotonicClock,
@@ -11,13 +11,13 @@ import { answer, describe, failure, type HttpFn } from './shared.ts';
 
 const NINJA_HOST = 'https://poe.ninja';
 
-/** S37 R2: GGG's CDN, the hourly currency-exchange digest's host (the transport's host option). */
+/** GGG's CDN, the hourly currency-exchange digest's host (the transport's host option). */
 export const CDN_HOST = 'https://web.poecdn.com';
 
-/** R7: the most body bytes a poe.ninja answer may hold. */
+/** The most body bytes a poe.ninja answer may hold. */
 export const NINJA_MAX_BODY_BYTES = 8_388_608;
 
-/** R7: the whole download (answer and body) within this many ms, else a timeout. */
+/** The whole download (answer and body) within this many ms, else a timeout. */
 export const NINJA_TIMEOUT_MS = 30_000;
 
 export type NinjaTransportOptions = {
@@ -26,7 +26,7 @@ export type NinjaTransportOptions = {
   readonly userAgent: string;
   readonly identity: TransportIdentity;
   readonly clock: MonotonicClock;
-  /** S37 R2: the one host it sends to; absent = poe.ninja. The exchange digest's transport names GGG's CDN. */
+  /** The one host it sends to; absent = poe.ninja. The exchange digest's transport names GGG's CDN. */
   readonly host?: string;
 };
 
@@ -84,7 +84,7 @@ export const createNinjaTransport = (options: NinjaTransportOptions): TradeTrans
   };
 };
 
-/** Response headers a poe.ninja archive line keeps (S8, S23 R25): never `set-cookie`. */
+/** Response headers a poe.ninja archive line keeps: never `set-cookie`. */
 const KEPT_HEADERS: readonly string[] = [
   'content-type',
   'date',

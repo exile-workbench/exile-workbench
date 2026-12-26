@@ -1,4 +1,4 @@
-// provenance: hand-written route table of the e2e harness's stub server (S32 R18), 09.12.2026; the pacing headers are read at run time from the recorded tapes named in PROVENANCE.md (packages/contracts/fixtures/trade, trade2, bank/observe-429.json). Exports STUB_PAGES, tradeAnswer, rateLimitedAnswer, tradeRoutes.
+// provenance: hand-written route table of the e2e harness's stub server, 09.12.2026; the pacing headers are read at run time from the recorded tapes named in PROVENANCE.md (packages/contracts/fixtures/trade, trade2, bank/observe-429.json).
 import { readFixture } from '@exile-workbench/config/testing';
 import { parseJsonText } from '@exile-workbench/contracts';
 import { RESET, type TlsAnswer, type TlsRoute } from '../../harness/tls-server.ts';
@@ -50,7 +50,7 @@ const readJson = (path: string): Readonly<Record<string, unknown>> => {
   return asRecord(parsed.value);
 };
 
-// Only the headers the tap keeps (S32 R11): x-rate-limit-* and retry-after.
+// Only the headers the tap keeps: x-rate-limit-* and retry-after.
 const pacingOf = (headers: unknown): Readonly<Record<string, string>> =>
   Object.fromEntries(
     Object.entries(asRecord(headers)).filter(
@@ -70,7 +70,7 @@ const json = (status: number, headers: Readonly<Record<string, string>>, body: s
 export const tradeAnswer = (game: Game, family: Family): TlsAnswer =>
   json(200, pacingOf(readJson(TAPES[game][family])['headers']), BODIES[family]);
 
-/** The recorded 429 (S2's observe-429 case): its retry-after and x-rate-limit headers. */
+/** The recorded observe-429 answer: its retry-after and x-rate-limit headers. */
 export const rateLimitedAnswer = (): TlsAnswer =>
   json(429, pacingOf(asRecord(readJson(RATE_LIMITED)['request'])['headers']), '{}');
 

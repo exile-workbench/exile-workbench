@@ -1,4 +1,4 @@
-// @layer unit. The durable saver (R22, R24): one save at a time, skip of identical bytes, the 250 ms race and the one retry (AC46).
+// @layer unit. The durable saver: one save at a time, skip of identical bytes, the 250 ms race and the one retry.
 import { describe, expect, it } from 'vitest';
 import { createFakeClock } from '../testing/fake-clock.ts';
 import { createFakeLog } from '../testing/fake-log.ts';

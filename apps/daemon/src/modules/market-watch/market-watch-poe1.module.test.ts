@@ -1,4 +1,4 @@
-// @layer module. S28 R4, R4a, R9, R10, AC5, AC9, AC10: the registered market-watch-poe1 job over a real store per game, the shared PoE1
+// @layer module. The registered market-watch-poe1 job over a real store per game, the shared PoE1
 // fetch fixture and the stored PoE1 pass.
 import { fileURLToPath } from 'node:url';
 import { readFixture } from '@exile-workbench/config/testing';
@@ -184,7 +184,7 @@ describe('market-watch-poe1', () => {
     expect(await young.tick(JOB)).toBe('unchanged');
     expect(young.sent).toEqual([]);
 
-    // D-S28P-5: a band whose low is at most 2 chaos is silent.
+    // A band whose low is at most 2 chaos is silent.
     const trash = await marketRig(opened, { settings: POE1_ON, page: poe1Page(2, 0), ask: 50 });
     await plantSource(trash.stores.poe1, { body: BODY, ageMs: REPRICE_WINDOW + 1 });
     await trash.tick(JOB);

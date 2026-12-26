@@ -1,4 +1,4 @@
-// @layer module. S40 R31, S48 R38, AC64, AC66: an ask for the dangers through the registered module: the import begun beside it, over once it is held, and the older one let go once nothing measures on it.
+// @layer module. An ask for the dangers through the registered module: the import begun beside it, over once it is held, and the older one let go once nothing measures on it.
 import { importing, NAME, ofCharacter } from '@exile-workbench/pob/testing-import';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { doorsWith, listedAs, pobRigs } from './pob.testkit.ts';

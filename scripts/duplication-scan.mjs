@@ -13,7 +13,7 @@ import { fileURLToPath, URL } from 'node:url';
 import { parseArgs } from 'node:util';
 import { parseJsonText } from '../packages/contracts/src/json.ts';
 
-/** The repo's clone count, lowered 24.12.2026 to 1156 (the PoB leg test starts its child as the gate fixtures do), to 1157 (the pricing tests share one context and one stat builder), 23.12.2026 to 1166 (the overlay route tests share one client on the fake daemon), 19.12.2026 to 1170 on wt/s48 (the plugin tests' fakes and temp folders reused), 13.12.2026 to 1215 as measured on wt/x-p1text, to 1219 when both games' quick widgets became one shell (wt/x-quick1), 11.12.2026 to 1221 when the paid-ask tests took the rig's one belt input (wt/x-maint), 1222 before when the tests' inline microtask-flush loops became the shared flush (1223 on the merge of wt/x-facts1211 into wt/x-linewarn, set at 1224 on wt/x-testtool a3c18f54). Lower it when clones go; never raise it. */
+/** The repo's clone count. Lower it when clones go; never raise it. */
 export const MAX_CLONES = 1156;
 
 const TOOLS_ROOT = fileURLToPath(new URL('../', import.meta.url));

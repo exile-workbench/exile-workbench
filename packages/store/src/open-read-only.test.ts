@@ -1,6 +1,6 @@
-// @layer module. S9 R35, AC53, AC54: openReadOnly reads a stamped state file beside a live store, refuses an absent or foreign file and writes nothing.
+// @layer module. openReadOnly reads a stamped state file beside a live store, refuses an absent or foreign file and writes nothing.
 import { createHash } from 'node:crypto';
-// eslint-disable-next-line no-restricted-imports -- AC53, AC54 build temp data dirs and hash the state file (S9 constraints)
+// eslint-disable-next-line no-restricted-imports -- the test builds temp data dirs and hash the state file
 import { mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';

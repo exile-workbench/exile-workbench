@@ -1,4 +1,4 @@
-// Test doubles for the client pipeline (Tasks 7 to 11): a scripted bank, a scripted transport, an
+// Test doubles for the client pipeline: a scripted bank, a scripted transport, an
 // in-memory archive and a session value. No clock here: tests use `src/testing/fake-clock.ts`.
 import type { Result } from '@exile-workbench/contracts';
 import type {

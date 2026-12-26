@@ -1,4 +1,4 @@
-// The PoE1 Economy (S31 R9): the newest stored ninja-poe1 pass as Economy lines, the index held per pass id, its answer for
+// The PoE1 Economy: the newest stored ninja-poe1 pass as Economy lines, the index held per pass id, its answer for
 // one query: createPoe1Economy.
 import {
   CurrencyIdSchema,
@@ -22,7 +22,7 @@ import {
 /** The row schema's longest series. */
 const SERIES_MAX = 200;
 
-/** PoE1's pass carries no exalted rate (S23 R27). */
+/** PoE1's pass carries no exalted rate. */
 type Poe1EconomyIndex = Omit<EconomyIndex, 'exaltedChaos'>;
 type Line = EconomyIndex['lines'][number];
 
@@ -43,14 +43,14 @@ const lineOf = (
     variant: variant ?? null,
     divines: chaos / divineChaos,
     chaos,
-    // The dense pass carries no listing count (D-S31-3).
+    // The dense pass carries no listing count.
     thin: false,
     series,
     last7Pct: last7Of(series),
   };
 };
 
-/** Every block's lines with a price, the pricer's and the rest (S31 R9, D24), the first line of a key wins (S15c R4). */
+/** Every block's lines with a price, the pricer's and the rest, the first line of a key wins. */
 const linesOf = (stored: StoredDense, divineChaos: number): readonly Line[] | null => {
   const parsed = parseJson(stored.body, NinjaPoe1DenseSchema, 'NinjaPoe1Dense');
   if (!parsed.ok) {

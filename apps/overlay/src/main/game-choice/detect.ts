@@ -1,4 +1,4 @@
-// Which game runs (S24 R19): the open windows judged by image name and title, `Path of Exile` for PoE1 and
+// Which game runs: the open windows judged by image name and title, `Path of Exile` for PoE1 and
 // `Path of Exile 2` for PoE2, a suffix allowed on a known client image (PoE2 1.0 may rename its window). Exports
 // runningOf, gameTitlesOf, windowNotesOf and the OpenWindows port (its adapter: adapters/open-windows.ts).
 import type { Result } from '@exile-workbench/contracts';
@@ -104,7 +104,7 @@ const noteOf = ({ image, title }: OpenWindow): string | null => {
     : `${image} titled "${title}" is not a known client image: not attached, set windowTitle`;
 };
 
-/** The lines to log once each about the list's game-like windows the overlay does not attach to (D1 review W2). */
+/** The lines to log once each about the list's game-like windows the overlay does not attach to. */
 export const windowNotesOf = (list: WindowList): readonly string[] =>
   (list.ok ? list.value : []).map(noteOf).filter((line) => line !== null);
 

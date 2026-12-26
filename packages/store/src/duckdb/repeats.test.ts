@@ -1,4 +1,4 @@
-// @layer module. S18 R31, AC29: rule v2's vanish candidates over a migrated state file and archived searches through real DuckDB.
+// @layer module. Rule v2's vanish candidates over a migrated state file and archived searches through real DuckDB.
 import { describe, expect, it } from 'vitest';
 import { fullSchemaDb } from '../../testing/full-schema.ts';
 import { wrapReadConnection } from '../read-conn.ts';

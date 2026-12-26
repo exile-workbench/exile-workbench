@@ -1,18 +1,18 @@
-// The heavy-read pool (S9 R18-R22, R34), an Object Pool over a WorkerPort: at most two workers behind a 64-call FIFO queue, every wait on the injected monotonic clock.
+// The heavy-read pool, an Object Pool over a WorkerPort: at most two workers behind a 64-call FIFO queue, every wait on the injected monotonic clock.
 import type { Result } from '@exile-workbench/contracts';
 import type { StoreClocks, StoreLogger } from '../deps.ts';
 import type { HeavyReadError } from '../errors.ts';
 import type { ReadAnswer, ReadRequest, WorkerHandle, WorkerPort } from './protocol.ts';
 import type { ReadOpts, Reads } from './types.ts';
 
-// S9 R18-R22 bounds.
+// The pool's bounds.
 const QUEUE_MAX = 64;
 const IDLE_EXIT_MS = 15_000;
 const CRASH_WINDOW_MS = 60_000;
 const CRASH_LIMIT = 3;
 const RETIRED_MAX = 2;
 const DRAIN_MS = 2_000;
-// After the drain, how long stop waits for terminated workers to exit; one that ignores terminate (AC49) is left behind.
+// After the drain, how long stop waits for terminated workers to exit; one that ignores terminate is left behind.
 const EXIT_WAIT_MS = 1_000;
 const DEFAULT_DEADLINE_MS = 10_000;
 const LONG_READ_MS = 1000;
@@ -28,7 +28,7 @@ type ReadPoolOptions = {
   readonly size?: 1 | 2;
   readonly clocks: StoreClocks;
   readonly logger: StoreLogger;
-  /** A worker answer timed over 1000 ms on the worker's own clock (R21). */
+  /** A worker answer timed over 1000 ms on the worker's own clock. */
   readonly onLongRead: (name: string, ms: number) => void;
 };
 
@@ -120,7 +120,7 @@ class Slot {
     this.cancelIdle = clocks.setTimeout(onIdle, IDLE_EXIT_MS);
   }
 
-  /** A worker that ignores terminate stays retired and counts toward RETIRED_MAX (AC49). */
+  /** A worker that ignores terminate stays retired and counts toward RETIRED_MAX. */
   public retire(): void {
     this.stopIdle();
     this.job = null;
@@ -227,7 +227,7 @@ class PoolCore {
     this.pump();
   }
 
-  /** A queued job leaves the queue, a running one retires its worker (R19). */
+  /** A queued job leaves the queue, a running one retires its worker. */
   private cancelJob(job: Job, error: ReadResult): void {
     if (job.isDone) {
       return;
@@ -274,7 +274,7 @@ class PoolCore {
     if (idle !== undefined) {
       return idle;
     }
-    // R19 for every size: each live worker may still retire, so live plus retired stays within RETIRED_MAX.
+    // For every size: each live worker may still retire, so live plus retired stays within RETIRED_MAX.
     const live = this.countOf('live');
     if (live >= this.size || live + this.countOf('retired') >= RETIRED_MAX) {
       return null;
@@ -302,7 +302,7 @@ class PoolCore {
   }
 
   private answered(slot: Slot, answer: ReadAnswer): void {
-    // A retired worker's late answer, or one for another id, reaches no caller (R19).
+    // A retired worker's late answer, or one for another id, reaches no caller.
     if (slot.state !== 'live' || slot.job?.id !== answer.id) {
       return;
     }

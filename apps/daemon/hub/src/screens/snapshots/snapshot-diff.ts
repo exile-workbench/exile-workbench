@@ -1,4 +1,4 @@
-// The diff of two stash snapshots (S31 R7): the count and chaos change per (name, type line), an unpriced item's chaos unknown, never 0.
+// The diff of two stash snapshots: the count and chaos change per (name, type line), an unpriced item's chaos unknown, never 0.
 import type { StashSnapshotItemsAnswer } from '@exile-workbench/contracts';
 
 export type StashItem = StashSnapshotItemsAnswer['items'][number];

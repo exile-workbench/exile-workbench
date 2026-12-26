@@ -1,4 +1,4 @@
-// The reserved background search (R34): the origins one slot of an identity's hourly ceiling is kept for, named after the bank started.
+// The reserved background search: the origins one slot of an identity's hourly ceiling is kept for, named after the bank started.
 import { BACKGROUND_SEARCHES_RESERVED } from './constants.ts';
 import type { TransportIdentityId } from './types.ts';
 

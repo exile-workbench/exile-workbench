@@ -103,7 +103,7 @@ describe.concurrent('overlay scenarios, every window hidden', () => {
     async (test) => {
       const { expect } = test;
       const fake = await priceDaemon(JSON.stringify(okResponse()));
-      // The host's own list may hold APT Plus.exe, which rightly registers no hotkey (R28): the list is fixed.
+      // The host's own list may hold APT Plus.exe, which rightly registers no hotkey: the list is fixed.
       const run = await overlayFor(test, fake.daemon, { tasklist: TASKLIST_WITHOUT_APT });
       // Shortcuts.ts registers only once the host config arrived (the page mounted) and the game window has focus.
       await run.cdp.evaluate(`console.log(${JSON.stringify(GAME_FOCUS_MARK)})`);
@@ -154,7 +154,7 @@ describe.concurrent('overlay scenarios, every window hidden', () => {
       await cdp.evaluate(deliver(copyItemEvent(RING)));
       await waitAsked(cdp, fake.prices, 1);
       await waitOk(cdp);
-      // The panel's auto-copy of the shown price (S6 R13, R31) reached main's in-memory clipboard, never the host's.
+      // The panel's auto-copy of the shown price reached main's in-memory clipboard, never the host's.
       await vi.waitFor(
         async () => {
           expect((await run.audit()).clipboardWrites).toContain('40 exalted');
@@ -329,7 +329,7 @@ describe.concurrent('overlay scenarios, every window hidden', () => {
         { timeout: START_MS, interval: 25 },
       );
       // The game's focus and a Ctrl+wheel, as in the host-guard test where APT asks for its hotkeys and a key press:
-      // with the old overlay running, Shortcuts got none (main.ts R28), so nothing is asked for.
+      // with another overlay running, Shortcuts got none, so nothing is asked for.
       await run.cdp.evaluate(`console.log(${JSON.stringify(GAME_FOCUS_MARK)})`);
       const after = await vi.waitFor(
         async () => {

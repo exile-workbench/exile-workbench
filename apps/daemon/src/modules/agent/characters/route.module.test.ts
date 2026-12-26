@@ -1,5 +1,5 @@
-// @layer module. S35 R3-R5, R7 through the daemon's server: the PoE2 character doors over a temp Settings.xml and a fake
-// OAuth host, the token canary nowhere in an answer, a row or /v1/status, and the doors' 503 while no OAuth transport is wired.
+// @layer module. The PoE2 character doors over a temp Settings.xml and a fake
+// OAuth host, through the daemon's server: the token canary nowhere in an answer, a row or /v1/status, and the doors' 503 while no OAuth transport is wired.
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import type { AgentCharactersStore, AgentCharacterRow } from '@exile-workbench/store';
@@ -202,14 +202,14 @@ describe('name boundary (review C1)', () => {
         { ok: false, error: 'bad agent character: name is not a character name' },
       ]),
     );
-    // Review W7: a/../b encodes to a `%2F` path the transport refuses, so the door answers 400 before the grant; the
+    // a/../b encodes to a `%2F` path the transport refuses, so the door answers 400 before the grant; the
     // name with ? and # stays one encoded segment and reaches the fake GGG (its body is no character, so 502).
     expect(sent).toEqual(['/character/poe2/a%3Fb%23c token']);
     expect([slash.statusCode, slash.json(), marks.statusCode, rows.length]).toEqual([
       400,
       { ok: false, error: 'bad agent character: name is not a character name' },
       502,
-      // The reached name writes its row; the refused one writes its 400 row too (S35 R9: a refusal is a row).
+      // The reached name writes its row; the refused one writes its 400 row too (a refusal is a row).
       2,
     ]);
     expect(status.json()).toMatchObject({ agent: { characterCallsThisHour: 1 } });

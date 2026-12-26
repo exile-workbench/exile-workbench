@@ -1,4 +1,4 @@
-// @layer unit. S4 Task 6 (R31, R32 / AC33, AC34): the strict anchor decision, its band and its quorum.
+// @layer unit. The strict anchor decision, its band and its quorum.
 import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { anchorApplies, anchorBelowQuorum, applyAnchor, type RelaxedBand } from './anchor.ts';
@@ -9,7 +9,7 @@ const okBand = (low: number, high: number): RelaxedBand => ({
   band: { low, high },
 });
 
-/** The cheapest ask at `factor` times the low, multiplied in the test as the spec states it. */
+/** The cheapest ask at `factor` times the low, multiplied in the test. */
 const times = (low: number, factor: number): number => low * factor;
 
 describe('anchorApplies', () => {

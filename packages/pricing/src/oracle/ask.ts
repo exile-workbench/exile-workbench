@@ -1,4 +1,4 @@
-// S13 R32, R33, R37: asking the count oracle at the first single-drop decision (`SuggestLadder.Interactive.cs:163-258`).
+// Asking the count oracle at the first single-drop decision (`SuggestLadder.Interactive.cs:163-258`).
 // One count(F-1) search and one fetch of its first 10 ids, through the walk's own commands, so the driver and the bank
 // send them. The held rung, `queryBody` and the comparables never see the oracle's page.
 import type {
@@ -53,7 +53,7 @@ const fillFiltersOf = (body: Trade2SearchBody, fill: readonly string[]): FillFil
   return fill.map((id) => ({ id, min: null, max: null }));
 };
 
-/** The search's failure: a trade error ends the oracle as a skip, every other failure is the walk's (R37). */
+/** The search's failure: a trade error ends the oracle as a skip, every other failure is the walk's. */
 const searchFailed = (guess: string, error: CallError): OracleAnswer =>
   classify({ ok: false, error }, 'search', () => 0).kind === 'trade-error'
     ? skipped(guess, 1, `error: ${messageOf(error)}`)
@@ -147,8 +147,8 @@ function* voteOn(state: RunState, asked: Asked): Generator<Command, OracleAnswer
 }
 
 /**
- * R27-R37: the oracle over the held rung. The skips of R30 spend nothing; a body this run already asked answers its
- * stored observation and yields nothing (R32).
+ * The oracle over the held rung. The skips spend nothing; a body this run already asked answers its
+ * stored observation and yields nothing.
  */
 export function* askOracle(
   state: RunState,
@@ -189,13 +189,13 @@ const oracleRow = (state: RunState): RunState['steps'][number] | undefined => {
   return undefined;
 };
 
-/** `drop`: the droppable stat the oracle named (R36), null to drop the head. `error`: the walk's (R37). */
+/** `drop`: the droppable stat the oracle named, null to drop the head. `error`: the walk's. */
 type AtDrop =
   | { readonly kind: 'drop'; readonly named: StatFilter | null }
   | { readonly kind: 'error'; readonly error: CallError };
 
 /**
- * R27, R36: the oracle at the first single-drop decision over the held rung. The observation is the run's; a named
+ * The oracle at the first single-drop decision over the held rung. The observation is the run's; a named
  * droppable stat (by stripped trade id) is the one to drop, and the oracle row's `named` becomes its text.
  */
 export function* oracleAtDrop(
@@ -208,7 +208,7 @@ export function* oracleAtDrop(
     return answer;
   }
   // lift-verified 2026-10-31 no-param-reassign fires once without it
-  // eslint-disable-next-line no-param-reassign -- S4's RunState is the run's one mutable record, as the walk/** override allows
+  // eslint-disable-next-line no-param-reassign -- RunState is the run's one mutable record, as the walk/** override allows
   state.countOracle = answer.observation;
   const named = 'named' in answer.observation ? answer.observation.named : null;
   const stat =

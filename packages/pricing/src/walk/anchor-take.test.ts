@@ -1,4 +1,4 @@
-// @layer unit. S4 R15: the strict anchor is frozen after the dial, moved to the first later relaxation
+// @layer unit. The strict anchor is frozen after the dial, moved to the first later relaxation
 // that answers more than 0 while its total is 0, never on a floor rung, and its ids are fetched under
 // MIN_COMPARABLES. A failed anchor fetch is counted and the walk goes on.
 import {

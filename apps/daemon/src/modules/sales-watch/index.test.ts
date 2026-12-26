@@ -1,4 +1,4 @@
-// @layer module. The sales-watch module over a hand-built context (S12c R19): the job defined through ctx.jobs, GET /sales
+// @layer module. The sales-watch module over a hand-built context: the job defined through ctx.jobs, GET /sales
 // added, an absent section defined disabled, and the module stop awaiting the job's stop.
 import { LeagueIdSchema } from '@exile-workbench/contracts';
 import { createJob, type JobSpec, type M2Job } from '@exile-workbench/workers';

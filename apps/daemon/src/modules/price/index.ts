@@ -1,4 +1,4 @@
-// The price module (S6, S23 R34): POST /price over each game's game data, S4's pipeline and the game's pricing store.
+// The price module: POST /price over each game's game data, the pricing run's pipeline and the game's pricing store.
 import {
   CurrencyIdSchema,
   PRICE_PROGRESS_KIND,
@@ -22,7 +22,7 @@ import { registerPriceRoute, type Poe1RouteDeps, type PriceRouteDeps } from './r
 import { listedLeaguesOf, poe1LeagueIds, poe2LeagueIds } from './unlisted-league.ts';
 import { leagueUnlisted } from '../../league-listed.ts';
 
-/** The spec's TradeOptions: how EE2 builds the trade query of an item. */
+/** How EE2 builds the trade query of an item. */
 const TradeOptionsSchema = z.strictObject({
   collapse: z.enum(['api', 'app']),
   currency: CurrencyIdSchema.nullable(),
@@ -35,7 +35,7 @@ const PriceSettingsSchema = z.strictObject({
 
 type TradeOf = z.infer<typeof TradeOptionsSchema>;
 
-/** S16 R7: `price.trade` of the published section per call, the start value while the section fails the schema (logged once until it reads again). */
+/** `price.trade` of the published section per call, the start value while the section fails the schema (logged once until it reads again). */
 const tradeReaderOf = (deps: {
   readonly section: () => unknown;
   readonly start: TradeOf;
@@ -56,7 +56,7 @@ const tradeReaderOf = (deps: {
   };
 };
 
-/** S21 R13: each waiting ask's frame, as telemetry on the Hub bus; the PoE2 and PoE1 paid asks share it (S23 W1). */
+/** Each waiting ask's frame, as telemetry on the Hub bus; the PoE2 and PoE1 paid asks share it. */
 const progressOf = (ctx: BaseContext): ProgressDeps => ({
   publish: (data) => {
     ctx.bus.telemetry(PRICE_PROGRESS_KIND, data);
@@ -67,11 +67,9 @@ const progressOf = (ctx: BaseContext): ProgressDeps => ({
 });
 
 /**
- * S23 R34: the PoE1 route's parts: `gameDataOf('poe1')`, `leagueOf('poe1')`, `storeFor('poe1')`, `tradeFor('poe1')`, the
- * stored pass, the PoE1 policy's ports and, S30 R3, PoE1's learned liquidity.
+ * The PoE1 route's parts: `gameDataOf('poe1')`, `leagueOf('poe1')`, `storeFor('poe1')`, `tradeFor('poe1')`, the
+ * stored pass, the PoE1 policy's ports and PoE1's learned liquidity.
  */
-/** S16 R45: the settings module's league watch, read per ask; no watch or an unknown list is never 
-ot listed. */
 const poe1RouteOf = (ctx: BaseContext, signal: AbortSignal): Poe1RouteDeps => {
   const store = ctx.storeFor?.('poe1') ?? {
     ok: false,
@@ -104,7 +102,7 @@ const poe1RouteOf = (ctx: BaseContext, signal: AbortSignal): Poe1RouteDeps => {
     clock: ctx.clock,
     signal,
     runPricing,
-    // S13 R21, R15 for PoE1: the peer is read at each use, so no PoE1 drain is the M1 path.
+    // The peer is read at each use: no PoE1 drain = no learned order.
     liquidity: poe1LiquidityOf(ctx.peers),
     learned: () => ctx.peers.liquidityFor?.('poe1')?.learnSoon(),
     info: (fields, msg) => {
@@ -125,7 +123,7 @@ const refusedPaid: Poe1RouteDeps['paid'] = async () =>
     error: refusalReply('store-unavailable', 'the PoE1 store is unavailable'),
   });
 
-/** S6 R49, R50: poe.ninja's stored prices of uniques; a failed read is logged and the answer goes without them. */
+/** poe.ninja's stored prices of uniques; a failed read is logged and the answer goes without them. */
 const storedUniquesOf = (ctx: BaseContext): PriceRouteDeps['uniquesOnBase'] =>
   uniquesOnBaseOf({
     uniquePrices: ctx.peers.uniquePrices,
@@ -136,16 +134,16 @@ const storedUniquesOf = (ctx: BaseContext): PriceRouteDeps['uniquesOnBase'] =>
 
 export const priceModule = defineModule({
   name: 'price',
-  // The registry order only: an optional liquidity that failed never stops price (plan decision P11).
+  // The registry order only: an optional liquidity that failed never stops price.
   dependsOn: ['ninja', 'trade', 'liquidity'],
   optional: false,
   settings: PriceSettingsSchema,
   register: async (ctx) => {
-    // S6 failure matrix: a failed EE2 init marks price failed, its route stays and answers 502 upstream.
+    // A failed EE2 init marks price failed, its route stays and answers 502 upstream.
     if (!ctx.gameData.ok) {
       ctx.status.fail(new Error(ctx.gameData.error));
     }
-    // S4 inputs `signal`: the daemon's stop ends a run; a client's hang-up ends it only when no other caller waits (R23a).
+    // The run's `signal`: the daemon's stop ends a run; a client's hang-up ends it only when no other caller waits.
     const stopping = new AbortController();
     const { gameData } = ctx;
     const routeDeps = {
@@ -182,9 +180,9 @@ export const priceModule = defineModule({
         ownAccounts: ctx.ownAccounts,
         clock: ctx.clock,
         signal: stopping.signal,
-        // D1: PoE2's held stats list; the PoE1 client reads no trade data (S22 scope.out), so PoE1 runs unwrapped.
+        // PoE2's held stats list; the PoE1 client reads no trade data, so PoE1 runs unwrapped.
         runPricing: withLiveStatsRun(runPricing, heldLiveStatIds(ctx.peers.trade2?.tradeData)),
-        // S13 R21, R15: the peer is read at each use, so a liquidity module that failed is the M1 path.
+        // The peer is read at each use, so a liquidity module that failed gives no learned order.
         liquidity: (league, category) =>
           ctx.peers.liquidity?.view(league, category) ?? { view: new Map() },
         learned: () => ctx.peers.liquidity?.learnSoon(),
@@ -198,7 +196,7 @@ export const priceModule = defineModule({
     } satisfies PriceRouteDeps;
     await registerPriceRoute(ctx.routes, routeDeps);
     return {
-      // S34 R19: the agent door asks through the route's own paid asks (one cache, one flight per game).
+      // The agent door asks through the route's own paid asks (one cache, one flight per game).
       provides: { agentPrice: agentPriceOf(routeDeps), pricing: routeDeps.asks.any },
       stop: async () => {
         stopping.abort(SEND_ABORT.stopped);
@@ -208,7 +206,7 @@ export const priceModule = defineModule({
   },
 });
 
-// S13 AC14: compose-learning.test.ts hands the paid ask the liquidity peer as the root does.
+// compose-learning.test.ts hands the paid ask the liquidity peer as the root does.
 export { createPaidAsk } from './ask.ts';
-// S25 AC4: two-stores.e2e seeds a cached run under the key the route reads.
+// two-stores.e2e seeds a cached run under the key the route reads.
 export { ownAccountsKey } from './cache-key.ts';

@@ -1,4 +1,4 @@
-// openStore (S5 R1-R3, R19, R22, R28, S25 R1-R5): daemon.lock first (or the holder's, shared), a read-only stamp check, then migrate, stamp, settings, the read connection, the archive and the Store; a failed open releases what it took.
+// openStore: daemon.lock first (or the holder's, shared), a read-only stamp check, then migrate, stamp, settings, the read connection, the archive and the Store; a failed open releases what it took.
 import { join } from 'node:path';
 import Database from 'better-sqlite3';
 import type { Game, Result } from '@exile-workbench/contracts';
@@ -32,32 +32,32 @@ import { assembleStore, type Store as AssembledStore } from './store.ts';
 /** The Store object (store.ts), named here for index.ts. */
 export type Store = AssembledStore;
 
-/** What openStore answers (S25 R4): the Store, and the lock and settings a second open shares. */
+/** What openStore answers: the Store, and the lock and settings a second open shares. */
 export type OpenedStore = Store & {
   /** The held daemon.lock: the holder's own, or the holder's for a store opened with `shared`. */
   readonly heldLock: () => HeldLock;
   readonly settingsHandle: () => Settings;
 };
 
-/** S25 R3: a second open on the first one's lock and settings, never its own. */
+/** A second open on the first one's lock and settings, never its own. */
 type SharedOpen = { readonly lock: HeldLock; readonly settings: Settings };
 
 export type StoreOpenOptions = {
   readonly dataDir: string;
   readonly game: Game;
-  /** S25 R3: absent = this open takes daemon.lock and loads settings.json itself. */
+  /** Absent = this open takes daemon.lock and loads settings.json itself. */
   readonly shared?: SharedOpen;
-  /** The registry's ordered list, the store's own folder first (R3). */
+  /** The registry's ordered list, the store's own folder first. */
   readonly migrations: readonly MigrationFolder[];
   readonly clocks: StoreClocks;
   readonly logger: StoreLogger;
-  /** Each module's settings section schema (R22). */
+  /** Each module's settings section schema. */
   readonly settingsSchemas: Readonly<Record<string, z.ZodType>>;
-  /** R19's check after an unclean start. Defaults to the real PRAGMA quick_check (AC39 injects a fake). */
+  /** The check after an unclean start. Defaults to the real PRAGMA quick_check (a test injects a fake). */
   readonly quickCheck?: QuickCheckRun;
-  /** S9 R18: the read worker entry, handed in by the composition root. Absent: heavy reads in this thread. */
+  /** The read worker entry, handed in by the composition root. Absent: heavy reads in this thread. */
   readonly readWorkerUrl?: URL;
-  /** S9 R29: the tail repair after an unclean start, default true (false for --rebuild repair). */
+  /** The tail repair after an unclean start, default true (false for --rebuild repair). */
   readonly tailRepair?: boolean;
   /** Default DERIVERS. */
   readonly derivers?: readonly Deriver<DerivedRow>[];
@@ -82,7 +82,7 @@ const lockClock = (clocks: StoreClocks): StoreClock => ({
 
 type Opened = { readonly db: Database.Database; readonly cleanStart: boolean };
 
-/** R1, R3: read-write with the R1 pragmas, the handed migrations, the stamp and the clean flag. */
+/** Read-write with the pragmas, the handed migrations, the stamp and the clean flag. */
 const openState = async (
   path: string,
   check: GameCheck,
@@ -124,7 +124,7 @@ const openState = async (
 
 type OpenedSettings = { readonly settings: Settings; readonly durableFull: boolean };
 
-/** R22: settings.json loaded with the store's own section, for an open that holds its own lock. */
+/** settings.json loaded with the store's own section, for an open that holds its own lock. */
 const loadOwnSettings = (opts: StoreOpenOptions): Result<Settings, StoreOpenError> => {
   const settings = loadSettings({
     dataDir: opts.dataDir,
@@ -139,8 +139,8 @@ const loadOwnSettings = (opts: StoreOpenOptions): Result<Settings, StoreOpenErro
 };
 
 /**
- * R22's settings with the store's own section (S9 R30): durableFull is read once here, a later update
- * does not switch it. A shared open (S25 R3) takes the holder's object and never touches the file.
+ * the settings with the store's own section: durableFull is read once here, a later update
+ * does not switch it. A shared open takes the holder's object and never touches the file.
  */
 const openSettings = (
   opts: StoreOpenOptions,
@@ -163,7 +163,7 @@ const openSettings = (
 const openUnderLock = async (opts: StoreOpenOptions): Promise<Result<Store, StoreOpenError>> => {
   const { dataDir, clocks, logger } = opts;
   const path = join(dataDir, `state-${opts.game}.db`);
-  // R1: nothing writes the file before its stamp is judged (WAL alone rewrites the header).
+  // Nothing writes the file before its stamp is judged (WAL alone rewrites the header).
   const check = checkGame(path, opts.game);
   if (!check.ok) {
     return check;
@@ -212,7 +212,7 @@ const openGuarded = async (opts: StoreOpenOptions): Promise<Result<Store, StoreO
   }
 };
 
-/** The holder: daemon.lock first, released last, after every store opened on it closed (S5 R18 step 7, S25 R5). */
+/** The holder: daemon.lock first, released last, after every store opened on it closed. */
 const openHolding = async (
   opts: StoreOpenOptions,
 ): Promise<Result<OpenedStore, StoreOpenError>> => {
@@ -246,7 +246,7 @@ const openHolding = async (
   };
 };
 
-/** S25 R3, R5: enlisted on the holder's lock first, out again on every Err, and at its own close. */
+/** Enlisted on the holder's lock first, out again on every Err, and at its own close. */
 const openShared = async (
   opts: StoreOpenOptions,
   shared: SharedOpen,
@@ -265,7 +265,7 @@ const openShared = async (
   }
   const store = opened.value;
   if (enlisted.holderClosing()) {
-    // W1: the holder's close began during this open (a stop mid-start): no caller will close this store, so it closes here.
+    // The holder's close began during this open (a stop mid-start): no caller will close this store, so it closes here.
     const closeFailed = await store.close().then(
       () => '',
       (error: unknown) => `; its close failed: ${messageOf(error)}`,

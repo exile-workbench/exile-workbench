@@ -1,4 +1,4 @@
-// @layer module. S30 R9, D-S30P-2: PoE1's graded population and scan vanish candidates, over a migrated state file loaded as the grading child loads it.
+// @layer module. PoE1's graded population and scan vanish candidates, over a migrated state file loaded as the grading child loads it.
 import type Database from 'better-sqlite3';
 import { describe, expect, it } from 'vitest';
 import { fullSchemaDb } from '../../testing/full-schema.ts';

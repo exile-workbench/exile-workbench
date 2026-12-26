@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// RailItem (S14 HS6, R27): one 32 px row of a Rail, a link with `href` (aria-current=page when active), else a pick (aria-pressed). The active one shows by fill, ink and weight. The focus ring is drawn inside the row: a rail at the page's edge clips what stands out.
+// RailItem: one 32 px row of a Rail, a link with `href` (aria-current=page when active), else a pick (aria-pressed). The active one shows by fill, ink and weight. The focus ring is drawn inside the row: a rail at the page's edge clips what stands out.
 import { RovingFocusItem } from 'reka-ui';
 import { computed } from 'vue';
 import { Button } from '../button/index.ts';

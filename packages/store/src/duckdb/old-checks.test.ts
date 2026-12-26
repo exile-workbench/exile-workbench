@@ -1,4 +1,4 @@
-// @layer module. S18 R19-R21: old checks loaded once per row id by the newest exportedAt, and the harvest and old-note picks.
+// @layer module. Old checks loaded once per row id by the newest exportedAt, and the harvest and old-note picks.
 import { describe, expect, it } from 'vitest';
 import { fullSchemaDb } from '../../testing/full-schema.ts';
 import { wrapReadConnection } from '../read-conn.ts';

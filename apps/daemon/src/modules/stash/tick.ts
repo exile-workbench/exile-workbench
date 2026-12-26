@@ -1,4 +1,4 @@
-// The stash-watch tick (S29 R8, R12): the skips of a scheduled tick, which the user's Run now passes, then one walk.
+// The stash-watch tick: the skips of a scheduled tick, which the user's Run now passes, then one walk.
 import { CurrencyIdSchema, type LeagueId } from '@exile-workbench/contracts';
 import type { StashStore } from '@exile-workbench/store';
 import type { Poe1TradeClient } from '@exile-workbench/trade';
@@ -7,7 +7,7 @@ import type { GameView, StoredDense } from '../../define-module.ts';
 import { stashPricesOf, type StashPass } from './price.ts';
 import { walkStash, type StashWalk } from './walk.ts';
 
-/** R8: half the interval. */
+/** Half the interval. */
 const YOUNG_MS = 300_000;
 
 export type StashTickDeps = {
@@ -50,7 +50,7 @@ const passOf = (dense: StoredDense | null): StashPass | null => {
       };
 };
 
-/** R8: a report that no game runs, or that PoE1 does not. No report walks. */
+/** A report that no game runs, or that PoE1 does not. No report walks. */
 const poe1KnownClosed = ({ running, game }: GameView): boolean =>
   running === false && game !== 'poe2';
 

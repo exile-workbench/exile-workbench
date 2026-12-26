@@ -1,4 +1,4 @@
-// @layer unit. S34 R24: the item filters ask takes each game's mod kinds only and caps the mod text; every fixture answer parses.
+// @layer unit. The item filters ask takes each game's mod kinds only and caps the mod text; every fixture answer parses.
 import { readFixture } from '@exile-workbench/config/testing';
 import { describe, expect, it } from 'vitest';
 import { parseJsonText } from '../json.ts';

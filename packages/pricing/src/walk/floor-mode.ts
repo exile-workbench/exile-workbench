@@ -1,4 +1,4 @@
-// R20: floor mode (`src/Ladder/Suggest/SuggestLadder.Walk.cs:362-374, 457-472`,
+// Floor mode (`src/Ladder/Suggest/SuggestLadder.Walk.cs:362-374, 457-472`,
 // `src/Ladder/Suggest/StatRanking.cs:63-67`). It starts when nothing droppable is left, no identity roll is left
 // to relax, the market is thin and the anchor page holds no stranger. A floor rung records its label in
 // `droppedIdentity` and adds no `rungs` row.
@@ -12,7 +12,7 @@ import type { RunState } from './state.ts';
 export const floorLabelOf = (stat: StatFilter): string =>
   (stat.tradeIds[0] ?? '').startsWith('enchant.') ? `${stat.text} (enchant)` : stat.text;
 
-/** R19: taking the roll presence-only moves a bound (a min that is not 0, or any max). -0 is 0, NaN moves. */
+/** Taking the roll presence-only moves a bound (a min that is not 0, or any max). -0 is 0, NaN moves. */
 export const presenceMovesABound = (roll: StatFilter['roll']): boolean =>
   roll !== null && ((roll.min !== null && roll.min !== 0) || roll.max !== null);
 
@@ -29,14 +29,14 @@ export const anchorHasStranger = (
   return page !== undefined && page.some((listing) => !isMine(listing, ownAccounts));
 };
 
-/** The walk's facts R20 reads beside the state. */
+/** The walk's facts the floor sweep reads beside the state. */
 type FloorEntry = {
   /** The total of the rung the walk holds. */
   readonly total: number;
   readonly ownAccounts: readonly string[];
 };
 
-/** R20's four conditions. The walk keeps floor mode once entered. */
+/** The four conditions. The walk keeps floor mode once entered. */
 export const shouldEnterFloor = (
   state: Pick<RunState, 'active' | 'keyOf' | 'anchor' | 'pages'> &
     Partial<Pick<RunState, 'policy'>>,
@@ -47,7 +47,7 @@ export const shouldEnterFloor = (
   entry.total < MIN_COMPARABLES &&
   !anchorHasStranger(state, entry.ownAccounts);
 
-/** A floor rung: each dropped stat's label in `droppedIdentity`, no `rungs` row (R20, R23). */
+/** A floor rung: each dropped stat's label in `droppedIdentity`, no `rungs` row. */
 export const recordFloorRung = (
   state: Pick<RunState, 'droppedIdentity'>,
   dropped: readonly StatFilter[],

@@ -1,7 +1,7 @@
-//! The program's output (S9 R14, R44): `progress n/m` lines on stdout, JSON lines on stderr.
+//! The program's output: `progress n/m` lines on stdout, JSON lines on stderr.
 //!
 //! Every event name and every exit-2 reason is written here once. Each progress line is written
-//! and flushed before the next step starts: S10 reads them live from a pipe.
+//! and flushed before the next step starts: the jobs module reads them live from a pipe.
 use ew_backup::clock::Clock;
 use ew_backup::log::{Level, Log};
 use serde_json::Value;
@@ -11,17 +11,17 @@ use std::io::Write;
 /// `packages/contracts/src/backup/program-output.ts`.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Reason {
-    /// The command line is not the three flags (R6).
+    /// The command line is not the three flags.
     BadArgs,
-    /// The backup folder breaks a target rule (R43).
+    /// The backup folder breaks a target rule.
     BadTarget,
-    /// The backup folder cannot be created or locked (R6, R7).
+    /// The backup folder cannot be created or locked.
     TargetUnavailable,
-    /// Another run holds the lock (R7).
+    /// Another run holds the lock.
     Locked,
-    /// The state file is missing (R8).
+    /// The state file is missing.
     NoSource,
-    /// The backup volume lacks the free bytes (R8).
+    /// The backup volume lacks the free bytes.
     Full,
 }
 
@@ -64,35 +64,35 @@ impl Reason {
 /// One stderr event of the program.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Event {
-    /// The priority read back after it was set (R37).
+    /// The priority read back after it was set.
     Priority,
-    /// A priority call failed: not fatal (R37).
+    /// A priority call failed: not fatal.
     PriorityFailed,
-    /// Leftover tmp files the preflight removed (R8).
+    /// Leftover tmp files the preflight removed.
     Swept,
-    /// A leftover tmp file or folder the preflight could not clear (R8).
+    /// A leftover tmp file or folder the preflight could not clear.
     SweepFailed,
-    /// Which connection the snapshot ran on (R9).
+    /// Which connection the snapshot ran on.
     SnapshotPath,
-    /// The snapshot could not be taken or named (R9).
+    /// The snapshot could not be taken or named.
     SnapshotFailed,
-    /// The snapshot failed `integrity_check` and was kept as `.bad-<ts>` (R9).
+    /// The snapshot failed `integrity_check` and was kept as `.bad-<ts>`.
     IntegrityFailed,
-    /// The snapshot passed and holds its day name (R9).
+    /// The snapshot passed and holds its day name.
     StateCopied,
-    /// One archive day file copied (R10).
+    /// One archive day file copied.
     ArchiveCopied,
-    /// One vision image copied (R11).
+    /// One vision image copied.
     VisionCopied,
-    /// `settings.json` copied (R12).
+    /// `settings.json` copied.
     SettingsCopied,
-    /// One file failed its copy or its check (R10-R12).
+    /// One file failed its copy or its check.
     CopyFailed,
-    /// Files left for a later run by the cap (R38).
+    /// Files left for a later run by the cap.
     Deferred,
-    /// Retention ran (R13).
+    /// Retention ran.
     Retention,
-    /// Retention could not list or remove a snapshot (R13).
+    /// Retention could not list or remove a snapshot.
     RetentionFailed,
     /// The run ended: level 30 when every step passed, else 50.
     Done,

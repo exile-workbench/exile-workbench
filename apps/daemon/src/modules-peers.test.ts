@@ -1,4 +1,4 @@
-// @layer module. S3 review C1, W1: registerModules forwards each optional peer to modules started before and after its provider, and a module can mark itself off.
+// @layer module. registerModules forwards each optional peer to modules started before and after its provider, and a module can mark itself off.
 import type { Result } from '@exile-workbench/contracts';
 import type { StoreReadError } from '@exile-workbench/store';
 import { fastify } from 'fastify';

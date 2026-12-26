@@ -1,4 +1,4 @@
-// The daemon's own log as the supervisor reads it after an exit (S16 R26, R29): the last line written since the spawn and whether the daemon logged its own stop. Exports readDaemonLog over a tail-reading port, and the pure parseLogTail.
+// The daemon's own log as the supervisor reads it after an exit: the last line written since the spawn and whether the daemon logged its own stop. Exports readDaemonLog over a tail-reading port, and the pure parseLogTail.
 import { closeSync, fstatSync, openSync, readSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
@@ -56,7 +56,7 @@ const ownProfile = (): ProfileEnv => {
 const escaped = (text: string): string => text.replace(/[.*+?^${}()|[\]\\]/gu, '\\$&');
 
 /**
- * W6: a path under the profile carries the Windows user name; it leaves the overlay (a 502, the tray, a notification) as
+ * A path under the profile carries the Windows user name; it leaves the overlay (a 502, the tray, a notification) as
  * `%LOCALAPPDATA%` or `%USERPROFILE%`, either slash, any case. The longer root goes first.
  */
 export const privateText = (text: string, env: ProfileEnv): string =>
@@ -77,7 +77,7 @@ export const privateText = (text: string, env: ProfileEnv): string =>
     return out.replace(new RegExp(pattern, 'giu'), `%${name}%`);
   }, text);
 
-/** A path of this machine as it may leave the overlay (W6). */
+/** A path of this machine as it may leave the overlay. */
 export const privatePath = (path: string): string => privateText(path, ownProfile());
 
 /** Reads the end of a file, or why it could not. */
@@ -109,7 +109,7 @@ export const readDaemonLog = (read: {
   readonly sinceMs: number;
   readonly nowMs: number;
   readonly readTail: ReadTail;
-  /** The profile folders to hide (W6); absent = this process's environment. */
+  /** The profile folders to hide; absent = this process's environment. */
   readonly env?: ProfileEnv;
 }): DaemonLogRead => {
   const day = new Date(read.nowMs).toISOString().slice(0, 10);

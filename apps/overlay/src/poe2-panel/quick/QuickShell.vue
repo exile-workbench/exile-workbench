@@ -1,9 +1,9 @@
 <script setup lang="ts">
-// The quick price widget both games mount (S6 R32, S21 R30, R31, S24 R6a), over the game's adapter: the quick key's item
+// The quick price widget both games mount, over the game's adapter: the quick key's item
 // opens it, the price panel's QuickPrice asks the same /ew/price as the price window and draws the compact block, Esc
 // closes it (a click away is the host's `hide-on-blur`), and a hidden widget closes the door, so its ask's hop closes.
-// S20 R15: the host's frame and surface stay, the title row is on the kit's recipes and the panel sheet, no <style> block.
-// The slot stands under the price: a game's own card about the shown item (S20 R32), mounted while the widget is open.
+// The host's frame and surface stay, the title row is on the kit's recipes and the panel sheet, no <style> block.
+// The slot stands under the price: a game's own card about the shown item, mounted while the widget is open.
 import { buttonVariants, cn } from '@exile-workbench/ui/recipes';
 import type { PanelItem, PriceGameAdapter } from '@exile-workbench/price-panel/adapter';
 import { ensurePanelStyle } from '@exile-workbench/price-panel/panel-style';

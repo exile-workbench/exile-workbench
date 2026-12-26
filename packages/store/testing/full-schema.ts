@@ -1,5 +1,5 @@
-// The full-schema helper (S9 R32): every MODULE_TABLES module's migration folder, so a test sees the whole schema.
-// eslint-disable-next-line no-restricted-imports -- the helper fails closed on a module whose migration folder is missing (S9 R32)
+// The full-schema helper: every MODULE_TABLES module's migration folder, so a test sees the whole schema.
+// eslint-disable-next-line no-restricted-imports -- the helper fails closed on a module whose migration folder is missing
 import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import type Database from 'better-sqlite3';

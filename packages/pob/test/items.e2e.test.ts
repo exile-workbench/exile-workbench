@@ -1,4 +1,4 @@
-// @layer e2e. S41 AC56: a row and an item as a command answers them, whole by their strict schemas, with every field filled by a corpus build.
+// @layer e2e. A row and an item as a command answers them, whole by their strict schemas, with every field filled by a corpus build.
 import { loadScaledMs } from '@exile-workbench/config/testing';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { z } from 'zod';

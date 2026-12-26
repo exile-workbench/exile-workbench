@@ -1,4 +1,4 @@
-// @layer unit. S5 R8, R11, AC22: a fetch record at 200 and ok appended through the facade writes one row per entry with the record's pointer.
+// @layer unit. A fetch record at 200 and ok appended through the facade writes one row per entry with the record's pointer.
 import type Database from 'better-sqlite3';
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';

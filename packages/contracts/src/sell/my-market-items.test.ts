@@ -1,4 +1,4 @@
-// @layer unit. S15b R3 / AC4: sell/my-market-items.json parses with one null item, and an entry with an unknown member is refused at its path.
+// @layer unit. sell/my-market-items.json parses with one null item, and an entry with an unknown member is refused at its path.
 import { describe, expect, it } from 'vitest';
 import { itemSummaryCase, myMarketItemsAnswerCase } from '../../fixtures/sell.cases.ts';
 import { runCase, type SchemaCase } from '../../fixtures/mutate.ts';

@@ -1,4 +1,4 @@
-// AC10's e2e support: Electron's binary through its own path.txt, and a retry step that logs each failure
+// The e2e support: Electron's binary through its own path.txt, and a retry step that logs each failure
 // with its real error, whose cause chain undici's empty TypeErrors and WebSocket error events otherwise hide.
 import { join } from 'node:path';
 

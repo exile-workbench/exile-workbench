@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// The uniques an unidentified copy can be (S6 R30, R49): a button for each with poe.ninja's price of it, a press picks it.
+// The uniques an unidentified copy can be: a button for each with poe.ninja's price of it, a press picks it.
 import type { ShownUnit } from '@exile-workbench/contracts';
 import { buttonVariants, cn } from '@exile-workbench/ui/recipes';
 import { candidatesOf } from './view/candidates.ts';

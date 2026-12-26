@@ -1,4 +1,4 @@
-// @layer e2e. S16 R26-R28, R32, R34, R35 (amended 09.12.2026): the built overlay, every window hidden on the fake daemon, draws a failed daemon and a dropped price check as the fault view, a starting and a restarting daemon as the calm starting view from main's typed state, the panel's own re-ask once /status answers, and the next check's ok answer, each captured to daemon-<state>.png.
+// @layer e2e. The built overlay, every window hidden on the fake daemon, draws a failed daemon and a dropped price check as the fault view, a starting and a restarting daemon as the calm starting view from main's typed state, the panel's own re-ask once /status answers, and the next check's ok answer, each captured to daemon-<state>.png.
 import { join } from 'node:path';
 import { readFileSync } from 'node:fs';
 import { loadScaledMs } from '@exile-workbench/config/testing';
@@ -75,7 +75,7 @@ const STATES = [
   },
   {
     name: 'dropped',
-    // R32: the hop the dying daemon dropped, as withPriceCause words it and ew-routes answers it.
+    // The hop the dying daemon dropped, as withPriceCause words it and ew-routes answers it.
     reply: {
       status: 502,
       body: JSON.stringify({
@@ -107,9 +107,9 @@ const STATES = [
     view: 'starting',
     mark: 'The price service is restarting, try 2 of 3',
   },
-  // R35: the daemon answers /status, so the panel's wait asks the same item again by itself.
+  // The daemon answers /status, so the panel's wait asks the same item again by itself.
   { name: 'reask', reply: OK, status: READY, item: null, view: 'ok', mark: '' },
-  // R35, W4: a re-ask answered starting again ends the wait with the final state.
+  // A re-ask answered starting again ends the wait with the final state.
   {
     name: 'still-starting',
     reply: STARTING,

@@ -1,4 +1,4 @@
-// @layer unit. S15c Task 5 (R19, R20, R22, R30; AC24, AC25, AC26, AC28, AC40): the Economy walk, its poll merge, the controls and the price ceiling.
+// @layer unit. The Economy walk, its poll merge, the controls and the price ceiling.
 import type { EconomyRow } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';
 import {

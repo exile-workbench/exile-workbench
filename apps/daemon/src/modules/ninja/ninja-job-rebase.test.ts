@@ -1,4 +1,4 @@
-// @layer unit. S37 R11 (review NW3, NC1): the job never serves an exalted-quoted Currency as held, drops a pass
+// @layer unit. The job never serves an exalted-quoted Currency as held, drops a pass
 // whose own Currency is refused (a failed tick, a new pass after), and is never failed by a left-out exalted type.
 import { readFixture } from '@exile-workbench/config/testing';
 import { LeagueIdSchema, NinjaExchangeOverviewSchema, parseJson } from '@exile-workbench/contracts';
@@ -12,7 +12,7 @@ import { HOUR_MS, jobRig, SHA, WALL0 } from './ninja-job.testkit.ts';
 const LEAGUE = LeagueIdSchema.parse('Forbidden Rites');
 const OLD_MS = WALL0 - 4 * HOUR_MS;
 
-/** The recorded divine-quoted Currency at an exalted rate of 8000, its exalted line moved with it (S37 R11, review W1). */
+/** The recorded divine-quoted Currency at an exalted rate of 8000, its exalted line moved with it. */
 const divineCurrencyAt8000 = (): string => {
   const recorded = parseJson(
     readFixture('packages/pricing/src/ninja/fixtures/poe2-exchange-currency.json'),
@@ -44,7 +44,7 @@ const at761 = (): NinjaPassRow[] =>
     earlierRow({ league: LEAGUE, id, divineChaos: 10.67, wallMs: OLD_MS, currencySha256: SHA }),
   );
 
-/** A new league (no history) whose Currency is 3x off the independent rate: every pass refused (S37 R11). */
+/** A new league (no history) whose Currency is 3x off the independent rate: every pass refused. */
 const refusedRig = () =>
   jobRig({
     league: LEAGUE,
@@ -108,7 +108,7 @@ describe('ninja job re-base', () => {
     await r.job.stop();
   });
 
-  // Amendment 11.12.2026 (S37 R11 amendment, approved): the refusal is a read with a refused result, not a failed
+  // The refusal is a read with a refused result, not a failed
   // tick, so a fast-moving first hour never stands poe.ninja down for the next one.
   it('W10: a new league whose Currency is 3x off the independent rate ends rate-refused: nothing stored, the pass dropped, no failed tick', async () => {
     const r = refusedRig();
@@ -143,10 +143,10 @@ describe('ninja job re-base', () => {
     expect(r.inserted()).toHaveLength(0);
     expect(mostPerWindow(r.sends)).toBeLessThanOrEqual(3);
     expect(r.sends.length).toBeGreaterThan(2 * 15);
-    // Part D: 15 sends a pass, then the 300000 ms hold: 156 in 2 h counted 23.12.2026 (at 14 types 146, 278 without the hold).
+    // 15 sends a pass, then the 300000 ms hold: 156 in 2 h, 278 without the hold.
     expect(r.sends.length).toBeLessThanOrEqual(160);
     expect(r.logs.filter((l) => l['event'] === 'ninja.new-league-refused')).toHaveLength(1);
-    // Review W3: the refusal is on the job's status, so the Jobs and Status screens do not read it as healthy.
+    // The refusal is on the job's status, so the Jobs and Status screens do not read it as healthy.
     expect(r.job.status().warning).toBe(
       "poe.ninja's new-league rates refused: more than 2x off the independent rate",
     );

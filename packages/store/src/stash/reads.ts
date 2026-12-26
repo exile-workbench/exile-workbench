@@ -1,4 +1,4 @@
-// The snapshot reads (S29 R8, R15): the newest complete walk, the snapshots page newest first without items, the items page by its key.
+// The snapshot reads: the newest complete walk, the snapshots page newest first without items, the items page by its key.
 import type Database from 'better-sqlite3';
 import { sql, type CompiledQuery } from 'kysely';
 import { z } from 'zod';

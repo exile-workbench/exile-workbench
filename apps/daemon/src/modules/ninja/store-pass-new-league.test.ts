@@ -1,4 +1,4 @@
-// @layer unit. S37 AC16 (R11, 10.12.2026): a new league's pass (fewer than 3 earlier passes) is checked against the rates
+// @layer unit. A new league's pass (fewer than 3 earlier passes) is checked against the rates
 // fallback's independent exalted per divine: more than 2x off is refused unstored, none held stores it unconfirmed.
 import { readFixture } from '@exile-workbench/config/testing';
 import {
@@ -84,7 +84,7 @@ const harness = (o: {
 };
 
 describe('store pass new league check', () => {
-  // S16 A16 (PoE2 1.0, 11.12.2026): passes of the same league name downloaded before the game's league epoch priced
+  // Passes of the same league name downloaded before the game's league epoch priced
   // another economy: they are no history, so the first 1.0 table is checked as a new league's, never settled by them.
   it('A16: three earlier passes before the league epoch are no history: the new-league check runs and refuses 3x off', async () => {
     const h = harness({
@@ -201,7 +201,7 @@ describe('store pass new league check', () => {
   });
 
   // Release-day rehearsal: in a league's first hours the exalted per divine can move 2x within the hour the digest
-  // lags, so refused passes repeat. Amendment 11.12.2026 (S37 R11 amendment, approved): the refusal no longer fails
+  // lags, so refused passes repeat. The refusal no longer fails
   // the tick (ninja-job-rebase.test.ts), so passes repeat on the job's cadence and the warning fires once per change.
   it('repeated refusals warn once; a pass that agrees ends the refusal and the next refusal warns again', async () => {
     const rate = { now: NINJA_RATE * 3 };

@@ -1,4 +1,4 @@
-// The EE2 core bundle's key (S6 R14, ADR-0010, its 11.12.2026 amendment): sha256 of the EE2 pin, the bundle script, the stub table, the data supplement and each daemon patch, so the bundle is rebuilt only when one of them changes.
+// The EE2 core bundle's key (ADR-0010): sha256 of the EE2 pin, the bundle script, the stub table, the data supplement and each daemon patch, so the bundle is rebuilt only when one of them changes.
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';

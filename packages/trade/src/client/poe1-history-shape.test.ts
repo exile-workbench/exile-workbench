@@ -1,4 +1,4 @@
-// @layer module. S28 R2, AC2: the PoE1 history answer parses through the PoE1 client's history; the private whole answer only where private/ exists (every worktree skips it).
+// @layer module. The PoE1 history answer parses through the PoE1 client's history; the private whole answer only where private/ exists (every worktree skips it).
 // lift-verified 2026-10-31 no-restricted-imports fires on node:fs without it
 import { existsSync } from 'node:fs'; // eslint-disable-line no-restricted-imports -- an existence probe only: the read goes through readFixture
 import { fileURLToPath } from 'node:url';
@@ -33,7 +33,7 @@ describe('PoE1 history shape', () => {
   });
 });
 
-// S12c's rule: the user's whole answer is kept in private/ only.
+// The user's whole answer is kept in private/ only.
 describe.skipIf(!present)('PoE1 history shape, private whole answer', () => {
   it('the private whole answer parses through the PoE1 client with its 100 records', async () => {
     expect(new Set(await itemIds(readFixture(WHOLE))).size).toBe(100);

@@ -1,4 +1,4 @@
-// @layer unit. S13 R21: the view peer the price module reads once per run.
+// @layer unit. The view peer the price module reads once per run.
 import { describe, expect, it } from 'vitest';
 import type { LiquidityStore } from '@exile-workbench/store';
 import { liquidityViewOf } from './view.ts';

@@ -1,7 +1,7 @@
-// S34 R23: POST /v1/agent/ninja/prices. PoE2 prices off S8's view of the league (the one the price check reads) and
-// S17's `uniqueQuote`; PoE1 off the ninja-poe1 peer's newest stored pass through `quotePoe1Ninja`, divine at the pass's
+// POST /v1/agent/ninja/prices. PoE2 prices off the ninja module's view of the league (the one the price check reads) and
+// the ninja module's `uniqueQuote`; PoE1 off the ninja-poe1 peer's newest stored pass through `quotePoe1Ninja`, divine at the pass's
 // own rate (`poe1RatesOf`). No request, no grant: the PoE1 read is an ask, so the ninja-poe1 job's next due tick
-// downloads a missing or old pass (S23 R25).
+// downloads a missing or old pass.
 import {
   AgentNinjaPricesAnswerSchema,
   AgentNinjaPricesPoe2AnswerSchema,
@@ -39,7 +39,7 @@ const poe2Of = (ninja: NonNullable<Peers['ninja']>): Poe2Reader => ({
   uniqueQuote,
 });
 
-// S34 R23: the old NinjaIndex read six prior passes for its spike guard.
+// The spike guard compares a price with this many earlier passes.
 const PRIORS = 6;
 
 // The priors of a stored pass are the passes older than it, which never change once it is the newest: the index

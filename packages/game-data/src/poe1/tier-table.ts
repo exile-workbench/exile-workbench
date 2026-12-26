@@ -1,4 +1,4 @@
-// createPoe1TierTable (S23 R3): S4's Poe1TierTable from the generated data/poe1/mod-weights.json and bases.json, read
+// createPoe1TierTable: the pricing run's Poe1TierTable from the generated data/poe1/mod-weights.json and bases.json, read
 // once through an injected reader; a row whose keys and weights differ in length refuses the table whole, and an
 // unreadable or misshapen table is null and one log line, never a throw. The PoE1 twin of `tiers/tier-table.ts`.
 import { parseJson } from '@exile-workbench/contracts';

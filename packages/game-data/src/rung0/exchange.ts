@@ -1,4 +1,4 @@
-// The exchange record (S6 R19, S8 inputs): the trade-tagged record the copy's name line names, looked up by the rarity line's namespace, its stack size and the lines its price does not read: exchangeRecordOf, copyPlateOf, copyRecordOf.
+// The exchange record (the ninja module inputs): the trade-tagged record the copy's name line names, looked up by the rarity line's namespace, its stack size and the lines its price does not read: exchangeRecordOf, copyPlateOf, copyRecordOf.
 import type { CurrencyId } from '@exile-workbench/contracts';
 import type { UnknownModifier } from './refusals.ts';
 import type { TradeTagRecord } from './trade-tags.ts';
@@ -11,10 +11,10 @@ const RARITY = 'Rarity: ';
 const STACK_SIZE = 'Stack Size: ';
 const CANNOT_USE_ITEM = 'You cannot use this item. Its stats will be ignored';
 
-/** The record a copy trades by on the bulk exchange (S4 PricingInput.exchange). */
+/** The record a copy trades by on the bulk exchange (`PricingInput.exchange`). */
 export type ExchangeRecord = {
   readonly refName: string;
-  /** Null for an item priced by its pass line alone (S19 D18). */
+  /** Null for an item priced by its pass line alone. */
   readonly tradeTag: CurrencyId | null;
   readonly stackSize: number | null;
   /** The lines of the copy its price does not read, named in the answer; absent = none. */

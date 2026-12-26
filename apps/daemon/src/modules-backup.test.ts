@@ -1,5 +1,5 @@
-// @layer module. S10 R23, AC23 (the module), R14: the backup module among presence, status and jobs, as modules-*.test.ts compose several modules; it judges its folder at register over temp folders, marks itself off naming the rule or defines the child job in the jobs registry.
-// eslint-disable-next-line no-restricted-imports -- AC23 builds and removes its own temp data folder (S10 R23)
+// @layer module. The backup module among presence, status and jobs, as modules-*.test.ts compose several modules; it judges its folder at register over temp folders, marks itself off naming the rule or defines the child job in the jobs registry.
+// eslint-disable-next-line no-restricted-imports -- builds and removes its own temp data folder
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, win32 } from 'node:path';
@@ -25,7 +25,7 @@ describe('backup module', () => {
     const dataDir = mkdtempSync(join(tmpdir(), 'ew-backup-module-'));
     dirs.push(dataDir);
 
-    // The data folder itself is refused: is-data-dir (R23).
+    // The data folder itself is refused: is-data-dir.
     const refusing = fakeSpawn();
     const refused = await startRig({ dataDir, backup: { dir: dataDir }, spawn: refusing.spawn });
     expect(refused.rows.find((row) => row.name === 'backup')).toEqual({

@@ -1,5 +1,5 @@
 // @layer unit. EE2's Rate limiting popup reads the bank only while it is on screen and names EE2's own queue;
-// the bank's reads and view moved to the price panel's limits (S21 R29, `packages/price-panel/src/limits.test.ts`).
+// the bank's reads and view moved to the price panel's limits (`packages/price-panel/src/limits.test.ts`).
 // @vitest-environment happy-dom
 import { mount } from '@vue/test-utils';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -7,7 +7,7 @@ import { defineComponent, h } from 'vue';
 import { bankPopupShown, ee2QueueLine, useBankLimits } from './bank-limits.ts';
 
 describe('bankPopupShown', () => {
-  // EE2 keeps the price window mounted while hidden: the saved popup flag alone would poll forever (review C1).
+  // EE2 keeps the price window mounted while hidden: the saved popup flag alone would poll forever.
   it('is true only while the popup flag is on and the price window wants show', () => {
     expect([
       bankPopupShown({ showRateLimitState: true, wmWants: 'hide' }),
@@ -18,7 +18,7 @@ describe('bankPopupShown', () => {
 });
 
 describe('ee2QueueLine', () => {
-  // The button also turns red on EE2's own queue, so the popup names it (review W4).
+  // The button also turns red on EE2's own queue, so the popup names it.
   it('sums the queued of every EE2 rule, null when nothing waits', () => {
     expect(ee2QueueLine([{ queue: 0 }, { queue: 0 }])).toBeNull();
     expect(ee2QueueLine([{ queue: 2 }, { queue: 1 }])).toBe('EE2 queue: 3');

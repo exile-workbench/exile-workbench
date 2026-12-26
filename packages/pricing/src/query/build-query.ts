@@ -1,4 +1,4 @@
-// The search body of one rung (S4 R4, R5, R6): `Poe2TradeRequest.cs:106-310`, every member in the order it writes.
+// The search body of one rung: `Poe2TradeRequest.cs:106-310`, every member in the order it writes.
 import type { Result, Trade2SearchBody } from '@exile-workbench/contracts';
 import type { PricingInput, StatFilter } from '../types.ts';
 import { itemFilters, type NotPorted } from './item-filters.ts';

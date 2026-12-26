@@ -1,4 +1,4 @@
-// @layer unit. S31 R5, R6: the Stash loader's newest-request rule, a tracked write over a read in flight, and a disposed loader.
+// @layer unit. The Stash loader's newest-request rule, a tracked write over a read in flight, and a disposed loader.
 import { describe, expect, it } from 'vitest';
 import { fakeDaemon, ok, statusOf, type Reply } from '../../hub-daemon.testing.ts';
 import { readErrorText } from '../../shell/api.ts';

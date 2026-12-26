@@ -1,4 +1,4 @@
-// S4 R0, R42: an exchange-line item is priced by S8's `priceExchange` before any ladder step, at 0 searches and 0
+// An exchange-line item is priced by `priceExchange` before any ladder step, at 0 searches and 0
 // fetches. Its `ExchangePart` is copied into the PriceRun, its `ExchangeRefusal` refused by the refusal table.
 import {
   ChaosSchema,
@@ -11,7 +11,7 @@ import type { ExchangePart, ExchangeRefusal } from '../ninja/types.ts';
 import type { PricingDeps, PricingInput, PricingRefusal, RunContext } from '../types.ts';
 import { refusalKindOf, type RefusalCause } from '../walk/refusal.ts';
 
-/** R42's refusal table: S8's three reasons, one row each, onto the spec's mapping rows. */
+/** The three refusal reasons, one row each, onto the mapping rows. */
 const CAUSE_OF_REASON = {
   'no-rates': 'exchange-no-rates',
   'no-exchange-prices': 'exchange-no-exchange-prices',
@@ -28,7 +28,7 @@ const refusalOf = (refusal: ExchangeRefusal): PricingRefusal => ({
   steps: [],
 });
 
-/** R42: the page, the replay identity and the tape of a run that searched nothing. */
+/** The page, the replay identity and the tape of a run that searched nothing. */
 const unsearched = () =>
   ({
     band: null,
@@ -100,7 +100,7 @@ const runOf = (
   };
 };
 
-/** The driver's `mode: 'exchange'` route: one pure S8 step, no command, `ctx.rng` drawn once for the run id. */
+/** The driver's `mode: 'exchange'` route: one pure step, no command, `ctx.rng` drawn once for the run id. */
 export const priceExchangeRun = (
   input: ExchangeInput,
   ctx: Pick<RunContext, 'ninja' | 'rng'>,

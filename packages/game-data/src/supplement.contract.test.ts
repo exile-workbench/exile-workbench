@@ -1,4 +1,4 @@
-// @layer module. S6 R14 (amended 13.12.2026): the PoE2 1.0 items and stats EE2's data lacks price through the supplement: the user's Nightwalker copy, every unique and base of it, and every line of its stats on the merged tables and their indexes.
+// @layer module. The PoE2 1.0 items and stats EE2's data lacks price through the supplement: the user's Nightwalker copy, every unique and base of it, and every line of its stats on the merged tables and their indexes.
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { readFixture } from '@exile-workbench/config/testing';
@@ -310,7 +310,7 @@ describe('the PoE2 data supplement', () => {
     readonly want: number | null;
   };
   const lessens = (text: string): boolean => /\b(?:reduced|less|fewer|slower|Lose)\b/u.test(text);
-  // A trade text with a minus prints its roll so ("-7 seconds to ...").
+  // A trade text with a minus prints its roll so.
   const printed = (ref: string, text: string): string =>
     `${ref.startsWith('-#') ? '-' : ''}${text.replaceAll('#', '7')}`;
   /** What the search asks for: the roll as the trade text words it, turned for the opposite wording. */

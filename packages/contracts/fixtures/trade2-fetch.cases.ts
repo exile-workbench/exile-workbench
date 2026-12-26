@@ -1,4 +1,4 @@
-// Mutation tables (S1 R25) for Trade2FetchAnswer and Trade2Listing over the scrubbed trade2 fetch recordings.
+// Mutation tables for Trade2FetchAnswer and Trade2Listing over the scrubbed trade2 fetch recordings.
 import { parseWith } from '../src/common/parse.ts';
 import {
   parseTrade2Fetch,
@@ -110,7 +110,7 @@ export const trade2ListingCase: SchemaCase = {
   ],
 } as const;
 
-/** Every trade2 fetch case, read by the case-coverage test (Task 13). */
+/** Every trade2 fetch case, read by the case-coverage test. */
 export const trade2FetchCases: readonly SchemaCase[] = [
   trade2FetchAnswerCase,
   trade2ListingCase,

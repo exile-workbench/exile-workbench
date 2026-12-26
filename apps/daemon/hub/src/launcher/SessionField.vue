@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// The session field (S16 R44, amendment of 09.12.2026): the POESESSID sent once to the daemon's own POST /trade/session
+// The session field: the POESESSID sent once to the daemon's own POST /trade/session
 // and cleared at once, never shown again. The page shows only whether the daemon holds a session and the send's outcome.
 import { isSessionIdForm, sessionIdOf } from '@exile-workbench/contracts/session-id';
 import { SESSION_LOGIN_PATH, SESSION_SAVED_EVENT } from '@exile-workbench/contracts/session-login';
@@ -9,8 +9,8 @@ import { onMounted, onUnmounted, ref } from 'vue';
 import { SESSION_REFUSED_TEXT } from '../screens/status/status-view.ts';
 import { useHubDeps } from '../shell/deps.ts';
 
-// `refused`: a stored cookie the trade site refused on its last use (PROPOSED 11.12.2026), never read as "no session".
-// `login`: the overlay opened this page and can show the trade site's login window (S16 R50).
+// `refused`: a stored cookie the trade site refused on its last use, never read as "no session".
+// `login`: the overlay opened this page and can show the trade site's login window.
 const props = defineProps<{ present: boolean | null; refused?: boolean; login?: boolean }>();
 const emit = defineEmits<{ saved: [] }>();
 
@@ -19,7 +19,7 @@ const typed = ref('');
 const outcome = ref<{ readonly ok: boolean; readonly text: string } | null>(null);
 const sending = ref(false);
 
-// Review W2: the session route's rules (S3 R4, R27) in the user's words; none names the value.
+// The session route's rules in the user's words; none names the value.
 const FORM_TEXT = 'a POESESSID is 32 characters, 0-9 and a-f';
 const RULE_TEXT: Readonly<Partial<Record<string, string>>> = {
   empty: 'the value is empty',
@@ -71,7 +71,7 @@ const openLogin = (): void => {
   window.open(SESSION_LOGIN_PATH);
 };
 
-// S16 R54: the login window's session is stored; the event says only that.
+// The login window's session is stored; the event says only that.
 const onLoginSaved = (): void => {
   outcome.value = { ok: true, text: 'saved' };
   emit('saved');
@@ -108,7 +108,7 @@ const onSave = (): void => {
         outcome.text
       }}</Badge>
     </div>
-    <!-- Review S1: no <form>, so Chrome offers no save-password bubble; Enter and Save send. -->
+    <!-- no <form>, so Chrome offers no save-password bubble; Enter and Save send. -->
     <div class="flex flex-wrap items-center gap-2">
       <label class="flex min-w-0 flex-1 items-center gap-2 text-ew-2">
         <span class="shrink-0">POESESSID</span>

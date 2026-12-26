@@ -1,4 +1,4 @@
-// @layer unit. S28 R7, AC8: the registry's presence for `pause-while-other-game` by the report's game, and the three older policies unchanged.
+// @layer unit. The registry's presence for `pause-while-other-game` by the report's game, and the three older policies unchanged.
 import type { Game } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';
 import type { InProcessSpec } from './job.ts';
@@ -113,7 +113,7 @@ describe('pause-while-other-game', () => {
 
 describe('existing policies', () => {
   it('ignore, pause-while-playing and only-while-closed answer as before for each of the six reports', async () => {
-    // Only `running` decides (S10 R4): the report's game is not read.
+    // Only `running` decides: the report's game is not read.
     expect(await ticksPerReport({ game: 'poe1', policy: 'ignore', unknown: 'pause' })).toEqual([
       true,
       true,

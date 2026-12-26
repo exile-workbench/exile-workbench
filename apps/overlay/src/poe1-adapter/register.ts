@@ -1,7 +1,7 @@
-// The PoE1 mount's one registration (S24 R5, R6, R11): apt/0008 hands it APT's renderer IPC, the price-check widget's
+// The PoE1 mount's one registration: apt/0008 hands it APT's renderer IPC, the price-check widget's
 // config and APT's widget frame at load, before any price window mounts. It builds the host the price panel and the
 // quick widget share (the PoE2 mount's QuickHost shape: EE2 forked APT's IPC) and answers it for the quick widget's
-// registration (poe1Quick.widget); it mounts the screen price's labels too (S39). Exports registerPoe1, poe1Host, setPoe1Host.
+// registration (poe1Quick.widget); it mounts the screen price's labels too. Exports registerPoe1, poe1Host, setPoe1Host.
 import type { Component } from 'vue';
 import { mainOriginFetch } from '../poe2-panel/poe2-adapter.ts';
 import {
@@ -50,7 +50,7 @@ export const setPoe1Host = (host: QuickHost | null): void => {
 /** The registered host; without one the panel copies nothing and shows no progress. */
 export const poe1Host = (): QuickHost | null => registered;
 
-/** The auto-copy member apt/0008 adds to the price-check widget (default on, S24 R6). */
+/** The auto-copy member apt/0008 adds to the price-check widget (default on). */
 const autoCopyOf = (priceCheck: unknown): boolean =>
   typeof priceCheck !== 'object' ||
   priceCheck === null ||

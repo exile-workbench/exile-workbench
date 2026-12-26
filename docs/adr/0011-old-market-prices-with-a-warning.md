@@ -1,4 +1,4 @@
-# ADR-0011: An old market prices with a warning (S4 R29)
+# ADR-0011: An old market prices with a warning
 
 Status: accepted.
 
@@ -11,9 +11,9 @@ Status: accepted.
   <amount> <currency>. Sale speed: unknown.` Ages are whole days elapsed. The cheapest kept stranger
   ask is named as its seller listed it.
 - A stale run states no sale speed.
-- R32 is unchanged: a thin applied anchor answers `insufficient_data`. Over a stale page it gives
+- A thin applied anchor answers `insufficient_data`. Over a stale page it gives
   both reasons, the thin reason in `info` and the old market line in the warnings.
-- In `mode: 'exact'` a stale first page prices, so it buys no tier fallback (R39).
+- In `mode: 'exact'` a stale first page prices, so it buys no tier fallback.
 
 ## Why
 

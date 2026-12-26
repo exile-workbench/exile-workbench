@@ -1,4 +1,4 @@
-// @layer unit. S8 Task 8 (R21-R24, AC23-AC26): the exchange line of a record, or why there is none.
+// @layer unit. The exchange line of a record, or why there is none.
 import { readFixture } from '@exile-workbench/config/testing';
 import {
   CurrencyIdSchema,
@@ -36,7 +36,7 @@ const overviewOf = (file: string): NinjaExchangeOverview => {
   return parsed.value;
 };
 
-/** The recorded Currency and UncutGems overviews, every other type read as a valid empty overview (R7). */
+/** The recorded Currency and UncutGems overviews, every other type read as a valid empty overview. */
 const bodyOf = (type: NinjaExchangeType): NinjaExchangeOverview => {
   if (type === 'Currency') {
     return overviewOf('poe2-exchange-currency.json');
@@ -192,7 +192,6 @@ describe('lookup', () => {
     );
   });
 
-  // S19 D18 (14.12.2026).
   it('a name is a line, a thin line, none, or what an unfinished pass cannot say: downloading while it comes, incomplete when a type was given up or no pass is servable', () => {
     const table = tableOf(NINJA_EXCHANGE_TYPES);
     const [named = '', line] = Object.entries(table.lines)[0] ?? [];

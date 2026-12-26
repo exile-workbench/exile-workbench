@@ -1,4 +1,4 @@
-// The trade module (S3 R3, R25, R26, R27; S22 R9; S27 R15, R20): the session route, one client per game over the own transport, its status part and the leagues read at start.
+// The trade module: the session route, one client per game over the own transport, its status part and the leagues read at start.
 import type { Game } from '@exile-workbench/contracts';
 import {
   createTrade2Client,
@@ -21,13 +21,13 @@ import { clientDepsOf, type ClientParts } from './adapters.ts';
 import { createRateHeaderTap } from './rate-headers.ts';
 import { registerSessionRoute } from './session-route.ts';
 
-/** W3: how long stop waits for the start read to settle before it lets the store close. */
+/** How long stop waits for the start read to settle before it lets the store close. */
 const STOP_READ_BOUND_MS = 2_000;
 
-/** S1 R19's stored: set by one read at start, a successful route save and (S27 R20) a client's own session read, never by a file read per status request. */
+/** Whether a session is stored: set by one read at start, a successful route save and a client's own session read, never by a file read per status request. */
 type Stored = {
   readonly value: () => boolean;
-  /** S27 R20: a client read a cookie, saved by the route or imported beside the daemon. */
+  /** A client read a cookie, saved by the route or imported beside the daemon. */
   readonly seen: () => void;
   /** Sets the flag, then tells the client (once it exists) that a new cookie replaced the refused one. */
   readonly note: () => void;
@@ -54,7 +54,7 @@ const storedFlag = (start: { readonly stored: boolean }): Stored => {
   };
 };
 
-/** The route's store, noting each successful save in stored and telling the bank the own credential changed (S2 R35). */
+/** The route's store, noting each successful save in stored and telling the bank the own credential changed. */
 const notingSaves = (
   store: SessionStore,
   stored: Stored,
@@ -71,7 +71,7 @@ const notingSaves = (
   },
 });
 
-/** S27 R20: the clients' store; their read of a cookie imported beside the daemon shows in stored. */
+/** The clients' store; their read of a cookie imported beside the daemon shows in stored. */
 const seeingReads = (store: SessionStore, stored: Stored): SessionStore => ({
   save: store.save,
   source: async () => {
@@ -87,7 +87,7 @@ type Found =
   | { readonly ok: true; readonly parts: ClientParts }
   | { readonly ok: false; readonly reason: string };
 
-// R3: no contact, a bad one or no session store builds no own transport; the root names why in ownError.
+// No contact, a bad one or no session store builds no own transport; the root names why in ownError.
 const partsOf = (trade: TradeContext, contact: string | undefined): Found => {
   const transport = trade.transports.find((t) => t.identity.id === OWN_ID);
   if (trade.ownError !== null) {
@@ -103,7 +103,7 @@ const offStatus =
   (stored: Stored): (() => TradeStatusPart) =>
   () => ({ session: stored.value(), archiveDegraded: false });
 
-// R25 from memory only. S1 R19: a cookie is stored and neither game's client saw it refused on its last use.
+// From memory only: a cookie is stored and neither game's client saw it refused on its last use.
 const statusOf =
   (
     client: Trade2Client,
@@ -132,7 +132,7 @@ const whyOf = (error: ClientError): string => {
   }
 };
 
-// R26: one read at start in the background, so a slow GGG never holds the daemon's start; the client keeps the answer.
+// One read at start in the background, so a slow GGG never holds the daemon's start; the client keeps the answer.
 const readLeaguesAtStart = async (
   client: Trade2Client,
   signal: AbortSignal,
@@ -151,7 +151,7 @@ const readLeaguesAtStart = async (
   );
 };
 
-/** S27 R15: the local modules' chooser and the transports it may name; none = the own transport alone. */
+/** The local modules' chooser and the transports it may name; none = the own transport alone. */
 const chooserDeps = (trade: TradeContext): Pick<Trade2ClientDeps, 'choose' | 'others'> => {
   const choose = trade.local?.chooser ?? null;
   return choose === null
@@ -159,7 +159,7 @@ const chooserDeps = (trade: TradeContext): Pick<Trade2ClientDeps, 'choose' | 'ot
     : { choose, others: trade.transports.filter((t) => t.identity.id !== OWN_ID) };
 };
 
-/** R12: every answer of either game on the own identity feeds the one rate tap before the bank. */
+/** Every answer of either game on the own identity feeds the one rate tap before the bank. */
 const tappedDeps = (
   deps: Trade2ClientDeps,
   rate: ReturnType<typeof createRateHeaderTap>,
@@ -168,7 +168,7 @@ const tappedDeps = (
   ...deps,
   ...chooserDeps(trade),
   observe: (o) => {
-    // S27: EE2 paces the own identity; another's headers say nothing about it.
+    // EE2 paces the own identity; another's headers say nothing about it.
     if (o.identity === OWN_ID) {
       rate.observe(o);
     }
@@ -176,7 +176,7 @@ const tappedDeps = (
   },
 });
 
-// S22 R9: the PoE1 client over the same transport, session and bank peers, its records in PoE1's archive; none while that store is down.
+// The PoE1 client over the same transport, session and bank peers, its records in PoE1's archive; none while that store is down.
 const poe1ClientOf = (
   ctx: BaseContext,
   parts: ClientParts,
@@ -197,7 +197,7 @@ export const tradeModule = defineModule({
   settings: TradeSettingsSchema,
   optional: true,
   register: async (ctx) => {
-    // R27: the session route works whenever the session store loaded, even with the module off.
+    // The session route works whenever the session store loaded, even with the module off.
     const stored = storedFlag({
       stored: ctx.trade.session === null ? false : (await ctx.trade.session.source()).ok,
     });
@@ -208,7 +208,7 @@ export const tradeModule = defineModule({
         ),
       });
     }
-    // S16 R24: the route answers `account: null` while no client is built (the module off).
+    // The route answers `account: null` while no client is built (the module off).
     const built: { client: Trade2Client | undefined } = { client: undefined };
     await registerAccountRoute(ctx.routes, { client: () => built.client, logger: ctx.logger });
     const found = partsOf(ctx.trade, ctx.settings.contact);
@@ -221,7 +221,7 @@ export const tradeModule = defineModule({
     const client = createTrade2Client(tappedDeps(clientDepsOf(ctx, parts), rate, ctx.trade));
     built.client = client;
     const poe1 = poe1ClientOf(ctx, parts, rate);
-    // R25: a saved cookie resets each client's refused verdict, so /status.session reads true at once.
+    // A saved cookie resets each client's refused verdict, so /status.session reads true at once.
     stored.onSaved(() => {
       client.sessionSaved();
       poe1?.sessionSaved();
@@ -230,7 +230,7 @@ export const tradeModule = defineModule({
     const start = new AbortController();
     const read = readLeaguesAtStart(client, start.signal, ctx.logger);
     return {
-      // X18: a late start read would append to a closed archive. The bound keeps a read that never settles from holding the stop.
+      // A late start read would append to a closed archive. The bound keeps a read that never settles from holding the stop.
       stop: async () => {
         start.abort(SEND_ABORT.stopped);
         await Promise.race([read, ctx.clock.sleep(STOP_READ_BOUND_MS)]);
@@ -245,5 +245,5 @@ export const tradeModule = defineModule({
   },
 });
 
-// S27 R11b: the local-module host reads the same page.
+// The local-module host reads the same page.
 export { accountOf } from '@exile-workbench/contracts/account-page';

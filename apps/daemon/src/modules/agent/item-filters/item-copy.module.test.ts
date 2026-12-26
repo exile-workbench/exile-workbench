@@ -1,4 +1,4 @@
-// @layer module. S42 R34: the round trip of the item copy writer. Each recorded copy of both games is read into a
+// @layer module. The round trip of the item copy writer. Each recorded copy of both games is read into a
 // CopyItem, written by itemCopyOf and read by the daemon's own item reading (GameData over EE2's and APT's parsers): the
 // same price input and the same rows of the parsers' presets come back, but for what CopyItem does not hold (`seen`).
 import { fileURLToPath } from 'node:url';

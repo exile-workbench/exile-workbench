@@ -1,4 +1,4 @@
-// The archive's game guard (S25 R12, fix-round W2): a store's archive takes only the records and answers of its own game.
+// The archive's game guard: a store's archive takes only the records and answers of its own game.
 import type { Game } from '@exile-workbench/contracts';
 import type { AppendResult } from './appender.ts';
 import type { Archive } from './facade.ts';
@@ -8,7 +8,7 @@ const refused = (asked: Game, own: Game): AppendResult => ({
   error: {
     kind: 'archive',
     cause: 'corrupt',
-    detail: `a ${asked} record is not written to the ${own} archive (S25 R12)`,
+    detail: `a ${asked} record is not written to the ${own} archive`,
   },
 });
 

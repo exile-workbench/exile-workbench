@@ -1,5 +1,5 @@
-// The stash module (S15d R1, S29 R6): the PoE1 Wealth screens Stash and Snapshots, the stash-watch-poe1
-// job over the PoE1 store and client, the stash-prune-poe1 job (S29 R16), and the /stash routes.
+// The stash module: the PoE1 Wealth screens Stash and Snapshots, the stash-watch-poe1
+// job over the PoE1 store and client, the stash-prune-poe1 job, and the /stash routes.
 import type { LeagueId, Result } from '@exile-workbench/contracts';
 import type { StashStore } from '@exile-workbench/store';
 import type { M2Job } from '@exile-workbench/workers';
@@ -24,7 +24,7 @@ const stashOf = (ctx: Ctx): Result<StashStore, 'unavailable'> => {
 
 const leagueOf = (ctx: Ctx) => (): LeagueId | null => ctx.leagueOf?.('poe1') ?? null;
 
-/** R10, D-S29-7: a walk a crash left open is closed `interrupted`, never resumed, before the job can walk again. */
+/** A walk a crash left open is closed `interrupted`, never resumed, before the job can walk again. */
 const closeInterrupted = async (ctx: Ctx, store: StashStore): Promise<void> => {
   const closed = await store.closeInterrupted(ctx.clock.nowMs());
   if (!closed.ok) {
@@ -52,7 +52,7 @@ const jobOf = (ctx: Ctx, store: StashStore): M2Job => {
   return ctx.jobs.define(stashJobSpec({ enabled, league, account, tick }));
 };
 
-/** R16: runs whether the watch is on or off. */
+/** Runs whether the watch is on or off. */
 const pruneJobOf = (ctx: Ctx, store: StashStore): M2Job =>
   ctx.jobs.define(
     pruneJobSpec(pruneTick({ store, clock: ctx.clock, log: jobLogOf(ctx, { game: 'poe1' }) })),
@@ -78,7 +78,7 @@ export const stashModule = defineModule({
       games: ['poe1'],
       noData: {},
     });
-    // R15: with no PoE1 store the routes answer 503.
+    // With no PoE1 store the routes answer 503.
     await registerStashRoutes(ctx.routes, { store: () => stashOf(ctx), league: leagueOf(ctx) });
     const opened = stashOf(ctx);
     if (!opened.ok) {
@@ -89,7 +89,7 @@ export const stashModule = defineModule({
     for (const job of jobs) {
       job.start();
     }
-    // S10 R14: the daemon's close waits for each job's stop.
+    // The daemon's close waits for each job's stop.
     return {
       stop: async () => {
         await Promise.all(jobs.map(async (job) => job.stop()));

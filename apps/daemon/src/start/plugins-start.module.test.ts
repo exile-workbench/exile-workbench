@@ -1,4 +1,4 @@
-// @layer module. S48 R4, R14, R17, R21: a plugin route that clashes fails that plugin alone with the overlay files' routes in place, and a crash note naming no plugin makes the next start safe.
+// @layer module. A plugin route that clashes fails that plugin alone with the overlay files' routes in place, and a crash note naming no plugin makes the next start safe.
 import { join } from 'node:path';
 import { parseJson, parseJsonText } from '@exile-workbench/contracts';
 import { PluginsAnswerSchema } from '@exile-workbench/contracts/plugins';

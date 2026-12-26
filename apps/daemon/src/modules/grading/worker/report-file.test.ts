@@ -1,5 +1,5 @@
-// @layer module. S18 R26, R27, R33, AC26, AC31: one report file per run under grading\poe2, its schema, its rule hash and the last stderr line.
-// eslint-disable-next-line no-restricted-imports -- AC26 reads the report the run writes into a temp data folder (S18 constraints)
+// @layer module. One report file per run under grading\poe2, its schema, its rule hash and the last stderr line.
+// eslint-disable-next-line no-restricted-imports -- reads the report the run writes into a temp data folder
 import { cpSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';

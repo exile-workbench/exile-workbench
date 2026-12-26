@@ -1,4 +1,4 @@
-// The renderer's league follows the daemon's (S16 R43, A7, amendment of 09.12.2026): main answers the renderer's league
+// The renderer's league follows the daemon's: main answers the renderer's league
 // list filtered to the daemon's configured league, so EE2's and APT's "keep a listed league, else pick one" lands on the
 // daemon's league at its next read, and the trade window is never refused for a league the daemon does not price.
 import {

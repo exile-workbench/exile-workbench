@@ -1,4 +1,4 @@
-// The My Market widget's reads (S20 R30, R31): the Hub's loader over main's `/ew/` routes, read when the widget opens, every 3 min while it is on screen, sooner after a failure, never while it is closed. Stored rows only: no path here sends a trade request.
+// The My Market widget's reads: the Hub's loader over main's `/ew/` routes, read when the widget opens, every 3 min while it is on screen, sooner after a failure, never while it is closed. Stored rows only: no path here sends a trade request.
 import {
   createMyMarketLoader,
   type MarketRead,

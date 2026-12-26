@@ -108,7 +108,7 @@ export const citationsOf = (why: string): readonly Citation[] =>
 const REGISTRY =
   'one row per module or job of the fixed module list MODULES (apps/daemon/src/modules.ts:33), set at build time';
 const GGG_BYTES =
-  "one answer of the game's site passed through the trade transports, at most 32 MiB: MAX_BODY_BYTES (packages/trade/src/http/own.ts:18, read at :81 and packages/trade/src/http/oauth-transport.ts:61); the list's length is the game's";
+  "one answer of the game's site passed through the trade transports, at most 32 MiB: MAX_BODY_BYTES (packages/trade/src/http/own.ts:18, read at :80 and packages/trade/src/http/oauth-transport.ts:95); the list's length is the game's";
 const ONE_ITEM =
   'the detail of one priced item, whose request is at most 1 MiB: MAX_PRICE_REQUEST_BYTES (packages/contracts/src/price/request.ts:8); no list grows with stored data';
 const FETCH =
@@ -120,7 +120,7 @@ export const LISTS_BOUNDED_ELSEWHERE: Readonly<Record<string, string>> = {
   'GET /v1/status': REGISTRY,
   'GET /jobs': REGISTRY,
   'GET /v1/plugin-panels':
-    'one panel per ready plugin with an overlay panel, at most MAX_PLUGINS = 16 (packages/contracts/src/plugins/panels.ts:35), fixed until a restart',
+    'one panel per ready plugin with an overlay panel, at most MAX_PLUGINS = 16 (packages/contracts/src/plugins/row.ts:9), fixed until a restart',
   'GET /v1/plugins':
     'one row per plugin folder discovery read, at most MAX_PLUGINS = 16 (apps/daemon/src/start/plugins.ts:179), fixed until a restart',
   'GET /settings': `${REGISTRY}: one section per module with settings (apps/daemon/src/modules/settings/routes.ts:121)`,
@@ -145,13 +145,13 @@ export const LISTS_BOUNDED_ELSEWHERE: Readonly<Record<string, string>> = {
   'POST /price': ONE_ITEM,
   'POST /v1/agent/price/item': ONE_ITEM,
   'POST /vision/read':
-    'one row per reward row on the screen, at most 40: MAX_VISION_ROWS (packages/contracts/src/vision/vision.ts:96, :135)',
+    'one row per reward row on the screen, at most 40: MAX_VISION_ROWS (packages/contracts/src/vision/vision.ts:104, :146)',
   'POST /v1/agent/trade/search':
     'at most 10 listings: `top` 1..10 and the answer schema .max(10) (packages/contracts/src/agent/search.ts:100, :196)',
   'POST /v1/agent/ninja/prices':
     'one price per asked item, at most 200 items: MAX_AGENT_NINJA_ITEMS (packages/contracts/src/agent/ninja.ts:10, :57)',
   'POST /v1/agent/item/filters':
-    'one row per mod line of one item, at most 64 mods per kind of 16 lines: MAX_MODS_PER_KIND (packages/contracts/src/agent/item-filters.ts:41, :48)',
+    'one row per mod line of one item, at most 64 mods per kind of 16 lines: MAX_MODS_PER_KIND (packages/contracts/src/agent/item-filters.ts:42, :49)',
   'GET /v1/agent/builds': `its limit is 1..500, default 50, parsed by the door (packages/contracts/src/agent/builds.ts:42) and the answer schema .max(500) (:96); ${BUILDS_DOOR}`,
   'GET /v1/agent/builds/summary': `one row per class and main skill among the stored characters, the game's enumerations; ${BUILDS_DOOR}`,
 } as const;

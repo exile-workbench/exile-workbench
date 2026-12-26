@@ -1,4 +1,4 @@
-// The kept watch switches of an older installation (S12a R2, S12b R23, amended 26.12.2026): where migration 0002 of the store left its mark, a watch section with no `enabled` gets the old default true in settings.json, once. Exports keepWatchDefaults.
+// The kept watch switches of an older installation: where migration 0002 of the store left its mark, a watch section with no `enabled` gets the old default true in settings.json, once. Exports keepWatchDefaults.
 import type { SettingsDoc, Store, StoreLogger } from '@exile-workbench/store';
 
 /** Written `keep` by packages/store/migrations/0002-keep-watch-defaults.sql in a file an older build stamped. */

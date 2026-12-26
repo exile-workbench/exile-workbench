@@ -1,4 +1,4 @@
-// @layer e2e. S32 R11, R12, AC12, AC13 (the e2e parts): the trade and trade2 stub pages' search and fetch each reach the temp daemon as one observe with origin browser, search then fetch; a recorded 429 is observed as a 429; unpaired nothing is sent; with the daemon gone the page's own requests still complete.
+// @layer e2e. The trade and trade2 stub pages' search and fetch each reach the temp daemon as one observe with origin browser, search then fetch; a recorded 429 is observed as a 429; unpaired nothing is sent; with the daemon gone the page's own requests still complete.
 import { BankObserveRequestSchema, parseJsonText } from '@exile-workbench/contracts';
 import type { BrowserContext } from 'playwright';
 import { afterAll, beforeAll, describe, expect as shared, it, vi } from 'vitest';
@@ -170,7 +170,7 @@ describe.concurrent('tap', () => {
   );
 
   it(
-    'a trade request that got no HTTP answer (the connection reset) sends no observe, while an answered page on the same host does (AC14)',
+    'a trade request that got no HTTP answer (the connection reset) sends no observe, while an answered page on the same host does',
     async ({ expect }) => {
       await withTempDaemon(async (daemon) => {
         const proxy = await startRecordingProxy(daemon.port);

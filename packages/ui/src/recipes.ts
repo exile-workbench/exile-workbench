@@ -1,9 +1,8 @@
-// The kit's class recipes (S14 HS6, R28): buttonVariants and badgeVariants through cva, cn, and the amount's words. Imports no vue, reka-ui or .vue file, so S20's renderer on Vue 3.2 can read them.
+// The kit's class recipes: buttonVariants and badgeVariants through cva, cn, and the amount's words. Imports no vue, reka-ui or .vue file, so the renderer on Vue 3.2 can read them.
 import { cva, type VariantProps } from 'class-variance-authority';
 
-/** @public HS6: a consumer merges its classes through the recipes entry. */
 export { cn } from './lib/cn.ts';
-/** @public S14 R34 for the price panel, which may read the kit only here (S20 R7). */
+/** Here for the price panel, which may read the kit only through this file. */
 export { formatAmount } from './components/price-text/price-format.ts';
 
 export const buttonVariants = cva(
@@ -32,7 +31,6 @@ export const buttonVariants = cva(
     defaultVariants: { variant: 'default', size: 'default' },
   },
 );
-/** @public HS6 seam for the screens. */
 export type ButtonVariants = VariantProps<typeof buttonVariants>;
 
 export const badgeVariants = cva(
@@ -51,10 +49,9 @@ export const badgeVariants = cva(
     defaultVariants: { variant: 'default' },
   },
 );
-/** @public HS6 seam for the screens. */
 export type BadgeVariants = VariantProps<typeof badgeVariants>;
 
-/** A notice's tone (S16 R41, review W6): its border and text colour, one table for the Hub and the price panel. */
+/** A notice's tone: its border and text colour, one table for the Hub and the price panel. */
 export const NOTICE_TONE = {
   quiet: 'border-ew-border text-ew-2',
   info: 'border-ew-accent/40 text-ew-text',

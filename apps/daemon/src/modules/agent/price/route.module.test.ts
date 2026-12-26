@@ -1,4 +1,4 @@
-// @layer module. S34 R18-R21, AC18, AC20, AC21: POST /v1/agent/price/item through the agent scope and the root's
+// @layer module. POST /v1/agent/price/item through the agent scope and the root's
 // guards over a stand-in price ask: the answers parse under their game's schema, the refusals answer the fixtures' bytes.
 import { readFixture } from '@exile-workbench/config/testing';
 import {

@@ -1,14 +1,14 @@
-// The Sales view (S15b R19, R21): pure cells of the ledger rows and the three KPI totals, no vue (D-S15bP-1).
+// The Sales view: pure cells of the ledger rows and the three KPI totals, no vue.
 import { itemSummaryOf, type HubGame, type SalesRow } from '@exile-workbench/contracts';
 import { fmtAgo, fmtDateTime, hasTime } from '../../shell/time.ts';
 import { groupedAmount, MISSING, priceAmount } from '../shared/text.ts';
 
 const DAY_MS = 86_400_000;
 
-/** The table's columns in paint order: the ledger price before the last-seen ask (R19). */
+/** The table's columns in paint order: the ledger price before the last-seen ask. */
 export const SALES_COLUMNS = ['Item', 'Sold for', 'Ask then', 'Link', 'When'] as const;
 
-/** The window ToggleGroup (R20), default `30 d`. */
+/** The window ToggleGroup, default `30 d`. */
 export const WINDOWS = [
   { label: '7 d', ms: 7 * DAY_MS, none: 'no sales in the last 7 days' },
   { label: '30 d', ms: 30 * DAY_MS, none: 'no sales in the last 30 days' },
@@ -67,7 +67,7 @@ export const inWindow = (soldAt: number, windowMs: number | null, nowMs: number)
 
 export type SalesTotal = {
   readonly count: number;
-  /** null when a priced row of the window has no divine rate: a partial sum would understate (D-S15b-9). */
+  /** null when a priced row of the window has no divine rate: a partial sum would understate. */
   readonly divine: number | null;
   readonly exalted: number;
   /** Rows with no chaos value or no exalted rate: counted, adding nothing. */
@@ -98,7 +98,7 @@ const windowed =
     return { h24: within(DAY_MS), d7: within(7 * DAY_MS), d30: within(30 * DAY_MS) };
   };
 
-/** The KPI cells `24 h`, `7 d`, `30 d` over the rows on screen, each row at its own rates (R21). */
+/** The KPI cells `24 h`, `7 d`, `30 d` over the rows on screen, each row at its own rates. */
 export const salesTotals = (rows: readonly SalesRow[], nowMs: number): Windows<SalesTotal> =>
   windowed(totalOf)(rows, nowMs);
 
@@ -155,11 +155,11 @@ export const salesKpis = (
   nowMs: number,
 ): Windows<SalesKpi> => windowed(kpiOfGame(game))(rows, nowMs);
 
-/** The All cell, shown while the window is All: every held sale (hub live check 10.12.2026; R21 names three cells). */
+/** The All cell, shown while the window is All: every held sale. */
 export const salesKpiAll = (game: HubGame, rows: readonly SalesRow[]): SalesKpi =>
   kpiOfGame(game)(rows);
 
-/** R11's rule for a shown total: one decimal under 10, an integer from 10, a positive total at least 0.1, zero stays 0. */
+/** The rule for a shown total: one decimal under 10, an integer from 10, a positive total at least 0.1, zero stays 0. */
 export const roundTotal = (amount: number): number => {
   if (amount <= 0) {
     return 0;

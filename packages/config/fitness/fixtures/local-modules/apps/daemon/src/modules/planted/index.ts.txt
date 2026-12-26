@@ -1,2 +1,2 @@
-// Planted for the local-module fitness test (S27 AC12): a module outside the allow-list.
+// Planted for the local-module fitness test: a module outside the allow-list.
 export const counts = { localModules: 0 };

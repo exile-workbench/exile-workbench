@@ -1,4 +1,4 @@
-// Planted for the browser-ext fitness test (S32 AC18): the allowed forms, which must pass.
+// Planted for the browser-ext fitness test: the allowed forms, which must pass.
 import { defineConfig } from 'wxt';
 import { fakeBrowser } from 'wxt/testing';
 

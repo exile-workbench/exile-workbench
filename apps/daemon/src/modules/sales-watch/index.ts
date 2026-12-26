@@ -1,5 +1,5 @@
-// The sales-watch module (S12c, S28 R5): one job per game over that game's history call and sales-watch store, GET /sales,
-// and the salesWatch peers every reader of "sold" calls (R15; salesWatchFor, salesWatch = PoE2's).
+// The sales-watch module: one job per game over that game's history call and sales-watch store, GET /sales,
+// and the salesWatch peers every reader of "sold" calls (salesWatchFor, salesWatch = PoE2's).
 import { unlessUnlisted } from '../../league-listed.ts';
 import type { Game } from '@exile-workbench/contracts';
 import type { SalesWatchPeer, SalesWatchStore, ShopWatchPeer } from '@exile-workbench/store';
@@ -21,11 +21,11 @@ type Sales = Pick<
 > & {
   readonly game: Game;
   readonly store: SalesWatchStore;
-  /** The section's switch and a configured league (D-S12cP-10: background.enabled is the bank's). */
+  /** The section's switch and a configured league (`background.enabled` is the bank's). */
   readonly enabled: () => boolean;
   /** The tick's own switch: `enabled`, or the section's alone so that no league names its skip reason. */
   readonly tickEnabled: () => boolean;
-  /** R6: whether the other game's job is enabled. */
+  /** Whether the other game's job is enabled. */
   readonly otherEnabled: () => boolean;
 };
 
@@ -84,7 +84,7 @@ const poe1SalesOf = (
     origin: SALES_ORIGIN_POE1,
     history: () => ctx.peers.tradeFor?.('poe1')?.history,
     store: o.store,
-    // R10: read inside the tick, the peer of PoE1's shop only.
+    // Read inside the tick, the peer of PoE1's shop only.
     shopWatch: () => ctx.peers.shopWatchFor?.('poe1'),
     league: () => ctx.leagueOf?.('poe1') ?? null,
     rates: poe1WorkerRates(ctx),
@@ -95,7 +95,7 @@ const poe1SalesOf = (
   });
 };
 
-/** S28 R5: PoE1's job exactly while its store opened at start; with none, its enabled reads false for PoE2's gate. */
+/** PoE1's job exactly while its store opened at start; with none, its enabled reads false for PoE2's gate. */
 const jobsOf = (
   ctx: BaseContext,
   section: { readonly enabled: boolean; readonly poe1Enabled: boolean },
@@ -134,7 +134,7 @@ export const salesWatchModule = defineModule({
     });
     const jobs = poe1 === undefined ? [poe2.job] : [poe2.job, poe1.job];
     return {
-      // S10 R14: the daemon's close waits for the jobs' stops.
+      // The daemon's close waits for the jobs' stops.
       stop: async () => {
         await Promise.all(jobs.map(async (job) => job.stop()));
       },

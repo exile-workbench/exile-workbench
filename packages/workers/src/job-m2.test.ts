@@ -1,4 +1,4 @@
-// @layer unit. The M2 job engine for both kinds (S10 R10, R14, R15, R17): AC15's durable stand-down, AC17's request table and the stop races on a fake clock.
+// @layer unit. The job engine for both kinds: the durable stand-down, the request table and the stop races on a fake clock.
 import { describe, expect, it } from 'vitest';
 import { fakeClock, flush } from '@exile-workbench/config/testing';
 import type { LineFields } from './child-lines.ts';

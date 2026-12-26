@@ -1,4 +1,4 @@
-// Auto-copy (S6 R31, S4 R35, S20 R28): after an ok or insufficient answer with a price, `<shown.price> <shown.unit>` (a
+// Auto-copy: after an ok or insufficient answer with a price, `<shown.price> <shown.unit>` (a
 // stack's price of one with the digits it needs) goes onto the
 // clipboard through main's `set-clipboard`, only when the user turned it on and never for a cached re-open.
 import {
@@ -14,12 +14,12 @@ export type AutoCopyOptions = {
   readonly suggestAutoCopy: boolean;
   /** True when the user asked for this answer again (the refresh button): a cached answer then copies too. */
   readonly askedAgain: boolean;
-  /** S21 R25: the game's word for a unit (the adapter's `unitName`); the unit itself when absent. */
+  /** The game's word for a unit (the adapter's `unitName`); the unit itself when absent. */
   readonly unitName?: (unit: ShownUnit) => string;
 };
 
 const HTTP_OK = 200;
-/** Digits that count in a copied price of one: 1.04, 15.5, 0.0551 (review W6: within 0.5 % at any size). */
+/** Digits that count in a copied price of one: 1.04, 15.5, 0.0551 (within 0.5 % at any size). */
 const DIGITS = 3;
 /** From here every whole digit is kept: 1235, never 1230. */
 const WHOLE_FROM = 100;
@@ -48,7 +48,7 @@ const oneOfStack = (answer: PriceAnswer): string | null => {
   return String(one >= WHOLE_FROM ? Math.round(one) : Number(one.toPrecision(DIGITS)));
 };
 
-/** The text auto-copy writes for a reply, null when R31 copies nothing. */
+/** The text auto-copy writes for a reply, null when nothing is copied. */
 const autoCopyText = (answer: PriceReply, opts: AutoCopyOptions): string | null => {
   if (!opts.suggestAutoCopy || answer.kind !== 'answer' || answer.httpStatus !== HTTP_OK) {
     return null;
@@ -69,7 +69,7 @@ const autoCopyText = (answer: PriceReply, opts: AutoCopyOptions): string | null 
   return `${amount ?? String(shown.price)} ${opts.unitName?.(shown.unit) ?? shown.unit}`;
 };
 
-/** Puts the shown price and unit through `setClipboard` when R31 says so and answers the text, otherwise null. */
+/** Puts the shown price and unit through `setClipboard` when the reply is one to copy and answers the text, otherwise null. */
 export const maybeAutoCopy = (
   answer: PriceReply,
   opts: AutoCopyOptions,

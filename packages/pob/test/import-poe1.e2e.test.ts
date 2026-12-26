@@ -1,4 +1,4 @@
-// @layer e2e. S43 R6, R7, AC2: PoB's own PoE1 sample through the module's reader, a real PoB and the list of what is missing.
+// @layer e2e. PoB's own PoE1 sample through the module's reader, a real PoB and the list of what is missing.
 import { loadScaledMs } from '@exile-workbench/config/testing';
 import { describe, expect, it } from 'vitest';
 import { withEngine } from './corpus.testkit.ts';

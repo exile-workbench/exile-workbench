@@ -1,4 +1,4 @@
-// One value a module keeps in the daemon's meta store over a restart (S48 R30, R36, R37): read through its schema, what cannot be read told once, a write that fails told and never thrown.
+// One value a module keeps in the daemon's meta store over a restart: read through its schema, what cannot be read told once, a write that fails told and never thrown.
 import { parseJson, type Result } from '@exile-workbench/contracts';
 import type { z } from 'zod';
 

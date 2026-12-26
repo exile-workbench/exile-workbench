@@ -1,4 +1,4 @@
-// @layer unit. S39 R1: the screen price key is told apart from the copy keys, is never registered over the player's own binding, and its row in the settings says so; the keys that copy are named as he set them.
+// @layer unit. The screen price key is told apart from the copy keys, is never registered over the player's own binding, and its row in the settings says so; the keys that copy are named as he set them.
 import { describe, expect, it } from 'vitest';
 import { QUICK_DEFAULTS } from './quick-config.ts';
 import {

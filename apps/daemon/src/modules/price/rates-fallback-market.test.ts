@@ -1,5 +1,5 @@
-// @layer unit. S37 R1, R10, R13, AC5, AC8: a PoE2 run's market takes S8's table first, else the fallback peer's with its
-// warning, else refuses with the three sources named; with no fallback module the old S8 wording stays.
+// @layer unit. A PoE2 run's market takes the ninja module's table first, else the fallback peer's with its
+// warning, else refuses with the three sources named; with no fallback module the refusal names the ninja module alone.
 import { LeagueIdSchema } from '@exile-workbench/contracts';
 import {
   buildNinjaView,

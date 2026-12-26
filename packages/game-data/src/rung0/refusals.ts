@@ -1,7 +1,7 @@
-// The refusals before the route (S6 R15): the text's size and copy mode, EE2's parse error or a line it did not read, and the unmapped lines with the one warning that names every line let through: refuseText, lineNotReadAt, lineNotRead, ignoredLines, unmappedLines.
+// The refusals before the route: the text's size and copy mode, EE2's parse error or a line it did not read, and the unmapped lines with the one warning that names every line let through: refuseText, lineNotReadAt, lineNotRead, ignoredLines, unmappedLines.
 import type { Result } from '@exile-workbench/contracts';
 
-/** A refusal of buildInput (X36): the reason and its text. */
+/** A refusal of buildInput: the reason and its text. */
 export type ItemRefusal = {
   readonly reason:
     | 'not-advanced'
@@ -15,7 +15,7 @@ export type ItemRefusal = {
   readonly error: string;
 };
 
-/** A trade listing's refusal (S12b R26): the price routes' reason, and the cause the user can act on where it says more. */
+/** A trade listing's refusal: the price routes' reason, and the cause the user can act on where it says more. */
 export type ListingRefusal = ItemRefusal & {
   readonly cause?:
     /** The row cannot be written as an item text: a member or a line it carries is not known. */

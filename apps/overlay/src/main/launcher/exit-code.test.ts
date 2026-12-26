@@ -1,4 +1,4 @@
-// @layer unit. S16 R28 (amended 09.12.2026): a Windows exit code reads as hex with its NTSTATUS name when known, as hex alone for another NTSTATUS, as a number otherwise.
+// @layer unit. A Windows exit code reads as hex with its NTSTATUS name when known, as hex alone for another NTSTATUS, as a number otherwise.
 import { describe, expect, it } from 'vitest';
 import { exitCodeText } from './exit-code.ts';
 

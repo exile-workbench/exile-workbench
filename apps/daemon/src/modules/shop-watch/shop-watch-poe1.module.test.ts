@@ -1,4 +1,4 @@
-// @layer module. S28 R3, R9, AC4, AC9: the registered shop-watch-poe1 job over the scripted market, a real store per game and the
+// @layer module. The registered shop-watch-poe1 job over the scripted market, a real store per game and the
 // module's own context: its requests, its one store, its skips.
 import { LeagueIdSchema, parseJson, type Game, type LeagueId } from '@exile-workbench/contracts';
 import { createTestStore, type TestStore } from '@exile-workbench/store/testing';
@@ -217,12 +217,12 @@ describe('shop-watch-poe1', () => {
         expect.objectContaining({ event: 'shop-watch.skipped', reason: c.reason, game: 'poe1' }),
       ]);
     }
-    // R9 "as S12a answers for the same cause": with no client the shared tick yields, with no line (D-S28X-4).
+    // With no client the shared tick yields, with no line.
     const clientless = await rig(opened, { client: () => undefined });
     expect([await clientless.tick(), await clientless.tick()]).toEqual(['yielded', 'yielded']);
     expect(clientless.market.searches.length + clientless.market.fetches.length).toBe(0);
 
-    // R9: with the PoE1 store down no PoE1 job is defined, and its peer is absent.
+    // With the PoE1 store down no PoE1 job is defined, and its peer is absent.
     const storeless = await rig(opened, {
       parts: {
         storeFor: (game) => ({ ok: false, error: { code: 'store.unavailable', game } }),

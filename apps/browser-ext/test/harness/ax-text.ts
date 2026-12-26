@@ -1,4 +1,4 @@
-// E2E harness: the page's accessibility tree, the one view that reaches text inside the extension's closed shadow roots (the pobb.in toast, the poe.ninja button and modal) the way a screen reader does. Exports accessibleText, liveRegions, axRows.
+// E2E harness: the page's accessibility tree, the one view that reaches text inside the extension's closed shadow roots (the pobb.in toast, the poe.ninja button and modal) the way a screen reader does.
 import type { CDPSession } from 'playwright';
 
 /** Chrome's full accessibility tree of the session's page, serialised: names, roles, live settings and text. */

@@ -1,14 +1,14 @@
-// The agent store's types (S34 R12-R17, S35 R2, R9): one agent_searches or agent_characters row as written and as read.
+// The agent store's types: one agent_searches or agent_characters row as written and as read.
 import type { Game, LeagueId, Result } from '@exile-workbench/contracts';
 import type { StoreReadError, StoreWriteError } from '../errors.ts';
 
-/** One `agent_searches` call (R17): a fresh call, a page fetch (`replayOf` the root) or a pure replay. */
+/** One `agent_searches` call: a fresh call, a page fetch (`replayOf` the root) or a pure replay. */
 export type AgentSearchDraft = {
   readonly ts: number;
   readonly league: LeagueId;
-  /** R12: lower-hex sha256 of the canonical query. */
+  /** lower-hex sha256 of the canonical query. */
   readonly queryHash: string;
-  /** R13: the hash of the body with every weighted-sum group's filters emptied, null without such a group. */
+  /** The hash of the body with every weighted-sum group's filters emptied, null without such a group. */
   readonly shapeHash: string | null;
   /** The canonical body. */
   readonly query: string;
@@ -42,22 +42,22 @@ type AgentSearchWindow = {
 export type AgentSearchesStore = {
   /** One row; answers its id. */
   readonly insert: (row: AgentSearchDraft) => Promise<Result<number, StoreWriteError>>;
-  /** R12: the newest row of (league, queryHash) in the window holding the search's ids (the anchor), null when none. */
+  /** The newest row of (league, queryHash) in the window holding the search's ids (the anchor), null when none. */
   readonly newestAnchor: (
     window: AgentSearchWindow & { readonly queryHash: string },
   ) => Result<AgentSearchRow | null, StoreReadError>;
-  /** R13: anchors of (league, shapeHash) in the window, newest first, at most `limit`: the near match is the caller's. */
+  /** Anchors of (league, shapeHash) in the window, newest first, at most `limit`: the near match is the caller's. */
   readonly newestNear: (
     window: AgentSearchWindow & { readonly shapeHash: string; readonly limit: number },
   ) => Result<readonly AgentSearchRow[], StoreReadError>;
-  /** R12: the root row and every row whose `replay_of` is it, newest first. */
+  /** The root row and every row whose `replay_of` is it, newest first. */
   readonly rowsOf: (rootId: number) => Result<readonly AgentSearchRow[], StoreReadError>;
 };
 
-/** The GGG bodies an `agent_characters` row can hold (S35 R2, R6): PoE1's list, items and passives, PoE2's body. */
+/** The GGG bodies an `agent_characters` row can hold: PoE1's list, items and passives, PoE2's body. */
 export type AgentCharacterHalf = 'list' | 'items' | 'passives' | 'body';
 
-/** One `agent_characters` call (S35 R9): GGG's bytes only when this call fetched them. */
+/** One `agent_characters` call: GGG's bytes only when this call fetched them. */
 export type AgentCharacterDraft = {
   readonly ts: number;
   readonly game: Game;
@@ -81,7 +81,7 @@ export type AgentCharacterRow = AgentCharacterDraft & { readonly id: number };
 /** `Store.agent.characters`: the character doors only. */
 export type AgentCharactersStore = {
   readonly insert: (row: AgentCharacterDraft) => Promise<Result<number, StoreWriteError>>;
-  /** R2: the newest row of (game, account, name) at or after `sinceTs` that fetched `half`, null when none. */
+  /** The newest row of (game, account, name) at or after `sinceTs` that fetched `half`, null when none. */
   readonly freshOf: (key: {
     readonly game: Game;
     readonly account: string;

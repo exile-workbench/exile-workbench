@@ -1,4 +1,4 @@
-// A paid run's trade calls and its cancelled end (S6 R23a, D-172a): S3's facade in S4's shape (an Adapter) whose run
+// A paid run's trade calls and its cancelled end: the trade client's facade in the pricing run's shape (an Adapter) whose run
 // signal withdraws only waiting acquires, and the `hung_up` row and log line of a run its last caller left.
 import { itemHash, type LeagueId, type PriceRun, type Spend } from '@exile-workbench/contracts';
 import type { PricingDeps, runPricing } from '@exile-workbench/pricing';
@@ -6,21 +6,21 @@ import type { Pricing } from '@exile-workbench/store';
 import type { Trade2Client } from '@exile-workbench/trade';
 import type { ProgressHooks } from './progress.ts';
 
-/** R23a's reason of a run its last caller left. */
+/** The reason of a run its last caller left. */
 const CLIENT_GONE = 'client-gone';
 
-/** S6 R23a's answer of a caller that left, read by no caller (ask.ts `HUNG_UP`). */
+/** The answer of a caller that left, read by no caller (ask.ts `HUNG_UP`). */
 const HUNG_UP = 'hung-up';
 
 export const spentOf = (spend: Spend): boolean => spend.searches + spend.fetches > 0;
 
 type SearchAnswer = Awaited<ReturnType<Trade2Client['search']>>;
 
-/** S3's answer to a call aborted before it was sent or in flight (R16, R16a). */
+/** The trade client's answer to a call aborted before it was sent or in flight. */
 const abortedCall = (answer: SearchAnswer): boolean =>
   !answer.ok && answer.error.kind === 'transport' && answer.error.cause === 'aborted';
 
-/** A search's record id under its query id, the parent its fetches name (S3 R13). */
+/** A search's record id under its query id, the parent its fetches name. */
 const remember = (parents: Map<string, string | null>, answer: SearchAnswer): void => {
   const queryId = answer.ok ? answer.value.answer.id : undefined;
   if (answer.ok && queryId !== undefined) {
@@ -29,9 +29,9 @@ const remember = (parents: Map<string, string | null>, answer: SearchAnswer): vo
 };
 
 /**
- * S3's facade at priority `click` in S4's shape; a fetch names the search record of its query (S3 R13 `parentId`).
- * R23a: S4's run signal withdraws only an acquire still waiting at the bank (S3 R16a); a request already granted or in
- * flight is cancelled by the daemon's stop alone, so its spend is paid and observed. `withdrawn` counts the calls S4
+ * The trade client's facade at priority `click` in the pricing run's shape; a fetch names the search record of its query (`parentId`).
+ * The pricing run's run signal withdraws only an acquire still waiting at the bank; a request already granted or in
+ * flight is cancelled by the daemon's stop alone, so its spend is paid and observed. `withdrawn` counts the calls the pricing run
  * counted that sent nothing.
  */
 export const tradeDeps = (
@@ -40,7 +40,7 @@ export const tradeDeps = (
     readonly league: LeagueId;
     readonly stop: AbortSignal;
     readonly origin: string;
-    /** S21 R12: the bank's admission hooks of each family, carried on the search and each fetch. */
+    /** The bank's admission hooks of each family, carried on the search and each fetch. */
     readonly hooks?: (family: 'search' | 'fetch') => ProgressHooks;
   },
 ): { readonly deps: Pick<PricingDeps, 'search' | 'fetch'>; readonly withdrawn: Spend } => {
@@ -53,8 +53,8 @@ export const tradeDeps = (
   } as const;
   const withdrawn = { searches: 0, fetches: 0 };
   const paidQueries = new Set<string>();
-  // An `aborted` answer sent nothing when the run's signal aborted before the call (S3 asks no grant), or when the stop
-  // still has not aborted: only the stop cancels a request in flight (S3 R16a).
+  // An `aborted` answer sent nothing when the run's signal aborted before the call (the trade client asks no grant), or when the stop
+  // still has not aborted: only the stop cancels a request in flight.
   const unsent = (before: { readonly aborted: boolean }): boolean =>
     before.aborted || !run.stop.aborted;
   return {
@@ -82,10 +82,10 @@ export const tradeDeps = (
           parentId: parents.get(queryId) ?? null,
           acquireSignal: signal,
         });
-        // S3 R13: a sent chunk is a page or an error, so every id unasked with no error is a call that sent nothing.
+        // A sent chunk is a page or an error, so every id unasked with no error is a call that sent nothing.
         const none =
           answer.ok && answer.value.error === null && answer.value.unasked.length === ids.length;
-        // S4 counts one fetch per command, an R44a resend included: a resend withdrawn after its query paid a
+        // The pricing run counts one fetch per command, a resend included: a resend withdrawn after its query paid a
         // chunk is that paid fetch, never a withdrawn one.
         const paidBefore = paidQueries.has(queryId);
         if (answer.ok && !none) {
@@ -100,7 +100,7 @@ export const tradeDeps = (
 
 type Ran = Awaited<ReturnType<typeof runPricing>>;
 
-/** R23a: a cancelled run's outcome with the spend S3 sent, S4's count less the calls withdrawn unsent. */
+/** A cancelled run's outcome with the spend the trade client sent, the pricing run's count less the calls withdrawn unsent. */
 export const withoutWithdrawn = (ran: Ran, withdrawn: Spend): Ran => {
   const counted = ran.ok ? ran.value.spend : ran.error.spend;
   const spend = {
@@ -112,7 +112,7 @@ export const withoutWithdrawn = (ran: Ran, withdrawn: Spend): Ran => {
     : { ok: false, error: { ...ran.error, spend } };
 };
 
-/** S4's `rng`, keeping the run id it draws first: a cancelled run S4 refused still names its run (R23a). */
+/** The pricing run's `rng`, keeping the run id it draws first: a cancelled run the pricing run refused still names its run. */
 export const drawOnce = (
   rng: () => string,
 ): { readonly rng: () => string; readonly id: () => string | null } => {
@@ -142,7 +142,7 @@ export type GoneDeps = {
   readonly info: (fields: object, msg: string) => void;
 };
 
-/** S5's `hung_up` for a caller gone before its run started (R23): it spent nothing. */
+/** The store's `hung_up` for a caller gone before its run started: it spent nothing. */
 export const recordHungUp = async (
   deps: Pick<GoneDeps, 'recordAsk' | 'nowMs'>,
   ask: Omit<GoneAsk, 'category'>,
@@ -170,7 +170,7 @@ export const recordHungUp = async (
 };
 
 /**
- * R23a: a run its last caller left is written `hung_up` with its sent spend and its partial run or steps (S5 R16),
+ * A run its last caller left is written `hung_up` with its sent spend and its partial run or steps,
  * never as a `run` a later ask could replay, and logged once.
  */
 export const recordGone = async (
@@ -209,7 +209,7 @@ export const recordGone = async (
   });
 };
 
-/** S37 R7a (review W3): a run whose last caller left while it waited for rates: `hung_up`, nothing spent, logged. */
+/** A run whose last caller left while it waited for rates: `hung_up`, nothing spent, logged. */
 export const recordGoneWaiting = async (deps: GoneDeps, ask: GoneAsk): Promise<typeof HUNG_UP> => {
   const spend = { searches: 0, fetches: 0 };
   const ran: Ran = {

@@ -1,4 +1,4 @@
-// usePluginRows, fillOf (S48 R31-R33): the plugins of GET /v1/plugins, and the one whose view stands in for a built-in screen. The slot host and the shell's menu read both here.
+// usePluginRows, fillOf: the plugins of GET /v1/plugins, and the one whose view stands in for a built-in screen. The slot host and the shell's menu read both here.
 import type { HubGame } from '@exile-workbench/contracts';
 import {
   PluginsAnswerSchema,

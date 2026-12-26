@@ -1,4 +1,4 @@
-// GET /my-market (S12b R21, R22, S28 R12): the user's listed listings of one game with their newest run, through the module's ports only.
+// GET /my-market: the user's listed listings of one game with their newest run, through the module's ports only.
 // The token guard of createServer runs before it. A failing store read is the one ApiError handler's 500.
 import {
   ApiErrorSchema,
@@ -22,7 +22,7 @@ type RoutePorts = Pick<MarketWatchPorts, 'listings' | 'queueView' | 'checksByIds
 
 export type MyMarketRouteDeps = {
   readonly ports: RoutePorts;
-  /** S28 R12: PoE1's ports, absent while its store is not open. */
+  /** PoE1's ports, absent while its store is not open. */
   readonly poe1Ports?: RoutePorts;
   readonly settings: () => Pick<MarketWatchSettings, 'cutPercent' | 'cutHours'>;
   readonly nowMs: () => number;

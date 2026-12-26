@@ -1,4 +1,4 @@
-// @layer module. S48 R29, R30 / AC24, AC25: the module opened as in production over planted checkouts, its engine played: a `load` of a character reaches the peer `loadedBuild` and the store.
+// @layer module. The module opened as in production over planted checkouts, its engine played: a `load` of a character reaches the peer `loadedBuild` and the store.
 import { join } from 'node:path';
 import { createPob, type Pob } from '@exile-workbench/pob';
 import { POB_PLACE_FILE } from '@exile-workbench/pob/build';
@@ -98,7 +98,7 @@ describe('the opened module', () => {
 
     expect(answer).toMatchObject({ ok: true });
     expect(loaded?.('poe2')).toMatchObject({ level: facts.identity.level, league: 'Standard' });
-    // R36: beside it the character by its name, with the same facts and a code that opens.
+    // Beside it the character by its name, with the same facts and a code that opens.
     const [own] = characters?.('poe2') ?? [];
     expect(own).toMatchObject({ name: 'Character1', build: loaded?.('poe2') });
     expect(

@@ -1,4 +1,4 @@
-// @layer unit. S29 R8 (D-S29X-3): an in-process tick is told what started it, so a tick can tell the user's Run now.
+// @layer unit. An in-process tick is told what started it, so a tick can tell the user's Run now.
 import { describe, expect, it } from 'vitest';
 import { flush } from '@exile-workbench/config/testing';
 import { createJob, type Job } from './job.ts';

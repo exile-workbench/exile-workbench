@@ -1,4 +1,4 @@
-// @layer unit. The child job's due rule (S10 R12, AC12) and its degraded seed (R18) over plain rows.
+// @layer unit. The child job's due rule and its degraded seed over plain rows.
 import { describe, expect, it } from 'vitest';
 import { coveredUntil, firstWake, seedAgeMs } from './due.ts';
 

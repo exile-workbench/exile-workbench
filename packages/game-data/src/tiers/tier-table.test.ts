@@ -1,4 +1,4 @@
-// @layer module. S6 R21, AC19: the tier table reads the generated files once into S4's Poe2TierTable, refuses a short row whole and answers null for an absent file; the committed files equal a rebuild.
+// @layer module. The tier table reads the generated files once into the pricing run's Poe2TierTable, refuses a short row whole and answers null for an absent file; the committed files equal a rebuild.
 import { loadScaledMs, readFixture, spawnTracked } from '@exile-workbench/config/testing';
 import { once } from 'node:events';
 import { fileURLToPath } from 'node:url';

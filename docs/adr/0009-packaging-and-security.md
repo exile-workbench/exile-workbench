@@ -43,6 +43,6 @@ Status: accepted.
 ## Legal
 
 - GGG ToS and the third-party tool policy: no game memory reading, no input automation, one request per user action
-  for clicks. Background workers are off by default in the public build, poe.ninja's price downloads apart (S2 R31).
+  for clicks. Background workers are off by default in the public build, poe.ninja's price downloads apart.
 - The User-Agent carries a contact.
 - No GGG assets in the repo.

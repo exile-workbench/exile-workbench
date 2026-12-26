@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// The market strip under the price (S21 R26): what sellers ask, how many similar items, what was left out.
+// The market strip under the price: what sellers ask, how many similar items, what was left out.
 import type { StripCell } from './view/strip.ts';
 
 defineProps<{ cells: readonly StripCell[] }>();

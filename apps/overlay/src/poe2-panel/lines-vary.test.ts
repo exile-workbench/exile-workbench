@@ -1,4 +1,4 @@
-// @layer unit. S6 R54: which records of EE2's item table give its poe.ninja row the mark and its title.
+// @layer unit. Which records of EE2's item table give its poe.ninja row the mark and its title.
 import { describe, expect, it } from 'vitest';
 import { linesVaryTip } from './lines-vary.ts';
 

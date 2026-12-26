@@ -1,5 +1,5 @@
 // @layer budget (one patched EE2 tree and one esbuild bundle, run over the 251-text corpus: over the module cap by its size).
-// S6 R4, AC4: every search body and bulk exchange body the patched EE2 builds carries status.option securable, whatever listing type the filters hold.
+// Every search body and bulk exchange body the patched EE2 builds carries status.option securable, whatever listing type the filters hold.
 import { cpSync, existsSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -33,7 +33,7 @@ const entrySource = (): string => {
   ].join('\n');
 };
 
-/** game-data's stubs: no IPC, no trade data, no cache timer (S6 R14). */
+/** game-data's stubs: no IPC, no trade data, no cache timer. */
 const stubAliases = () => {
   const stubs = join(repo, 'packages', 'game-data', 'build', 'stubs');
   return {
@@ -236,7 +236,7 @@ describe('securable', () => {
       bodiesOf(presets, (p) => member(mod, 'bulkBody')(p.filters, item, ['exalted'])),
     );
 
-    // EE2 refuses three texts: a unique it does not know (Nobody's Ring Of Nothing) and, since aa52f640 (D-EE2-11),
+    // EE2 refuses three texts: a unique it does not know (Nobody's Ring Of Nothing) and, since aa52f640,
     // the two copies on the dropped bases Wyrm Quarterstaff and Ultra Greatsword; no search is built for them.
     expect({ search: searchItems.length, bulk: bulkItems.length }).toEqual({
       search: 247,

@@ -1,5 +1,5 @@
-// The stored run a cache hit repeats (S6 R14): none or another run version is a miss, a body that does not parse is
-// unreadable, a run on fallback rates past its source's servable window is a miss (S37 review W3), not a 48 h hit, and
+// The stored run a cache hit repeats: none or another run version is a miss, a body that does not parse is
+// unreadable, a run on fallback rates past its source's servable window is a miss, not a 48 h hit, and
 // an insufficient_data run is a miss once THIN_CACHE_WINDOW_MS old. An exchange answer
 // is repeated only while its own pass is held: offItsPass, servableRunOf.
 import {
@@ -16,7 +16,7 @@ import { marketFor } from './market.ts';
 /**
  * A thin answer's window, 15 min = the shortest window the daemon already serves a
  * price input for (the trade exchange's rates, EXCHANGE_SERVABLE_MS): a league's first-day market fills within hours, so
- * a 48 h thin hit hides the market that arrived. `no-market` needs none: S5 R14 never hits it.
+ * a 48 h thin hit hides the market that arrived. `no-market` needs none: it is never a hit.
  */
 export const THIN_CACHE_WINDOW_MS = 900_000;
 
@@ -35,7 +35,7 @@ const thinExpired = (run: PriceRun, storedTs: number, nowMs: number): boolean =>
   run.status === 'insufficient_data' && nowMs - storedTs >= THIN_CACHE_WINDOW_MS;
 
 /**
- * S5 R14 (14.12.2026): whether an exchange answer's pass is no longer the one held. Its price is that pass's own and a fresh
+ * Whether an exchange answer's pass is no longer the one held. Its price is that pass's own and a fresh
  * read costs no search; every other basis is the trade listings' and keeps its window.
  */
 export const offItsPass = (
@@ -52,7 +52,7 @@ export const offItsPass = (
   );
 };
 
-/** S16 A16: a run stored before its game's league epoch priced a list that no longer holds. */
+/** A run stored before its game's league epoch priced a list that no longer holds. */
 const beforeEpoch = (stored: StoredAnswer, epochMs: number | null): boolean =>
   epochMs !== null && stored.ts < epochMs;
 
@@ -62,7 +62,7 @@ type EpochClock = {
 };
 
 /**
- * S16 A16: a run's recorder. A run whose game's epoch moved while it ran priced partly the old list: its row is recorded
+ * A run's recorder. A run whose game's epoch moved while it ran priced partly the old list: its row is recorded
  * at the run's start, so no later cache read repeats it; any other run records at its end as before.
  */
 export const recordedAcrossEpoch = <D extends EpochClock>(deps: D): D => {

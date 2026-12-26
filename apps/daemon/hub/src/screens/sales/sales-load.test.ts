@@ -1,4 +1,4 @@
-// @layer unit. S15b AC20, AC21, AC22, AC24, R20, R21: the Sales loader's paging, poll merge, newest-request rule, unmount rule, banner rule and off Badge, over a fake read of hubRead's type.
+// @layer unit. The Sales loader's paging, poll merge, newest-request rule, unmount rule, banner rule and off Badge, over a fake read of hubRead's type.
 import { readFileSync } from 'node:fs'; // eslint-disable-line no-restricted-imports, local/unit-layer-io -- a read only: the contracts' own status fixture, as the shell's tests read it
 import { join } from 'node:path';
 import { parseJsonText } from '@exile-workbench/contracts';

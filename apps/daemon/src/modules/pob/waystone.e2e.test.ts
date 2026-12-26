@@ -1,4 +1,4 @@
-// @layer e2e. S40 R29, R30 / AC61, AC62: a copied waystone through the route to the real Path of Building and back, on a corpus build held as an imported character, and every modifier of the worst rolls measured on it.
+// @layer e2e. A copied waystone through the route to the real Path of Building and back, on a corpus build held as an imported character, and every modifier of the worst rolls measured on it.
 import { loadScaledMs } from '@exile-workbench/config/testing';
 import { parseJson } from '@exile-workbench/contracts';
 import { WaystoneDangerSchema, WaystoneDangersSchema } from '@exile-workbench/contracts/pob';

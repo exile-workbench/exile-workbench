@@ -1,4 +1,4 @@
-// @layer e2e. S6 R34, R36, AC35, AC37, AC39 and S48 R14, AC42, the built overlay hidden on a fake daemon: the pinned card
+// @layer e2e. The built overlay hidden on a fake daemon: the pinned card
 // is as high as what it holds, so Search stays in view while there is room for it; in a window 480 px
 // high with the fullest price card each filter, Trade and the first listings can be scrolled into view; APT's bulk search
 // with no offer keeps its market ratio row; a plugin panel whose file failed once opens on the next item.

@@ -1,4 +1,4 @@
-// GET /settings and PUT /settings/:section (S16 R3 to R6): the published sections from memory, one section written through S5's one writer, then `settings.changed` on the bus. Token required (the root guard).
+// GET /settings and PUT /settings/:section: the published sections from memory, one section written through the store's one writer, then `settings.changed` on the bus. Token required (the root guard).
 import {
   ApiErrorSchema,
   SettingsAnswerSchema,
@@ -21,13 +21,13 @@ export type SettingsRouteDeps = {
   readonly file: SettingsFile;
   /** The sections GET lists, built once at register (`sectionsOf`). */
   readonly sections: readonly SectionSchema[];
-  /** `ctx.bus.publish` (S14 HS4). */
+  /** `ctx.bus.publish`. */
   readonly publish: (kind: string, data: JsonObject) => void;
 };
 
-/** R4: the PUT body cap in bytes. */
+/** The PUT body cap in bytes. */
 const MAX_BODY_BYTES = 65_536;
-/** R5: the one section the daemon reads per call (the price module's `trade`), so it applies with no restart. */
+/** The one section the daemon reads per call (the price module's `trade`), so it applies with no restart. */
 const LIVE_SECTION = 'price';
 const JSON_TYPE = 'application/json';
 
@@ -50,7 +50,7 @@ const badRequest = (path: string, issue: string): Refusal => ({
   },
 });
 
-/** R3: every listed section with its published value, `{}` when the file has none. */
+/** Every listed section with its published value, `{}` when the file has none. */
 const answerOf = (deps: SettingsRouteDeps): SettingsAnswer => {
   const doc = deps.file.read();
   return {
@@ -64,7 +64,7 @@ const answerOf = (deps: SettingsRouteDeps): SettingsAnswer => {
   };
 };
 
-/** R4: why a PUT is refused before the write, or null. */
+/** Why a PUT is refused before the write, or null. */
 const refusalOf = (file: SettingsFile, section: string, body: unknown): Refusal | null => {
   // A Map lookup: `__proto__` and `constructor` are names like any other, unknown here.
   const schema = file.schemas.get(section);
@@ -86,7 +86,7 @@ const refusalOf = (file: SettingsFile, section: string, body: unknown): Refusal 
   return badRequest(issue.path.map(String).join('.'), issue.message);
 };
 
-/** R4 to R6: the body as sent to S5's writer (a default is never frozen into the file), then the bus fact. */
+/** The body as sent to the store's writer (a default is never frozen into the file), then the bus fact. */
 const putSection = async (
   deps: SettingsRouteDeps,
   put: { readonly section: string; readonly body: unknown; readonly log: FastifyBaseLogger },
@@ -110,7 +110,7 @@ const putSection = async (
       },
     };
   }
-  // CR6: written first, published second.
+  // Written first, published second.
   deps.publish('settings.changed', { section: put.section });
   return { ok: true, value: { ok: true, restartNeeded: restartNeeded(put.section) } };
 };

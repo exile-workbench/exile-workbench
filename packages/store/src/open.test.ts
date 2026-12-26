@@ -1,5 +1,5 @@
-// @layer module. S5 R1, R2, R28 / S7 R2: openStore takes daemon.lock first, judges the stamp read-only, opens WAL with the R1 pragmas, and touches no path outside its roots.
-// eslint-disable-next-line no-restricted-imports -- the test builds temp data dirs, reads their files back and spies on the store's file access (AC51)
+// @layer module. openStore takes daemon.lock first, judges the stamp read-only, opens WAL with its pragmas, and touches no path outside its roots.
+// eslint-disable-next-line no-restricted-imports -- the test builds temp data dirs, reads their files back and spies on the store's file access
 import fs, {
   cpSync,
   existsSync,
@@ -11,7 +11,7 @@ import fs, {
   utimesSync,
   writeFileSync,
 } from 'node:fs';
-// eslint-disable-next-line no-restricted-imports -- the AC51 spy wraps the promise API the archive adapter uses
+// eslint-disable-next-line no-restricted-imports -- the spy wraps the promise API the archive adapter uses
 import fsPromises from 'node:fs/promises';
 import { once } from 'node:events';
 import { syncBuiltinESMExports } from 'node:module';
@@ -41,7 +41,7 @@ const HELD_TIMER_MS = 1000;
 // Only these take a path as their second argument too.
 const TWO_PATHS: readonly string[] = ['rename', 'link', 'copyFile', 'cp'] as const;
 const DB_METHODS = ['prepare', 'pragma', 'exec', 'transaction'] as const;
-// One ninja answer line (S5 data ArchiveAnswer), split to keep each part on one line.
+// One ninja answer line, split to keep each part on one line.
 const ANSWER_HEAD = { v: 1, id: 'a1', ts: 1, durationMs: 5, game: 'poe2', origin: 'test' } as const;
 const ANSWER_MID = { method: 'GET', status: 200, responseHeaders: {}, outcome: 'ok' } as const;
 const ANSWER_BODY = { body: '{}', bodyBase64: null, bodyBytes: 2 } as const;
@@ -85,7 +85,7 @@ const wrapAll = (
 const functionsOf = (target: object): string[] =>
   Object.keys(target).filter((key) => /^[a-z]/u.test(key));
 
-// AC51: every path handed to node:fs and node:fs/promises, and every SQLite connection used, until stop().
+// Every path handed to node:fs and node:fs/promises, and every SQLite connection used, until stop().
 const startSpy = (): Spy => {
   const paths: string[] = [];
   const dbs = new Set<Database.Database>();
@@ -306,7 +306,7 @@ describe('store open', () => {
       return;
     }
     const { dependencies, devDependencies } = manifest.value;
-    // R28: at runtime only better-sqlite3, kysely and zod, beside the workspace contracts, and S18 R28's @duckdb/node-api.
+    // At runtime only better-sqlite3, kysely and zod, beside the workspace contracts, and the grading child's @duckdb/node-api.
     expect(Object.keys(dependencies).sort((a, b) => (a < b ? -1 : Number(a > b)))).toEqual([
       '@duckdb/node-api',
       '@exile-workbench/contracts',

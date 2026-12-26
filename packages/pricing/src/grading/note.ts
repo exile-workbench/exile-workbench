@@ -1,4 +1,4 @@
-// The seller note of an item text (S18 R18): the first `Note: ~b/o <amount> <currency>` or `Note: ~price ...` line, as the old audit read it.
+// The seller note of an item text: the first `Note: ~b/o <amount> <currency>` or `Note: ~price ...` line, as the old audit read it.
 
 export type NoteAsk = { readonly amount: number; readonly currency: string };
 

@@ -1,4 +1,4 @@
-// The old pricer's exported check (S18 R19): a port of the old audit's parsePoe2Check (`audit:700-770`) over one `agent_price_items` row, never throwing.
+// The old pricer's exported check: a port of the old audit's parsePoe2Check (`audit:700-770`) over one `agent_price_items` row, never throwing.
 import { parseJsonText } from '@exile-workbench/contracts';
 import { toChaos, type CheckRates } from './convert.ts';
 

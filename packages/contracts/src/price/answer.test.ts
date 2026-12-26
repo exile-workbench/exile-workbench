@@ -1,4 +1,4 @@
-// @layer unit. S1 R13, R16, AC13, AC16: every page case parses as PriceAnswer with exactly shape's members, and each broken rule fails at its path.
+// @layer unit. Every page case parses as PriceAnswer with exactly shape's members, and each broken rule fails at its path.
 import { readFixture } from '@exile-workbench/config/testing';
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';
@@ -47,7 +47,7 @@ const issuePaths = (value: unknown): string[] => {
   return parsed.ok ? [] : parsed.error.issues.map((issue) => issue.path.join('.'));
 };
 
-// The `false` members of shape and the one case that carries each (AC13).
+// The `false` members of shape and the one case that carries each.
 const OPTIONAL_ON: Readonly<Record<string, readonly string[]>> = {
   thinExchange: ['thin'],
   currencyStack: ['stack'],
@@ -180,7 +180,7 @@ describe('price answer', () => {
     expect(issuePaths({ ...stale, shown: { ...shownOf(stale), info: staleInfo } })).toEqual([
       'shown.info',
     ]);
-    // D-173: a thin anchor's shown.info names its identical asks in the shown unit, at least one.
+    // A thin anchor's shown.info names its identical asks in the shown unit, at least one.
     const thin = responseOf('thinAnchor');
     const thinInfo = { low: 8.8, high: 10, unit: 'exalted', reason: 'r', asks: [40, 44] };
     expect(shownOf(thin)['info']).toMatchObject({ unit: 'exalted', asks: thinInfo.asks });

@@ -1,7 +1,7 @@
-// Main's one bus subscription (S21 R16, X34): Adapter of a `ws` socket to the Hub's socket-agnostic core
+// Main's one bus subscription: Adapter of a `ws` socket to the Hub's socket-agnostic core
 // (`@exile-workbench/contracts/hub/bus-client`). The token comes from the daemon client's one TokenCache, a 4401 close
 // clears it, and only the daemon's hello, `price.progress` telemetry frames and the telemetry of a kind a listener names
-// (S48 R43) go on; the price-progress relay and that listener parse their data.
+//  go on; the price-progress relay and that listener parse their data.
 import { PRICE_PROGRESS_KIND, type JsonObject } from '@exile-workbench/contracts';
 import { createBusConnection, type SocketLike } from '@exile-workbench/contracts/hub/bus-client';
 import type { TokenCache } from './token-cache.ts';
@@ -28,7 +28,7 @@ export type DaemonBus = {
   readonly onProgress: (listener: (frame: ProgressFrame) => void) => () => void;
   /** Each hello of the daemon (and a gap in its frames): what main's pages read of it may have changed. */
   readonly onReady: (listener: () => void) => () => void;
-  /** S48 R43: one kind's telemetry frames, their data not yet parsed. */
+  /** One kind's telemetry frames, their data not yet parsed. */
   readonly onTelemetry: (kind: string, listener: (data: JsonObject) => void) => () => void;
 };
 

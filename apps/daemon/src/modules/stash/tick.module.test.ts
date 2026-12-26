@@ -1,4 +1,4 @@
-// @layer module. S29 R8, AC7: what a scheduled tick skips and what a Run now passes.
+// @layer module. What a scheduled tick skips and what a Run now passes.
 import type { TestStore } from '@exile-workbench/store/testing';
 import { afterEach, describe, expect, it } from 'vitest';
 import type { GameView } from '../../define-module.ts';

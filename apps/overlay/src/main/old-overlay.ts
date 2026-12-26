@@ -1,4 +1,4 @@
-// The old-overlay check (S6 R28): with APT Plus.exe running the overlay registers no hotkey and shows one notice.
+// The old-overlay check: with APT Plus.exe running the overlay registers no hotkey and shows one notice.
 import { execFile } from 'node:child_process';
 import type { Result } from '@exile-workbench/contracts';
 

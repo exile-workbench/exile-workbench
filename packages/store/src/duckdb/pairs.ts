@@ -1,8 +1,8 @@
-// The new-arm candidate queries (S18 R15-R18, S30 R9): SELECTs over the s_ tables that pick the graded checks, the window counts and each truth source's candidates; pricing makes the pairs (D-S18P-3).
+// The new-arm candidate queries: SELECTs over the s_ tables that pick the graded checks, the window counts and each truth source's candidates; pricing makes the pairs.
 import { PRICE_RUN_VERSION, type Game } from '@exile-workbench/contracts';
 import type { GradingDb } from './open.ts';
 
-/** A graded check (R15): its band low and rates in chaos. */
+/** A graded check: its band low and rates in chaos. */
 export type CheckRow = {
   readonly id: number;
   readonly ts: number;
@@ -26,7 +26,7 @@ export type VanishCandidate = {
   readonly check: CheckRow | null;
 };
 
-/** S30 R9: a PoE1 scan vanish whose listing no market vanish holds. */
+/** A PoE1 scan vanish whose listing no market vanish holds. */
 export type ScanVanishCandidate = {
   readonly listingId: string;
   readonly askAmount: number | null;
@@ -40,7 +40,7 @@ export type LedgerCandidate = {
   readonly soldAt: number;
   readonly priceAmount: number;
   readonly priceCurrency: string;
-  /** R17: an imported sale (`archive_file` under `export-pg/`). */
+  /** An imported sale (`archive_file` under `export-pg/`). */
   readonly exported: boolean;
   /** A market-watch run of the listing at or before the sale exists. */
   readonly matched: boolean;
@@ -53,10 +53,10 @@ export type WindowCounts = {
   readonly exported: number;
 };
 
-// R15: the population a new-arm grade reads. Its one `?` binds PRICE_RUN_VERSION (GRADED_PARAMS).
+// The population a new-arm grade reads. Its one `?` binds PRICE_RUN_VERSION (GRADED_PARAMS).
 const GRADED_BASE = `kind IN ('run', 'reprice') AND answer_v = ? AND status = 'ok'
   AND band_low > 0 AND rate_divine > 0`;
-// S30 R9: a PoE1 run needs the divine rate only, so the exalted term alone is dropped.
+// A PoE1 run needs the divine rate only, so the exalted term alone is dropped.
 const GRADED: Readonly<Record<Game, string>> = {
   poe1: GRADED_BASE,
   poe2: `${GRADED_BASE} AND rate_exalted > 0`,
@@ -79,7 +79,7 @@ export const gradedChecks = async (
 const checkMap = async (db: GradingDb, game: Game): Promise<ReadonlyMap<number, CheckRow>> =>
   new Map((await gradedChecks(db, game)).map((c) => [c.id, c]));
 
-/** R15: every row whose answer_v is not 0 by status (NULL = refused), the answer_v 0 rows once as exported. */
+/** Every row whose answer_v is not 0 by status (NULL = refused), the answer_v 0 rows once as exported. */
 export const windowCounts = async (db: GradingDb): Promise<WindowCounts> => {
   const rows = await db.all<{ status: string; n: number }>(
     `SELECT coalesce(status, 'refused') AS status, count(*) AS n FROM s_price_checks
@@ -94,7 +94,7 @@ export const windowCounts = async (db: GradingDb): Promise<WindowCounts> => {
   };
 };
 
-/** R16: each vanish row with its prior check when that check is graded. */
+/** Each vanish row with its prior check when that check is graded. */
 export const vanishCandidates = async (
   db: GradingDb,
   game: Game = 'poe2',
@@ -108,9 +108,9 @@ export const vanishCandidates = async (
 };
 
 /**
- * S30 R9: per scan vanish the newest graded PoE1 check of its query id before it (ties by the larger id), each listing
+ * Per scan vanish the newest graded PoE1 check of its query id before it (ties by the larger id), each listing
  * once, none a market vanish holds (one listing counts once across both tables) and none the user's own (an own ask is
- * his price off our answer, the echo rule). PoE1's snapshot only.
+ * the user's price off our answer, the echo rule). PoE1's snapshot only.
  */
 export const scanVanishCandidates = async (
   db: GradingDb,
@@ -139,7 +139,7 @@ export const scanVanishCandidates = async (
   }));
 };
 
-/** R17: per sale the newest run of its listing with ts at or before sold_at, ties by the larger check_id. */
+/** Per sale the newest run of its listing with ts at or before sold_at, ties by the larger check_id. */
 export const ledgerCandidates = async (
   db: GradingDb,
   game: Game = 'poe2',
@@ -179,8 +179,8 @@ type EarlierBand = {
 export type NoteCandidate = CheckRow & { readonly earlier: readonly EarlierBand[] };
 
 /**
- * R18: per item hash the latest graded run (by ts, then id) whose item text holds a Note line, with every
- * band.low of its hash shown before it (any kind or status), for the echo test (C-S1).
+ * Per item hash the latest graded run (by ts, then id) whose item text holds a Note line, with every
+ * band.low of its hash shown before it (any kind or status), for the echo test.
  */
 export const noteCandidates = async (
   db: GradingDb,

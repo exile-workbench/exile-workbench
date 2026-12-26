@@ -1,4 +1,4 @@
-// The client's in-memory state (R21, R25): the archive-degraded flag with its recovery, the counters
+// The client's in-memory state: the archive-degraded flag with its recovery, the counters
 // and the session verdict that `status()` reads without any I/O.
 import type { Priority, TradeError } from '@exile-workbench/contracts';
 import type { MonotonicClock } from '../bank/types.ts';
@@ -10,12 +10,12 @@ import {
   type SendKind,
 } from './types.ts';
 
-/** An append not finished this long after it started counts as failed (R21, timer table). */
+/** An append not finished this long after it started counts as failed. */
 export const APPEND_TIMEOUT_MS = 5000;
-/** While degraded, the writable check runs at most once per this interval (R21, timer table). */
+/** While degraded, the writable check runs at most once per this interval. */
 export const WRITABLE_CHECK_INTERVAL_MS = 60_000;
 
-/** S5's writable check (spec `inputs`). */
+/** The store's writable check. */
 export type ArchiveWritable = (signal: AbortSignal) => Promise<boolean>;
 
 type SessionVerdict = 'unknown' | 'ok' | 'refused';
@@ -28,7 +28,7 @@ export type ClientStatus = {
 };
 
 export type ClientState = {
-  /** S35 R2: a character-window call is counted by the character allowance, not here. */
+  /** A character-window call is counted by the character allowance, not here. */
   noteSent: (kind: SendKind) => void;
   noteOutcome: (
     outcome: RecordOutcome,
@@ -39,7 +39,7 @@ export type ClientState = {
   archiveGate: (priority: Priority, signal?: AbortSignal) => Promise<Refused | null>;
   noteAppend: (r: { readonly ok: boolean }) => void;
   status: () => ClientStatus;
-  /** A new cookie was saved: the session verdict is `unknown` again until the next answer (R25). */
+  /** A new cookie was saved: the session verdict is `unknown` again until the next answer. */
   sessionSaved: () => void;
 };
 
@@ -173,7 +173,7 @@ const createArchiveFlag = (
       }
       const writable = await awaitCheck(sharedCheck(), signal);
       if (writable === 'left') {
-        // The caller aborted: its own abort check refuses the call (R16), never the archive.
+        // The caller aborted: its own abort check refuses the call, never the archive.
         return null;
       }
       if (writable) {

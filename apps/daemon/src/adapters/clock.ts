@@ -45,7 +45,7 @@ const sleep = async (ms: number, signal?: AbortSignal): Promise<void> =>
     signal.addEventListener('abort', onAbort, { once: true });
   });
 
-/** One macrotask hop, not a wait: the store's yieldMacrotask (S5 AC54). */
+/** One macrotask hop, not a wait: the store's yieldMacrotask. */
 export const nextMacrotask = async (): Promise<void> => setImmediate();
 
 export const createClock = (): Clock => ({

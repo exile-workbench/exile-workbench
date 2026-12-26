@@ -1,4 +1,4 @@
-// What a copy's own text says against its price (S23 R37): it is the other game's item, or it ends before the item does.
+// What a copy's own text says against its price: it is the other game's item, or it ends before the item does.
 // Both games' rung 0 name it and the price check marks the price partial, so it is never put on the clipboard: copyDoubts.
 import type { PricingInput } from '@exile-workbench/pricing';
 import type { PartialLines } from './refusals.ts';

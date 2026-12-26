@@ -1,4 +1,4 @@
-// @layer unit. S9 R41 / AC61: the store's better-sqlite3 runs the SQLite sqlite.json records, with every schema option, on the backup program's major.minor.
+// @layer unit. The store's better-sqlite3 runs the SQLite sqlite.json records, with every schema option, on the backup program's major.minor.
 import { readFixture } from '@exile-workbench/config/testing';
 import { parseJson } from '@exile-workbench/contracts';
 import Database from 'better-sqlite3';

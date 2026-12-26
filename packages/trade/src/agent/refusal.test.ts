@@ -1,4 +1,4 @@
-// @layer unit. S34 R6, AC6, AC8; S35 R5, R7, R8: one mapper turns every door failure into its status, headers and body; GGG text is scrubbed before it is cut.
+// @layer unit. One mapper turns every door failure into its status, headers and body; GGG text is scrubbed before it is cut.
 import { describe, expect, it } from 'vitest';
 import { AgentPriceRefusalSchema } from '@exile-workbench/contracts';
 import { scrubCut, toAgentAnswer, type AgentFailure } from './refusal.ts';
@@ -137,7 +137,7 @@ describe('toAgentAnswer', () => {
 
 /**
  * The old PoB client's table, copied from pob: services/aptClient.ts:339-365, its comments dropped, one label reworded, and its `blocked` argument
- * fixed at false (the daemon sends no `blocked` member, D-S34-5): the consumer's classes.
+ * fixed at false (the daemon sends no `blocked` member): the consumer's classes.
  */
 type RefusalCount = 'counted' | 'not sent' | 'unknown';
 type PobRow = {
@@ -215,7 +215,7 @@ describe('the old PoB client classification', () => {
       [{ kind: 'ggg-429', retryAfterSec: 60 }, 'counted'],
       [{ kind: 'session-refused', status: 401 }, 'counted'],
       [{ kind: 'session-refused', status: 403 }, 'counted'],
-      // D-S34-2: no cookie sends nothing, but the old prefix counts it: over by one, never under.
+      // No cookie sends nothing, but the old prefix counts it: over by one, never under.
       [{ kind: 'no-session' }, 'counted'],
       [{ kind: 'stopping' }, 'not sent'],
       [{ kind: 'no-league', game: 'poe1' }, 'not sent'],

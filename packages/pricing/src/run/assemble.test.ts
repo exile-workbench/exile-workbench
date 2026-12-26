@@ -1,7 +1,7 @@
-// @layer unit. S4 R7, R34, R38, R41: the assembled PriceRun. AC10 the identified state, AC37 a property over
-// `finish` outputs (statuses, stale, thin, floor), AC47 the replay fields of the old pricer's `record-body.json`.
+// @layer unit. The assembled PriceRun: the identified state, a property over
+// `finish` outputs (statuses, stale, thin, floor), the replay fields of the old pricer's `record-body.json`.
 // lift-verified 2026-10-31 max-lines fires once without it (416 counted lines)
-/* eslint-disable max-lines -- S4's assembled-run cases and S13's droppedKey and sourceNames cases share one finish fixture set; a second file would copy it */
+/* eslint-disable max-lines -- the assembled-run cases and droppedKey and sourceNames cases share one finish fixture set; a second file would copy it */
 import {
   LeagueIdSchema,
   PriceRunSchema,
@@ -83,7 +83,7 @@ const stateOf = (input: PricingInput, total: number): RunState => {
   return state;
 };
 
-/** R48: the page is given here, not fetched, so its run sweeps no currency. */
+/** The page is given here, not fetched, so its run sweeps no currency. */
 const unswept = (state: RunState): RunState => ({
   ...state,
   policy: { ...state.policy, sweepCurrencies: [] },
@@ -221,7 +221,7 @@ describe('assembleRun', () => {
     expect(PriceRunSchema.safeParse(run).success).toBe(true);
   });
 
-  // S1 R15: every insufficient_data run names why; R27's line for a page under MIN_COMPARABLES.
+  // Every insufficient_data run names why; the line for a page under MIN_COMPARABLES.
   it('an insufficient_data run of fewer than MIN_COMPARABLES asks names the too-few line and parses as S1 PriceRun', () => {
     const state = stateOf(INPUT, 2);
     const page = freshPage(2);
@@ -269,7 +269,7 @@ describe('assembleRun', () => {
   });
 });
 
-// --- AC37 ---
+// --- the property over `finish` ---
 
 /** One ask of `min..max`, mostly chaos, now and then own or in an orb with no rate. */
 const arbAsk = (min: number, max: number) =>
@@ -399,7 +399,7 @@ describe('assembleRun properties', () => {
   });
 });
 
-// --- AC47 ---
+// --- the replay fields ---
 
 /** The members `RecordBodyFile` leaves untyped: the page the row priced and what the old pricer answered on it. */
 const CaseExtras = z.looseObject({
@@ -493,7 +493,7 @@ describe('replay fields', () => {
       expect(run.droppedMods, recorded.name).toStrictEqual(expected.droppedMods);
       expect(run.loweredMins, recorded.name).toBe(expected.loweredMins);
       expect(run.soften, recorded.name).toStrictEqual(expected.soften);
-      // R41: S4 imposes every mod it sends, so `unimposedMods` is []; the row's list fits the same member.
+      // A run imposes every mod it sends, so `unimposedMods` is []; the row's list fits the same member.
       expect(run.unimposedMods, recorded.name).toStrictEqual([]);
       const withRowUnimposed = { ...run, unimposedMods: expected.unimposed };
       // The rest of the old record the run carries under the same names.

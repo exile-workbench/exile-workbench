@@ -1,4 +1,4 @@
-// The batch runner (S5 R6, R7): one synchronous BEGIN IMMEDIATE attempt at a time, a refused op leaves with its store-rejected line, a retryable error commits nothing.
+// The batch runner: one synchronous BEGIN IMMEDIATE attempt at a time, a refused op leaves with its store-rejected line, a retryable error commits nothing.
 import type Database from 'better-sqlite3';
 import type { Result } from '@exile-workbench/contracts';
 import type { Appender } from '../archive/appender.ts';
@@ -12,7 +12,7 @@ const REJECTED_STREAM = 'store-rejected';
 type BatchRejection = {
   readonly op: SqlOp;
   readonly error: { readonly code: string; readonly message: string };
-  /** The store-rejected line, null when its append failed (failure matrix). */
+  /** The store-rejected line, null when its append failed. */
   readonly ref: ArchiveRef | null;
 };
 
@@ -27,11 +27,11 @@ export type BatchRunnerDeps = {
   readonly appender: Appender;
   readonly clocks: StoreClocks;
   readonly logger: StoreLogger;
-  /** The spec's fake database: a non-null code makes attempt `n` (from 1) throw it before any op runs. */
+  /** A fake database: a non-null code makes attempt `n` (from 1) throw it before any op runs. */
   readonly fault?: (attempt: number) => string | null;
-  /** S9 R30: true runs a lone putDurable op under `synchronous = FULL`. Absent = false. */
+  /** True runs a lone putDurable op under `synchronous = FULL`. Absent = false. */
   readonly durableFull?: () => boolean;
-  /** S9 AC46's fake COMMIT: a non-null code makes attempt `n` (from 1) throw it right before its COMMIT. */
+  /** The fake COMMIT: a non-null code makes attempt `n` (from 1) throw it right before its COMMIT. */
   readonly commitFault?: (attempt: number) => string | null;
 };
 
@@ -50,7 +50,7 @@ const refused = (failed: SqlOp | null, error: unknown): Attempt => ({
 const faultError = (code: string): Error =>
   Object.assign(new Error(`fault: ${code}`), { code }) satisfies Error & { code: string };
 
-/** One transaction, synchronous from BEGIN to COMMIT or ROLLBACK (R6). */
+/** One transaction, synchronous from BEGIN to COMMIT or ROLLBACK. */
 const transact = (deps: BatchRunnerDeps, ops: readonly SqlOp[], attempt: number): Attempt => {
   const { db } = deps;
   let current: SqlOp | null = null;
@@ -98,7 +98,7 @@ const restoreNormal = (db: Database.Database, first: { readonly error: unknown }
   }
 };
 
-/** S9 R30: a lone putDurable op under FULL while the setting is on, NORMAL set back however it ended. */
+/** A lone putDurable op under FULL while the setting is on, NORMAL set back however it ended. */
 const attemptOnce = (deps: BatchRunnerDeps, ops: readonly SqlOp[], attempt: number): Attempt => {
   const full = ops.length === 1 && ops[0]?.durable === true && (deps.durableFull?.() ?? false);
   if (!full) {
@@ -152,9 +152,9 @@ export const createBatchRunner = (deps: BatchRunnerDeps): BatchRunner => {
           return { committed: pending, rejected, retryable: null };
         }
         const { failed, error } = result.error;
-        // An op's own error outside R7's retry codes is deterministic: retrying it would wedge every write.
+        // An op's own error outside the retry codes is deterministic: retrying it would wedge every write.
         if (failed !== null && (error.class === 'reject' || !error.known)) {
-          // The line is written before the batch retries without the op (failure matrix).
+          // The line is written before the batch retries without the op.
           rejected.push(await reject(failed, error));
           pending = pending.filter((op) => op !== failed);
           continue;

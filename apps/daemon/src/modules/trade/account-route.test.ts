@@ -1,4 +1,4 @@
-// @layer module. S16 AC26: GET /trade2/account over the real S3 client with a fake bank, transport, session and archive, every log line captured.
+// @layer module. GET /trade2/account over the real trade client with a fake bank, transport, session and archive, every log line captured.
 import { readFixture } from '@exile-workbench/config/testing';
 import {
   createTrade2Client,

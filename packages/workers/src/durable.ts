@@ -1,18 +1,18 @@
-// Durable stand-down (S10 R15) and the job state key rule (S10 R16, mk row 3): the stored value, its restore and the key check.
+// Durable stand-down and the job state key rule: the stored value, its restore and the key check.
 import { parseJsonText } from '@exile-workbench/contracts';
 
-/** The `job_state` key a job's stand-down lives under (R15). */
+/** The `job_state` key a job's stand-down lives under. */
 export const STAND_DOWN_KEY = 'stand-down';
 
 const KEY_PATTERN = /^[a-z][a-z0-9-]{0,63}$/;
 const WARN_RAW_MAX = 200;
 
-/** A state key outside R16's rule: a caller's bug, thrown before any read or write. */
+/** A state key outside the rule: a caller's bug, thrown before any read or write. */
 export class JobStateKeyRefused extends Error {
   override name = 'JobStateKeyRefused';
 }
 
-/** Throws JobStateKeyRefused for a key outside `^[a-z][a-z0-9-]{0,63}$` or holding `cursor` or `position` (R16). */
+/** Throws JobStateKeyRefused for a key outside `^[a-z][a-z0-9-]{0,63}$` or holding `cursor` or `position`. */
 export const checkStateKey = (key: string): void => {
   if (!KEY_PATTERN.test(key) || key.includes('cursor') || key.includes('position')) {
     throw new JobStateKeyRefused(`job state key refused: "${key}"`);
@@ -51,13 +51,13 @@ const isStandDown = (value: unknown): value is StandDown => {
   );
 };
 
-/** Reads the stored stand-down: absent, the JSON `null`, a past value and an unreadable one (warned once) read as none; the rest is clamped to standDownMs (R15). */
+/** Reads the stored stand-down: absent, the JSON `null`, a past value and an unreadable one (warned once) read as none; the rest is clamped to standDownMs. */
 export const restoreStandDown = (input: RestoreStandDownInput): RestoredStandDown | null => {
   if (input.raw === null) {
     return null;
   }
   const parsed = parseJsonText(input.raw);
-  // job_state values are text, so the `null` R15 writes when a stand-down ends arrives as the JSON text `null`.
+  // job_state values are text, so the `null` written when a stand-down ends arrives as the JSON text `null`.
   if (parsed.ok && parsed.value === null) {
     return null;
   }

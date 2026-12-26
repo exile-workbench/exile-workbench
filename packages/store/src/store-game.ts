@@ -1,4 +1,4 @@
-// The state file's game stamp and clean-shutdown flag (S5 R1, R18, R19): checked read-only before any write, stamped and flagged in one transaction.
+// The state file's game stamp and clean-shutdown flag: checked read-only before any write, stamped and flagged in one transaction.
 import Database from 'better-sqlite3';
 import type { Game, Result } from '@exile-workbench/contracts';
 import type { StoreClocks, StoreLogger } from './deps.ts';
@@ -9,7 +9,7 @@ import type { WriteResult } from './writer/writer.ts';
 
 const GAME_KEY = 'store_game';
 const CLEAN_KEY = 'store_clean_shutdown';
-// R1: populated = a row in any of these that exists. One literal statement per table, never built by interpolation.
+// Populated = a row in any of these that exists. One literal statement per table, never built by interpolation.
 const POPULATED_QUERIES = {
   price_checks: 'SELECT 1 FROM price_checks LIMIT 1',
   listing_snapshots: 'SELECT 1 FROM listing_snapshots LIMIT 1',
@@ -67,7 +67,7 @@ const judge = (
 };
 
 /**
- * R1 before any write: a read-only look at an existing file (setting WAL would rewrite its header).
+ * Before any write: a read-only look at an existing file (setting WAL would rewrite its header).
  * A file that cannot be opened is `absent`: the read-write open that follows answers for it.
  */
 export const checkGame = (path: string, game: Game): Result<GameCheck, StoreOpenError> => {
@@ -96,7 +96,7 @@ const writeFailed = (error: unknown): WriteResult => ({
 /**
  * After the migrations, before the writer exists: stamps the open's game on a created or unstamped file, reads
  * the clean-shutdown flag (absent = a clean first start) and writes `0`, in one transaction. The rows
- * go through the meta module (R27), its ops run at once on `db`. Returns whether the last stop was clean.
+ * go through the meta module, its ops run at once on `db`. Returns whether the last stop was clean.
  */
 export const stampOpen = async (
   db: Database.Database,
@@ -144,6 +144,6 @@ export const stampOpen = async (
     : fail('store.open', `stamp ${game}: ${failures.map(messageOf).join('; ')}`);
 };
 
-/** R18: `store_clean_shutdown=1`, through the meta module. */
+/** `store_clean_shutdown=1`, through the meta module. */
 export const markCleanShutdown = async (meta: Pick<Meta, 'putDurable'>): Promise<void> =>
   meta.putDurable(CLEAN_KEY, '1');

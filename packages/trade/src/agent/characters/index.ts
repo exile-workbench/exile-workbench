@@ -1,4 +1,4 @@
-// S35 R1-R10 (task S35-A): the character doors' entries: the query's own rules, one request at a time under the
+// The character doors' entries: the query's own rules, one request at a time under the
 // allowance and the 85 s deadline, the game's door, then the call's agent_characters row and its archive line.
 import type {
   AgentCharacterAnswer,
@@ -26,7 +26,7 @@ import {
 
 /** The doors' collaborators, built once by the agent module. */
 export type AgentCharactersDeps = {
-  /** R7: the one allowance of both games (one instance per daemon). */
+  /** The one allowance of both games (one instance per daemon). */
   readonly allowance: CharacterAllowance;
   /** The game's `Store.agent.characters`, null when its store is closed. */
   readonly archiveOf: (game: Game) => CharacterArchive | null;
@@ -44,16 +44,16 @@ export type AgentCharactersDeps = {
 };
 
 const DEFAULT_MAX_AGE_MINUTES = 5;
-/** Review W5: the requests that may wait behind the one in flight (S35 R7 amended 09.12.2026). */
+/** The requests that may wait behind the one in flight. */
 const MAX_WAITING = 4;
-/** S35 R1: the PoE2 answer's account label when no account is configured (the fixture's answer carries the configured one). */
+/** The PoE2 answer's account label when no account is configured (the fixture's answer carries the configured one). */
 const POB2_LABEL = 'pob2-login';
 
 type Query = AgentCharactersQuery & { readonly name?: string };
 
 const labelOf = (configured: string): string => (configured === '' ? POB2_LABEL : configured);
 
-/** R1: the game's account: PoE2 refuses one (PoB2's login answers), PoE1 takes the query's or the configured one. */
+/** The game's account: PoE2 refuses one (PoB2's login answers), PoE1 takes the query's or the configured one. */
 const callOf = (
   deps: AgentCharactersDeps,
   query: Query,
@@ -113,7 +113,7 @@ const run = async <A>({
     return { ok: false, failure: read.failure };
   }
   const { call } = read;
-  // Review W5 (S35 R7, amended 09.12.2026): at most 4 requests wait behind the one in flight; a fifth is refused.
+  // At most 4 requests wait behind the one in flight; a fifth is refused.
   if (deps.allowance.waiting() >= MAX_WAITING) {
     return {
       ok: false,
@@ -121,7 +121,7 @@ const run = async <A>({
     };
   }
   const archive = deps.archiveOf(call.game);
-  // R10: the deadline covers the wait for the one request in flight too.
+  // The deadline covers the wait for the one request in flight too.
   const ran = await withDeadline<CharacterRun<A>>({
     monotonic: deps.monotonic,
     setTimer: deps.setTimer,
@@ -142,7 +142,7 @@ const run = async <A>({
   const done: CharacterRun<A> = 'halves' in ran ? ran : { outcome: ran, halves: {} };
   const answer = done.outcome.ok ? null : toAgentAnswer(done.outcome.failure);
   const status = answer?.status ?? 200;
-  // R9: every call is a row, a refusal included; a closed store has none to write to.
+  // Every call is a row, a refusal included; a closed store has none to write to.
   await archive?.insert(
     rowOf(call, { halves: done.halves, status, refusal: answer?.body.error ?? null }),
   );
@@ -169,7 +169,7 @@ type GameContext<D> = {
   readonly signal: AbortSignal;
 };
 
-/** The game door's context; the cookie is read per call, only to scrub GGG's echoes of it (R5). */
+/** The game door's context; the cookie is read per call, only to scrub GGG's echoes of it. */
 const contextOf = async <D>(input: DoorInput, gameDeps: D): Promise<GameContext<D>> => {
   const cookie = await input.deps.cookie();
   return {

@@ -230,6 +230,7 @@ Hub and Configure, and switches between the games.
 Nothing is sent to us: there is no account with us, no telemetry and no server.
 
 - `%LOCALAPPDATA%\ExileWorkbench` holds the settings, prices, listings, sales, logs and backups.
+  [How to restore a backup](docs/store/backup-and-restore.md).
 - The trade session is a file in that folder, `poesessid.dpapi`, encrypted by Windows for your Windows account.
 - `%APPDATA%\ExileWorkbench-overlay`, and `ExileWorkbench-overlay-poe1` beside it, hold the overlay's windows and hotkeys.
 
@@ -251,7 +252,7 @@ It is one TypeScript monorepo (pnpm), with three small programs in Rust.
 How to test a change: [`CONTRIBUTING.md`](CONTRIBUTING.md). The decisions: [`docs/adr/`](docs/adr/README.md). What changed:
 [`CHANGELOG.md`](CHANGELOG.md).
 
-Ids in comments such as `S38`, `R7` or `D-S6-2` name design notes that are not published.
+Ids like `S38 R7` in test names come from design notes that are not published; the name says what is checked.
 `ADR-` ids are in `docs/adr/`.
 
 ## Credits

@@ -1,4 +1,4 @@
-// @layer module. S21 R32, R34, AC26 (S20 AC10's scan, moved with the sheet): the package and the PoE2 adapter carry no
+// @layer module. The package and the PoE2 adapter carry no
 // <style> block, import from the kit only its recipes and theme, and hold no colour literal, no class of the banned
 // families, no middle dot and no text arrow. Tests are left out: this file plants every case it names.
 import { readdirSync, readFileSync } from 'node:fs';
@@ -15,7 +15,7 @@ const IMPORT = /(?:\bfrom\s+|\bimport\s+|@import\s+|\bimport\()['"]([^'"]+)['"]/
 const HEX = /(?<![\w&])#[0-9a-f]{3,8}\b/giu;
 const COLOUR_FN = /\b(?:rgba?|hsla?|oklch)\(/giu;
 const FAMILY = /\b[a-z]+(?:-[a-z]+)*-(?:pink|purple|violet|fuchsia|rose|indigo)(?:-\d{2,3})?\b/gu;
-// R34: no middle dot and no arrow character in a drawn text; the trees hold none anywhere, so the whole text is read.
+// No middle dot and no arrow character in a drawn text; the trees hold none anywhere, so the whole text is read.
 const MIDDLE_DOT = /·/gu;
 const ARROW = /[←-⇿]/gu;
 

@@ -1,4 +1,4 @@
-// The schema cases of the build-site door (S43 R15, R20): the hand-written agent/agent-build-site.json and the values each schema must refuse.
+// The schema cases of the build-site door: the hand-written agent/agent-build-site.json and the values each schema must refuse.
 import {
   AgentBuildSiteAnswerSchema,
   AgentBuildSiteQuerySchema,

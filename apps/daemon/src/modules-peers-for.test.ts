@@ -1,4 +1,4 @@
-// @layer module. S28 R10, AC10: the game-indexed shop and sales peers through registerModules, absent until their provider registered.
+// @layer module. The game-indexed shop and sales peers through registerModules, absent until their provider registered.
 import type { SalesWatchPeer, ShopWatchPeer } from '@exile-workbench/store';
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';

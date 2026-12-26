@@ -1,4 +1,4 @@
-// guessVariant (#337, S34 R23 `variant-guessed`): which of the unique lines the rules could not tell apart the item's own
+// guessVariant (`variant-guessed`): which of the unique lines the rules could not tell apart the item's own
 // mod text names, or null when it decides nothing (`old: Stash/StashPricer.cs` GuessVariant, the poe-ninja notes).
 
 const LINK_TOKENS = ['5L', '6L'] as const;
@@ -45,7 +45,7 @@ const strictSuperset = (outer: readonly string[], inner: readonly string[]): boo
   return outer.length > inner.length && inner.every((token) => names.has(token.toLowerCase()));
 };
 
-/** The one line whose every mod token the text spells; a line with no mod token is never elected (#341). */
+/** The one line whose every mod token the text spells; a line with no mod token is never elected. */
 const soleFit = (
   mods: readonly (readonly string[])[],
   lines: readonly (readonly string[])[],

@@ -1,4 +1,4 @@
-// The backup registry rig (S10 R23, S25 fix-round W5): presence, status, jobs (a fake spawn) and backup through the registry run, over a temp data folder, with PoE1's store open or failed behind storeFor.
+// The backup registry rig: presence, status, jobs (a fake spawn) and backup through the registry run, over a temp data folder, with PoE1's store open or failed behind storeFor.
 import { parseJson, StatusSchema, type Game, type Status } from '@exile-workbench/contracts';
 import type { JobRunInsert, JobsStore } from '@exile-workbench/store';
 import type { Spawn } from '@exile-workbench/workers';
@@ -109,7 +109,7 @@ const storeOf = (jobs: JobsStore): BaseContext['store'] => ({
   salesWatch: { record: unused, newestStamps: unused, salesPage: unused },
 });
 
-/** S25 R7: storeFor and leagueOf as the root sets them, PoE1's store open or failed; absent = an M2 context with neither. */
+/** storeFor and leagueOf as the root sets them, PoE1's store open or failed; absent = a context with neither. */
 const gameParts = (
   store: BaseContext['store'],
   poe1: 'open' | 'failed' | undefined,

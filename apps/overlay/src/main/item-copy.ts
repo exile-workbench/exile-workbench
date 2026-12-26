@@ -1,8 +1,8 @@
-// The item copies of a row of price presses (S6 R47, patch apt/0004 in HostClipboard.ts): presses are numbered and only the
+// The item copies of a row of price presses (patch apt/0004 in HostClipboard.ts): presses are numbered and only the
 // newest one is answered, with the last item text the row saw. The row polls until each press brought a copy, or 500 ms
 // pass with no press and no new copy (a newer copy may overwrite an older one before a read). The user's own
 // clipboard is saved at the first press of the row and written back once, after the last poll. A poll looks at Windows' count
-// of clipboard changes and reads the text only after it moved (S6 R55, GGG's "once per manual key press"). Exports createItemCopy.
+// of clipboard changes and reads the text only after it moved (GGG's "once per manual key press"). Exports createItemCopy.
 import type { Result } from '@exile-workbench/contracts';
 
 /** Electron's clipboard, the part read here. */

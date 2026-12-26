@@ -34,7 +34,7 @@ the other's spend.
   - **Refusal.** Background is refused while gated, or when its wait is 1.5 s or more (no exception
     for a wait an empty window would have too: it would admit jobs a `max: 0` window never grants). Background search has a ceiling of 8 per rolling hour. The
     ceiling is shared by PoE1 and PoE2 jobs. One of the 8 on the own identity is kept for shop-watch
-    while it is enabled in either game (S2 R34). Agent skips that ceiling.
+    while it is enabled in either game. Agent skips that ceiling.
     A click or agent request is refused past a 30 s projected wait. A refusal carries `retryAfter`.
   - **Fetch** answers at most 10 ids. The first chunk goes alone so its headers replace the seed,
     every chunk takes its own grant, and a failed chunk keeps the pages already paid for.
@@ -48,8 +48,8 @@ the other's spend.
   of the daemon refuses to start on the same data folder.
 - **No probe of another program.** The daemon asks no other tool whether it sends. Two members stay on the wire with one fixed value,
   as a contract only grows (TS-MOD-27): `BankStatus.guard` `not-running`, `Status.paused` null. The transport failure `one-sender`
-  stays for a plugin's transport that is not ready (S27).
+  stays for a plugin's transport that is not ready.
 - **The agent door contract** (`/v1/agent/*`) is the old pricer's: the refusal `429 {"ok":false,"error":"budget","retryAfterSec"}`
   and the `X-APT-Token` header stay, so tools written against it go on working.
 - **Sent by the program:** one account, one connection, within the published rate limits, a contact in the User-Agent. Background requests are off by default in a public build (ADR-0009). poe.ninja's prices are not under that
-  switch: it is not GGG (S2 R31).
+  switch: it is not GGG.

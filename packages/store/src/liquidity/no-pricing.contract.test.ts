@@ -1,4 +1,4 @@
-// @layer module. S13 R3, AC3: the store names no pricing dependency and no store file imports it.
+// @layer module. The store names no pricing dependency and no store file imports it.
 // eslint-disable-next-line no-restricted-imports -- the contract reads the package manifest and its source files
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';

@@ -1,7 +1,7 @@
-// @layer unit. S12c AC25 (CR8): no S12c file reaches GGG. No file of the module, the S12c store folder or the history
+// @layer unit. No file of the sales-watch module, its store folder or the history
 // call imports a transport factory, node:http, node:https or undici, and the module's tests build no real transport.
 // lift-verified 2026-10-31 no-restricted-imports and local/unit-layer-io fire on node:fs without it
-import { readdirSync, readFileSync } from 'node:fs'; // eslint-disable-line no-restricted-imports, local/unit-layer-io -- a read only, AC25 scans S12c's own sources, sources are no fixtures for readFixture
+import { readdirSync, readFileSync } from 'node:fs'; // eslint-disable-line no-restricted-imports, local/unit-layer-io -- a read only, the test scans the sales-watch module's own sources, sources are no fixtures for readFixture
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 

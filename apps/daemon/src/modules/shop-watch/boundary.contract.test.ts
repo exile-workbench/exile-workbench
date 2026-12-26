@@ -1,6 +1,6 @@
-// @layer unit. S12a AC35: the shop-watch module reaches the database and the network only through the store and trade
+// @layer unit. The shop-watch module reaches the database and the network only through the store and trade
 // packages: no runtime file of the folder imports better-sqlite3, kysely, node:http, node:https or undici.
-import { readdirSync, readFileSync } from 'node:fs'; // eslint-disable-line no-restricted-imports, local/unit-layer-io -- a read only, AC35 scans the module's own sources, sources are no fixtures for readFixture
+import { readdirSync, readFileSync } from 'node:fs'; // eslint-disable-line no-restricted-imports, local/unit-layer-io -- a read only, the test scans the module's own sources, sources are no fixtures for readFixture
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 

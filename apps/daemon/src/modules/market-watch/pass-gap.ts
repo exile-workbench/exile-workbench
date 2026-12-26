@@ -1,4 +1,4 @@
-// S19 D18 (14.12.2026): the wait of a listing only a poe.ninja pass can price while that pass is under way or gave up a
+// The wait of a listing only a poe.ninja pass can price while that pass is under way or gave up a
 // type: MAX_PASS_MISSES, passGapOf.
 import type { LeagueId } from '@exile-workbench/contracts';
 import type { Rung0Outcome } from '@exile-workbench/game-data';

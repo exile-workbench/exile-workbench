@@ -1,5 +1,5 @@
 // @layer budget (one patched EE2 tree, its SFCs compiled and bundled once: over the module cap by the tree copy).
-// S6 R6, AC6: ee2/0004 titles every currency picture from the one map @ew/currency-name, an unknown id titled with the id.
+// ee2/0004 titles every currency picture from the one map @ew/currency-name, an unknown id titled with the id.
 import { readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { join } from 'node:path';

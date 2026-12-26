@@ -1,4 +1,4 @@
-// S13 R29, R30: the count oracle's fill and its skip rules (`CountOracle.cs:367-411`,
+// The count oracle's fill and its skip rules (`CountOracle.cs:367-411`,
 // `SuggestLadder.Interactive.cs:173-192`).
 import type { StatFilter } from '../types.ts';
 import { strippedTradeId } from './body.ts';
@@ -11,7 +11,7 @@ const isReadable = (id: string, reader: PseudoReader | null): boolean => {
 };
 
 /**
- * R29: the droppable stats with exactly one trade id, stripped, not `item.*`, and readable, as wire ids in drop
+ * The droppable stats with exactly one trade id, stripped, not `item.*`, and readable, as wire ids in drop
  * order. A multi-id stat already sits in its own count group; an unreadable id would speak for every listing.
  */
 export const oracleFill = (
@@ -34,11 +34,11 @@ type OracleSkipInput = {
   /** The held rung's total. */
   readonly total: number;
   readonly fill: readonly string[];
-  /** The run's priority is S12b's background. */
+  /** The run's priority is the background. */
   readonly background: boolean;
 };
 
-/** R30: the first skip reason that holds, in R30's order, or null to ask the oracle. */
+/** The first skip reason that holds, in the order, or null to ask the oracle. */
 export const oracleSkip = (input: OracleSkipInput): string | null => {
   if (input.background) {
     return 'background';

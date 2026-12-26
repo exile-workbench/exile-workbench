@@ -1,10 +1,10 @@
-// The retirement of S27's local modules (S48 R15, R16): the list file renamed `.retired` with its count logged, and a plugin's S27 data folder moved under plugin-data at its first enabled start.
+// The retirement of the bank's local modules: the list file renamed `.retired` with its count logged, and a plugin's old data folder moved under plugin-data at its first enabled start.
 import { join } from 'node:path';
 import { parseJsonText, type Result } from '@exile-workbench/contracts';
 import type { FsAdapter } from '../adapters/fs.ts';
 
 const LIST_FILE = 'local-modules.json';
-/** S27's folder of a local module's own files. */
+/** The bank's folder of a local module's own files. */
 const LOCAL_FOLDER = 'local';
 const DATA_FOLDER = 'plugin-data';
 
@@ -16,7 +16,7 @@ type RetireDeps = {
   };
 };
 
-// The count only: a listed path may name a private module, so no path is ever logged (R15).
+// The count only: a listed path may name a private module, so no path is ever logged.
 const listedCount = (bytes: Uint8Array): number | null => {
   const parsed = parseJsonText(new TextDecoder().decode(bytes));
   const modules: unknown =
@@ -26,7 +26,7 @@ const listedCount = (bytes: Uint8Array): number | null => {
   return Array.isArray(modules) ? modules.length : null;
 };
 
-/** R15: the list renamed `local-modules.json.retired`; answers the count it listed, null when there was no list. */
+/** The list renamed `local-modules.json.retired`; answers the count it listed, null when there was no list. */
 export const retireLocalModulesList = async (deps: RetireDeps): Promise<number | null> => {
   const path = join(deps.dataDir, LIST_FILE);
   if ((await deps.fs.kind(path)) !== 'file') {
@@ -45,7 +45,7 @@ const codeOf = (error: unknown): string => {
 };
 
 /**
- * R16: `local\<name>\` renamed to `plugin-data\<name>\` (one rename, same volume, so S27's DPAPI session stores carry
+ * `local\<name>\` renamed to `plugin-data\<name>\` (one rename, same volume, so its DPAPI session stores carry
  * over) when only the old one exists; `kept` otherwise. A failed rename leaves both folders and names its code.
  */
 export const moveLocalData = async (

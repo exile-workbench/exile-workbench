@@ -1,4 +1,4 @@
-// toAgentRates (S8 R32): a ready view as S1's AgentRatesAnswer, chaos per unit of each trade2 id, keys ordinal-sorted; null for a missing view.
+// toAgentRates: a ready view as AgentRatesAnswer, chaos per unit of each trade2 id, keys ordinal-sorted; null for a missing view.
 import { ChaosSchema, type AgentRatesAnswer } from '@exile-workbench/contracts';
 import type { NinjaView } from './types.ts';
 

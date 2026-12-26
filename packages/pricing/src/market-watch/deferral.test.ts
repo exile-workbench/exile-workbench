@@ -1,4 +1,4 @@
-// @layer unit. S12b R7: a deferral doubles from 2 intervals to the 32-interval cap.
+// @layer unit. A deferral doubles from 2 intervals to the 32-interval cap.
 import { describe, expect, it } from 'vitest';
 import { deferredUntilOf } from './deferral.ts';
 

@@ -1,4 +1,4 @@
-// S28 R4a: the independent check of a listing's affix mods (name, side, level, roll ranges, base and tier), of a base's own
+// The independent check of a listing's affix mods (name, side, level, roll ranges, base and tier), of a base's own
 // implicits and of whether a unique's line scales, against the generated data/poe1/mod-affixes.json and bases.json (PoB1): createModTable. The mod objects come from
 // GGG, the table does not.
 import { parseJson, type Result } from '@exile-workbench/contracts';

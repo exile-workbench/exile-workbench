@@ -74,10 +74,10 @@ const NOT_OURS: readonly string[] = [
 // - PUT /settings/:section names the section in its path; refusalOf (apps/daemon/src/modules/settings/routes.ts:78)
 //   parses the body with that section's own schema before the write, 404 on an unknown section, 400 on a refusal.
 // - The bank bodies are `bodyOf(parse...)` (apps/daemon/src/modules/bank/routes.ts:79-80), a z.unknown() transform
-//   that keeps S1's refusal words: parseObserveBody and parseGrantBody (bank/route-logic.ts:77, :94) parse with the
-//   strict BankObserveRequestSchema and BankGrantRequestSchema (packages/contracts/src/bank/routes.ts:48, :71).
+//   that keeps the refusal words: parseObserveBody and parseGrantBody (bank/route-logic.ts:77, :94) parse with the
+//   strict BankObserveRequestSchema and BankGrantRequestSchema (packages/contracts/src/bank/routes.ts:54, :76).
 // - POST /pob/run names the command in its body; the command parses `args` with its own strict schema and refuses
-//   `bad-arguments` (S40 R22). POST /pob/mcp is a JSON-RPC message the MCP SDK checks, its arguments the same way.
+//   `bad-arguments`. POST /pob/mcp is a JSON-RPC message the MCP SDK checks, its arguments the same way.
 const CHECKED_IN_HANDLER: readonly string[] = [
   'PUT /settings/:section body at /',
   'POST /bank/observe body at /',

@@ -1,4 +1,4 @@
-// The host a local module is handed (S27 R3, R11a): its own folder, clock, log and session stores, the own transport factory, and the bank's reads and the exit probe, bound once the bank module registered.
+// The host a local module is handed: its own folder, clock, log and session stores, the own transport factory, and the bank's reads and the exit probe, bound once the bank module registered.
 import { join } from 'node:path';
 import {
   accountPageOf,
@@ -23,11 +23,11 @@ type LocalModulesLog = {
   readonly warn: (fields: Readonly<Record<string, unknown>>, line: string) => void;
 };
 
-/** What the bank module provides once it registered (D-S27P-6). */
+/** What the bank module provides once it registered. */
 export type AttachedBank = Pick<Bank, 'acquire' | 'observe' | 'estimate' | 'statusOf'> & {
   /** The transport of an identity, the own one included. */
   readonly transportOf: (identity: TransportIdentityId) => TradeTransport | null;
-  /** S2 R35: the identities `held` names may send again after their credential was refused. */
+  /** The identities `held` names may send again after their credential was refused. */
   readonly reopen: (held: (identity: TransportIdentityId) => boolean) => void;
 };
 
@@ -43,14 +43,14 @@ export type LocalModuleHostParts = {
   readonly dpapi: Dpapi;
   /** `unreadable` = a value may be stored that cannot be read. */
   readonly ownSession: () => Promise<Result<string, 'missing' | 'unreadable'>>;
-  /** The bare own-transport factory: only compose.ts may name it (S2 R28, X14). */
+  /** The bare own-transport factory: only compose.ts may name it. */
   readonly ownTransport: (o: OwnTransportInput & { readonly version: string }) => TradeTransport;
   readonly ownAccount: () => string | null;
   /** Null until the bank module registered. */
   readonly bank: () => AttachedBank | null;
   /** Whether the identity is this module's own, false until every module answered. */
   readonly holds: (identity: string) => boolean;
-  /** The trade module's account page parser (S16 R24). */
+  /** The trade module's account page parser. */
   readonly accountOfPage: (page: string) => string | null;
   /** Aborted as the modules' stops begin: a read in flight ends, a later one is not sent. */
   readonly stopping: AbortSignal;
@@ -118,7 +118,7 @@ const accountSpec = (parse: LocalModuleHostParts['accountOfPage']): ReadSpec => 
   },
 });
 
-// R11a, R11b: one grant, one guarded send, one observe. Nothing is archived.
+// One grant, one guarded send, one observe. Nothing is archived.
 const readOn = async (
   bank: AttachedBank,
   { clock, stopping }: Pick<LocalModuleHostParts, 'clock' | 'stopping'>,
@@ -151,7 +151,7 @@ const readOn = async (
   return faultOf(cause === 'one-sender' ? 'refused' : 'failed', { status, cause });
 };
 
-/** S2 R35: the answers that refuse a credential, as the bank's stop reads them. */
+/** The answers that refuse a credential, as the bank's stop reads them. */
 const REFUSED_STATUS: readonly number[] = [401, 403] as const;
 const ACCOUNT_LINE = 'local-module.account';
 const quietKey = (identity: TransportIdentityId, line: string): string =>
@@ -171,7 +171,7 @@ const valueOn = async (
     faultOf('failed', { cause: 'thrown' }),
   );
   const status = fault?.status ?? null;
-  // S2 R35: a refused credential is told once per identity and read until the module saves a session, not every tick.
+  // A refused credential is told once per identity and read until the module saves a session, not every tick.
   const refusedKey = quietKey(read.identity, line);
   const refused = fault?.cause === 'identity-refused' || REFUSED_STATUS.includes(status ?? 0);
   if (refused && quiet.has(refusedKey)) {
@@ -192,7 +192,7 @@ const valueOn = async (
   return value;
 };
 
-/** R3: a store that cannot be read is never "not the same". The error holds neither value. */
+/** A store that cannot be read is never "not the same". The error holds neither value. */
 const sameAsOwn = async (parts: LocalModuleHostParts, value: string): Promise<boolean> => {
   const own = await parts.ownSession().catch(() => ({ ok: false, error: 'unreadable' }) as const);
   if (own.ok) {
@@ -222,7 +222,7 @@ const sessionStoreIn =
             () => false,
           );
         const saved = made ? await store.save(value) : null;
-        // S27 R11c: a saved session is the new credential of the identity its folder names, and of no other: another
+        // A saved session is the new credential of the identity its folder names, and of no other: another
         // identity's refused cookie is not offered again from its address (GGG restricts one that sends many 401s).
         if (saved?.ok === true && parts.holds(dir)) {
           for (const key of [...quiet].filter((one) => one.startsWith(quietKey(dir, '')))) {
@@ -247,7 +247,7 @@ const guardedTimer =
       }
     });
 
-/** R3: exactly these members, frozen. */
+/** Exactly these members, frozen. */
 export const createLocalModuleHost = (parts: LocalModuleHostParts): LocalModuleHost => {
   const localModule = parts.name;
   const quiet = new Set<string>();

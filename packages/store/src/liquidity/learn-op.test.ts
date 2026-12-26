@@ -1,4 +1,4 @@
-// @layer unit. S13 R2, R8, R9, R10, R41, AC43, AC45: the learn op over a scripted learner on the guarded full schema.
+// @layer unit. The learn op over a scripted learner on the guarded full schema.
 import type Database from 'better-sqlite3';
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';

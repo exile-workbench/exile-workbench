@@ -1,4 +1,4 @@
-// @layer unit. S9 R17: every registered heavy read answers plain data that structuredClone keeps, checked here and never at run time.
+// @layer unit. Every registered heavy read answers plain data that structuredClone keeps, checked here and never at run time.
 import { isDeepStrictEqual } from 'node:util';
 import type Database from 'better-sqlite3';
 import { describe, expect, it } from 'vitest';
@@ -76,7 +76,7 @@ describe('heavy-read registry', () => {
     seed(db);
     expect(registryFaults(HEAVY_READS, db)).toEqual([]);
 
-    // S13 R14: the drain's read is registered and its sample ran above over the full schema.
+    // The drain's read is registered and its sample ran above over the full schema.
     expect(HEAVY_READS['liquidity.unconsumed']?.name).toBe('liquidity.unconsumed');
     const counts = HEAVY_READS['rebuild.countsByFile'];
     expect(counts?.name).toBe('rebuild.countsByFile');

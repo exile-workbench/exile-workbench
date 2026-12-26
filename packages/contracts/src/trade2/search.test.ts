@@ -1,4 +1,4 @@
-// @layer unit. S1 R6 / AC6: recorded search answers pass with their totals, absent members read as R6 says, and each bad shape fails at its path.
+// @layer unit. Recorded search answers pass with their totals, absent members read as their defaults, and each bad shape fails at its path.
 import { readFixture } from '@exile-workbench/config/testing';
 import { describe, expect, it } from 'vitest';
 import { runCase } from '../../fixtures/mutate.ts';

@@ -1,4 +1,4 @@
-// The meta store (S5 R17, R18, R20, R27): get, coalesced put, putDurable and the close flush. This module holds the store's only UPDATE (an upsert).
+// The meta store: get, coalesced put, putDurable and the close flush. This module holds the store's only UPDATE (an upsert).
 import type Database from 'better-sqlite3';
 import {
   DummyDriver,
@@ -25,13 +25,13 @@ export type MetaDeps = {
   /** The connection reads run on. */
   readonly reader: Database.Database;
   readonly writer: Pick<Writer, 'submit' | 'submitDurable'>;
-  /** R18: the ungated writer the follow-up ops of values handed before close use once `beginClose` ran. */
+  /** The ungated writer the follow-up ops of values handed before close use once `beginClose` ran. */
   readonly closeWriter?: Pick<Writer, 'submit'>;
   readonly clocks: StoreClocks;
   readonly logger: StoreLogger;
 };
 
-/** `health().meta` (R17): `bank_snapshot:*` writes only. */
+/** `health().meta`: `bank_snapshot:*` writes only. */
 export type MetaCounters = {
   readonly stored: number;
   readonly failed: number;
@@ -42,16 +42,16 @@ export type Meta = {
   readonly get: (key: string) => Result<string | null, StoreReadError>;
   readonly put: (key: string, value: string) => void;
   readonly putDurable: (key: string, value: string) => Promise<void>;
-  /** R18 step 1: every later put is dropped and counted, the follow-up ops of values handed before go through `closeWriter`. */
+  /** Every later put is dropped and counted, the follow-up ops of values handed before go through `closeWriter`. */
   readonly beginClose: () => void;
-  /** R18: writes every value already handed to `put`, resolves when each committed or failed. */
+  /** Writes every value already handed to `put`, resolves when each committed or failed. */
   readonly closeFlush: () => Promise<void>;
-  /** Failure matrix: close gives up the values still queued in an outage, each `bank_snapshot:*` key counted failed. Answers how many keys. */
+  /** Close gives up the values still queued in an outage, each `bank_snapshot:*` key counted failed. Answers how many keys. */
   readonly abandonPending: () => number;
   readonly counters: () => MetaCounters;
 };
 
-/** A putDurable rejection carries the store error (X13: S2 retries once). */
+/** A putDurable rejection carries the store error (the bank retries once). */
 export class MetaWriteError extends Error {
   public readonly storeError: StoreWriteError;
 
@@ -63,12 +63,12 @@ export class MetaWriteError extends Error {
 }
 
 const COUNTED_PREFIX = 'bank_snapshot:';
-/** A queued op's fixed share of the queue bound beside its text bytes (R20). */
+/** A queued op's fixed share of the queue bound beside its text bytes. */
 const OP_OVERHEAD_BYTES = 64;
-/** R17: a failed put is written once more with no delay, then given up. */
+/** A failed put is written once more with no delay, then given up. */
 const PUT_ATTEMPTS = 2;
 
-// A compile-only Kysely: the compiled SQL runs synchronously on better-sqlite3 (R6).
+// A compile-only Kysely: the compiled SQL runs synchronously on better-sqlite3.
 const metaDb = (): Kysely<MetaDb> =>
   new Kysely<MetaDb>({
     dialect: {
@@ -99,7 +99,7 @@ const readError = (detail: string): Result<never, StoreReadError> => ({
 
 const describeWrite = (error: StoreWriteError): string => `${error.code}: ${error.detail}`;
 
-/** Insert, or UPDATE the existing row (R27: meta is the only table a store write may update). Runs inside the caller's transaction (S11 R17). */
+/** Insert, or UPDATE the existing row (meta is the only table a store write may update). Runs inside the caller's transaction. */
 export const metaUpsert = (db: Database.Database, row: MetaRow, nowMs: number): void => {
   const compiled = metaDb()
     .insertInto('meta')
@@ -117,7 +117,7 @@ export const metaUpsert = (db: Database.Database, row: MetaRow, nowMs: number): 
 const bytesOf = (row: MetaRow): number =>
   Buffer.byteLength(row.key, 'utf8') + Buffer.byteLength(row.value, 'utf8') + OP_OVERHEAD_BYTES;
 
-/** R17: `null` for an absent key, `Err` for any read failure, never "absent". */
+/** `null` for an absent key, `Err` for any read failure, never "absent". */
 const readValue = (
   reader: Database.Database,
   key: string,
@@ -178,7 +178,7 @@ type PutQueue = {
 
 const ABANDONED = 'meta put lost with the process: the store closed during a write outage';
 
-/** R17: a key's last write, committed or failed after its retry. */
+/** A key's last write, committed or failed after its retry. */
 const countOutcome = (deps: PutDeps, key: string, result: WriteResult): void => {
   if (result.ok) {
     deps.counters.stored(key);
@@ -237,7 +237,7 @@ const createPutQueue = (deps: PutDeps): PutQueue => {
       return;
     }
     const { op, covered } = built;
-    // R18: once close began, a value handed before it goes on past the refuse gate.
+    // Once close began, a value handed before it goes on past the refuse gate.
     const chain = (closing ? (deps.closeWriter ?? writer) : writer)
       .submit(op)
       .then((result) => {
@@ -264,7 +264,7 @@ const createPutQueue = (deps: PutDeps): PutQueue => {
 
   return {
     put: (key, value) => {
-      // Edges: a put after close() is dropped and counted, on a pending key too. R18 flushes only
+      // A put after close() is dropped and counted, on a pending key too. Close flushes only
       // the values handed before close, their follow-up ops going through `closeWriter`.
       if (closing) {
         logger.warn({ key }, 'meta put after close dropped');
@@ -292,7 +292,7 @@ const createPutQueue = (deps: PutDeps): PutQueue => {
   };
 };
 
-/** R17, R20: its own transaction ahead of the queue, no coalescing, no retry. */
+/** Its own transaction ahead of the queue, no coalescing, no retry. */
 const writeDurable = async (deps: PutDeps, row: MetaRow): Promise<void> => {
   const { writer, clocks, logger, counters } = deps;
   const op: SqlOp = {

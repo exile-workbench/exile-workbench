@@ -1,4 +1,4 @@
-// @layer module. S30 R4, AC5: a PoE1 cold start over an injected listing input (no game data loaded) ranks by PoE1's learned view, read through liquidityFor at each run.
+// @layer module. A PoE1 cold start over an injected listing input (no game data loaded) ranks by PoE1's learned view, read through liquidityFor at each run.
 import { itemHash, LeagueIdSchema, ListingIdSchema, type Game } from '@exile-workbench/contracts';
 import { buildQuery, type LiquidityView, type runPricing } from '@exile-workbench/pricing';
 import type { OwnListing } from '@exile-workbench/store';

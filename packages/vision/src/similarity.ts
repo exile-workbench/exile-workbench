@@ -1,4 +1,4 @@
-// How alike two texts are, 0 to 100 (S39 R9), as the probe's `rapidfuzz` scored them: ratio, partialRatio. Insertions and deletions only, so a swapped letter costs two: a plain Levenshtein score is higher and its threshold is not 85.
+// How alike two texts are, 0 to 100, as the probe's `rapidfuzz` scored them: ratio, partialRatio. Insertions and deletions only, so a swapped letter costs two: a plain Levenshtein score is higher and its threshold is not 85.
 
 /** The length of the longest common subsequence of `a` and `b`. */
 const commonLength = (a: string, b: string): number => {

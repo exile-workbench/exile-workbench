@@ -1,4 +1,4 @@
-// Torn-tail repair (S5 R10): a file whose last byte is not LF gets one LF, and the next line's offset comes from stat.
+// Torn-tail repair: a file whose last byte is not LF gets one LF, and the next line's offset comes from stat.
 import type { StoreLogger } from '../deps.ts';
 import type { ArchiveFs } from './port.ts';
 

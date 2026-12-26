@@ -1,4 +1,4 @@
-// @layer unit. S5 R8, R20, AC17: a stuck fsync times the append out at 5000 ms, writable false, and no listing row points at the line.
+// @layer unit. A stuck fsync times the append out at 5000 ms, writable false, and no listing row points at the line.
 import type Database from 'better-sqlite3';
 import { describe, expect, it } from 'vitest';
 import { LeagueIdSchema, QueryIdSchema } from '@exile-workbench/contracts';

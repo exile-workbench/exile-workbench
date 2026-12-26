@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// Rail (S14 HS6, R27) on Reka's RovingFocusGroup: a nav whose items are one tab stop, entered on the current one, the up and down arrows moving inside. Its children are RailItems; headings between them are allowed.
+// Rail on Reka's RovingFocusGroup: a nav whose items are one tab stop, entered on the current one, the up and down arrows moving inside. Its children are RailItems; headings between them are allowed.
 import { RovingFocusGroup } from 'reka-ui';
 
 const props = defineProps<{ ariaLabel: string }>();

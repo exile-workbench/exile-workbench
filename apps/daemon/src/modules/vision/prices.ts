@@ -1,4 +1,4 @@
-// The price of a name read from the screen (S39 R15-R17): poe.ninja's held pass only, no trade request and no bank grant (a gem it has no line of is the overlay's to ask, R26): createPriceByName.
+// The price of a name read from the screen: poe.ninja's held pass only, no trade request and no bank grant (a gem it has no line of is the overlay's to ask): createPriceByName.
 import { ChaosSchema, DivineSchema, type Game, type LeagueId } from '@exile-workbench/contracts';
 import type { VisionNamed, VisionPrice } from '@exile-workbench/contracts/vision';
 import type { ItemName } from '@exile-workbench/game-data';
@@ -10,7 +10,7 @@ import {
 } from '@exile-workbench/pricing';
 import type { Peers } from '../../define-module.ts';
 
-/** R16: a unique's price is its name's, never this item's. */
+/** A unique's price is its name's, never this item's. */
 const BY_NAME = 'by name: its rolls were not read';
 const NO_PRICE = 'no price known';
 
@@ -63,7 +63,7 @@ const fromPart = (part: Part, notes: readonly string[]): Priced =>
     ? unpriced(NO_PRICE)
     : { price: priceOf(part.price.amount, part.divine), why: null, warnings: notes };
 
-/** What a player weighs a PoE2 price by: it barely trades, or it stands at its dearest before a jump (S8 R26). */
+/** What a player weighs a PoE2 price by: it barely trades, or it stands at its dearest before a jump. */
 const poe2Notes = (name: string, part: Part, view: NinjaView): readonly string[] => {
   const line =
     view.kind === 'ready' ? new Map(Object.entries(view.table.lines)).get(name) : undefined;
@@ -101,7 +101,7 @@ const poe2Unique = (item: ItemName, base: string | null, { table }: Ready): Pric
   };
 };
 
-/** The price with its worth in exalted, the price window's unit of PoE2 (S25 R10). */
+/** The price with its worth in exalted, the price window's unit of PoE2. */
 const withExalted = (priced: Priced, view: NinjaView): Priced => {
   const exaltedChaos = view.kind === 'ready' ? view.table.exaltedChaos : 0;
   return priced.price === null || exaltedChaos <= 0

@@ -1,4 +1,4 @@
-// What the pool of engines reads of this PC (Adapter, S41 R29, R30): its processors and free memory, whether the game runs, and the setting.
+// What the pool of engines reads of this PC (Adapter): its processors and free memory, whether the game runs, and the setting.
 import { availableParallelism, freemem } from 'node:os';
 import type { Machine } from '@exile-workbench/pob';
 import type { BaseContext } from '../../define-module.ts';

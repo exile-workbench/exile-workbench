@@ -1,4 +1,4 @@
-// @layer unit. S21 R13, R15: one flight's progress snapshot: a frame per waiting ask id at each change and none for an
+// @layer unit. One flight's progress snapshot: a frame per waiting ask id at each change and none for an
 // unchanged one, a joiner gets the snapshot at once, a closed or left ask gets nothing, and a throwing publish or
 // provisional is logged once per flight and never thrown. No bus, a fake clock.
 import type { PriceProgress, ProvisionalShown } from '@exile-workbench/contracts';

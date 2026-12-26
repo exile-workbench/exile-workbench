@@ -1,4 +1,4 @@
-// @layer module. S31 R9, AC9: GET /hub/data/economy/lines?game=poe1 through createServer's guards and inject, over the stored
+// @layer module. GET /hub/data/economy/lines?game=poe1 through createServer's guards and inject, over the stored
 // ninja-poe1 pass as the ninja-poe1 peer hands it, split and rates by the production derivations (a module shares no code: the
 // pass store itself is read in the e2e).
 import {
@@ -21,13 +21,13 @@ const TOKEN = 'e6'.repeat(32);
 const AUTH = { host: `127.0.0.1:${String(PORT)}`, 'x-apt-token': TOKEN } as const;
 const T0 = 1_800_000_000_000;
 const URL_LINES = '/hub/data/economy/lines';
-// A quiet PoE2 daemon's answer, as S15c's route answers it.
+// A quiet PoE2 daemon's answer, as the Economy screen's route answers it.
 const POE2_EMPTY =
   '{"ok":true,"league":"Standard","state":"no-pass","pass":null,"divineChaos":null,"exaltedChaos":null,"categories":[],"matched":0,"rows":[]}';
 
 const league = (): LeagueId => LeagueIdSchema.parse('Mercenaries');
 
-// poe.ninja's compact wire form: a pretty body holds no block marker (D-S23X-4).
+// poe.ninja's compact wire form: a pretty body holds no block marker.
 const bodyOf = (): string =>
   JSON.stringify({
     itemOverviews: [

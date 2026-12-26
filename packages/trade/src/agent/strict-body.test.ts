@@ -1,4 +1,4 @@
-// @layer unit. S34 R3, AC3: a door body is read strictly, every refusal a 400 with the door's prefix and the old wire's text.
+// @layer unit. A door body is read strictly, every refusal a 400 with the door's prefix and the old wire's text.
 import { describe, expect, it } from 'vitest';
 import { AgentSearchRequestSchema } from '@exile-workbench/contracts';
 import { AGENT_BODY_CAPS, AGENT_PREFIX, readAgentBody } from './strict-body.ts';

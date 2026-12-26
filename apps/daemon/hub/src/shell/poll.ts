@@ -1,9 +1,9 @@
-// usePoll (S14 HS5, R33): a read every `ms` while the tab is visible. Never at mount (the screen reads once itself), no timer while hidden, one tick when shown again, gone on unmount and for good on stopAll.
+// usePoll: a read every `ms` while the tab is visible. Never at mount (the screen reads once itself), no timer while hidden, one tick when shown again, gone on unmount and for good on stopAll.
 import { onMounted, onUnmounted } from 'vue';
 
 type Poll = { readonly stop: () => void };
 
-// Every live poll of the page, so the shell's Stop ends them all (R26).
+// Every live poll of the page, so the shell's Stop ends them all.
 const live = new Set<Poll>();
 const stopped = { all: false };
 

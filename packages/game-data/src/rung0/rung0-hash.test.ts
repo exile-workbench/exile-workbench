@@ -1,4 +1,4 @@
-// @layer unit. S6 R20, AC18: rung0Hash is X37's sha256 over the canonical JSON, blind to key order, not to stat order or trade options.
+// @layer unit. rung0Hash is the sha256 over the canonical JSON, blind to key order, not to stat order or trade options.
 import { createHash } from 'node:crypto';
 import { CurrencyIdSchema, LeagueIdSchema, ListingIdSchema } from '@exile-workbench/contracts';
 import type { PricingInput } from '@exile-workbench/pricing';
@@ -109,7 +109,7 @@ describe('rung0Hash', () => {
     ).toBe(rung0Hash(input));
   });
 
-  // Review W3: computed with origin/main b4953868's rung0-hash.ts over this very input; a partial's `ignored`
+  // Computed with origin/main b4953868's rung0-hash.ts over this very input; a partial's `ignored`
   // member must leave every full item's hash, and so every stored cache row's key, as it was.
   it("a full item's hash equals the one main computed, and the same item with ignored lines hashes apart", () => {
     const input = inputOf([stat('a'), stat('b')]);

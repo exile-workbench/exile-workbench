@@ -1,4 +1,4 @@
-// Heavy reads in the calling thread (S9 R23, R35): the registered run on one read connection, timed through it, its deadline on the monotonic clock.
+// Heavy reads in the calling thread: the registered run on one read connection, timed through it, its deadline on the monotonic clock.
 import type { Result } from '@exile-workbench/contracts';
 import type { StoreClocks } from '../deps.ts';
 import type { HeavyReadError } from '../errors.ts';

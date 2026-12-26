@@ -1,4 +1,4 @@
-// @layer unit. S8 Task 8 (R19, AC21): the refusal texts of a missing view, against S1's page fixture.
+// @layer unit. The refusal texts of a missing view, against the page fixture.
 import { readFixture } from '@exile-workbench/config/testing';
 import { LeagueIdSchema, parseJson } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';
@@ -69,7 +69,7 @@ describe('refusal', () => {
     expect(textOf(view({ fill: { state: 'under-way', waitMs: -5000 } }))).toMatch(/about 30 s$/);
     expect(textOf(view({ fill: { state: 'under-way', waitMs: 20_001 } }))).toMatch(/about 51 s$/);
 
-    // Review W1 (amendment 11.12.2026): a league poe.ninja does not list yet says so, not "downloading".
+    // A league poe.ninja does not list yet says so, not "downloading".
     expect(textOf(view({ fill: { state: 'unlisted', waitMs: 120_000 } }))).toBe(
       'no fresh poe2 rates (divine, exalted): poe.ninja does not list the league yet, asked again every 5 min',
     );
@@ -80,7 +80,7 @@ describe('refusal', () => {
     expect(unavailableText).toBe('the poe2 archive is unavailable: connection refused');
     expect(errors.storeUnavailable.endsWith(unavailableText)).toBe(true);
 
-    // The other reasons' words (R19), and no-league stays S1's own refusal.
+    // The other reasons' words, and no-league stays its own refusal.
     const why = (v: NinjaView): string =>
       textOf(v).replace(/^no fresh poe2 rates \(divine, exalted\): /, '');
     expect(why(view({ newestRow: { id: 1, firstDownloadMs: WALL_MS, table: null } }))).toBe(

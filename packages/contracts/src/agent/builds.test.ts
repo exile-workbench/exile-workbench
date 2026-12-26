@@ -1,4 +1,4 @@
-// @layer unit. S35 R13, R14: the builds query fills its defaults and refuses out-of-range members, and every fixture answer parses.
+// @layer unit. The builds query fills its defaults and refuses out-of-range members, and every fixture answer parses.
 import { readFixture } from '@exile-workbench/config/testing';
 import { describe, expect, it } from 'vitest';
 import { parseJsonText } from '../json.ts';

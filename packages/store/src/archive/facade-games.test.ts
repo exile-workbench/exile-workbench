@@ -1,4 +1,4 @@
-// @layer module. S22 R7, AC7: a PoE1 trade record lands in its `trade-<kind>` stream under archive\poe1\, a PoE2 record keeps `trade2-<kind>`, through the real store pair on a temp folder.
+// @layer module. A PoE1 trade record lands in its `trade-<kind>` stream under archive\poe1\, a PoE2 record keeps `trade2-<kind>`, through the real store pair on a temp folder.
 // eslint-disable-next-line no-restricted-imports -- the test owns a temp data dir and reads the archive files back
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';

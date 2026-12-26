@@ -1,4 +1,4 @@
-// @layer unit. S13 R4, R5, R7, R8: the learner of one rung, AC5 and AC7.
+// @layer unit. The learner of one rung.
 import { describe, expect, it } from 'vitest';
 import { learnRung, rungKeyOf, type LearnInput, type LearnRung } from './learn.ts';
 

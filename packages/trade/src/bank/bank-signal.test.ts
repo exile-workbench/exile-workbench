@@ -1,4 +1,4 @@
-// @layer module. S2 AC54, S6 R23a (D-172a): the REAL bank under the composite signals the daemon builds (the run signal
+// @layer module. The REAL bank under the composite signals the daemon builds (the run signal
 // any([stop, cancel]), each acquire any([stop, run])): a withdrawn acquire takes no slot, a cancel after the grant
 // changes no count, and N granted or withdrawn acquires leave no signal alive behind the long-lived stop signal.
 import { getEventListeners } from 'node:events';

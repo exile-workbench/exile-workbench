@@ -1,4 +1,4 @@
-// @layer unit. S6 R16: the rung-0 mode as the old door chose it, the four exact paths, the waystone's fallback, the unidentified path (S19 R5) and the no-trade-id refusal.
+// @layer unit. The rung-0 mode as the old door chose it, the four exact paths, the waystone's fallback, the unidentified path and the no-trade-id refusal.
 import { describe, expect, it } from 'vitest';
 import { chooseMode } from './mode.ts';
 
@@ -77,7 +77,7 @@ describe('mode', () => {
     );
     expect(chooseMode({ ...RARE, rarity: 'Normal', category: 'TowerAugment' })).toEqual(LADDER);
 
-    // Any other exact: an unidentified rare or magic item takes the unidentified path (S19 R5).
+    // Any other exact: an unidentified rare or magic item takes the unidentified path.
     expect(chooseMode({ ...RARE, isUnidentified: true })).toEqual(
       exact('unidentified', { fallbackWithoutStats: false }),
     );

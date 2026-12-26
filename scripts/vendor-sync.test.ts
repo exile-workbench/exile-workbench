@@ -1,5 +1,5 @@
 // @layer budget (each case builds throwaway git repos and runs vendor-sync on them: over the module cap by the git processes).
-// S6 R1: vendor-sync moves a vendor pin, stages it and names each patch that fails on the new commit (exit 0/1/2), on throwaway repos.
+// vendor-sync moves a vendor pin, stages it and names each patch that fails on the new commit (exit 0/1/2), on throwaway repos.
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { afterEach, describe, expect, it } from 'vitest';

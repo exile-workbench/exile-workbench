@@ -1,4 +1,4 @@
-// @layer unit. S14 R22: a step Back returns to the entry's scroll position once the page is tall enough again, a new entry starts at the top, and the user's own scroll ends the wait.
+// @layer unit. A step Back returns to the entry's scroll position once the page is tall enough again, a new entry starts at the top, and the user's own scroll ends the wait.
 import { describe, expect, it } from 'vitest';
 import { createScrollMemory, type ScrollMemory } from './scroll-memory.ts';
 

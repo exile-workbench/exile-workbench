@@ -1,4 +1,4 @@
-// The pinned runtime (S7 R11, ADR-0009): fetches node.exe v24.22.1 win-x64 and its LICENSE (S38 R7) into tools/node/ and checks both hashes; --verify only checks the node.exe already there.
+// The pinned runtime (ADR-0009): fetches node.exe v24.22.1 win-x64 and its LICENSE into tools/node/ and checks both hashes; --verify only checks the node.exe already there.
 // Usage: node scripts/fetch-node.mjs [--zip <local zip>] [--dir <folder>] | --verify [--dir <folder>]. Exit 0 good, 1 refused, 2 bad usage.
 // eslint-disable-next-line no-restricted-imports -- the script writes the runtime folder and runs tar
 import { spawnSync } from 'node:child_process';
@@ -24,7 +24,7 @@ const VERSION = 'v24.22.1';
 const STEM = `node-${VERSION}-win-x64`;
 const ZIP_NAME = `${STEM}.zip`;
 const ZIP_URL = `https://nodejs.org/dist/${VERSION}/${ZIP_NAME}`;
-// Equal to nodejs.org SHASUMS256.txt for this zip (the skeleton spike).
+// Equal to nodejs.org SHASUMS256.txt for this zip.
 const ZIP_SHA256 = 'd2046d28c2c3dcd211ac5145c0bf30e2047ef9dfb306693c8c6e2eccd8b95fa5';
 const PINNED_FILE = fileURLToPath(new URL('../tools/node/node.sha256', import.meta.url));
 const DEFAULT_DIR = fileURLToPath(new URL('../tools/node/', import.meta.url));

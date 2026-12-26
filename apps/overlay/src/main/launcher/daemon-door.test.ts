@@ -1,4 +1,4 @@
-// @layer unit. S16 R27, R34 (amended 09.12.2026): the routes' daemon answers a starting, restarting or failed supervisor with the typed state; a failed one says a press starts it and only its retry does.
+// @layer unit. The routes' daemon answers a starting, restarting or failed supervisor with the typed state; a failed one says a press starts it and only its retry does.
 import { describe, expect, it } from 'vitest';
 import { daemonDoor } from './daemon-door.ts';
 import type { DaemonView } from './supervisor-state.ts';

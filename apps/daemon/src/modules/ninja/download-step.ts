@@ -1,4 +1,4 @@
-// One poe.ninja download of the ninja job (S8 R3, R7, R10, R28, S17 R1, R2, R6, R14): one acquire, one send, one observe, the
+// One poe.ninja download of the ninja job: one acquire, one send, one observe, the
 // archive line, then the check; an exchange or unique type alike, an empty answer over a memo row with lines logged as type drift.
 import { createHash } from 'node:crypto';
 import {
@@ -47,10 +47,10 @@ type StepLog = {
 };
 
 type DownloadDeps = {
-  /** S2's acquire on the `ninja` family. */
+  /** The bank's acquire on the `ninja` family. */
   readonly acquire: (req: BankRequest, signal: AbortSignal) => Promise<Grant>;
   readonly observe: (o: ObserveInput) => unknown;
-  /** `ctx.trade.ninja`: the poe.ninja transport, null = none built (spec Q12). */
+  /** `ctx.trade.ninja`: the poe.ninja transport, null = none built. */
   readonly transport: TradeTransport | null;
   readonly archive: {
     readonly appendAnswer: (
@@ -59,13 +59,13 @@ type DownloadDeps = {
       signal: AbortSignal,
     ) => Promise<Result<ArchiveRef, ArchiveFailure>>;
   };
-  /** The job's monotonic clock: every wait, stamp and the timeout (R28). */
+  /** The job's monotonic clock: every wait, stamp and the timeout. */
   readonly clock: MonotonicClock;
   /** The wall clock adapter: the archive line's `ts` and the answer's wall stamp only. */
   readonly wallMs: () => number;
   readonly newId: () => string;
   readonly logger: StepLog;
-  /** S17 R14: the league's newest stored table (the memo), null with none; absent = none. */
+  /** The league's newest stored table (the memo), null with none; absent = none. */
   readonly newestTable?: (league: LeagueId) => NinjaPriceTable | null;
 };
 
@@ -73,7 +73,7 @@ type DownloadInput = {
   readonly league: LeagueId;
   readonly priority: 'click' | 'background';
   readonly pass: PassState;
-  /** S17 R14: the types this pass already logged as drifted; absent = none. */
+  /** The types this pass already logged as drifted; absent = none. */
   readonly drifted?: readonly NinjaType[];
 };
 
@@ -87,7 +87,7 @@ type Joined = PassBody & {
   readonly body: string;
   readonly ref: ArchiveRef;
   readonly bodySha256: string;
-  /** Wall ms when it arrived: the first one is the row's `first_download_ms` candidate (R8). */
+  /** Wall ms when it arrived: the first one is the row's `first_download_ms` candidate. */
   readonly wallMs: number;
 };
 
@@ -97,15 +97,15 @@ type DownloadResult = {
   /** Lower-case hex sha256 of the body archived, null when none was. */
   readonly bodySha256: string | null;
   readonly joined: Joined | null;
-  /** The monotonic time of the send, the job's pacing stamp (R4); null when nothing was sent. */
+  /** The monotonic time of the send, the job's pacing stamp; null when nothing was sent. */
   readonly sentMonoMs: number | null;
-  /** S17 R14: the pass's drifted types after this step. */
+  /** The pass's drifted types after this step. */
   readonly drifted: readonly NinjaType[];
-  /** S8 edge case: Currency answered 200 with no lines, poe.ninja does not list the league (yet). */
+  /** Currency answered 200 with no lines, poe.ninja does not list the league (yet). */
   readonly unlisted: boolean;
 };
 
-/** R3: the job asks the bank nothing before this monotonic time (its last `retryAfterMs`). */
+/** The job asks the bank nothing before this monotonic time (its last `retryAfterMs`). */
 type Blocked = {
   readonly untilMs: () => number;
   readonly block: (untilMs: number) => void;
@@ -153,7 +153,7 @@ const failed = (
   unlisted: o.unlisted ?? false,
 });
 
-/** One send; the poe.ninja transport owns the NINJA_TIMEOUT_MS deadline, the byte cap and the caller's abort (R7). */
+/** One send; the poe.ninja transport owns the NINJA_TIMEOUT_MS deadline, the byte cap and the caller's abort. */
 const sendCaught = async (
   transport: TradeTransport,
   o: { readonly request: TransportRequest; readonly signal: AbortSignal },
@@ -164,7 +164,7 @@ const sendCaught = async (
       sendFailure('network', error instanceof Error ? error.name : 'unknown'),
     );
 
-/** R3: one acquire at the job's priority; a refusal blocks the next acquire for its `retryAfterMs`. */
+/** One acquire at the job's priority; a refusal blocks the next acquire for its `retryAfterMs`. */
 const admitted = async (
   deps: DownloadDeps,
   blocked: Blocked,
@@ -219,7 +219,7 @@ const archiveLine = (
   outcome: o.response.status === OK_STATUS ? 'ok' : 'http',
 });
 
-/** R7, S17 R2: the answer checked as its type's overview, paired with its type. */
+/** The answer checked as its type's overview, paired with its type. */
 const checkedBody = (
   type: NinjaType,
   answer: { readonly status: number; readonly body: string },
@@ -232,14 +232,14 @@ const checkedBody = (
   return checked.ok ? { ok: true, value: { type, overview: checked.value } } : checked;
 };
 
-/** S17 R14: the memo row's lines of the type, in its lines and its uniques. */
+/** The memo row's lines of the type, in its lines and its uniques. */
 const linesOfType = (table: NinjaPriceTable, type: NinjaType): number =>
   Object.values(table.lines).filter((line) => line.type === type).length +
   Object.values(table.uniques)
     .flat()
     .filter((line) => line.type === type).length;
 
-/** S17 R14: an empty answer over a memo row holding lines of its type is logged once per type per pass; it still joins. */
+/** An empty answer over a memo row holding lines of its type is logged once per type per pass; it still joins. */
 const noteDrift = (
   deps: DownloadDeps,
   input: DownloadInput,
@@ -258,7 +258,7 @@ const noteDrift = (
   return [...drifted, body.type];
 };
 
-/** R7 after R10: only a durable line that checks joins the pass. */
+/** Only a durable line that checks joins the pass. */
 const join = (
   deps: DownloadDeps,
   input: DownloadInput,
@@ -296,7 +296,7 @@ const join = (
   };
 };
 
-/** R10: an answer is archived on arrival, valid or not. Over the cap the transport answers `too-large`, so nothing reaches here. */
+/** An answer is archived on arrival, valid or not. Over the cap the transport answers `too-large`, so nothing reaches here. */
 const settleAnswer = async (
   deps: DownloadDeps,
   input: DownloadInput,
@@ -310,7 +310,7 @@ const settleAnswer = async (
     o.signal,
   );
   if (!appended.ok) {
-    // A row points only at a durable line (R10): an unarchived answer never joins.
+    // A row points only at a durable line: an unarchived answer never joins.
     deps.logger.warn({
       event: 'ninja.failed',
       type,
@@ -346,7 +346,7 @@ const download = async (
   };
   const flight = { type, request, sentMonoMs: deps.clock.now() };
   const sent = await sendCaught(transport, { request, signal });
-  // S2 R20: every request handed to the transport is observed, status null when no answer came.
+  // Every request handed to the transport is observed, status null when no answer came.
   deps.observe({
     identity: transport.identity.id,
     family: 'ninja',
@@ -363,7 +363,7 @@ const download = async (
   return settleAnswer(deps, input, { ...flight, response: sent.value, signal });
 };
 
-/** The type to download now, or why nothing is asked: a hold, a type wait, the bank's retryAfterMs (R27 yielded). */
+/** The type to download now, or why nothing is asked: a hold, a type wait, the bank's retryAfterMs. */
 const typeDue = (
   input: DownloadInput,
   o: { readonly blocked: Blocked; readonly monoMs: number },
@@ -387,7 +387,7 @@ const runStep = async (
   }
   const { transport } = deps;
   if (transport === null) {
-    // Spec Q12: no ninja transport is an absent bank peer, `stopped`.
+    // No ninja transport is an absent bank peer, `stopped`.
     deps.logger.info({ event: 'ninja.refused', league: input.league, reason: 'stopped' });
     return idle(input, 'yielded');
   }

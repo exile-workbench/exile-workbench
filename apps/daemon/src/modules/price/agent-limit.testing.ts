@@ -1,4 +1,4 @@
-// Test kit of the agent ask's search limit (S42 AC59): the registered price module over a PoE2 site that makes S4 walk its
+// Test kit of the agent ask's search limit: the registered price module over a PoE2 site that makes the pricing run walk its
 // whole identity budget and then sweep a currency. Test code only: nothing in the module imports it.
 import {
   CurrencyIdSchema,
@@ -18,7 +18,7 @@ const unused = (): never => {
   throw new Error('not used');
 };
 
-/** Six implicit lines: S4 never drops an identity line, so the run's own budget is 10 searches and the sweeps. */
+/** Six implicit lines: the pricing run never drops an identity line, so the run's own budget is 10 searches and the sweeps. */
 const STATS = [1, 2, 3, 4, 5, 6].map((n) => ({
   tradeIds: [`implicit.stat_${String(n)}`],
   text: `line ${String(n)}`,
@@ -38,7 +38,7 @@ const listingsOf = (prefix: string, count: number, currency: string): readonly T
     item: {},
   }));
 
-/** Nothing on the first `empty` searches, then a page of 1 chaos asks with cheaper exalted ones past its end (S4 R48). */
+/** Nothing on the first `empty` searches, then a page of 1 chaos asks with cheaper exalted ones past its end. */
 const siteOf = (empty: number) => {
   const sent: ('search' | 'sweep')[] = [];
   const full = [...listingsOf('c', 60, 'chaos'), ...listingsOf('e', 40, 'exalted')];
@@ -72,7 +72,7 @@ const siteOf = (empty: number) => {
 
 const ninjaPeer = () => ninjaWith(archivedRates(NOW_MS, { chaos: 1, divine: 60, exalted: 0.27 }));
 
-/** The first line as a small whole roll: an empty search at the roll itself has one retry of its own (S4 R13). */
+/** The first line as a small whole roll: an empty search at the roll itself has one retry of its own. */
 const heldStats = (): PricingInput['stats'] =>
   STATS.map((stat, n) => (n === 0 ? { ...stat, roll: { ...stat.roll, looseMin: 79 } } : stat));
 

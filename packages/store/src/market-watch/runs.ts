@@ -1,5 +1,5 @@
-// The market_watch_runs link rows (S12b R12): one append per price_checks row the module wrote, and the newest-first
-// read per listing. The append is a step of the pass's one transaction (R14), never an op of its own.
+// The market_watch_runs link rows: one append per price_checks row the module wrote, and the newest-first
+// read per listing. The append is a step of the pass's one transaction, never an op of its own.
 import type Database from 'better-sqlite3';
 import { z } from 'zod';
 import {
@@ -19,7 +19,7 @@ export type CheckStep = {
   readonly run: (db: Database.Database, checkId: number) => void;
 };
 
-/** R19's action at write time, the `verdict` column. */
+/** The action at write time, the `verdict` column. */
 type VerdictAction = 'silent' | 'thin' | 'overpriced' | 'underpriced' | 'unsold' | 'ok';
 
 type RunKind = 'cold-start' | 'replay';

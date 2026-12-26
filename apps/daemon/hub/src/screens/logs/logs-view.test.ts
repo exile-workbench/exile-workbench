@@ -1,4 +1,4 @@
-// @layer unit. S15a AC19, R18, R4: the Logs table rows, level tones, notes and the UTC day label.
+// @layer unit. The Logs table rows, level tones, notes and the UTC day label.
 import type { LogLine, LogsAnswer } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';
 import { fmtClockSec } from '../../shell/time.ts';

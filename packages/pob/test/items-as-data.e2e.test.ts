@@ -1,4 +1,4 @@
-// @layer e2e. S41 "An item as data": what the engine says of an item, worn or not, against the item's own text and PoB's table of bases.
+// @layer e2e. What the engine says of an item, worn or not, against the item's own text and PoB's table of bases.
 import { loadScaledMs } from '@exile-workbench/config/testing';
 import { describe, expect, it } from 'vitest';
 import { itemIdOf } from '../src/items/item-id.ts';

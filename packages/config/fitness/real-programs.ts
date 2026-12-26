@@ -157,7 +157,6 @@ export const REAL_PROGRAMS = [
       'apps/browser-ext/test/e2e/standalone.e2e.test.ts',
       'apps/browser-ext/test/e2e/tap.e2e.test.ts',
       'apps/browser-ext/test/harness/harness.e2e.test.ts',
-      'apps/browser-ext/test/probe/platform.e2e.test.ts',
     ],
   },
   {

@@ -1,4 +1,4 @@
-// The store start step (S7 R2, S5 R22, R24): openStore over the registry's migration folders, the daemon clock and a held logger, its failures as start failures, and the settings sections the daemon reads.
+// The store start step: openStore over the registry's migration folders, the daemon clock and a held logger, its failures as start failures, and the settings sections the daemon reads.
 import { join } from 'node:path';
 import { z } from 'zod';
 import { DEFAULT_DAEMON_PORT, type Game, type Result } from '@exile-workbench/contracts';
@@ -35,9 +35,9 @@ const STORE_FAILURE = {
   'store.settings': 'settings',
 } as const satisfies Readonly<Record<StoreOpenError['code'], StartFailure>>;
 
-// S7's section of S5's settings file. The store owns the file (S5 R22), the other sections pass untouched.
+// The daemon's own section of the store's settings file. The store owns the file, the other sections pass untouched.
 const DaemonSettingsSchema = z.strictObject({
-  // The default is only told, to the Configure page (S16 R17): readers of the section take an absent port as one nobody chose.
+  // The default is only told, to the Configure page: readers of the section take an absent port as one nobody chose.
   port: z.int().min(1024).max(65535).meta({ default: DEFAULT_DAEMON_PORT }).exactOptional(),
   keepRunning: z.boolean().exactOptional(),
 });
@@ -84,7 +84,7 @@ export const createStoreLog = (): StoreLog => {
   return { logger: { info: line('info'), warn: line('warn'), error: line('error') }, attach };
 };
 
-/** S5 R24: the store's timers over the daemon clock, a cancelled timer never fires; the hop is the adapter's real setImmediate. */
+/** The store's timers over the daemon clock, a cancelled timer never fires; the hop is the adapter's real setImmediate. */
 export const storeClocks = (clock: Clock): StoreClocks => ({
   nowMs: clock.nowMs,
   monoMs: clock.monoMs,
@@ -105,36 +105,36 @@ export const storeClocks = (clock: Clock): StoreClocks => ({
   },
 });
 
-/** S5 R22: the schema of each section the daemon owns, the daemon's own and each module's. */
+/** The schema of each section the daemon owns, the daemon's own and each module's. */
 export const settingsSchemasOf = (
   modules: readonly DaemonModule[],
 ): ReadonlyMap<string, z.ZodType> =>
   new Map<string, z.ZodType>([
     ['daemon', DaemonSettingsSchema],
     ...modules.map((m): [string, z.ZodType] => [m.name, m.settings]),
-    // S48 D-S48-7: the enabled set, written through the settings module; after the modules, so their order holds.
+    // The enabled set, written through the settings module; after the modules, so their order holds.
     ['plugins', PluginsSettingsSchema],
   ]);
 
 export type StoreStartOptions = {
   readonly dataDir: string;
-  /** The state file `openDaemonStore` opens: `poe1` for `--rebuild repair --game poe1` alone (S26 R8). Absent = `poe2`. */
+  /** The state file `openDaemonStore` opens: `poe1` for `--rebuild repair --game poe1` alone. Absent = `poe2`. */
   readonly game?: Game;
   readonly clock: Clock;
   readonly modules: readonly DaemonModule[];
   readonly log: StoreLog;
-  /** S9 R29: false for `--rebuild repair`, handed to openStore as given. */
+  /** False for `--rebuild repair`, handed to openStore as given. */
   readonly tailRepair?: boolean;
-  /** S9 R24: handed to openStore as given (AC51's test deriver). */
+  /** Handed to openStore as given (the test deriver). */
   readonly derivers?: readonly Deriver<DerivedRow>[];
-  /** S9 R18: the read worker entry, handed to openStore as given. */
+  /** The read worker entry, handed to openStore as given. */
   readonly readWorkerUrl?: URL;
 };
 
 /** Both state files are opened, so no game is picked. */
 type StorePairOptions = Omit<StoreStartOptions, 'game'>;
 
-/** Decorator over the store log (fix-round W3): every line of one store's open and life carries its `game`. */
+/** Decorator over the store log: every line of one store's open and life carries its `game`. */
 const gameLogger = (logger: StoreLogger, game: Game): StoreLogger => ({
   info: (obj, msg) => {
     logger.info({ game, ...obj }, msg);
@@ -147,7 +147,7 @@ const gameLogger = (logger: StoreLogger, game: Game): StoreLogger => ({
   },
 });
 
-/** The open options of one state file: the registry's one migration list for every game (S25 data). */
+/** The open options of one state file: the registry's one migration list for every game. */
 const openOptionsOf = (opts: StoreStartOptions, game: Game): StoreOpenOptions => {
   const { dataDir, clock, modules, log, ...passed } = opts;
   return {
@@ -161,7 +161,7 @@ const openOptionsOf = (opts: StoreStartOptions, game: Game): StoreOpenOptions =>
   };
 };
 
-/** S7 R2's store step: daemon.lock first, settings.json read inside the open (S5 R22). */
+/** The store step: daemon.lock first, settings.json read inside the open. */
 export const openDaemonStore = async (opts: StoreStartOptions): Promise<StartStep<OpenedStore>> => {
   const { modules, log } = opts;
   const store = await openStore(openOptionsOf(opts, opts.game ?? 'poe2'));
@@ -176,7 +176,7 @@ export const openDaemonStore = async (opts: StoreStartOptions): Promise<StartSte
 };
 
 /**
- * S25 R6: state-poe1.db on the PoE2 store's lock and settings, after it. A failure is one warn line and the
+ * state-poe1.db on the PoE2 store's lock and settings, after it. A failure is one warn line and the
  * caller's degrade (`storeFor('poe1')` answers store.unavailable), never a failed start.
  */
 export const openPoe1Store = async (
@@ -197,12 +197,12 @@ export const openPoe1Store = async (
 };
 
 /**
- * S7 R8 (amended 10.12.2026): how long the stop waits for one store's close. A hang guard, not a measured
+ * How long the stop waits for one store's close. A hang guard, not a measured
  * figure: the `store closed` line's durations are what it is re-set from.
  */
 const STORE_CLOSE_BOUND_MS = 30_000;
 
-/** S7 R8, AC29: one store's closer under the store bound, its duration logged once it settles. */
+/** One store's closer under the store bound, its duration logged once it settles. */
 export const storeCloserOf = (
   { what, clock, logger }: { what: string; clock: Pick<Clock, 'monoMs'>; logger: StoreLogger },
   close: () => Promise<void>,
@@ -226,7 +226,7 @@ export const storeCloserOf = (
 });
 
 /**
- * S25 R6, R9: PoE2's state file, then PoE1's on its lock, each close handed to `onOpen` as it opens, so a
+ * PoE2's state file, then PoE1's on its lock, each close handed to `onOpen` as it opens, so a
  * reverse-order close stack closes PoE1 first. PoE2's failure fails the start; PoE1's is null and one warn line.
  */
 export const openStateStores = async (
@@ -250,7 +250,7 @@ export const openStateStores = async (
 
 type ModuleStore = BaseContext['store'];
 
-/** S25 R7: `ctx.storeFor`: poe2 = the PoE2 store part always, poe1 when its open succeeded, else store.unavailable. */
+/** `ctx.storeFor`: poe2 = the PoE2 store part always, poe1 when its open succeeded, else store.unavailable. */
 export const storeForOf = (
   poe2: ModuleStore,
   poe1: ModuleStore | null,
@@ -270,7 +270,7 @@ export type Settings = {
 };
 
 /**
- * S5 R22, TS-MOD-19: a section parses loose. A known field that fails still refuses (R23), a key the
+ * TS-MOD-19: a section parses loose. A known field that fails still refuses, a key the
  * schema does not know is named and left out of what the module gets, so a rollback build starts.
  */
 const readSection = (
@@ -322,7 +322,7 @@ export const unknownSettingsKeys = (
   return read.ok ? read.value.unknown : [];
 };
 
-/** The sections the store read and parsed loose (S5 R22): each module gets its section as the file holds it, unknown keys left out. */
+/** The sections the store read and parsed loose: each module gets its section as the file holds it, unknown keys left out. */
 export const readSettings = (
   dataDir: string,
   doc: SettingsDoc,

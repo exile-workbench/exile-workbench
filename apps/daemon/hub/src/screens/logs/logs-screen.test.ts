@@ -1,4 +1,4 @@
-// @layer unit. S15a AC18, AC27, R3, R18: the Logs screen debounces contains, polls only while follow is on, drills on a reqId token, and asks only its two routes.
+// @layer unit. The Logs screen debounces contains, polls only while follow is on, drills on a reqId token, and asks only its two routes.
 // @vitest-environment happy-dom
 import type { LogDaysAnswer, LogsAnswer } from '@exile-workbench/contracts';
 import { mount } from '@vue/test-utils';

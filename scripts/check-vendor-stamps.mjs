@@ -1,4 +1,4 @@
-// Checks that each derived game-data file was generated from the checked-out vendor commits: every `_meta` stamp equals its submodule's HEAD (the vendor-repin runbook).
+// Checks that each derived game-data file was generated from the checked-out vendor commits: every `_meta` stamp equals its submodule's HEAD.
 // Usage: node scripts/check-vendor-stamps.mjs [--root <dir>]. Exit 0 every stamp equals its pin, 1 a stamp differs (named with the generator that fixes it), 2 did not run.
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import console from 'node:console';

@@ -1,4 +1,4 @@
-// The items table's trade-tagged records and the trade tag to refName map (S6 R19, S8 R20), as EE2's TRADE_TAG_TO_REF reads items.ndjson: readTradeTagRecords, tradeTagToRefName.
+// The items table's trade-tagged records and the trade tag to refName map, as EE2's TRADE_TAG_TO_REF reads items.ndjson: readTradeTagRecords, tradeTagToRefName.
 import {
   CurrencyIdSchema,
   parseJson,
@@ -32,8 +32,7 @@ const tagKeyOf = (line: string): string | null => {
 };
 
 /**
- * Every record of EE2's `items.ndjson` with a `tradeTag`, in table order. Every tag of the pinned table is a
- * CurrencyId since S19 R11, so no tag is known bad: a tagged line that is no record refuses the table.
+ * Every record of EE2's `items.ndjson` with a `tradeTag`, in table order. Every tag of the pinned table is a CurrencyId, so no tag is known bad: a tagged line that is no record refuses the table.
  */
 export const readTradeTagRecords = (
   itemsNdjson: string,

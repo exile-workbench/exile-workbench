@@ -1,4 +1,4 @@
-// @layer unit. S30 R9, D-S30P-1: TruthRuleSchema takes a PoE1 rule, refuses any other game, and parses PoE2's v1 as before.
+// @layer unit. TruthRuleSchema takes a PoE1 rule, refuses any other game, and parses PoE2's v1 as before.
 import { describe, expect, it } from 'vitest';
 import { TruthRuleSchema } from './rule.ts';
 

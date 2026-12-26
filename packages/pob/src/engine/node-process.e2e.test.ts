@@ -1,4 +1,4 @@
-// @layer e2e. S40 R1, R3 to R5, D-S40-4: the node start port on real processes, a tiny child of its own in place of PoB.
+// @layer e2e. The node start port on real processes, a tiny child of its own in place of PoB.
 import { once } from 'node:events';
 import { join } from 'node:path';
 import { createInterface } from 'node:readline';

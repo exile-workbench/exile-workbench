@@ -1,4 +1,4 @@
-// The Hub's logs routes (S15a R12, R13, R17): GET /hub/data/logs/days and GET /hub/data/logs/lines over the daemon's day files, in one scope over the zod type provider.
+// The Hub's logs routes: GET /hub/data/logs/days and GET /hub/data/logs/lines over the daemon's day files, in one scope over the zod type provider.
 import {
   ApiErrorSchema,
   LogDaysAnswerSchema,

@@ -1,4 +1,4 @@
-// @layer unit. S12b R19, AC21, AC22: the old reprice rules over the newest run, the ask's own currency.
+// @layer unit. The old reprice rules over the newest run, the ask's own currency.
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';
 import { readFixture } from '@exile-workbench/config/testing';

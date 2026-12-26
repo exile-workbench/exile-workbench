@@ -1,4 +1,4 @@
-// @layer unit. S17 R10, AC11: the unique quote by name and base, over tables derived from Currency and small stash bodies.
+// @layer unit. The unique quote by name and base, over tables derived from Currency and small stash bodies.
 import { readFixture } from '@exile-workbench/config/testing';
 import {
   NinjaExchangeOverviewSchema,

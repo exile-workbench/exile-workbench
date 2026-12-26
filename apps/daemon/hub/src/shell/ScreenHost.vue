@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// ScreenHost (S14 R23, HS2): mounts the routed screen with { game, query }. A game the screen does not serve paints `<title> serves <game> only`, a noData game its empty state without mounting, a rejected import the reload line, a slow one Loading.
+// ScreenHost: mounts the routed screen with { game, query }. A game the screen does not serve paints `<title> serves <game> only`, a noData game its empty state without mounting, a rejected import the reload line, a slow one Loading.
 import type { HubGame } from '@exile-workbench/contracts';
 import { computed, defineAsyncComponent, defineComponent, h, type Component } from 'vue';
 import type { RegisteredScreen } from './nav.ts';

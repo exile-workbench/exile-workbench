@@ -1,4 +1,4 @@
-// What each rung-0 mode searches (S6 R16, S19 R5): the shown rows the ladder cannot send, and the filters and rows of each path: shownWithoutTradeId, searchOfMode.
+// What each rung-0 mode searches: the shown rows the ladder cannot send, and the filters and rows of each path: shownWithoutTradeId, searchOfMode.
 import type { PricingInput } from '@exile-workbench/pricing';
 import type { ModeChoice } from './mode.ts';
 import type { PresetInput } from './preset-input.ts';

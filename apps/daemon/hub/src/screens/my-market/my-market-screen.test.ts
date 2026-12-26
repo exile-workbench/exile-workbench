@@ -1,4 +1,4 @@
-// @layer unit. S15b AC28, R25: My market mounted with game poe1 reads its game's listings (S31 R3), over a HUB_DEPS fake.
+// @layer unit. My market mounted with game poe1 reads its game's listings, over a HUB_DEPS fake.
 // @vitest-environment happy-dom
 import { readFileSync } from 'node:fs'; // eslint-disable-line no-restricted-imports, local/unit-layer-io -- a read only: the contracts' recorded answers, as the shell's tests read them
 import { join } from 'node:path';

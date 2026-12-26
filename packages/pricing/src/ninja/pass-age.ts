@@ -1,12 +1,12 @@
-// createPassAge (S8 R33): the monotonic time a league was of interest since its newest stored pass, null when not of interest.
+// createPassAge: the monotonic time a league was of interest since its newest stored pass, null when not of interest.
 
-/** A read keeps the league of interest this long (R9). */
+/** A read keeps the league of interest this long. */
 const INTEREST_SPAN_MS = 2700000;
 
 type PassAge = {
   /** A view read of the league at `monoMs`. */
   readonly markInterest: (monoMs: number) => void;
-  /** PoE2 presence as read at `monoMs`: running holds interest until a later sample reads otherwise (R9). */
+  /** PoE2 presence as read at `monoMs`: running holds interest until a later sample reads otherwise. */
   readonly presence: (o: { readonly monoMs: number; readonly running: boolean }) => void;
   /** A pass of the league was stored at `monoMs`: the sum starts again. */
   readonly onPass: (monoMs: number) => void;

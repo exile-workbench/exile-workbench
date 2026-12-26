@@ -1,4 +1,4 @@
-// @layer module. S23 W1 (S21 R13 for PoE1): the price module as registered publishes a PoE1 run's progress frame on the
+// @layer module. The price module as registered publishes a PoE1 run's progress frame on the
 // Hub bus under the ask's `x-ew-ask` id, as it does for PoE2.
 import { PRICE_PROGRESS_KIND, type JsonObject } from '@exile-workbench/contracts';
 import { SEND_ABORT, type ClientError, type TradeClientOf } from '@exile-workbench/trade';
@@ -82,7 +82,7 @@ describe('price module poe1 progress', () => {
     await ctx.routes.ready();
     const asked = ctx.routes.inject(ASK);
     const signal = await held.promise;
-    // S40 R30: what the pob module's background work waits for.
+    // What the pob module's background work waits for.
     const pricing = started.provides?.pricing;
     expect(pricing?.()).toBe(true);
     await started.stop?.();

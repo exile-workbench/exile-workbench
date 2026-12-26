@@ -1,4 +1,4 @@
-// Test kit of the vision module (S39): a scripted ew-vision.exe, the program's lines of a drawn screen, a small item table, both games' held passes and the module behind the daemon's guards. Test code only.
+// Test kit of the vision module: a scripted ew-vision.exe, the program's lines of a drawn screen, a small item table, both games' held passes and the module behind the daemon's guards. Test code only.
 import { createHash } from 'node:crypto';
 import { basename, dirname, join } from 'node:path';
 import { fakeClock, flush, loopbackFetch } from '@exile-workbench/config/testing';
@@ -170,7 +170,7 @@ const gem = (name: string, kind: GemKind): ItemName => ({
   gem: [kind],
 });
 
-/** The nine gems of the user's list of 25.12.2026, none of them with a poe.ninja line. */
+/** Nine gems, none of them with a poe.ninja line. */
 const gems = (): readonly ItemName[] => [
   ...['Rain of Blades', 'Wardbound Minions', 'Voltaic Barrier', 'Hollow Shell'].map((name) =>
     gem(name, 'skill'),

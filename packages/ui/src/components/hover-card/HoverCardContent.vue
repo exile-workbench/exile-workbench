@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// The hover card surface (S15b R18) on Reka's HoverCardContent: portalled, placed by Reka's popper, the panel fill.
+// The hover card surface on Reka's HoverCardContent: portalled, placed by Reka's popper, the panel fill.
 import { HoverCardContent, HoverCardPortal } from 'reka-ui';
 import type { HTMLAttributes } from 'vue';
 import { cn } from '../../lib/cn.ts';

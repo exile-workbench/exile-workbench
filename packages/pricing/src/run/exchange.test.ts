@@ -1,5 +1,5 @@
-// @layer unit. S4 Task 23 (R0, R42, AC48, AC52): the exchange route copies S8's part and refuses its three
-// reasons, with no command, over the exchange cases of S1's page-price-item-poe2.json.
+// @layer unit. The exchange route copies the part and refuses its three
+// reasons, with no command, over the exchange cases of the page-price-item-poe2.json.
 import {
   CurrencyIdSchema,
   LeagueIdSchema,
@@ -39,7 +39,7 @@ const caseOf = (
   return { unit, answer: parsed.value };
 };
 
-/** The part S8's step answers for a case: its own numbers, never recomputed here. */
+/** The part the step answers for a case: its own numbers, never recomputed here. */
 const partOf = (answer: PriceAnswer): ExchangePart => ({
   status: answer.status === 'ok' ? 'ok' : 'no-market',
   price: answer.price,
@@ -54,7 +54,7 @@ const partOf = (answer: PriceAnswer): ExchangePart => ({
   comparables: 0,
 });
 
-/** The view the fake step is handed: its content is S8's concern, only its identity is checked. */
+/** The view the fake step is handed: its content is the concern, only its identity is checked. */
 const viewOf = (): NinjaView => ({
   kind: 'missing',
   league: LEAGUE,
@@ -137,7 +137,7 @@ describe('exchange run', () => {
       expect(run.thin, name).toBe(answer.thin);
       expect(run.stack, name).toEqual(answer.stack);
       const shown = showPrice(run, unit);
-      // S21 R5: the answer also carries the run's facts and steps, empty on an exchange run. S21 R6's `alt` is
+      // The answer also carries the run's facts and steps, empty on an exchange run. the `alt` is
       // left out: the recorded answers are older than it, show-price-alt.test.ts holds its rule.
       const projected = toPriceAnswer(run, { cached: false, ageMinutes: 0, shown });
       const s1 = Object.fromEntries(
@@ -191,7 +191,7 @@ describe('exchange run', () => {
       spend: { searches: 0, fetches: 0 },
     });
 
-    // The refusal table, row by row: S8's reason, the PricingRefusal kind.
+    // The refusal table, row by row: the reason, the PricingRefusal kind.
     const rows: readonly (readonly [ExchangeRefusal, PriceRefusalReason])[] = [
       [
         {

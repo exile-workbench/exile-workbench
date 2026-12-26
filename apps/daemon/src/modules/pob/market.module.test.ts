@@ -1,4 +1,4 @@
-// @layer module. S42 R1, R3, R4, AC12, AC22, AC23, AC26: the market's commands through the pob module and the daemon's own port, over played doors with the recorded answers behind them. Nothing is sent.
+// @layer module. The market's commands through the pob module and the daemon's own port, over played doors with the recorded answers behind them. Nothing is sent.
 import { subscribe, unsubscribe } from 'node:diagnostics_channel';
 import {
   LeagueIdSchema,

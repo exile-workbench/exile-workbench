@@ -1,4 +1,4 @@
-// The DLLs a Windows binary asks for (S38 R5a): the import and the delay-load table of a PE file, and which of them are parts of the Visual C++ runtime, which a clean PC lacks. Exports importsOf, isVisualCRuntime, missingRuntimes.
+// The DLLs a Windows binary asks for: the import and the delay-load table of a PE file, and which of them are parts of the Visual C++ runtime, which a clean PC lacks. Exports importsOf, isVisualCRuntime, missingRuntimes.
 import { readFileSync } from 'node:fs';
 import { join, posix } from 'node:path';
 import { filesUnder } from './layout.mjs';
@@ -87,7 +87,7 @@ export const importsOf = (bytes) => {
 const PROGRAM = /\.(?:exe|dll|node)$/iu;
 
 /**
- * R5a: every program file of the package that needs a part of the Visual C++ runtime the package does not carry beside
+ * Every program file of the package that needs a part of the Visual C++ runtime the package does not carry beside
  * it. One whose imports cannot be read throws, naming it.
  * @param {string} dir
  * @returns {{ readonly file: string, readonly kind: string }[]}

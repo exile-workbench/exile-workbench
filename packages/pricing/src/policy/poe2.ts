@@ -1,4 +1,4 @@
-// The PoE2 LadderPolicy (S23 R18): S4's facts moved behind the seam, behaviour unchanged. Pattern: Strategy (the PoE2
+// The PoE2 LadderPolicy: the facts moved behind the seam, behaviour unchanged. Pattern: Strategy (the PoE2
 // one, `old: service-dotnet/src/Ladder/Suggest/Poe2LadderPolicy.cs`).
 import { buildQuery } from '../query/build-query.ts';
 import { depthOf } from '../rank/depth.ts';

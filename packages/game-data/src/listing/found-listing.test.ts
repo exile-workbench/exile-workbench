@@ -1,4 +1,4 @@
-// @layer module. S12b R26, AC44: a listing our own weighted search found builds the input of its item's text, over the real bundle.
+// @layer module. A listing our own weighted search found builds the input of its item's text, over the real bundle.
 import { readFixture } from '@exile-workbench/config/testing';
 import { LeagueIdSchema, parseJsonText } from '@exile-workbench/contracts';
 import { beforeAll, describe, expect, it } from 'vitest';

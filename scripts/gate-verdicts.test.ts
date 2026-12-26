@@ -1,4 +1,4 @@
-// @layer unit. S7 R18, AC19, AC20: what the gate makes of a tool's exit and output, of a selection and of its own arguments, as data.
+// @layer unit. What the gate makes of a tool's exit and output, of a selection and of its own arguments, as data.
 // The tools themselves: gate.test.ts (green), gate-static.test.ts (red).
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {

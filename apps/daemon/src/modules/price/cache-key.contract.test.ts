@@ -1,4 +1,4 @@
-// @layer unit. S12a R29, S12b R12: the price module's own-accounts key for every case of the contract fixture that
+// @layer unit. The price module's own-accounts key for every case of the contract fixture that
 // market-watch's own-key.ts is tested against too, so the two keys cannot drift apart.
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';

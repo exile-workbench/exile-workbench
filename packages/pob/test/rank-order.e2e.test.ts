@@ -1,4 +1,4 @@
-// @layer e2e. S41 AC15, AC30, T7, T9: a ranking on the real PoB gives one table in any order and on any number of engines, over a base that is the corpus's.
+// @layer e2e. A ranking on the real PoB gives one table in any order and on any number of engines, over a base that is the corpus's.
 import { loadScaledMs } from '@exile-workbench/config/testing';
 import type { Game } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';
@@ -27,7 +27,7 @@ const LINES = [
 
 const boss = (value: string): unknown => ({ kind: 'config', option: 'enemyIsBoss', value });
 
-/** At least 23 of them: the third engine starts when more than 20 wait behind the first two (S41 R31). */
+/** At least 23 of them: the third engine starts when more than 20 wait behind the first two. */
 const candidatesOf = (base: string, own: readonly Candidate[]): readonly Candidate[] => [
   ...LINES.map((line) => one(line, { kind: 'item', slot: 'Ring 1', text: ring(base, line) })),
   ...['one', 'two'].map((name) =>

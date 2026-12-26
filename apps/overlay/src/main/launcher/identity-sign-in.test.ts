@@ -1,4 +1,4 @@
-// @layer unit. S48 R40 to R43, S16 R57, R58 / AC45, AC46: the tray's identities from the ready plugins' lists, `prepare` before
+// @layer unit. The tray's identities from the ready plugins' lists, `prepare` before
 // any window, one window per identity through the named proxy, the bus ask, and the session handed to the plugin's route.
 // A fake plugin hop and a fake window builder.
 import { flush } from '@exile-workbench/config/testing';

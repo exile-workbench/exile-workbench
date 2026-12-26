@@ -1,4 +1,4 @@
-// @layer unit. S17 R29, AC28: uniqueQuote's query names the unique and its base only, never an identified state.
+// @layer unit. uniqueQuote's query names the unique and its base only, never an identified state.
 import { describe, expectTypeOf, it } from 'vitest';
 import { uniqueQuote } from './unique-quote.ts';
 

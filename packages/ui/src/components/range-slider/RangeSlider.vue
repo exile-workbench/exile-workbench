@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// RangeSlider (S15c R33): a two-thumb range over Reka UI's Slider and two typed fields, ported from the pricer's stash `ui/RangeSlider.vue`. The arithmetic is `slider.ts`.
+// RangeSlider: a two-thumb range over Reka UI's Slider and two typed fields, ported from the pricer's stash `ui/RangeSlider.vue`. The arithmetic is `slider.ts`.
 import { SliderRange, SliderRoot, SliderThumb, SliderTrack } from 'reka-ui';
 import { computed, ref, useId, useTemplateRef, watch } from 'vue';
 import { Input } from '../input/index.ts';

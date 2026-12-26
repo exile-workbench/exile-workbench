@@ -1,13 +1,13 @@
-// The drop key, drop order, relax order and droppable set (S4 R9, R10). Old repo: `src/Ladder/DropOrder.cs:99-107,
+// The drop key, drop order, relax order and droppable set. Old repo: `src/Ladder/DropOrder.cs:99-107,
 // 436-451`, `src/Ladder/Suggest/StatRanking.cs:76-92, 101-108, 126-128, 153-164`. The amulet carry list and the
-// identity rule are the run's policy's (S23 R17); PoE2's carry list is empty (`Poe2LadderPolicy.cs:91`).
+// identity rule are the run's policy's; PoE2's carry list is empty (`Poe2LadderPolicy.cs:91`).
 import { CLASS_PRIOR } from '../constants.ts';
 import { poe2Policy } from '../policy/poe2.ts';
 import type { LadderPolicy } from '../policy/types.ts';
 import type { KeyedStat, StatFilter } from '../types.ts';
 import { tierWeight } from './tier-weight.ts';
 
-/** S13 R22: the run's one key per stat (RunState.keyOf), the prior when nothing is learned. */
+/** The run's one key per stat (RunState.keyOf), the prior when nothing is learned. */
 type KeyOf = (stat: StatFilter) => KeyedStat;
 
 const CHAOS_RESISTANCE = /chaos resistance/iu;
@@ -50,7 +50,7 @@ const isAmuletCarry = (
   return hash !== undefined && carry.has(hash);
 };
 
-/** The run's policy and the item's category, read for the amulet carry list (S23 R19). */
+/** The run's policy and the item's category, read for the amulet carry list. */
 type CarryOf = { readonly policy: LadderPolicy; readonly category: string | null };
 
 /** `CLASS_PRIOR[class] * tierWeight(stat, depth)`: smaller is dropped earlier. */
@@ -101,9 +101,9 @@ export const relaxOrder = (stats: readonly StatFilter[], keyOf: KeyOf): StatFilt
   sortedBy(stats, keyOf, 'descending');
 
 /**
- * The active stats in drop order minus identity stats. The 2-active floor of R10 is the drop rung's
+ * The active stats in drop order minus identity stats. The 2-active floor is the drop rung's
  * count (`SuggestLadder.Walk.cs:385-387`), not a cut of this set: an empty set picks the identity budget
- * and dial path (R11, R12).
+ * and dial path.
  */
 export const droppableSet = (
   active: readonly StatFilter[],

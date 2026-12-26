@@ -1,4 +1,4 @@
-//! Windows' text recognition (`Windows.Media.Ocr`) behind the [`Reader`] port (S39 R8).
+//! Windows' text recognition (`Windows.Media.Ocr`) behind the [`Reader`] port.
 use crate::output::{ErrorCode, Failure};
 use crate::picture::Picture;
 use crate::png::bitmap_of;
@@ -8,7 +8,7 @@ use windows::Media::Ocr::{OcrEngine, OcrResult};
 use windows::core::{Error, HSTRING, Result as WindowsResult};
 
 /// The one language read, never the user's profile languages: the Russian recogniser answers
-/// Cyrillic letters for English names (S39, the probe).
+/// Cyrillic letters for English names (the probe).
 const LANGUAGE: &str = "en-US";
 
 /// The recogniser that comes with Windows.

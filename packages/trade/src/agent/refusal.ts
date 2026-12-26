@@ -1,10 +1,10 @@
-// S34 R6 (X135), S35 R5, R7, R8: every door failure and the one mapper to its status, headers and body; GGG text is scrubbed before it is cut.
+// Every door failure and the one mapper to its status, headers and body; GGG text is scrubbed before it is cut.
 import type { AgentPriceRefusal, Game, Spend } from '@exile-workbench/contracts';
 import { NOT_SENT_RETRY_MS } from '../bank/constants.ts';
 import type { RefusalReason } from '../bank/types.ts';
 import { scrub } from '../session/scrub.ts';
 
-/** A message or what holds GGG's or a transport's text: it is scrubCut before it is put here (S35 R5). */
+/** A message or what holds GGG's or a transport's text: it is scrubCut before it is put here. */
 export type AgentFailure =
   | { readonly kind: 'bank-refused'; readonly retryAfterMs: number; readonly detail: RefusalReason }
   | { readonly kind: 'ggg-429'; readonly retryAfterSec: number }
@@ -51,7 +51,7 @@ const ONE_SENDER = {
 const storeText = (game: Game, reason: string): string =>
   game === 'poe1' ? 'archive unreachable' : `the poe2 archive is unavailable: ${reason}`;
 
-// One row per kind, S34 R6's table plus R1, R4 and S35 R7, R8's; a new kind fails the compile here.
+// One row per kind, the table; a new kind fails the compile here.
 const rowOf = (f: AgentFailure): Row => {
   switch (f.kind) {
     case 'bank-refused':
@@ -96,7 +96,7 @@ const rowOf = (f: AgentFailure): Row => {
   }
 };
 
-/** The one mapper (X135): a door's failure to its answer; `spend` rides along only when the run paid (S1:220). */
+/** The one mapper: a door's failure to its answer; `spend` rides along only when the run paid. */
 export const toAgentAnswer = (failure: AgentFailure, spend?: Spend): AgentAnswer => {
   const row = rowOf(failure);
   const retry = row.retryAfterSec;

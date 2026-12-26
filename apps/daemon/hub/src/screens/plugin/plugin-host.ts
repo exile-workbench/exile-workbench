@@ -1,4 +1,4 @@
-// The plugin page host (S48 R13, R31, R32, D-S48-5, ADR-0013): the Hub's one computed import, of a plugin page from its hashed URL on the Hub's own origin, and the hubApi the page gets: fetch held to `/hub/data/plugin-<name>/`, subscribe held to the bus kinds `plugin.<name>.`. A slot's view also gets its game and query, and is told when it is left.
+// The plugin page host (ADR-0013): the Hub's one computed import, of a plugin page from its hashed URL on the Hub's own origin, and the hubApi the page gets: fetch held to `/hub/data/plugin-<name>/`, subscribe held to the bus kinds `plugin.<name>.`. A slot's view also gets its game and query, and is told when it is left.
 import type { BusFrame } from '@exile-workbench/contracts';
 import type { PluginView } from '@exile-workbench/contracts/plugins';
 import { inject, onUnmounted, type InjectionKey } from 'vue';
@@ -21,7 +21,7 @@ export const PAGE_LOADER: InjectionKey<PageLoader> = Symbol('PAGE_LOADER');
 /** The provided loader, else the real import. Taken once in setup. */
 export const usePageLoader = (): PageLoader => inject(PAGE_LOADER, importPage);
 
-/** R32: a signal per try of the calling component's page: it aborts when the next try starts and once the component is gone, where no other try starts. */
+/** A signal per try of the calling component's page: it aborts when the next try starts and once the component is gone, where no other try starts. */
 export const usePageTries = (): (() => AbortSignal) => {
   const current = { leaving: new AbortController() };
   onUnmounted(() => {
@@ -44,7 +44,7 @@ export type PageAnswer =
 
 const ORIGIN = 'https://hub.invalid';
 
-/** R13: a path that leaves the plugin's prefix (`..`, an absolute URL) is refused before any call. R32: its listeners end with the page's place. */
+/** A path that leaves the plugin's prefix (`..`, an absolute URL) is refused before any call. Its listeners end with the page's place. */
 export const hubApiFor = (
   name: string,
   deps: Pick<HubDeps, 'fetch' | 'on'>,
@@ -80,13 +80,13 @@ export const hubApiFor = (
 const messageOf = (error: unknown): string =>
   error instanceof Error ? error.message : String(error);
 
-/** R13: the line a screen shows for a page that failed. */
+/** The line a screen shows for a page that failed. */
 export const failedLine = (why: unknown): string => `This plugin's page failed: ${messageOf(why)}`;
 
 type PageTarget = {
   readonly element: HTMLElement;
   readonly api: HubApi;
-  /** R31: handed to a slot's view only; a plugin's own page keeps its two arguments. */
+  /** Handed to a slot's view only; a plugin's own page keeps its two arguments. */
   readonly view: PluginView | undefined;
   /** Aborts when the page's place is gone. */
   readonly left: AbortSignal;
@@ -104,7 +104,7 @@ const mountOf = (module: unknown): ((target: PageTarget) => unknown) | null => {
     : null;
 };
 
-// R31, R32: the function a view's mount answered, called once when the view is left, at once when it was left already.
+// The function a view's mount answered, called once when the view is left, at once when it was left already.
 const callWhenLeft = (leave: unknown, left: AbortSignal): void => {
   if (typeof leave !== 'function') {
     return;
@@ -123,7 +123,7 @@ const callWhenLeft = (leave: unknown, left: AbortSignal): void => {
   }
 };
 
-/** R13: the imported page's default export `mount(element, hubApi)`, for a view `mount(element, hubApi, view)`, run; answers why its shape or mount failed, null when it stands. */
+/** The imported page's default export `mount(element, hubApi)`, for a view `mount(element, hubApi, view)`, run; answers why its shape or mount failed, null when it stands. */
 export const mountPluginPage = async (
   module: unknown,
   target: PageTarget,

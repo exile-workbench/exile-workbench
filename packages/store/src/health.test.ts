@@ -1,4 +1,4 @@
-// @layer unit. S5 R21, AC42, AC43: the writable check (batch retry, free bytes, probe append) and health() from memory only.
+// @layer unit. The writable check (batch retry, free bytes, probe append) and health() from memory only.
 import { describe, expect, it } from 'vitest';
 import { FakeMonoClock, FakeWallClock, fakeStoreClocks } from '../testing/fake-clocks.ts';
 import { MemoryArchive } from '../testing/memory-archive.ts';

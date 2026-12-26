@@ -1,4 +1,4 @@
-// The start's real ports (S24 R19-R21, S6 R28): this process's arguments, the open windows, the choice file's disk, the process list and Electron's question box. Exports systemStartPorts.
+// The start's real ports: this process's arguments, the open windows, the choice file's disk, the process list and Electron's question box. Exports systemStartPorts.
 import electron from 'electron';
 import { builtKoffi, createOpenWindows } from '../../adapters/open-windows.ts';
 import { GAME_WINDOW_NAMES } from '../host-config.ts';

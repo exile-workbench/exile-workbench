@@ -1,4 +1,4 @@
-// @layer unit. S15b AC26, R23: the Sales screen files read the daemon only through the shell's read seam, never a network API of their own.
+// @layer unit. The Sales screen files read the daemon only through the shell's read seam, never a network API of their own.
 import { readdirSync, readFileSync } from 'node:fs'; // eslint-disable-line no-restricted-imports, local/unit-layer-io -- reads only: the folder's own sources are the subject, no fixture
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -20,7 +20,7 @@ describe('sales screen files', () => {
     );
     expect(hits).toEqual([]);
 
-    // D-S15b-X2: the shell is imported relatively; the screen reads through HUB_DEPS, whose read is hubRead.
+    // The shell is imported relatively; the screen reads through HUB_DEPS, whose read is hubRead.
     const screen = files.find((f) => f.name === 'SalesScreen.vue')?.text ?? '';
     const hubReadImports = [...screen.matchAll(/import[^;]*\bhubRead\b[^;]*from '([^']+)'/g)].map(
       (m) => m[1],

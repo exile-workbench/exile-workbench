@@ -1,4 +1,4 @@
-// @layer unit. S40 R29 / AC58: which item text POST /pob/waystone takes, and that its answer keeps every state apart.
+// @layer unit. Which item text POST /pob/waystone takes, and that its answer keeps every state apart.
 import { readFixture } from '@exile-workbench/config/testing';
 import { describe, expect, it } from 'vitest';
 import { isWaystone, WaystoneDangerSchema, WaystoneRequestSchema } from './waystone-danger.ts';

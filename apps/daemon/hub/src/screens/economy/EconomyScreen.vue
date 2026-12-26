@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// The Economy screen (S15c R19 to R28, R30, R32): the category list, the controls and the paged table over GET /hub/data/economy/lines. Every rule is economy-view.ts's, economy-format.ts's or the range slider's.
+// The Economy screen: the category list, the controls and the paged table over GET /hub/data/economy/lines. Every rule is economy-view.ts's, economy-format.ts's or the range slider's.
 import {
   EconomyAnswerSchema,
   type EconomyAnswer,
@@ -71,7 +71,7 @@ const deps = useHubDeps();
 
 const { unit, units, pick: unitPick } = useEconomyUnit(() => props.game);
 
-// A block, a price range and a unit belong to one game's market (S31 R4).
+// A block, a price range and a unit belong to one game's market.
 useGameOwnKeys(['category', 'min', 'max', 'unit']);
 const category = useQueryState('category', '', asCategory);
 const q = useQueryState('q', '', asSearch);
@@ -92,7 +92,7 @@ const controls = computed((): EconomyControls => ({
 const walk = shallowRef<EconomyWalk>(emptyWalk());
 const answer = shallowRef<EconomyAnswer | null>(null);
 const failure = ref<string | null>(null);
-// Page reads only (the walk's first page and the next pages): a poll or resync leaves it alone (B-W2).
+// Page reads only (the walk's first page and the next pages): a poll or resync leaves it alone.
 const pageInFlight = ref(false);
 const now = ref(nowMs());
 const unmounted = ref(false);
@@ -122,7 +122,7 @@ const {
 const perUnit = computed(() =>
   answer.value === null ? null : unitChaos(unit.value, answer.value),
 );
-// R25: the unit the table paints in; a pass with no such rate paints chaos.
+// The unit the table paints in; a pass with no such rate paints chaos.
 const shownUnit = computed(() =>
   perUnit.value === null
     ? { name: 'c' as const, chaos: 1 }
@@ -152,7 +152,7 @@ const pathOf = (offset: number, of = controls.value): string => {
   return `/hub/data/economy/lines?${new URLSearchParams(pairs).toString()}`;
 };
 
-// One answer of the token it was asked under: a stale or post-unmount answer writes nothing (R20).
+// One answer of the token it was asked under: a stale or post-unmount answer writes nothing.
 const settle = (
   r: HubRead<EconomyAnswer>,
   token: number,
@@ -198,7 +198,7 @@ const startWalk = (): void => {
   ask(0, (w, rows) => applyPage(w, rows, w.token), 'page').catch(fail);
 };
 
-// R21: the next page unless one is in flight or the walk is done.
+// The next page unless one is in flight or the walk is done.
 const nextPage = (): void => {
   if (pageInFlight.value || walk.value.done || answer.value === null) {
     return;
@@ -206,7 +206,7 @@ const nextPage = (): void => {
   ask(walk.value.offset, (w, rows) => applyPage(w, rows, w.token), 'page').catch(fail);
 };
 
-// R22: page 1 again, merged into the held walk; with none held, a walk, unless its first page is under way.
+// Page 1 again, merged into the held walk; with none held, a walk, unless its first page is under way.
 const pollPage = (): void => {
   if (walk.value.rows.length > 0) {
     ask(0, mergePollPage, 'poll').catch(fail);
@@ -223,7 +223,7 @@ const retry = (): void => {
   }
 };
 
-// S31 R4: nothing of the old game stays, a floor still settling included; the toggle dropped its block and range from the address, and Back brings the other entry's own. Declared before the question's watch, so a switch walks once.
+// Nothing of the old game stays, a floor still settling included; the toggle dropped its block and range from the address, and Back brings the other entry's own. Declared before the question's watch, so a switch walks once.
 watch(
   () => props.game,
   () => {
@@ -238,7 +238,7 @@ watch(
   startWalk,
 );
 
-// R23: the same column flips, another starts asc for text and desc for numbers.
+// The same column flips, another starts asc for text and desc for numbers.
 const onSort = (key: EconomySort): void => {
   if (key === sort.value) {
     dir.value = dir.value === 'asc' ? 'desc' : 'asc';

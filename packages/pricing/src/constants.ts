@@ -1,4 +1,4 @@
-// The spec's Constants table (S4): each name with its value, evidence paths name the old repo.
+// The constants: each name with its value; an evidence path names a file of the old pricer.
 
 /** Searches per click (`src/Ladder/Suggest/SuggestLadder.cs:27`). */
 export const MAX_SEARCHES = 5 as const;
@@ -49,9 +49,6 @@ export const MARKET_ASK_QUANTILE = 0.33 as const;
 /** An ask at most this many days old is fresh, inclusive (`src/Store/ListingAge.cs:18`). */
 export const FRESH_MAX_DAYS = 2 as const;
 
-/** `src/Ladder/Suggest/SoftenMin.cs:19`. */
-export const SOFTEN_FACTOR = 0.85 as const;
-
 /** Soften steps, each measured from the original min (`SoftenMin.cs:24-34`). */
 export const STEPS_EMPTY = [0.5, 0.25] as const;
 export const STEPS_THIN = [0.85, 0.5] as const;
@@ -81,24 +78,20 @@ export const TIER_WEIGHT = {
 
 /** The exact path: one search, one page of this many ids (`src/Ladder/Suggest/ExactSuggest.cs:20-23`). */
 export const EXACT_PAGE_SIZE = 10 as const;
-export const EXACT_SEARCHES = 1 as const;
-
-/** The exact path with its stat-less fallback (`src/Workers/AgentPricer.cs:283, 327`). */
-export const EXACT_FALLBACK_SEARCHES = 2 as const;
 
 /**
- * R48: a currency whose cheapest hidden ask could cost less than this share of the page's price is asked for alone.
+ * A currency whose cheapest hidden ask could cost less than this share of the page's price is asked for alone.
  * Under 1, so an ask that would barely move the price buys no search.
  */
 export const SWEEP_PRICE_SHARE = 0.9 as const;
 
 /**
- * R48: the largest error of the trade site's currency order a sweep looks behind. The errors measured were about 4 to 30
+ * The largest error of the trade site's currency order a sweep looks behind. The errors measured were about 4 to 30
  * times; past this factor the cheap ask that would have to be hidden is bait or a broken rate, not the market.
  */
 export const MAX_ORDER_ERROR = 50 as const;
 
-/** R48: the currency sweep's own searches per run, beside the search budget (`MAX_SEARCHES`). */
+/** The currency sweep's own searches per run, beside the search budget (`MAX_SEARCHES`). */
 export const MAX_SWEEP_SEARCHES = 2 as const;
 
 /** At most this many `excludeListingIds` (`tfx/agent-price-item-poe2.json` comment). */

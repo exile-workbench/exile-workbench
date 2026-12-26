@@ -1,11 +1,11 @@
-// The handed migration folders (S5 R3, R5): the store's own folder first, then each module's in registry order.
+// The handed migration folders: the store's own folder first, then each module's in registry order.
 import { fileURLToPath } from 'node:url';
 import type { MigrationFolder } from '@exile-workbench/store';
 import { storeMigrationFolder } from '@exile-workbench/store/codegen';
 
 const folderOf = (relative: string): string => fileURLToPath(new URL(relative, import.meta.url));
 
-/** Every migration folder the daemon hands the store, in apply order. Later plans append their module's folder. */
+/** Every migration folder the daemon hands the store, in apply order. */
 export const migrationFolders = (): MigrationFolder[] => [
   storeMigrationFolder,
   { module: 'price', dir: folderOf('./modules/price/migrations') },

@@ -1,4 +1,4 @@
-// @layer unit. S38 R11, R12, AC8: each of Velopack's four arguments ends with exit 0 at once and never loads the main module, every other start loads it once. Fakes only.
+// @layer unit. Each of Velopack's four arguments ends with exit 0 at once and never loads the main module, every other start loads it once. Fakes only.
 import { describe, expect, it } from 'vitest';
 import { boot, velopackArgument, type BootHost } from './boot.ts';
 

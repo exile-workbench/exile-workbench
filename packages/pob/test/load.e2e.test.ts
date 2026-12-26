@@ -1,4 +1,4 @@
-// @layer e2e. S40 AC6, AC7, AC27, AC28, AC41, AC56: `load` and what follows it on the real PoB, read as a caller reads it.
+// @layer e2e. `load` and what follows it on the real PoB, read as a caller reads it.
 import { readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { deflateSync } from 'node:zlib';
@@ -127,7 +127,7 @@ describe('writes', () => {
       await withFolder(async (dir) => {
         const file = join(dir, 'A build, Björn.xml');
         writeFileSync(file, xmlOf('p2-made-stages'));
-        // `load` and `change` hold their builds and keep the line of them (S43 R10), all else is none of theirs.
+        // `load` and `change` hold their builds and keep the line of them, all else is none of theirs.
         const module = join(dir, 'data', 'pob');
         const [builds, lines] = [join(module, 'builds'), join(module, 'lines')];
         const mayWrite = (line: string): boolean =>

@@ -1,4 +1,4 @@
-// @layer unit. S15b AC28, R25: Sales mounted with game poe1 reads its game's ledger (S31 R2), and with poe2 paints its ledger from recorded answers, over a HUB_DEPS fake.
+// @layer unit. Sales mounted with game poe1 reads its game's ledger, and with poe2 paints its ledger from recorded answers, over a HUB_DEPS fake.
 // @vitest-environment happy-dom
 import { readFileSync } from 'node:fs'; // eslint-disable-line no-restricted-imports, local/unit-layer-io -- a read only: the contracts' recorded answers, as the shell's tests read them
 import { join } from 'node:path';

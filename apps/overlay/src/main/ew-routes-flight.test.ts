@@ -92,7 +92,7 @@ describe('price asks in flight', () => {
       200,
       false,
     ]);
-    // D1 review W1: the answered count grows by the /ew/price answer only, so the poll can hold off after it.
+    // The answered count grows by the /ew/price answer only, so the poll can hold off after it.
     expect(routes.answered()).toBe(1);
   });
 });

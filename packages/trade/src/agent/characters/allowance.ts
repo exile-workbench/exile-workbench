@@ -1,5 +1,5 @@
-// S35 R7 (`old: Budget/AgentCharacterAllowance.cs:3-40`): one allowance for both games' character doors, at most 20 GGG
-// calls in a rolling hour on the monotonic clock and one character request at a time. Memory only (the failure matrix).
+// One allowance for both games' character doors: at most 20 GGG calls in a rolling hour on the monotonic clock and one
+// character request at a time (`old: Budget/AgentCharacterAllowance.cs:3-40`). Memory only: a restart starts a new hour.
 const CHARACTER_CALLS_PER_HOUR = 20;
 const WINDOW_MS = 3_600_000;
 
@@ -10,13 +10,13 @@ export type CharacterAllowance = {
   readonly cap: typeof CHARACTER_CALLS_PER_HOUR;
   /** The calls GGG was asked for inside the window (`/v1/status.agent.characterCallsThisHour`). */
   readonly callsThisHour: () => number;
-  /** R7: room for `need` more calls now, else the whole seconds until enough leave the window (at least 1). */
+  /** Room for `need` more calls now, else the whole seconds until enough leave the window (at least 1). */
   readonly admit: (need: number) => CharacterAdmission;
   /** One call GGG was asked for; a refusal and a replayed half never come here. */
   readonly count: () => void;
-  /** R7: one character request in flight; the next starts when the previous settles. */
+  /** One character request in flight; the next starts when the previous settles. */
   readonly exclusive: <T>(run: () => Promise<T>) => Promise<T>;
-  /** Requests queued behind the one in flight (review W5: the door refuses a fifth waiting one). */
+  /** Requests queued behind the one in flight (the door refuses a fifth waiting one). */
   readonly waiting: () => number;
 };
 

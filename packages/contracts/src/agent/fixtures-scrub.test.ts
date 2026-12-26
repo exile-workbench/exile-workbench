@@ -1,4 +1,4 @@
-// @layer unit. S34 R25 / AC25, S35 R6, R13, R14: every M3d agent schema parses its scrubbed fixture, and no agent fixture holds a name that is not a placeholder.
+// @layer unit. Every agent schema parses its scrubbed fixture, and no agent fixture holds a name that is not a placeholder.
 import { readFixture } from '@exile-workbench/config/testing';
 import { describe, expect, it } from 'vitest';
 import { AGENT_M3D_FILES } from '../../fixtures/agent-m3d-parse.ts';
@@ -68,7 +68,7 @@ const unscrubbed = (value: unknown, at: string): string[] => {
   return badName ? [...found, `${at}/name=${name}`] : found;
 };
 
-/** Every agent fixture: M1's three and M3d's eight. */
+/** Every agent fixture. */
 const AGENT_FILES = [
   'agent-trade-search.json',
   'agent-price-item-poe2.json',

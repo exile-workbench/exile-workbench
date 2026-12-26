@@ -1,4 +1,4 @@
-// @layer unit. S16 R34, AC36 (amended 09.12.2026): main's 502 with a starting or restarting daemon is the calm starting view (a muted chip, a line from the typed state), a failed one stays the red fault view.
+// @layer unit. main's 502 with a starting or restarting daemon is the calm starting view (a muted chip, a line from the typed state), a failed one stays the red fault view.
 // @vitest-environment happy-dom
 import { mount } from '@vue/test-utils';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';

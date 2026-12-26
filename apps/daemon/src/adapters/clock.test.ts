@@ -1,4 +1,4 @@
-// @layer module (the real timers of the adapter). S8 final review W2: the jitter lives in the clock adapter and stays in [0, 1). S6 Task 30: runId and the abortable sleep.
+// @layer module (the real timers of the adapter). The jitter lives in the clock adapter and stays in [0, 1). runId and the abortable sleep.
 import { describe, expect, it } from 'vitest';
 import { createClock, nextMacrotask } from './clock.ts';
 

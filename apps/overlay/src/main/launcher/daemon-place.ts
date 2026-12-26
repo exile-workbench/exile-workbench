@@ -1,4 +1,4 @@
-// placeOf reads the daemon-place.json the daemon holding daemon.lock wrote. ownReusedDaemon (S38 R17): whether a daemon this overlay found running is its own copy's: the same commit by /status and the same folder by the daemon-place.json its process writes once it holds daemon.lock. Answers the question whether that process still runs.
+// placeOf reads the daemon-place.json the daemon holding daemon.lock wrote. ownReusedDaemon: whether a daemon this overlay found running is its own copy's: the same commit by /status and the same folder by the daemon-place.json its process writes once it holds daemon.lock. Answers the question whether that process still runs.
 import { dirname, join, win32 } from 'node:path';
 import { parseJson, type Result } from '@exile-workbench/contracts';
 import {

@@ -1,4 +1,4 @@
-// S43 R15, R20: GET /v1/agent/build-site: R3's strict query, then the module's one link door. Its refusal has a code of its own
+// GET /v1/agent/build-site: the strict query, then the module's one link door. Its refusal has a code of its own
 // for the reader, so it registers on the scope as serveQueryDoor does and sends that body. No deadline here: the door ends by itself.
 import {
   AgentBuildSiteAnswerSchema,

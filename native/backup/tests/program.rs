@@ -1,5 +1,4 @@
-//! Acceptance tests over the built `ew-backup` binary in temp folders (S9 R6, R7, R15, R16,
-//! R37, R43: AC10, AC12, AC22, AC23, AC62, AC63), and over both games' files (S26 AC1, AC3).
+//! Acceptance tests over the built `ew-backup` binary in temp folders, and over both games' files.
 mod common;
 
 use common::{
@@ -15,9 +14,9 @@ use std::time::Duration;
 
 /// The deadline of a run over a small data folder.
 const RUN: Duration = Duration::from_secs(60);
-/// The deadline of a run that copies AC23's 64 MiB file at 8 MiB/s, read-back included.
+/// The deadline of a run that copies the 64 MiB file at 8 MiB/s, read-back included.
 const BIG_RUN: Duration = Duration::from_secs(180);
-/// AC23's archive day file: the pace keeps its copy running for seconds.
+/// The archive day file: the pace keeps its copy running for seconds.
 const BIG_BYTES: usize = 64 * 1_048_576;
 
 /// Every final name under the backup folder passes its check: the archive copy equals its
@@ -246,7 +245,7 @@ fn a_backup_dir_that_is_a_link_to_an_absent_folder_under_archive_is_refused_by_t
     let before = listing(&root)?;
     let ran = run(&folder.argv(&link), &root, RUN)?;
     assert_stopped(&ran, "backup.target_unavailable");
-    // The guard's refusal, not the OS failing the folder's creation later (N1).
+    // The guard's refusal, not the OS failing the folder's creation later.
     let why = ran
         .event("backup.target_unavailable")
         .and_then(|line| line["why"].as_str());
@@ -272,7 +271,7 @@ fn the_file_guard_refuses_a_write_through_a_link_inside_the_backup_folder_to_an_
     let junction = Junction::new(&link, &folder.data.join("absent"))?;
     let fs = StdFs::new(&folder.data, &backup)?;
     let lock = link.join("backup.lock");
-    // C1: the guard must not read a dangling link as the lexical path under the backup folder.
+    // The guard must not read a dangling link as the lexical path under the backup folder.
     let refused = fs.admit_write(&lock);
     assert_eq!(refused, Err(FsError::Unjudgeable(link.clone())));
     let text = refused.err().ok_or("admitted")?.to_string();
@@ -296,7 +295,7 @@ fn a_link_planted_at_the_lock_path_creates_nothing_under_the_data_folder() -> Te
     let backup = folder.root().join("backups");
     std::fs::create_dir_all(&backup)?;
     let planted = folder.data.join("planted.lock");
-    // A file symlink, as the review planted it (needs Developer Mode or the symlink right).
+    // A file symlink (needs Developer Mode or the symlink right).
     let link = backup.join("backup.lock");
     std::os::windows::fs::symlink_file(&planted, &link)?;
     let before = listing(&folder.data)?;
@@ -315,7 +314,7 @@ fn the_lock_never_follows_a_link_at_its_path() -> TestResult {
     let planted = folder.data.join("planted.lock");
     let lock = folder.root().join("backup.lock");
     std::os::windows::fs::symlink_file(&planted, &lock)?;
-    // Taken or refused, the open lands on the link itself, never on its target (C1).
+    // Taken or refused, the open lands on the link itself, never on its target.
     drop(ew_backup::lock::hold(&lock));
     assert!(std::fs::symlink_metadata(&planted).is_err());
     std::fs::remove_file(&lock)?;

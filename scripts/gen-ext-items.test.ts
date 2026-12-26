@@ -1,4 +1,4 @@
-// @layer module. S33 R20: what gen-ext-items records of the game's exports (whose lines, which are left out, GGG's markup read as the item shows it), on inline inputs, and the script itself without its inputs.
+// @layer module. What gen-ext-items records of the game's exports (whose lines, which are left out, GGG's markup read as the item shows it), on inline inputs, and the script itself without its inputs.
 import { fileURLToPath } from 'node:url';
 import { afterEach, describe, expect, it } from 'vitest';
 import { runScript, tempFolders } from '../apps/overlay/build/fake-vendor.ts';

@@ -1,4 +1,4 @@
-// @layer unit. S37 AC3, AC11 (R2, R3): the newest ended hour first, one hour earlier per 404, at most 4 requests, a refused
+// @layer unit. The newest ended hour first, one hour earlier per 404, at most 4 requests, a refused
 // grant or a failed answer ends the cycle; every send is observed on the `cdn` family, a GET to GGG's CDN with no cookie.
 import { readFixture } from '@exile-workbench/config/testing';
 import type { BankRequest, Grant, ObserveInput, TradeTransport } from '@exile-workbench/trade';

@@ -1,8 +1,8 @@
-// @layer unit. S4 AC46 (R11-R24, R31-R33): the game-neutral synthetic cases of the old `full-ladder.json` replay their
+// @layer unit. The game-neutral synthetic cases of the old `full-ladder.json` replay their
 // ordered market script against a PoE2 stat set of the same shape (`testing/poe2-statset.ts`), and every number that
-// does not depend on the stat text equals the old run's. The archived PoE1 cases (`Allflame`) are not replayed (M3).
+// does not depend on the stat text equals the old run's. The archived PoE1 cases (`Allflame`) are not replayed.
 // lift-verified 2026-10-31 max-lines fires once without it (434 counted lines)
-/* eslint-disable max-lines -- S4's replay and S13's oracle cases share one case market and replay driver; a second file would copy them */
+/* eslint-disable max-lines -- the replay and the oracle cases share one case market and replay driver; a second file would copy them */
 import {
   CurrencyIdSchema,
   LeagueIdSchema,
@@ -32,24 +32,23 @@ type LadderInput = NonNullable<Case['input']>;
 type OldStep = NonNullable<Case['result']>['steps'][number];
 
 const RUN_ID = 'b'.repeat(32);
-// The old cases price in chaos with a divine rate of 349.7 chaos; PoE2 also needs an exalted rate before any search
-// (R2). No replayed ask is in exalted, so its value moves no number. The old pricer had no currency sweep (R48): an exalted
+// The old cases price in chaos with a divine rate of 349.7 chaos; PoE2 also needs an exalted rate before any search. No replayed ask is in exalted, so its value moves no number. The old pricer had no currency sweep: an exalted
 // as dear as a divine leaves no page of a case suspicious, so its tape and spend are the old ones.
 const DIVINE_CHAOS = 349.7;
 const EXALTED_CHAOS = DIVINE_CHAOS;
 
 /**
  * The three cases whose final page prices nothing (every ask own, or in an orb with no rate) while the search names more
- * matches than the page: any ask is cheaper than no price, so R48 asks twice more. Their rungs stay the old ones.
+ * matches than the page: any ask is cheaper than no price, so the sweep asks twice more. Their rungs stay the old ones.
  */
 const SWEPT_CASES: readonly string[] = [
   'identity-relaxed-all-at-once',
   'own-listings-emptied-the-set',
   'unconvertible-currency-refusal',
 ] as const;
-// trade2 answers 10 ids per fetch request (S3 X15); the old tape counted those requests.
+// trade2 answers 10 ids per fetch request; the old tape counted those requests.
 const IDS_PER_REQUEST = SUBSET_PAGE;
-// A trade2 `error` body on a search is an HTTP 400 `query` error (S3 `TradeError`).
+// A trade2 `error` body on a search is an HTTP 400 `query` error.
 const QUERY_ERROR_STATUS = 400;
 
 const caseOf = (name: string): Case => {
@@ -88,7 +87,7 @@ const expiredIdsOf = (input: LadderInput): readonly string[] => {
 const PagesSchema = z.looseObject({ pages: z.array(z.array(z.string())).optional() });
 
 /**
- * S13 AC30: an id the old run fetched (`pages`) with no row in `listings` came back as a bare listing (the oracle
+ * An id the old run fetched (`pages`) with no row in `listings` came back as a bare listing (the oracle
  * cases' count pages: no price, no item, so every listing abstains). Every other id answers its listing.
  */
 const bareListingsOf = (
@@ -122,7 +121,7 @@ const marketOf = (c: Case, input: LadderInput): ((command: Command) => Answer) =
   let searches = 0;
   return (command) => {
     if (command.kind === 'fetch' && expired.has(command.queryId)) {
-      // The case's query expired before its page was fetched: trade2 answers the call with no listing (R40).
+      // The case's query expired before its page was fetched: trade2 answers the call with no listing.
       return {
         ok: true,
         value: {
@@ -198,8 +197,8 @@ const RequestStatsSchema = z.looseObject({
 });
 
 /**
- * S13 AC28: the case's `liquidity` rows as the run's view, each old `stat_id` mapped to the PoE2 stat set's trade id
- * at the same rung-0 position (the first search's filter order). Every other case is the M1 path (no member).
+ * The case's `liquidity` rows as the run's view, each old `stat_id` mapped to the PoE2 stat set's trade id
+ * at the same rung-0 position (the first search's filter order). Every other case has no such member.
  */
 const liquidityOf = (
   c: Case,
@@ -265,11 +264,10 @@ const fetchRequests = (commands: readonly Command[]): number =>
     0,
   );
 
-// The old tape's first row was `strict`; S4 names it `rung0`. The other kinds are the same words.
+// The old tape's first row was `strict`; ours is `rung0`. The other kinds are the same words.
 const kindOf = (old: string): string => (old === 'strict' ? 'rung0' : old);
 
-// The ladder's verdict set of the spec's PriceRun table (`steps` row) and AC46: R17 `quorum`, R21 `floor`, R23
-// `swap-refused`. The old tape's other annotations (`anchor`, `priced`, `stale`, `insufficient`) read as none.
+// The ladder's verdict set. The old tape's other annotations (`anchor`, `priced`, `stale`, `insufficient`) read as none.
 const S4_VERDICTS = ['quorum', 'floor', 'swap-refused'] as const;
 const verdictOf = (old: OldStep): string | null => {
   const kind = old.verdict?.kind;
@@ -302,7 +300,7 @@ type SubsetNumbers = {
   readonly failed?: boolean;
 };
 
-/** The floor numbers S1's `Floor` holds (R33): band, labels counted, subsets, presence-only, the 5 cheapest asks. */
+/** The floor numbers `Floor` holds: band, labels counted, subsets, presence-only, the 5 cheapest asks. */
 type FloorNumbers = {
   readonly low: number;
   readonly high: number;
@@ -332,7 +330,7 @@ const floorNumbers = (floor: PriceRun['floor']): FloorNumbers | null =>
       };
 
 // The old floor's loose members (the loader's schema keeps band, median, comparables and total by name). Its median,
-// comparables and total have no member on S1's `Floor`: R33 takes the run's headline numbers from the anchor page.
+// comparables and total have no member on `Floor`: the finish takes the run's headline numbers from the anchor page.
 type OldFloor = NonNullable<NonNullable<Case['result']>['floor']> & {
   readonly droppedIdentity?: readonly string[];
   readonly presenceOnly?: boolean;
@@ -382,7 +380,7 @@ describe('full-ladder replay', () => {
 
       const old = c.result;
       if (old === undefined) {
-        // The old ladder threw; S4 answers a refusal or a `no-market` run (spec table, R24, R37, R38, R40): the last
+        // The old ladder threw; ours answers a refusal or a `no-market` run: the last
         // describe block pins which.
         return;
       }
@@ -405,8 +403,8 @@ describe('full-ladder replay', () => {
       ).toStrictEqual(old.steps.map((step) => tapeRow(step)));
       expect(run.spend.searches).toBe(old.searchesUsed);
       expect(run.status).toBe(old.status);
-      // The old result kept a withheld band in `band`; S4 moves it to `info` (R32, R34). A thin anchor's info holds
-      // the relaxed band and the identical asks (D-173): the old anchored band is R31's over them.
+      // The old result kept a withheld band in `band`; ours moves it to `info`. A thin anchor's info holds
+      // the relaxed band and the identical asks: the old anchored band is the band over them.
       const withheld = run.info === null ? null : { low: run.info.low, high: run.info.high };
       const asks = run.info?.asks?.map((ask) => ask.chaos);
       const info = withheld === null || asks === undefined ? withheld : applyAnchor(withheld, asks);
@@ -451,7 +449,7 @@ describe('full-ladder replay', () => {
     const oldDropped = OldDroppedSchema.parse(c.result?.steps[1] ?? {}).dropped;
     const batch = run.steps[1];
     const stats = poe2StatSet(name);
-    // D-S13a-X3: every boots line of the PoE2 shape has the same prior and goodness, so the four learned keys tie and
+    // Every boots line of the PoE2 shape has the same prior and goodness, so the four learned keys tie and
     // the batch takes the first two in input order. The old PoE1 priors and rolls put chaos and life first; the count
     // and every total are the case's, the positions are the PoE2 tie rule.
     const mapped = stats.slice(0, oldDropped?.length ?? 0).map((stat) => stat.text);

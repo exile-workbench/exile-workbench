@@ -1,4 +1,4 @@
-// @layer e2e. S43 R33 to R38, AC25, AC31, AC32, AC68: `compare` on the real PoB, each column and each piece against the numbers of a build that was changed by hand to the same state.
+// @layer e2e. `compare` on the real PoB, each column and each piece against the numbers of a build that was changed by hand to the same state.
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { loadScaledMs } from '@exile-workbench/config/testing';

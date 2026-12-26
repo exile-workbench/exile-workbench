@@ -1,4 +1,4 @@
-// @layer unit. S9 R46, R47, AC68: the cargo legs' selection, order and statuses, resolveCargo, and the backup exe's stamp, all through fakes (no cargo, no child, no disk write).
+// @layer unit. The cargo legs' selection, order and statuses, resolveCargo, and the backup exe's stamp, all through fakes (no cargo, no child, no disk write).
 import { homedir } from 'node:os';
 import { describe, expect, it } from 'vitest';
 import {
@@ -24,7 +24,7 @@ type Call = { cmd: string; args: readonly string[]; cwd: string };
 const ROOT = 'C:\\repo';
 const NATIVE = `${ROOT}\\native`;
 const CARGO = { ok: true, path: 'C:\\cargo\\cargo.exe' } as const;
-// S38 R6: the ship exe carries no path of the user's profile.
+// The ship exe carries no path of the user's profile.
 const HOME_FLAG = JSON.stringify(`--remap-path-prefix=${homedir()}=~`);
 const REMAP_HOME = `build.rustflags=[${HOME_FLAG}]`;
 const NO_CARGO = { ok: false, why: 'cargo not found: CARGO and the user cargo bin' } as const;
@@ -222,7 +222,7 @@ describe('cargo legs', () => {
         'apps/daemon/src/modules/backup/target.test.ts',
       ]),
     );
-    // S10 R24: the backup module and the workers' child files feed the backup job e2e, both path forms.
+    // The backup module and the workers' child files feed the backup job e2e, both path forms.
     for (const path of [
       'apps/daemon/src/modules/backup/index.ts',
       'apps\\daemon\\src\\modules\\backup\\backup-job.ts',

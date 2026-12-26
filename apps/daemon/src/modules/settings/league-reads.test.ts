@@ -1,4 +1,4 @@
-// @layer unit. S16 R36, A1 (review W1, S2): the watch's read schedule on a fake clock against a client whose memo holds a
+// @layer unit. The watch's read schedule on a fake clock against a client whose memo holds a
 // list 3 599 000 ms (`packages/trade/src/client/cache.ts`): a new league shows within 300 000 ms of the memo's expiry,
 // a failing read still sets the next timer, and stop ends the reads.
 import { describe, expect, it } from 'vitest';
@@ -9,7 +9,7 @@ import {
 } from './league-reads.ts';
 
 const MEMO_MS = 3_599_000;
-// Review N3: after a failed read the next one is an hour later.
+// After a failed read the next one is an hour later.
 const HOUR_MS = 3_600_000;
 
 /** A fake clock whose timers fire in order on advance. */
@@ -79,7 +79,7 @@ describe('league read schedule', () => {
     stop();
   });
 
-  // Review N3: a failing read with the held list over an hour old makes a GGG request each time: back off to an hour.
+  // A failing read with the held list over an hour old makes a GGG request each time: back off to an hour.
   it('over two hours of failing reads the list is asked three times, not every 300 000 ms; a good read returns to 300 000 ms', async () => {
     const clock = clockOf();
     const state = { calls: 0, ok: false };
@@ -101,7 +101,7 @@ describe('league read schedule', () => {
     stop();
   });
 
-  // Review W3 (amendment of 10.12.2026): on release night the site fails often; while no challenge league is held a
+  // On release night the site fails often; while no challenge league is held a
   // failed read is retried at the watch's own pace, after it the hour returns.
   it('failing reads while no challenge league is held retry every 300 000 ms; once one is held, an hour', async () => {
     const clock = clockOf();

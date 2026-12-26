@@ -1,4 +1,4 @@
-// @layer module. S48 R15, R16 / AC9: the retired local-modules list over a temp data folder, and the first enabled start's data move before the plugin's transports run.
+// @layer module. The retired local-modules list over a temp data folder, and the first enabled start's data move before the plugin's transports run.
 import { join } from 'node:path';
 import { describe, expect, it, afterEach } from 'vitest';
 import { createFsAdapter } from '../adapters/fs.ts';

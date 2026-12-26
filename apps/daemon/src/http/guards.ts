@@ -1,4 +1,4 @@
-// The request guards of S7 R5 and R6: Host 421, Origin 403, X-APT-Token 401, each run as an onRequest hook before the body is read.
+// The request guards: Host 421, Origin 403, X-APT-Token 401, each run as an onRequest hook before the body is read.
 import { createHash, timingSafeEqual } from 'node:crypto';
 import { DaemonTokenSchema } from '@exile-workbench/contracts';
 import { EXTENSION_ID } from '@exile-workbench/contracts/browser-ext';
@@ -14,17 +14,17 @@ export type GuardOptions = {
   readonly token: string;
   // The port clients must name in Host. null = not known yet (port 0 before the bind): every request is refused.
   readonly port: () => number | null;
-  // S14 R6: the exact method and route url the Hub opens without a token (its documents, assets, /hub and /bus).
+  // The exact method and route url the Hub opens without a token (its documents, assets, /hub and /bus).
   readonly open: (method: string, routeUrl: string | undefined) => boolean;
 };
 
 const TOKEN_HEADER = 'x-apt-token';
-// The route open without a token from M1 on (S1 R18).
+// The route open without a token.
 const OPEN_ROUTE = { method: 'GET', url: '/status' } as const;
 
 /**
- * S14 R6: the Hub's own origin on the bound port, in its two loopback spellings. Empty while the port is
- * unknown (port 0 before the bind). The overlay calls from main with no Origin, which passes as in M1.
+ * The Hub's own origin on the bound port, in its two loopback spellings. Empty while the port is
+ * unknown (port 0 before the bind). The overlay calls from main with no Origin, which passes.
  */
 export const allowedOrigins = (port: number | null): readonly string[] =>
   port === null || port === 0
@@ -32,8 +32,8 @@ export const allowedOrigins = (port: number | null): readonly string[] =>
     : [`http://127.0.0.1:${String(port)}`, `http://localhost:${String(port)}`];
 
 /**
- * S32 R10: the Exile Workbench extension's own origin, exact (no slash, lower-case id), accepted with the Hub's origins once the
- * port is known. It stays out of allowedOrigins, whose answer is the Hub's two origins (S14 R6, guards.test.ts).
+ * The Exile Workbench extension's own origin, exact (no slash, lower-case id), accepted with the Hub's origins once the
+ * port is known. It stays out of allowedOrigins, whose answer is the Hub's two origins (guards.test.ts).
  */
 const EXTENSION_ORIGIN = `chrome-extension://${EXTENSION_ID}`;
 
@@ -45,7 +45,7 @@ export const MISDIRECTED = { ok: false, error: 'wrong Host header' } as const;
 export const FORBIDDEN_ORIGIN = { ok: false, error: 'Origin not allowed' } as const;
 
 /**
- * The guards' reply body, exactly the three above (S7 R5, S1:215, S34:42). It stays `{ok:false,error}`, not the ApiError:
+ * The guards' reply body. It stays `{ok:false,error}`, not the ApiError:
  * the old PoB client reads `error` of a 401 and the agent contract fixtures carry this body.
  */
 export const GuardRefusalSchema = z.strictObject({
@@ -89,7 +89,7 @@ const sha256 = (value: string): Buffer => createHash('sha256').update(value, 'ut
 const tokenMatches = (sent: unknown, expected: Buffer): boolean =>
   typeof sent === 'string' && timingSafeEqual(sha256(sent), expected);
 
-/** The guard's token compare, for the bus auth frame (S14 R12): sha256 of both sides, then timingSafeEqual. */
+/** The guard's token compare, for the bus auth frame: sha256 of both sides, then timingSafeEqual. */
 export const tokenEquals = (sent: unknown, token: string): boolean =>
   tokenMatches(sent, sha256(token));
 

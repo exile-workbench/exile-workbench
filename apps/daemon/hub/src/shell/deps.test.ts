@@ -1,4 +1,4 @@
-// @layer unit. S14 AC34, R32: a component takes useHubDeps once in setup and every read reaches the provided fake; with no provider setup throws.
+// @layer unit. A component takes useHubDeps once in setup and every read reaches the provided fake; with no provider setup throws.
 // @vitest-environment happy-dom
 import { mount } from '@vue/test-utils';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';

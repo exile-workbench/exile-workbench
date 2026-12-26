@@ -1,4 +1,4 @@
-// Where the grading worker and its rule folder are (S18 R2, S30 R9): beside daemon.mjs in the bundle, the source files in a source run, whose binDir holds neither.
+// Where the grading worker and its rule folder are: beside daemon.mjs in the bundle, the source files in a source run, whose binDir holds neither.
 import { win32 } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { Game } from '@exile-workbench/contracts';
@@ -14,6 +14,6 @@ export const gradingWorkerPaths = (o: {
         rules: fileURLToPath(new URL('../../../../../docs/grading/', import.meta.url)),
       };
 
-/** A game's rule folder: PoE2's is the rules path itself, PoE1's is poe1 under it (S30 R9). */
+/** A game's rule folder: PoE2's is the rules path itself, PoE1's is poe1 under it. */
 export const rulesOf = (paths: { readonly rules: string }, game: Game): string =>
   game === 'poe2' ? paths.rules : win32.join(paths.rules, game);

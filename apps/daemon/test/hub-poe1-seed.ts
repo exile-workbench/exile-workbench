@@ -1,4 +1,4 @@
-// The rows the Hub's PoE1 render paints (S31 AC1): each game's sales, own listings and poe.ninja pass, and PoE1's stash, all synthetic, written by the stores' own ops. Test code only.
+// The rows the Hub's PoE1 render paints: each game's sales, own listings and poe.ninja pass, and PoE1's stash, all synthetic, written by the stores' own ops. Test code only.
 import { createHash } from 'node:crypto';
 import { readFixture } from '@exile-workbench/config/testing';
 import {
@@ -207,7 +207,7 @@ const essences = () => ({
     chaos: n / 2 + 1,
   })),
 });
-/** Blocks the pricer does not read: the Economy lists them too (R9, D24). */
+/** Blocks the pricer does not read: the Economy lists them too. */
 const MORE = [
   {
     type: 'Scarab',
@@ -221,7 +221,7 @@ const MORE = [
 ] as const;
 
 const seedPass = async ({ game, store, nowMs }: Target): Promise<void> => {
-  // poe.ninja's compact wire form: the fixture is stored pretty-printed (D-S23X-4).
+  // poe.ninja's compact wire form: the fixture is stored pretty-printed.
   const pretty = readFixture('packages/contracts/fixtures/ninja-poe1/dense-overview.json');
   const dense = must('the pass fixture', parseJson(pretty, NinjaPoe1DenseSchema, 'NinjaPoe1Dense'));
   const body = JSON.stringify({

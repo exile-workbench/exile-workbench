@@ -1,4 +1,4 @@
-// Offers the ready stash searches to a stored PoE2 config once (S6 R48): two EE2 stash-search widgets of their own.
+// Offers the ready stash searches to a stored PoE2 config once: two EE2 stash-search widgets of their own.
 import { nextWmId } from '../next-wm-id.ts';
 import { SORTING_SEARCHES, WAYSTONE_SEARCHES, type StashSearch } from './searches.ts';
 

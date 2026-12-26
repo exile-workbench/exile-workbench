@@ -1,4 +1,4 @@
-// @layer module. S6 R18: the rung-0 selection keeps the old cloneStats rows, and over the corpus equals each expected rung0.stats.
+// @layer module. The rung-0 selection keeps the old cloneStats rows, and over the corpus equals each expected rung0.stats.
 // eslint-disable-next-line no-restricted-imports -- the test serves the generated data folder beside the bundle, which is no fixture
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -146,7 +146,7 @@ describe('rung-0 stat selection corpus', () => {
     core = await createEe2CoreLoader({ readBytes: readerOf(bundleUrl), bundleUrl })();
   }, 120_000);
 
-  it('every parsed corpus item selects the expected rung0.stats, the D564 items none', () => {
+  it('every parsed corpus item selects the expected rung0.stats, the plain bases none', () => {
     const names = [...readFixture(`${FOLDER}/SOURCE.md`).matchAll(/`items\/([^`]+\.txt)`/g)].map(
       ([, name = '']) => name,
     );
@@ -176,7 +176,7 @@ describe('rung-0 stat selection corpus', () => {
       if (!rows.ok) {
         throw new Error(`${name}: ${rows.error}`);
       }
-      // A waystone's PricingInput carries no selection (R16 gives it its rows), the oracle still selected.
+      // A waystone's PricingInput carries no selection (`searchOfMode` gives it its rows), the oracle still selected.
       const selected =
         expected.parsed?.rarity === 'Normal' &&
         expected.parsed.category !== 'Map' &&

@@ -1,4 +1,4 @@
-// quick_check after an unclean start (S5 R19): ready first, then one PRAGMA quick_check on its own read connection; a failure stops every write for good.
+// quick_check after an unclean start: ready first, then one PRAGMA quick_check on its own read connection; a failure stops every write for good.
 import Database from 'better-sqlite3';
 import type { Result } from '@exile-workbench/contracts';
 import type { Appender } from './archive/appender.ts';
@@ -6,7 +6,7 @@ import type { StoreClocks, StoreLogger } from './deps.ts';
 import type { Health } from './health.ts';
 import type { Writer } from './writer/writer.ts';
 
-/** One quick_check of the file at `path`: `Ok` when SQLite answers `ok`, else its answer. Injectable for AC39. */
+/** One quick_check of the file at `path`: `Ok` when SQLite answers `ok`, else its answer. Injectable for the tests. */
 export type QuickCheckRun = (path: string) => Promise<Result<true, string>>;
 
 const messageOf = (error: unknown): string =>
@@ -14,7 +14,7 @@ const messageOf = (error: unknown): string =>
 
 const refused = (error: unknown): Result<never, string> => ({ ok: false, error: messageOf(error) });
 
-/** The real check: a dedicated read-only connection, exempt from R25's long-read bound. */
+/** The real check: a dedicated read-only connection, exempt from the long-read bound. */
 export const runQuickCheck: QuickCheckRun = async (path) => {
   // The check is synchronous: the await keeps the seam async for the injected fake.
   await Promise.resolve();
@@ -52,7 +52,7 @@ export type QuickCheck = {
   readonly cancel: () => void;
 };
 
-/** Starts the check on the next macrotask, after `openStore` resolved (R19: ready first). */
+/** Starts the check on the next macrotask, after `openStore` resolved (ready first). */
 export const startQuickCheck = (deps: QuickCheckDeps): QuickCheck => {
   let cancelled = false;
   let failed = false;

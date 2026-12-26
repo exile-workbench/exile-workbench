@@ -1,4 +1,4 @@
-// @layer unit. S41 R38, AC59: the table of waystone modifiers against EE2's own stats, so a modifier of a new league turns red here.
+// @layer unit. The table of waystone modifiers against EE2's own stats, so a modifier of a new league turns red here.
 import { describe, expect, it } from 'vitest';
 import { areaStats } from './area-stats.testkit.ts';
 import { treatmentOf, wordings } from './table.ts';

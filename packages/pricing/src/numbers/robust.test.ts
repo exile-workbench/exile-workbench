@@ -1,4 +1,4 @@
-// @layer unit. S4 Task 3 (R26, R27): the interpolated median, the R type 7 quantile and the MAD filter.
+// @layer unit. The interpolated median, the R type 7 quantile and the MAD filter.
 import { describe, expect, it } from 'vitest';
 import { madFilter, median, quantile, type RobustAsk } from './robust.ts';
 

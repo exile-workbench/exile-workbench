@@ -1,4 +1,4 @@
-// One digest cycle (S37 R2, R3): the newest ended hour first, one hour earlier per 404, at most 4 hours, each request one
+// One digest cycle: the newest ended hour first, one hour earlier per 404, at most 4 hours, each request one
 // `cdn` grant at background priority, one guarded send and one observe; the first 200 that parses is held.
 import { createHash } from 'node:crypto';
 import { CxDigestSchema, parseJson, type Result } from '@exile-workbench/contracts';
@@ -19,18 +19,18 @@ const NOT_PUBLISHED = 404;
 const OK_STATUS = 200;
 const ORIGIN = 'rates-fallback';
 
-/** R3: the hours one cycle may ask, the newest ended one included. */
+/** The hours one cycle may ask, the newest ended one included. */
 export const DIGEST_HOURS = 4;
-/** R3a: the newest hour may be published late: asked again at most this long after its 404 (monotonic). */
+/** The newest hour may be published late: asked again at most this long after its 404 (monotonic). */
 const NEWEST_RETRY_MS = 1_800_000;
-/** R3a: older hours are walked back to at most once per hour (monotonic). */
+/** Older hours are walked back to at most once per hour (monotonic). */
 const WALK_EVERY_MS = HOUR_MS;
 
 /** One hour that answered 404: when on this start's monotonic clock (null = before the start), and whether newest then. */
 type Missing = { readonly atMonoMs: number | null; readonly whileNewest: boolean };
 
 /**
- * R3a: what earlier cycles learned, so a market with no digest costs a few 404s an hour and a start asks at most the
+ * What earlier cycles learned, so a market with no digest costs a few 404s an hour and a start asks at most the
  * newest hour again: the hours that answered 404 (saved across starts by hour, a wall-clock name) and the last walk
  * back past the newest hour. Intervals run on the monotonic clock; only the hour names are wall time.
  */
@@ -51,13 +51,13 @@ export const createMissingHours = (saved: string | null = null): MissingHours =>
   };
 };
 
-/** R3a: the saved form: each missing hour and whether it answered 404 while newest. */
+/** The saved form: each missing hour and whether it answered 404 while newest. */
 export const missingHoursJson = (missing: MissingHours): string =>
   JSON.stringify([...missing.notFound].map(([hour, { whileNewest }]) => [hour, whileNewest]));
 
 export type CycleDeps = {
   readonly missing: MissingHours;
-  /** S2's acquire; the `cdn` family. */
+  /** The bank's acquire; the `cdn` family. */
   readonly acquire: (req: BankRequest, signal: AbortSignal) => Promise<Grant>;
   readonly observe: (o: ObserveInput) => unknown;
   /** The guard-wrapped transport to GGG's CDN. */
@@ -69,11 +69,11 @@ export type CycleDeps = {
   readonly log: (fields: Readonly<Record<string, unknown>>) => void;
 };
 
-/** R2: the digest of one UTC hour, its start in epoch seconds. */
+/** The digest of one UTC hour, its start in epoch seconds. */
 export const digestPath = (hourStartMs: number): string =>
   `/api/currency-exchange/poe2/${String(hourStartMs / 1000)}`;
 
-/** R3: the hours to ask, newest first: the newest ended hour and up to 3 before it, each newer than the held one. */
+/** The hours to ask, newest first: the newest ended hour and up to 3 before it, each newer than the held one. */
 export const hoursToAsk = (wallMs: number, heldStartMs: number | null): number[] => {
   const newest = Math.floor(wallMs / HOUR_MS) * HOUR_MS - HOUR_MS;
   return Array.from({ length: DIGEST_HOURS }, (_, i) => newest - i * HOUR_MS).filter(
@@ -88,14 +88,14 @@ const sendFailure = (detail: string): Result<TransportResponse, TransportFailure
   error: { kind: 'transport', cause: 'network', status: null, detail, retryAfterMs: null },
 });
 
-/** A digest cycle's end (S37 R3): the hour held, nothing published, the bank's refusal, or a failed answer. */
+/** A digest cycle's end: the hour held, nothing published, the bank's refusal, or a failed answer. */
 export type DigestOutcome = HeldDigest | 'none' | 'refused' | 'failed';
 
 type Asked =
   | { readonly kind: 'held'; readonly held: HeldDigest }
   | { readonly kind: 'next' | 'refused' | 'failed' };
 
-/** One grant, one send, one observe (S2 R20: every request handed to the transport is observed). */
+/** One grant, one send, one observe (every request handed to the transport is observed). */
 const sendHour = async (deps: CycleDeps, hour: number, signal: AbortSignal): Promise<Sent> => {
   const { transport } = deps;
   const identity = transport.identity.id;
@@ -122,7 +122,7 @@ const sendHour = async (deps: CycleDeps, hour: number, signal: AbortSignal): Pro
   return sent.ok ? sent : { ok: false, error: sent.error.cause };
 };
 
-/** R3: a 404 asks the next earlier hour, a 200 that parses is held, anything else fails the cycle. */
+/** A 404 asks the next earlier hour, a 200 that parses is held, anything else fails the cycle. */
 const readAnswer = (response: TransportResponse, hour: number): Asked => {
   if (response.status === NOT_PUBLISHED) {
     return { kind: 'next' };
@@ -154,7 +154,7 @@ const askHour = async (deps: CycleDeps, hour: number, signal: AbortSignal): Prom
   return asked;
 };
 
-/** R3: the newest published hour newer than the held one, or why none was held this cycle. */
+/** The newest published hour newer than the held one, or why none was held this cycle. */
 export const runDigestCycle = async (
   deps: CycleDeps,
   heldStartMs: number | null,
@@ -175,7 +175,7 @@ export const runDigestCycle = async (
   return 'none';
 };
 
-/** R3a: hours older than the oldest a cycle may ask are never asked again: their 404s are forgotten. */
+/** Hours older than the oldest a cycle may ask are never asked again: their 404s are forgotten. */
 const forgetOlder = (missing: MissingHours, oldest: number): void => {
   for (const hour of [...missing.notFound.keys()].filter((h) => h < oldest)) {
     missing.notFound.delete(hour);
@@ -209,7 +209,7 @@ const stepHour = async (
 };
 
 /**
- * R3a: the newest hour again 30 min after its 404 (once at a start: the earlier 404's time is gone); an older hour once
+ * The newest hour again 30 min after its 404 (once at a start: the earlier 404's time is gone); an older hour once
  * on a walk back at most once per hour, and once more if it answered 404 only while newest (a late publication).
  */
 const mayAsk = (missing: Missing | undefined, at: Step): boolean => {

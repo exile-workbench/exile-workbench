@@ -1,5 +1,5 @@
-// @layer module. S15a R16, AC16, S40 R10, R12: the fs adapter's three reads of the Logs routes, a file's stamp and the replace in one step, on a temp folder;
-// S48 D-S48-22: the registry read. The process read is test/budget/process-read.budget.test.ts.
+// @layer module. The fs adapter's three reads of the Logs routes, a file's stamp and the replace in one step, on a temp folder;
+// The registry read. The process read is test/budget/process-read.budget.test.ts.
 // eslint-disable-next-line no-restricted-imports -- the test builds its own temp folder
 import { mkdtemp, readFile, rm, utimes, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';

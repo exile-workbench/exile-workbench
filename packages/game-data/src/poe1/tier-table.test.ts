@@ -1,4 +1,4 @@
-// @layer module. S23 R3, AC2: the PoE1 tier table indexes every stat key of the committed files, and a planted row of 3
+// @layer module. The PoE1 tier table indexes every stat key of the committed files, and a planted row of 3
 // keys and 2 weights or an unreadable file answers null with one log line and no throw.
 // lift-verified 2026-11-29 no-restricted-imports fires on node:fs without it
 // eslint-disable-next-line no-restricted-imports -- the committed generated tables are data, not fixtures readFixture serves

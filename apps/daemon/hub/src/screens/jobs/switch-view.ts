@@ -1,4 +1,4 @@
-// Worker switches (S15a R27, D-S15a-10): a job row's on/off switch from its owner module's settings section, the note of why the job does not follow it yet, and the body a press writes. Pure: no Vue.
+// Worker switches: a job row's on/off switch from its owner module's settings section, the note of why the job does not follow it yet, and the body a press writes. Pure: no Vue.
 import type { Game, JsonObject, SettingsSection, WorkerRow } from '@exile-workbench/contracts';
 
 export type JobSwitchState = { readonly on: boolean; readonly pending: boolean };
@@ -9,7 +9,7 @@ const isObject = (value: unknown): value is JsonObject =>
 type SwitchKey = 'enabled' | 'poe1Enabled';
 
 // Jobs their module never turns off, though its section has a switch: the stash prune holds its rule for what is stored
-// with the watch on or off (S29). `compose-job-switches.test.ts` fails when a worker belongs here or no longer does.
+// with the watch on or off. `compose-job-switches.test.ts` fails when a worker belongs here or no longer does.
 const ALWAYS_ON: readonly string[] = ['stash-prune-poe1'] as const;
 
 // The section's schema declares that top-level boolean.
@@ -19,7 +19,7 @@ const hasBoolean = (schema: JsonObject | null, key: SwitchKey): boolean => {
   return isObject(member) && member['type'] === 'boolean';
 };
 
-/** The member that turns the row's job on: a PoE1 job's own `poe1Enabled` where the section has one (S28 R8), else `enabled`. */
+/** The member that turns the row's job on: a PoE1 job's own `poe1Enabled` where the section has one, else `enabled`. */
 const switchKeyOf = (section: SettingsSection, row: WorkerRow): SwitchKey | null => {
   if (ALWAYS_ON.includes(row.name)) {
     return null;

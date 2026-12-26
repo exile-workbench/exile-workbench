@@ -1,4 +1,4 @@
-// The writer (S5 R6, R13, R17, R19, R20, R24): one queue of SQLite ops, batches of up to 500 on the next macrotask, outage retry and the queue bound.
+// The writer: one queue of SQLite ops, batches of up to 500 on the next macrotask, outage retry and the queue bound.
 import type { Result } from '@exile-workbench/contracts';
 import type { StoreLogger } from '../deps.ts';
 import type { StoreWriteError } from '../errors.ts';
@@ -11,15 +11,15 @@ import {
 import { createOutage, type Outage } from './outage.ts';
 import type { SqlOp } from './ops.ts';
 
-// S5 R6: a batch takes at most 500 ops.
+// A batch takes at most 500 ops.
 const BATCH_MAX = 500;
-// S5 R20 and the queue bound model: 2000 ops or 64 MB of queued bytes.
+// The queue bound model: 2000 ops or 64 MB of queued bytes.
 const QUEUE_MAX_OPS = 2000;
 const QUEUE_MAX_BYTES = 67_108_864;
 
 export type WriteResult = Result<void, StoreWriteError>;
 
-/** The runner's deps, passed to it: `fault` and `commitFault` are the specs' fake database, `durableFull` S9 R30's switch. */
+/** The runner's deps, passed to it: `fault` and `commitFault` are the tests' fake database, `durableFull` the switch. */
 export type WriterDeps = BatchRunnerDeps;
 
 type WriterState = {
@@ -32,17 +32,17 @@ type WriterState = {
 
 export type Writer = {
   readonly submit: (op: SqlOp) => Promise<WriteResult>;
-  /** R17, R20: own transaction right after the running batch, ahead of the queue, never retried. */
+  /** Own transaction right after the running batch, ahead of the queue, never retried. */
   readonly submitDurable: (op: SqlOp) => Promise<WriteResult>;
-  /** R19: every queued and later op resolves with `error`, writable false for good. */
+  /** Every queued and later op resolves with `error`, writable false for good. */
   readonly halt: (error: StoreWriteError) => void;
-  /** The appender's `onResult` (R20). */
-  // eslint-disable-next-line no-restricted-syntax -- the S5 plan's Task 8 seam names onResult(ok: boolean, detail), this is its binding
+  /** The appender's `onResult`. */
+  // eslint-disable-next-line no-restricted-syntax -- the archive's seam names onResult(ok: boolean, detail), this is its binding
   readonly noteAppend: (ok: boolean, detail: string) => void;
   readonly state: () => WriterState;
-  /** Runs the batch waiting for its retry at once (R21), resolving when that attempt ends. */
+  /** Runs the batch waiting for its retry at once, resolving when that attempt ends. */
   readonly retryNow: () => Promise<void>;
-  /** R21: the free-space floor and the probe append passed, so a lone durable failure is over. A failing batch stays failing until it commits. */
+  /** The free-space floor and the probe append passed, so a lone durable failure is over. A failing batch stays failing until it commits. */
   readonly writableChecked: () => void;
   /** Resolves when the queue is empty and no batch runs, when a failed batch waits for its retry, or when halted. */
   readonly drain: () => Promise<void>;
@@ -65,7 +65,7 @@ const ok = (): WriteResult => ({ ok: true, value: undefined });
 const describeError = (error: unknown): string =>
   error instanceof Error ? error.message : String(error);
 
-/** Wraps `op` so its caller settles once, and its `onFirstFailure` runs once and never throws (R13). */
+/** Wraps `op` so its caller settles once, and its `onFirstFailure` runs once and never throws. */
 const entryOf = (op: SqlOp, resolve: (result: WriteResult) => void, logger: StoreLogger): Entry => {
   let settled = false;
   const settle = (result: WriteResult): void => {
@@ -224,7 +224,7 @@ class WriterCore {
     }
   }
 
-  /** R6: the next macrotask after an op is queued while no batch runs, no deliberate delay. */
+  /** The next macrotask after an op is queued while no batch runs, no deliberate delay. */
   private schedule(): void {
     if (this.running === null && this.cancelStart === null && !this.outage.waiting()) {
       this.cancelStart = this.deps.clocks.setTimeout(() => {
@@ -262,7 +262,7 @@ class WriterCore {
       const durable = this.durables.shift();
       if (durable !== undefined) {
         await this.runDurable(durable);
-        // R20, AC54: one macrotask hop, so the durable caller resumes before a waiting op commits.
+        // One macrotask hop, so the durable caller resumes before a waiting op commits.
         await this.deps.clocks.yieldMacrotask();
         continue;
       }
@@ -287,7 +287,7 @@ class WriterCore {
       this.outage.durableCommitted();
       entry.settle(ok());
     } else if (outcome.retryable !== null) {
-      // R20: a putDurable rejects at once and never joins the retry, but the disk refused a write.
+      // A putDurable rejects at once and never joins the retry, but the disk refused a write.
       const { code, detail } = outcome.retryable;
       const message = `${code}: ${detail}`;
       this.outage.durableFailed(message);
@@ -303,7 +303,7 @@ class WriterCore {
     const outcome = await this.runner.run(batch.map((entry) => entry.op));
     this.inFlight = new Set();
     this.settleRejections(outcome);
-    // R6: an op resolves only after its batch committed.
+    // An op resolves only after its batch committed.
     for (const op of outcome.committed) {
       this.entries.get(op)?.settle(ok());
     }
@@ -315,7 +315,7 @@ class WriterCore {
     }
     const { code, detail } = outcome.retryable;
     const error = Object.assign(new Error(`${code}: ${detail}`), { code });
-    // R13: every op of the failed attempt with an onFirstFailure settles now and stays queued.
+    // Every op of the failed attempt with an onFirstFailure settles now and stays queued.
     for (const entry of batch.filter((e) => !done.has(e.op))) {
       entry.fail(error);
     }

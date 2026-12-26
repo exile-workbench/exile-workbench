@@ -1,4 +1,4 @@
-// @layer unit. S13 R16, R18, R19 and spec gap G1: the rebuild op on the guarded full schema.
+// @layer unit. The rebuild op on the guarded full schema.
 import type Database from 'better-sqlite3';
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';

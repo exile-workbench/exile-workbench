@@ -1,4 +1,4 @@
-// The build a waystone is measured on (S40 R29): the newest of his PoE2 characters as imported, or the newest build that only chooses its main skill, skill parts or config: waystoneBuildOf.
+// The build a waystone is measured on: the newest of his PoE2 characters as imported, or the newest build that only chooses its main skill, skill parts or config: waystoneBuildOf.
 import { lineIdOf, type createStores } from '@exile-workbench/pob';
 
 export type HeldBuilds = Pick<ReturnType<typeof createStores>['builds'], 'list' | 'get'>;
@@ -9,7 +9,7 @@ export type WaystoneBuild = {
   readonly id: string;
   /** The same for each build of one character. */
   readonly character: string;
-  /** Its import is the daemon's own (R31). */
+  /** Its import is the daemon's own. */
   readonly isAuto: boolean;
   /** Its import was made by the Path of Building of another commit: that one read the character its own way. */
   readonly isOfOlderPob: boolean;

@@ -1,10 +1,10 @@
-// @layer unit. The limiter registry and the family limiter: AC2 one search limiter for both games (R2), first use (R1), `history` by account (R9), gate, free and spend.
+// @layer unit. The limiter registry and the family limiter: one search limiter for both games, first use, `history` by account, gate, free and spend.
 import { describe, expect, it } from 'vitest';
 import { parseRateHeaders, type ParsedRate } from './headers.ts';
 import { createFamilyLimiter } from './family-limiter.ts';
 import { createRegistry } from './registry.ts';
 
-// The trade2 search tier (S2 spec Evidence, recorded 10.10.2026), its Ip states `a:10,b:60,c:300,d:10800`.
+// The trade2 search tier (recorded 10.10.2026), its Ip states `a:10,b:60,c:300,d:10800`.
 const searchAnswer = (
   account: number,
   ip: readonly [number, number, number, number],

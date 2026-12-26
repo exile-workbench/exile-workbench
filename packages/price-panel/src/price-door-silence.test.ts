@@ -1,4 +1,4 @@
-// @layer unit. S20 R27, AC19: an ask with no answer and no progress for 15 s asks whether the daemon lives; a daemon that does
+// @layer unit. An ask with no answer and no progress for 15 s asks whether the daemon lives; a daemon that does
 // not say so is a fault and the next press asks again, a living one is waited for as long as it takes.
 import { describe, expect, it } from 'vitest';
 import type { DoorFetch, PanelItem, ProgressEvent } from './adapter.ts';

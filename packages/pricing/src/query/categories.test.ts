@@ -1,4 +1,4 @@
-// @layer unit. S4 Task 7 (R4): the 33-row category table copied from `Poe2TradeRequest.cs:31-66`, plus Targe (EE2 aa52f640), Crest Shield (ee2/0011) and Trap (S6 R14, amended 13.12.2026).
+// @layer unit. The 33-row category table copied from `Poe2TradeRequest.cs:31-66`, plus Targe (EE2 aa52f640), Crest Shield (ee2/0011) and Trap.
 import { describe, expect, it } from 'vitest';
 import { CATEGORY_TO_TRADE_ID, categoryTradeId } from './categories.ts';
 

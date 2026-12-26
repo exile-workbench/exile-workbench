@@ -1,5 +1,4 @@
-// The uniques an unidentified PoE1 unique can be (S23 R12): APT's items table read as S6's unique records, then S6 R17's
-// rule (`rung0/unique-candidates.ts` uniqueCandidates, called): poe1UniqueRecords.
+// The uniques an unidentified PoE1 unique can be: APT's items table read as the overlay's unique records, then the shared rule (`rung0/unique-candidates.ts` uniqueCandidates, called): poe1UniqueRecords.
 import { z } from 'zod';
 import type { UniqueRecord } from '../rung0/unique-candidates.ts';
 

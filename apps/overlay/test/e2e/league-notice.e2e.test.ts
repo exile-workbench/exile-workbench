@@ -1,4 +1,4 @@
-// @layer e2e. S16 R41, R42, AC45 (amendment of 09.12.2026): the built overlay, every window hidden on the fake daemon,
+// @layer e2e. The built overlay, every window hidden on the fake daemon,
 // draws the league notice above the price block in the price window and the quick widget: a new league while the
 // configured one is still listed, the configured league gone, and after Switch, which posts one /leagues/switch through
 // main and ends switched once /status names the new league. Drawn to league-<case>.png.
@@ -89,7 +89,7 @@ const leagueDaemon = async () => {
       }),
     ],
     ['POST /game/presence', () => ({ status: 200, body: '{"ok":true}' })],
-    // D37: with the configured league gone the daemon refuses before any search; listed, the S4 ok answer.
+    // With the configured league gone the daemon refuses before any search; listed, the pricing run ok answer.
     [
       'POST /price',
       () =>

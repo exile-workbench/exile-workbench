@@ -1,4 +1,4 @@
-// The My market rows (S12b R21): one row per listed own listing in R1's order, its newest run's band in the ask's own
+// The My market rows: one row per listed own listing, its newest run's band in the ask's own
 // currency, the reprice verdict and the next cut. Pure: the route reads the ports and hands the rows in.
 import {
   parseJson,
@@ -28,7 +28,7 @@ const runOf = (row: CheckRow | undefined): PriceRun | null => {
   return parsed.ok ? parsed.value : null;
 };
 
-/** R21 (13.12.2026): the reason of a newest check that was refused, in place of R19's run-less 'not priced yet'. */
+/** The reason of a newest check that was refused, in place of the run-less 'not priced yet'. */
 const refusedVerdict = (row: CheckRow | undefined): MyMarketRow['verdict'] | null =>
   row === undefined || row.refusal === null
     ? null
@@ -46,11 +46,11 @@ const bandOf = (run: PriceRun | null, currency: string): MyMarketRow['band'] => 
 const pricedOf = (kind: 'cold-start' | 'replay' | undefined): MyMarketRow['priced'] =>
   kind ?? 'never';
 
-/** S12c R17: the row's sale from soldMap, null when unsold. */
+/** The row's sale from soldMap, null when unsold. */
 const soldOf = (sold: Sold | undefined): MyMarketRow['sold'] =>
   sold === undefined ? null : { at: sold.soldAt, amount: sold.amount, currency: sold.currency };
 
-/** The listing's newest run and its stored row; a refusal an older version wrote is no run (R3). */
+/** The listing's newest run and its stored row; a refusal an older version wrote is no run. */
 const newestOf = (
   d: { readonly view: QueueView; readonly rows: ReadonlyMap<number, CheckRow> },
   listing: OwnListing,
@@ -60,12 +60,12 @@ const newestOf = (
   return isStaleRefusal(row) ? { newest: null, row: undefined } : { newest, row };
 };
 
-/** R21. `rows` are the price_checks rows of every listing's newest run, by id. */
+/** `rows` are the price_checks rows of every listing's newest run, by id. */
 export const myMarketRows = (d: {
   readonly listings: readonly OwnListing[];
   readonly view: QueueView;
   readonly rows: ReadonlyMap<number, CheckRow>;
-  /** S12c R17: soldMap's answer, read once per page. */
+  /** soldMap's answer, read once per page. */
   readonly sold: ReadonlyMap<string, Sold>;
   readonly settings: Pick<MarketWatchSettings, 'cutPercent' | 'cutHours'>;
   readonly nowMs: number;

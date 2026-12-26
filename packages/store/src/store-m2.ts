@@ -1,4 +1,4 @@
-// The Store's M2 parts (S9 R2, R22, R23, R28, R29): the guarded writer handle, heavy reads, the tail repair after a passing quick_check and the rebuild handle.
+// The Store's later parts: the guarded writer handle, heavy reads, the tail repair after a passing quick_check and the rebuild handle.
 import type Database from 'better-sqlite3';
 import type { ArchiveFs } from './archive/port.ts';
 import type { StoreClocks, StoreLogger } from './deps.ts';
@@ -16,7 +16,7 @@ import { runTailRepair } from './rebuild/tail.ts';
 import { guardWriterDb } from './writer/guarded-db.ts';
 import type { Writer } from './writer/writer.ts';
 
-/** R28 through the store's own writer: `from` is a day `YYYY-MM-DD`, null reads every file. */
+/** The rebuild through the store's own writer: `from` is a day `YYYY-MM-DD`, null reads every file. */
 export type StoreRebuild = {
   readonly repair: (from: string | null) => Promise<RepairReport>;
 };
@@ -35,15 +35,15 @@ export type M2Options = {
 export type M2Parts = {
   readonly reads: Reads;
   readonly rebuild: StoreRebuild;
-  /** R29: `run` wrapped so a passing check starts the tail repair, null stays null. */
+  /** `run` wrapped so a passing check starts the tail repair, null stays null. */
   readonly quickCheck: (run: QuickCheckRun | null) => QuickCheckRun | null;
-  /** R22: the pool's stop, a no-op in-thread. */
+  /** The pool's stop, a no-op in-thread. */
   readonly stopReads: () => Promise<void>;
-  /** R29: every pending repair wait fires at once, so the loop sees `stopped` and queues nothing more. */
+  /** Every pending repair wait fires at once, so the loop sees `stopped` and queues nothing more. */
   readonly stopTail: () => void;
 };
 
-/** S9 R2: the writer connection behind the statement guard. */
+/** The writer connection behind the statement guard. */
 export const armGuard = (db: Database.Database): Database.Database =>
   guardWriterDb(db, MUTABLE_TABLES);
 
@@ -116,7 +116,7 @@ const logTail = (logger: StoreLogger, report: RepairReport): void => {
   );
 };
 
-/** The M2 parts over the gated writer: `stopped` is true once close began. */
+/** Those parts over the gated writer: `stopped` is true once close began. */
 export const createM2 = (
   opts: M2Options,
   wiring: { readonly writer: Pick<Writer, 'submit'>; readonly stopped: () => boolean },
@@ -129,7 +129,7 @@ export const createM2 = (
     readDb: opts.readDb.db,
     clocks: wakeable.clocks,
     logger,
-    // S9 R29: the paced repair yields one macrotask per chunk, through the injected clocks.
+    // The paced repair yields one macrotask per chunk, through the injected clocks.
     yieldMacrotask: opts.clocks.yieldMacrotask,
     stopped: wiring.stopped,
     derivers: opts.derivers,

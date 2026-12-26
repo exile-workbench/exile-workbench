@@ -1,4 +1,4 @@
-// @layer unit. The bank status (R30): AC1 the 11 families in R1 order, AC55 the fields during spend.
+// @layer unit. The bank status: the 11 families in wire order, the fields during spend.
 import type { Family } from '@exile-workbench/contracts';
 import { parseBankStatus } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';
@@ -139,7 +139,7 @@ describe('status', () => {
       [WALL - 100, '429', 'own', `t${String(T - 100)}`],
       [WALL - 5000, 'restricted', '', `t${String(T - 5000)}`],
     ]);
-    // The save instant is a wall time like the incidents' (S15a R19 paints its age): never the age itself.
+    // The save instant is a wall time like the incidents' (the Hub paints its age): never the age itself.
     expect(open.persisted).toEqual({ lastStoredMs: WALL - 600, consecutiveFailures: 1 });
     expect(open.guard).toEqual({ verdict: 'not-running', atMs: null });
     expect(parseBankStatus(open).ok).toBe(true);

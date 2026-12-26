@@ -1,4 +1,4 @@
-// @layer unit. S14 HS6: one head cell for every table, plain or sortable, as a th or a grid's columnheader.
+// @layer unit. One head cell for every table, plain or sortable, as a th or a grid's columnheader.
 // @vitest-environment happy-dom
 import { mount } from '@vue/test-utils';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';

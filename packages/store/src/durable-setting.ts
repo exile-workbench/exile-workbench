@@ -1,4 +1,4 @@
-// The store.durableFull setting (S9 R30): putDurable under synchronous FULL, off unless the store section says true.
+// The store.durableFull setting: putDurable under synchronous FULL, off unless the store section says true.
 import { z } from 'zod';
 import type { SettingsDoc } from './settings/settings.ts';
 import { parseLoose } from './settings/loose.ts';

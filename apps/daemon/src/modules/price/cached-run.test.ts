@@ -1,4 +1,4 @@
-// @layer unit. S37 AC13 (review W3): a cached run on fallback rates is a miss once its source is past that source's servable
+// @layer unit. A cached run on fallback rates is a miss once its source is past that source's servable
 // window, so a day-one fallback price is not served for 48 h after poe.ninja is back; poe.ninja's runs stay hits.
 import { readFixture } from '@exile-workbench/config/testing';
 import {
@@ -74,7 +74,7 @@ describe('cachedRunOf (S6 R14, S37 review W3)', () => {
     expect(THIN_CACHE_WINDOW_MS).toBe(900_000);
   });
 
-  // The thin window and S16 A16's league epoch compose: either one makes a miss.
+  // The thin window and the league epoch compose: either one makes a miss.
   it('a thin run inside its 15 min but recorded before the league epoch is a miss; at or after the epoch it hits', () => {
     const thin = thinStored();
     const inside = DOWNLOADED + THIN_CACHE_WINDOW_MS - 1;

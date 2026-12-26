@@ -1,4 +1,4 @@
-// @layer e2e. S42 R17: the list `uniques` on a real PoB, against PoB's own files of uniques.
+// @layer e2e. The list `uniques` on a real PoB, against PoB's own files of uniques.
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { loadScaledMs } from '@exile-workbench/config/testing';

@@ -1,4 +1,4 @@
-// @layer unit. S18 R26, R33, AC26 (the schema half), AC31: the report's assembly, its sample size and graded flag, and the run stamp.
+// @layer unit. The report's assembly, its sample size and graded flag, and the run stamp.
 import { describe, expect, it } from 'vitest';
 import type { Pair } from './grade.ts';
 import { ChaosSchema } from '@exile-workbench/contracts';

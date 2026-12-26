@@ -26,8 +26,8 @@ const TEST_TIMEOUT_MS = loadScaledMs(40_000);
 const BODYLESS_POST = /^\/(?:shutdown|restart)$/;
 // A route that answers a success declares its 2xx schema, one that only leads elsewhere its 3xx one.
 const SUCCESS = /^[23]/;
-// A route whose success is no JSON declares neither, its 500 stays required (S14): GET /hub/ and every other Hub
-// document answer text/html, a Hub asset its bytes, GET /bus upgrades (101), a plugin's overlay file its bytes (S48 R14).
+// A route whose success is no JSON declares neither, its 500 stays required: GET /hub/ and every other Hub
+// document answer text/html, a Hub asset its bytes, GET /bus upgrades (101), a plugin's overlay file its bytes.
 const NON_JSON_SUCCESS =
   /^GET \/(hub\/|hub\/[\w.-]+\.html|hub\/assets\/[\w.-]+|bus|v1\/plugins\/:name\/overlay\/:hash\/\*)$/;
 const HAS_PARAM = /\/:\w+/;
@@ -107,7 +107,7 @@ const violations = (routes: readonly SeenRoute[]): readonly string[] =>
     if ((route.body || route.params) && !route.response.includes('400')) {
       found.push(`${name}: no 400 response schema`);
     }
-    // The guards answer before any route (S7 R5, R6): each of their statuses is declared on every route, by a schema
+    // The guards answer before any route: each of their statuses is declared on every route, by a schema
     // that takes the guard's body (else the serializer turns it into a 500) and is no catch-all.
     for (const status of GUARD_STATUSES) {
       const check = route.guards[status];

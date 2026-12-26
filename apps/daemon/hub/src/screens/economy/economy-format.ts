@@ -1,4 +1,4 @@
-// The Economy screen's text rules (S15c R24, R25, R26, R29): block labels and hues, the rail, PoE2 amounts and the 7-day percentage.
+// The Economy screen's text rules: block labels and hues, the rail, PoE2 amounts and the 7-day percentage.
 import type { EconomyAnswer, EconomyCategory, HubGame } from '@exile-workbench/contracts';
 import { groupedAmount, MINUS, MISSING, numberText, placesOf } from '../shared/text.ts';
 
@@ -6,7 +6,7 @@ export type Poe2Unit = 'div' | 'ex' | 'c';
 
 export const POE2_UNITS: readonly Poe2Unit[] = ['div', 'ex', 'c'] as const;
 
-/** Each game's units: PoE1's pass carries no exalted rate (S31 R9). */
+/** Each game's units: PoE1's pass carries no exalted rate. */
 export const UNITS_OF: Readonly<Record<HubGame, readonly Poe2Unit[]>> = {
   poe1: ['div', 'c'],
   poe2: POE2_UNITS,
@@ -18,7 +18,7 @@ const ALL = 'all';
 export const THIN_TIP =
   'poe.ninja saw too few listings or trades to trust this price, so the All view leaves it out';
 
-/** The PoE2 type names (S8's 15 exchange types, S17's 8 unique types) as the rail reads them. */
+/** The PoE2 type names as the rail reads them. */
 const LABELS: Readonly<Record<string, string>> = {
   all: 'All',
   Currency: 'Currency',
@@ -51,7 +51,7 @@ const SLATE = 'var(--w-cat-slate)';
 const BLUE = 'var(--w-cat-blue)';
 const NEUTRAL = 'var(--w-text-2)';
 
-/** R24: the currency-like exchange blocks cyan, the two gem blocks slate; `Unique*` is blue by prefix. */
+/** The currency-like exchange blocks cyan, the two gem blocks slate; `Unique*` is blue by prefix. */
 const HUES: Readonly<Record<string, string>> = {
   Currency: CYAN,
   Fragments: CYAN,
@@ -80,7 +80,7 @@ export const categoryLabel = (key: string): string =>
 export const categoryHue = (key: string): string =>
   HUES[key] ?? (key.startsWith('Unique') ? BLUE : NEUTRAL);
 
-/** R24: All first with the lines the All view shows, then every block by lines, most first. */
+/** All first with the lines the All view shows, then every block by lines, most first. */
 export const railOf = (
   categories: readonly EconomyCategory[],
 ): { readonly category: string; readonly lines: number }[] => [
@@ -105,7 +105,7 @@ export const unitChaos = (unit: Poe2Unit, answer: EconomyAnswer): number | null 
 // Under this a positive price would round to 0.
 const LEAST = 0.01;
 
-/** The Price cell (R25): the amount in the shown unit, two decimals at most, digits grouped. */
+/** The Price cell: the amount in the shown unit, two decimals at most, digits grouped. */
 export const priceText = (chaos: number, perUnit: number, unit: Poe2Unit): string => {
   const v = chaos / perUnit;
   return v > 0 && v < LEAST
@@ -113,14 +113,14 @@ export const priceText = (chaos: number, perUnit: number, unit: Poe2Unit): strin
     : `${numberText(v, Math.min(2, placesOf(v)))} ${unit}`;
 };
 
-/** R25's text: digits grouped by `,`, trailing zeros dropped, the minus U+2212, a space, then the unit. */
+/** The text: digits grouped by `,`, trailing zeros dropped, the minus U+2212, a space, then the unit. */
 export const formatUnitAmount = (
   chaos: number,
   perUnit: number | null,
   unit: Poe2Unit,
 ): string | null => (perUnit === null ? null : `${groupedAmount(chaos / perUnit)} ${unit}`);
 
-/** R26: `1 div = <chaos> or <ex>`, the ex part only when the pass carries its rate. */
+/** `1 div = <chaos> or <ex>`, the ex part only when the pass carries its rate. */
 export const rateLine = (answer: EconomyAnswer): string | null => {
   if (answer.divineChaos === null) {
     return null;
@@ -141,7 +141,7 @@ const signOf = (pct: number): string => {
 
 const signedPct = (pct: number): string => `${signOf(pct)}${numberText(Math.abs(pct), 1)} %`;
 
-/** R29: one decimal at most, the sign, capped at ±999, the missing mark for no change known. */
+/** One decimal at most, the sign, capped at ±999, the missing mark for no change known. */
 export const formatPct = (pct: number | null): string => {
   if (pct === null) {
     return MISSING;

@@ -18,10 +18,10 @@ export const build = (id: string, source: Held['source'], hoursAgo: number): Hel
   loadedAtMs: NOW - hoursAgo * HOUR,
 });
 
-/** Newest first, as the store lists them. Builds whose ids differ in their last character alone are of one character. */
 /** The commit of the Path of Building a bench measures with. */
 export const PIN = 'this commit';
 
+/** Newest first, as the store lists them. Builds whose ids differ in their last character alone are of one character. */
 export const buildsOf = (...held: readonly Held[]): HeldBuilds => buildsMeasuredBy(null, ...held);
 
 /** The same, each measured by the Path of Building of this commit. */

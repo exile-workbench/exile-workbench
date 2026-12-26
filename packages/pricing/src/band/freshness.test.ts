@@ -1,4 +1,4 @@
-// @layer unit. S4 Task 5 (R29 / AC32): an ask's age, its freshness and the stale page.
+// @layer unit. An ask's age, its freshness and the stale page.
 import { CurrencyIdSchema, ListingIdSchema, type Trade2Listing } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';
 import { ageInDays, isFresh } from './freshness.ts';

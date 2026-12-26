@@ -1,4 +1,4 @@
-// The login window's address bar (S16 R59): a view of its own above the page, with no preload and nothing to load, so neither it nor the site gets a door into the overlay. What is typed reaches main as a navigation that is always stopped.
+// The login window's address bar: a view of its own above the page, with no preload and nothing to load, so neither it nor the site gets a door into the overlay. What is typed reaches main as a navigation that is always stopped.
 import type * as Electron from 'electron';
 import { mayShow, typedAddress, type LoginPlaces } from './login-places.ts';
 

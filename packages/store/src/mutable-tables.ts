@@ -1,4 +1,4 @@
-// The mutable-table list (S9 R1, R3): every table a statement may UPDATE or DELETE from, and the store folder of each module.
+// The mutable-table list: every table a statement may UPDATE or DELETE from, and the store folder of each module.
 import type { MODULE_TABLES } from './generated/module-tables.ts';
 
 /** One table that may change: its settable columns (`'empty'` = the literal `''`) and whether rows may be deleted. */
@@ -9,7 +9,7 @@ export type MutableTable = {
   readonly why: string;
 };
 
-/** S9 R1: every table without an entry is append-only. A later spec adds its entry beside its first writer. */
+/** Every table without an entry is append-only. A new table gets its entry beside its first writer. */
 export const MUTABLE_TABLES: readonly MutableTable[] = [
   {
     table: 'meta',
@@ -18,7 +18,7 @@ export const MUTABLE_TABLES: readonly MutableTable[] = [
       { column: 'updated_at', value: 'any' },
     ],
     delete: false,
-    why: 'meta.put is an upsert: INSERT ... ON CONFLICT ("key") DO UPDATE SET value, updated_at (S5 R27)',
+    why: 'meta.put is an upsert: INSERT ... ON CONFLICT ("key") DO UPDATE SET value, updated_at',
   },
   {
     table: 'job_state',
@@ -54,7 +54,7 @@ export const MUTABLE_TABLES: readonly MutableTable[] = [
       { column: 'updated_at', value: 'any' },
     ],
     delete: true,
-    why: 'a cache over liquidity_samples, replaced whole by the rebuild (S13 R1, R16)',
+    why: 'a cache over liquidity_samples, replaced whole by the rebuild',
   },
   {
     table: 'market_watch_deferrals',
@@ -65,7 +65,7 @@ export const MUTABLE_TABLES: readonly MutableTable[] = [
       { column: 'updated_at', value: 'any' },
     ],
     delete: false,
-    why: 'the market-watch deferral, no failure keeps a listing at the head (S12b R7, X49)',
+    why: 'the market-watch deferral, no failure keeps a listing at the head',
   },
   {
     table: 'stash_tabs',
@@ -78,7 +78,7 @@ export const MUTABLE_TABLES: readonly MutableTable[] = [
       { column: 'last_seen_at_ms', value: 'any' },
     ],
     delete: false,
-    why: 'a tab GGG lists again, and the tracked choice of the user (S29 R9, R15)',
+    why: 'a tab GGG lists again, and the tracked choice of the user',
   },
   {
     table: 'stash_snapshots',
@@ -94,13 +94,13 @@ export const MUTABLE_TABLES: readonly MutableTable[] = [
       { column: 'total_items', value: 'any' },
     ],
     delete: false,
-    why: 'the close of a walk, written once while closed_at_ms is NULL (S29 R10)',
+    why: 'the close of a walk, written once while closed_at_ms is NULL',
   },
   {
     table: 'stash_snapshot_items',
     set: [],
     delete: true,
-    why: 'items past 7 days, the last complete walk of each day kept (S29 R16)',
+    why: 'items past 7 days, the last complete walk of each day kept',
   },
   {
     table: 'build_runs',
@@ -115,7 +115,7 @@ export const MUTABLE_TABLES: readonly MutableTable[] = [
       { column: 'source', value: 'any' },
     ],
     delete: false,
-    why: 'daemon --rebuild builds upserts by old id, the newest export line wins (S35 R12)',
+    why: 'daemon --rebuild builds upserts by old id, the newest export line wins',
   },
   {
     table: 'build_characters',
@@ -133,17 +133,17 @@ export const MUTABLE_TABLES: readonly MutableTable[] = [
       { column: 'last_run_id', value: 'any' },
     ],
     delete: false,
-    why: 'daemon --rebuild builds upserts by old id, the newest export line wins (S35 R12)',
+    why: 'daemon --rebuild builds upserts by old id, the newest export line wins',
   },
   {
     table: 'build_sightings',
     set: [{ column: 'seen_at', value: 'any' }],
     delete: false,
-    why: 'daemon --rebuild builds upserts by (run_id, character_id) (S35 R12)',
+    why: 'daemon --rebuild builds upserts by (run_id, character_id)',
   },
 ] as const;
 
-/** S9 R3: store folder -> the module owning its tables. Each later folder is added beside its entry. */
+/** Store folder -> the module owning its tables. Each later folder is added beside its entry. */
 export const STORE_FOLDER_MODULES: Readonly<Record<string, keyof typeof MODULE_TABLES>> = {
   meta: 'store',
   pricing: 'price',

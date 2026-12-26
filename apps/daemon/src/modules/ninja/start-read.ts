@@ -1,4 +1,4 @@
-// The start read (S8 R30, S17 R1, R25): the newest stored row of a league, its prices parsed once (v1 upgraded to v2), and the tick that sends nothing until a read succeeded.
+// The start read: the newest stored row of a league, its prices parsed once (v1 upgraded to v2), and the tick that sends nothing until a read succeeded.
 import {
   NINJA_TYPES,
   NINJA_UNIQUE_TYPES,
@@ -11,12 +11,12 @@ import {
 } from '@exile-workbench/contracts';
 import type { NinjaPassRow, NinjaStore } from '@exile-workbench/store';
 
-/** A stored row as the view reads it: `table` null when its `prices` is not a `NinjaPriceTable` v1 or v2 (R30, S17 R25). */
+/** A stored row as the view reads it: `table` null when its `prices` is not a `NinjaPriceTable` v1 or v2. */
 export type StoredPass = {
   readonly id: number;
   readonly firstDownloadMs: number;
   readonly table: NinjaPriceTable | null;
-  /** S17 R1: the row's `types` and `missing` together name every type, so its pass asked them all. */
+  /** The row's `types` and `missing` together name every type, so its pass asked them all. */
   readonly askedAll: boolean;
 };
 
@@ -25,10 +25,10 @@ export type NewestRead = Result<StoredPass | null, string>;
 
 type TickOutcome = 'changed' | 'unchanged' | 'yielded' | 'failed';
 
-/** S17 R25: the `prices_v` values a row reads at. */
+/** The `prices_v` values a row reads at. */
 const READ_VERSIONS: readonly number[] = [1, 2] as const;
 
-/** S17 R1: the names a JSON array column holds; an unreadable column holds none. */
+/** The names a JSON array column holds; an unreadable column holds none. */
 const namesOf = (column: string): readonly unknown[] => {
   const parsed = parseJsonText(column);
   const value: unknown = parsed.ok ? parsed.value : null;
@@ -41,7 +41,7 @@ const askedAll = (row: Pick<NinjaPassRow, 'types' | 'missing'>): boolean => {
   return NINJA_TYPES.every((type) => asked.has(type));
 };
 
-/** Whether the row's pass read a unique type: a fill asks none (S17 R1). */
+/** Whether the row's pass read a unique type: a fill asks none. */
 export const hasUniques = (row: Pick<NinjaPassRow, 'types'>): boolean => {
   const read = new Set(namesOf(row.types));
   return NINJA_UNIQUE_TYPES.some((type) => read.has(type));
@@ -70,7 +70,7 @@ export const readNewestPass = (store: Pick<NinjaStore, 'newest'>, league: League
 };
 
 /**
- * The job's tick behind the store read (R30): while the league's newest row has not read, each tick retries the read once
+ * The job's tick behind the store read: while the league's newest row has not read, each tick retries the read once
  * and, failing, yields with nothing sent.
  */
 export const guardTick =

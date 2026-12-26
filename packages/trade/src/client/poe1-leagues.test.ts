@@ -1,4 +1,4 @@
-// @layer module. S22 R5, AC5: PoE1's leagues list, one request per 3600000 ms on the monotonic clock, one shared in-flight read, GGG's order kept, every read archived.
+// @layer module. PoE1's leagues list, one request per 3600000 ms on the monotonic clock, one shared in-flight read, GGG's order kept, every read archived.
 import { describe, expect, it } from 'vitest';
 import { clickCall, gameHarness, tapeAnswer } from './games.testing.ts';
 

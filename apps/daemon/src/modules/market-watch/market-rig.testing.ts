@@ -1,4 +1,4 @@
-// Test rig (S28 Task 8): the registered market-watch module over a real store per game, a counting trade client and a hand-built
+// Test rig: the registered market-watch module over a real store per game, a counting trade client and a hand-built
 // shop per game, the PoE1 fetch page of the shared fixture and the stored PoE1 pass.
 import { readFixture } from '@exile-workbench/config/testing';
 import {

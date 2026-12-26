@@ -1,4 +1,4 @@
-// The score chance gives a grade (S18 R33): the same score over shuffled labels, seeded, so one set of pairs always prints one report.
+// The score chance gives a grade: the same score over shuffled labels, seeded, so one set of pairs always prints one report.
 
 /** The `shuffle` member of a truth rule. */
 export type ShuffleRule = {

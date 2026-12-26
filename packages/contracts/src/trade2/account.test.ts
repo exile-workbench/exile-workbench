@@ -1,4 +1,4 @@
-// @layer unit. S16 R24: the account answer holds name#NNNN or null, strict.
+// @layer unit. The account answer holds name#NNNN or null, strict.
 import { describe, expect, it } from 'vitest';
 import { TradeAccountAnswerSchema } from './account.ts';
 

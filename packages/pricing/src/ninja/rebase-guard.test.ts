@@ -1,4 +1,4 @@
-// @layer unit. S37 R11 (review C1, C2, W3): an exalted rate the core guard would clamp is never re-based (the
+// @layer unit. An exalted rate the core guard would clamp is never re-based (the
 // pass fails closed both ways), a divine row outside its sanity bounds is refused, and the re-base's properties hold.
 import { readFixture } from '@exile-workbench/config/testing';
 import {
@@ -92,7 +92,7 @@ describe('rebase guard', () => {
       'poe.ninja quoted Currency in exalted at 4500 exalted per divine, outside 10x of its last 6 passes (bound 400): the pass is not re-based and not stored',
     );
     expect(() => tableOf(quotedAt(4500), historyAt400())).toThrow(/not re-based/);
-    // The reviewer's repro (4000000) never reaches the guard: it is past the sanity bound (C2).
+    // 4000000 never reaches the guard: it is past the sanity bound.
     expect(exaltedPerDivineOf(quotedAt(4_000_000))).toBeNull();
   });
 

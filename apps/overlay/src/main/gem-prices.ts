@@ -1,4 +1,4 @@
-// The trade prices of the gems in a read list (S39 R26): each row that waits is one `POST /price` of the quick door, all sent at once, since the daemon's bank paces them and its cache answers a repeat; the list is told again with each price or its reason: priceGems.
+// The trade prices of the gems in a read list: each row that waits is one `POST /price` of the quick door, all sent at once, since the daemon's bank paces them and its cache answers a repeat; the list is told again with each price or its reason: priceGems.
 import {
   parseJson,
   PriceAnswerSchema,
@@ -21,7 +21,7 @@ type Reply = Awaited<ReturnType<DaemonClient['price']>>;
 const OK = 200;
 const BUSY = 'the trade site is busy';
 const FAILED = 'the trade search failed';
-/** A label's few words (R19) where the reason tells the player something: the price window has the sentences. */
+/** A label's few words where the reason tells the player something: the price window has the sentences. */
 const WHY: Partial<Record<PriceRefusalReason, string>> = {
   budget: BUSY,
   'rate-limited': BUSY,

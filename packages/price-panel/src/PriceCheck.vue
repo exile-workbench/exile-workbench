@@ -1,8 +1,8 @@
 <script setup lang="ts">
-// The price check (S21 R21, moved from panel/EwPricePanel.vue): owns one block's door. It asks when the item, the body
+// The price check (moved from panel/EwPricePanel.vue): owns one block's door. It asks when the item, the body
 // the adapter's requestOf answers (the game's unit setting read inside it) or the unique pick changes, a new item object
-// being a press; refreshes from the refresh control; auto-copies the final answer by S6 R31 through the host (never a
-// provisional, R24); closes the door on unmount. The game lives in the adapter, never here (R2).
+// being a press; refreshes from the refresh control; auto-copies the final answer through the host (never a
+// provisional); closes the door on unmount. The game lives in the adapter, never here.
 import { computed, onUnmounted, ref, shallowRef, watch } from 'vue';
 import LeagueNotice from './LeagueNotice.vue';
 import PriceBlock from './PriceBlock.vue';
@@ -13,7 +13,7 @@ import { createPriceDoor, type DoorOutcome } from './price-door.ts';
 
 const props = defineProps<{ adapter: PriceGameAdapter; item: PanelItem; compact?: boolean }>();
 
-// S16 R41: the game of the item's body, for the league notice above the block.
+// The game of the item's body, for the league notice above the block.
 const game = computed(() => props.adapter.requestOf(props.item).game);
 
 const outcome = shallowRef<DoorOutcome>({
@@ -23,20 +23,20 @@ const outcome = shallowRef<DoorOutcome>({
   progress: null,
 });
 
-/** True while the last ask came from the refresh control: R31 copies a cached answer only then. */
+/** True while the last ask came from the refresh control: auto-copy takes a cached answer only then. */
 const askedAgain = ref(false);
 
 /** What auto-copy wrote for the current outcome, for the block's mark. */
 const autoCopied = ref<string | null>(null);
 
 const door = createPriceDoor({
-  // The compact block is the quick widget's (R30).
+  // The compact block is the quick widget's.
   caller: props.compact ? 'quick' : 'panel',
   adapter: props.adapter,
   clock: windowClock(),
   onOutcome: (next) => {
     const { host, unitName } = props.adapter;
-    // S16 R35: the panel's own re-ask never writes the clipboard; the user may have copied something since.
+    // The panel's own re-ask never writes the clipboard; the user may have copied something since.
     autoCopied.value =
       next.reply === null || next.reasked === true
         ? null
@@ -92,7 +92,7 @@ const listeners = {
   },
 } as const;
 
-// The mount remounts the check on a new item: the old ask is aborted (S6 R23a).
+// The mount remounts the check on a new item: the old ask is aborted.
 onUnmounted(() => {
   door.close();
 });

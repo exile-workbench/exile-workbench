@@ -1,7 +1,7 @@
-// The S1 R24 snapshots: every exported zod schema of the six family indexes as a JSON Schema at
+// The snapshots: every exported zod schema of the family indexes as a JSON Schema at
 // packages/contracts/snapshots/<Name>.json, plus PRICE_RUN_VERSION.json = { version, priceRun }. Run as a script, it
 // writes them: `node packages/contracts/fixtures/write-snapshots.ts`. The tests import the same functions.
-// A snapshot `pattern` is the zod regex source: CurrencyId's compiles only with the `v` flag (S1 R24).
+// A snapshot `pattern` is the zod regex source: CurrencyId's compiles only with the `v` flag.
 // Name: the export name without its `Schema` suffix. A schema exported twice under one name is listed once.
 // Options: z.toJSONSchema(schema, { io: 'input', unrepresentable: 'any' }). `io: 'input'` snapshots what a parse
 // accepts (a transform's input side), `unrepresentable: 'any'` writes {} for what JSON Schema cannot hold. Brands and
@@ -12,7 +12,7 @@
 // when a member is removed (renamed = removed), a member becomes required, an object starts refusing unknown members, or
 // a type, const or enum value is no longer accepted (integer counts as within number), a bound tightens (a raised or
 // added minimum, exclusiveMinimum, minItems or minLength, a lowered or added maximum, exclusiveMaximum, maxItems or
-// maxLength) or a pattern is added or changed, unless the change is a row of WIDENED_PATTERNS (S1 AC24, O1). The walk
+// maxLength) or a pattern is added or changed, unless the change is a row of WIDENED_PATTERNS. The walk
 // follows `properties`, `items`, `additionalProperties` and `anyOf`/`oneOf` branches; a `$ref` node accepts anything.
 // Widened or added optional members do not demand a bump.
 // The writer refuses to rewrite PRICE_RUN_VERSION.json over a narrowing with an unchanged version.
@@ -43,7 +43,7 @@ import * as vision from '../src/vision/index.ts';
 
 export type Exports = Readonly<Record<string, unknown>>;
 
-/** The family indexes by family name: the six of S1, S8's ninja, S10's jobs, S12b's market-watch, S15b's sell, S29's stash, S39's vision, S40's pob and S48's plugins. */
+/** The family indexes by family name. */
 export const FAMILY_INDEXES: Readonly<Record<string, Exports>> = {
   common,
   trade2,
@@ -306,7 +306,7 @@ const branchMemberNarrowings = (old: unknown, now: unknown, at: string): string[
 const hasMembers = (b: Node): boolean => isObject(b) || isRecord(b['properties']);
 
 /**
- * Member narrowings per union branch (S13b D-S13b-X3): an old object branch narrows only when every current object
+ * Member narrowings per union branch: an old object branch narrows only when every current object
  * branch narrows it, reported against the closest one. A new branch with its own required members is a widening.
  */
 const memberNarrowings = (old: unknown, now: unknown, at: string): string[] => {
@@ -340,11 +340,11 @@ const shown = (value: unknown): string => (value === undefined ? 'none' : JSON.s
 type PatternWidening = { readonly old: string; readonly now: string };
 
 /**
- * The pattern changes that are no narrowing (S1 AC24, owner decision O1), each proven wider by the snapshots test over
+ * The pattern changes that are no narrowing, each proven wider by the snapshots test over
  * the committed fixtures and strings drawn from the old class. Any other pattern change still demands a bump.
  */
 export const WIDENED_PATTERNS: readonly PatternWidening[] = [
-  // S19 R11 branch W: CurrencyId takes every Latin lower-case letter, NFC and NFKC, beside ASCII digits and `-`.
+  // CurrencyId takes every Latin lower-case letter, NFC and NFKC, beside ASCII digits and `-`.
   { old: '^[a-z0-9-]{1,64}$', now: String.raw`^[[\p{Ll}&&\p{Script=Latin}]0-9\-]{1,64}$` },
 ] as const;
 

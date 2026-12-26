@@ -1,4 +1,4 @@
-// @layer unit. S14 AC18, AC19, R15, R16: publish refuses a foreign kind and non-JSON data, seq rises by one per frame, and the fan-out never waits: a stuck sink loses frames past 64 while the others get every one.
+// @layer unit. Publish refuses a foreign kind and non-JSON data, seq rises by one per frame, and the fan-out never waits: a stuck sink loses frames past 64 while the others get every one.
 import { parseJsonText } from '@exile-workbench/contracts';
 import type { FastifyBaseLogger } from 'fastify';
 import { describe, expect, it } from 'vitest';

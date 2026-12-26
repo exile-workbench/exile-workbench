@@ -1,4 +1,4 @@
-// The seven R32 decision lines: each carries exactly R32's fields plus one `event` key naming the decision.
+// The seven decision lines: each carries exactly the fields plus one `event` key naming the decision.
 import type { Family, Priority } from '@exile-workbench/contracts';
 import type { RefusalReason, TransportIdentityId } from './types.ts';
 

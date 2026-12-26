@@ -1,4 +1,4 @@
-// The presence module (S1 R21): POST /game/presence takes the overlay's strict GamePresenceReport, and its record is /status.game.
+// The presence module: POST /game/presence takes the overlay's strict GamePresenceReport, and its record is /status.game.
 import { z } from 'zod';
 import {
   ApiErrorSchema,

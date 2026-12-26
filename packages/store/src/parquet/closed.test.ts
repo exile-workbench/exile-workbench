@@ -1,4 +1,4 @@
-// @layer unit. S18 R8, AC8: closed days by max(the UTC day, the newest name in the folder), and stream folders by the day files they hold.
+// @layer unit. Closed days by max(the UTC day, the newest name in the folder), and stream folders by the day files they hold.
 import { describe, expect, it } from 'vitest';
 import { closedDays, streamFolders } from './closed.ts';
 

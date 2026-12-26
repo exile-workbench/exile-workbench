@@ -1,4 +1,4 @@
-// @layer unit. S1 R19 and R21: status/m1.json passes Status strict, its store and presence parts pass alone, and every delete or unknown member fails at its path.
+// @layer unit. status/m1.json passes Status strict, its store and presence parts pass alone, and every delete or unknown member fails at its path.
 import { readFixture } from '@exile-workbench/config/testing';
 import { describe, expect, it } from 'vitest';
 import { runCase, type SchemaCase } from '../../fixtures/mutate.ts';
@@ -75,7 +75,7 @@ describe('status', () => {
     expect(parseStatus({ ...status, ninja: { passAgeMs: null, uniquesAgeMs: null } }).ok).toBe(
       true,
     );
-    // S17 R28: either age missing fails, as a fractional one does.
+    // Either age missing fails, as a fractional one does.
     expect(parseStatus({ ...status, ninja: { passAgeMs: 0 } }).ok).toBe(false);
     expect(parseStatus({ ...status, ninja: { uniquesAgeMs: 0 } }).ok).toBe(false);
     expect(parseStatus({ ...status, ninja: { ...ninja, uniquesAgeMs: 1.5 } }).ok).toBe(false);
@@ -147,7 +147,7 @@ describe('game presence report', () => {
   it('m1 presence passes and running "true", an unknown member, a fractional atMs and game poe3 fail', () => {
     expect(failedRows(gamePresenceReportCase)).toEqual([]);
   });
-  // Review W6: the overlay's league follower reads /status through statusLeaguesOf; every Status fixture reads.
+  // The overlay's league follower reads /status through statusLeaguesOf; every Status fixture reads.
   it('every Status fixture reads under the loose statusLeaguesOf the league follower reads', () => {
     const labels = statusCase.fixtures.map(({ file, label }) => {
       const [path = '', pointer = ''] = file.split('#/');

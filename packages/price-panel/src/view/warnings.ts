@@ -1,4 +1,4 @@
-// The warning lines the card draws (S20 R25): the daemon's `warnings` without the lines the card already says elsewhere, the causes of its reason, a stack's size and the uniques its buttons name, each known by the one spelling both sides share, never by its words (S1 R17). Pure: no Vue.
+// The warning lines the card draws: the daemon's `warnings` without the lines the card already says elsewhere, the causes of its reason, a stack's size and the uniques its buttons name, each known by the one spelling both sides share, never by its words. Pure: no Vue.
 import {
   candidatesTail,
   REASON_JOIN,

@@ -1,4 +1,4 @@
-// The budgets are measured with the game closed (S7 R16): a running PathOfExile* process skips the measurement, named.
+// The budgets are measured with the game closed: a running PathOfExile* process skips the measurement, named.
 import { spawnTracked } from '@exile-workbench/config/testing';
 import {
   type GameProbe,
@@ -9,7 +9,7 @@ import {
 } from '@exile-workbench/config/testing/game-processes';
 import type { TestContext } from 'vitest';
 
-/** One tasklist run through the tracked spawn (S7 R22): a spawn error comes back as the listing's error. */
+/** One tasklist run through the tracked spawn: a spawn error comes back as the listing's error. */
 const listProcesses = async (cmd: string, args: readonly string[]): Promise<Listing> => {
   const child = spawnTracked(cmd, args, { stdio: ['ignore', 'pipe', 'ignore'] });
   const out: string[] = [];
@@ -34,7 +34,7 @@ export const runningGames = (game: GameProbe): readonly string[] => {
 
 /**
  * Skips the calling test while the game runs, the reason "game running: <images>". The refusal line goes to stderr:
- * the gate's budget leg reads it when the game started after its own probe (R18).
+ * the gate's budget leg reads it when the game started after its own probe.
  */
 export const skipWhileGameRuns = async (skip: TestContext['skip']): Promise<void> => {
   const names = runningGames(await probeGame(listProcesses));

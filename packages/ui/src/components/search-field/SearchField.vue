@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// SearchField (S14 HS6, R34): the kit Input with a clear control while non-empty (the browser's own one is off); Escape clears.
+// SearchField: the kit Input with a clear control while non-empty (the browser's own one is off); Escape clears.
 import { Input } from '@exile-workbench/ui/components/input';
 import { computed } from 'vue';
 

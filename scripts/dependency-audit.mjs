@@ -28,7 +28,7 @@ const toAdvisory = (raw) => {
     return undefined;
   }
   const [name, severity, title] = ['module_name', 'severity', 'title'].map((k) => str(raw[k]));
-  // An advisory with no fix yet carries `patched_versions: null` (vue-i18n =10.0.8, 11.12.2026).
+  // An advisory with no fix yet carries `patched_versions: null`.
   const patched = raw['patched_versions'] === null ? '' : str(raw['patched_versions']);
   if (
     name === undefined ||

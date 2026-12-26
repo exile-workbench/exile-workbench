@@ -1,4 +1,4 @@
-// @layer unit. Durable stand-down and the state key rule (S10 R15, R16): AC15 the value and its restore, AC16 the key rule.
+// @layer unit. Durable stand-down and the state key rule: the value and its restore, the key rule.
 import { describe, expect, it } from 'vitest';
 import {
   checkStateKey,

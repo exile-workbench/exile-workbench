@@ -1,4 +1,4 @@
-// @layer module. S24 R8, AC5: every hidden reason APT's filter code sets at the pin has English text in the
+// @layer module. Every hidden reason APT's filter code sets at the pin has English text in the
 // patched app_i18n.json where t(props.filter.hidden!) looks it up (FilterModifier.vue:323), so no raw key shows.
 import { readdirSync, readFileSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
@@ -61,7 +61,7 @@ describe('hidden reasons', () => {
     const messages = parsed.ok ? parsed.value : {};
     const keys = hiddenKeys(sources);
 
-    // The scan finds R8's ten, the two more the pin sets, and the keys upstream already has text for.
+    // The scan finds the ten, the two more the pin sets, and the keys upstream already has text for.
     expect(keys).toEqual(
       expect.arrayContaining([
         'filters.hide_greedy',
@@ -81,7 +81,7 @@ describe('hidden reasons', () => {
       ]),
     );
     expect(missing(keys, messages)).toEqual([]);
-    // The old fork's three keep its wording (old: renderer/public/data/en/app_i18n.json:220-222).
+    // The old fork's three keep its wording.
     expect(textOf(messages, 'hide_redundant')).toBe(
       'A visible defence filter already covers the base percentile',
     );

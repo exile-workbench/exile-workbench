@@ -1,5 +1,5 @@
-// @layer module. S6 R23, R23a, AC22: a paid run over the real GameData and S4 is cancelled by its sole client's hang-up (the search in flight completes) and ends `stopping` on the daemon's stop.
-// eslint-disable-next-line no-restricted-imports -- AC22's hang-up needs a real client socket: inject cannot close the client side mid-request
+// @layer module. A paid run over the real GameData and the pricing run is cancelled by its sole client's hang-up (the search in flight completes) and ends `stopping` on the daemon's stop.
+// eslint-disable-next-line no-restricted-imports -- the hang-up needs a real client socket: inject cannot close the client side mid-request
 import { request } from 'node:http';
 import { fileURLToPath } from 'node:url';
 import { readFixture } from '@exile-workbench/config/testing';
@@ -83,9 +83,9 @@ const ABORTED = {
 } as const;
 
 /**
- * S3's facade: the first search waits for `release` or the run's signal (S3 answers an aborted call
- * `transport` `aborted`), every search finds nothing, so S4 walks its rungs and ends on its own. A search
- * whose `acquireSignal` aborted before its grant is withdrawn unsent (S3 R16a).
+ * The trade client's facade: the first search waits for `release` or the run's signal (the trade client answers an aborted call
+ * `transport` `aborted`), every search finds nothing, so the pricing run walks its rungs and ends on its own. A search
+ * whose `acquireSignal` aborted before its grant is withdrawn unsent.
  */
 const trade2Fake = (): Trade2Fake => {
   const first = deferred<undefined>();
@@ -291,7 +291,7 @@ describe('single-flight', () => {
   it('a client disconnect after the first search cancels the run: the search in flight completes, no further search, recordAsk once as hung_up client-gone with its spend; a daemon stop ends the run stopping', async () => {
     expect(gameData.ok).toBe(true);
 
-    // The sole client hangs up while the first search is in flight: that search completes, the run asks no more (R23a).
+    // The sole client hangs up while the first search is in flight: that search completes, the run asks no more.
     const trade = trade2Fake();
     const hungUp = await rig(gameData, trade.client);
     apps.push(hungUp.app);
@@ -303,7 +303,7 @@ describe('single-flight', () => {
     expect(hungUp.rows).toHaveLength(1);
     expect(hungUp.rows[0]).toMatchObject({
       kind: 'hung_up',
-      // R23a: the run id S4 drew, though S4 ended the cancelled run as a refusal.
+      // The run id the pricing run drew, though the pricing run ended the cancelled run as a refusal.
       runId: 'c'.repeat(32),
       refusal: 'client-gone',
       searches: 1,

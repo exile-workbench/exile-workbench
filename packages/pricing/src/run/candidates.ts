@@ -1,4 +1,4 @@
-// S4 X47, S6 R22: the no-market run of an unidentified unique whose base several uniques roll on. Pure, 0 spend,
+// The no-market run of an unidentified unique whose base several uniques roll on. Pure, 0 spend,
 // no command; its warning is the old door's (`src/Api/AgentPriceRoutes.cs:255, 1230-1236, 887-897`).
 import {
   candidatesTail,
@@ -27,7 +27,7 @@ type CandidatesInput = {
   readonly league: LeagueId | null;
 };
 
-/** R2's rule: a null, zero, negative or NaN rate is missing (fail closed). */
+/** A null, zero, negative or NaN rate is missing (fail closed). */
 const rateOf = (rates: RateTable, id: RateId): number | null => {
   const chaos = rates.rateOf(CurrencyIdSchema.parse(id));
   return chaos === null || Number.isNaN(chaos) || chaos <= 0 ? null : chaos;
@@ -104,8 +104,8 @@ const candidatesOf = (input: CandidatesInput, resolved: Resolved): PriceRun => {
 };
 
 /**
- * The policy's required rates refuse when missing (R2); an exalted rate the policy does not require is recorded only
- * when present, as `assembleRun` does (S23 R19).
+ * The policy's required rates refuse when missing; an exalted rate the policy does not require is recorded only
+ * when present, as `assembleRun` does.
  */
 export const candidatesRun = (
   input: CandidatesInput,

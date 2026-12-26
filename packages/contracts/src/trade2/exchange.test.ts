@@ -1,4 +1,4 @@
-// @layer unit. S1 R9 / AC9: the recorded exchange and leagues answers pass, and a bad stock or an array result fails at its path.
+// @layer unit. The recorded exchange and leagues answers pass, and a bad stock or an array result fails at its path.
 import { describe, expect, it } from 'vitest';
 import { trade2DataAnswerCase } from '../../fixtures/trade2-data.cases.ts';
 import {

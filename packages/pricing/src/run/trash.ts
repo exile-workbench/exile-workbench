@@ -1,4 +1,4 @@
-// S24 R29: whether a priced run is trash, not worth the time to list (`old: price-suggest/PriceSuggestPanel.vue:809-818`).
+// Whether a priced run is trash, not worth the time to list (`old: price-suggest/PriceSuggestPanel.vue:809-818`).
 import type { PriceRun } from '@exile-workbench/contracts';
 import { policyOf } from '../policy/index.ts';
 import type { PricingInput } from '../types.ts';

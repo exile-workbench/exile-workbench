@@ -1,4 +1,4 @@
-// @layer unit. S14 AC35, R33: usePoll never reads at mount, ticks only while visible, ticks once when shown, and stops on unmount and on stopAll.
+// @layer unit. usePoll never reads at mount, ticks only while visible, ticks once when shown, and stops on unmount and on stopAll.
 // @vitest-environment happy-dom
 import { mount } from '@vue/test-utils';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';

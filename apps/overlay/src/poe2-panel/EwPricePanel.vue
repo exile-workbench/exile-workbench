@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// The `ew-price-panel` wrapper (S6 R3, R29, S21 R3): EE2's parsed item in, the price panel's PriceCheck over the PoE2
+// The `ew-price-panel` wrapper: EE2's parsed item in, the price panel's PriceCheck over the PoE2
 // adapter out. The check asks once per item, unit or unique pick, a new EE2 item object being a press, and auto-copies
 // through main. The door asks main's own origin, which adds the token; the unit and auto-copy come from EE2's
 // price-check config through the host 0003 registers.
@@ -22,7 +22,7 @@ const open = usePriceWindowOpen();
 // 0003 registers the host at load, before any price window mounts.
 const adapter = poe2Adapter(panelHost() ?? hostless(), mainOriginFetch);
 
-// R29: an unidentified item EE2 resolved to one unique asks with that unique's name.
+// An unidentified item EE2 resolved to one unique asks with that unique's name.
 const resolvedUnique = (item: EwItem): string | undefined =>
   item.isUnidentified && item.info.namespace === 'UNIQUE' && item.info.refName !== ''
     ? item.info.refName

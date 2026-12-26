@@ -1,4 +1,4 @@
-// The tape helper: a recorded or synthetic trade2 tape (status, headers, body text) as S2's TransportResponse.
+// The tape helper: a recorded or synthetic trade2 tape (status, headers, body text) as TransportResponse.
 import { parseWith } from '@exile-workbench/contracts';
 import { z } from 'zod';
 import type { TransportResponse } from '../../bank/types.ts';

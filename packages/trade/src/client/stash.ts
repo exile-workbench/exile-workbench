@@ -1,4 +1,4 @@
-// The PoE1 stash call (S29 R7): GET /character-window/get-stash-items on S3's single-request path, family stash-items,
+// The PoE1 stash call: GET /character-window/get-stash-items on the single-request path, family stash-items,
 // so every answer that reached GGG has its archive line before the caller reads it. It names the user's account: home only.
 import type { StashItemsAnswer } from '@exile-workbench/contracts';
 import { stashItemsPath } from './paths.ts';

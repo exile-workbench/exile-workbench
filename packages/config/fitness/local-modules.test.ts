@@ -1,4 +1,4 @@
-// @layer module. S27 R21, AC12: no env, flag, route or setting names a local module, one source names the list file.
+// @layer module. No env, flag, route or setting names a local module, one source names the list file.
 import { describe, expect, it } from 'vitest';
 import { repoRoot, tree } from './cruise.ts';
 import { localModuleFindings, sourceFiles } from './local-modules.ts';

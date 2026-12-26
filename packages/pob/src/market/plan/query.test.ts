@@ -1,4 +1,4 @@
-// @layer module. S42 R7, R9 to R12, AC4, AC32, AC33, AC39: the query of a plan, and every id and filter of it against what this repo holds of the trade site: PoB's dump of its lines (TradeSiteStats.lua), the filter names of APT (PoE1) and EE2 (PoE2), and the level filter PoB 1 sends.
+// @layer module. The query of a plan, and every id and filter of it against what this repo holds of the trade site: PoB's dump of its lines (TradeSiteStats.lua), the filter names of APT (PoE1) and EE2 (PoE2), and the level filter PoB 1 sends.
 import { bundleReader } from '@exile-workbench/config/testing';
 import { AgentSearchRequestSchema, DivineSchema } from '@exile-workbench/contracts';
 import type { AgentItemFiltersAnswer, AgentItemStat, Game } from '@exile-workbench/contracts';

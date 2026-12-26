@@ -1,4 +1,4 @@
-/* The Hub page's styles (S14 R27): Tailwind 4, the kit's theme, and the sources Tailwind scans for classes. */
+/* The Hub page's styles: Tailwind 4, the kit's theme, and the sources Tailwind scans for classes. */
 @import 'tailwindcss';
 @import '@exile-workbench/ui/theme.css';
 

@@ -1,4 +1,4 @@
-// S43 R15, R18 to R22: the build-site door of `packages/trade` over the module's context: the transport of a link, the
+// The build-site door of `packages/trade` over the module's context: the transport of a link, the
 // waits in the daemon's meta store, the build reader of `packages/pob` and the archive line. The module makes one, so every
 // way to it waits in one line of a host.
 import { opens } from '@exile-workbench/pob';

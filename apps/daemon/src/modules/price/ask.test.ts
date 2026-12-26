@@ -1,6 +1,6 @@
-// @layer module. S6 R23, AC21: the paid ask's 48 h cache, its single-flight entry and the store refusals, over the real GameData input.
+// @layer module. The paid ask's 48 h cache, its single-flight entry and the store refusals, over the real GameData input.
 // lift-verified 2026-10-31 max-lines fires once without it (the file holds 457 lines)
-/* eslint-disable max-lines -- S6's ask cases and S13's two liquidity cases share the one GameData input beforeAll builds; a second file would build it twice */
+/* eslint-disable max-lines -- the overlay's ask cases and the liquidity module's two liquidity cases share the one GameData input beforeAll builds; a second file would build it twice */
 import { fileURLToPath } from 'node:url';
 import { readFixture } from '@exile-workbench/config/testing';
 import {
@@ -51,7 +51,7 @@ const ringRun = (): PriceRun => {
   return parsed.value;
 };
 
-/** S4 faked: each call counted, its run held until `release`. */
+/** The pricing run faked: each call counted, its run held until `release`. */
 const fakeS4 = () => {
   const { promise: opened, resolve } = Promise.withResolvers<undefined>();
   const calls: { storeWritable: boolean; ownAccounts: readonly string[] }[] = [];
@@ -145,7 +145,7 @@ describe('price ask', () => {
   };
 
   describe('paid ask', () => {
-    /** S4 faked: answers the ring run at once and keeps each run context's liquidity members. */
+    /** The pricing run faked: answers the ring run at once and keeps each run context's liquidity members. */
     const capturing = () => {
       const seen: Pick<RunContext, 'liquidity' | 'liquidityError'>[] = [];
       const run: typeof runPricing = async (_input, ctx) => {
@@ -257,7 +257,7 @@ describe('price ask', () => {
     });
   });
 
-  // S16 A16 (PoE2 1.0, 11.12.2026): `Standard` names a new economy once the league list changes; a run before is no hit.
+  // `Standard` names a new economy once the league list changes; a run before is no hit.
   it('a run recorded before the league epoch is never answered from the cache, one recorded after it is', async () => {
     const s4 = fakeS4();
     s4.release();
@@ -324,7 +324,7 @@ describe('price ask', () => {
   });
 
   it('a second ask within 48 h is cached true with spend 0, one run and one replay row, two concurrent asks run S4 once with one runId, and an unwritable store or a cachedAnswer Err is 503 store-unavailable with 0 grants', async () => {
-    // Two concurrent asks of one item: one S4 run, one run row, the same answer.
+    // Two concurrent asks of one item: one pricing run, one run row, the same answer.
     const s4 = fakeS4();
     const store = memoryStore({ readFails: false, nowMs: NOW_MS });
     const trade = countingTrade2();
@@ -346,7 +346,7 @@ describe('price ask', () => {
       ['run', RUN_ID, rung0Hash],
     ]);
 
-    // A re-click 47 h later: cached, spend 0, no second S4 run, one replay row naming the run row.
+    // A re-click 47 h later: cached, spend 0, no second pricing run, one replay row naming the run row.
     now.ms = NOW_MS + 47 * HOUR_MS;
     const again = await paid(ask());
     expect(s4.calls).toHaveLength(1);
@@ -360,7 +360,7 @@ describe('price ask', () => {
     ]);
     expect(store.rows[1]).toMatchObject({ searches: 0, fetches: 0, answer: null });
 
-    // `refresh` reads no cache: a second S4 run.
+    // `refresh` reads no cache: a second pricing run.
     const fresh = fakeS4();
     fresh.release();
     const refreshed = createPaidAsk(
@@ -384,7 +384,7 @@ describe('price ask', () => {
     await Promise.all([one, two]);
     expect(other.calls).toHaveLength(2);
 
-    // health().writable false reaches S4 as storeWritable: the real S4 refuses before any grant (S4 R2a).
+    // health().writable false reaches the pricing run as storeWritable: the real pricing run refuses before any grant.
     const unwritable = memoryStore({ readFails: false, nowMs: NOW_MS });
     const refusedTrade = countingTrade2();
     const refused = await createPaidAsk(
@@ -404,7 +404,7 @@ describe('price ask', () => {
       ['refused', 'store-unavailable', 0],
     ]);
 
-    // A cachedAnswer Err is never a miss: 503 store-unavailable, S4 not called, 0 grants.
+    // A cachedAnswer Err is never a miss: 503 store-unavailable, the pricing run not called, 0 grants.
     const broken = memoryStore({ readFails: true, nowMs: NOW_MS });
     const unread = fakeS4();
     unread.release();
@@ -489,7 +489,7 @@ describe('price ask', () => {
   });
 
   it('a caller gone before its run started is recorded once as hung_up with spend 0, S4 never runs, and a caller still there runs', async () => {
-    // The caller hung up before the ask reached its flight: one hung_up row, no S4 run, no grant.
+    // The caller hung up before the ask reached its flight: one hung_up row, no pricing run, no grant.
     const s4 = fakeS4();
     s4.release();
     const store = memoryStore({ readFails: false, nowMs: NOW_MS });
@@ -519,7 +519,7 @@ describe('price ask', () => {
       fetches: 0,
     });
 
-    // The same item asked by a caller still connected runs S4 and records a run, no second hung_up.
+    // The same item asked by a caller still connected runs the pricing run and records a run, no second hung_up.
     const stayed = await paid(ask());
     expect(stayed.ok).toBe(true);
     expect(s4.calls).toHaveLength(1);

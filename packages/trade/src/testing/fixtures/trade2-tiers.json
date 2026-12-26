@@ -1,5 +1,5 @@
 {
-  "note": "Recorded trade2 rate-limit tiers (S2 spec Evidence, Recorded headers). Header sets with every state 0; no live probe.",
+  "note": "Recorded trade2 rate-limit tiers. Header sets with every state 0; no live probe.",
   "tiers": [
     {
       "name": "search",

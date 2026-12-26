@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// The Jobs screen (S15a R2, R3, R21-R24, R27): GET /jobs at mount, per 5000 ms and on resync, Run now and Stop over S10's routes, an opened row's runs, and the worker switches over GET /settings.
+// The Jobs screen: GET /jobs at mount, per 5000 ms and on resync, Run now and Stop over the jobs module's routes, an opened row's runs, and the worker switches over GET /settings.
 import {
   JobRunAnswerSchema,
   JobsAnswerSchema,
@@ -54,7 +54,7 @@ const readJobs = async (): Promise<void> => {
   try {
     const r = await deps.read('/jobs', JobsAnswerSchema);
     if (r.kind === 'ok') {
-      // eslint-disable-next-line no-restricted-properties -- the answer's read time (R4); HUB_DEPS has no clock (D-S15a-X1), the screen tests fake it
+      // eslint-disable-next-line no-restricted-properties -- the answer's read time; HUB_DEPS has no clock, the screen tests fake it
       last.value = { answer: r.value, readAt: Date.now() };
       failure.value = null;
     } else {
@@ -106,7 +106,7 @@ const settle = (name: string, r: HubRead<unknown>): void => {
   };
 };
 
-// One write per row at a time: no action of the row takes a press while it runs (R23).
+// One write per row at a time: no action of the row takes a press while it runs.
 const withRow = async (name: string, send: () => Promise<HubRead<unknown>>): Promise<void> => {
   if (busy.value.includes(name)) {
     return;

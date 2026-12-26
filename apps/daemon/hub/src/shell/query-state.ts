@@ -1,4 +1,4 @@
-// useQueryState (S14 HS5, R22): one filter, tab or sort of a screen kept in the address, so a reload and a step Back bring it back. Adapter over useHubRoute's query and setQuery.
+// useQueryState: one filter, tab or sort of a screen kept in the address, so a reload and a step Back bring it back. Adapter over useHubRoute's query and setQuery.
 import { computed, onScopeDispose, type WritableComputedRef } from 'vue';
 import { gameOwnKeys, pageRoute, useHubRoute } from './route.ts';
 
@@ -28,7 +28,6 @@ export const useGameOwnKeys = (keys: readonly string[]): void => {
  * `fallback` stands for an absent key and for a text `parse` answers null to, and is never written to the address.
  * A write replaces the address, with no history entry; the text is `String(value)`. `game` is the shell's own key.
  * Call it once in setup. Once the page has left the screen it keeps its last value and writes nothing.
- * @public the screens' filters, tabs and sorts use it.
  */
 export const useQueryState = <T extends string | number | boolean>(
   key: string,

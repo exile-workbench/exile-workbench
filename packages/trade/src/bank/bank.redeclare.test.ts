@@ -1,4 +1,4 @@
-// @layer unit. A plugin family restored under the window its plugin declares now (S48 R23, AC33): the earlier declaration gives way, its spend, gate and burns stay, the site's windows stay.
+// @layer unit. A plugin family restored under the window its plugin declares now: the earlier declaration gives way, its spend, gate and burns stay, the site's windows stay.
 import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { acquireNow, advance, request, WALL_START_MS } from '../testing/fake-bank.ts';

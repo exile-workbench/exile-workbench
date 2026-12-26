@@ -1,4 +1,4 @@
-// One family's pacing state on one identity (or one account for `history`): windows, gate, foreign burns, counters, spend (S2 `data`).
+// One family's pacing state on one identity (or one account for `history`): windows, gate, foreign burns, counters, spend.
 import type { Family, Priority } from '@exile-workbench/contracts';
 import { capacityFor, type ForeignBurn } from './capacity.ts';
 import { FOREIGN_WINDOW_MS, SPEND_WINDOW_MS } from './constants.ts';
@@ -9,12 +9,12 @@ import { createWindow, type LimitWindow, type Slot } from './window.ts';
 
 export type FamilyLimiterInit = {
   readonly family: Family;
-  /** Restored windows (Task 8). Absent = the family's seed (R7, R8). */
+  /** Restored windows. Absent = the family's seed. */
   readonly windows?: readonly LimitWindow[];
   /** Monotonic ms; 0 = no gate. */
   readonly gateUntil?: number;
   readonly foreignBurns?: readonly ForeignBurn[];
-  /** Counters a limiter replaced at a late restore had reached (R12, R30). Absent = 0. */
+  /** Counters a limiter replaced at a late restore had reached. Absent = 0. */
   readonly counters?: FamilyCounters;
 };
 
@@ -26,11 +26,11 @@ export type FamilyCounters = {
 
 export class FamilyLimiter {
   readonly family: Family;
-  /** 429 strikes since the last other answer (R12, R13), set by the observe path. */
+  /** 429 strikes since the last other answer, set by the observe path. */
   strikes = 0;
-  /** Cumulative since start (R30). */
+  /** Cumulative since start. */
   tooManyRequests = 0;
-  /** Cumulative foreign requests since start (R30), the sum of every recorded burn. */
+  /** Cumulative foreign requests since start, the sum of every recorded burn. */
   foreignSpend = 0;
   #windows: readonly LimitWindow[];
   #gateUntil: number;
@@ -53,7 +53,7 @@ export class FamilyLimiter {
     return this.#windows;
   }
 
-  /** Monotonic ms the gate ends; at or before now = no gate (I3). */
+  /** Monotonic ms the gate ends; at or before now = no gate. */
   get gateUntil(): number {
     return this.#gateUntil;
   }
@@ -66,18 +66,18 @@ export class FamilyLimiter {
     return Math.max(0, this.#gateUntil - nowMs);
   }
 
-  /** A gate only extends, never shortens (R12). The clamp to the ceiling is the caller's (Task 5). */
+  /** A gate only extends, never shortens. The clamp to the ceiling is the caller's. */
   extendGate(untilMs: number): void {
     this.#gateUntil = Math.max(this.#gateUntil, untilMs);
   }
 
   /**
-   * Resyncs the windows to one answer (R5). An answer without windows keeps every window, the seeds and
-   * the static `self` rows included (R7, R8). A burn above 0 is recorded at `nowMs` with resync's `requests`.
+   * Resyncs the windows to one answer. An answer without windows keeps every window, the seeds and
+   * the static `self` rows included. A burn above 0 is recorded at `nowMs` with resync's `requests`.
    */
   learn(parsed: ParsedRate, nowMs: number): ResyncResult {
     const result = resync(this.#windows, parsed, nowMs);
-    // A window the answer created counts the slots still held: their grants are not sent yet (I1).
+    // A window the answer created counts the slots still held: their grants are not sent yet.
     for (const w of result.windows.filter((n) => !this.#windows.includes(n))) {
       for (const slot of this.#held) {
         w.hold(slot);
@@ -92,7 +92,7 @@ export class FamilyLimiter {
     return result;
   }
 
-  /** True while no gate is active and every window's live count is below its capacity for `priority` (R10). */
+  /** True while no gate is active and every window's live count is below its capacity for `priority`. */
   canGrant(priority: Priority, nowMs: number): boolean {
     if (nowMs < this.#gateUntil) {
       return false;
@@ -101,7 +101,7 @@ export class FamilyLimiter {
     return this.#windows.every((w, i) => w.live(nowMs) < (caps[i] ?? 0));
   }
 
-  /** Holds one slot, the same in every window, from the pass (R6). */
+  /** Holds one slot, the same in every window, from the pass. */
   hold(): readonly Slot[] {
     const [first, ...rest] = this.#windows;
     if (first === undefined) {
@@ -115,7 +115,7 @@ export class FamilyLimiter {
     return [slot];
   }
 
-  /** Stamps the held slots at resolution (R6), in every window that holds them, created ones included. */
+  /** Stamps the held slots at resolution, in every window that holds them, created ones included. */
   settle(slots: readonly Slot[], resolvedAtMs: number): void {
     for (const slot of slots) {
       this.#held.delete(slot);
@@ -125,7 +125,7 @@ export class FamilyLimiter {
     }
   }
 
-  /** Frees held slots that will never be sent (R17 refusal at resolution). */
+  /** Frees held slots that will never be sent (refused at resolution). */
   free(slots: readonly Slot[]): void {
     for (const slot of slots) {
       this.#held.delete(slot);
@@ -135,7 +135,7 @@ export class FamilyLimiter {
     }
   }
 
-  /** One grant for `origin` at `nowMs`, kept 21600000 ms for the status (R30). */
+  /** One grant for `origin` at `nowMs`, kept 21600000 ms for the status. */
   recordSpend(origin: string, nowMs: number): void {
     this.#pruneSpend(nowMs);
     const at = this.#spend.get(origin);

@@ -1,4 +1,4 @@
-// EE2's price reads (S17 R24, X73): the page's three files under `/proxy/api.exiledexchange2.dev/` are answered by main
+// EE2's price reads: the page's three files under `/proxy/api.exiledexchange2.dev/` are answered by main
 // and the daemon client from the stored poe.ninja pass. The host is matched as a request path only, never contacted.
 import type { Result } from '@exile-workbench/contracts';
 import type { DaemonClient } from '../daemon-client/client.ts';
@@ -58,7 +58,7 @@ const overviewOf = (segment: string): Read => {
   return { kind: 'daemon', path: `overview?league=${encodeURIComponent(named)}` };
 };
 
-/** `proxy/<dir>/<file>` after the host, the query ignored (`pricer: main/src/poe2-prices.ts:24-51`). */
+/** `proxy/<dir>/<file>` after the host, the query ignored. */
 const readOf = (rest: string): Read => {
   const [path = ''] = rest.split(/[?#]/u);
   const parts = path.split('/');
@@ -111,7 +111,7 @@ export const ee2Read = async (
   const read = readOf(rest);
   switch (read.kind) {
     case 'drop-table':
-      // D-S17-8: no source of ours carries drop data.
+      // No source of ours carries drop data.
       return { status: 200, headers: { 'content-type': JSON_TYPE }, body: '[]' };
     case 'daemon':
       return askDaemon(read.path, daemon);

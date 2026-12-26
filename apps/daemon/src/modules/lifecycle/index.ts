@@ -1,4 +1,4 @@
-// The lifecycle module (S7 R8): POST /shutdown, behind the token, answers { ok: true } at once and starts the daemon's stop path; POST /restart does the same and the daemon ends with the code the overlay's supervisor starts it again on (the Hub's restart).
+// The lifecycle module: POST /shutdown, behind the token, answers { ok: true } at once and starts the daemon's stop path; POST /restart does the same and the daemon ends with the code the overlay's supervisor starts it again on (the Hub's restart).
 import type { ZodTypeProvider } from '@fastify/type-provider-zod';
 import { ApiErrorSchema } from '@exile-workbench/contracts';
 import { z } from 'zod';
@@ -29,7 +29,7 @@ export const lifecycleModule = defineModule({
         handler: () => answer,
       });
     }
-    // S15a R1: the Run screen About, both games.
+    // The Run screen About, both games.
     ctx.hub.screen({
       id: 'about',
       section: 'run',

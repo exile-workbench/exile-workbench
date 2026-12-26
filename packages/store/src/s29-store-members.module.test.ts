@@ -1,4 +1,4 @@
-// @layer module. S29 R5, R13: the assembled store's scanner and stash members write through the writer and read on the read connection.
+// @layer module. The assembled store's scanner and stash members write through the writer and read on the read connection.
 import { describe, expect, it } from 'vitest';
 import { LeagueIdSchema, ListingIdSchema, QueryIdSchema } from '@exile-workbench/contracts';
 import { createTestStore } from '../testing/create-test-store.ts';

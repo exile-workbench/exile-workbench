@@ -1,4 +1,4 @@
-// The bank's view of the store (R22, R24): rows by kind and id, so the bank never names the meta keys.
+// The bank's view of the store: rows by kind and id, so the bank never names the meta keys.
 import type { Result } from '@exile-workbench/contracts';
 import type { RawRows, RowKey } from './types.ts';
 
@@ -6,7 +6,7 @@ import type { RawRows, RowKey } from './types.ts';
 export type BankStoreReadError = { readonly code: string; readonly detail: string };
 
 /**
- * The daemon adapter maps it onto S5's `meta` and S5's read error onto the bank's. A failed
+ * The daemon adapter maps it onto `meta` and the read error onto the bank's. A failed
  * `putDurable` rejects with an Error carrying `storeError: { code, detail }`.
  */
 export type BankStorePort = {

@@ -1,23 +1,23 @@
-// The background search ceiling (R16): at most 8 background search grants per identity in any rolling hour.
+// The background search ceiling: at most 8 background search grants per identity in any rolling hour.
 import { BACKGROUND_SEARCHES_PER_HOUR, BACKGROUND_WINDOW_MS } from './constants.ts';
 
 /** What a grant reads and writes of the ceiling. */
 export type GrantCeiling = {
-  /** True while fewer than 8 grants (less the held slots, R34) lie inside the hour before `nowMs`. */
+  /** True while fewer than 8 grants (less the held slots) lie inside the hour before `nowMs`. */
   canGrant: (nowMs: number) => boolean;
   /** One background search granted at `nowMs`. */
   record: (nowMs: number) => void;
-  /** oldest + 3600000 - now while closed, 0 while open (R16, R30 `resetMs`). */
+  /** oldest + 3600000 - now while closed, 0 while open (`resetMs`). */
   retryAfterMs: (nowMs: number) => number;
 };
 
 export type BackgroundCeiling = GrantCeiling & {
-  /** R34: the same ceiling for a request that must leave `held` slots free. */
+  /** The same ceiling for a request that must leave `held` slots free. */
   reserving: (held: number) => GrantCeiling;
-  /** A rejected or unreadable row closes the ceiling: 8 entries at now (R23). */
+  /** A rejected or unreadable row closes the ceiling: 8 entries at now. */
   seedClosed: (nowMs: number) => void;
   used: (nowMs: number) => number;
-  /** The live grant instants, ascending, for the snapshot (R23 `backgroundSearchesMs`). */
+  /** The live grant instants, ascending, for the snapshot (`backgroundSearchesMs`). */
   entries: () => readonly number[];
 };
 

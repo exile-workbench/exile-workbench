@@ -1,4 +1,4 @@
-// @layer unit. S31 R9 over S23 R25: the Economy screen's PoE1 page read takes the stored pass through the ninja-poe1
+// @layer unit. The Economy screen's PoE1 page read takes the stored pass through the ninja-poe1
 // peer's marking reader, never its status read, as the agent doors do.
 import { LeagueIdSchema } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';

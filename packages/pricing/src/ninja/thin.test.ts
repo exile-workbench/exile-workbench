@@ -1,11 +1,11 @@
-// @layer unit. S8 Task 6 (R12, AC13): a line is thin below one unit's price of volume, the three core ids never.
+// @layer unit. A line is thin below one unit's price of volume, the three core ids never.
 import { readFixture } from '@exile-workbench/config/testing';
 import { NinjaExchangeOverviewSchema, parseJson } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';
 import { isThinLine, isThinUniqueLine } from './thin.ts';
 
-// AC13's numbers for Essence of Command, as the spec writes them.
+// Essence of Command.
 const COMMAND_VOLUME = 0.001447;
 const COMMAND_PRICE = 0.002893;
 const KINDS = 'packages/pricing/src/ninja/fixtures/poe2-exchange-kinds.json';

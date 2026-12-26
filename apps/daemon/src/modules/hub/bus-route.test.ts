@@ -1,4 +1,4 @@
-// @layer module. S14 AC13-AC17, AC20, R11-R14, R17: GET /bus on a real listen (port 0) with a ws client and a fake clock: upgrade only, the auth frame first, push only, 8 + 8 slots, the hello, the ping.
+// @layer module. GET /bus on a real listen (port 0) with a ws client and a fake clock: upgrade only, the auth frame first, push only, 8 + 8 slots, the hello, the ping.
 import type { FastifyInstance } from 'fastify';
 import { pino } from 'pino';
 import { afterEach, describe, expect, it } from 'vitest';

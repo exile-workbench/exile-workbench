@@ -1,4 +1,4 @@
-// S34 R9: the searches and fetches the doors sent over a rolling window, pruned on every add and read, at most `max` instants kept.
+// The searches and fetches the doors sent over a rolling window, pruned on every add and read, at most `max` instants kept.
 export type HourCounter = {
   readonly add: () => void;
   readonly count: () => number;
@@ -7,7 +7,7 @@ export type HourCounter = {
 export type HourCounterOptions = {
   readonly windowMs: number;
   readonly max: number;
-  /** Monotonic ms (the failure matrix: the counters follow the monotonic clock). */
+  /** Monotonic ms (a wall clock set back would free or hold calls). */
   readonly now: () => number;
 };
 

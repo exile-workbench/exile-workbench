@@ -1,4 +1,4 @@
-// @layer unit. S7 R8, R9: the process hooks drive the stop and fatal paths until the daemon has exited, then leave the emitter as they found it.
+// @layer unit. The process hooks drive the stop and fatal paths until the daemon has exited, then leave the emitter as they found it.
 import { EventEmitter } from 'node:events';
 import { describe, expect, it } from 'vitest';
 import type { StopReason } from '../define-module.ts';

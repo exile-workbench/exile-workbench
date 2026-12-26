@@ -1,4 +1,4 @@
-// @layer unit. S8 Task 7 (R15, AC16, AC17): the view from the newest stored pass, the held Currency body and the fill.
+// @layer unit. The view from the newest stored pass, the held Currency body and the fill.
 import {
   LeagueIdSchema,
   NINJA_EXCHANGE_TYPES,
@@ -49,7 +49,7 @@ const rowAged = (ageMs: number, rowTable: NinjaPriceTable | null = ALL_READ): Ni
 const reasonOf = (v: NinjaView): string => (v.kind === 'missing' ? v.reason : 'ready');
 
 describe('view', () => {
-  // S16 A16 (PoE2 1.0, 11.12.2026): a pass of the league name downloaded before the game's league epoch is not servable.
+  // A pass of the league name downloaded before the game's league epoch is not servable.
   it('A16: a stored pass or a held Currency downloaded before the league epoch is not servable (too-old, or no-pass with no stored row); at or after it, ready', () => {
     const row = { id: ROW_ID, firstDownloadMs: WALL_MS - 60_000, table: ALL_READ };
     const held = { downloadedMs: WALL_MS - 60_000, table: ALL_READ };
@@ -150,7 +150,7 @@ describe('view', () => {
         }),
       ),
     ).toBe('disabled');
-    // R29: off still serves a stored pass.
+    // Off still serves a stored pass.
     expect(
       view({ enabled: false, newestRow: { id: 1, firstDownloadMs: WALL_MS, table: ALL_READ } })
         .kind,

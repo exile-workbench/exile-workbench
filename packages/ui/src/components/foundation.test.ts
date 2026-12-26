@@ -1,4 +1,4 @@
-// @layer unit. S14 R28, HS6: the kit's button, separator and badge mount in every variant with no Vue warning, the theme and recipes keep their shape, and the weakest text colour reads at 4.5:1 on every surface.
+// @layer unit. The kit's button and badge mount in every variant with no Vue warning, the theme and recipes keep their shape, and the weakest text colour reads at 4.5:1 on every surface.
 // @vitest-environment happy-dom
 import { readFileSync } from 'node:fs'; // eslint-disable-line no-restricted-imports, local/unit-layer-io -- a read only: the theme and recipes sources are the subject, no fixture
 import { mount } from '@vue/test-utils';
@@ -6,7 +6,6 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cn } from '../lib/cn.ts';
 import { Badge, badgeVariants } from './badge/index.ts';
 import { Button, buttonVariants } from './button/index.ts';
-import { Separator } from './separator/index.ts';
 
 // Vue's dev build arms a devtools timer at its first mount.
 beforeEach(() => {
@@ -19,7 +18,7 @@ afterEach(() => {
 const source = (path: string): string => readFileSync(new URL(path, import.meta.url), 'utf8');
 
 describe('kit foundation', () => {
-  it('Button in variants default, outline, ghost, secondary and sizes default, icon, row, Separator horizontal and vertical, Badge default, muted, pos, warn, danger, loud mount under happy-dom with no Vue warning', () => {
+  it('Button in variants default, outline, ghost, secondary and sizes default, icon, row, Badge default, muted, pos, warn, danger, loud mount under happy-dom with no Vue warning', () => {
     const warnings: string[] = [];
     const global = {
       config: {
@@ -40,11 +39,6 @@ describe('kit foundation', () => {
       expect.arrayContaining(['h-8', 'w-full', 'justify-start']),
     );
     expect(mount(Button, { slots, global }).classes()).toContain('h-7');
-
-    for (const orientation of ['horizontal', 'vertical'] as const) {
-      const rule = mount(Separator, { props: { orientation }, global });
-      expect(rule.classes()).toContain(orientation === 'horizontal' ? 'h-px' : 'w-px');
-    }
 
     for (const variant of ['default', 'muted', 'pos', 'warn', 'danger', 'loud'] as const) {
       const badge = mount(Badge, { props: { variant }, slots, global });

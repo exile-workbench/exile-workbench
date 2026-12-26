@@ -1,4 +1,4 @@
-// @layer unit. S41 R39: the worst rolls against the table and EE2's own stats: every counted modifier stands in the list once, its search finds it and no other modifier, and the number of dangers without a figure is the table's.
+// @layer unit. The worst rolls against the table and EE2's own stats: every counted modifier stands in the list once, its search finds it and no other modifier, and the number of dangers without a figure is the table's.
 import { describe, expect, it } from 'vitest';
 import { areaStats } from './area-stats.testkit.ts';
 import { readModifiers, wordingOf } from './lines.ts';

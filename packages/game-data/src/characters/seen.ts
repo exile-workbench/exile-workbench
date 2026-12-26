@@ -1,4 +1,4 @@
-// The characters the client log showed (S48 R37, D-S48-21), folded line by line: one a name, and a lower level under a held name is a new character after a delete.
+// The characters the client log showed, folded line by line: one a name, and a lower level under a held name is a new character after a delete.
 import { z } from 'zod';
 import type { LogFact } from './log-lines.ts';
 
@@ -29,7 +29,7 @@ export const SeenCharacterSchema: z.ZodType<SeenCharacter> = z.object({
   first: z.object({ atMs, level, class: z.string().min(1).max(40) }),
 });
 
-/** R37: how many are kept a game. */
+/** How many are kept a game. */
 export const MAX_SEEN = 200;
 
 const after = (held: SeenCharacter | undefined, fact: LogFact): SeenCharacter | null => {

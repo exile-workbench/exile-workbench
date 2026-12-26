@@ -1,4 +1,4 @@
-// S13 R25: the noise batch (`Ladder/Suggest/SuggestLadder.Walk.cs:323-344`). After the opening and before the drop
+// The noise batch (`Ladder/Suggest/SuggestLadder.Walk.cs:323-344`). After the opening and before the drop
 // loop, the droppable stats whose learned key says they never bind the market are dropped in one search.
 import { TARGET_COMPARABLES } from '../constants.ts';
 import { droppableSet } from '../rank/drop-order.ts';
@@ -26,7 +26,7 @@ export const noiseOf = (
     })
     .slice(0, Math.max(0, state.active.length - 2));
 
-/** R25: one batch search when the opening is thin, more than 2 stats are active and no quorum settles the walk. */
+/** One batch search when the opening is thin, more than 2 stats are active and no quorum settles the walk. */
 export function* noiseBatch(
   state: RunState,
   input: PricingInput,

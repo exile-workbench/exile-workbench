@@ -1,4 +1,4 @@
-//! The Win32 calls: [`WindowsScreen`] over `BitBlt` (S39 R5, R6) and the UTC calendar. The one module
+//! The Win32 calls: [`WindowsScreen`] over `BitBlt` and the UTC calendar. The one module
 //! of the crate allowed raw Win32 calls.
 
 use crate::output::{ErrorCode, Failure};
@@ -36,7 +36,7 @@ pub struct WindowsScreen {
 }
 
 impl WindowsScreen {
-    /// Makes the process per-monitor DPI aware (R6). Once, before any window call.
+    /// Makes the process per-monitor DPI aware. Once, before any window call.
     pub fn new() -> Self {
         let aware = DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2;
         // SAFETY: the argument is a documented constant; the call changes only this process.
@@ -239,7 +239,7 @@ fn drawing_on(bitmap: &PixelBitmap) -> Result<MemoryDc, Failure> {
     Ok(memory)
 }
 
-/// Copies `area` of `source` with `BitBlt`, the call the overlay's vendored screenshot makes (R6).
+/// Copies `area` of `source` with `BitBlt`, the call the overlay's vendored screenshot makes.
 fn copy_from(source: HDC, area: ScreenArea) -> Result<Picture, Failure> {
     let bitmap = PixelBitmap::new(area.w, area.h)?;
     let memory = drawing_on(&bitmap)?;

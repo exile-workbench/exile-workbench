@@ -1,2 +1,2 @@
-// The kit's search-field composite (S14 HS6, R34).
+// The kit's search-field composite.
 export { default as SearchField } from './SearchField.vue';

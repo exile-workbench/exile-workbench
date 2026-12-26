@@ -1,4 +1,4 @@
-// writePlace (S38 R17): once the daemon holds daemon.lock it writes which process it is and which folder it runs from to `<dataDir>\daemon-place.json`, so an overlay that finds it running knows whether it is its own copy's and when its process is gone.
+// writePlace: once the daemon holds daemon.lock it writes which process it is and which folder it runs from to `<dataDir>\daemon-place.json`, so an overlay that finds it running knows whether it is its own copy's and when its process is gone.
 import { join } from 'node:path';
 import { DAEMON_PLACE_FILE, type DaemonPlace } from '@exile-workbench/contracts/daemon-place';
 import { describeFsError, type FsAdapter } from '../adapters/fs.ts';

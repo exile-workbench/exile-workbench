@@ -1,4 +1,4 @@
-// @layer unit. The bank route logic (R21): priority words, body checks, the 413 mapping and the observe and grant answers.
+// @layer unit. The bank route logic: priority words, body checks, the 413 mapping and the observe and grant answers.
 import { describe, expect, it } from 'vitest';
 import {
   grantAnswer,

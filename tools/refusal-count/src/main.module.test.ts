@@ -1,8 +1,8 @@
-// @layer module. S19 R15, AC16, AC17: main over a real store made by openStore on a temp data folder, read through the real openReadOnly.
+// @layer module. Main over a real store made by openStore on a temp data folder, read through the real openReadOnly.
 import { createHash } from 'node:crypto';
-// eslint-disable-next-line no-restricted-imports -- AC16, AC17 build temp data and corpus folders and hash the state file (S19 R15)
+// eslint-disable-next-line no-restricted-imports -- the tests build temp data and corpus folders and hash the state file
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-// eslint-disable-next-line no-restricted-imports -- main's real disk edge for --add (S19 R15)
+// eslint-disable-next-line no-restricted-imports -- main's real disk edge for --add
 import { appendFile, readFile, unlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';

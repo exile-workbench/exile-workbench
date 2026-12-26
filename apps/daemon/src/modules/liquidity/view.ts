@@ -1,4 +1,4 @@
-// S13 R21: the liquidity read the price module hands a run: the view of its league and category, the empty view for no
+// The liquidity read the price module hands a run: the view of its league and category, the empty view for no
 // category (no read), the read error's kind when it fails.
 import type { LiquidityView } from '@exile-workbench/pricing';
 import type { LiquidityStore } from '@exile-workbench/store';

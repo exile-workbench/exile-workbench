@@ -1,6 +1,6 @@
-// The bank's live limits (S21 R29): our price searches go through the daemon's bank, so the block and EE2's
+// The bank's live limits: our price searches go through the daemon's bank, so the block and EE2's
 // Rate limiting popup show the bank's search and fetch windows and its next slot, read from main's GET /ew/status,
-// which alone holds the token (S6 R27). Read once a second only while shown. Moved from `panel/bank-limits.ts`; the
+// which alone holds the token. Read once a second only while shown. Moved from `panel/bank-limits.ts`; the
 // popup's own helpers stay in the PoE2 mount.
 import {
   AgentPriceRefusalPartialSchema,
@@ -78,7 +78,7 @@ export const bankLimitsOf = (status: Status): BankLimitsView => {
     : { kind: 'families', families, limited: families.some((f) => f.waiting) };
 };
 
-/** One `.ew-limit` line (R29): the family's fullest window and, while it waits, its next slot. */
+/** One `.ew-limit` line: the family's fullest window and, while it waits, its next slot. */
 export type LimitLine = { readonly text: string; readonly waiting: boolean };
 
 const fullest = (rules: readonly RuleLine[]): RuleLine | undefined =>

@@ -1,4 +1,4 @@
-// @layer module. S39 AC3 over the item tables the build ships: a name missing from the data is refused, never answered with its neighbour, for every name of both games in turn.
+// @layer module. Over the item tables the build ships: a name missing from the data is refused, never answered with its neighbour, for every name of both games in turn.
 import { bundleReader } from '@exile-workbench/config/testing';
 import { createGameData, createPoe1GameData, type ItemName } from '@exile-workbench/game-data';
 import { ensureEe2CoreBundle } from '@exile-workbench/game-data/build';
@@ -34,7 +34,7 @@ const misnamed = (names: readonly ItemName[], part?: number): readonly string[] 
 
 /**
  * The pairs of real names one letter of one word apart: no rule over the letters tells the missing one from a misread
- * of the other without giving up the misreads of the archive (AC16). A new pair after a data refresh is read and listed.
+ * of the other without giving up the misreads of the archive. A new pair after a data refresh is read and listed.
  */
 const ONE_LETTER_APART = {
   poe1: [

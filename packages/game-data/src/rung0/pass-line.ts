@@ -1,4 +1,4 @@
-// The exchange record of a copy with no exchange tag (S6 R15, S19 D18) and what the league's newest poe.ninja pass says of
+// The exchange record of a copy with no exchange tag and what the league's newest poe.ninja pass says of
 // its name: passRecordOf.
 import type { PassLine } from '@exile-workbench/pricing';
 import { copyPlateOf, copyRecordOf, type ExchangeRecord } from './exchange.ts';

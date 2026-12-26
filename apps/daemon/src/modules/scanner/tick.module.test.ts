@@ -1,4 +1,4 @@
-// @layer module. S29 R3, R4, AC3: the fetch of each picked query, its run row and its vanishes, a partial answer judging nothing.
+// @layer module. The fetch of each picked query, its run row and its vanishes, a partial answer judging nothing.
 import type { ClientError } from '@exile-workbench/trade';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { HOUR, idOf, scannerRig, WORLD } from './scanner-rig.testing.ts';

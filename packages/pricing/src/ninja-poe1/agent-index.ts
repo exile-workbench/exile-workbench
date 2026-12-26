@@ -1,4 +1,4 @@
-// poe1NinjaIndexOf (S34 R23): the stored PoE1 dense body as the agent ninja door reads it, by block and name, every line
+// poe1NinjaIndexOf: the stored PoE1 dense body as the agent ninja door reads it, by block and name, every line
 // passed once through the spike guard over the prior bodies (`old: Stash/StashPricer.cs` NinjaIndex.From, NinjaPriceHistory).
 import {
   NinjaPoe1DenseSchema,

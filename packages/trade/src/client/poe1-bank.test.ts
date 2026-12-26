@@ -1,4 +1,4 @@
-// @layer module. S22 R2, AC2: a PoE1 and a PoE2 search on one identity take the one search limiter of the real bank: no PoE1 family, no game key.
+// @layer module. A PoE1 and a PoE2 search on one identity take the one search limiter of the real bank: no PoE1 family, no game key.
 import { describe, expect, it } from 'vitest';
 import { createBank } from '../bank/bank.ts';
 import { createBankPersistence } from '../bank/bank-persistence.ts';

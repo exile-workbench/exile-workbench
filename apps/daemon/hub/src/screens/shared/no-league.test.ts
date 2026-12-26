@@ -1,4 +1,4 @@
-// @layer unit. S15b R27, S15c R28: the one line of a screen without a league, and its link to the Configure page of that game.
+// @layer unit. The one line of a screen without a league, and its link to the Configure page of that game.
 // @vitest-environment happy-dom
 import { mount } from '@vue/test-utils';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';

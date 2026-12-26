@@ -1,4 +1,4 @@
-// @layer e2e. S43 R11 to R14, AC6, AC7, AC67: what an earlier build of a character hands on to its next import, on a real PoB over the real line store. The command itself is Task 24's.
+// @layer e2e. What an earlier build of a character hands on to its next import, on a real PoB over the real line store.
 import { loadScaledMs } from '@exile-workbench/config/testing';
 import { describe, expect, it } from 'vitest';
 import type { PobBuild } from '../src/builds/build.ts';
@@ -172,7 +172,7 @@ describe('a PoE1 character again', () => {
       await onEngine('pob1', async (ask) => {
         const { join, proposed } = linesOn(ask);
         const sample = poe1Sample().character;
-        // The site's answer names none of them (R8), PoB's sample is of GGG's own API.
+        // The site's answer names none of them, PoB's sample is of GGG's own API.
         const left = ['bandit_choice', 'pantheon_major', 'pantheon_minor'];
         const passives = Object.fromEntries(
           Object.entries(sample.passives).filter(([name]) => !left.includes(name)),

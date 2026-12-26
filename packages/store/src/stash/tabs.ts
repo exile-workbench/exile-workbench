@@ -1,4 +1,4 @@
-// The stash_tabs statements (S29 R9, R15): the one upsert of a listed tab set, the user's tracked choice and the read by tab index.
+// The stash_tabs statements: the one upsert of a listed tab set, the user's tracked choice and the read by tab index.
 import type Database from 'better-sqlite3';
 import {
   DummyDriver,
@@ -18,7 +18,7 @@ import type { StashTabDraft, StashTabRow } from './types.ts';
 
 type StashDb = Pick<DB, ModuleTables['stash']>;
 
-/** A queued op's fixed share of the queue bound beside its text bytes (S5 R20). */
+/** A queued op's fixed share of the queue bound beside its text bytes. */
 export const OP_OVERHEAD_BYTES = 64;
 
 // A compile-only Kysely: no driver ever runs a query, the compiled SQL runs on better-sqlite3 (pricing/queries.ts).
@@ -37,7 +37,7 @@ export const allOf = (db: Database.Database, q: CompiledQuery): unknown[] =>
 export const runOf = (db: Database.Database, q: CompiledQuery): Database.RunResult =>
   db.prepare(q.sql).run(...q.parameters);
 
-/** R9: GGG's tab of this type is tracked only by the user's choice (`old: PgArchiveStore.Writes.cs:1275-1286`). */
+/** GGG's tab of this type is tracked only by the user's choice (`old: PgArchiveStore.Writes.cs:1275-1286`). */
 const UNTRACKED_TYPE = 'NormalStash';
 
 // `WHERE true` lets SQLite read the upsert clause after `INSERT ... SELECT ... FROM`. Never `tracked` or `first_seen_at_ms`.
@@ -108,7 +108,7 @@ const existsQuery = ({ league, id }: Tracking): CompiledQuery =>
     .where('id', '=', id)
     .compile();
 
-/** R15's idempotent choice: after it ran, whether the row changed, held the value already or does not exist. */
+/** The idempotent choice: after it ran, whether the row changed, held the value already or does not exist. */
 export const setTrackedOp = (
   o: Tracking,
 ): SqlOp & { readonly result: () => 'changed' | 'same' | 'not-found' } => {

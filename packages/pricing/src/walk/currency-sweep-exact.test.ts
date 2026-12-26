@@ -1,4 +1,4 @@
-// @layer unit. S4 R48 (AC58, AC61, AC63) on the exact path: a page of 10, and two pages of which the second answers.
+// @layer unit. The currency sweep on the exact path: a page of 10, and two pages of which the second answers.
 import { describe, expect, it } from 'vitest';
 import { inputOf } from '../testing/market.ts';
 import { asksOf, siteMarket } from '../testing/site-market.ts';

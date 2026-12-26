@@ -1,4 +1,4 @@
-// The own trade2 transport (S3 R2, R3, R19): the one file that names the GGG host and attaches the session cookie.
+// The own trade2 transport: the one file that names the GGG host and attaches the session cookie.
 import { isPlainEmail, type Result } from '@exile-workbench/contracts';
 import type { TradeTransport, TransportIdentity, TransportRequest } from '../bank/types.ts';
 import {
@@ -11,17 +11,17 @@ import {
   type HttpInit,
 } from './shared.ts';
 
-// eslint-disable-next-line no-restricted-syntax -- S3 R24 host
+// eslint-disable-next-line no-restricted-syntax -- the one file that knows GGG's host
 export const TRADE_HOST = 'https://www.pathofexile.com';
 
-/** R19: the most body bytes a transport reads. */
+/** The most body bytes a transport reads. */
 export const MAX_BODY_BYTES = 33_554_432;
 
 export type OwnTransportOptions = {
   readonly identity: TransportIdentity;
-  /** S3's `SessionSource`, declared by shape: the POESESSID or a refusal. */
+  /** `SessionSource`, declared by shape: the POESESSID or a refusal. */
   readonly session: () => Promise<Result<string, unknown>>;
-  /** A plain e-mail (R3), sent in the User-Agent. */
+  /** A plain e-mail, sent in the User-Agent. */
   readonly contact: string;
   readonly version: string;
   readonly http: HttpFn;
@@ -46,11 +46,11 @@ const initOf = (
     : { method: 'GET', headers, signal, redirect: 'manual' };
 
 /**
- * The bare transport to the GGG host. Only the composition root builds it. Throws a plain `Error` when `contact` is not a plain e-mail (R3).
+ * The bare transport to the GGG host. Only the composition root builds it. Throws a plain `Error` when `contact` is not a plain e-mail.
  */
 export const createOwnTransport = (options: OwnTransportOptions): TradeTransport => {
   if (!isPlainEmail(options.contact)) {
-    throw new Error('trade contact is not a plain e-mail (S3 R3)');
+    throw new Error('trade contact is not a plain e-mail');
   }
   const userAgent = userAgentOf(options);
   return {
@@ -78,7 +78,7 @@ export const createOwnTransport = (options: OwnTransportOptions): TradeTransport
           initOf(req, headers, signal),
         );
         const sent = withSent(await answer(response, MAX_BODY_BYTES), [session.value]);
-        // R16: a body the abort broke off is `aborted` with no status.
+        // A body the abort broke off is `aborted` with no status.
         return !sent.ok && sent.error.cause === 'network' && isAborted(signal)
           ? failure('aborted', null, sent.error.detail)
           : sent;

@@ -1,4 +1,4 @@
-// @layer module. S12c R6-R12, R15 / AC7-AC11, AC13, AC14, AC17, AC22: the tick over a hand-built history fake answering
+// @layer module. The tick over a hand-built history fake answering
 // the recorded fixtures, a hand-built shop-watch peer and a real test store.
 import { readFixture } from '@exile-workbench/config/testing';
 import {

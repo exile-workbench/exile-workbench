@@ -1,4 +1,4 @@
-// One walk of the user's PoE1 stash (S29 R9-R12): the tab list, one call per other tracked tab in tab order, each tab's
+// One walk of the user's PoE1 stash: the tab list, one call per other tracked tab in tab order, each tab's
 // items priced and written, then one close. Nothing is written before the list answered whole.
 import {
   itemSummaryOf,
@@ -16,7 +16,7 @@ import { clientErrorText, clientErrorYields } from '../../client-error.ts';
 import type { JobLog } from '../../job-log.ts';
 import { priceItems, type StashItemToPrice, type StashPass } from './price.ts';
 
-/** The job's name and bank origin (E8). */
+/** The job's name and bank origin. */
 export const STASH_ORIGIN = 'stash-watch-poe1';
 
 export type StashWalk = {
@@ -55,7 +55,7 @@ type Walked = {
   readonly cut: Cut | null;
 };
 
-/** R9: every call asks the tab list too, so an answer names the tab its index holds. */
+/** Every call asks the tab list too, so an answer names the tab its index holds. */
 const call = async (walk: StashWalk, tabIndex: number) =>
   walk.stashTabs({
     tabIndex,
@@ -122,7 +122,7 @@ const trackedOf = (listed: Listed, rows: readonly StashTabRow[]): readonly Stash
   return listed.tabs.filter((tab) => tracked.has(tab.id)).toSorted((a, b) => a.i - b.i);
 };
 
-/** The list upserted, `tracked` read once for the whole walk (D-S29-8), the snapshot opened: null when no tab is tracked. */
+/** The list upserted, `tracked` read once for the whole walk, the snapshot opened: null when no tab is tracked. */
 const openWalk = async (
   walk: StashWalk,
   listed: Listed,
@@ -179,7 +179,7 @@ const draftOf = (item: StashItem): StashItemToPrice => ({
   frameType: item.frameType,
   stackSize: item.stackSize ?? null,
   ilvl: item.ilvl ?? null,
-  // S29 R14a: the modifier lines GGG lists, each member read on its own, for the price only.
+  // The modifier lines GGG lists, each member read on its own, for the price only.
   mods: itemSummaryOf(item, item.id).mods,
 });
 
@@ -228,7 +228,7 @@ const walkTabs = async (walk: StashWalk, listed: Listed, opened: Opened): Promis
   return done;
 };
 
-/** R10, R11: the one close, then its event: never before the row commits (CR6). */
+/** The one close, then its event: never before the row commits. */
 const closeWalk = async (walk: StashWalk, id: number, walked: Walked): Promise<TickOutcome> => {
   const { cut, ...counts } = walked;
   const passAtMs = walk.pass?.atMs ?? null;

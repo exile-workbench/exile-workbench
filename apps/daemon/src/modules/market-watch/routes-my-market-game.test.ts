@@ -1,4 +1,4 @@
-// @layer module. S28 R12, AC11: GET /my-market and its items by game over the registered module and a real store per game.
+// @layer module. GET /my-market and its items by game over the registered module and a real store per game.
 import {
   ListingIdSchema,
   MyMarketAnswerSchema,
@@ -43,7 +43,7 @@ const lineOf = (game: Game): string =>
     body: JSON.stringify({ result: [{ item: { typeLine: `${game} Ring`, baseType: 'Ring' } }] }),
   });
 
-/** The PoE2 answer word for word as S15b's route writes it. */
+/** The PoE2 answer word for word. */
 const answerText = (game: Game): string =>
   `{"ok":true,"league":"Mercenaries","rows":[{"listingId":"${'a'.repeat(64)}","firstSeenMs":1799996400000,"ask":{"amount":${String(ROW[game].amount)},"currency":"chaos","priceType":"~b/o"},"band":null,"status":null,"checkTs":null,"comparablesN":null,"verdict":{"action":"silent","reason":"not priced yet","target":null},"nextCut":{"listedHours":1,"dueInHours":11,"due":false,"target":${String(ROW[game].target)}},"deferredUntil":null,"priced":"never","sold":null}]}`;
 

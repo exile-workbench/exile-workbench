@@ -1,4 +1,4 @@
-// @layer unit. S29 R5, AC4: the peer the vanishes are read through, and the module with no PoE1 store.
+// @layer unit. The peer the vanishes are read through, and the module with no PoE1 store.
 import { QueryIdSchema } from '@exile-workbench/contracts';
 import { createTestStore, type TestStore } from '@exile-workbench/store/testing';
 import { createJob, type InProcessSpec } from '@exile-workbench/workers';

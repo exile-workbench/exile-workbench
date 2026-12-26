@@ -1,4 +1,4 @@
-// @layer unit. The my_listing_asks deriver (S12a R15, R35): one row per non-null entry of a shop-watch fetch at 200 and ok, none for any other line.
+// @layer unit. The my_listing_asks deriver: one row per non-null entry of a shop-watch fetch at 200 and ok, none for any other line.
 import { describe, expect, it } from 'vitest';
 import { myListingAsksDeriver } from './derive.ts';
 

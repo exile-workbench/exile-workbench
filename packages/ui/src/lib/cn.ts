@@ -1,4 +1,4 @@
-// cn (S14 HS6): class names joined by clsx, Tailwind conflicts resolved by tailwind-merge (the later wins).
+// cn: class names joined by clsx, Tailwind conflicts resolved by tailwind-merge (the later wins).
 import { clsx, type ClassValue } from 'clsx';
 import { extendTailwindMerge } from 'tailwind-merge';
 

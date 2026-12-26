@@ -1,5 +1,5 @@
-// The agent_characters statements (S35 R2, R9): append-only, one INSERT per call, and the read of the newest
-// row that fetched a half inside the window, on the read connection, answering Err(store.read) on any failure (S5 R14).
+// The agent_characters statements: append-only, one INSERT per call, and the read of the newest
+// row that fetched a half inside the window, on the read connection, answering Err(store.read) on any failure.
 import type Database from 'better-sqlite3';
 import type { CompiledQuery } from 'kysely';
 import { z } from 'zod';

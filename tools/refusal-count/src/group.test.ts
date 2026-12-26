@@ -1,4 +1,4 @@
-// @layer unit. S19 R15: refused rows grouped by reason and the copy's Item Class and Rarity lines, newest group first.
+// @layer unit. Refused rows grouped by reason and the copy's Item Class and Rarity lines, newest group first.
 import { describe, expect, it } from 'vitest';
 import { NO_REASON, formatLine, groupRefused, type RefusedCheck } from './group.ts';
 

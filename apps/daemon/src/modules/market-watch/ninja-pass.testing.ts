@@ -1,4 +1,4 @@
-// Test support: S8's peer over one poe.ninja pass, its view, rates and exchange step production's own (S19 D18).
+// Test support: the ninja module's peer over one poe.ninja pass, its view, rates and exchange step production's own.
 import {
   NINJA_EXCHANGE_TYPES,
   NinjaPriceTableSchema,

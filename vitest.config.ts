@@ -1,7 +1,6 @@
 // The one vitest config of the repo (ADR-0008): every package's colocated tests, the network guard, the child check and the unit-layer guard as setup files.
-// Two projects because one vue() plugin compiles every .vue file with the one compiler it finds: the
-// overlay's components need EE2's Vue 3.2.37 compiler, the Hub's and the kit's the hub catalog's Vue 3.5
-// (S14 R30, D-S14P-5). Every test file lands in exactly one of the two include lists.
+// Two projects: one vue() plugin compiles every .vue file with the one compiler it finds, and the overlay and the Hub each take
+// their own package's. Every test file lands in exactly one of the two include lists.
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import vue from '@vitejs/plugin-vue';
@@ -27,13 +26,13 @@ const compilerFrom = (manifest: string): Compiler => {
 };
 
 const HUB_TESTS = ['packages/ui/**/*.test.ts', 'apps/daemon/hub/**/*.test.ts'] as const;
-// The browser extension's tests run under WXT's Vitest plugin (its in-memory `browser`, S32 R17).
+// The browser extension's tests run under WXT's Vitest plugin (its in-memory `browser`).
 const BROWSER_EXT_TESTS = ['apps/browser-ext/**/*.test.ts'] as const;
 const BROWSER_EXT_DOM_TESTS = [
   'apps/browser-ext/**/*.content.test.ts',
   'apps/browser-ext/src/pages/**/*.test.ts',
 ] as const;
-// The extension's e2e files read the folder their project's globalSetup builds once per run (S32 R19).
+// The extension's e2e files read the folder their project's globalSetup builds once per run.
 const BROWSER_EXT_E2E_TESTS = ['apps/browser-ext/**/*.e2e.test.ts'] as const;
 // The files that start real engines, over half of the suite's time.
 const POB_E2E_TESTS = ['packages/pob/**/*.e2e.test.ts'] as const;
@@ -86,7 +85,7 @@ const extensionProjects = async (): Promise<TestProjectInlineConfiguration[]> =>
     },
     {
       extends: true,
-      // Content scripts and the page helpers run against a DOM (S32 R17).
+      // Content scripts and the page helpers run against a DOM.
       plugins: [WxtVitest({ root: 'apps/browser-ext' })],
       test: {
         name: 'browser-ext-dom',
@@ -112,7 +111,7 @@ const projectsFor = async (
         () => [
           {
             extends: true,
-            // The overlay's .vue components (S6 AC31 renders one), on EE2's compiler.
+            // The overlay's .vue components, on EE2's compiler.
             plugins: [vue({ compiler: compilerFrom('./apps/overlay/package.json') })],
             test: {
               name: 'overlay-vue',
@@ -131,14 +130,14 @@ const projectsFor = async (
         ],
         oncePerRun(argv, () => sharedUnitFiles(root, named ?? ALL_TESTS)),
       ),
-      // The budget and native tests run in their own gate legs (S7 R16, S9 R47), so each kind has a project: the gate's main run
+      // The budget and native tests run in their own gate legs, so each kind has a project: the gate's main run
       // filters them out by name (scripts/gate.mjs mainVitestArgs), as a CLI --exclude never reaches a project's list. No .vue file among them.
       ...Object.entries(OWN_LEG_PROJECTS).map(([name, include]) => ({
         extends: true as const,
         test: { name, include: [...include] },
       })),
-      // After every other project: an engine a worker takes all the processors, and beside them a browser did not end and a window did
-      // not draw in time (25.12.2026, 20 workers).
+      // After every other project: an engine a worker takes all the processors and the browsers and windows beside
+      // them time out.
       {
         extends: true,
         test: { name: 'pob-e2e', include: [...POB_E2E_TESTS], sequence: { groupOrder: 1 } },
@@ -173,7 +172,7 @@ const configOf = async (root: string, argv: readonly string[]) => {
       expect: { requireAssertions: true },
       // Here and not on the command line: vitest 5.0.5 hands --testTimeout to the projects and drops --hookTimeout.
       hookTimeout: loadScaledMs(10_000),
-      // R19: every file is held to the budget of its @layer header.
+      // Every file is held to the budget of its @layer header.
       reporters: ['default', createBudgetReporter()],
       // vitest matches these against absolute paths: a repo-relative entry needs the `**/` anchor.
       forceRerunTriggers: [

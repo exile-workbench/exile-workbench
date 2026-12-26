@@ -1,4 +1,4 @@
-// @layer module. S29 R4: the scan run op over the writer, its vanishes once per listing, an incomplete run alone, and its rollback.
+// @layer module. The scan run op over the writer, its vanishes once per listing, an incomplete run alone, and its rollback.
 // eslint-disable-next-line no-restricted-imports -- the rollback case closes and reopens a real database file in a temp folder
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';

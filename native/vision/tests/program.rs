@@ -1,4 +1,4 @@
-//! The built program over the fixture pictures (S39 AC11) with Windows' own recogniser. A PC
+//! The built program over the fixture pictures with Windows' own recogniser. A PC
 //! without the English one fails here, naming it: a test that cannot read is never a pass.
 //! `--game` is not run: it would look at the developer's screen.
 use serde_json::Value;

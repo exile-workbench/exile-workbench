@@ -1,4 +1,4 @@
-// @layer unit. S8 final review M1 (S3 R3, S8 R3, spec Q12), S43 R18, R22: the ninja and the build-site transports are built only for a contact the own transport accepts.
+// @layer unit. The ninja and the build-site transports are built only for a contact the own transport accepts.
 import type { BuildSiteTransportOptions, TradeTransport } from '@exile-workbench/trade';
 import { describe, expect, it } from 'vitest';
 import type { Clock } from '../adapters/clock.ts';
@@ -82,7 +82,7 @@ describe('createComposedTrade ninja', () => {
     const plain = optionsOf({ contact: 'user@example.com' });
     const composed = createComposedTrade(plain.options);
     expect(composed.ninja).not.toBeNull();
-    // S37 R2: the same factory builds the exchange digest's transport, GGG's CDN as its host.
+    // The same factory builds the exchange digest's transport, GGG's CDN as its host.
     expect(composed.cdn).not.toBeNull();
     expect(plain.hosts).toEqual([null, 'https://web.poecdn.com']);
     expect(plain.userAgents).toEqual([

@@ -1,5 +1,5 @@
-// @layer unit. S8 Task 16 (R8, R10, R14, R31, AC8, AC10, AC15, AC36): a complete pass stored as one row through one insertPass in flight, on a fake clock and a fake store.
-// S17 R4, R5, R13 (AC4): the v2 row over NinjaType, a given-up unique type never refuses an exchange price, the core-guard log.
+// @layer unit. A complete pass stored as one row through one insertPass in flight, on a fake clock and a fake store.
+// The v2 row over NinjaType, a given-up unique type never refuses an exchange price, the core-guard log.
 import { readFixture } from '@exile-workbench/config/testing';
 import {
   LeagueIdSchema,
@@ -33,7 +33,7 @@ const MONO_MS = 50_000_000;
 const TICK_MS = 30_000;
 const HOLD_MS = 300_000;
 const FIXTURES = 'packages/pricing/src/ninja/fixtures/';
-// AC15: the sha256 of the recorded Currency fixture's bytes (PROVENANCE.md).
+// The sha256 of the recorded Currency fixture's bytes (PROVENANCE.md).
 const CURRENCY_SHA256 = 'e36aedc27fe80e8dd151923d12b4422ad8a89b23d4938d9cf3e097f64f2c02e1';
 const FILES = {
   Currency: 'poe2-exchange-currency.json',

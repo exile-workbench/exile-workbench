@@ -1,4 +1,4 @@
-// @layer unit. S23 R25, AC20: the ninja-poe1 window on a hand-set clock: sends at 0 and 1800000 ms with PoE1 running and
+// @layer unit. The ninja-poe1 window on a hand-set clock: sends at 0 and 1800000 ms with PoE1 running and
 // not between, none with PoE2 running and no ask, none with no PoE1 league, each send one background ninja grant.
 import { describe, expect, it } from 'vitest';
 import { densePath } from './job.ts';

@@ -1,4 +1,4 @@
-// @layer e2e. S24 R25, AC19: the built overlay under --game=poe1, every window hidden on the fake daemon: APT's price
+// @layer e2e. The built overlay under --game=poe1, every window hidden on the fake daemon: APT's price
 // window holds the price panel between its filters and its listings for a rare, a unique and a currency stack, each ask
 // reaches the daemon as POST /price with game poe1, the quick key's event opens the quick widget with the same answer,
 // each view is captured to .build/e2e/poe1-<case>.png, and the host stays untouched.
@@ -45,7 +45,7 @@ const FIXED = {
   'GET /ninja/poe1/dense': '{"lines":[]}',
 } as const;
 
-/** A fake daemon answering APT's PoE1 reads, and /price with the S4 fixture's ok answer, each ask kept. */
+/** A fake daemon answering APT's PoE1 reads, and /price with the price fixture's ok answer, each ask kept. */
 const poe1Daemon = async (): Promise<{
   readonly daemon: FakeDaemon;
   readonly prices: FakeRequest[];

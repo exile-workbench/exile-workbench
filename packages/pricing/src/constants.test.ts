@@ -1,4 +1,4 @@
-// @layer unit. S4 Task 2: every value of the spec's Constants table, and the shapes of the pricing types.
+// @layer unit. Every value of the constants table, and the shapes of the pricing types.
 import type {
   ListingId,
   PriceRefusalReason,
@@ -17,9 +17,7 @@ import {
   BAND_HIGH_Q,
   BAND_LOW_Q,
   CLASS_PRIOR,
-  EXACT_FALLBACK_SEARCHES,
   EXACT_PAGE_SIZE,
-  EXACT_SEARCHES,
   EXALTED_BELOW_CHAOS,
   EXCLUDE_MAX,
   FETCH_LIMIT,
@@ -34,7 +32,6 @@ import {
   POPULATION_SWAP_RATIO,
   PRICE_FIXING_DIVERGENCE,
   REFUSALS_WAITED_PER_RUN,
-  SOFTEN_FACTOR,
   STEPS_EMPTY,
   STEPS_IDENTITY,
   STEPS_THIN,
@@ -80,7 +77,6 @@ describe('constants', () => {
     expect(BAND_HIGH_Q).toBe(0.6);
     expect(MARKET_ASK_QUANTILE).toBe(0.33);
     expect(FRESH_MAX_DAYS).toBe(2);
-    expect(SOFTEN_FACTOR).toBe(0.85);
     expect(STEPS_EMPTY).toStrictEqual([0.5, 0.25]);
     expect(STEPS_THIN).toStrictEqual([0.85, 0.5]);
     expect(STEPS_IDENTITY).toStrictEqual([0.85]);
@@ -97,8 +93,6 @@ describe('constants', () => {
     expect(TIER_WEIGHT.depthFactorMax).toBe(1);
     expect(Object.keys(TIER_WEIGHT)).toHaveLength(9);
     expect(EXACT_PAGE_SIZE).toBe(10);
-    expect(EXACT_SEARCHES).toBe(1);
-    expect(EXACT_FALLBACK_SEARCHES).toBe(2);
     expect(EXCLUDE_MAX).toBe(50);
     expect(MAX_REFUSAL_WAIT_MS).toBe(120_000);
     expect(REFUSALS_WAITED_PER_RUN).toBe(1);

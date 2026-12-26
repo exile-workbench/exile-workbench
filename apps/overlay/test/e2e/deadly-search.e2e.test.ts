@@ -1,4 +1,4 @@
-// @layer e2e. S6 R53, AC57: the built PoE2 overlay, every window hidden, on the fake daemon: the Waystones widget opens from EE2's menu, its two deadly entries follow the build with their facts under the name, and in every state it stands inside the window with nothing cut.
+// @layer e2e. The built PoE2 overlay, every window hidden, on the fake daemon: the Waystones widget opens from EE2's menu, its two deadly entries follow the build with their facts under the name, and in every state it stands inside the window with nothing cut.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { loadScaledMs } from '@exile-workbench/config/testing';

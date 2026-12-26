@@ -1,4 +1,4 @@
-// @layer unit. S8 Task 10 (R32, AC37): a ready view projects onto S1's AgentRatesAnswer, a missing view answers null.
+// @layer unit. A ready view projects onto AgentRatesAnswer, a missing view answers null.
 import { readFixture } from '@exile-workbench/config/testing';
 import { AgentRatesAnswerSchema, type NinjaPriceTable } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';

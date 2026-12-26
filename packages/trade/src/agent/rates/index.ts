@@ -1,5 +1,5 @@
-// S34 R22 (task S34-D): GET /v1/agent/rates, a zero-spend read of the table the price check uses: PoE2 S8's view, PoE1
-// the stored dense pass. No request and no grant (R5); a missing table answers its reason, never another game's rates.
+// GET /v1/agent/rates, a zero-spend read of the table the price check uses: PoE2 the view, PoE1
+// the stored dense pass. No request and no grant; a missing table answers its reason, never another game's rates.
 import {
   ChaosSchema,
   CurrencyIdSchema,
@@ -21,7 +21,7 @@ const NO_POE1_RATES = 'no rates archived for the configured league';
 /** The ids the PoE1 table may price (`poe1RatesOf`); one it answers null for is left out, never guessed. */
 const POE1_IDS = ['chaos', 'divine', 'exalted'] as const;
 
-/** Why S8's view has no rates, as `refusalOfMissingView` words it. */
+/** Why the view has no rates, as `refusalOfMissingView` words it. */
 export type AgentRatesMiss =
   { readonly reason: 'no-league' } | { readonly reason: string; readonly text: string };
 
@@ -34,13 +34,13 @@ type AgentPoe1Rates = {
 /** The door's collaborators. A missing reader = its module is off. */
 export type AgentRatesDeps = {
   readonly leagueOf: (game: Game) => LeagueId | null;
-  /** S8: `toAgentRates` over the ninja peer's `view(league)`, the view the PoE2 price check reads. */
+  /** `toAgentRates` over the ninja peer's `view(league)`, the view the PoE2 price check reads. */
   readonly poe2?: (league: LeagueId) => Result<AgentRatesAnswer, AgentRatesMiss>;
-  /** S23: `ninjaPoe1.asked(league)?.pass`, the pass a PoE1 price check reads; null with none stored. */
+  /** `ninjaPoe1.asked(league)?.pass`, the pass a PoE1 price check reads; null with none stored. */
   readonly poe1?: (league: LeagueId) => AgentPoe1Rates | null;
 };
 
-/** The query as the route read it strictly: `game` absent = PoE1 (S34 R4). */
+/** The query as the route read it strictly: `game` absent = PoE1. */
 export type AgentRatesRequest = { readonly game?: Game | undefined };
 
 type Answer = AgentRatesAnswer | AgentRatesPoe1Answer;

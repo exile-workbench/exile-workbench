@@ -1,4 +1,4 @@
-// GGG rate-limit header parser (R3), a port of the old `RateLimitHeaders.TryParse` (`Limits.cs:429-520`):
+// GGG rate-limit header parser, a port of the old `RateLimitHeaders.TryParse` (`Limits.cs:429-520`):
 // every rule's windows flatten into one set, as the upstream client does (common.ts:52-58).
 import { SELF_RULE, SITE_SELF_RULE, TOO_MANY_REQUESTS } from './constants.ts';
 

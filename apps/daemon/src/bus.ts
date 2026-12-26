@@ -1,9 +1,9 @@
-// createBus (S14 HS4, R15, R16): the daemon's one frame counter and its lossy fan-out. A frame is checked and serialized once; each sink holds at most 64 frames not yet flushed and loses the rest until one flushes; in-process listeners get every frame. Imports no socket library: the hub module adapts sockets to BusSink.
+// createBus: the daemon's one frame counter and its lossy fan-out. A frame is checked and serialized once; each sink holds at most 64 frames not yet flushed and loses the rest until one flushes; in-process listeners get every frame. Imports no socket library: the hub module adapts sockets to BusSink.
 import { BUS_KIND, type BusFrame, type JsonObject } from '@exile-workbench/contracts';
 import type { PluginBus } from '@exile-workbench/plugin-api';
 import type { FastifyBaseLogger } from 'fastify';
 
-/** A module's `ctx.bus`, the shape a plugin's is too. `kind` = `<calling module name>.<name>`. A publisher writes first and publishes second (CR6). */
+/** A module's `ctx.bus`, the shape a plugin's is too. `kind` = `<calling module name>.<name>`. A publisher writes first and publishes second. */
 export type BusContext = PluginBus;
 
 /** One socket as the fan-out sees it: `flushed` runs once the frame left. */

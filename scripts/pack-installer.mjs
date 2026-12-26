@@ -1,4 +1,4 @@
-// The one installer (S38 R1, R2): builds the daemon and the overlay, stages the package, checks that nothing private ships, packs it with the pinned Velopack CLI and smokes the result. Nothing is uploaded, installed or registered.
+// The one installer: builds the daemon and the overlay, stages the package, checks that nothing private ships, packs it with the pinned Velopack CLI and smokes the result. Nothing is uploaded, installed or registered.
 // Usage: node scripts/pack-installer.mjs [--skip-build] [--allow-dirty] [--owner-data <folder>] [--skip-owner-values]. Exit 0 packed and smoked, 1 refused or failed (named), 2 did not run. Output: .build/installer/releases/.
 import { spawnSync } from 'node:child_process';
 import console from 'node:console';
@@ -41,7 +41,7 @@ const git = (args) => {
   return out.status === 0 ? out.stdout.trim() : '';
 };
 
-/** R2, R3, R4: what must hold before anything is built. @param {{ readonly dirty: boolean }} allowed */
+/** What must hold before anything is built. @param {{ readonly dirty: boolean }} allowed */
 const preflight = ({ dirty }) => {
   const problem = packIdProblem(PACK_ID);
   if (problem !== null) {
@@ -74,7 +74,7 @@ const preflight = ({ dirty }) => {
   return { version, revision };
 };
 
-/** The bundles whose package list the pack reads (R7). @param {string} dir */
+/** The bundles whose package list the pack reads. @param {string} dir */
 const bundlesOf = (dir) => [
   ...readdirSync(join(dir, 'daemon'))
     .filter((name) => name.endsWith('.mjs'))
@@ -83,7 +83,7 @@ const bundlesOf = (dir) => [
   join(dir, 'resources', 'app', 'dist', 'boot.js'),
 ];
 
-/** R6. The data folder of this PC may be absent, one named on the command line may not. @param {string | undefined} asked @param {{ readonly skipOwner: boolean }} how */
+/** The data folder of this PC may be absent, one named on the command line may not. @param {string | undefined} asked @param {{ readonly skipOwner: boolean }} how */
 const comparands = (asked, { skipOwner }) => {
   if (asked !== undefined && !existsSync(join(asked, 'settings.json'))) {
     throw new DidNotRun(`--owner-data ${asked} holds no settings.json`);
@@ -99,7 +99,7 @@ const comparands = (asked, { skipOwner }) => {
   return compared;
 };
 
-/** R6. @param {ReturnType<typeof comparands>} compared */
+/** @param {ReturnType<typeof comparands>} compared */
 const checkStage = ({ values, hashes, skipped }) => {
   const email = git(['config', 'user.email']);
   const findings = checkPackage({
@@ -124,7 +124,7 @@ const checkStage = ({ values, hashes, skipped }) => {
   }
 };
 
-/** R5a: a program of the package that does not start on a PC without the Visual C++ runtime. */
+/** A program of the package that does not start on a PC without the Visual C++ runtime. */
 const checkRuntimes = () => {
   const findings = missingRuntimes(STAGE);
   if (findings.length > 0) {
@@ -145,7 +145,7 @@ const pack = (version) => {
       ...['--packId', PACK_ID, '--packVersion', version, '--packTitle', PACK_TITLE],
       ...['--packAuthors', PACK_TITLE, '--packDir', STAGE, '--mainExe', MAIN_EXE],
       ...['--aumid', USER_MODEL_ID, '--icon', join(STAGE, 'icon.ico'), '--delta', 'None'],
-      // D-S38-1: boot.ts handles the hooks itself, so vpk finds no VelopackApp call.
+      // boot.ts handles the hooks itself, so vpk finds no VelopackApp call.
       ...['--skipVeloAppCheck', '--outputDir', RELEASES],
       ...['--releaseNotes', join(ROOT, 'scripts', 'pack', 'release-notes.md')],
     ],

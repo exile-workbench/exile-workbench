@@ -1,4 +1,4 @@
-// @layer unit. S48 R23 (review W5): a plugin family's incidents are capped apart, so they never push the user's own incident history out of an identity's ring.
+// @layer unit. A plugin family's incidents are capped apart, so they never push the user's own incident history out of an identity's ring.
 import { MAX_BANK_INCIDENTS } from '@exile-workbench/contracts';
 import type { Family } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';

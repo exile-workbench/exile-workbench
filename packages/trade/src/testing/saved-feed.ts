@@ -1,4 +1,4 @@
-// A plugin family's saved row and the bank processes started over it (S48 R23), for the redeclaration tests. Test code only.
+// A plugin family's saved row and the bank processes started over it, for the redeclaration tests. Test code only.
 import { parseJson } from '@exile-workbench/contracts';
 import { expect } from 'vitest';
 import { z } from 'zod';

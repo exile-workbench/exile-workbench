@@ -1,4 +1,4 @@
-// @layer unit. S16 R53 to R56, AC53, AC55, AC56: the check after a sign-in saves one confirmed cookie, and every other end saves nothing, says why in words and never names the value. Fake page, cookie and daemon.
+// @layer unit. The check after a sign-in saves one confirmed cookie, and every other end saves nothing, says why in words and never names the value. Fake page, cookie and daemon.
 import { flush } from '@exile-workbench/config/testing';
 import { describe, expect, it } from 'vitest';
 import { createLoginCheck, type IdentitySaved, type LoginCheckDeps } from './login-check.ts';
@@ -38,7 +38,7 @@ type World = {
   readonly settings?: DaemonAnswer | Promise<DaemonAnswer>;
   readonly save?: DaemonAnswer;
   readonly late?: boolean;
-  /** S16 R57: the sign-in of a plugin's identity, its account and the plugin's answer to the save. */
+  /** The sign-in of a plugin's identity, its account and the plugin's answer to the save. */
   readonly identity?: { readonly account: string; readonly answer: IdentitySaved };
 };
 

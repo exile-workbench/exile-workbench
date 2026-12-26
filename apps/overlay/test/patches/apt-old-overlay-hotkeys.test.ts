@@ -1,4 +1,4 @@
-// @layer module. S6 R28, AC28: while the old overlay is reported running, or its check failed, the patched APT main hands Shortcuts no shortcut and no stash scroll, so no hotkey registers and the wheel hook stays idle, while the rest of the host config applies. S39 R1-R3: every copy key tells our screen price of the press, and the one it takes as its own sends no key and reads no clipboard.
+// @layer module. While the old overlay is reported running, or its check failed, the patched APT main hands Shortcuts no shortcut and no stash scroll, so no hotkey registers and the wheel hook stays idle, while the rest of the host config applies. Every copy key tells our screen price of the press, and the one it takes as its own sends no key and reads no clipboard.
 import { rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';

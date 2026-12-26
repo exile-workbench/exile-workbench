@@ -1,4 +1,4 @@
-// The PoE1 active preset (S23 R11, R14): APT's createPresets with S4's trade options and the old harness's options,
+// The PoE1 active preset: APT's createPresets with the pricing run's trade options and the old harness's options,
 // the preset's filters kept whole for APT's createTradeRequest and its rung-0 stats: poe1PresetInput, foulbornText, aptCopyText.
 import type { LeagueId, Result } from '@exile-workbench/contracts';
 import { undecoratedName } from '@exile-workbench/contracts/foulborn';
@@ -30,8 +30,8 @@ const PresetsSchema = z.looseObject({
 });
 
 /**
- * R11: `searchStatRange` 10, `defaultAllSelected` false, `useEn` true; `merchantOnly` on, so APT's own status rule
- * (`apt: pathofexile-trade.ts:276-279`) answers `securable` (X82).
+ * `searchStatRange` 10, `defaultAllSelected` false, `useEn` true; `merchantOnly` on, so APT's own status rule
+ * (`apt: pathofexile-trade.ts:276-279`) answers `securable`.
  */
 const presetOptions = (req: PresetRequest) => ({
   league: req.league,
@@ -79,7 +79,7 @@ export const poe1PresetInput = (
 };
 
 /**
- * R14: the copy with a Foulborn name's U+00A0 read as the U+0020 APT strips (its `FOULBORN_NAME` reads no other,
+ * The copy with a Foulborn name's U+00A0 read as the U+0020 APT strips (its `FOULBORN_NAME` reads no other,
  * `apt: client_strings.js`), so both search the undecorated name.
  */
 export const foulbornText = (itemText: string): string =>
@@ -95,7 +95,7 @@ export const foulbornText = (itemText: string): string =>
 const FRACTURED_MARK = / \(fractured\)(?=\r?$)/gmu;
 
 /**
- * The copy as APT reads it (S23 R11, R14): `foulbornText`, and a line's fractured mark cut, so the line matches its stat
+ * The copy as APT reads it: `foulbornText`, and a line's fractured mark cut, so the line matches its stat
  * (the `{ Fractured ... Modifier }` header already types it).
  */
 export const aptCopyText = (itemText: string): string =>

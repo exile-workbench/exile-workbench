@@ -1,4 +1,4 @@
-// @layer e2e. S40 R1, AC39: the shared Lua host on the real PoB, one child process per host.
+// @layer e2e. The shared Lua host on the real PoB, one child process per host.
 import { once } from 'node:events';
 import { existsSync, mkdtempSync, rmSync, symlinkSync, unlinkSync } from 'node:fs';
 import { tmpdir } from 'node:os';

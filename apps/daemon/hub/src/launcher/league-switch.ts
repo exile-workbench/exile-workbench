@@ -1,4 +1,4 @@
-// The league switch of a Hub page (S16 R38, R39, R41, amendment of 09.12.2026): /status.leagues read, Switch and Dismiss
+// The league switch of a Hub page: /status.leagues read, Switch and Dismiss
 // posted with the token through HUB_DEPS, and each game's switch phase. A switch is done only once /status names it.
 import {
   LeagueChoiceAnswerSchema,
@@ -18,16 +18,16 @@ const GAMES = ['poe1', 'poe2'] as const satisfies readonly Game[];
 export type LeagueSwitch = {
   readonly watches: Ref<LeagueWatches | null>;
   readonly session: Ref<boolean | null>;
-  /** PROPOSED 11.12.2026: a stored cookie the trade site refused on its last use. */
+  /** A stored cookie the trade site refused on its last use. */
   readonly sessionRefused: Ref<boolean>;
   /** Why the daemon sends nothing (no contact, or one that waits for a restart), null when it does. */
   readonly unsent: Ref<string | null>;
   readonly phases: Ref<Readonly<Record<Game, LeagueSwitchPhase>>>;
-  /** Reads /status: the league watches and the session flag; a failed read is each idle game's `unread` (W7). */
+  /** Reads /status: the league watches and the session flag; a failed read is each idle game's `unread`. */
   readonly load: () => Promise<void>;
   readonly switchTo: (game: Game, league: string) => Promise<void>;
   readonly dismiss: (game: Game, league: string) => Promise<void>;
-  /** A throw on the way (a bug, never an answer): the game's quiet `unread` line, never a lost failure (W7). */
+  /** A throw on the way (a bug, never an answer): the game's quiet `unread` line, never a lost failure. */
   readonly fault: (game: Game, error: unknown) => void;
 };
 
@@ -66,7 +66,7 @@ export const createLeagueSwitch = (deps: Pick<HubDeps, 'read'>): LeagueSwitch =>
       body: { game, league },
     });
     await load();
-    // Done only when the daemon itself names the league (R38 reads it back; /status is the user's proof).
+    // Done only when the daemon itself names the league.
     setPhase(
       game,
       answer.kind === 'ok'

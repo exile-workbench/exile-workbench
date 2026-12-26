@@ -1,4 +1,4 @@
-// The renderer's way to the daemon (S6 R27, X33): main's own `/ew/price` -> daemon `POST /price`, `/ew/status` -> `GET /status`, `/ew/my-market*` -> the stored listings (S20 R30, `ew-my-market-routes.ts`), `/ew/waystone` -> `POST /pob/waystone` (S20 R32), `/ew/waystone/dangers` -> its `GET` (S6 R53), `/ew/plugins/*` -> a plugin's routes (S48 R14, `ew-plugin-routes.ts`), through the daemon client, which alone holds the token.
+// The renderer's way to the daemon: main's own `/ew/price` -> daemon `POST /price`, `/ew/status` -> `GET /status`, `/ew/my-market*` -> the stored listings (`ew-my-market-routes.ts`), `/ew/waystone` -> `POST /pob/waystone`, `/ew/waystone/dangers` -> its `GET`, `/ew/plugins/*` -> a plugin's routes (`ew-plugin-routes.ts`), through the daemon client, which alone holds the token.
 import {
   AskIdSchema,
   LeagueChoiceSchema,
@@ -28,9 +28,9 @@ export type EwRequest = AsyncIterable<unknown> & {
 /** APT's response, the part the routes write (node:http's ServerResponse meets it). */
 export type EwResponse = {
   readonly writeHead: (status: number, headers: Readonly<Record<string, string>>) => unknown;
-  /** `latin1` = a body of bytes, one char per byte (a plugin's file, S48 R14). */
+  /** `latin1` = a body of bytes, one char per byte (a plugin's file). */
   readonly end: (body: string, encoding?: 'latin1') => unknown;
-  /** 'close' before the answer is written = the renderer aborted its ask (S6 R23a). */
+  /** 'close' before the answer is written = the renderer aborted its ask. */
   readonly on: (event: 'close', listener: () => void) => unknown;
   readonly writableFinished: boolean;
 };
@@ -48,8 +48,8 @@ type AnyListener = (...args: never[]) => unknown;
 
 const isListener = (value: unknown): value is AnyListener => typeof value === 'function';
 
-// `league` and `myMarket` are optional so a client without the hop answers a refusal here; `readScreen` is main's own hop (S39 R2).
-// `plugin` is optional too: a client without the S48 hop answers the plugin routes 503.
+// `league` and `myMarket` are optional so a client without the hop answers a refusal here; `readScreen` is main's own hop.
+// `plugin` is optional too: a client without the plugin hop answers the plugin routes 503.
 type EwClient = Pick<DaemonClient, 'price' | 'status'> &
   Partial<
     Pick<DaemonClient, 'league' | 'myMarket' | 'readScreen' | 'waystone' | 'waystoneDangers'>
@@ -57,7 +57,7 @@ type EwClient = Pick<DaemonClient, 'price' | 'status'> &
     readonly plugin?: PluginHop;
   };
 
-/** What the routes are handed: the daemon, the log and, for S48 R14, the browser opener. */
+/** What the routes are handed: the daemon, the log and the browser opener. */
 type EwDeps = {
   readonly daemon: () => Promise<EwDaemon>;
   readonly log: (line: string) => void;
@@ -65,17 +65,17 @@ type EwDeps = {
   readonly openExternal?: (url: string) => Promise<void>;
 };
 
-/** The daemon the routes reach: running with its client, or why it could not start (R25's reason, shown by the panel). */
+/** The daemon the routes reach: running with its client, or why it could not start (the reason, shown by the panel). */
 export type EwDaemon =
   | { readonly kind: 'running'; readonly client: EwClient }
   | {
       readonly kind: 'failed';
       readonly reason: string;
-      /** W5: the cause behind `reason` (exit code, the log's last line), for a copyable second line. */
+      /** The cause behind `reason` (exit code, the log's last line), for a copyable second line. */
       readonly detail?: string;
-      /** S16 R34: the supervisor's state, sent typed beside `error` so the panel never reads the sentence. */
+      /** The supervisor's state, sent typed beside `error` so the panel never reads the sentence. */
       readonly daemon?: DaemonDown;
-      /** S16 R27: a price ask is the user's retry; answers the state the retry started. */
+      /** A price ask is the user's retry; answers the state the retry started. */
       readonly retry?: () => EwDaemon;
     };
 
@@ -93,7 +93,7 @@ type Route = {
   readonly call: (
     body: string,
     client: EwClient,
-    /** The door that asked, and the renderer's hang-up (S6 R23a). */
+    /** The door that asked, and the renderer's hang-up. */
     from: {
       readonly caller: Caller | null;
       readonly gone: AbortSignal;
@@ -145,8 +145,8 @@ const routeOf = (path: string): Route | null => {
   }
 };
 
-// S16 R42: the panel's league action, parsed here; the daemon judges the league itself (R38, R39).
-// Review W6: the choice is the contracts' LeagueChoiceSchema (strict, 1..64); only the action is this route's.
+// The panel's league action, parsed here; the daemon judges the league itself.
+// The choice is the contracts' LeagueChoiceSchema (strict, 1..64); only the action is this route's.
 const LeagueActionSchema = z.looseObject({ action: z.enum(['switch', 'dismiss']) });
 
 const badRequest = (error: string): Awaited<ReturnType<DaemonClient['price']>> => ({
@@ -191,7 +191,7 @@ const refusal = (status: number, error: string): Reply => ({
   retryAfter: null,
 });
 
-// Main's 502 for a daemon that is not running: with the typed state the user's sentence and its detail apart (W5),
+// Main's 502 for a daemon that is not running: with the typed state the user's sentence and its detail apart,
 // without it (an older supervisor answer) the old `daemon unavailable: <reason>`.
 const daemonDown = (state: Extract<EwDaemon, { kind: 'failed' }>): Reply => ({
   status: 502,
@@ -240,14 +240,14 @@ type Caller = (typeof CALLERS)[number];
 
 const isCaller = (value: unknown): value is Caller => CALLERS.some((caller) => caller === value);
 
-/** The door that asked, only a known one: the daemon stores it as the row's origin (in-game 01.11 D7). */
+/** The door that asked, only a known one: the daemon stores it as the row's origin. */
 const callerOf = (req: EwRequest): Caller | null => {
   const caller = req.headers['x-ew-caller'];
   return isCaller(caller) ? caller : null;
 };
 
 /**
- * S21 R9: the renderer's ask id, only one value that passes `AskIdSchema` (a repeated header arrives joined, so it
+ * The renderer's ask id, only one value that passes `AskIdSchema` (a repeated header arrives joined, so it
  * fails); any other value is dropped and the ask gets no progress frame.
  */
 const askOf = (req: EwRequest): string | null => {
@@ -270,11 +270,11 @@ const itemTextOf = (body: string): string => {
   return parsed.ok ? parsed.value.itemText : '';
 };
 
-// F3b: which door asked and for which item, at arrival, to tell a stale or doubled ask from the user's press.
+// Which door asked and for which item, at arrival, to tell a stale or doubled ask from the user's press.
 const priceAskLine = (req: EwRequest, body: string): string =>
   `ew: price ask caller=${callerOf(req) ?? '?'} item=${itemHead(itemTextOf(body))}`;
 
-// S48 R14: a plugin's route, from main's own page only; the daemon's state answers as for any route.
+// A plugin's route, from main's own page only; the daemon's state answers as for any route.
 const pluginRouteAnswer = async (
   req: EwRequest,
   deps: EwDeps,
@@ -347,7 +347,7 @@ const answer = async (
   return reply.kind === 'answer' ? reply : refusal(502, reply.cause);
 };
 
-/** S6 R23a: the renderer left, so its closed response gets nothing and main logs no status. */
+/** The renderer left, so its closed response gets nothing and main logs no status. */
 const HUNG_UP = null;
 
 const send = (res: EwResponse, reply: Reply): void => {
@@ -363,7 +363,7 @@ const send = (res: EwResponse, reply: Reply): void => {
   }
 };
 
-// S6 R23a: the renderer's abort closes main's response unfinished; the daemon hop hangs up with it.
+// The renderer's abort closes main's response unfinished; the daemon hop hangs up with it.
 const goneOf = (res: EwResponse): AbortSignal => {
   const controller = new AbortController();
   res.on('close', () => {
@@ -394,7 +394,7 @@ export const attachEwRoutes = (
   deps: EwDeps,
 ): { readonly asking: () => boolean; readonly answered: () => number } => {
   // The /ew/price asks between arrival and answer, so the auto-switch never cuts one off; the answered count
-  // lets it hold off while the panel showing an answer may still be open (S24 R19b review W1).
+  // lets it hold off while the panel showing an answer may still be open.
   const flights = { price: 0, answered: 0 };
   const earlier = server.listeners('request').filter(isListener);
   server.removeAllListeners('request');

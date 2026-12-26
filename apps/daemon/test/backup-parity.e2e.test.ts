@@ -1,4 +1,4 @@
-// @layer e2e. Backup parity (S9 R45, AC66): dist/ew-backup.exe and the store's snapshotStateFile on one quiescent temp data folder give copies equal in schema, user_version, page_size and rows; the byte comparison outside header bytes 92-99 is logged.
+// @layer e2e. Backup parity: dist/ew-backup.exe and the store's snapshotStateFile on one quiescent temp data folder give copies equal in schema, user_version, page_size and rows; the byte comparison outside header bytes 92-99 is logged.
 // eslint-disable-next-line no-restricted-imports -- the test copies dist/ and the exe into its own temp folders and reads both copies' bytes
 import { copyFile, cp, mkdtemp, readdir, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -145,7 +145,7 @@ describe('backup parity', () => {
 
       const rustBytes = await readFile(rustCopy);
       const tsBytes = await readFile(tsCopy);
-      // S9 R41: each side's copy names the SQLite the fixture records for it.
+      // Each side's copy names the SQLite the fixture records for it.
       const sides = parseJson(
         readFixture('packages/contracts/fixtures/backup/sqlite.json'),
         SidesSchema,

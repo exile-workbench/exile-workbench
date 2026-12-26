@@ -1,4 +1,4 @@
-// Test kit of the quick widget (S6 R32): the widget of either game mounted in a played host, every fetch answering a ring's price unless the test says otherwise. Test code only.
+// Test kit of the quick widget: the widget of either game mounted in a played host, every fetch answering a ring's price unless the test says otherwise. Test code only.
 import { mount } from '@vue/test-utils';
 import { vi } from 'vitest';
 import { defineComponent, h, markRaw } from 'vue';
@@ -53,7 +53,7 @@ const frameOf = () =>
 
 export const AT = { x: 10, y: 10 } as const;
 
-/** The price asks of a fetch double: S21 R29's limit strip also reads /ew/status while an ask runs. */
+/** The price asks of a fetch double: the limit strip also reads /ew/status while an ask runs. */
 export const priceCalls = (fetch: {
   readonly mock: { readonly calls: readonly (readonly [string, ...unknown[]])[] };
 }) => fetch.mock.calls.filter(([path]) => path === '/ew/price');

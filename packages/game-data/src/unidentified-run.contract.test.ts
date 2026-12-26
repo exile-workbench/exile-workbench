@@ -1,5 +1,5 @@
-// @layer module. S19 AC6: row 1402's unidentified input, built over the generated bundle, searches the unidentified copies and its run carries S4 R7's identified state and unid warning.
-// eslint-disable-next-line no-restricted-imports -- the test serves the generated data folder beside the bundle, which is no fixture (S19 R5)
+// @layer module. Row 1402's unidentified input, built over the generated bundle, searches the unidentified copies and its run carries the identified state and unid warning.
+// eslint-disable-next-line no-restricted-imports -- the test serves the generated data folder beside the bundle, which is no fixture
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { readFixture } from '@exile-workbench/config/testing';
@@ -18,7 +18,7 @@ import { loadBuildDeps } from './create-game-data.ts';
 
 const ROW_1402 = 'packages/game-data/test/fixtures/poe2/refusals/1402.txt';
 
-/** S4 R7's unid line, written out (`packages/pricing/src/run/warnings.ts:9`). */
+/** The unid line, written out (`packages/pricing/src/run/warnings.ts:9`). */
 const UNID_WARNING =
   'compared with unidentified copies only: the identified item trades at a different price';
 
@@ -86,7 +86,7 @@ describe('unidentified run', () => {
     deps = await loadBuildDeps({ readBytes: readerOf(bundleUrl), bundleUrl, log: () => undefined });
   }, 120_000);
 
-  it('row 1402\'s input builds a body whose misc_filters.filters.identified.option is "false" and its assembled run carries identified false, unidentified true and the S4 R7 unid warning', () => {
+  it('row 1402\'s input builds a body whose misc_filters.filters.identified.option is "false" and its assembled run carries identified false, unidentified true and the unid warning', () => {
     const input = input1402();
     const query = buildQuery(input, input.stats);
     if (!query.ok) {

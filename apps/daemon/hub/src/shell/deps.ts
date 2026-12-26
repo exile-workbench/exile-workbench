@@ -1,4 +1,4 @@
-// HUB_DEPS (S14 HS9, R32): the page's one test seam. App.vue provides the real reads and bus hooks, a test provides a fake. A component takes its deps once in setup and keeps the object.
+// HUB_DEPS: the page's one test seam. App.vue provides the real reads and bus hooks, a test provides a fake. A component takes its deps once in setup and keeps the object.
 import { inject, type InjectionKey } from 'vue';
 import type { BusFrame } from '@exile-workbench/contracts';
 import type { hubFetch, hubRead } from './api.ts';

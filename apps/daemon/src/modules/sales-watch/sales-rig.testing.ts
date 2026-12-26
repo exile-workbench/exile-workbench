@@ -1,4 +1,4 @@
-// Test rig (S28 Task 7): the registered sales-watch module over a real store per game, the real trade clients on one counted
+// Test rig: the registered sales-watch module over a real store per game, the real trade clients on one counted
 // transport and a hand-built shop per game.
 import { readFixture } from '@exile-workbench/config/testing';
 import {

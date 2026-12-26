@@ -1,4 +1,4 @@
-// A scriptable bank store (R22, R24): records every putDurable and put, answers reads and saves as scripted.
+// A scriptable bank store: records every putDurable and put, answers reads and saves as scripted.
 import type { Result } from '@exile-workbench/contracts';
 import type { BankStoreReadError } from '../bank/store-port.ts';
 import type { RawRows, RowKey } from '../bank/types.ts';
@@ -30,7 +30,7 @@ const EMPTY_ROWS: RawRows = { snapshots: {}, histories: {}, incidents: {} } as c
 
 const WRITE_ERROR = { code: 'store.write', detail: 'scripted failure' } as const;
 
-// The shape S5's MetaWriteError rejects with (X13): an Error carrying the store error.
+// The shape MetaWriteError rejects with: an Error carrying the store error.
 const writeRejection = (): Error =>
   Object.assign(new Error(`${WRITE_ERROR.code}: ${WRITE_ERROR.detail}`), {
     name: 'MetaWriteError',

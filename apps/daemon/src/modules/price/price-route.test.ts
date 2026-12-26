@@ -1,4 +1,4 @@
-// @layer module. S6 R22, AC20, S1 AC11: POST /price over the real GameData, from the body to a refusal or the unique-candidates answer, each recorded once.
+// @layer module. POST /price over the real GameData, from the body to a refusal or the unique-candidates answer, each recorded once.
 import { fileURLToPath } from 'node:url';
 import { readFixture } from '@exile-workbench/config/testing';
 import {
@@ -63,7 +63,7 @@ type Rig = {
   readonly app: FastifyInstance;
   readonly asks: Recorded[];
   readonly failed: Error[];
-  /** S21: every frame the price module put on its bus. */
+  /** Every frame the price module put on its bus. */
   readonly frames: BusFrame[];
 };
 
@@ -71,7 +71,7 @@ type Options = {
   readonly gameData: Result<GameData, string>;
   readonly rates: RateTable | null;
   readonly league?: LeagueId | null;
-  /** S3's facade for a paid ask; absent = the trade module is off. */
+  /** The trade client's facade for a paid ask; absent = the trade module is off. */
   readonly trade2?: Trade2Client;
 };
 
@@ -198,7 +198,7 @@ describe('price route', () => {
 
   it('the Heavy Belt copy with rates ready is 200 no-market with uniqueCandidates, the old warning and spend 0, without rates 503 no-rates, and an x-apt-poe2-league header leaves the configured league', async () => {
     expect(gameData.ok).toBe(true);
-    // The rate table S8 builds over a ready view gives the same rates the stub hands back.
+    // The rate table the ninja module builds over a ready view gives the same rates the stub hands back.
     expect(rateTableOf).toBeTypeOf('function');
     expect(RATES.rateOf(CurrencyIdSchema.parse('divine'))).toBe(150);
 
@@ -397,7 +397,7 @@ describe('price recording', () => {
       refusal: null,
       searches: 0,
       fetches: 0,
-      // S12a R30, R31: an unpaid run read no own-accounts list, so its row never hits.
+      // An unpaid run read no own-accounts list, so its row never hits.
       rulesV: PRICING_RULES_VERSION,
       ownKey: null,
     });

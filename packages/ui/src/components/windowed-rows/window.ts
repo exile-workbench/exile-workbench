@@ -1,11 +1,11 @@
-// windowOf (S14 R34): the rows a scrolled box shows, plus overscan on each side, clamped to the list.
+// windowOf: the rows a scrolled box shows, plus overscan on each side, clamped to the list.
 export const windowOf = (
   scrollTop: number,
   height: number,
   rowHeight: number,
   count: number,
   overscan: number,
-  // eslint-disable-next-line @typescript-eslint/max-params -- the S14 plan's seam signature
+  // eslint-disable-next-line @typescript-eslint/max-params -- four plain numbers the caller has at hand
 ): { first: number; last: number } => ({
   first: Math.max(0, Math.floor(scrollTop / rowHeight) - overscan),
   last: Math.min(count, Math.ceil((scrollTop + height) / rowHeight) + overscan),

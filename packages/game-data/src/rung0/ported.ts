@@ -1,4 +1,4 @@
-// The PoE2 item categories S6 R15 prices (moved out of build-input.ts to keep it under its line budget): PORTED.
+// The PoE2 item categories that are priced: PORTED.
 // The ported kinds (old `Poe2ItemCategory.IsPorted`): jewellery, armour, weapons, jewels, quivers, relics, flasks, charms, waystones, tablets.
 export const PORTED: readonly string[] = [
   'Ring',
@@ -19,7 +19,7 @@ export const PORTED: readonly string[] = [
   'Focus',
   'Buckler',
   'Targe',
-  // EE2 949d4a76 spells its Crest Shield category as its data does (66029a3d), so ee2/0011 maps nothing now.
+  // Spelled as in EE2's data since 66029a3d.
   'CrestShield',
   'Staff',
   'Sceptre',
@@ -38,6 +38,6 @@ export const PORTED: readonly string[] = [
   'Two Hand Sword',
   'Warstaff',
   'Talisman',
-  // PoE2 1.0's traps: EE2's own Trap category is spelled TrapTool since 275b5aa1 (S6 R14 amendment of 13.12.2026).
+  // PoE2 1.0's traps: EE2's own Trap category is spelled TrapTool since 275b5aa1.
   'TrapTool',
 ] as const;

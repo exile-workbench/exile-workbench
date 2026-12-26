@@ -1,4 +1,4 @@
-// @layer e2e. S43 AC18: the recorded codes of both games behind a link of a build site, loaded by a real PoB. The site's answer is played from its recording: nobody is asked.
+// @layer e2e. The recorded codes of both games behind a link of a build site, loaded by a real PoB. The site's answer is played from its recording: nobody is asked.
 import { loadScaledMs, readFixture } from '@exile-workbench/config/testing';
 import { AgentBuildSiteAnswerSchema } from '@exile-workbench/contracts';
 import type { AgentBuildSiteAnswer, AgentBuildSiteQuery } from '@exile-workbench/contracts';

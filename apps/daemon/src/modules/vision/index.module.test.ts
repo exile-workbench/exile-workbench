@@ -1,4 +1,4 @@
-// @layer module. S39 R15-R23, AC2, AC4, AC7-AC10, AC13, AC15: the vision module over a scripted program: priced lists and items, the reads that end early, the program that does not work, and what the log may hold.
+// @layer module. The vision module over a scripted program: priced lists and items, the reads that end early, the program that does not work, and what the log may hold.
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { z } from 'zod';
 import { defineModule } from '../../define-module.ts';

@@ -1,4 +1,4 @@
-// @layer module. S15a R27: over the real modules, every Jobs row's switch is the setting that turns that very job on and off, and a row with no switch follows no setting.
+// @layer module. Over the real modules, every Jobs row's switch is the setting that turns that very job on and off, and a row with no switch follows no setting.
 import { JobsAnswerSchema, SettingsAnswerSchema } from '@exile-workbench/contracts';
 import { afterEach, describe, expect, it } from 'vitest';
 import { switchNote, switchOf } from '../hub/src/screens/jobs/switch-view.ts';

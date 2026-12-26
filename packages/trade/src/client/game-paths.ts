@@ -1,4 +1,4 @@
-// Request paths per game (S22 R1): poe2 = the trade2 paths of `paths.ts`, poe1 = /api/trade/ through the same canonical check (Strategy per game).
+// Request paths per game: poe2 = the trade2 paths of `paths.ts`, poe1 = /api/trade/ through the same canonical check (Strategy per game).
 import type { Game, Result } from '@exile-workbench/contracts';
 import {
   canonical,
@@ -11,7 +11,7 @@ import {
 } from './paths.ts';
 import type { Refused } from './types.ts';
 
-/** The requests of one game's trade client (S22 R1, S28 R1). */
+/** The requests of one game's trade client. */
 export type GamePaths = {
   readonly search: (league: string) => Result<string, Refused>;
   readonly fetch: (ids: readonly string[], queryId: string) => Result<string, Refused>;
@@ -28,7 +28,7 @@ const POE1_SEARCH = '/api/trade/search/';
 const POE1_FETCH = '/api/trade/fetch/';
 const POE1_EXCHANGE = '/api/trade/exchange/';
 const POE1_LEAGUES = '/api/leagues?type=main&realm=pc';
-// S28 R1 (`old: TradeEgressClient.cs:384-389`).
+// (`old: TradeEgressClient.cs:384-389`).
 const POE1_HISTORY = '/api/trade/history/';
 
 const POE1: GamePaths = {

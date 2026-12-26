@@ -1,5 +1,5 @@
-// Whether a line APT did not read is the start of one it knows, so the copy was cut inside it (S23 R37): cutLines. Cut means
-// inside a word: PoE1 has whole modifiers that are the first words of a longer one ("Your Fire Damage can Shock"), and a line
+// Whether a line APT did not read is the start of one it knows, so the copy was cut inside it: cutLines. Cut means
+// inside a word: PoE1 has whole modifiers that are the first words of a longer one, and a line
 // that starts no known text is a modifier APT has no record of. A copy ending on either is taken as whole.
 import { z } from 'zod';
 import type { AptCore } from '../apt/core.ts';

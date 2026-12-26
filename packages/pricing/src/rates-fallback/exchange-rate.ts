@@ -1,9 +1,9 @@
-// exchangeRateOf (S37 R8): the had-per-wanted rate of one bulk-exchange answer, the median of its MAD-kept listings (each
+// exchangeRateOf: the had-per-wanted rate of one bulk-exchange answer, the median of its MAD-kept listings (each
 // its cheapest offer that can fill once); no rate under MIN_EXCHANGE_OFFERS kept listings.
 import type { CurrencyId, Trade2ExchangeAnswer } from '@exile-workbench/contracts';
 import { madFilter, median } from '../numbers/robust.ts';
 
-/** R8: the fewest kept offers a rate is read from. */
+/** The fewest kept offers a rate is read from. */
 export const MIN_EXCHANGE_OFFERS = 5;
 
 export type ExchangeRate = { readonly rate: number | null; readonly kept: number };

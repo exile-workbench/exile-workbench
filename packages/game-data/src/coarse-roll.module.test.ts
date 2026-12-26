@@ -1,4 +1,4 @@
-// @layer module. S6 R18, AC63, S23 R11, AC32 (25.12.2026): in both games a small whole roll is searched at the roll itself, over the real EE2 and APT bundles.
+// @layer module. In both games a small whole roll is searched at the roll itself, over the real EE2 and APT bundles.
 import { LeagueIdSchema, type Result } from '@exile-workbench/contracts';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { bundledBuildDeps } from './build-deps.testkit.ts';
@@ -86,7 +86,7 @@ describe('a small whole roll in the first search', () => {
     expect(
       ['1(1-3)', '2(1-3)', '3(1-3)', '2(1-2)'].map((roll) => minsOf(poe2, prism(roll))[ref]),
     ).toEqual([1, 2, 3, 2]);
-    // The min EE2 asked for stays beside a held roll: an empty first search falls back on it (S4 R13).
+    // The min EE2 asked for stays beside a held roll: an empty first search falls back on it.
     expect(
       ['1(1-3)', '2(1-3)', '3(1-3)'].map((roll) => minsOf(poe2, prism(roll), 'looseMin')[ref]),
     ).toEqual([undefined, 1, undefined]);

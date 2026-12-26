@@ -1,4 +1,4 @@
-// The read lines as the finders take them (S39 R8, R11): one text and one box per line, the two cards the engine joins into one line taken apart: screenLines, and a line's centre and right edge.
+// The read lines as the finders take them: one text and one box per line, the two cards the engine joins into one line taken apart: screenLines, and a line's centre and right edge.
 import type { VisionBox, VisionOcrLine, VisionWord } from '@exile-workbench/contracts/vision';
 
 /** One line of text where it stands, in client pixels. */

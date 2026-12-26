@@ -47,17 +47,6 @@ const hopsOf = async (t: TestStore, run: () => Promise<unknown>): Promise<number
 };
 
 describe("store clocks' hop", () => {
-  it('the export-pg scan yields between chunks through it', async () => {
-    const t = createTestStore({ folders: fullSchemaFolders(), now: NOW });
-    await settle(t, t.archive.append(`export-pg/build_runs/${DAY_FILE}`, BLANK));
-
-    const hops = await hopsOf(t, async () =>
-      t.store.exportPg.scanStream('export-pg/build_runs', () => undefined),
-    );
-
-    expect(hops).toBeGreaterThan(0);
-  });
-
   it('the liquidity rebuild reads its seed through it, one hop more than with no seed file', async () => {
     const t = createTestStore({ folders: fullSchemaFolders(), now: NOW });
     const rebuild = async (): Promise<unknown> => t.store.liquidity.rebuild({ learner, parseRun });

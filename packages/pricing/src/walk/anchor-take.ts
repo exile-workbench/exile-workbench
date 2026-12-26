@@ -1,4 +1,4 @@
-// R15: the strict anchor (`src/Ladder/Suggest/SuggestLadder.Interactive.cs:69-152`). Frozen after the
+// The strict anchor (`src/Ladder/Suggest/SuggestLadder.Interactive.cs:69-152`). Frozen after the
 // dial, moved to the first later relaxation that answers more than 0 while its total is 0, never on a
 // floor rung. A thin anchor's ids are fetched once; a failed fetch is counted and the walk goes on.
 import type { ListingId, ModVectorEntry, QueryId, Trade2Listing } from '@exile-workbench/contracts';
@@ -13,15 +13,15 @@ export type HeldRung = {
   readonly after: 'dial' | 'relaxation';
   readonly request: SearchRequest;
   readonly queryId: QueryId;
-  /** The search's ids with `excludeListingIds` already out (R36). */
+  /** The search's ids with `excludeListingIds` already out. */
   readonly ids: readonly ListingId[];
-  /** The search's total with `excludeListingIds` already out (R36). */
+  /** The search's total with `excludeListingIds` already out. */
   readonly total: number;
   /** The tape row (0-based) the rung was bought on. */
   readonly stepIndex: number;
 };
 
-/** The listings of a complete fetch, null for a failed one (an Err or `complete: false`, R40). */
+/** The listings of a complete fetch, null for a failed one (an Err or `complete: false`). */
 export const completePage = (answer: Answer): readonly Trade2Listing[] | null =>
   answer.ok && 'complete' in answer.value && answer.value.complete ? answer.value.listings : null;
 
@@ -33,10 +33,10 @@ export const modVectorOf = (active: readonly StatFilter[]): ModVectorEntry[] =>
     min: stat.roll?.min ?? null,
   }));
 
-/** `fetch-failed`: the caller counts it in `fetchFailures` (the driver owns the count, R40). */
+/** `fetch-failed`: the caller counts it in `fetchFailures` (the driver owns the count). */
 type AnchorOutcome = 'ok' | 'fetch-failed';
 
-/** R15's numbering: -1 for the dial's last rung, 0 for rung 0, else the relaxation count. */
+/** The numbering: -1 for the dial's last rung, 0 for rung 0, else the relaxation count. */
 const anchorRungOf = (state: RunState, rung: HeldRung): number => {
   if (rung.after === 'relaxation') {
     return state.relaxations;
@@ -83,7 +83,7 @@ export function* maybeTakeAnchor(
   const answer = yield* fetchStep(state, rung.queryId, rung.ids.slice(0, FETCH_LIMIT));
   const page = completePage(answer);
   if (page === null) {
-    // The anchor stays taken with no page: it holds no stranger (R18-R20) and prices nothing (R31).
+    // The anchor stays taken with no page: it holds no stranger and prices nothing.
     anchor.failed = true;
     return 'fetch-failed';
   }

@@ -1,4 +1,4 @@
-// @layer e2e. S41 R38, AC60, AC61: modifiers of real waystones on a real PoB: signs and rough sizes, and that every row of the table that sets something can move a figure.
+// @layer e2e. Modifiers of real waystones on a real PoB: signs and rough sizes, and that every row of the table that sets something can move a figure.
 import { loadScaledMs } from '@exile-workbench/config/testing';
 import { describe, expect, it } from 'vitest';
 import { buildOf } from '../src/answers/answers.testkit.ts';

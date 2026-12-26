@@ -1,4 +1,4 @@
-// @layer unit. S21 R17, R19: a game adapter's relayed progress payload parses into the door's ProgressEvent, or is
+// @layer unit. A game adapter's relayed progress payload parses into the door's ProgressEvent, or is
 // dropped: the IPC hop is a boundary even though main parsed the frame.
 import type { PriceProgress } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';

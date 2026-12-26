@@ -1,4 +1,4 @@
-// @layer unit. S4 R50, AC71: over whole runs, the answer of a check with too few similar items holds what their sellers
+// @layer unit. Over whole runs, the answer of a check with too few similar items holds what their sellers
 // ask, cheapest first, each in its own currency, and nothing the check left out; no other answer holds it.
 import { toPriceAnswer, type PriceRun, type Trade2Listing } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';

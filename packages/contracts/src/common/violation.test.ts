@@ -1,4 +1,4 @@
-// @layer unit. S1 R1: a violation names each offending member by its own JSON path, an unknown member included, and keeps at most 20 issues.
+// @layer unit. A violation names each offending member by its own JSON path, an unknown member included, and keeps at most 20 issues.
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';
 import { MAX_VIOLATION_ISSUES, violationFromIssues } from './violation.ts';

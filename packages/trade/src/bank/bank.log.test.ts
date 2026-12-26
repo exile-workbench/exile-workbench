@@ -1,4 +1,4 @@
-// @layer unit. The bank decision log (R32): AC57 one line per decision with exactly the R32 fields plus `event`, through createBank.
+// @layer unit. The bank decision log: one line per decision with exactly the fields plus `event`, through createBank.
 import type { Family, Priority } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';
 import { flush } from '@exile-workbench/config/testing';
@@ -11,7 +11,7 @@ const OWN: TransportIdentity = { id: 'own', account: null, exit: 'direct' } as c
 
 type Harness = { readonly clock: FakeClock; readonly bank: CoreBank; readonly log: FakeLog };
 
-// The port, faked in the test (Task 20 is built apart): a save resolves at once, `load` may install a row.
+// The port, faked in the test: a save resolves at once, `load` may install a row.
 const fakePersistence = (
   clock: FakeClock,
   opts: { readonly unread: boolean; readonly ceilingClosed: boolean },
@@ -134,12 +134,12 @@ describe('bank log', () => {
       },
     ]);
 
-    // The 1:5000 seed is full until 5500: a background job would wait past 1500 ms (R15).
+    // The 1:5000 seed is full until 5500: a background job would wait past 1500 ms.
     expect(await acquire(h, background)).toStrictEqual([
       refusal(background, 'background-wait', 5500),
     ]);
 
-    // A queued click, then a 429 asking 60 s: its deadline cannot be met, so it is evicted (R14).
+    // A queued click, then a 429 asking 60 s: its deadline cannot be met, so it is evicted.
     const queued = start(h, click);
     await flush();
     expect(queued.grant).toBeNull();
@@ -272,7 +272,7 @@ describe('bank log', () => {
     const history = request('history', 'click');
     expect(await acquire(h, history)).toStrictEqual([refusal(history, 'no-account', 3600000)]);
 
-    // A stopped answer writes no line (R29, task 11 dispatch): a queued job released by stop, then a late acquire.
+    // A stopped answer writes no line: a queued job released by stop, then a late acquire.
     const seeded = request('character-poe2', 'click');
     expect((await acquire(h, seeded)).map((l) => l.fields['event'])).toEqual(['grant']);
     const waiting = start(h, seeded);

@@ -1,4 +1,4 @@
-// PoE1's 60 stash tabs and walks with items, as the Hub's PoE1 render paints them (S31 AC1), all synthetic, written by the store's own ops: seedStash. Test code only.
+// PoE1's 60 stash tabs and walks with items, as the Hub's PoE1 render paints them, all synthetic, written by the store's own ops: seedStash. Test code only.
 import type { StashItemRow } from '@exile-workbench/store';
 import {
   belt,

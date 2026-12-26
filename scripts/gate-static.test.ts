@@ -1,4 +1,4 @@
-// @layer e2e. gate.mjs --static (S7 R18, AC20) over a planted red tree. Its verdicts, its arguments and its refusal: gate-verdicts.test.ts.
+// @layer e2e. gate.mjs --static over a planted red tree. Its verdicts, its arguments and its refusal: gate-verdicts.test.ts.
 import { describe, expect, it } from 'vitest';
 import {
   brokenAt,

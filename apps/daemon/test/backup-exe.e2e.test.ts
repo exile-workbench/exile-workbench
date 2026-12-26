@@ -1,4 +1,4 @@
-// @layer e2e. The backup exe (S9 R46, AC44): ensureBackupExe builds or finds native/target/release/ew-backup.exe fresh, and the exe copied beside a dist/ copy backs up a temp data folder to exit 0 with progress m/m. Neither native program needs a C runtime DLL (S38 R5a).
+// @layer e2e. The backup exe: ensureBackupExe builds or finds native/target/release/ew-backup.exe fresh, and the exe copied beside a dist/ copy backs up a temp data folder to exit 0 with progress m/m. Neither native program needs a C runtime DLL.
 // eslint-disable-next-line no-restricted-imports -- the test copies dist/ and the exe into its own temp folders and lists the backup it made
 import { copyFile, cp, mkdtemp, readdir, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -13,11 +13,11 @@ import { createStoreLog, openDaemonStore } from '../src/start/store.ts';
 import { BACKUP_EXE } from '../tsdown.config.ts';
 
 const DIST = testDaemonDist();
-// One release build at most per S9 run (it happens here, the parity test then finds the exe fresh).
+// One release build at most per the store run (it happens here, the parity test then finds the exe fresh).
 const BUILD_TIMEOUT_MS = 1_800_000;
 const RUN_TIMEOUT_MS = loadScaledMs(60_000);
 const SNAPSHOT_NAME = /^state-poe2-\d{4}-\d{2}-\d{2}\.db$/u;
-// S9 R44's stdout line: `progress n/m`.
+// The program's stdout line: `progress n/m`.
 const PROGRESS = /^progress (\d+)\/(\d+)$/u;
 
 const progressOf = (line: string): { readonly n: number; readonly m: number } | null => {

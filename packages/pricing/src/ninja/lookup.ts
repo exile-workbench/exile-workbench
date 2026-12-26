@@ -1,15 +1,15 @@
-// lookupExchangeLine (S8 R21-R24): the exchange line of a record in a view, a no-market warning, or S1's refusal;
-// passLineState (S19 D18): what the view holds for the name of a copy with no exchange tag.
+// lookupExchangeLine: the exchange line of a record in a view, a no-market warning, or the refusal;
+// passLineState: what the view holds for the name of a copy with no exchange tag.
 import type { CurrencyId, NinjaPriceTable, Result } from '@exile-workbench/contracts';
 import { noRatesRefusal, refusalOfMissingView } from './refusal.ts';
 import type { ExchangeRefusal, NinjaView } from './types.ts';
 
 type Ready = Extract<NinjaView, { kind: 'ready' }>;
 
-/** S4's exchange record (X25), the members the lookup reads. */
+/** The exchange record, the members the lookup reads. */
 type ExchangeRecord = { readonly refName: string; readonly tradeTag: CurrencyId | null };
 
-/** Chaos per unit of the found line, its thin flag and, when the spike guard fired, its stored spike (R13). */
+/** Chaos per unit of the found line, its thin flag and, when the spike guard fired, its stored spike. */
 type LineHit = {
   readonly chaos: number;
   readonly thin: boolean;
@@ -57,7 +57,7 @@ export const passLineState = (view: NinjaView, refName: string): PassLine => {
   return view.from.source === 'held' ? 'downloading' : 'incomplete';
 };
 
-/** R22: a core id, else the line of refName, else byTradeId of the tag; Maps, so an inherited name is never a line. */
+/** A core id, else the line of refName, else byTradeId of the tag; Maps, so an inherited name is never a line. */
 const findLine = (
   { refName, tradeTag }: ExchangeRecord,
   table: NinjaPriceTable,
@@ -87,7 +87,7 @@ export const lookupExchangeLine = (
 ): Result<Lookup, ExchangeRefusal> => {
   if (view.kind === 'missing') {
     const refusal = refusalOfMissingView(view);
-    // no-league is S1's own refusal, answered before any price (S4 R2): here it reads as no overview.
+    // no-league is a refusal of its own, answered before any price: here it reads as no overview.
     return {
       ok: false,
       error: 'text' in refusal ? refusal : noRatesRefusal(['divine', 'exalted']),

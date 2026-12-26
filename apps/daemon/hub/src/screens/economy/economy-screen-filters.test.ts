@@ -1,4 +1,4 @@
-// @layer module. S15c R19, R23, R24, R25, R30 (amended 20.12.2026): the Economy screen's search, range, category list and address over a fake HUB_DEPS.
+// @layer module. The Economy screen's search, range, category list and address over a fake HUB_DEPS.
 // @vitest-environment happy-dom
 import { RangeSlider } from '@exile-workbench/ui/components/range-slider';
 import { flushPromises, type VueWrapper } from '@vue/test-utils';

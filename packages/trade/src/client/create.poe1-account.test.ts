@@ -1,4 +1,4 @@
-// @layer unit. S28 R1, AC1: the PoE1 client's own-shop search and merchant history on PoE1's paths, families and archive game.
+// @layer unit. The PoE1 client's own-shop search and merchant history on PoE1's paths, families and archive game.
 import { readFixture } from '@exile-workbench/config/testing';
 import { describe, expect, it } from 'vitest';
 import type { TransportResponse } from '../bank/types.ts';
@@ -54,7 +54,7 @@ describe('PoE1 own-shop and history', () => {
       { method: 'GET', path: '/api/trade/history/Mercenaries', body: null },
     ]);
     expect(h.bank.requests.map((r) => r.family)).toEqual(['search', 'history']);
-    // The store files a record under archive\<game>\trade-<kind> (S22 R7): game and kind are the record's.
+    // The store files a record under archive\<game>\trade-<kind>: game and kind are the record's.
     expect(h.archive.records.map((r) => [r.game, r.kind])).toEqual([
       ['poe1', 'search'],
       ['poe1', 'history'],

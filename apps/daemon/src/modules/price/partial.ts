@@ -27,7 +27,7 @@ type RefusedRow = {
   readonly rung0Hash: string;
 };
 
-/** The refused row of a run: S4's refusal as before, or a partial run's (its spend and steps, today's refusal reason). */
+/** The refused row of a run: the pricing run's refusal as before, or a partial run's (its spend and steps, today's refusal reason). */
 export const refusedRowOf = <E extends Refused>(
   ran: Result<PriceRun, E>,
   rung0Hash: string,

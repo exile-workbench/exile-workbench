@@ -1,4 +1,4 @@
-// Test kit of S31's Hub tests: a status literal per test and a HUB_DEPS fake over one answering function, every path recorded, the bus and the resync driven by hand. Test code only.
+// Test kit of the Hub's tests: a status literal per test and a HUB_DEPS fake over one answering function, every path recorded, the bus and the resync driven by hand. Test code only.
 import type { BusFrame, JsonObject, Status } from '@exile-workbench/contracts';
 import { ref } from 'vue';
 import type { z } from 'zod';

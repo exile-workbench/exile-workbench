@@ -1,4 +1,4 @@
-// @layer unit. The single-request pipeline (R4, R8, R9, R16-R18, R20, R21) over fake bank, transport, archive and clock.
+// @layer unit. The single-request pipeline over fake bank, transport, archive and clock.
 import { flush, readFixture } from '@exile-workbench/config/testing';
 import { parseJson, type Result } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';
@@ -114,7 +114,7 @@ const REQUESTS: Readonly<Record<RequestKind, TransportRequest>> = {
   stash: { method: 'GET', path: '/character-window/get-stash-items', body: null },
 } as const;
 
-/** The origin and priority every spec asks with, as the bank observes them back. */
+/** The origin and priority every case asks with, as the bank observes them back. */
 const ASK = { origin: 'test', priority: 'click' } as const;
 
 const spec = <K extends RequestKind>(kind: K, extra: Partial<SendSpec<K>> = {}): SendSpec<K> => ({
@@ -183,7 +183,7 @@ describe('send', () => {
     expect(errorOf(out.result)).toMatchObject({ kind: 'refused', reason: 'stopped' });
     expect(stopped.transport.calls).toHaveLength(0);
 
-    // R16: aborted before a grant asks none, and a stopped grant on an aborted signal is aborted.
+    // Aborted before a grant asks none, and a stopped grant on an aborted signal is aborted.
     const aborted = new AbortController();
     aborted.abort();
     const early = await sendOne(stopped.deps, spec('search', { signal: aborted.signal }));

@@ -1,4 +1,4 @@
-// The port of the overlay's page server (S6 R46). The OS picks one, and it may pick a port Chromium refuses to open
+// The port of the overlay's page server. The OS picks one, and it may pick a port Chromium refuses to open
 // (`ERR_UNSAFE_PORT`: the page stays blank; Node's fetch refuses the same ones as "bad port"). Exports listenForPage (apt/0005) and REFUSED_PORTS.
 
 /** The ports over 1023 of Chromium's and the fetch standard's block list. */

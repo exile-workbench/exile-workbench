@@ -1,4 +1,4 @@
-// @layer unit. S4 R20, R23, AC26: a single-stat rung outside floor mode that multiplies the total by 15 or more
+// @layer unit. A single-stat rung outside floor mode that multiplies the total by 15 or more
 // from a total above 0 is swap-refused, its rungs row kept and the rung before back; a floor rung never is.
 import { QueryIdSchema } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';
@@ -46,7 +46,7 @@ const heldOf = (stats: readonly StatFilter[], total: number): HeldRung => ({
 const stateOf = (stats: readonly StatFilter[], spent: number): RunState => {
   const state = newRunState(inputOf(stats), { tierTable: null });
   state.spend.searches = spent;
-  // S13 R27: the run's one oracle was asked already, so these cases see the drop alone.
+  // The run's one oracle was asked already, so these cases see the drop alone.
   state.countOracle = { guess: '', spent: 0, skipped: 'budget' };
   // The held rung's quorum was read already: no fetch before the drop.
   state.quorumVerdicts.set(Q0, false);

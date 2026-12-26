@@ -1,4 +1,4 @@
-// @layer module. S15a R1, R17, AC1: the composed daemon (runMain) over a temp data folder registers the five Run screens in registry order, screens.ts holds their lines in nav order, and the status module serves the logs days behind the token.
+// @layer module. The composed daemon (runMain) over a temp data folder registers the five Run screens in registry order, screens.ts holds their lines in nav order, and the status module serves the logs days behind the token.
 // eslint-disable-next-line no-restricted-imports -- the test plants a log file in its temp data folder
 import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -42,7 +42,7 @@ describe('Run screens registration', () => {
         ['logs', 'Logs', 'status'],
         ['jobs', 'Jobs', 'jobs'],
         ['budget', 'Budget', 'bank'],
-        // S48 R12: the settings module's Plugins screen, registered before lifecycle's About.
+        // The settings module's Plugins screen, registered before lifecycle's About.
         ['plugins', 'Plugins', 'settings'],
         ['about', 'About', 'lifecycle'],
       ]);

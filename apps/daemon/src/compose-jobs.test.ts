@@ -1,4 +1,4 @@
-// @layer module. S10 R2, R14, AC2, AC14: the composed daemon (runMain) over a temp data folder, the jobs module's fake Spawn seam in place of the node adapter.
+// @layer module. The composed daemon (runMain) over a temp data folder, the jobs module's fake Spawn seam in place of the node adapter.
 // eslint-disable-next-line no-restricted-imports -- the test builds and removes its own temp data folder and reads its token
 import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -142,13 +142,13 @@ describe('compose jobs', () => {
       expect(status.workers.map((row) => [row.name, row.kind, row.progress])).toEqual([
         ['ninja-poe2', 'in-process', null],
         ['ninja-poe1', 'in-process', null],
-        // S37 R7: the rates fallback is a job.
+        // The rates fallback is a job.
         ['rates-fallback', 'in-process', null],
         ['backup', 'child', null],
-        // S26 R5: the PoE1 file opens on a fresh folder.
+        // The PoE1 file opens on a fresh folder.
         ['backup-poe1', 'child', null],
         ['grading-poe2', 'child', null],
-        // S30 R6: the PoE1 file opens on a fresh folder.
+        // The PoE1 file opens on a fresh folder.
         ['grading-poe1', 'child', null],
         ['shop-watch-poe2', 'in-process', null],
         ['shop-watch-poe1', 'in-process', null],
@@ -157,7 +157,7 @@ describe('compose jobs', () => {
         ['scanner-poe1', 'in-process', null],
         ['sales-watch-poe2', 'in-process', null],
         ['sales-watch-poe1', 'in-process', null],
-        // S48 R37: one job over both games' client logs.
+        // One job over both games' client logs.
         ['characters', 'in-process', null],
         ['stash-watch-poe1', 'in-process', null],
         ['stash-prune-poe1', 'in-process', null],
@@ -208,7 +208,7 @@ describe('compose jobs', () => {
       await fake.first;
       expect(fake.spawned).toHaveLength(1);
 
-      // The stop kills the child: the backup module's stop awaits the row, then the store closes (R14).
+      // The stop kills the child: the backup module's stop awaits the row, then the store closes.
       expect(await shutdown(daemon)).toBe(0);
 
       // A write after the store's close is refused, so a row read back by the next daemon was written before it.

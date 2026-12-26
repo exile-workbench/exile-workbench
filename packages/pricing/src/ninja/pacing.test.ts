@@ -1,4 +1,4 @@
-// @layer unit. S8 Task 4 (R4): the job's own pacing of poe.ninja downloads on the monotonic clock.
+// @layer unit. The job's own pacing of poe.ninja downloads on the monotonic clock.
 import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import {

@@ -1,4 +1,4 @@
-// The pob section of settings.json (S40 R2, S41 R29, S43 R24): the module's switch, the folders PoB keeps its builds in, read at the start, and the most engines, which is read again at every look at the cap.
+// The pob section of settings.json: the module's switch, the folders PoB keeps its builds in, read at the start, and the most engines, which is read again at every look at the cap.
 import type { Game } from '@exile-workbench/contracts';
 import { BuildsFolderSchema, MaxEnginesSchema } from '@exile-workbench/pob/settings';
 import { z } from 'zod';

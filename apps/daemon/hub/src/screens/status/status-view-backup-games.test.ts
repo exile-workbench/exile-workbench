@@ -1,4 +1,4 @@
-// @layer unit. S26 R7, AC6: the jobs list shows PoE2's backup and PoE1's as two rows, each with its game's label.
+// @layer unit. The jobs list shows PoE2's backup and PoE1's as two rows, each with its game's label.
 import type { Status, WorkerRow } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';
 import { workerRows } from './status-view.ts';

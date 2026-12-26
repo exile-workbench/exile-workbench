@@ -1,4 +1,4 @@
-// @layer unit. S35 R3, AC3: the OAuth transport's request through a fake http: path, headers, the one call's token.
+// @layer unit. The OAuth transport's request through a fake http: path, headers, the one call's token.
 import { describe, expect, it } from 'vitest';
 import type { TransportIdentity } from '../bank/types.ts';
 import { POE2_CHARACTER_FAMILY, poe2CharacterRequest } from './oauth-requests.ts';

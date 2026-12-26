@@ -1,4 +1,4 @@
-// @layer unit. S32 R7, AC6(b): the pair message is strict and carries a 64-hex token; the answer names one refusal reason and never a token.
+// @layer unit. The pair message is strict and carries a 64-hex token; the answer names one refusal reason and never a token.
 import { describe, expect, it } from 'vitest';
 import { PairAnswerSchema, PairMessageSchema } from './pair.ts';
 

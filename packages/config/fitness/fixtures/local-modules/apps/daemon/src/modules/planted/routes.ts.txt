@@ -1,2 +1,2 @@
-// Planted for the local-module fitness test (S27 AC12).
+// Planted for the local-module fitness test.
 export const body = { localModules: [] };

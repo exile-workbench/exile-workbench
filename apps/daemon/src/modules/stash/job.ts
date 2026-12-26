@@ -1,4 +1,4 @@
-// The stash-watch PoE1 job spec (S29 R6): in-process, every 10 min, paused while PoE2 runs (S28 R7).
+// The stash-watch PoE1 job spec: in-process, every 10 min, paused while PoE2 runs.
 import type { LeagueId } from '@exile-workbench/contracts';
 import type { InProcessSpec } from '@exile-workbench/workers';
 import { STASH_ORIGIN } from './walk.ts';

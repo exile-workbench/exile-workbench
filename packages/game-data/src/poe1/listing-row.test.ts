@@ -1,4 +1,4 @@
-// @layer unit. S28 R4a, S1 R10: every committed PoE1 listing row carries placeholders where a seller typed a name: the
+// @layer unit. Every committed PoE1 listing row carries placeholders where a seller typed a name: the
 // account, the character and the stash tab.
 import { readFixture } from '@exile-workbench/config/testing';
 import { parseJson } from '@exile-workbench/contracts';

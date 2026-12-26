@@ -1,4 +1,4 @@
-// @layer unit. S22 R6, AC6: the trade2 answer schemas parse the PoE1 search, fetch and exchange answers, and PoeLeaguesAnswer the PoE1 leagues list.
+// @layer unit. The trade2 answer schemas parse the PoE1 search, fetch and exchange answers, and PoeLeaguesAnswer the PoE1 leagues list.
 import { readFixture } from '@exile-workbench/config/testing';
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';

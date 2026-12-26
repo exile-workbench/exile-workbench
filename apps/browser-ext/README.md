@@ -1,6 +1,6 @@
 # @exile-workbench/browser-ext
 
-The Exile Workbench browser extension (S32, ADR-0001, ADR-0010): one MV3 extension for PoE1 and PoE2,
+The Exile Workbench browser extension (ADR-0001, ADR-0010): one MV3 extension for PoE1 and PoE2,
 built by WXT. Its source imports only `@exile-workbench/contracts`, `wxt` and its own files.
 
 ## With and without the program
@@ -31,8 +31,3 @@ Put the Chromium of the pinned Playwright on the machine once, and again after a
 It lands in Playwright's shared cache (`%LOCALAPPDATA%\ms-playwright\chromium-<revision>`). No gate
 leg runs this step. When that Chromium is absent, each e2e file skips with
 `did not run: Playwright's Chromium is not installed at <path>`: a did-not-run, never a pass.
-
-## Platform probe
-
-`test/probe/` holds a plain MV3 stub and `platform.e2e.test.ts`, which records the Chrome facts S32
-could not verify from the docs; the results are in `test/probe/probe-findings.md`.

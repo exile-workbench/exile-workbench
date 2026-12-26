@@ -1,4 +1,4 @@
-// @layer module. S38 R2, R6, R7, AC4, AC5, AC6, AC13: a part of another commit is named, a planted package names every private module's file, build leftover, data or secret file, local path and owner value and prints none of them, a clean one gives no finding; a package with no licence at all is refused. Planted temp folders only.
+// @layer module. A part of another commit is named, a planted package names every private module's file, build leftover, data or secret file, local path and owner value and prints none of them, a clean one gives no finding; a package with no licence at all is refused. Planted temp folders only.
 import { Buffer } from 'node:buffer';
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';

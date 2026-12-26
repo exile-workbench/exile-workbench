@@ -1,4 +1,4 @@
-// @layer unit. S4 Task 5 (R28): the mode by exact (amount, currency), its tie breaks and its floor.
+// @layer unit. The mode by exact (amount, currency), its tie breaks and its floor.
 import { CurrencyIdSchema } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';
 import { modeOf, type ModeAsk } from './mode.ts';

@@ -1,4 +1,4 @@
-// @layer module. S28 R12, AC11: GET /sales by game over the registered module and a real store per game.
+// @layer module. GET /sales by game over the registered module and a real store per game.
 import { ListingIdSchema, type Game } from '@exile-workbench/contracts';
 import type { LedgerRow } from '@exile-workbench/store';
 import type { TestStore } from '@exile-workbench/store/testing';
@@ -40,7 +40,7 @@ const plant = async (r: SalesRig): Promise<void> => {
   }
 };
 
-/** The PoE2 answer word for word as S15b's route writes it. */
+/** The PoE2 answer word for word as the My market screen's route writes it. */
 const answerText = (game: Game): string =>
   `{"ok":true,"league":"Mercenaries","rows":[{"listingId":"${idOf(game)}","soldAt":1000,"price":{"amount":2,"currency":"divine"},"chaosValue":240,"rates":{"divine":120,"exalted":null},"item":{"id":"${game}"},"stamped":false,"ask":null}],"next":null}`;
 

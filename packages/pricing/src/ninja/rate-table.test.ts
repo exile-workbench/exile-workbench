@@ -1,4 +1,4 @@
-// @layer unit. S8 Task 7 (R17, AC19): the rate table of a ready view, null for a missing one.
+// @layer unit. The rate table of a ready view, null for a missing one.
 import {
   CurrencyIdSchema,
   LeagueIdSchema,
@@ -12,7 +12,7 @@ import type { NinjaView } from './types.ts';
 
 const SHA = 'a'.repeat(64);
 const FROM = { source: 'archived', downloadedMs: 1000, bodySha256: SHA, overviewId: 7 } as const;
-// The spec's numbers compared with === (toBe).
+// The numbers compared with === (toBe).
 const DIVINE_CHAOS = 10.67;
 const EXALTED_CHAOS = 0.014019182761792143;
 const ALCH_CHAOS = 0.05514256;
@@ -36,7 +36,7 @@ const readyView = (): NinjaView => ({
   missingTypes: [],
 });
 
-// Every string a CurrencyId admits (S4 hands nothing else), with the priced ids and an inherited name mixed in.
+// Every string a CurrencyId admits (nothing else comes in), with the priced ids and an inherited name mixed in.
 const anyId = (): fc.Arbitrary<CurrencyId> =>
   fc
     .oneof(

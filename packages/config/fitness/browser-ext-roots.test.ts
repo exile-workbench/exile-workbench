@@ -1,4 +1,4 @@
-// @layer e2e. S32 R16, Task 13 (docs/standard/tooling.md relaxations): only the extension's two composition roots may use globalThis.fetch, Date.now and a call at module load; the same code planted in any other extension file is refused.
+// @layer e2e. Only the extension's two composition roots may use globalThis.fetch, Date.now and a call at module load; the same code planted in any other extension file is refused.
 import { join } from 'node:path';
 import { ESLint } from 'eslint';
 import { describe, expect, it } from 'vitest';

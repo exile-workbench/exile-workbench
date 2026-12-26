@@ -1,4 +1,4 @@
-// @layer unit. S27 R15, R16, R18 / AC8: which identity each request kind is granted, sent, observed and recorded on, over fake transports and a fake bank.
+// @layer unit. Which identity each request kind is granted, sent, observed and recorded on, over fake transports and a fake bank.
 import { parseJson, type Game } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';
@@ -25,7 +25,7 @@ const LEAVING = {
 } as const;
 const HOME_AGENT = 'ExileWorkbench/0.0.0 (contact: user@example.com)';
 const LOCAL_AGENT = 'ExileWorkbench/0.0.0 (contact: other@example.com)';
-/** A kind no client sends today: S29's, or any added later (D-S27P-4). */
+/** A kind no client sends today. */
 const LATER = parseJson(
   '"stash"',
   z.custom<RequestKind>((v) => typeof v === 'string'),

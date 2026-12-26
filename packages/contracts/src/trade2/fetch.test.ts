@@ -1,4 +1,4 @@
-// @layer unit. S1 R8 / AC8: recorded fetch answers pass, a null entry stays in place, and each bad shape fails at its path.
+// @layer unit. Recorded fetch answers pass, a null entry stays in place, and each bad shape fails at its path.
 import { describe, expect, it } from 'vitest';
 import { runCase } from '../../fixtures/mutate.ts';
 import { trade2FetchAnswerCase, trade2ListingCase } from '../../fixtures/trade2-fetch.cases.ts';

@@ -1,4 +1,4 @@
-// S13 R14: the drain's heavy read: the run rows above a check id in id order, with the rungs as JSON text and never
+// The drain's heavy read: the run rows above a check id in id order, with the rungs as JSON text and never
 // the whole answer (a run's answer holds its listings).
 import { z } from 'zod';
 import type { HeavyRead } from '../read-worker/types.ts';
@@ -31,7 +31,7 @@ export const UnconsumedRunsSchema: z.ZodType<UnconsumedRun[]> = z.array(Unconsum
 export const UNCONSUMED_SQL =
   'SELECT "id", "ts", "league", "category", "origin", "answer_v" AS "answerV", json_extract("answer", \'$.rungs\') AS "rungs" FROM "price_checks" WHERE "kind" = \'run\' AND "id" > ? ORDER BY "id" LIMIT ?';
 
-/** R14: at most 50 rows per call. */
+/** At most 50 rows per call. */
 export const UNCONSUMED_RUNS: HeavyRead<{ afterId: number; limit: number }, UnconsumedRun[]> = {
   name: 'liquidity.unconsumed',
   sample: { afterId: 0, limit: 50 },

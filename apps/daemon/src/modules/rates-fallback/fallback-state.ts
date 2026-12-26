@@ -1,7 +1,7 @@
-// The held fallback state and the job's tick (S37 R3, R7): while the configured PoE2 league has no poe.ninja table, a
+// The held fallback state and the job's tick: while the configured PoE2 league has no poe.ninja table, a
 // digest cycle at most every 600000 ms when a newer hour has ended, then a live exchange refresh at most every
 // 600000 ms, only while the digest serves nothing and a price check missed within EXCHANGE_SERVABLE_MS. The last
-// exchange refresh is persisted, so the spacing holds across a restart (ADR-0003 deferral state). R7a: a price ask
+// exchange refresh is persisted, so the spacing holds across a restart (ADR-0003 deferral state). A price ask
 // that misses reads the exchange at once at its own priority, one shared read per league (single-flight).
 import type { LeagueId, Priority } from '@exile-workbench/contracts';
 import {
@@ -16,19 +16,19 @@ import type { TickOutcome } from '@exile-workbench/workers';
 import type { RatesAsk } from '../../define-module.ts';
 import { hoursToAsk, type DigestOutcome } from './digest-cycle.ts';
 
-/** R3, R7: the least time between two digest cycles (monotonic), and between two exchange refreshes (wall, persisted). */
+/** The least time between two digest cycles (monotonic), and between two exchange refreshes (wall, persisted). */
 export const CYCLE_SPACING_MS = 600_000;
 
 /**
- * R7a: the least time between two ask-triggered reads of one league (monotonic). Two exchange requests per 120 s is
+ * The least time between two ask-triggered reads of one league (monotonic). Two exchange requests per 120 s is
  * a twelfth of the cold seed's 1 per 5000 ms, so a league with no offers cannot spend the click budget.
  */
 export const CLICK_READ_FLOOR_MS = 120_000;
 
-/** R7a: an ask's priority, never `background`; the read runs at the first missing ask's. */
+/** An ask's priority, never `background`; the read runs at the first missing ask's. */
 type AskPriority = Exclude<Priority, 'background'>;
 
-/** S3's refusals before a send: the bank said no, so the tick yields instead of failing. */
+/** The trade client's refusals before a send: the bank said no, so the tick yields instead of failing. */
 const REFUSED_CAUSES = ['budget', 'stopped'] as const;
 
 /** A cycle that held nothing: nothing published is no change, a refusal yields, a failed answer fails the tick. */
@@ -40,7 +40,7 @@ const DIGEST_STEP = {
 
 export type FallbackDeps = {
   readonly league: () => LeagueId | null;
-  /** S8's table exists for the league: the fallback stays idle. */
+  /** The ninja module's table exists for the league: the fallback stays idle. */
   readonly ninjaHasTable: (league: LeagueId) => boolean;
   /** Null = no CDN transport or no bank: no digest. */
   readonly digestCycle:
@@ -57,21 +57,21 @@ export type FallbackDeps = {
   /** The wall ms of the last exchange refresh as stored, read once at creation; each refresh writes it durably first. */
   readonly exchangeAt: {
     readonly read: () => number | null;
-    /** N1: a durable write; `failed` (logged by the adapter) means nothing may be sent. */
+    /** A durable write; `failed` (logged by the adapter) means nothing may be sent. */
     readonly write: (ms: number) => Promise<'written' | 'failed'>;
   };
   /** The module's stop: the only signal of an ask-triggered read, so no one ask's cancel ends the shared read. */
   readonly signal: AbortSignal;
-  /** S16 A16: the PoE2 league epoch; a digest hour or exchange read from before it is not servable. Absent = none. */
+  /** The PoE2 league epoch; a digest hour or exchange read from before it is not servable. Absent = none. */
   readonly notBeforeMs: () => number | null;
 };
 
 export type RatesFallback = {
   readonly tick: (signal: AbortSignal) => Promise<TickOutcome>;
-  /** R1: the rates of a league now; a miss (no digest table) marks the exchange as wanted (W2). */
+  /** The rates of a league now; a miss (no digest table) marks the exchange as wanted. */
   readonly ratesOf: (league: LeagueId) => FallbackRates;
   /**
-   * R7a: settles once the league's rates are worth reading: at once when nothing is missing or the floor holds, else
+   * Settles once the league's rates are worth reading: at once when nothing is missing or the floor holds, else
    * when the shared read ends or the ask's own signal aborts (never rejects). `ratesOf` then reads the outcome.
    */
   readonly ratesNow: (ask: RatesAsk, signal: AbortSignal) => Promise<void>;
@@ -79,23 +79,23 @@ export type RatesFallback = {
 
 type Memo = {
   digest: HeldDigest | null;
-  /** R7a: each league's last exchange read and its monotonic start, so one league's read never replaces another's. */
+  /** Each league's last exchange read and its monotonic start, so one league's read never replaces another's. */
   readonly exchanges: Map<LeagueId, { readonly startMono: number; readonly held: HeldExchange }>;
   lastCycleMono: number | null;
-  /** N3: the monotonic instant the next exchange refresh may run; the stored wall instant only seeds it at start. */
+  /** The monotonic instant the next exchange refresh may run; the stored wall instant only seeds it at start. */
   exchangeDueMono: number;
-  /** N2: the monotonic instant of each league's last missed price check. */
+  /** The monotonic instant of each league's last missed price check. */
   readonly lastMissMono: Map<LeagueId, number>;
-  /** R7a: the monotonic start and priority of each league's last exchange read, tick or ask (the ask floor). */
+  /** The monotonic start and priority of each league's last exchange read, tick or ask (the ask floor). */
   readonly lastRead: Map<LeagueId, { readonly mono: number; readonly priority: Priority }>;
-  /** R7a: the one exchange read in flight per league, the tick's or an ask's. */
+  /** The one exchange read in flight per league, the tick's or an ask's. */
   readonly flights: Map<LeagueId, Promise<ReadOutcome>>;
 };
 
-/** A read's end: what it held, or `unwritten` when N1's durable write failed and nothing was sent. */
+/** A read's end: what it held, or `unwritten` when the durable write failed and nothing was sent. */
 type ReadOutcome = HeldExchange | 'unwritten';
 
-/** C2, N3: a missing or future stored refresh counts as one at the start, so the first refresh waits the full spacing. */
+/** A missing or future stored refresh counts as one at the start, so the first refresh waits the full spacing. */
 const memoOf = (deps: FallbackDeps): Memo => {
   const wall = deps.wallMs();
   const stored = deps.exchangeAt.read() ?? wall;
@@ -116,7 +116,7 @@ const heldOf = (memo: Readonly<Memo>, league: LeagueId): FallbackHeld => ({
   exchange: memo.exchanges.get(league)?.held ?? null,
 });
 
-/** The fallback's rates of a league now, through the league epoch (S16 A16): the one read every caller makes. */
+/** The fallback's rates of a league now, through the league epoch: the one read every caller makes. */
 const ratesFrom = (deps: FallbackDeps, held: FallbackHeld, league: LeagueId): FallbackRates =>
   fallbackRatesOf({ ...held, notBeforeMs: deps.notBeforeMs() ?? null }, league, deps.wallMs());
 
@@ -127,7 +127,7 @@ const digestServes = (deps: FallbackDeps, memo: Readonly<Memo>, league: LeagueId
 const RANK = { background: 0, agent: 1, click: 2 } as const satisfies Record<Priority, number>;
 
 /**
- * R7a (review W5): an ask may start a read only past its league's floor since the last read at or above its own
+ * An ask may start a read only past its league's floor since the last read at or above its own
  * priority, so a click after a refused agent-priority read reads again at once.
  */
 const underFloor = (memo: Readonly<Memo>, ask: AskRead, mono: number): boolean => {
@@ -139,7 +139,7 @@ const underFloor = (memo: Readonly<Memo>, ask: AskRead, mono: number): boolean =
   );
 };
 
-/** R7a: the ask's wait ends with the read or with its own cancel, whichever is first; it never rejects. */
+/** The ask's wait ends with the read or with its own cancel, whichever is first; it never rejects. */
 const untilEitherEnds = async (flight: Promise<unknown>, signal: AbortSignal): Promise<void> => {
   if (signal.aborted) {
     return;
@@ -160,11 +160,11 @@ const digestDue = (deps: FallbackDeps, memo: Readonly<Memo>, now: number): boole
   (memo.lastCycleMono === null || now - memo.lastCycleMono >= CYCLE_SPACING_MS) &&
   hoursToAsk(deps.wallMs(), memo.digest?.hourStartMs ?? null).length > 0;
 
-/** R7, W2: only while the digest serves nothing and a price check missed lately, at most once per spacing. */
+/** Only while the digest serves nothing and a price check missed lately, at most once per spacing. */
 const exchangeDue = (deps: FallbackDeps, memo: Readonly<Memo>, league: LeagueId): boolean => {
   const at = { mono: deps.monoMs() };
   const missed = memo.lastMissMono.get(league);
-  // R7a: an ask-triggered read counts toward the 600000 ms too, so the tick never sends right after one.
+  // An ask-triggered read counts toward the 600000 ms too, so the tick never sends right after one.
   const lastRead = memo.lastRead.get(league)?.mono;
   return (
     missed !== undefined &&
@@ -194,7 +194,7 @@ type ReadSpec = {
   readonly exchange: NonNullable<FallbackDeps['exchange']>;
 };
 
-/** R7a (review W2): a read's outcome is held unless a read of a later start already holds one. */
+/** A read's outcome is held unless a read of a later start already holds one. */
 const keep = (memo: Memo, league: LeagueId, read: { startMono: number; held: HeldExchange }) => {
   const holding = memo.exchanges.get(league);
   if (holding === undefined || holding.startMono <= read.startMono) {
@@ -202,7 +202,7 @@ const keep = (memo: Memo, league: LeagueId, read: { startMono: number; held: Hel
   }
 };
 
-/** N1's durable write first, then the two requests; the outcome is held by `keep`. */
+/** The durable write first, then the two requests; the outcome is held by `keep`. */
 const readOnce = async (
   deps: FallbackDeps,
   memo: Memo,
@@ -211,7 +211,7 @@ const readOnce = async (
   const { exchange, league, priority, signal, startMono } = o;
   let held: HeldExchange;
   try {
-    // Review W6: a write that throws (not the adapter's `failed`) is held as this read's failure, never a rejection.
+    // A write that throws (not the adapter's `failed`) is held as this read's failure, never a rejection.
     if ((await deps.exchangeAt.write(deps.wallMs())) === 'failed') {
       return 'unwritten';
     }
@@ -225,7 +225,7 @@ const readOnce = async (
 };
 
 /**
- * R7a (review W2): every read of a league is registered in `flights` with its start counted before the durable write,
+ * Every read of a league is registered in `flights` with its start counted before the durable write,
  * so an ask arriving during the tick's write or requests joins it instead of sending a second read.
  */
 const beginRead = async (deps: FallbackDeps, memo: Memo, spec: ReadSpec): Promise<ReadOutcome> => {
@@ -236,7 +236,7 @@ const beginRead = async (deps: FallbackDeps, memo: Memo, spec: ReadSpec): Promis
   // `packages/workers` with a cancel-on-last-leave option and use it here and in the price module.
   const flight = readOnce(deps, memo, { ...spec, startMono })
     .catch((error: unknown): HeldExchange => {
-      // Review W6: readOnce holds its own failures; this guard only keeps a shared read from rejecting unhandled.
+      // ReadOnce holds its own failures; this guard only keeps a shared read from rejecting unhandled.
       const held = { kind: 'failed', league, cause: String(error) } as const;
       keep(memo, league, { startMono, held });
       return held;
@@ -248,14 +248,14 @@ const beginRead = async (deps: FallbackDeps, memo: Memo, spec: ReadSpec): Promis
   return flight;
 };
 
-/** R7a: what one ask-triggered read needs: its league and its priority. */
+/** What one ask-triggered read needs: its league and its priority. */
 type AskRead = { readonly league: LeagueId; readonly priority: AskPriority };
 
-/** R7a: no poe.ninja table and no servable fallback table for the league. */
+/** No poe.ninja table and no servable fallback table for the league. */
 const ratesWanted = (deps: FallbackDeps, memo: Readonly<Memo>, league: LeagueId): boolean =>
   !deps.ninjaHasTable(league) && !ratesFrom(deps, heldOf(memo, league), league).ok;
 
-/** R7a: the league's read in flight, else a new one past the floor, else none (the last outcome answers). */
+/** The league's read in flight, else a new one past the floor, else none (the last outcome answers). */
 const flightOf = (deps: FallbackDeps, memo: Memo, read: AskRead): Promise<ReadOutcome> | null => {
   const { league } = read;
   const running = memo.flights.get(league);
@@ -270,12 +270,12 @@ const flightOf = (deps: FallbackDeps, memo: Memo, read: AskRead): Promise<ReadOu
   return beginRead(deps, memo, { ...read, exchange, signal: deps.signal });
 };
 
-/** R7a: the peer's ratesNow over the fallback's memo. */
+/** The peer's ratesNow over the fallback's memo. */
 const ratesNowOf =
   (deps: FallbackDeps, memo: Memo): RatesFallback['ratesNow'] =>
   async (ask, signal) => {
     const { league } = ask;
-    // PoE1 has no exchange rung: its rates are S23's stored pass alone.
+    // PoE1 has no exchange rung: its rates are the PoE1 pricing run's stored pass alone.
     if (ask.input.game !== 'poe2' || signal.aborted || !ratesWanted(deps, memo, league)) {
       return;
     }
@@ -310,7 +310,7 @@ export const createRatesFallback = (deps: FallbackDeps): RatesFallback => {
     }
     memo.exchangeDueMono = at.mono + CYCLE_SPACING_MS;
     const read = await beginRead(deps, memo, { league, priority: 'background', signal, exchange });
-    // N1: the spacing is durable before the spend; a write that fails sends nothing.
+    // The spacing is durable before the spend; a write that fails sends nothing.
     return read === 'unwritten' ? 'yielded' : exchangeStepOf(read);
   };
 

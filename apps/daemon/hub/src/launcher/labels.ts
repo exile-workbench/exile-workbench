@@ -1,4 +1,4 @@
-// LABELS, labelOf, titleOf (S16 R21): the Configure page's English section titles, and its label and hint per `<section>.<property path>`, for every section GET /settings lists on the plan's base; an unmapped property shows its key, and the daemon's settings/section-labels.test.ts fails on one.
+// LABELS, labelOf, titleOf: the Configure page's English section titles, and its label and hint per `<section>.<property path>`, for every section GET /settings lists; an unmapped property shows its key, and the daemon's settings/section-labels.test.ts fails on one.
 
 import { jobWords } from '@exile-workbench/contracts/watch-off';
 
@@ -44,7 +44,7 @@ const LABELS: Readonly<Record<string, Label>> = {
   },
   'trade.ownAccounts': {
     label: 'Own accounts',
-    // R20's full hint shows only while the list is empty (SectionForm), so the field keeps a short one (AC22).
+    // The full hint shows only while the list is empty (SectionForm), so the field keeps a short one.
     hint: 'as Name#1234',
   },
   'ninja.enabled': { label: 'PoE2 poe.ninja downloads' },
@@ -144,7 +144,7 @@ const TITLES: Readonly<Record<string, string>> = {
 export const titleOf = (section: string): string =>
   Object.hasOwn(TITLES, section) ? (TITLES[section] ?? section) : jobWords(section);
 
-/** R21: the mapped label and hint, else the property's key as its label. */
+/** The mapped label and hint, else the property's key as its label. */
 export const labelOf = (section: string, path: readonly string[]): Label => {
   const key = `${section}.${path.join('.')}`;
   return Object.hasOwn(LABELS, key)

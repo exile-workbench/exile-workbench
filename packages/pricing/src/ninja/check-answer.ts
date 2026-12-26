@@ -1,4 +1,4 @@
-// checkAnswer (S8 R7, S17 R2, S37 R11): one downloaded answer joins a pass only as a valid overview of its type, a unique type's
+// checkAnswer: one downloaded answer joins a pass only as a valid overview of its type, a unique type's
 // as a stash overview, quoted in divines or in exalted (the pass re-bases those at its own Currency's rate). The byte cap and timeout are the transport's.
 import {
   NinjaExchangeOverviewSchema,
@@ -15,13 +15,13 @@ import {
 } from '@exile-workbench/contracts';
 import { exaltedPerDivineOf, exchangeInDivines, isExaltedQuoted, isPositive } from './rebase.ts';
 
-/** Why an answer is a failure of its type (R6): never joins the pass. */
+/** Why an answer is a failure of its type: never joins the pass. */
 export type AnswerFailure =
   | { readonly kind: 'status'; readonly status: number }
   | { readonly kind: 'not-overview'; readonly violation: ContractViolation }
   | { readonly kind: 'no-lines' }
   | { readonly kind: 'not-divine'; readonly primary: string | null }
-  /** `divine`: a Currency quoted in exalted without a usable divine row (S37 R11: > 1, at most 1e6, matching `rates.divine`). */
+  /** `divine`: a Currency quoted in exalted without a usable divine row (> 1, at most 1e6, matching `rates.divine`). */
   | { readonly kind: 'no-rate'; readonly rate: 'chaos' | 'exalted' | 'divine' }
   | { readonly kind: 'no-items' };
 
@@ -29,7 +29,7 @@ const OK_STATUS = 200;
 
 const fail = (error: AnswerFailure): Result<never, AnswerFailure> => ({ ok: false, error });
 
-/** S37 R11: quoted in divines, or in exalted (re-based to divines when the pass is derived). */
+/** Quoted in divines, or in exalted (re-based to divines when the pass is derived). */
 const isReadableUnit = (primary: string | undefined): boolean =>
   primary === 'divine' || primary === 'exalted';
 
@@ -40,7 +40,7 @@ const notDivine = (core: { readonly primary?: string } | undefined): AnswerFailu
 
 /**
  * Currency carries the pass rates: lines, a divine or exalted core, finite chaos per divine > 0, and exalted per divine in
- * (1, 1000000] agreeing with its inverse within 5 % (rebase.ts `exaltedPerDivineOf`, S37 R11).
+ * (1, 1000000] agreeing with its inverse within 5 % (rebase.ts `exaltedPerDivineOf`).
  */
 const checkCurrency = (overview: NinjaExchangeOverview): AnswerFailure | null => {
   if (overview.lines.length === 0) {
@@ -49,11 +49,11 @@ const checkCurrency = (overview: NinjaExchangeOverview): AnswerFailure | null =>
   if (!isReadableUnit(overview.core?.primary)) {
     return notDivine(overview.core);
   }
-  // The base's order for a divine-quoted answer: chaos before exalted (review W5).
+  // The base's order for a divine-quoted answer: chaos before exalted.
   if (!isExaltedQuoted(overview) && !isPositive(overview.core?.rates?.['chaos'])) {
     return { kind: 'no-rate', rate: 'chaos' };
   }
-  // S37 R11: read in divines at its own divine row, so the rates checked are the ones the pass derives.
+  // Read in divines at its own divine row, so the rates checked are the ones the pass derives.
   const exaltedPerDivine = exaltedPerDivineOf(overview);
   if (exaltedPerDivine === null) {
     return { kind: 'no-rate', rate: isExaltedQuoted(overview) ? 'divine' : 'exalted' };
@@ -73,7 +73,7 @@ const checkOther = (overview: NinjaExchangeOverview): AnswerFailure | null => {
   return overview.items === undefined ? { kind: 'no-items' } : null;
 };
 
-/** A unique type (R2): any lines (none is valid), quoted in divines or exalted when it has some. A line's members never fail it. */
+/** A unique type: any lines (none is valid), quoted in divines or exalted when it has some. A line's members never fail it. */
 const checkUnique = (
   type: NinjaUniqueType,
   body: string,

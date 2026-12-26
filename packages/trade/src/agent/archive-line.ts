@@ -1,7 +1,7 @@
-// S34 data and R8, X137: the one archive line of a door call, answer or refusal, for its game's `agent/<door>` stream; no I/O here.
+// The one archive line of a door call, answer or refusal, for its game's `agent/<door>` stream; no I/O here.
 import type { Game, Spend } from '@exile-workbench/contracts';
 
-export type AgentStreamDoor =
+type AgentStreamDoor =
   'search' | 'price' | 'rates' | 'ninja' | 'item-filters' | 'characters' | 'builds' | 'build-site';
 
 export type AgentLineInput = {
@@ -9,7 +9,7 @@ export type AgentLineInput = {
   readonly game: Game;
   /** The parsed body or query. */
   readonly request: unknown;
-  /** Null when a build site gave no answer (S43 R21). */
+  /** Null when a build site gave no answer. */
   readonly status: number | null;
   /** The body sent, already scrubbed (`scrubCut`). */
   readonly answer: unknown;

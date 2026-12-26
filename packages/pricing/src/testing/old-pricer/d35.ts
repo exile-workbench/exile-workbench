@@ -1,4 +1,4 @@
-// d35/*.json: the PoE2 tracer pages and the old door's answer AC30 compares against.
+// d35/*.json: the PoE2 tracer pages and the old door's answer the tests compare against.
 import { z } from 'zod';
 import { looseSchema, tradeListingSchema, type Loose, type TradeListing } from './parts.ts';
 import { loadFixture, oldPricerPath } from './read.ts';
@@ -30,7 +30,7 @@ type D35Door = {
   };
 };
 
-/** A PoE2 tracer page (d35): the search answer and the 10 fetched asks AC30 summarises at `ts`. */
+/** A PoE2 tracer page (d35): the search answer and the 10 fetched asks the test summarises at `ts`. */
 export const D35RingPageSchema: z.ZodType<D35RingPage> = z.looseObject({
   ts: z.number(),
   request: looseSchema,
@@ -44,7 +44,7 @@ export const D35RingPageSchema: z.ZodType<D35RingPage> = z.looseObject({
   }),
 });
 
-/** The old PoE2 door's answer for the same item: AC30 takes its rates. */
+/** The old PoE2 door's answer for the same item: the test takes its rates. */
 export const D35DoorSchema: z.ZodType<D35Door> = z.looseObject({
   ts: z.number(),
   status: z.number(),

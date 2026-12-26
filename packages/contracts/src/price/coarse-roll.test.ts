@@ -1,4 +1,4 @@
-// @layer unit. S6 R18, S4 R13 (amendments of 25.12.2026): the rolls one whole step takes a fifth of, or more.
+// @layer unit. The rolls one whole step takes a fifth of, or more.
 import { describe, expect, it } from 'vitest';
 import { isCoarseRoll } from './coarse-roll.ts';
 

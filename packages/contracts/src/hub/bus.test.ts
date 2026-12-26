@@ -1,4 +1,4 @@
-// @layer unit. S14 R12, R14, R15: the auth frame is strict, the kind grammar holds, and the daemon's frames parse.
+// @layer unit. The auth frame is strict, the kind grammar holds, and the daemon's frames parse.
 import { describe, expect, it } from 'vitest';
 import { BUS_KIND, BusAuthFrameSchema, BusFrameSchema } from './bus.ts';
 

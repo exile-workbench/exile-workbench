@@ -1,4 +1,4 @@
-// GET /pob/commands and /pob/status, POST /pob/run, /pob/mcp and /pob/waystone, GET /pob/waystone/dangers (S40 R23, R24, R27, R29, R30) in one scope that refuses every Origin, the Hub's and the extension's included, before the body is read.
+// GET /pob/commands and /pob/status, POST /pob/run, /pob/mcp and /pob/waystone, GET /pob/waystone/dangers in one scope that refuses every Origin, the Hub's and the extension's included, before the body is read.
 import { ApiErrorSchema, MAX_PRICE_REQUEST_BYTES } from '@exile-workbench/contracts';
 import {
   MAX_POB_RUN_REQUEST_BYTES,
@@ -28,7 +28,7 @@ const FAULT = 500;
 const MCP_PATH = '/pob/mcp';
 
 type PobRouteParts = {
-  /** S48 R24: read per call, so a plugin's command added at start is listed. */
+  /** Read per call, so a plugin's command added at start is listed. */
   readonly commands: () => readonly PobCommand[];
   /** From memory, or the refusal of a module that is off. */
   readonly status: () => PobStatus | PobRunAnswer;

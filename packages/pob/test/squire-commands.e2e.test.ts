@@ -1,4 +1,4 @@
-// @layer e2e. S40 R16a, S41 R9a, S42 R38a: the commands on a build with a Squire: what `load`, `show`, `try` and `price` say of him, and what a build without him does not say.
+// @layer e2e. The commands on a build with a Squire: what `load`, `show`, `try` and `price` say of him, and what a build without him does not say.
 import { loadScaledMs } from '@exile-workbench/config/testing';
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';

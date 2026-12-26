@@ -1,4 +1,4 @@
-// @layer unit. S6 R38, AC34: hiding the price window of either game hangs up the running ask, a new press asks again, and an unrelated widget's hide changes nothing.
+// @layer unit. Hiding the price window of either game hangs up the running ask, a new press asks again, and an unrelated widget's hide changes nothing.
 // @vitest-environment happy-dom
 import { mount } from '@vue/test-utils';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';

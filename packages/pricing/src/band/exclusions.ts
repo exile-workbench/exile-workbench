@@ -1,4 +1,4 @@
-// R36: `excludeListingIds` out of every search's ids and total and out of every fetched page.
+// `excludeListingIds` out of every search's ids and total and out of every fetched page.
 import type { ListingId, Trade2Listing } from '@exile-workbench/contracts';
 import type { Trade2SearchResult } from '../types.ts';
 

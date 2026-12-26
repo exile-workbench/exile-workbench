@@ -1,6 +1,6 @@
-// @layer module. S13 R16, R17, R19, AC16, AC17, AC19, AC20, AC47: `daemon --rebuild liquidity` over temp data folders
-// written by openDaemonStore, the seed lines written as S11 would write them.
-// eslint-disable-next-line no-restricted-imports -- the tests build temp data folders and write the export-pg seed lines (S13 constraints: temp files in AC16-AC21, AC47)
+// @layer module. `daemon --rebuild liquidity` over temp data folders
+// written by openDaemonStore, the seed lines in the form the old archive's export wrote.
+// eslint-disable-next-line no-restricted-imports -- the tests build temp data folders and write the export-pg seed lines
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -95,7 +95,7 @@ const open = async (dataDir: string): Promise<Store> => {
   return opened.value;
 };
 
-/** S11's export-pg seed lines of the two liquidity tables. */
+/** The seed lines of the two liquidity tables. */
 const writeSeed = (dataDir: string, seed: { rows: string[]; samples: string[] }): void => {
   for (const [stream, lines] of [
     ['mod_liquidity', seed.rows],
@@ -317,7 +317,7 @@ describe('rebuild liquidity', () => {
     expect(second.progress).toMatchObject({ ok: true, value: { gen: 3 } });
   });
 
-  // AC47 needs a forced gc: vitest's fork pool starts without --expose-gc, so the bound is checked only where it runs.
+  // The memory bound needs a forced gc: vitest's fork pool starts without --expose-gc, so the bound is checked only where it runs.
   it.runIf(typeof globalThis.gc === 'function')(
     'over 10,000 run rows whose answers carry 50 listings each the heap growth after a forced gc stays under the bytes of 100 such answers',
     async () => {

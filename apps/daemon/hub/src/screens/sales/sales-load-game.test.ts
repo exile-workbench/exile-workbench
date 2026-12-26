@@ -1,4 +1,4 @@
-// @layer unit. S31 AC2, R2: the Sales loader's paths, badge, league and texts per game, over a fake read of hubRead's type.
+// @layer unit. The Sales loader's paths, badge, league and texts per game, over a fake read of hubRead's type.
 import type { HubGame } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';
 import { noLeagueText } from '../../header-league.ts';

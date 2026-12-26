@@ -1,4 +1,4 @@
-// The progress row (S21 R28): `step n of of` (the limit strip counts searches, never this) and the trade-limit countdown on the renderer's own clock (D-S21-9).
+// The progress row: `step n of of` (the limit strip counts searches, never this) and the trade-limit countdown on the renderer's own clock.
 // Pure: the component ticks it.
 import type { PriceProgress } from '@exile-workbench/contracts';
 

@@ -1,4 +1,4 @@
-// @layer module. S16 R45, AC47 (amendment of 09.12.2026): with the league watch holding a list that lacks the configured
+// @layer module. With the league watch holding a list that lacks the configured
 // league, POST /price is refused before any search with a text naming the league; an unknown list runs as before.
 import { LeagueIdSchema, type LeagueWatch } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';

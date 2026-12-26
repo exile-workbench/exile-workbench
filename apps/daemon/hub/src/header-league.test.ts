@@ -1,4 +1,4 @@
-// @layer unit. S31 AC1, R1: the header's league text per game, the PoE2 text as today.
+// @layer unit. The header's league text per game, the PoE2 text as today.
 import { describe, expect, it } from 'vitest';
 import { headerLeague } from './header-league.ts';
 

@@ -1,4 +1,4 @@
-// @layer unit. The pricing rules version guard (S12a R28, AC29): the golden files' digest matches the manifest while the version stands.
+// @layer unit. The pricing rules version guard: the golden files' digest matches the manifest while the version stands.
 import { readFixture } from '@exile-workbench/config/testing';
 import { parseJson } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';

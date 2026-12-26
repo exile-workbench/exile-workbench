@@ -1,6 +1,7 @@
-// S34 R24: the door's ask for a corpus copy, as the old PoB client sends one (each modifier line under its header's kind, rolls
+// The door's ask for a corpus copy, as the old PoB client sends one (each modifier line under its header's kind, rolls
 // without ranges): askOf, withoutRanges. Read by the item filters route test.
 import type { AgentItemFiltersRequest, AgentItemKind } from '@exile-workbench/contracts';
+
 /** A roll's tier range (`91(90-104)`): an exported line, as the old PoB client sends it, carries none. */
 export const withoutRanges = (text: string): string => text.replace(/\(-?[\d.]+--?[\d.]+\)/gu, '');
 
@@ -12,7 +13,6 @@ const KIND_OF_HEADER = [
   [/^\{ (?:Prefix|Suffix|Unique) Modifier/u, 'explicit'],
 ] as const satisfies readonly (readonly [RegExp, AgentItemKind])[];
 
-/** The door's ask for a corpus copy: its base, and each modifier line under its header's kind, rolls without ranges. */
 /** A copy's line ending the door writes itself, by kind. */
 const ENDING = / \((?:implicit|fractured|crafted)\)$/u;
 

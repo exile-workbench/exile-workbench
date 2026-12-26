@@ -1,4 +1,4 @@
-// @layer e2e. S6 R39-R41, AC40-AC42, the built overlay of both games hidden on a fake daemon, its filter fields used by
+// @layer e2e. The built overlay of both games hidden on a fake daemon, its filter fields used by
 // key and mouse events of the DevTools protocol (no real key is pressed): a decimal comma is a decimal point, Enter
 // searches with whatever number stands in the field, and Tab only moves while typing or a click turns a filter on.
 import { loadScaledMs, readFixture } from '@exile-workbench/config/testing';

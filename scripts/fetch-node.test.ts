@@ -1,4 +1,4 @@
-// @layer module. The pinned node.exe check (S7 R11, AC12): a node.exe or a zip whose sha256 differs is refused naming both hashes, all offline.
+// @layer module. The pinned node.exe check: a node.exe or a zip whose sha256 differs is refused naming both hashes, all offline.
 // eslint-disable-next-line no-restricted-imports -- the test plants fake node.exe and zip files in its own temp folder
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';

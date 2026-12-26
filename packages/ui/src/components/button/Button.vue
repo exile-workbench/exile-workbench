@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// Button (S14 HS6): shadcn-vue's button on Reka UI's Primitive, variants from the kit's recipes. Busy, it takes no press and keeps the keyboard focus, which a disabled one loses; a held Enter presses once. `disabled`, `type` and `click` are declared so a strict-template caller can use them.
+// Button: shadcn-vue's button on Reka UI's Primitive, variants from the kit's recipes. Busy, it takes no press and keeps the keyboard focus, which a disabled one loses; a held Enter presses once. `disabled`, `type` and `click` are declared so a strict-template caller can use them.
 import { Primitive, type PrimitiveProps } from 'reka-ui';
 import { computed, type HTMLAttributes } from 'vue';
 import { cn } from '../../lib/cn.ts';

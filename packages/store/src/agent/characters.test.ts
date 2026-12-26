@@ -1,4 +1,4 @@
-// @layer module. S35 R2, R9 (AC9): agent_characters as the character doors write it: a fresh call, a full replay and a
+// @layer module. agent_characters as the character doors write it: a fresh call, a full replay and a
 // refusal are three rows, GGG's bytes only in the first, and the replay window still finds the fetching row.
 import { describe, expect, it } from 'vitest';
 import { createTestStore } from '../../testing/create-test-store.ts';

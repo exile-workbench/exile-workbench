@@ -1,10 +1,10 @@
-// @layer module. S26 R8, AC7: verify over PoE1's own state file and archive folder of a temp data folder, written by the real store pair, read-only, and the tail repair after its unclean start (D-S26P-6).
+// @layer module. Verify over PoE1's own state file and archive folder of a temp data folder, written by the real store pair, read-only, and the tail repair after its unclean start.
 import { createHash } from 'node:crypto';
-// eslint-disable-next-line no-restricted-imports -- AC7 builds temp data dirs, hashes the state files and plants a foreign stamp (S26 AC7)
+// eslint-disable-next-line no-restricted-imports -- the test builds temp data dirs, hashes the state files and plants a foreign stamp
 import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-// eslint-disable-next-line no-restricted-imports -- verify's yieldMacrotask is a real macrotask here, as the daemon's (S9 R29)
+// eslint-disable-next-line no-restricted-imports -- verify's yieldMacrotask is a real macrotask here, as the daemon's
 import { setImmediate as nextMacrotask } from 'node:timers/promises';
 import Database from 'better-sqlite3';
 import { afterEach, describe, expect, it } from 'vitest';
@@ -19,7 +19,7 @@ import { verifyFromArchive, type VerifyReport } from './verify.ts';
 // The store pair's wall clock stands at 26.10.2026, verify runs a day later, so that day file is closed.
 const DAY_AFTER = Date.UTC(2026, 9, 27, 12, 0, 0);
 const POE1_DAY = 'trade-fetch/2026-10-26.jsonl';
-// my_listing_asks (S28 R3): these lines are of origin test, so its file derives and holds no row.
+// my_listing_asks: these lines are of origin test, so its file derives and holds no row.
 const NO_ASKS = { file: POE1_DAY, expected: 0, found: 0, state: 'ok' } as const;
 
 const silent = {

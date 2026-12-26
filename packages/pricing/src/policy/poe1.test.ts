@@ -1,4 +1,4 @@
-// @layer unit. S23 AC14 (R19), R14, R17: the PoE1 policy's facts, its identity rule, its tier depth over PoB1's
+// @layer unit. The PoE1 policy's facts, its identity rule, its tier depth over PoB1's
 // tables and the amulet carry list.
 import { describe, expect, it } from 'vitest';
 import { dropKey } from '../rank/drop-order.ts';

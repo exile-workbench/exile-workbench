@@ -1,4 +1,4 @@
-// @layer unit. S9 R46, R47, AC68: the cargo legs are default-deny (include targets, native-test imports, a missing manifest, a cargo that cannot start, a build with no exe), all through fakes.
+// @layer unit. The cargo legs are default-deny (include targets, native-test imports, a missing manifest, a cargo that cannot start, a build with no exe), all through fakes.
 import { describe, expect, it } from 'vitest';
 import {
   FIXTURE_READERS,

@@ -1,4 +1,4 @@
-// @layer e2e. S16 R33, AC64, S6 R25 (amended 23.12.2026): on real processes: the start check's stop of the daemon that runs from this dist, by its own /shutdown and the token of its data folder, and the process check and the kill the overlay's quit uses.
+// @layer e2e. On real processes: the start check's stop of the daemon that runs from this dist, by its own /shutdown and the token of its data folder, and the process check and the kill the overlay's quit uses.
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';

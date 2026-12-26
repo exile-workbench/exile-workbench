@@ -1,5 +1,4 @@
-//! The Windows calls: the [`Platform`] port and [`WindowsPlatform`] over `windows-sys`
-//! (S9 R8, R37). The one module of the crate allowed raw Win32 calls. An error is the
+//! The Windows calls: the [`Platform`] port and [`WindowsPlatform`] over `windows-sys`. The one module of the crate allowed raw Win32 calls. An error is the
 //! `GetLastError` code of the failed call.
 #![allow(unsafe_code)]
 

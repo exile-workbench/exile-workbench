@@ -1,4 +1,4 @@
-// @layer module. D1 (10.12.2026): POST /price through the price module as registered, on the old ladder's recorded
+// @layer module. POST /price through the price module as registered, on the old ladder's recorded
 // `oracle-agreed` market. A stat id the PoE2 client's held stats list lacks never reaches any search of the ask (rung 0,
 // the count oracle, every relaxed rung): the run is the one of that line unticked, plus a warning naming the line. A
 // list holding every id, a short list or none sends today's bytes; every line dead answers the existing refusal. The
@@ -29,7 +29,7 @@ const unused = (): never => {
   throw new Error('not used');
 };
 
-/** Exalted near enough to the market's 100 chaos asks for a currency sweep (S4 R48 looks behind an order error of 50). */
+/** Exalted near enough to the market's 100 chaos asks for a currency sweep (the run looks behind an order error of 50). */
 const rates = (): RateTable => archivedRates(NOW_MS, { chaos: 1, divine: 150, exalted: 5 });
 
 const ninjaPoe2 = () => ninjaWith(rates());

@@ -1,4 +1,4 @@
-// The shop walk (S12a R9-R12, R33): the own-shop search pages by the inclusive price cursor of each page's boundary
+// The shop walk: the own-shop search pages by the inclusive price cursor of each page's boundary
 // listing, then one tail page, every wait on the injected clock and the tick's signal.
 import type { ListingId, QueryId, Trade2Listing } from '@exile-workbench/contracts';
 import type {
@@ -9,18 +9,18 @@ import type {
   Trade2SearchResult,
 } from '@exile-workbench/trade';
 
-/** The bank origin and job name of the PoE2 job (R2), and of a call that names no origin. */
+/** The bank origin and job name of the PoE2 job, and of a call that names no origin. */
 export const SHOP_ORIGIN = 'shop-watch-poe2';
 /** trade2 answers at most 100 ids per search page (`packages/contracts/src/trade2/search.ts:11`). */
 const PAGE_IDS = 100;
-/** R9: at most 6 first or after pages a walk. */
+/** At most 6 first or after pages a walk. */
 const MAX_PAGES = 6;
-/** R9: the boundary fetch asks the page's last 10 ids; S3 R13 sends a fetch in chunks of 10. */
+/** The boundary fetch asks the page's last 10 ids; a fetch goes in chunks of 10. */
 const CHUNK_IDS = 10;
-/** R11: one refusal wait, at most 30 s. */
+/** One refusal wait, at most 30 s. */
 const MAX_REFUSAL_WAIT_MS = 30_000;
 
-/** R9, R11's stop texts, word for word, and the walk's own for a stop signal. */
+/** The stop texts, and the walk's own for a stop signal. */
 export const STOPS = {
   noNewIds: 'a page returned no new ids',
   pageCap: 'the page cap was reached',
@@ -32,9 +32,9 @@ export const STOPS = {
 
 export type WalkDeps = {
   readonly trade2: Pick<Trade2Client, 'ownShopSearch' | 'fetch'>;
-  /** S28 R3: the job's origin, absent = PoE2's. */
+  /** The job's origin, absent = PoE2's. */
   readonly origin?: string;
-  /** The daemon clock's sleep: resolves after `ms` of monotonic time, rejects once the signal aborts (R33). */
+  /** The daemon clock's sleep: resolves after `ms` of monotonic time, rejects once the signal aborts. */
   readonly sleep: (ms: number, signal: AbortSignal) => Promise<void>;
 };
 
@@ -60,14 +60,14 @@ export type WalkResult =
       readonly fetchRefused: boolean;
     };
 
-/** S3 R13: a fetch goes out in chunks of 10 ids, an unasked chunk was never sent. */
+/** A fetch goes out in chunks of 10 ids, an unasked chunk was never sent. */
 export const chunksSent = (asked: number, unasked: number): number =>
   Math.ceil(asked / CHUNK_IDS) - Math.ceil(unasked / CHUNK_IDS);
 
 const failedStop = (error: Exclude<ClientError, { kind: 'refused' }>): string =>
   error.kind === 'trade-error' ? `a page failed: ${error.class}` : `a page failed: ${error.cause}`;
 
-/** One page's failure as R11's stop text: the bank's refusal, GGG's rate limit, or the failure's class or cause. */
+/** One page's failure as the stop text: the bank's refusal, GGG's rate limit, or the failure's class or cause. */
 const stopOf = (error: ClientError): string => {
   if (error.kind === 'refused') {
     return error.reason === 'budget' ? STOPS.budget : `a page failed: ${error.reason}`;
@@ -78,7 +78,7 @@ const stopOf = (error: ClientError): string => {
   return failedStop(error);
 };
 
-/** R11: the wait a refusal asks for, 0 when it asks none. */
+/** The wait a refusal asks for, 0 when it asks none. */
 const waitOf = (error: ClientError): number =>
   error.kind === 'refused' && error.reason === 'budget'
     ? Math.min(error.retryAfterMs ?? 0, MAX_REFUSAL_WAIT_MS)
@@ -88,7 +88,7 @@ type Page =
   | { readonly ok: true; readonly value: Trade2SearchResult }
   | { readonly ok: false; readonly stop: string };
 
-/** The last listing of the boundary fetch that answered with a price, as R6's inclusive cursor. */
+/** The last listing of the boundary fetch that answered with a price, as the inclusive cursor. */
 const cursorFrom = (listings: readonly Trade2Listing[]): OwnShopPage | null => {
   const price = listings.findLast((l) => l.listing.price !== undefined)?.listing.price;
   return price === undefined
@@ -130,7 +130,7 @@ const createWalker = (deps: WalkDeps, input: WalkInput) => {
     return answer;
   };
 
-  /** R11: a page after the first waits out one bank refusal with a retry time, then sends once more. */
+  /** A page after the first waits out one bank refusal with a retry time, then sends once more. */
   const pageAfterFirst = async (page: OwnShopPage): Promise<Page> => {
     const first = await search(page);
     if (first.ok) {
@@ -157,7 +157,7 @@ const createWalker = (deps: WalkDeps, input: WalkInput) => {
     boundary.push(...outcome.listings);
   };
 
-  /** R9, R12: the page's last 10 ids fetched under its query id and record. */
+  /** The page's last 10 ids fetched under its query id and record. */
   const cursorOf = async (page: Trade2SearchResult): Promise<OwnShopPage | null> => {
     const queryId = page.answer.id;
     if (queryId === undefined) {
@@ -201,7 +201,7 @@ const nextPage = async (walker: Walker, page: Trade2SearchResult, seen: Seen): P
 const morePages = (page: Trade2SearchResult, total: number | null, seen: Seen): boolean =>
   page.answer.result.length === PAGE_IDS && total !== null && seen.set.size < total;
 
-/** R9: more pages while the page was full, the total is known, the shop is not yet seen whole and pages remain. */
+/** More pages while the page was full, the total is known, the shop is not yet seen whole and pages remain. */
 const walkPages = async (walker: Walker, first: Trade2SearchResult, seen: Seen): Promise<Paged> => {
   const { total } = first.answer;
   let page = first;
@@ -220,7 +220,7 @@ const walkPages = async (walker: Walker, first: Trade2SearchResult, seen: Seen):
   return { pages, stopped: null };
 };
 
-/** R10: a walk that paged and ran to its end covers the far side with one tail page. */
+/** A walk that paged and ran to its end covers the far side with one tail page. */
 const tailOf = async (walker: Walker, paged: Paged, seen: Seen): Promise<string | null> => {
   if (paged.pages <= 1 || paged.stopped !== null) {
     return paged.stopped;
@@ -233,7 +233,7 @@ const tailOf = async (walker: Walker, paged: Paged, seen: Seen): Promise<string 
   return null;
 };
 
-/** One walk of the watched account's shop. `refused` only for the first page: R3 decides its outcome. */
+/** One walk of the watched account's shop. `refused` only for the first page: the poll decides its outcome. */
 export const walkShop = async (deps: WalkDeps, input: WalkInput): Promise<WalkResult> => {
   const walker = createWalker(deps, input);
   const first = await walker.search({ kind: 'first' });

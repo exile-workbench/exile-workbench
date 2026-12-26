@@ -1,4 +1,4 @@
-// @layer module. S12a R2, S12b R23 (26.12.2026): over real state files, an installation an older build made keeps its watch switches, written out once, and a new one gets the new defaults.
+// @layer module. Over real state files, an installation an older build made keeps its watch switches, written out once, and a new one gets the new defaults.
 import { join } from 'node:path';
 import { openStore, type OpenedStore, type StoreClocks } from '@exile-workbench/store';
 import { storeMigrationFolder } from '@exile-workbench/store/codegen';

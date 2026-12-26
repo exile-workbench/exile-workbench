@@ -1,4 +1,4 @@
-// @layer unit. The stamp judge's own rules (S12a R19): the three refusals, the stale baseline and the first baseline.
+// @layer unit. The stamp judge's own rules: the three refusals, the stale baseline and the first baseline.
 import { describe, expect, it } from 'vitest';
 import { judgeShopPoll, STALE_BASELINE_MS } from './judge.ts';
 

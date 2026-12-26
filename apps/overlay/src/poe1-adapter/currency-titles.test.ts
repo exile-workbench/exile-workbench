@@ -1,4 +1,4 @@
-// @layer unit. S24 R15, AC9: the PoE1 panel names its currencies from the one currency-name map: an answer in chaos
+// @layer unit. The PoE1 panel names its currencies from the one currency-name map: an answer in chaos
 // with a divine alternative reads Chaos Orb and Divine Orb, never a second map's word.
 // @vitest-environment happy-dom
 import { mount } from '@vue/test-utils';
@@ -8,7 +8,7 @@ import Poe1PricePanel from './Poe1PricePanel.vue';
 
 const RARE = 'Item Class: Rings\r\nRarity: Rare\r\nGale Loop\r\nRuby Ring\r\n';
 
-// A PoE1 ok answer (S23 R34's shape, the PoE2 panel test's answer with the PoE1 members): shown in chaos, alt in divine.
+// A PoE1 ok answer (the PoE2 panel test's answer with the PoE1 members): shown in chaos, alt in divine.
 const POE1_ANSWER = {
   ok: true,
   league: 'Mercenaries',
@@ -78,7 +78,7 @@ describe('PoE1 currency titles', () => {
     expect(unit.text()).toBe(currencyName('chaos'));
     expect(unit.text()).toBe('Chaos Orb');
     expect(panel.find('.ew-alt').text()).toContain('Divine Orb');
-    // S20 R33 is PoE2's: a chaos price keeps its share of a divine in brackets.
+    // Unlike PoE2: a chaos price keeps its share of a divine in brackets.
     expect(panel.get('.ew-shown').text()).toBe('120 Chaos Orb (0.8 Divine Orb)');
     expect(panel.text()).not.toMatch(/\b\d+(?:\.\d+)? chaos\b/u);
     panel.unmount();

@@ -1,4 +1,4 @@
-// @layer unit. The leagues and trade-data memory cache (R26, AC27) over `sendOne` with the fake bank, transport, archive and clock.
+// @layer unit. The leagues and trade-data memory cache over `sendOne` with the fake bank, transport, archive and clock.
 import { flush, readFixture } from '@exile-workbench/config/testing';
 import { parseJson, type Trade2LeaguesAnswer } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';

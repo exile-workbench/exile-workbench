@@ -1,4 +1,4 @@
-// @layer module. S15a R12, R13, R17, AC10, AC13, AC17: the logs routes through createServer's guards and inject, over fake day files.
+// @layer module. The logs routes through createServer's guards and inject, over fake day files.
 import {
   ApiErrorSchema,
   LogDaysAnswerSchema,

@@ -1,4 +1,4 @@
-// The words of an age, a source and a day count (S21 R23): pure, English, no clock time (R34).
+// The words of an age, a source and a day count: pure, English, no clock time.
 
 const HOUR_MINUTES = 60;
 const DAY_MINUTES = 24 * HOUR_MINUTES;
@@ -21,7 +21,7 @@ const SOURCES: Readonly<Record<string, string>> = {
   'market-watch': 'background price watch',
 } as const;
 
-/** The check a cached answer repeats, by its stored origin; an unknown or absent one is `another check` (Q5). */
+/** The check a cached answer repeats, by its stored origin; an unknown or absent one is `another check`. */
 export const sourceText = (cachedFrom: string | undefined): string =>
   (cachedFrom === undefined ? undefined : SOURCES[cachedFrom]) ?? 'another check';
 

@@ -1,4 +1,4 @@
-// @layer unit. S16 R36, R37, R39 (amendment of 09.12.2026), AC38, AC42: the league watch over a recorded list, no site.
+// @layer unit. The league watch over a recorded list, no site.
 import { readFixture } from '@exile-workbench/config/testing';
 import {
   PoeLeaguesAnswerSchema,
@@ -11,7 +11,7 @@ import { describe, expect, it } from 'vitest';
 import { createEpochKeeper, metaEpochStore } from './league-epoch.ts';
 import { createLeagueWatch, REREAD_GAP_MS, TRADE_OFF, type ListRead } from './league-watch.ts';
 
-// The recorded PoE2 list (`apps/overlay/src/main/launcher/fixtures/leagues-r1.json`, pricer r1.json, 31.10.2026), ids only.
+// The recorded PoE2 list (`apps/overlay/src/main/launcher/fixtures/leagues-r1.json`, 31.10.2026), ids only.
 const R1 = [
   'Forbidden Rites',
   'HC Forbidden Rites',
@@ -20,7 +20,7 @@ const R1 = [
   'Standard',
   'Hardcore',
 ] as const;
-// Release day: GGG lists the new challenge league and its variant first (synthetic, built from R1).
+// Release day: GGG lists the new challenge league and its variant first (synthetic).
 const RELEASE = ['Conquerors of Wraeclast', 'HC Conquerors of Wraeclast', ...R1] as const;
 const POE1 = ['Standard', 'Hardcore', 'Mercenaries', 'Hardcore Mercenaries'] as const;
 const START_MS = 1_800_000_000_000;
@@ -190,7 +190,7 @@ describe('league watch', () => {
     expect(tradeOff.epochMs('poe2')).toBe(START_MS + 540_000);
   });
 
-  // Review C1: Solo Self-Found was offered from this list, a league with no listings.
+  // Solo Self-Found was offered from this list, a league with no listings.
   it('the recorded PoE1 list of 28.08.2026 with Mercenaries configured offers Allflame, never an SSF form', async () => {
     const { watch } = rig({
       reads: { poe2: listed(R1), poe1: listed(ALLFLAME) },
@@ -426,7 +426,7 @@ describe('league watch', () => {
     await unknown.watch.refresh();
     expect(unknown.watch.awaitingChallenge()).toBe(true);
   });
-  // Review N3: the schedule reads an hour later after a failed read; a module that is off asked nothing.
+  // The schedule reads an hour later after a failed read; a module that is off asked nothing.
   it('refresh answers false when a read failed or served a held list beside a failed refresh, true for good reads or the trade module off', async () => {
     const { state, watch } = rig({
       reads: { poe2: listed(R1), poe1: failed(TRADE_OFF) },

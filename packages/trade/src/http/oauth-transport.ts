@@ -1,4 +1,4 @@
-// S35 R3, R5 (D-S35-5), S46 D-S46-1: the bare transport to GGG's OAuth API for PoE2 characters with PoB2's borrowed login, and
+// The bare transport to GGG's OAuth API for PoE2 characters with PoB2's borrowed login, and
 // PoB2's pass renewal. The only file that builds those requests; the token lives in one call's closure and is never logged.
 import type { TradeTransport, TransportIdentity, TransportRequest } from '../bank/types.ts';
 import {
@@ -13,13 +13,13 @@ import { answer, describe, failure, withSent, type HttpFn, type HttpInit } from 
 /** GGG's OAuth resource host (`old: TradeEgressOAuth.cs:21`): the trade host's own domain, so the one literal stays in own.ts. */
 export const OAUTH_HOST: string = `https://api.${new URL(TRADE_HOST).hostname.replace(/^www\./u, '')}`;
 
-/** R3: GGG's OAuth rule, the client's own name (PoB's, whose login this is) and the own identity's contact. */
+/** GGG's OAuth rule, the client's own name (PoB's, whose login this is) and the own identity's contact. */
 const oauthUserAgentOf = (o: { readonly version: string; readonly contact: string }): string =>
   `OAuth pob/${o.version} (contact: ${o.contact})`;
 
 export type OAuthTransportOptions = {
   readonly identity: TransportIdentity;
-  /** The own identity's contact (S3 R3), already checked by the own transport's builder. */
+  /** The own identity's contact, already checked by the own transport's builder. */
   readonly contact: string;
   readonly http: HttpFn;
 };
@@ -27,7 +27,7 @@ export type OAuthTransportOptions = {
 /** Read through a call: the signal may abort while the request is in flight. */
 const isAborted = (signal: AbortSignal): boolean => signal.aborted;
 
-// Review C1: a GET on the character routes only (`isPoe2CharacterPath`), on the OAuth host.
+// A GET on the character routes only (`isPoe2CharacterPath`), on the OAuth host.
 const onCharacterRoutes = (req: TransportRequest): boolean =>
   req.method === 'GET' &&
   isPoe2CharacterPath(req.path) &&

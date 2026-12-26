@@ -1,4 +1,4 @@
-// The daemon client (S6 R26, R27, X33, X34, S17 R26, S16 R8): the only main code that reaches the daemon, on 127.0.0.1, the token only in X-APT-Token.
+// The daemon client: the only main code that reaches the daemon, on 127.0.0.1, the token only in X-APT-Token.
 import { TRADE2_CLICK_CALL_BOUND_MS, type GamePresenceReport } from '@exile-workbench/contracts';
 import { Agent, fetch as undiciFetch } from 'undici';
 import type { PluginHop } from '../ew-plugin-routes.ts';
@@ -7,9 +7,9 @@ import { createTokenCache, type ReadText, type TokenCache } from './token-cache.
 const HOST = '127.0.0.1';
 const TOKEN_HEADER = 'x-apt-token';
 const HOP_TIMEOUT_MS = 10_000;
-/** EE2's trade hop outlasts the daemon's longest click call, so the bank's wait never cuts it here (in-game 01.11 D4). */
+/** EE2's trade hop outlasts the daemon's longest click call, so the bank's wait never cuts it here. */
 const TRADE_HOP_TIMEOUT_MS = TRADE2_CLICK_CALL_BOUND_MS + 5000;
-/** S20 R32: a waystone is some ten measurements of about 1.6 s, behind an engine's start and what it already runs. */
+/** A waystone is some ten measurements of about 1.6 s, behind an engine's start and what it already runs. */
 const MEASURE_HOP_TIMEOUT_MS = 120_000;
 
 /** The daemon's answer passed through (a 401 after the one re-read included), or why no answer came. */
@@ -25,14 +25,14 @@ type DaemonAnswer<Body = string> =
     }
   | { readonly kind: 'unreachable'; readonly cause: string }
   | { readonly kind: 'no-token'; readonly cause: string }
-  /** S6 R23a: the asking renderer hung up, so the hop was aborted on purpose: no outage. */
+  /** The asking renderer hung up, so the hop was aborted on purpose: no outage. */
   | { readonly kind: 'hung-up'; readonly cause: string };
 
 /** Who asked for a price: the door (`x-ew-caller`), the renderer's hang-up, the ask id (`x-ew-ask`). */
 export type PriceFrom = {
   readonly caller?: 'panel' | 'quick' | null;
   readonly gone?: AbortSignal;
-  /** S21 R9: the renderer's ask id, already checked by `AskIdSchema`. */
+  /** The renderer's ask id, already checked by `AskIdSchema`. */
   readonly ask?: string | null;
 };
 
@@ -41,66 +41,66 @@ export type MyMarketPart = 'rows' | 'items';
 
 export type DaemonClient = {
   /**
-   * `POST /price`, the body byte for byte; no timeout (the run has none, S4 R46). `caller` (the door that asked) goes as
-   * `x-ew-caller`, the row's origin (in-game 01.11 D7).
+   * `POST /price`, the body byte for byte; no timeout (the run has none). `caller` (the door that asked) goes as
+   * `x-ew-caller`, the row's origin.
    */
   readonly price: (body: string, from?: PriceFrom) => Promise<DaemonAnswer>;
   /** `GET /status`, the open route: no token sent. */
   readonly status: () => Promise<DaemonAnswer>;
-  /** `<method> /trade2/<rest>`, `rest` carrying its query; method, query and body unchanged (R11). */
+  /** `<method> /trade2/<rest>`, `rest` carrying its query; method, query and body unchanged. */
   readonly trade2: (
     method: 'GET' | 'POST',
     rest: string,
     body: string | null,
   ) => Promise<DaemonAnswer>;
-  /** `<method> /trade/<rest>`: PoE1's four trade routes (S24 R17), unchanged as trade2 and bounded like it. */
+  /** `<method> /trade/<rest>`: PoE1's four trade routes, unchanged as trade2 and bounded like it. */
   readonly trade: (
     method: 'GET' | 'POST',
     rest: string,
     body: string | null,
   ) => Promise<DaemonAnswer>;
-  /** `GET /ninja/poe1/dense?league=` (S23 R30, S24 R17): the stored PoE1 pass's overviews, 10000 ms. */
+  /** `GET /ninja/poe1/dense?league=`: the stored PoE1 pass's overviews, 10000 ms. */
   readonly ninjaPoe1Dense: (league: string) => Promise<DaemonAnswer>;
-  /** `POST /game/presence` (S1 R21). */
+  /** `POST /game/presence`. */
   readonly presence: (report: GamePresenceReport) => Promise<DaemonAnswer>;
-  /** `POST /shutdown` (X43). */
+  /** `POST /shutdown`. */
   readonly shutdown: () => Promise<DaemonAnswer>;
-  /** `POST /restart` (S7 R8a): the daemon stops and exits 75, the supervisor starts it again (S16 R29a, R30). */
+  /** `POST /restart`: the daemon stops and exits 75, the supervisor starts it again. */
   readonly restart: () => Promise<DaemonAnswer>;
-  /** `GET /ninja/ee2/<path>` (S17 R26): EE2's namespace map and price overview from the stored poe.ninja pass. */
+  /** `GET /ninja/ee2/<path>`: EE2's namespace map and price overview from the stored poe.ninja pass. */
   readonly ninjaEe2: (path: 'namespace-map' | `overview?league=${string}`) => Promise<DaemonAnswer>;
-  /** `GET /settings` (S16 R8). */
+  /** `GET /settings`. */
   readonly settings: () => Promise<DaemonAnswer>;
-  /** `PUT /settings/<section>`, the body the JSON of `body` (S16 R8). */
+  /** `PUT /settings/<section>`, the body the JSON of `body`. */
   readonly putSettings: (section: string, body: unknown) => Promise<DaemonAnswer>;
-  /** `GET /trade2/data/leagues`: GGG's league list through the daemon (S16 R8). */
+  /** `GET /trade2/data/leagues`: GGG's league list through the daemon. */
   readonly leagues: () => Promise<DaemonAnswer>;
-  /** `GET /trade2/account`: the session's account (S16 R24). */
+  /** `GET /trade2/account`: the session's account. */
   readonly account: () => Promise<DaemonAnswer>;
-  /** `GET /my-market` or its items' names, PoE2's (S20 R30): the daemon's stored rows, no trade request. */
+  /** `GET /my-market` or its items' names, PoE2's: the daemon's stored rows, no trade request. */
   readonly myMarket: (part: MyMarketPart, league: string) => Promise<DaemonAnswer>;
-  /** `POST /leagues/<action>`, the body the panel's JSON as sent (S16 R38, R39, R42). */
+  /** `POST /leagues/<action>`, the body the panel's JSON as sent. */
   readonly league: (action: 'switch' | 'dismiss', body: string) => Promise<DaemonAnswer>;
-  /** `POST /trade/session` (S3 R27): the login window's cookie value, sent once and never logged (S16 R54). */
+  /** `POST /trade/session`: the login window's cookie value, sent once and never logged. */
   readonly saveSession: (poesessid: string) => Promise<DaemonAnswer>;
   /**
-   * S48 R14: `<method> /v1/plugin-panels?...` or `/v1/plugins/<name>/...` with the token, the answer as bytes (a panel's
+   * `<method> /v1/plugin-panels?...` or `/v1/plugins/<name>/...` with the token, the answer as bytes (a panel's
    * file may be binary); any other path is refused unsent.
    */
   readonly plugin: PluginHop;
-  /** `POST /vision/read` (S39 R21), the body the press's request; `gone` ends the read and its program. */
+  /** `POST /vision/read`, the body the press's request; `gone` ends the read and its program. */
   readonly readScreen: (body: string, gone: AbortSignal) => Promise<DaemonAnswer>;
-  /** `POST /pob/waystone` (S20 R32, S40 R29), the page's body as sent; `gone` ends the measurement. */
+  /** `POST /pob/waystone`, the page's body as sent; `gone` ends the measurement. */
   readonly waystone: (body: string, gone: AbortSignal) => Promise<DaemonAnswer>;
-  /** `GET /pob/waystone/dangers` (S6 R53, S40 R30): what is measured by now. */
+  /** `GET /pob/waystone/dangers`: what is measured by now. */
   readonly waystoneDangers: () => Promise<DaemonAnswer>;
-  /** S21 R16: the one token cache, shared with main's bus subscription (a 401 and a 4401 clear the same copy). */
+  /** The one token cache, shared with main's bus subscription (a 401 and a 4401 clear the same copy). */
   readonly tokens: TokenCache;
-  /** S21 R16: `ws://127.0.0.1:<port>/bus`, main's bus subscription. */
+  /** `ws://127.0.0.1:<port>/bus`, main's bus subscription. */
   readonly busUrl: string;
-  /** `http://127.0.0.1:<port>/hub/`: the one URL the launcher hands `shell.openExternal` (S16 R14, R15). */
+  /** `http://127.0.0.1:<port>/hub/`: the one URL the launcher hands `shell.openExternal`. */
   readonly hubUrl: string;
-  /** `http://127.0.0.1:<port>/hub/launcher.html`: the Configure window's page (S16 R13). */
+  /** `http://127.0.0.1:<port>/hub/launcher.html`: the Configure window's page. */
   readonly configureUrl: string;
 };
 
@@ -137,7 +137,7 @@ type Hop = {
   readonly auth: 'token' | 'open';
   readonly deadline: 'none' | 'hop' | 'trade' | 'measure';
   readonly headers?: Readonly<Record<string, string>>;
-  /** The asking renderer's hang-up (S6 R23a): aborting it closes the hop, which the daemon reads as `gone`. */
+  /** The asking renderer's hang-up: aborting it closes the hop, which the daemon reads as `gone`. */
   readonly gone?: AbortSignal;
 };
 
@@ -218,7 +218,7 @@ const rateHeadersOf = (headers: DaemonResponse['headers']): Record<string, strin
   return kept;
 };
 
-/** How an answer's body is read: its text, or (a plugin's file, S48 R14) its bytes. */
+/** How an answer's body is read: its text, or (a plugin's file) its bytes. */
 type ReadBody<Body> = (response: DaemonResponse) => Promise<Body>;
 
 const readText: ReadBody<string> = async (response) => response.text();
@@ -248,7 +248,7 @@ const exchange = async <Body>(
   }
 };
 
-// R26: a 401 clears the cache and the file is re-read once; a second 401 is the refusal the caller shows.
+// A 401 clears the cache and the file is re-read once; a second 401 is the refusal the caller shows.
 const sendRead = async <Body>(
   wire: Wire,
   hop: Hop,
@@ -276,7 +276,7 @@ const sendRead = async <Body>(
 const send = async (wire: Wire, tokens: TokenCache, hop: Hop): Promise<DaemonAnswer> =>
   sendRead(wire, hop, { tokens, read: readText });
 
-// S48 R14: the plugin routes only, and R40's list of them; main built the path after its LOCAL_ID and segment checks.
+// The plugin routes only, and the list of them; main built the path after its LOCAL_ID and segment checks.
 const PLUGIN_PATH = /^\/v1\/(plugin-panels\?|plugins\/|plugins$)/u;
 
 const bytesOf = async (response: DaemonResponse): Promise<Uint8Array> =>
@@ -284,7 +284,7 @@ const bytesOf = async (response: DaemonResponse): Promise<Uint8Array> =>
     ? new TextEncoder().encode(await response.text())
     : new Uint8Array(await response.arrayBuffer());
 
-// One plugin hop: the token like every other hop's (R26's one re-read on a 401), the body read as bytes.
+// One plugin hop: the token like every other hop's (the one re-read on a 401), the body read as bytes.
 const pluginHop =
   (wire: Wire, tokens: TokenCache): PluginHop =>
   async ({ method, path, body, gone }) => {
@@ -341,7 +341,7 @@ const waystoneCalls = (
   waystoneDangers: async () => send(wire, tokens, get('/pob/waystone/dangers')),
 });
 
-/** The client of the daemon at `127.0.0.1:<port>` whose token file `<dataDir>\daemon-token` is read through `readText` (X42). */
+/** The client of the daemon at `127.0.0.1:<port>` whose token file `<dataDir>\daemon-token` is read through `readText`. */
 export const createDaemonClient = (
   options: {
     readonly dataDir: string;

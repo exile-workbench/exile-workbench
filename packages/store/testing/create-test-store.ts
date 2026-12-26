@@ -1,4 +1,4 @@
-// The test store (S5 R26, ADR-0008): the real Store over a clone of the worker's migrated buffer, a memory archive, memory settings and fake clocks.
+// The test store (ADR-0008): the real Store over a clone of the worker's migrated buffer, a memory archive, memory settings and fake clocks.
 import type { z } from 'zod';
 import type { MigrationFolder } from '../src/migrations.ts';
 import { openStore, type OpenedStore, type StoreOpenOptions } from '../src/open.ts';
@@ -10,7 +10,6 @@ import { assembleStore, type Store } from '../src/store.ts';
 import type { StoreLogger } from '../src/deps.ts';
 import { FakeMonoClock, FakeWallClock, fakeStoreClocks } from './fake-clocks.ts';
 import { MemoryArchive } from './memory-archive.ts';
-import { exportPgFolders as exportFolders } from './export-pg-schema.ts';
 import { fullSchemaDb, fullSchemaFolders as fullFolders } from './full-schema.ts';
 import { migratedMemoryDb } from './migrated-db.ts';
 import { fetchRecord as fetchLine } from './fetch-lines.ts';
@@ -28,10 +27,10 @@ import {
   type StateDump,
 } from './state-file-rows.ts';
 
-// S11 Task 10: a tool test migrates its state file as the daemon would, sales-watch from the daemon's folder (D-S11-X1).
-/** Every module's migration folders, as the daemon hands them (S9 R32). */
+// A tool test migrates its state file as the daemon would, sales-watch from the daemon's folder.
+/** Every module's migration folders, as the daemon hands them. */
 export const fullSchemaFolders = (): readonly MigrationFolder[] => fullFolders();
-/** The bytes of an empty state file holding every module's migrations, a copy of the worker's one migrated buffer (R26). */
+/** The bytes of an empty state file holding every module's migrations, a copy of the worker's one migrated buffer. */
 export const migratedStateFile = (): Buffer => {
   const db = fullSchemaDb();
   try {
@@ -40,13 +39,11 @@ export const migratedStateFile = (): Buffer => {
     db.close();
   }
 };
-/** fullSchemaFolders, S12c's sales-watch included (D-S11-X1). */
-export const exportPgFolders = (): readonly MigrationFolder[] => exportFolders();
-/** S22: every file under dir as `<stream>/<file>`, none when the folder does not exist. */
+/** Every file under dir as `<stream>/<file>`, none when the folder does not exist. */
 export const filesUnder = (dir: string): readonly string[] => listFiles(dir);
-/** S26: one fetch line of the recorded answer, for the daemon's rebuild tests. */
+/** One fetch line of the recorded answer, for the daemon's rebuild tests. */
 export const fetchRecord: typeof fetchLine = (line) => fetchLine(line);
-/** S35: the builds fixture's `archive` as the three build tables' rows, for the build doors' tests. */
+/** The builds fixture's `archive` as the three build tables' rows, for the build doors' tests. */
 export const buildsRowsOf: typeof rowsOfArchive = (league, archive, ids) =>
   rowsOfArchive(league, archive, ids);
 /** The fixture's `archive` member, parsed. */
@@ -72,9 +69,9 @@ export type TestStoreOptions = {
   readonly now?: number;
   /** Monotonic time at the start, in ms. */
   readonly mono?: number;
-  /** Each section's schema (R22), as the daemon hands openStore. None by default: every update refuses. */
+  /** Each section's schema, as the daemon hands openStore. None by default: every update refuses. */
   readonly settingsSchemas?: Readonly<Record<string, z.ZodType>>;
-  /** S9 R30: putDurable under synchronous FULL. Default false. */
+  /** putDurable under synchronous FULL. Default false. */
   readonly durableFull?: boolean;
 };
 
@@ -138,7 +135,7 @@ export type TestStorePair = {
   readonly poe1: OpenedStore;
   readonly wall: FakeWallClock;
   readonly mono: FakeMonoClock;
-  /** PoE1 first, then PoE2 and its lock (S25 R9). */
+  /** PoE1 first, then PoE2 and its lock. */
   readonly close: () => Promise<void>;
 };
 
@@ -151,7 +148,7 @@ const openOrThrow = async (opts: StoreOpenOptions): Promise<OpenedStore> => {
 };
 
 /**
- * S25: the real openStore twice on `dataDir`, a temp folder the caller owns and removes: `poe2` holding
+ * The real openStore twice on `dataDir`, a temp folder the caller owns and removes: `poe2` holding
  * daemon.lock and settings.json, then `poe1` sharing them. Fake clocks, the timers never fire unless advanced.
  */
 export const openTestStorePair = async (
@@ -184,7 +181,7 @@ export const openTestStorePair = async (
   return { poe2, poe1: poe1.value, wall, mono, close };
 };
 
-/** A fresh store per call (R26). No file system, no port, no WAL, no lock. */
+/** A fresh store per call. No file system, no port, no WAL, no lock. */
 export const createTestStore = (opts: TestStoreOptions): TestStore => {
   const wall = new FakeWallClock(opts.now ?? DEFAULT_NOW_MS);
   const mono = new FakeMonoClock();
@@ -203,7 +200,7 @@ export const createTestStore = (opts: TestStoreOptions): TestStore => {
     path: MEMORY_PATH,
     quickCheck: null,
     durableFull: opts.durableFull ?? false,
-    // S9 R23: heavy reads run in this thread on the memory database, no worker.
+    // Heavy reads run in this thread on the memory database, no worker.
     readWorker: null,
     tailRepair: false,
     derivers: DERIVERS,

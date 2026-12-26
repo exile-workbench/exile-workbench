@@ -1,2 +1,2 @@
-// Planted for the local-module fitness test (S27 AC12): an allow-listed file.
+// Planted for the local-module fitness test: an allow-listed file.
 export const counts = { localModules: 0 };

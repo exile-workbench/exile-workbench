@@ -1,4 +1,4 @@
-// The modifier lines of a copied PoE2 waystone (S40 R29), as the game wrote them: modifierLinesOf.
+// The modifier lines of a copied PoE2 waystone, as the game wrote them: modifierLinesOf.
 import { isMark } from '@exile-workbench/pob';
 
 const RULE = /^-{8}\r?$/mu;

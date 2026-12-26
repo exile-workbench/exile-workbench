@@ -1,4 +1,4 @@
-// The range slider's arithmetic (S15c R33), ported from the pricer's stash `ui/slider.ts`. Pure, imports nothing.
+// The range slider's arithmetic, ported from the pricer's stash `ui/slider.ts`. Pure, imports nothing.
 
 /** The track's bounds. */
 type Track = { readonly min: number; readonly max: number };
@@ -57,13 +57,6 @@ export const ceilingFor = (values: readonly (number | null)[], step: number): nu
 
 const fitTo = (v: number, track: Track, edge: number): number =>
   Number.isFinite(v) ? Math.min(track.max, Math.max(track.min, v)) : edge;
-
-/** An external pair: into the track, then in order. */
-export const clampRange = ([lo, hi]: Pair, track: Track): [number, number] => {
-  const a = fitTo(lo, track, track.min);
-  const b = fitTo(hi, track, track.max);
-  return a <= b ? [a, b] : [b, a];
-};
 
 /** The lower thumb moved: it clamps at the upper, which never moves. */
 export const moveLo = ([lo, hi]: Pair, track: Track): [number, number] => {

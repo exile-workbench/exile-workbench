@@ -1,4 +1,4 @@
-// The rows of the PoE2 data supplement (S6 R14, amended 13.12.2026), by EE2's own rules (vendor/ee2/dataParser/src/services/nd_builder_service.py): items over the recorded bases, stats over the recorded trade stats and game descriptions, less what EE2 caught up on. Exports keptRows, ndjson, and the record types.
+// The rows of the PoE2 data supplement, by EE2's own rules (vendor/ee2/dataParser/src/services/nd_builder_service.py): items over the recorded bases, stats over the recorded trade stats and game descriptions, less what EE2 caught up on. Exports keptRows, ndjson, and the record types.
 import { mergeItems, mergeStats, rowText } from '../../packages/game-data/build/supplement.ts';
 import { ordinal } from '../poe1-affixes.mjs';
 import { matchersOf } from './poe2-stat-lines.mjs';

@@ -1,4 +1,4 @@
-// @layer unit. S29 R9, R10: a snapshot closes exactly once, a tab's items land together or not at all, a snapshot left open closes interrupted.
+// @layer unit. A snapshot closes exactly once, a tab's items land together or not at all, a snapshot left open closes interrupted.
 import { describe, expect, it } from 'vitest';
 import { LeagueIdSchema } from '@exile-workbench/contracts';
 import { FakeMonoClock, FakeWallClock, fakeStoreClocks } from '../../testing/fake-clocks.ts';

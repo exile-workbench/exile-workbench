@@ -1,4 +1,4 @@
-// @layer unit. S28 R4, AC5: a PoE1 repricer's run is background to the learner (D-S28P-9).
+// @layer unit. A PoE1 repricer's run is background to the learner.
 import { PRICE_RUN_VERSION } from '@exile-workbench/contracts';
 import type { UnconsumedRun } from '@exile-workbench/store';
 import { describe, expect, it } from 'vitest';

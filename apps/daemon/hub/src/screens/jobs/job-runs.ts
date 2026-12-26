@@ -1,4 +1,4 @@
-// useJobRuns (S15a R24): the opened job's run rows: the newest page, the older ones asked for, and the page that could not be read. A newest page read again joins the rows held.
+// useJobRuns: the opened job's run rows: the newest page, the older ones asked for, and the page that could not be read. A newest page read again joins the rows held.
 import { JobRunsAnswerSchema, type JobRunRow } from '@exile-workbench/contracts';
 import { ref, type Ref } from 'vue';
 import { readErrorText, type hubRead } from '../../shell/api.ts';

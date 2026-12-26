@@ -1,4 +1,4 @@
-// The ninja-poe1 module (S23 R25, R26, R30): the PoE1 dense overview job over the bank, the PoE1 store and archive, the
+// The ninja-poe1 module: the PoE1 dense overview job over the bank, the PoE1 store and archive, the
 // dense route and the `ninjaPoe1` peer. Off (nothing sent, no route) while the PoE1 file did not open.
 import { randomUUID } from 'node:crypto';
 import { z } from 'zod';
@@ -16,7 +16,7 @@ const acquireOf =
       ? Promise.resolve({ kind: 'stopped' })
       : peers.bankAcquire(req, signal);
 
-/** R25: only a report that PoE1 runs counts; unknown is not running. */
+/** Only a report that PoE1 runs counts; unknown is not running. */
 const poe1Running = (game: GameView): boolean => game.running === true && game.game === 'poe1';
 
 export const ninjaPoe1Module = defineModule({

@@ -1,4 +1,4 @@
-// @layer unit. S13 AC32, P4: the oracle's page reaches onPage once and never the run's price, query or listings.
+// @layer unit. The oracle's page reaches onPage once and never the run's price, query or listings.
 import { QueryIdSchema, type PriceRun, type Trade2Listing } from '@exile-workbench/contracts';
 import { describe, expect, it, vi } from 'vitest';
 import { runPricing } from '../run/driver.ts';

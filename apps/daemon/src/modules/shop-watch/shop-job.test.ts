@@ -1,5 +1,4 @@
-// @layer module. The shop-watch tick over the scripted market and a real test store (S12a R1, R2, R14, AC4, AC5, AC14,
-// AC15). AC14 runs through the real trade2 client over a transport written here, so the live ingest really runs.
+// @layer module. The shop-watch tick over the scripted market and a real test store. One case runs the real trade2 client over a transport written here, so the live ingest really runs.
 import { LeagueIdSchema, ListingIdSchema, type LeagueId } from '@exile-workbench/contracts';
 import { createTestStore, type TestStore } from '@exile-workbench/store/testing';
 import {

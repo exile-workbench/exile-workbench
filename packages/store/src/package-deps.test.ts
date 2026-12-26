@@ -1,10 +1,10 @@
-// @layer unit. S9 R32, AC43: the store's run-time dependency list names only better-sqlite3, kysely, zod and workspace packages.
+// @layer unit. The store's run-time dependency list names only better-sqlite3, kysely, zod and workspace packages.
 import { describe, expect, it } from 'vitest';
 import manifest from '../package.json' with { type: 'json' };
 
 type Manifest = { readonly dependencies?: Readonly<Record<string, string>> };
 
-// S18 R28: @duckdb/node-api is a store dependency, imported only under src/duckdb/** behind the ./duckdb subpath.
+// @duckdb/node-api is a store dependency, imported only under src/duckdb/** behind the ./duckdb subpath.
 const ALLOWED: readonly string[] = ['@duckdb/node-api', 'better-sqlite3', 'kysely', 'zod'] as const;
 
 // The run-time dependencies outside the allowed list and the workspace packages, empty when the contract holds.

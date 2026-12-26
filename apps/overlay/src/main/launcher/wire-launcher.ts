@@ -1,4 +1,4 @@
-// The launcher's wiring (S16 R9, R10, R12, R23, R26-R31), moved out of mount.ts unchanged but for R30's restart seam: the supervisor once the old-overlay check is done, the Configure UI and the first-start fill at its first running state, guided by first-start.ts (S38 R15-R17). Exports wireLauncher, startLauncher.
+// The launcher's wiring: the supervisor once the old-overlay check is done, the Configure UI and the first-start fill at its first running state, guided by first-start.ts. Exports wireLauncher, startLauncher.
 import { SESSION_LOGIN_QUERY } from '@exile-workbench/contracts/session-login';
 import type { Clock } from '../../adapters/clock.ts';
 import type { DaemonClient } from '../daemon-client/client.ts';
@@ -55,15 +55,15 @@ type SettledLaunch =
 
 type LauncherWiring = {
   readonly electron: LauncherElectron;
-  /** S16 R50: absent = the Configure page offers no login window. */
+  /** Absent = the Configure page offers no login window. */
   readonly login?: LoginOffer | undefined;
   readonly options: Pick<LaunchOptions, 'log'>;
-  /** S16 R10 through R30's seam: a started daemon is restarted on purpose, a reused one only told. */
+  /** A started daemon is restarted on purpose, a reused one only told. */
   readonly restart: DeliberateRestart;
   /** The brand .ico for the Configure window (install-paths.ts). */
   readonly icon: string;
   readonly setActions: (actions: LauncherActions) => void;
-  /** A desktop notification that takes no focus (S16 R28); absent = none. */
+  /** A desktop notification that takes no focus; absent = none. */
   readonly alert: ((text: string) => void) | undefined;
   readonly wait: (ms: number) => Promise<void>;
   /** The chosen game: its league is the one a first start fills and the Configure page names. */
@@ -75,11 +75,11 @@ export type Wired = {
   readonly ui: LauncherUi | null;
   /** Settles once the first-start fill and its restart are done; never rejects. */
   readonly filled: Promise<void>;
-  /** S48 R40 to R43: the sign-in of the plugins' identities, null without a login window or a launch. */
+  /** The sign-in of the plugins' identities, null without a login window or a launch. */
   readonly signIn: IdentitySignIn | null;
 };
 
-// S48 R40: the tray's items over the same login window builder; home's partition and store are never handed to it.
+// The tray's items over the same login window builder; home's partition and store are never handed to it.
 const signInOf = (wiring: LauncherWiring, client: LauncherClient): IdentitySignIn | null => {
   const offer = wiring.login;
   if (offer === undefined) {
@@ -111,7 +111,7 @@ const signInOf = (wiring: LauncherWiring, client: LauncherClient): IdentitySignI
 };
 
 /**
- * S16 R9, R10, R12, R23: once the launch settled the tray actions are set at once (a failed launch's name the reason),
+ * Once the launch settled the tray actions are set at once (a failed launch's name the reason),
  * then the first-start fill runs once and, on a write that needs one, the restart (a reused daemon is only told).
  */
 export const wireLauncher = (settled: SettledLaunch, wiring: LauncherWiring): Wired => {

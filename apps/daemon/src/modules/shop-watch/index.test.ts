@@ -1,4 +1,4 @@
-// @layer module. The shop-watch module over a hand-built context (S12a R2, R27): the job defined through ctx.jobs, its
+// @layer module. The shop-watch module over a hand-built context: the job defined through ctx.jobs, its
 // stop awaited by the module's, and the peer's lastBaseline read at define.
 import { LeagueIdSchema } from '@exile-workbench/contracts';
 import type { ShopPollRow, ShopWatchStore } from '@exile-workbench/store';

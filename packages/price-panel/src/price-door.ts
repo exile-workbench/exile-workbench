@@ -1,9 +1,9 @@
-// The price door (S6 R29, X34): the panel's one way to the daemon, POST /ew/price on main's own origin, which adds the
-// token and forwards it. No client timeout on purpose: a run has no deadline (S4 R46); only a daemon that stops answering its
-// status ends an ask (S20 R27). A new item cuts the ask before
-// it, so a stale ask never holds a connection to main and asks queued behind it never flush in a burst (in-game 01.11 D2).
-// A cut, or the panel unmounting (`close`), hangs up on the daemon, which cancels a run no other caller awaits (S6 R23a).
-// S21 R2, R19: the body is the game adapter's `requestOf(item)`, `refresh` the only member the door adds.
+// The price door: the panel's one way to the daemon, POST /ew/price on main's own origin, which adds the
+// token and forwards it. No client timeout on purpose: a run has no deadline; only a daemon that stops answering its
+// status ends an ask. A new item cuts the ask before
+// it, so a stale ask never holds a connection to main and asks queued behind it never flush in a burst.
+// A cut, or the panel unmounting (`close`), hangs up on the daemon, which cancels a run no other caller awaits.
+// The body is the game adapter's `requestOf(item)`, `refresh` the only member the door adds.
 import type { PriceProgress, PriceRequest } from '@exile-workbench/contracts';
 import type {
   DoorFetch,
@@ -28,17 +28,17 @@ export type DoorOutcome = {
   readonly view: PanelView;
   readonly reply: PriceReply | null;
   readonly canRefresh: boolean;
-  /** S21 R19: the current send's latest progress while it runs, null otherwise. */
+  /** The current send's latest progress while it runs, null otherwise. */
   readonly progress: PriceProgress | null;
-  /** S16 R35: an outcome of the panel's own re-ask, never auto-copied (the user may have copied something since). */
+  /** An outcome of the panel's own re-ask, never auto-copied (the user may have copied something since). */
   readonly reasked?: true;
 };
 
 export type PriceDoor = {
   /**
    * The window shows this item: one ask when its body (the item, the game's unit, the pick) changed, none otherwise. `press` is the
-   * owner's key on the item: it asks again after a settled answer (the daemon's cache answers), never while one runs.
-   * `reask` marks the panel's own ask after a league switch (S16 R41) as a re-ask: never auto-copied (S16 R35).
+   * user's key on the item: it asks again after a settled answer (the daemon's cache answers), never while one runs.
+   * `reask` marks the panel's own ask after a league switch as a re-ask: never auto-copied.
    */
   readonly show: (
     item: PanelItem,
@@ -46,21 +46,21 @@ export type PriceDoor = {
   ) => Promise<void>;
   /** The refresh button: one ask with `refresh: true`, only on a cached answer. */
   readonly refresh: () => Promise<void>;
-  /** "Try again" on a refusal or a fault (S20 R20): the last ask once more as it was, the picked unique included. */
+  /** "Try again" on a refusal or a fault: the last ask once more as it was, the picked unique included. */
   readonly retry: () => Promise<void>;
-  /** The panel or widget goes away: the ask in flight is aborted, so the daemon cancels its run (S6 R23a). */
+  /** The panel or widget goes away: the ask in flight is aborted, so the daemon cancels its run. */
   readonly close: () => void;
 };
 
 const ASK_ID_BYTES = 8;
 
-/** S21 R19: a fresh ask id, 8 random bytes as lower-case hex. */
+/** A fresh ask id, 8 random bytes as lower-case hex. */
 const newAskId = (): string =>
   Array.from(globalThis.crypto.getRandomValues(new Uint8Array(ASK_ID_BYTES)), (byte) =>
     byte.toString(16).padStart(2, '0'),
   ).join('');
 
-/** S21 R19: the current send's id and its progress, taken only while it runs and only in rising `seq`. */
+/** The current send's id and its progress, taken only while it runs and only in rising `seq`. */
 const progressTracker = (
   host: Pick<PanelHost, 'onProgress'>,
   onProgress: (progress: PriceProgress) => void,
@@ -73,7 +73,7 @@ const progressTracker = (
     state.seq = event.seq;
     onProgress(event.progress);
   };
-  // R20: one listener per door, from its creation to its close.
+  // One listener per door, from its creation to its close.
   const unsubscribe = host.onProgress(take);
   return {
     begin: (): string => {
@@ -162,7 +162,7 @@ type DoorDeps = {
 /** The cut of an ask whose daemon is hung; every other cut draws nothing. */
 const HUNG = 'no answer and no sign of life';
 
-/** S20 R27: the ask's answer, the ask cut once the daemon answers nothing any more; without a clock nothing is watched. */
+/** The ask's answer, the ask cut once the daemon answers nothing any more; without a clock nothing is watched. */
 const untilHung = async <T>(
   deps: DoorDeps,
   cut: AbortController,
@@ -261,7 +261,7 @@ const createAskDoor = (deps: DoorDeps): PriceDoor => {
 };
 
 /**
- * The panel's door (S16 R35, a Decorator over the ask door): an ask main answers "the daemon is starting" (a 502 that
+ * The panel's door (a Decorator over the ask door): an ask main answers "the daemon is starting" (a 502 that
  * spent nothing) waits for the daemon and asks the same item once more; the user's next item or the close ends the wait,
  * and the re-ask's own answer never waits again.
  */

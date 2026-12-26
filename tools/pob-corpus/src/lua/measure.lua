@@ -265,7 +265,7 @@ local function popups()
 end
 
 -- The changed build after a save and a load answers the same. Without the save's `ModRange` elements: PoB 2 numbers them
--- another way than it reads them, so an item with runes loses its rolls (S40 R11); the item's text holds each roll.
+-- another way than it reads them, so an item with runes loses its rolls; the item's text holds each roll.
 local function checkSaved(after)
 	load((build:SaveDB("corpus"):gsub("<ModRange[^>]*/>", "")))
 	local again = plainOutputs()

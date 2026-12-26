@@ -1,4 +1,4 @@
-// @layer unit. S4 R9: tier depth over the injected PoE2 tier table, a short or unreadable row costs depth.
+// @layer unit. Tier depth over the injected PoE2 tier table, a short or unreadable row costs depth.
 import { describe, expect, it } from 'vitest';
 import type { Poe2TierTable, StatFilter } from '../types.ts';
 import { depthOf } from './depth.ts';

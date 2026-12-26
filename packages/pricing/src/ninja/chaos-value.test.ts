@@ -1,10 +1,10 @@
-// @layer unit. S8 Task 7 (R18, AC20): an ask in any priced currency to chaos, chaos before any lookup.
+// @layer unit. An ask in any priced currency to chaos, chaos before any lookup.
 import { CurrencyIdSchema } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';
 import { chaosValueOf } from './chaos-value.ts';
 import type { RateTable } from './types.ts';
 
-// AC20's numbers, compared with === (toBe).
+// Compared with === (toBe).
 const DIVINE_CHAOS = 10.67;
 const TWO_DIVINES = 21.34;
 
@@ -12,7 +12,7 @@ const CHAOS = CurrencyIdSchema.parse('chaos');
 const DIVINE = CurrencyIdSchema.parse('divine');
 const REGAL = CurrencyIdSchema.parse('regal');
 
-// A table that prices divine only (and chaos, by R17).
+// A table that prices divine only (and chaos).
 const divineOnly = (): RateTable => ({
   rateOf: (currency) => {
     if (currency === 'chaos') {

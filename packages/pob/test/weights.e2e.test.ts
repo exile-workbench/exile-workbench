@@ -1,4 +1,4 @@
-// @layer e2e. S42 R6, R6a: the engine request `weights` on a real PoB, against a full rebuild of the same item.
+// @layer e2e. The engine request `weights` on a real PoB, against a full rebuild of the same item.
 import { loadScaledMs } from '@exile-workbench/config/testing';
 import { describe, expect, it } from 'vitest';
 import type { Outputs } from '../src/engine/protocol.ts';

@@ -1,4 +1,4 @@
-// @layer module. The old pricer's 22.08.2026 collapse replayed through the real poll op (S12a AC39): each step's
+// @layer module. The old pricer's 22.08.2026 collapse replayed through the real poll op: each step's
 // decision, the judge inputs read before the next step, the delist of step 4 and no vanish anywhere.
 import { readFixture } from '@exile-workbench/config/testing';
 import {

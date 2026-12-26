@@ -1,4 +1,4 @@
-// The reprice verdict (S12b R19): the old pricer's rules (`old: ipc/reprice.ts:14`, `:38-44`, `:54`, `:101-167`) in
+// The reprice verdict: the old pricer's rules (`old: ipc/reprice.ts:14`, `:38-44`, `:54`, `:101-167`) in
 // their order, over the listing's newest run, the ask and the band compared in the ask's own currency.
 import type { PriceRun } from '@exile-workbench/contracts';
 import { lowerRollsText } from '@exile-workbench/contracts/coarse-roll';
@@ -75,7 +75,7 @@ export type VerdictInput = {
   /** The anchor's stranger asks in chaos: they are only named in the reason. */
   readonly strictAnchor: { readonly applied: boolean; readonly asks: readonly number[] } | null;
   readonly unsoldHours: number | null;
-  /** The small whole rolls the band was searched under (S4 R13), absent when none. */
+  /** The small whole rolls the band was searched under, absent when none. */
   readonly lowerRolls?: PriceRun['lowerRolls'];
 };
 
@@ -83,7 +83,7 @@ const silent = (reason: string): Verdict => ({ action: 'silent', reason, target:
 
 const swapSilence = (input: VerdictInput): Verdict | null => {
   const swap = input.populationSwap;
-  // Only a swap the band was priced through silences (old #90): a row without droppedMods cannot say.
+  // Only a swap the band was priced through silences: a row without droppedMods cannot say.
   if (
     swap !== null &&
     (input.droppedMods === null || input.droppedMods.includes(swap.droppedText))
@@ -95,7 +95,7 @@ const swapSilence = (input: VerdictInput): Verdict | null => {
   return null;
 };
 
-/** A band of +1 levels is no judge of a +2 ask: it would call every fair one overpriced (S4 R13). */
+/** A band of +1 levels is no judge of a +2 ask: it would call every fair one overpriced. */
 const lowerRollsSilence = ({ lowerRolls }: VerdictInput): Verdict | null =>
   lowerRolls === undefined
     ? null
@@ -167,7 +167,7 @@ const againstBand = (
   return { action: 'underpriced', reason: '', target };
 };
 
-/** R19 over the listing's newest run. A run-less listing, or a currency the rates cannot read, is silent. */
+/** The verdict over the listing's newest run. A run-less listing, or a currency the rates cannot read, is silent. */
 export const repriceVerdict = (v: {
   readonly run: VerdictRun | null;
   readonly ask: { readonly amount: number | null; readonly currency: string | null } | null;
@@ -183,7 +183,7 @@ export const repriceVerdict = (v: {
   if (!isAskCurrency(currency) || convert(1) === null) {
     return silent('no readable ask on this listing');
   }
-  // The game's own trash bound (S24 R29's policy): PoE1's 2 chaos is ~140 exalted in PoE2, where a chaos is no small coin.
+  // The game's own trash bound (the policy): PoE1's 2 chaos is ~140 exalted in PoE2, where a chaos is no small coin.
   const ceiling = policyOf(run.game).trashMaxChaos;
   const trashMax = ceiling === null ? null : convert(ceiling);
   const low = run.band === null ? null : convert(run.band.low);

@@ -1,5 +1,4 @@
-// @layer module (S6's real game-data over a corpus text, S4's real ladder, a fake S3 client, a test store). S12b R5,
-// R12, AC28, AC30. buildListingInput (Task 14) is not on this branch: its port is buildInput over the item's text.
+// @layer module (the overlay's real game-data over a corpus text, the pricing run's real ladder, a fake trade client, a test store).
 import { fileURLToPath } from 'node:url';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { readFixture } from '@exile-workbench/config/testing';
@@ -34,7 +33,7 @@ const GAME_DATA_DIR = fileURLToPath(new URL('../../../../../packages/game-data/'
 const LEAGUE = queueLeague();
 const MINE = id(1);
 const BELT = readFixture('packages/game-data/test/fixtures/poe2/tfx/belt-rare.txt');
-// One of S12b Task 13's recorded pairs (the user's own listing), archived as a fetch line's result[0].
+// One of the recorded pairs, archived as a fetch line's result[0].
 const PAIR = readFixture(
   'packages/game-data/test/fixtures/poe2/listings/kraken-loop-pearl-ring.fetch.json',
 );
@@ -42,7 +41,7 @@ const PAIR_ID = ListingIdSchema.parse(/"id":"([0-9a-f]+)"/.exec(PAIR)?.[1] ?? ''
 const pairLine = (row: string) =>
   JSON.stringify({ v: 1, kind: 'fetch', body: `{"result":[${row}]}` });
 
-/** S4's driver stand-in for the refusal cases: one search through its deps, then the given answer. */
+/** The pricing run's driver stand-in for the refusal cases: one search through its deps, then the given answer. */
 const pricingOf =
   (answer: Result<PriceRun, PricingRefusal>): typeof runPricing =>
   async (_input, _ctx, deps) => {
@@ -64,7 +63,7 @@ describe('cold start', () => {
     gameData = await openGameData({ dir: GAME_DATA_DIR, bundleUrl }, () => undefined);
   }, 120_000);
 
-  /** buildListingInput's stand-in: S6's buildInput over the belt's item text, the listing it was asked recorded. */
+  /** buildListingInput's stand-in: the overlay's buildInput over the belt's item text, the listing it was asked recorded. */
   const build: BuildListingInput = (req) => {
     asked.push(req.listing);
     if (!gameData.ok) {
@@ -89,7 +88,7 @@ describe('cold start', () => {
     const result = await drive(mono, coldStart(listingOf(), depsOf(store, { seen, build })));
     expect(result).toMatchObject({ kind: 'wrote', pass: 'cold-start' });
     expect(asked).toEqual([{ id: MINE, listing: {}, item: ITEM }]);
-    // S4's real ladder: at least one search, every request at background from market-watch.
+    // The pricing run's real ladder: at least one search, every request at background from market-watch.
     expect(seen.length).toBeGreaterThan(0);
     expect(new Set(seen.map((s) => `${s.priority} ${s.origin}`))).toEqual(
       new Set(['background market-watch-poe2']),
@@ -136,7 +135,7 @@ describe('cold start', () => {
       { listingId: MINE, refusal: 'unreadable-listing', error: 'no map for it' },
     ]);
 
-    // The fake client answers every search empty: S4's real ladder ends no-market and writes its run row.
+    // The fake client answers every search empty: the pricing run's real ladder ends no-market and writes its run row.
     const second = await drive(mono, coldStart(listingOf(), depsOf(store, { seen: [], build })));
     expect(second).toMatchObject({ kind: 'wrote', pass: 'cold-start' });
     expect(runsOf(store)?.map((r) => [r.kind, r.status])).toEqual([

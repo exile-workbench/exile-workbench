@@ -1,4 +1,4 @@
-// @layer module. S48 R11, R15: /status carries the plugins' counts from the daemon view, never a plugin's name, and no localModules member.
+// @layer module. /status carries the plugins' counts from the daemon view, never a plugin's name, and no localModules member.
 import type { Status } from '@exile-workbench/contracts';
 import { fastify } from 'fastify';
 import { describe, expect, it } from 'vitest';

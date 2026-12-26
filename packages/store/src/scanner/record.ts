@@ -1,4 +1,4 @@
-// The scan run op (S29 R4): one SqlOp inside the writer's transaction, the scan_runs row first (its id is the vanishes'
+// The scan run op: one SqlOp inside the writer's transaction, the scan_runs row first (its id is the vanishes'
 // scan_run_id), then every vanished listing the query has no scan_vanishes row of. An incomplete run writes its row alone.
 import { sql, type CompiledQuery } from 'kysely';
 import type { SqlOp } from '../writer/ops.ts';
@@ -21,7 +21,7 @@ const runQuery = (run: ScanRunWrite): CompiledQuery =>
     })
     .compile();
 
-/** R4: once per (league, listing_id, query_id): S30 pairs a row by its query, so one query's vanish never hides another's. */
+/** Once per (league, listing_id, query_id): grading pairs a row by its query, so one query's vanish never hides another's. */
 const vanishesQuery = (
   run: ScanRunWrite,
   o: { readonly runId: number; readonly rowsJson: string },

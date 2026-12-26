@@ -1,4 +1,4 @@
-// The composition root of the overlay main (S6 R10, R12, R25-R28, S24 R3, R21-R23): the one thing APT main calls (patch apt/0001). It sets the shared user-data folder before APT's lock, takes the game profile once the lock is held, then on ready starts the old-overlay check, the daemon launcher, presence and the `/ew/*` routes.
+// The composition root of the overlay main: the one thing APT main calls (patch apt/0001). It sets the shared user-data folder before APT's lock, takes the game profile once the lock is held, then on ready starts the old-overlay check, the daemon launcher, presence and the `/ew/*` routes.
 import { join } from 'node:path';
 import type { Result } from '@exile-workbench/contracts';
 import electron, { type App, type MessageBoxOptions } from 'electron';
@@ -61,7 +61,7 @@ type WindowEvents = {
 type EwHandles = {
   readonly server: () => EwServer;
   readonly windowEvents: () => WindowEvents;
-  /** APT main's event pipe, whose item-text events the main log records (F3b). */
+  /** APT main's event pipe, whose item-text events the main log records. */
   readonly events: () => ScreenPipe;
 };
 
@@ -72,13 +72,13 @@ type EwHost = {
     'getPath' | 'setPath' | 'whenReady' | 'getAppPath' | 'exit' | 'relaunch' | 'quit'
   >;
   readonly showNotice: (text: string) => void;
-  /** S16 R28, A5: a desktop notification that takes no focus; absent = none. */
+  /** A desktop notification that takes no focus; absent = none. */
   readonly alert?: (text: string) => void;
-  /** S16 R13 to R15: the Electron members the Configure window and Open Hub use. */
+  /** The Electron members the Configure window and Open Hub use. */
   readonly electron: LauncherElectron;
-  /** S16 R51: the trade site's login window; absent = none is offered. */
+  /** The trade site's login window; absent = none is offered. */
   readonly login?: LoginOffer['build'];
-  /** S24: the start's ports; absent = the real windows, process list, file system and arguments. */
+  /** The start's ports; absent = the real windows, process list, file system and arguments. */
   readonly start?: StartPorts;
   /** The auto-switch's hold, a test's recorder; absent = a new one. */
   readonly autoSwitchSlot?: AutoSwitchSlot;
@@ -86,29 +86,29 @@ type EwHost = {
 
 type EwMount = {
   /**
-   * S24 R3, R21, R23: called by apt/0001 only once APT's single-instance lock is held. Takes the profile (the flag, the
+   * Called by apt/0001 only once APT's single-instance lock is held. Takes the profile (the flag, the
    * running game, the last choice), writes the choice, fixes the profile and, under poe1, moves userData to its folder.
    */
   readonly afterLock: () => void;
-  /** APT main's quit hook: stops presence and the daemon this overlay uses, started or reused (R25). */
+  /** APT main's quit hook: stops presence and the daemon this overlay uses, started or reused. */
   readonly quit: () => Promise<void>;
-  /** The daemon client once the launcher settled, for the `/proxy/` hook of apt/0002 (Task 19). */
+  /** The daemon client once the launcher settled, for the `/proxy/` hook of apt/0002. */
   readonly daemon: () => Promise<EwDaemon>;
   /**
-   * The old-overlay check (R28), waited for: apt/0003 hands APT's Shortcuts its shortcuts and stash scroll only on `hotkeys`.
+   * The old-overlay check, waited for: apt/0003 hands APT's Shortcuts its shortcuts and stash scroll only on `hotkeys`.
    * A start that threw answers its error, never a rejection, so the rest of the host config still applies.
    */
   readonly hotkeyCheck: () => Promise<Result<OldOverlayOutcome, string>>;
   /**
    * apt/0003's host config: buildHostConfig with the chosen game's full window title from the start's window list, so a
    * release that suffixes the title (PoE2 1.0) is still attached to; the first config's title is what the host attached
-   * to (S24 R19b), read by the auto-switch's same-game restart.
+   * to, read by the auto-switch's same-game restart.
    */
   readonly hostConfig: (
     aptConfig: Readonly<Record<string, unknown>>,
     dirs: { readonly documents: string },
   ) => HostConfig;
-  /** apt/0003: the screen price over APT's game window and uiohook (S39 R1-R4), told of every copy key's press. */
+  /** apt/0003: the screen price over APT's game window and uiohook, told of every copy key's press. */
   readonly screenPrice: (host: ScreenHost) => ScreenPrice;
 };
 
@@ -157,12 +157,12 @@ export type ProgressWiring = {
   readonly clock: Pick<Clock, 'after'>;
   readonly random: () => number;
   readonly socket: (url: string) => WsLike;
-  /** S48 R43: main's other listeners of the same bus, told once it is made. */
+  /** main's other listeners of the same bus, told once it is made. */
   readonly onBus?: (bus: DaemonBus) => void;
 };
 
 /**
- * S21 R16, R17: once the launcher reports the daemon running, main's one bus subscription opens with the client's own
+ * Once the launcher reports the daemon running, main's one bus subscription opens with the client's own
  * token cache and the relay broadcasts its hellos and price.progress frames; the returned function stops both (main's quit).
  */
 export const wireProgress = (
@@ -188,7 +188,7 @@ export const wireProgress = (
 
 type Started = {
   readonly oldOverlay: Promise<OldOverlayOutcome>;
-  /** S16 R26-R31: the daemon's supervisor once the old-overlay check is done, null when the start failed before it. */
+  /** The daemon's supervisor once the old-overlay check is done, null when the start failed before it. */
   readonly supervisor: Promise<Supervisor | null>;
   readonly presence: Promise<Presence | null>;
   readonly progress: Promise<(() => void) | null>;
@@ -215,7 +215,7 @@ const launchOptionsOf = (app: EwHost['app'], log: (line: string) => void): Launc
   };
 };
 
-// R25, S7 R11: a spawn of a branded node copy not made from the pinned node fails with the reason, never runs stale.
+// A spawn of a branded node copy not made from the pinned node fails with the reason, never runs stale.
 const nodePinOf =
   (app: EwHost['app']): (() => Result<string, string>) =>
   () => {
@@ -223,14 +223,14 @@ const nodePinOf =
     return checkNodePin({ pinFile: paths.nodePin, stampFile: paths.nodeStamp, readText });
   };
 
-// What starts only once the launcher reports the daemon running: presence (S1 R21) and the bus progress (S21 R16).
+// What starts only once the launcher reports the daemon running: presence and the bus progress.
 const afterRunning = (
   launch: Promise<Extract<DaemonView, { kind: 'running' }> | null>,
   wiring: {
     readonly handles: EwHandles;
     readonly clock: Clock;
     readonly log: (line: string) => void;
-    /** S48 R40, R43: the identities' sign-in hears the bus once the launcher wired it. */
+    /** The identities' sign-in hears the bus once the launcher wired it. */
     readonly launcher: Promise<Wired | null>;
   },
 ): Pick<Started, 'presence' | 'progress'> => {
@@ -270,7 +270,7 @@ const afterRunning = (
   return { presence, progress };
 };
 
-/** The `/ew/` routes' deps: the daemon, the log and (S48 R14) Electron's shell for a plugin's `https:` open. */
+/** The `/ew/` routes' deps: the daemon, the log and Electron's shell for a plugin's `https:` open. */
 export const ewRouteDeps = (parts: {
   readonly daemon: () => Promise<EwDaemon>;
   readonly log: (line: string) => void;
@@ -317,7 +317,7 @@ const start = (
     showNotice: host.showNotice,
     log,
   });
-  // R12: a tray press before the launch settles shows its notice through the host.
+  // A tray press before the launch settles shows its notice through the host.
   setTrayNotice(host.showNotice);
   const ports: LaunchPorts = {
     spawn: pinnedSpawner(createSpawner(), nodePinOf(host.app)),
@@ -356,7 +356,7 @@ const start = (
   };
 };
 
-/** S39 R1: a key the player gave another action stays that action's, and ours is not registered. */
+/** A key the player gave another action stays that action's, and ours is not registered. */
 const withFreeScreenKey = (
   aptConfig: Readonly<Record<string, unknown>>,
   log: (line: string) => void,
@@ -389,7 +389,7 @@ const screenPriceOf =
     });
 
 /**
- * Called first in APT's main.ts: the shared user-data folder is set now, before APT's lock and `ready` (R12, S24 R3).
+ * Called first in APT's main.ts: the shared user-data folder is set now, before APT's lock and `ready`.
  * The game choice waits for `afterLock`; everything else starts on `ready`.
  */
 export const mountEw = (handles: EwHandles, host: EwHost = electronHost()): EwMount => {
@@ -430,11 +430,11 @@ export const mountEw = (handles: EwHandles, host: EwHost = electronHost()): EwMo
       );
     },
     quit: async () => {
-      // Review W1: first and synchronous: no auto-switch, no question's switch after the quit began.
+      // First and synchronous: no auto-switch, no question's switch after the quit began.
       slot.quit();
       const { supervisor, presence, progress, launcher, logDrained } = await started;
       const launched = await supervisor;
-      // S16 R29: no restart, no watch once the quit began, whether or not the daemon is stopped.
+      // No restart, no watch once the quit began, whether or not the daemon is stopped.
       launched?.detach();
       // The Configure window goes first: a close at quit is not turned into a hide.
       (await launcher)?.ui?.destroy();
@@ -442,7 +442,7 @@ export const mountEw = (handles: EwHandles, host: EwHost = electronHost()): EwMo
       (await progress)?.();
       const launcherQuit =
         launched === null ? async (): Promise<void> => Promise.resolve() : launched.quit;
-      // S24 R22: a switch leaves the daemon running for the relaunched instance, which stops it at its own quit.
+      // A switch leaves the daemon running for the relaunched instance, which stops it at its own quit.
       await (chosen.gameSwitch === null
         ? launcherQuit()
         : chosen.gameSwitch.daemonQuit(launcherQuit));

@@ -1,5 +1,5 @@
-// The PoE2 adapter (S21 "The adapter seam", R3; Adapter pattern): EE2's host and price-check settings as the price
-// panel's PriceGameAdapter. The body is the old door's: game poe2, the item text, EE2's coreCurrency read at each ask
+// The PoE2 adapter (Adapter pattern): EE2's host and price-check settings as the price
+// panel's PriceGameAdapter. The body: game poe2, the item text, EE2's coreCurrency read at each ask
 // (so a switch asks again), the resolved unique when there is one; the unit words are PoE2's own.
 import {
   progressEventOf,

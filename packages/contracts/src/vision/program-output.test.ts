@@ -1,4 +1,4 @@
-// @layer unit. S39 "The program's contract": every stdout line of the shared fixture parses, every invalid line is refused and the error codes are the fixture's, in its order.
+// @layer unit. Every stdout line of the shared fixture parses, every invalid line is refused and the error codes are the fixture's, in its order.
 import { readFixture } from '@exile-workbench/config/testing';
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';

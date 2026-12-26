@@ -1,4 +1,4 @@
-// navOf (S14 R21): the nav of the current game. Sections in HUB_SECTIONS order, each screen with a SCREENS entry in SCREENS line order, a screen hidden when its games lack the game, a section hidden when it shows none.
+// navOf: the nav of the current game. Sections in HUB_SECTIONS order, each screen with a SCREENS entry in SCREENS line order, a screen hidden when its games lack the game, a section hidden when it shows none.
 import {
   HUB_SECTIONS,
   type HubGame,

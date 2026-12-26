@@ -1,4 +1,4 @@
-// @layer unit. S5 R15: a paid run answer is served from memory while its op waits or after R7 refused it, 50 at most, dropped at its commit.
+// @layer unit. A paid run answer is served from memory while its op waits or after the queue refused it, 50 at most, dropped at its commit.
 import { describe, expect, it } from 'vitest';
 import { itemHash, LeagueIdSchema } from '@exile-workbench/contracts';
 import { FakeMonoClock, FakeWallClock, fakeStoreClocks } from '../../testing/fake-clocks.ts';
@@ -102,7 +102,7 @@ describe('memory hits', () => {
     expect(h.writer.state().queued).toBe(3);
     expect(h.pricing.cachedAnswer(question('paid'))).toEqual({
       ok: true,
-      // D4: a held answer has no row, so a replay of it records replayOf null.
+      // A held answer has no row, so a replay of it records replayOf null.
       value: {
         rowId: null,
         ts: NOW,
@@ -132,7 +132,7 @@ describe('memory hits', () => {
       value: { fromMemory: true },
     });
 
-    // Their first attempt is the retry: each settles Err there and stays queued (R13).
+    // Their first attempt is the retry: each settles Err there and stays queued.
     await h.mono.advanceAsync(RETRY_MS);
     for (const result of await Promise.all(newer)) {
       expect(result).toMatchObject({ ok: false, error: { code: 'store.write' } });

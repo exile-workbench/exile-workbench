@@ -1,4 +1,4 @@
-// The paid-ask test doubles (S6 R23, S12a R31, S23): an in-memory price_checks with R14's filter, a counting trade2 facade, a store health, a reply status and a stored PoE1 pass.
+// The paid-ask test doubles: an in-memory price_checks with the filter, a counting trade2 facade, a store health, a reply status and a stored PoE1 pass.
 import type { Result, StoreHealth } from '@exile-workbench/contracts';
 import type { Pricing } from '@exile-workbench/store';
 import type { Trade2Client } from '@exile-workbench/trade';
@@ -10,7 +10,7 @@ const unused = (): never => {
   throw new Error('not used');
 };
 
-/** S5's price_checks in memory: R14's query over the rows recordAsk wrote. */
+/** The store's price_checks in memory: the query over the rows recordAsk wrote. */
 export const memoryStore = (opts: { readonly readFails: boolean; readonly nowMs: number }) => {
   const rows: Row[] = [];
   const pricing: Pick<Pricing, 'recordAsk' | 'cachedAnswer'> = {
@@ -29,7 +29,7 @@ export const memoryStore = (opts: { readonly readFails: boolean; readonly nowMs:
             row.kind === 'run' &&
             row.league === q.league &&
             row.rung0Hash === q.rung0Hash &&
-            // S12a R31: the rules version and the own-accounts key, as queryCached filters them.
+            // The rules version and the own-accounts key, as queryCached filters them.
             row.rulesV === q.rulesV &&
             row.ownKey === q.ownKey &&
             (row.status === 'ok' || row.status === 'insufficient_data') &&
@@ -61,7 +61,7 @@ export const memoryStore = (opts: { readonly readFails: boolean; readonly nowMs:
   return { rows, pricing };
 };
 
-/** S3's facade: every search and fetch is a grant, counted. */
+/** The trade client's facade: every search and fetch is a grant, counted. */
 export const countingTrade2 = (): {
   readonly client: Trade2Client;
   readonly grants: () => number;

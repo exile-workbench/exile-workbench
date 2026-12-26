@@ -1,5 +1,5 @@
 // @layer budget (one patched EE2 tree and one esbuild bundle of its widget registry: over the module cap by the tree copy).
-// S6 R13, R31 on the patched EE2 tree: ee2/0003's widget registry hands ew-price-panel its host (setPanelHost), whose auto-copy goes through MainProcess.sendEvent as a set-clipboard user action IpcUserAction carries.
+// On the patched EE2 tree: ee2/0003's widget registry hands ew-price-panel its host (setPanelHost), whose auto-copy goes through MainProcess.sendEvent as a set-clipboard user action IpcUserAction carries.
 import { readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';

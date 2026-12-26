@@ -1,7 +1,6 @@
 // @layer unit. The publisher's maintenance window (live 11.12.2026: 502s and 403s for about 12 hours before a release)
-// through S3's client over S2's real bank on a fake clock: nothing it leaves behind (gate, strike, incident, session
-// verdict, persisted row) holds the first price search once the site answers 200 again, restart or not (S2 R13, R16,
-// R27; S3 R10, R11, R25). One outage is run once per file; every test reads it and never changes it.
+// through the client over the real bank on a fake clock: nothing it leaves behind (gate, strike, incident, session
+// verdict, persisted row) holds the first price search once the site answers 200 again, restart or not. One outage is run once per file; every test reads it and never changes it.
 import { readFixture } from '@exile-workbench/config/testing';
 import { parseJson, type Priority, type Result } from '@exile-workbench/contracts';
 import { beforeAll, describe, expect, it } from 'vitest';
@@ -18,7 +17,7 @@ import { createFakeTransport, createMemoryArchive, fakeSession } from './testing
 const MINUTE_MS = 60_000;
 const HOUR_MS = 3_600_000;
 const OUTAGE_HOURS = 12;
-/** A background search every 5 min (12 an hour, over S2 R16's 8) and a click every 30 min. */
+/** A background search every 5 min (12 an hour, over the ceiling of 8) and a click every 30 min. */
 const STEP_MINUTES = 5;
 const CLICK_EVERY_MINUTES = 30;
 const LEAGUE = 'Forbidden Rites';

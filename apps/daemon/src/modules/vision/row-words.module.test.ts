@@ -1,4 +1,4 @@
-// @layer module. S39 R17, R19: what a row of the list says beside its price: a few words a label has room for, never the price window's sentences, and the two drawn lists of the overlay's pictures held equal to the module's own answers.
+// @layer module. What a row of the list says beside its price: a few words a label has room for, never the price window's sentences, and the two drawn lists of the overlay's pictures held equal to the module's own answers.
 import { readFixture } from '@exile-workbench/config/testing';
 import { parseJsonText } from '@exile-workbench/contracts';
 import { afterEach, describe, expect, it } from 'vitest';
@@ -18,7 +18,7 @@ const DRAWN: readonly string[] = [
   '3x Rune of Reach',
   '4x Chaos Orb',
 ] as const;
-/** The user's list of 25.12.2026. */
+/** A list as the game draws it. */
 const DRAWN_GEMS: readonly string[] = [
   'Verisium Pile',
   'Skill: Rain of Blades',

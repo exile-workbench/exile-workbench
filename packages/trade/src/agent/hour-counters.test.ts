@@ -1,4 +1,4 @@
-// @layer unit. S34 R9, AC9: the doors' searches and fetches over the rolling hour, pruned on every add and read, at most 10000 instants.
+// @layer unit. The doors' searches and fetches over the rolling hour, pruned on every add and read, at most 10000 instants.
 import { describe, expect, it } from 'vitest';
 import { createHourCounter } from './hour-counters.ts';
 

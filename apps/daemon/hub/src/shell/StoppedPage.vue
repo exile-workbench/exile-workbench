@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// StoppedPage (S14 R26): what stands in the page's place after Stop daemon. It asks for the daemon every 2 s while the tab shows, and on Retry, and loads the page anew once one answers: the new daemon may be another version.
+// StoppedPage: what stands in the page's place after Stop daemon. It asks for the daemon every 2 s while the tab shows, and on Retry, and loads the page anew once one answers: the new daemon may be another version.
 import { StatusSchema } from '@exile-workbench/contracts';
 import { Button } from '@exile-workbench/ui/components/button';
 import { onMounted, onUnmounted, ref } from 'vue';

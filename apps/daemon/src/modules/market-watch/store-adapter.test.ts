@@ -1,4 +1,4 @@
-// @layer unit (hand-built fakes of the peer and the stores). S12b R1, R22: the shop through the peer, the rows through the price store API.
+// @layer unit (hand-built fakes of the peer and the stores). The shop through the peer, the rows through the price store API.
 import { describe, expect, it } from 'vitest';
 import { LeagueIdSchema, ListingIdSchema, type Result } from '@exile-workbench/contracts';
 import type {

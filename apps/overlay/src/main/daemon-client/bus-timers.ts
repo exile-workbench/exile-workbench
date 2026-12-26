@@ -1,8 +1,7 @@
-// The bus's numbered timers over the clock adapter's cancellable `after`, moved out of mount.ts unchanged (its line cap).
+// The bus's numbered timers over the clock adapter's cancellable `after`.
 import type { Clock } from '../../adapters/clock.ts';
 import type { createDaemonBus } from './bus.ts';
 
-/** The bus's numbered timers over the clock adapter's cancellable `after`. */
 export const timerTable = (
   clock: Pick<Clock, 'after'>,
 ): Pick<Parameters<typeof createDaemonBus>[0], 'setTimer' | 'clearTimer'> => {

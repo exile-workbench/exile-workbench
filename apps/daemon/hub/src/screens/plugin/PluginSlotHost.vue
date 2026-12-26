@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// PluginSlotHost (S48 R31-R33): the routed screen, or in its place the view of the plugin GET /v1/plugins gives the screen's slot to. A screen with no slot reads nothing and goes straight to ScreenHost.
+// PluginSlotHost: the routed screen, or in its place the view of the plugin GET /v1/plugins gives the screen's slot to. A screen with no slot reads nothing and goes straight to ScreenHost.
 import type { HubGame } from '@exile-workbench/contracts';
 import { slotOfScreen, type PluginView } from '@exile-workbench/contracts/plugins';
 import { computed, type Component } from 'vue';

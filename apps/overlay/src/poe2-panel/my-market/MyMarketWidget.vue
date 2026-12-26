@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// PoE2's My Market widget (S20 R29-R31): the user's listings in EE2's widget frame, in the words, cells and order of the Hub's My market (the contracts' my-market-view), every group one under the other so no click hides a listing. ee2/0003 registers it by this path.
+// PoE2's My Market widget: the user's listings in EE2's widget frame, in the words, cells and order of the Hub's My market (the contracts' my-market-view), every group one under the other so no click hides a listing. ee2/0003 registers it by this path.
 import { fmtClock } from '@exile-workbench/contracts/time-text';
 import { noLeagueText } from '@exile-workbench/contracts/header-league';
 import {

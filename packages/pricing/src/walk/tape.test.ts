@@ -1,4 +1,4 @@
-// @layer unit. S4 R41: tape rows numbered from 1 in send order, rungs kept in order.
+// @layer unit. Tape rows numbered from 1 in send order, rungs kept in order.
 import { describe, expect, it } from 'vitest';
 import { newRunState } from './state.ts';
 import { recordRung, recordStep } from './tape.ts';

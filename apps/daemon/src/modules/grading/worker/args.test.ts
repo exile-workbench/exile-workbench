@@ -1,4 +1,4 @@
-// @layer unit. S18 R3, AC3: the grading worker's strict arguments.
+// @layer unit. The grading worker's strict arguments.
 import { describe, expect, it } from 'vitest';
 import { parseArgs } from './args.ts';
 

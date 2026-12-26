@@ -1,4 +1,4 @@
-// @layer unit. S13 R26, AC44: a run with liquidity an empty view is the M1 run, step for step, on the fixed seed
+// @layer unit. A run with liquidity an empty view is the run without one, step for step, on the fixed seed
 // fast-check prints on failure.
 import { LeagueIdSchema, type PriceRun } from '@exile-workbench/contracts';
 import fc from 'fast-check';

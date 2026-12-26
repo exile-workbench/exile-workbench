@@ -1,4 +1,4 @@
-// Adapter: Windows' count of clipboard changes and whether a text lies there, read in process from user32 through koffi (S6 R55): a call takes 0.3 us, opens no clipboard and reads no content. Exports createClipboardChanges.
+// Adapter: Windows' count of clipboard changes and whether a text lies there, read in process from user32 through koffi: a call takes 0.3 us, opens no clipboard and reads no content. Exports createClipboardChanges.
 import type { Result } from '@exile-workbench/contracts';
 import { failureOf } from '../main/error-text.ts';
 import type { ClipboardChanges } from '../main/item-copy.ts';
@@ -28,7 +28,7 @@ const bindWin32 = (loaded: unknown): ClipboardChanges => {
 
 /**
  * The count, or why it cannot be bound. `loadKoffi` runs inside the guard: a koffi that does not load never fails the start.
- * @public imported by the patched HostClipboard.ts (apt/0004), outside knip's view.
+ * The patched HostClipboard.ts (apt/0004) imports it.
  */
 export const createClipboardChanges = (
   loadKoffi: () => unknown = builtKoffi,

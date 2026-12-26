@@ -1,4 +1,4 @@
-// @layer unit. The shop-watch peer (S12a R18, R26, R27, AC19, AC27, AC28): memory answers, the store only for listings.
+// @layer unit. The shop-watch peer: memory answers, the store only for listings.
 import { LeagueIdSchema, type Result } from '@exile-workbench/contracts';
 import type {
   RecordedPoll,

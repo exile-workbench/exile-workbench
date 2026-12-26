@@ -1,4 +1,4 @@
-// R31-R34, R36, R38: the finish (`src/Ladder/Suggest/SuggestLadder.Tail.cs:113-252`,
+// The finish (`src/Ladder/Suggest/SuggestLadder.Tail.cs:113-252`,
 // `src/Workers/AgentPricer.cs:618-687`). The strict anchor over the final page, the thin rule, the floor rule and
 // the wire rule (price iff ok, a withheld band as `info`), and the identity the run is a check of.
 import type {
@@ -25,7 +25,7 @@ import type { Finished } from './tail.ts';
 /** The floor's cheapest asks (`SuggestLadder.Tail.cs:164-167`). */
 const FLOOR_ASKS = 5;
 
-/** What the run is a check of (R41): the anchor snapshot on a floor, the final rung otherwise. */
+/** What the run is a check of: the anchor snapshot on a floor, the final rung otherwise. */
 type RunIdentity = {
   readonly queryBody: string | null;
   readonly modVector: readonly ModVectorEntry[];
@@ -37,7 +37,7 @@ type RunIdentity = {
 /** The numbers `assembleRun` copies. `summary` is the headline page's: the anchor page's strangers on a floor. */
 export type Finish = RunIdentity & {
   readonly status: PriceStatus;
-  /** Chaos, `band.low` iff `ok` (R34). */
+  /** Chaos, `band.low` iff `ok`. */
   readonly price: number | null;
   readonly basis: PriceBasis | null;
   readonly band: Band | null;
@@ -80,11 +80,11 @@ const chaosBand = (band: { readonly low: number; readonly high: number }): Band 
   high: ChaosSchema.parse(band.high),
 });
 
-/** R32's reason, pluralised as the old door wrote it (`AgentPricer.cs:626-628`). */
+/** The reason, pluralised as the old door wrote it (`AgentPricer.cs:626-628`). */
 const thinReason = (n: number): string =>
   `too few identical items: other players list ${String(n)} with every modifier of yours`;
 
-/** R38: no market is a run with nothing priced and its warnings. */
+/** No market is a run with nothing priced and its warnings. */
 const noMarket = (finished: Extract<Finished, { kind: 'no-market' }>, state: RunState): Finish => ({
   status: 'no-market',
   price: null,
@@ -104,7 +104,7 @@ const noMarket = (finished: Extract<Finished, { kind: 'no-market' }>, state: Run
   totalMatching: 0,
 });
 
-/** R31: the anchor applies only when the run relaxed past it, compared by request text. */
+/** The anchor applies only when the run relaxed past it, compared by request text. */
 const strictAnchorOf = (
   state: RunState,
   over: {
@@ -132,7 +132,7 @@ const strictAnchorOf = (
   };
 };
 
-/** R33: the final page as the floor; its numbers never become the headline. */
+/** The final page as the floor; its numbers never become the headline. */
 const floorOf = (state: RunState, summary: Summary): Floor | null => {
   if (!state.floorMode || state.anchor === null || summary.band === null) {
     return null;
@@ -155,7 +155,7 @@ const floorOf = (state: RunState, summary: Summary): Floor | null => {
   };
 };
 
-/** R41: the anchor snapshot on a floor (`SuggestLadder.Tail.cs:177-180`), the final rung otherwise. */
+/** The anchor snapshot on a floor (`SuggestLadder.Tail.cs:177-180`), the final rung otherwise. */
 const identityOf = (
   state: RunState,
   rung: HeldRung,
@@ -180,8 +180,8 @@ const identityOf = (
 type Headline = Pick<Finish, 'status' | 'price' | 'basis' | 'band' | 'info'>;
 
 /**
- * R32, R34 (`AgentPricer.cs:618-687`), D-173: a thin applied anchor sets no price and builds no range from its
- * identical asks: `info` names them beside the similar items' market (R31's relaxed band), with its reason.
+ * As `AgentPricer.cs:618-687`: a thin applied anchor sets no price and builds no range from its
+ * identical asks: `info` names them beside the similar items' market (the relaxed band), with its reason.
  * `price` is `band.low` iff the status is `ok`.
  */
 const headlineOf = (over: {
@@ -195,7 +195,7 @@ const headlineOf = (over: {
 }): Headline => {
   const { held, summary, relaxed, identical } = over;
   const thin = identical !== null && anchorBelowQuorum(identical.length) ? identical : null;
-  // R29 (ADR-0011): a stale page withholds nothing, its old market line rides in the page's warnings.
+  // A stale page withholds nothing, its old market line rides in the page's warnings.
   const reasons = thin === null ? [] : [thinReason(thin.length)];
   const status = thin === null ? summary.status : 'insufficient_data';
   const band = reasons.length > 0 || held === null ? null : chaosBand(held);

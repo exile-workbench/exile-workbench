@@ -1,4 +1,4 @@
-// The e2e harness's view of what reached the temp daemon (S32 AC12, AC13): a loopback proxy on port 0 in front of the daemon that forwards every request unchanged but its Host, and records each request's method, path, body and the daemon's status and answer. The extension is paired with the proxy's origin. Exports startRecordingProxy.
+// The e2e harness's view of what reached the temp daemon: a loopback proxy on port 0 in front of the daemon that forwards every request unchanged but its Host, and records each request's method, path, body and the daemon's status and answer. The extension is paired with the proxy's origin.
 import { createServer, request, type IncomingMessage, type ServerResponse } from 'node:http';
 import { closeServer, listenLoopback } from '@exile-workbench/config/testing';
 

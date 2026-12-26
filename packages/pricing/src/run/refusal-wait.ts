@@ -1,4 +1,4 @@
-// R44, R44a: one walk command sent through `deps`, with the run's one waited refusal. Search and fetch share
+// One walk command sent through `deps`, with the run's one waited refusal. Search and fetch share
 // the wait. The walk counted the command before yielding it, so the resend adds nothing to the spend.
 // An answer handed back that still classifies as `wait` was not waited: the driver ends the run `budget`.
 import type { ListingId } from '@exile-workbench/contracts';
@@ -19,7 +19,7 @@ const send = async (command: Command, ctx: WaitContext): Promise<Answer> =>
     ? ctx.deps.search(command.text, ctx.signal)
     : ctx.deps.fetch(command.queryId, command.ids, ctx.signal);
 
-/** R44: a wait is left, a paid call came before this one (already counted), and the ask fits. */
+/** A wait is left, a paid call came before this one (already counted), and the ask fits. */
 const canWait = (
   state: WaitContext['state'],
   retryAfterMs: number | null,
@@ -33,7 +33,7 @@ const canWait = (
   );
 };
 
-/** R44a: the stopped page joined with the resend of its `unasked` ids, in the requested order. */
+/** The stopped page joined with the resend of its `unasked` ids, in the requested order. */
 const joinResend = (
   requestedIds: readonly ListingId[],
   first: Trade2FetchOutcome,

@@ -1,4 +1,4 @@
-// @layer e2e. S45 AC1, AC3, AC7, AC9, AC11: `plan` on corpus builds in a real PoB: greedy steps each the best of its own list, the whole plan measured as one state, the path to a keystone node by node, a respec within `swap`, a cluster passive like any other, and PoE1 as PoE2.
+// @layer e2e. `plan` on corpus builds in a real PoB: greedy steps each the best of its own list, the whole plan measured as one state, the path to a keystone node by node, a respec within `swap`, a cluster passive like any other, and PoE1 as PoE2.
 import { loadScaledMs } from '@exile-workbench/config/testing';
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';
@@ -6,7 +6,7 @@ import { fileOf, xmlOf } from './corpus.testkit.ts';
 import { sharedPobs, type Opened } from './pob.testkit.ts';
 
 const shared = sharedPobs();
-// PoB numbers the passives of a cluster jewel from 65536 up (P1:Classes/PassiveSpec.lua:574).
+// PoB numbers the passives of a cluster jewel from 65536 up (vendor/pob1/src/Classes/PassiveSpec.lua:574).
 const CLUSTER_IDS = 65_536;
 const PLAN_MS = loadScaledMs(240_000);
 

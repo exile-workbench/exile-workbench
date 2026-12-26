@@ -1,4 +1,4 @@
-// The trade client facade per game (S3 R1, R5, R12, R22, R23, R25; S22 R1-R5): validates each call, then hands it to the
+// The trade client facade per game: validates each call, then hands it to the
 // single-request pipeline, the fetch chunk scheduler or the leagues and trade-data memory caches.
 import type {
   Game,
@@ -57,13 +57,13 @@ import {
   validateSearchBody,
 } from './validate.ts';
 
-/** What the composition root hands the client (ADR-0003: consumer-declared function types). No league: R23. */
+/** What the composition root hands the client (ADR-0003: consumer-declared function types). No league: each call names its own. */
 export type Trade2ClientDeps = {
   readonly acquire: AcquireGrant;
   readonly observe: ObserveAnswer;
-  /** The transport the root built (S2 X14). */
+  /** The transport the root built. */
   readonly transport: TradeTransport;
-  /** S27 R15: the other transports a chooser may name, and the chooser. Absent = today's one transport. */
+  /** The other transports a chooser may name, and the chooser. Absent = today's one transport. */
   readonly others?: readonly TradeTransport[];
   readonly choose?: TransportChooser;
   readonly session: SessionSource;
@@ -73,27 +73,27 @@ export type Trade2ClientDeps = {
   readonly clock: { readonly mono: MonotonicClock; readonly wall: WallClock };
   /** A unique record id per sent request. */
   readonly rng: () => string;
-  /** `userAgentOf({ version, contact })`, the header the transport sends (R2). */
+  /** `userAgentOf({ version, contact })`, the header the transport sends. */
   readonly userAgent: string;
   readonly log: Pick<BankLog, 'warn'>;
 };
 
 export type Trade2Client = {
   search: (input: SearchInput) => Promise<ClientResult<Trade2SearchResult>>;
-  /** Each listing's page ref is `null` when that page's append failed (R21), so the arrays stay aligned. */
+  /** Each listing's page ref is `null` when that page's append failed, so the arrays stay aligned. */
   fetch: (input: FetchInput) => Promise<ClientResult<Trade2FetchOutcome>>;
   exchange: (input: ExchangeInput) => Promise<ClientResult<Trade2ExchangeResult>>;
   leagues: (input: LeaguesInput) => Promise<ClientResult<Trade2LeaguesResult>>;
   tradeData: (input: TradeDataInput) => Promise<ClientResult<Trade2DataResult>>;
-  /** From memory, no I/O (R25). */
+  /** From memory, no I/O. */
   status: () => ClientStatus;
-  /** The user saved a new cookie: `status().session` reads `unknown` until the next answer (R25). */
+  /** The user saved a new cookie: `status().session` reads `unknown` until the next answer. */
   sessionSaved: () => void;
-  /** S12a R4: the own-shop search, the one body this client builds (`status: any`, the account filter). */
+  /** The own-shop search, the one body this client builds (`status: any`, the account filter). */
   ownShopSearch: (input: OwnShopSearchInput) => Promise<ClientResult<Trade2SearchResult>>;
-  /** S12c R3: the merchant history, one send per call, no cache. */
+  /** The merchant history, one send per call, no cache. */
   history: (input: HistoryInput) => Promise<HistoryResult>;
-  /** S16 R24: `GET /my-account` as the session's own page text, family `trade-data`, never following a redirect. */
+  /** `GET /my-account` as the session's own page text, family `trade-data`, never following a redirect. */
   account: (input: CallInput) => Promise<ClientResult<string>>;
 };
 
@@ -125,7 +125,7 @@ const createSearch =
       signal: input.signal,
       ...(input.acquireSignal === undefined ? {} : { acquireSignal: input.acquireSignal }),
       ...hooksOf(input),
-      // R5: the body text exactly as given, never re-serialized.
+      // The body text exactly as given, never re-serialized.
       request: { method: 'POST', path: path.value, body: body.value },
       league: league.value,
       queryId: null,
@@ -168,7 +168,7 @@ const createExchange =
       priority: input.priority,
       origin: input.origin,
       signal: input.signal,
-      // R22: the body text exactly as given, never re-serialized.
+      // The body text exactly as given, never re-serialized.
       request: { method: 'POST', path: path.value, body: body.value },
       league: league.value,
       queryId: null,
@@ -214,7 +214,7 @@ const createFetch =
     });
   };
 
-/** R26: one GET in family `trade-data`, no league, no query id. */
+/** One GET in family `trade-data`, no league, no query id. */
 const readData = async <K extends 'leagues' | 'trade-data'>(
   deps: SendDeps,
   target: { readonly kind: K; readonly path: string },
@@ -235,7 +235,7 @@ const readData = async <K extends 'leagues' | 'trade-data'>(
   return { result: sent.result, archived: sent.archived };
 };
 
-/** One client instance's state and send deps: the game rides on every record (S22 R7), absent = poe2. */
+/** One client instance's state and send deps: the game rides on every record, absent = poe2. */
 const instanceOf = (
   deps: Trade2ClientDeps,
   game?: Game,
@@ -262,7 +262,7 @@ const instanceOf = (
   return { state, sendDeps };
 };
 
-/** The client: no default league anywhere (R23), one state and two memory caches per instance. */
+/** The client: no default league anywhere, one state and two memory caches per instance. */
 export const createTrade2Client = (deps: Trade2ClientDeps): Trade2Client => {
   const { state, sendDeps } = instanceOf(deps);
   const leaguesCache = createMemoCache<'leagues', Trade2LeaguesAnswer>({
@@ -311,32 +311,32 @@ export const createTrade2Client = (deps: Trade2ClientDeps): Trade2Client => {
 };
 
 /**
- * S22, S28 R1: the PoE1 client, the trade2 facade's search, fetch, exchange, own-shop search, history and status
- * over PoE1's paths, and PoE1's leagues list. No trade data or account read (S22 scope.out).
+ * The PoE1 client, the trade2 facade's search, fetch, exchange, own-shop search, history and status
+ * over PoE1's paths, and PoE1's leagues list. No trade data or account read.
  */
 export type Poe1TradeClient = Pick<
   Trade2Client,
   'search' | 'fetch' | 'exchange' | 'ownShopSearch' | 'history' | 'status' | 'sessionSaved'
 > & {
-  /** R5: one request per 3 600 000 ms (300 000 ms while no challenge league is listed), one shared in-flight read, GGG's order kept. */
+  /** One request per 3 600 000 ms (300 000 ms while no challenge league is listed), one shared in-flight read, GGG's order kept. */
   readonly leagues: (input: LeaguesInput) => Promise<ClientResult<Poe1LeaguesResult>>;
-  /** S29 R7: the user's stash, the tab list and one tab's items, one send per call. */
+  /** The user's stash, the tab list and one tab's items, one send per call. */
   readonly stashTabs: (input: StashInput) => Promise<StashResult>;
   /**
-   * S35 R2: the character window (list, items, passives), one send per call, GGG's text verbatim on a 200. Optional in
+   * The character window (list, items, passives), one send per call, GGG's text verbatim on a 200. Optional in
    * the type only, for the hand-built clients of other modules' tests: the client always sets it.
    */
   readonly characterWindow?: (input: CharacterWindowInput) => Promise<ClientResult<string>>;
 };
 
-/** S35 R2: `character` names the character of the two halves, null on the list. */
+/** `character` names the character of the two halves, null on the list. */
 type CharacterWindowInput = CallInput & {
   readonly kind: CharacterWindowKind;
   readonly account: string;
   readonly character: string | null;
 };
 
-/** S35 R2: one `sendOne` per call on the stash call's host and session; the path names the account, so home only. */
+/** One `sendOne` per call on the stash call's host and session; the path names the account, so home only. */
 const createCharacterWindow =
   (deps: SendDeps): NonNullable<Poe1TradeClient['characterWindow']> =>
   async (input) => {
@@ -372,7 +372,7 @@ type TradeClients = { readonly poe1: Poe1TradeClient; readonly poe2: Trade2Clien
 /** The client of a game: PoE2's is today's trade2 client. */
 export type TradeClientOf<G extends Game> = TradeClients[G];
 
-/** R1, R5: PoE1's facade over the same pipeline, every record `poe1`, the leagues list parsed by `PoeLeaguesAnswer`. */
+/** PoE1's facade over the same pipeline, every record `poe1`, the leagues list parsed by `PoeLeaguesAnswer`. */
 const createPoe1Client = (deps: Trade2ClientDeps): Poe1TradeClient => {
   const { state, sendDeps } = instanceOf(deps, 'poe1');
   const leaguesCache = createMemoCache<'leagues', PoeLeaguesAnswer>({
@@ -412,7 +412,7 @@ const createPoe1Client = (deps: Trade2ClientDeps): Poe1TradeClient => {
   };
 };
 
-/** S22 R1, R9: one client per game over the same deps (one bank, guard, session and transport). */
+/** One client per game over the same deps (one bank, guard, session and transport). */
 export const createTradeClient = <G extends Game>(
   deps: Trade2ClientDeps,
   opts: { readonly game: G },

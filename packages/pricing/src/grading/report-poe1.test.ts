@@ -1,4 +1,4 @@
-// @layer unit. S30 R7: the report names its game: poe1 when asked, poe2 when absent, anything else fails the schema.
+// @layer unit. The report names its game: poe1 when asked, poe2 when absent, anything else fails the schema.
 import { describe, expect, it } from 'vitest';
 import { buildReport, GradeReportSchema } from './report.ts';
 

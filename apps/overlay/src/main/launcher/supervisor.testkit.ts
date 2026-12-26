@@ -1,4 +1,4 @@
-// Test kit of the supervisor tests (S16 R26-R32): a fake daemon process, a fake network and a fake clock. Test code only.
+// Test kit of the supervisor tests: a fake daemon process, a fake network and a fake clock. Test code only.
 import { win32 } from 'node:path';
 import { parseJsonText } from '@exile-workbench/contracts';
 import { DAEMON_RESTART_EXIT_CODE } from '@exile-workbench/contracts/daemon-place';
@@ -77,11 +77,6 @@ export const exitOf = (code: number | null, stderr = ''): DaemonExit => ({
   error: null,
 });
 
-/**
- * One fake daemon: `up` answers /status (ready once the clock passes `readyAt`), `down` refuses the connection. Each
- * spawn calls `onSpawn`, which decides how that process behaves; POST /shutdown exits the current process with 0,
- * POST /restart with 75 (S7 R8a).
- */
 /** What a spawn script may change: the fake daemon's answers and its log. */
 export type Scene = {
   readonly now: () => number;
@@ -300,6 +295,11 @@ const reusedProcess = (setup: Setup, now: () => number) => {
   };
 };
 
+/**
+ * One fake daemon: `up` answers /status (ready once the clock passes `readyAt`), `down` refuses the connection. Each
+ * spawn calls `onSpawn`, which decides how that process behaves; POST /shutdown exits the current process with 0,
+ * POST /restart with 75.
+ */
 export const world = (setup: Setup) => {
   const clock = fakeClock();
   const lines: string[] = [];

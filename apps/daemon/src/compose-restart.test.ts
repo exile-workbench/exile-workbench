@@ -1,4 +1,4 @@
-// @layer unit. S7 R8a (amended 19.12.2026): an asked-for restart exits 75 whether its close was clean or a closer failed (the failure is still named), and 1 only after a fatal; a shutdown whose closer fails still exits 1.
+// @layer unit. An asked-for restart exits 75 whether its close was clean or a closer failed (the failure is still named), and 1 only after a fatal; a shutdown whose closer fails still exits 1.
 import { DAEMON_RESTART_EXIT_CODE } from '@exile-workbench/contracts/daemon-place';
 import { describe, expect, it } from 'vitest';
 import { createLife } from './compose-life.ts';

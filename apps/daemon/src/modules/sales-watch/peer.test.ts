@@ -1,4 +1,4 @@
-// @layer unit. S12c R15, R16 / AC18, AC19: the one sold rule and the salesWatch peer over a fake store and a fake shop-watch peer.
+// @layer unit. The one sold rule and the salesWatch peer over a fake store and a fake shop-watch peer.
 import {
   LeagueIdSchema,
   ListingIdSchema,

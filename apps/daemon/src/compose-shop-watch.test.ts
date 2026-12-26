@@ -1,4 +1,4 @@
-// @layer module. S12a R2, AC36: the composed daemon (runMain) over a temp data folder and a fake transport registers
+// @layer module. The composed daemon (runMain) over a temp data folder and a fake transport registers
 // shop-watch after jobs and trade, lists its worker row, provides the shopWatch peer and sends nothing on a run.
 // eslint-disable-next-line no-restricted-imports -- the test builds and removes its own temp data folder, writes its settings and reads its token
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';

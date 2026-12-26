@@ -1,4 +1,4 @@
-// S28 R4a: a PoE1 listing's plain copy as the Advanced Mod Descriptions text APT reads (Adapter): each mod's lines stand
+// A PoE1 listing's plain copy as the Advanced Mod Descriptions text APT reads (Adapter): each mod's lines stand
 // together at its first line's place under the header and ranges its own mod object names, and a line no mod object describes
 // refuses the listing: advancedTextOf. The headers are reconstructed, not checked against an in-game Ctrl+Alt+C copy of the same item.
 import type { Result } from '@exile-workbench/contracts';

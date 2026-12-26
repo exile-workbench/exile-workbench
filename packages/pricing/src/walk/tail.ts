@@ -1,6 +1,6 @@
-// R24, R37, R38: the tail (`src/Ladder/Suggest/SuggestLadder.Tail.cs:25-111`). No held search or a held total of 0
+// The tail (`src/Ladder/Suggest/SuggestLadder.Tail.cs:25-111`). No held search or a held total of 0
 // is no market. Otherwise the held rung's first `FETCH_LIMIT` ids are the final page, from a page the run already
-// holds (0 fetches) or one fetch, checked for asks the site's currency order hides (R48). A page with no convertible
+// holds (0 fetches) or one fetch, checked for asks the site's currency order hides. A page with no convertible
 // stranger ask is no market with the sentence naming why.
 import type { Trade2Listing } from '@exile-workbench/contracts';
 import { isMine, ownListings } from '../band/own-listings.ts';
@@ -13,22 +13,22 @@ import { fetchStep } from './commands.ts';
 import { sweepRung, type SweepContext } from './currency-sweep.ts';
 import type { RunState } from './state.ts';
 
-/** R38's line when no other line applies. */
+/** The line when no other line applies. */
 export const NO_MARKET_WARNING = 'No market: nothing comparable is listed right now.';
 
 /** The summary context and the rung the walk ends on: null when no search answered with a query id. */
 type TailContext = SummaryContext &
   Pick<SweepContext, 'fallbackPending'> & {
     readonly held: HeldRung | null;
-    /** The exact path's smaller page (R39), `FETCH_LIMIT` when absent. */
+    /** The exact path's smaller page, `FETCH_LIMIT` when absent. */
     readonly pageSize?: number;
     /** Told each page with a priced stranger: the fetched one before its sweep, then the final one. */
     readonly onPriced?: (page: readonly Trade2Listing[]) => void;
   };
 
 /**
- * `no-market`: a `PriceRun`, never a refusal (R38), with its warnings. `priced`: the final page of `rung`.
- * `fetch-failed`: the final fetch failed, the walk reads `answer` by R40 (`classify(answer, 'fetch', gateMs)`).
+ * `no-market`: a `PriceRun`, never a refusal, with its warnings. `priced`: the final page of `rung`.
+ * `fetch-failed`: the final fetch failed, the walk reads `answer` (`classify(answer, 'fetch', gateMs)`).
  */
 export type Finished =
   | {
@@ -42,7 +42,7 @@ export type Finished =
 /** First-seen order, each once (`SuggestLadder.Tail.cs:100-103`, `Distinct(StringComparer.Ordinal)`). */
 const distinct = (values: readonly string[]): string[] => [...new Set(values)];
 
-/** R37: why a page with no convertible stranger ask prices nothing; both counts are pre-exclusion. */
+/** Why a page with no convertible stranger ask prices nothing; both counts are pre-exclusion. */
 const emptiedWarnings = (
   page: readonly Trade2Listing[],
   ctx: SummaryContext,
@@ -98,7 +98,7 @@ export function* tail(state: RunState, ctx: TailContext): Generator<Command, Fin
   if (hasPricedStranger(page, ctx)) {
     ctx.onPriced?.(page);
   }
-  // The swept page is the rung's from here on: the fallback's anchor reads it too (R31, R39).
+  // The swept page is the rung's from here on: the fallback's anchor reads it too.
   const final = yield* sweepRung(state, { rung, page, size }, ctx);
   state.pages.set(rung.queryId, [...final]);
   if (!hasPricedStranger(final, ctx)) {

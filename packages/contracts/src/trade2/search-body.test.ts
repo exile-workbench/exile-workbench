@@ -1,4 +1,4 @@
-// @layer unit. S1 R7 / AC7: the search body M1 sends carries status securable and sort price asc, at compile time and at parse time.
+// @layer unit. The search body the client sends carries status securable and sort price asc, at compile time and at parse time.
 import { describe, expect, it } from 'vitest';
 import { runCase } from '../../fixtures/mutate.ts';
 import { trade2SearchBodyCase } from '../../fixtures/trade2-search.cases.ts';
@@ -14,7 +14,7 @@ describe('search body', () => {
     };
     const any: Trade2SearchBody = {
       query: {
-        // @ts-expect-error -- R7: a body M1 sends holds only status securable
+        // @ts-expect-error -- a body the client sends holds only status securable
         status: { option: 'any' },
         type: 'Jade Tiara',
       },

@@ -1,13 +1,13 @@
 <script lang="ts">
 import { importAgain } from './plugin-panel.ts';
 
-// ADR-0013, S48 R18: the overlay's one computed import, of a URL overlay main serves after its hash check. One for the
+// ADR-0013: the overlay's one computed import, of a URL overlay main serves after its hash check. One for the
 // page, as the browser's memory of failed imports is.
 const importModule = importAgain(async (url) => import(/* @vite-ignore */ url));
 </script>
 
 <script setup lang="ts">
-// The `ew-plugin-panel` host (S48 D-S48-6, R14, ADR-0013): lists the ready plugin panels of the game through main and
+// The `ew-plugin-panel` host (ADR-0013): lists the ready plugin panels of the game through main and
 // mounts each module in its own card. A module whose import or mount throws shows one sentence and its raw error in its
 // card only. The list is read again when main says the daemon is (re)connected, the one moment its plugins can change,
 // and on a new item after a failure; a panel already drawn stays as it is.

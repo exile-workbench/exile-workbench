@@ -1,4 +1,4 @@
-// @layer module. S2 AC53: an import of S3's bare transport factory outside the composition root fails the lint naming the file.
+// @layer module. An import of the bare transport factory outside the composition root fails the lint naming the file.
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Linter } from 'eslint';
@@ -33,19 +33,19 @@ const PLANTED = {
     "import * as trade from '@exile-workbench/trade';\nexport const { createOwnTransport } = trade;\n",
   destructuredDynamic:
     "export const { createOwnTransport: make } = await import('@exile-workbench/trade');\n",
-  // S8: the poe.ninja transport is bare too.
+  // The poe.ninja transport is bare too.
   ninjaByName: "import { createNinjaTransport } from '@exile-workbench/trade';\n",
   ninjaByPath: "import { NINJA_TIMEOUT_MS } from '../../packages/trade/src/http/ninja.ts';\n",
   ninjaMember:
     "import * as trade from '@exile-workbench/trade';\nexport const make = trade.createNinjaTransport;\n",
-  // S35 R3: the OAuth transport of PoE2 characters is bare too; its requests live apart and stay importable.
+  // The OAuth transport of PoE2 characters is bare too; its requests live apart and stay importable.
   oauthByName: "import { createOAuthTransport } from '@exile-workbench/trade';\n",
   oauthByPath: "import { OAUTH_HOST } from '../../packages/trade/src/http/oauth-transport.ts';\n",
-  // S43 R22: the transport to a build site is bare too.
+  // The transport to a build site is bare too.
   buildSiteByName: "import { createBuildSiteTransport } from '@exile-workbench/trade';\n",
   buildSiteByPath:
     "import { BUILD_SITE_TIMEOUT_MS } from '../../packages/trade/src/http/build-site.ts';\n",
-  // Review W2: a string-keyed read and a filter on the name reach the factory without its identifier.
+  // A string-keyed read and a filter on the name reach the factory without its identifier.
   computedMember:
     "import * as trade from '@exile-workbench/trade';\nexport const make = trade['createOAuthTransport'];\n",
   nameFilter:

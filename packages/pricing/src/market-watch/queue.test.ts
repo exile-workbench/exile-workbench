@@ -1,4 +1,4 @@
-// @layer unit. S12b R2, R3, AC1, AC2: the queue is a stable sort by last_asked_at over the listings R3 leaves in.
+// @layer unit. The queue is a stable sort by last_asked_at over the listings the queue rule leaves in.
 import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { queueOf, REPRICE_WINDOW_MS, type QueueListing, type QueueReads } from './queue.ts';

@@ -1,4 +1,4 @@
-// @layer unit. S4 R48 (AC55-AC61): the currency sweep. The trade site orders currencies by its own ratio, so a cheaper
+// @layer unit. The currency sweep. The trade site orders currencies by its own ratio, so a cheaper
 // listing can lie past the page; the run asks for the suspicious currencies' own cheapest listings before it prices.
 import { CurrencyIdSchema, type Trade2Listing } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';

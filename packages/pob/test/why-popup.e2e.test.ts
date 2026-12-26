@@ -1,4 +1,4 @@
-// @layer e2e. S44 AC4: the lines an answer names against the rows PoB's own window shows over the same number, on every build of the corpus.
+// @layer e2e. The lines an answer names against the rows PoB's own window shows over the same number, on every build of the corpus.
 import { loadScaledMs } from '@exile-workbench/config/testing';
 import type { Game } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';

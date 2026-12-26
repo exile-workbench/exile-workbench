@@ -1,4 +1,4 @@
-// @layer module. S6 AC13 (R18): S4's buildQuery over each corpus PricingInput writes the expected rung0.body byte for byte.
+// @layer module. The pricing run's buildQuery over each corpus PricingInput writes the expected rung0.body byte for byte.
 // eslint-disable-next-line no-restricted-imports -- the test lists the corpus folder, which readFixture cannot
 import { readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -41,7 +41,7 @@ const expectedBody = (name: string): Result<string, string> | null => {
   return typeof rung0.body === 'string' ? { ok: true, value: rung0.body } : null;
 };
 
-/** The body S4's builder writes for one corpus text, or why there is none. */
+/** The body the pricing run's builder writes for one corpus text, or why there is none. */
 const builtBody = (data: GameData, name: string): Result<string, string> => {
   const built = data.buildInput({
     itemText: readFixture(`${FOLDER}/items/${name}`),
@@ -81,7 +81,7 @@ describe('rung0 body', () => {
       .map(({ name, want }) => ({ name, want, got: builtBody(data, name) }))
       .filter(({ want, got }) => JSON.stringify(want) !== JSON.stringify(got))
       .map(({ name, got }) => (got.ok ? name : `${name}: ${got.error}`));
-    // D-EE2-11: the five 1.0-renamed lines EE2 aa52f640 no longer reads.
+    // The five 1.0-renamed lines EE2 aa52f640 no longer reads.
     expect(compared.filter((c) => !c.want.ok).map((c) => c.name)).toEqual([
       'amulet-e6a829605f59.txt',
       'jewel-800559d21386.txt',

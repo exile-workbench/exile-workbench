@@ -1,4 +1,4 @@
-// @layer module. S29 R13 (X49, CR1): the scanner store code and its migrations hold no UPDATE and no DELETE.
+// @layer module. The scanner store code and its migrations hold no UPDATE and no DELETE.
 // eslint-disable-next-line no-restricted-imports -- the test reads the module's two migration files as text
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';

@@ -1,7 +1,7 @@
-// @layer module. S30 R8, AC9, D-S30-2: a PoE2 and a PoE1 grading run started together on one data folder, each sweeping and writing its own scratch folder only.
-// eslint-disable-next-line no-restricted-imports -- the runs read and write a temp data folder (S18 constraints)
+// @layer module. A PoE2 and a PoE1 grading run started together on one data folder, each sweeping and writing its own scratch folder only.
+// eslint-disable-next-line no-restricted-imports -- the runs read and write a temp data folder
 import { mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync, copyFileSync } from 'node:fs';
-// eslint-disable-next-line no-restricted-imports -- the spy wraps the functions the run calls and records each path (S30 AC9)
+// eslint-disable-next-line no-restricted-imports -- the spy wraps the functions the run calls and records each path
 import { access, mkdir, readdir, rename, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, relative } from 'node:path';

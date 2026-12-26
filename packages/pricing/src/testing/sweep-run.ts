@@ -1,4 +1,4 @@
-// Test support (S4 R48): a whole run of one item over a scripted market, with what a client of the run saw of it.
+// Test support: a whole run of one item over a scripted market, with what a client of the run saw of it.
 import { PriceRunSchema, type PriceRun, type Trade2Listing } from '@exile-workbench/contracts';
 import { runPricing } from '../run/driver.ts';
 import type { Answer, Command, PricingInput, RunContext, StatFilter } from '../types.ts';

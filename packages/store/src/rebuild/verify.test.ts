@@ -1,4 +1,4 @@
-// @layer unit. S9 R26, AC35: verify over MemoryArchive, a counting Reads double and the fake monotonic clock.
+// @layer unit. Verify over MemoryArchive, a counting Reads double and the fake monotonic clock.
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';
 import { flush } from '@exile-workbench/config/testing';

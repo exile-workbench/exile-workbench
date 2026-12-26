@@ -1,6 +1,6 @@
 # ew-pob
 
-The command line of the daemon's pob module (S40 R25, R26, D-S40-7). One call: ask the daemon for its commands, read
+The command line of the daemon's pob module. One call: ask the daemon for its commands, read
 the command line by that command's JSON schema, run it, print the answer. It holds no command and no logic of the module.
 
 ```

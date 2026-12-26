@@ -1,4 +1,4 @@
-// @layer module. S32 R10, AC9: the extension's own origin, with the token, reaches a token route; any other extension id, a trailing slash, an upper-cased id and null are 403 before the body is read; the token check is unchanged; no answer carries an access-control header.
+// @layer module. The extension's own origin, with the token, reaches a token route; any other extension id, a trailing slash, an upper-cased id and null are 403 before the body is read; the token check is unchanged; no answer carries an access-control header.
 import { EXTENSION_ID } from '@exile-workbench/contracts/browser-ext';
 import type { FastifyInstance } from 'fastify';
 import { pino } from 'pino';

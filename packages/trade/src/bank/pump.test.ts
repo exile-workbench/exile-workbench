@@ -1,4 +1,4 @@
-// @layer unit. The pump (R11, R14, R17, R29, R31): AC19 the agent burst, AC24 to AC26 gates and deadlines, AC54 stop and abort, AC56 background off.
+// @layer unit. The pump: the agent burst, gates and deadlines, stop and abort, background off.
 import type { Family, Priority } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';
 import { flush } from '@exile-workbench/config/testing';
@@ -11,7 +11,7 @@ import type { Grant, RefusalReason } from './types.ts';
 import { createWindow, type WindowSpec } from './window.ts';
 
 const COLD_SEED: WindowSpec = { rule: '', max: 1, periodMs: 5000, timeoutMs: 5000 } as const;
-// The trade2 search tier, recorded 10.10.2026 (spec, the trade2 notes).
+// The trade2 search tier, recorded 10.10.2026.
 const TRADE2_SEARCH: readonly WindowSpec[] = [
   { rule: 'Account', max: 3, periodMs: 5000, timeoutMs: 60000 },
   { rule: 'Ip', max: 8, periodMs: 10000, timeoutMs: 60000 },

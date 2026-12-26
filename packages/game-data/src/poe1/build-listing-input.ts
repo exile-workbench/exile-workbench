@@ -1,6 +1,6 @@
-// S28 R4a: a PoE1 trade fetch row to the PricingInput the PoE1 price route builds (Adapter): the row's own item text with
+// A PoE1 trade fetch row to the PricingInput the PoE1 price route builds (Adapter): the row's own item text with
 // its mod headers rebuilt, then buildPoe1Input unchanged, the listing's own id kept out of its comparables: buildPoe1ListingInput.
-// A row with no readable text is S6 R15's bad-request, a mod the text cannot be rebuilt from not-ported.
+// A row with no readable text is bad-request, a mod the text cannot be rebuilt from not-ported.
 import type { Result } from '@exile-workbench/contracts';
 import type { Rung0Outcome } from '../build-input.ts';
 import type { ListingRequest } from '../listing/build-listing-input.ts';

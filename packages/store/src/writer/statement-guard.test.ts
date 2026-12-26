@@ -1,4 +1,4 @@
-// @layer unit. S9 R1, R2: the mutable-table list and the statement guard over the writer connection, AC1-AC4.
+// @layer unit. The mutable-table list and the statement guard over the writer connection.
 import { fileURLToPath } from 'node:url';
 import type Database from 'better-sqlite3';
 import { describe, expect, it } from 'vitest';
@@ -66,7 +66,7 @@ const guarded = (): { readonly raw: Database.Database; readonly db: Database.Dat
 describe('mutable tables', () => {
   it('after S10 the list holds the meta entry and the job_state entry with value and updated_at any and delete false, after S17 the ninja_passes payload entry with value empty, after S13a the mod_liquidity entry with drop_ratio_ewma, samples and updated_at any and delete true, and STORE_FOLDER_MODULES maps jobs to jobs', () => {
     const before = MUTABLE_TABLES.slice(0, -3);
-    // S35: the three build upserts close the list; their columns are pinned in builds/tables.test.ts.
+    // The three build upserts close the list; their columns are pinned in builds/tables.test.ts.
     expect(MUTABLE_TABLES.slice(-3).map((entry) => entry.table)).toEqual([
       'build_runs',
       'build_characters',
@@ -237,7 +237,7 @@ describe('statement guard', () => {
   });
 
   it("a test entry ninja_passes.payload null admits SET payload = NULL and refuses SET payload = ? and SET payload = ''", () => {
-    // S17's own ninja_passes entry (value empty) is swapped for the test entry: the guard reads a table's first entry.
+    // The real ninja_passes entry (value empty) is swapped for the test entry: the guard reads a table's first entry.
     const list: readonly MutableTable[] = [
       ...MUTABLE_TABLES.filter((entry) => entry.table !== 'ninja_passes'),
       {

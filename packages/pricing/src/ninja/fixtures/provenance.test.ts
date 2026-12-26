@@ -1,4 +1,4 @@
-// @layer unit. S8 Task 1: every byte-copied ninja fixture is listed in PROVENANCE.md with its source and sha256, and the bytes still match.
+// @layer unit. Every byte-copied ninja fixture is listed in PROVENANCE.md with its source and sha256, and the bytes still match.
 import { createHash } from 'node:crypto';
 import { readdirSync } from 'node:fs'; // eslint-disable-line no-restricted-imports, local/unit-layer-io -- a read only, the unlisted-file check needs the folder listing, every read goes through readFixture
 import { join, relative, sep } from 'node:path';
@@ -7,7 +7,7 @@ import { readFixture } from '@exile-workbench/config/testing';
 import { describe, expect, it } from 'vitest';
 
 const FOLDER = 'packages/pricing/src/ninja/fixtures';
-// Not copies: the table itself, the line-ending rule, this test, the hand-transcribed records of Task 9 and the
+// Not copies: the table itself, the line-ending rule, this test, the hand-transcribed records and the
 // hand-written exalted-quoted Currency overview (no such answer was ever recorded).
 const NOT_COPIES: readonly string[] = [
   'PROVENANCE.md',

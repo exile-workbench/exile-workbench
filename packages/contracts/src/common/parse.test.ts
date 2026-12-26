@@ -1,4 +1,4 @@
-// @layer unit. S1 R1: parseWith and parseJson return a Result, never throw, name the schema and keep at most 20 issues with JSON paths.
+// @layer unit. parseWith and parseJson return a Result, never throw, name the schema and keep at most 20 issues with JSON paths.
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';
 import { parseJson, parseWith } from './parse.ts';

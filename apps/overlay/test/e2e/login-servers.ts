@@ -1,4 +1,4 @@
-// The servers of the login window's e2e test (S16 AC52 to AC56), all on loopback: a stub trade site with a visitor's and an owner's session, a stub sign-in provider, a foreign site and the fake daemon. Exports startLoginServers and the cookie canaries.
+// The servers of the login window's e2e test, all on loopback: a stub trade site with a visitor's and an owner's session, a stub sign-in provider, a foreign site and the fake daemon. Exports startLoginServers and the cookie canaries.
 import {
   createServer,
   request as forwardTo,
@@ -10,7 +10,7 @@ import { closeServer } from '@exile-workbench/config/testing';
 import { listenForPage } from '../../src/main/page-port.ts';
 import { startFakeDaemon, type FakeDaemon, type FakeHandler } from '../fake-daemon.ts';
 
-// Never a port Chromium refuses to open: the window would show its error page instead of the stub (24.12.2026).
+// Never a port Chromium refuses to open: the window would show its error page instead of the stub.
 const listen = async (server: Server): Promise<number> =>
   listenForPage(server, { port: 0, host: '127.0.0.1' }, (error) => {
     throw error;
@@ -19,7 +19,7 @@ const listen = async (server: Server): Promise<number> =>
 /** Canaries: the signed-in session and the site's other cookie. */
 export const SESSION = 'c0ffee00c0ffee00c0ffee00c0ffee00';
 export const OTHER_COOKIE = 'other-cookie-canary-1f2e3d4c';
-/** A19: the session id the site gives a logged-out visitor. */
+/** The session id the site gives a logged-out visitor. */
 export const VISITOR = 'aaaaaaaabbbbbbbbccccccccdddddddd';
 
 export type LoginSetup = {
@@ -31,16 +31,16 @@ export type LoginSetup = {
   readonly siteDown?: true;
   /** The account page holds an image that never answers. */
   readonly hangingImage?: true;
-  /** S16 R57: the window of a plugin's identity through the stub proxy, or through a proxy port that answers nothing. */
+  /** The window of a plugin's identity through the stub proxy, or through a proxy port that answers nothing. */
   readonly proxy?: 'up' | 'dead';
-  /** D-S48-27: the plugin's `prepare` answers ok, or refuses as an identity whose exit turned shared. */
+  /** The plugin's `prepare` answers ok, or refuses as an identity whose exit turned shared. */
   readonly exit?: 'shared';
 };
 
-/** D-S48-27: the why a fake plugin gives once its exit turned shared. */
+/** The why a fake plugin gives once its exit turned shared. */
 export const SHARED_WHY = 'Its exit address is now shared.';
 
-/** S16 R57: the name the window knows the stub site by; only the stub proxy resolves it. */
+/** The name the window knows the stub site by; only the stub proxy resolves it. */
 export const STUB_HOST = 'www.trade-stub.invalid';
 /** The header the stub proxy adds: a request of the site without it came straight. */
 const VIA = 'x-ew-stub-proxy';
@@ -70,9 +70,9 @@ export type LoginServers = {
   readonly daemon: FakeDaemon;
   /** The bodies of POST /trade/session that carried the token. */
   readonly posts: readonly string[];
-  /** S48 R42: the bodies of the identity's session route that carried the token. */
+  /** The bodies of the identity's session route that carried the token. */
   readonly sessions: readonly string[];
-  /** S16 R57: the stub proxy, and the port the window is told (a dead one with `proxy: 'dead'`). */
+  /** The stub proxy, and the port the window is told (a dead one with `proxy: 'dead'`). */
   readonly proxy: (Proxy & { readonly told: number }) | null;
   readonly close: () => Promise<void>;
 };

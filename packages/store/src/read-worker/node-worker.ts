@@ -1,4 +1,4 @@
-// The node worker port (S9 R18), an Adapter from node:worker_threads to WorkerPort: each spawn starts the read worker at `url` on `path`, unref'd while it runs no read.
+// The node worker port, an Adapter from node:worker_threads to WorkerPort: each spawn starts the read worker at `url` on `path`, unref'd while it runs no read.
 import { Worker } from 'node:worker_threads';
 import { z } from 'zod';
 import type { ReadAnswer, WorkerHandle, WorkerPort } from './protocol.ts';

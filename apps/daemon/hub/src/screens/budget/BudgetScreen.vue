@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// The Budget screen (S15a R2, R3, R19, S31 R10): GET /status and GET /bank/identities at mount, per 5000 ms and on resync, one read at a time, the bank's panels with meters over the last good answer.
+// The Budget screen: GET /status and GET /bank/identities at mount, per 5000 ms and on resync, one read at a time, the bank's panels with meters over the last good answer.
 import { BankIdentitiesAnswerSchema, type HubGame } from '@exile-workbench/contracts';
 import { Badge } from '@exile-workbench/ui/components/badge';
 import { Meter } from '@exile-workbench/ui/components/meter';
@@ -25,7 +25,7 @@ const POLL_MS = 5000;
 const deps = useHubDeps();
 const { last, failure, inFlight, asOf, fail, start } = useStatusRead(POLL_MS);
 
-// S31 R10, D25: the other identities, the same in both games. A refused read says so.
+// The other identities, the same in both games. A refused read says so.
 const others = shallowRef<readonly IdentityRow[]>([]);
 const othersFailure = ref<string | null>(null);
 const othersInFlight = ref(false);

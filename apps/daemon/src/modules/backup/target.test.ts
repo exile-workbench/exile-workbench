@@ -1,4 +1,4 @@
-// @layer unit. The backup folder guard (S10 R23, AC23): every case of S9's target-cases.json, the file the Rust guard reads too (S9 R43), and the real-path walk over a fake port.
+// @layer unit. The backup folder guard: every case of the store's target-cases.json, the file the Rust guard reads too, and the real-path walk over a fake port.
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';
 import { readFixture } from '@exile-workbench/config/testing';

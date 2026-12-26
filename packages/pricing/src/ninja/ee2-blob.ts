@@ -1,4 +1,4 @@
-// ee2Blob (S17 R19, R25, R29, D-S17-6): EE2's `overviewData.json` written from a stored pass payload and its price table.
+// ee2Blob: EE2's `overviewData.json` written from a stored pass payload and its price table.
 // The page never parses the whole text, it cuts it by substring (`EP:264-282`, `EP:471-522`), so three spellings are the
 // contract: the rates run from the first `{"rates":` to the first `"}`, a block starts at `{"type":"`, and a line starts
 // at `{"name":<n>,"variant":<v>,"primaryValue":` and ends at its first `}}`: `sparkline` is always its last member and no
@@ -92,7 +92,7 @@ const exchangeLines = ({ type, overview }: ExchangeEntry): string[] => {
 const listingCountOf = (count: number | undefined): number | null =>
   count !== undefined && Number.isInteger(count) && count >= 0 ? count : null;
 
-/** A unique line R7 keeps by name and base, with any number value: the identified item's price (R29). */
+/** A unique line kept by name and base, with any number value: the identified item's price. */
 const uniqueLines = ({ type, overview }: UniqueEntry): string[] => {
   const byBase = type !== 'UniqueFlasks';
   return overview.lines.flatMap((line: StashLine) => {
@@ -152,7 +152,7 @@ export const ee2Blob = (input: {
   if (currency === undefined) {
     return { ok: false, error: { reason: 'no-currency' } };
   }
-  // S37 R11, review C1: the blob says divines, so an exalted-quoted body is re-based at the rate the table was derived
+  // The blob says divines, so an exalted-quoted body is re-based at the rate the table was derived
   // at (its guarded `rebased.exaltedPerDivine`), never at a rate re-read from the payload, and never written raw.
   const exaltedPerDivine = input.table.rebased?.exaltedPerDivine;
   if (exaltedPerDivine === undefined) {

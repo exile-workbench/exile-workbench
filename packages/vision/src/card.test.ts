@@ -1,4 +1,4 @@
-// @layer unit. S39 R11, R12, AC4-AC6: PoE1's glass: the card under the cursor and the two agreeing lines a name needs.
+// @layer unit. PoE1's glass: the card under the cursor and the two agreeing lines a name needs.
 import { describe, expect, it } from 'vitest';
 import type { Screen } from './card.ts';
 import { decideScreen } from './decide.ts';

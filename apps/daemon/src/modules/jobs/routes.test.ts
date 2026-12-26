@@ -1,4 +1,4 @@
-// @layer module. The job routes (S10 R20, R21, R22; AC20, AC21, AC22) through createServer's guards and inject, over the real test store and a fake registry.
+// @layer module. The job routes through createServer's guards and inject, over the real test store and a fake registry.
 import {
   ApiErrorSchema,
   JobRunAnswerSchema,
@@ -84,7 +84,7 @@ const fakeRegistry = (last: () => JobRunRow | null): JobsRegistryView => {
   };
 };
 
-/** The store's jobs member with every read counted (AC20). */
+/** The store's jobs member with every read counted. */
 const countedReads = (
   jobs: JobsStore,
 ): { readonly jobs: JobsStore; readonly reads: () => number } => {

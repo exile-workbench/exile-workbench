@@ -1,6 +1,6 @@
 // The daemon's one fs adapter (TS-MOD-28): the disk calls of the start steps, the token file's ACL through a windowless icacls
-// (S7 R4, SP2), S46's one windowless tasklist read (is PoB2 running) and S48's one windowless read of a registry value.
-// eslint-disable-next-line no-restricted-imports -- the icacls step (S7 R4), S46's tasklist read and S48's registry read are one child each; no child-process runner exists yet to own them
+// , the login renewal's one windowless tasklist read (is PoB2 running) and the plugin contract's one windowless read of a registry value.
+// eslint-disable-next-line no-restricted-imports -- the icacls step, the login renewal's tasklist read and the plugin contract's registry read are one child each; no child-process runner exists yet to own them
 import { execFile } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { stat, writeFile } from 'node:fs/promises';
@@ -16,11 +16,11 @@ export type FsAdapter = Disk & {
   readonly restrictToUser: (path: string, account: string) => Promise<void>;
   /** Whether `account`'s own full control is the one ACE of the file, none inherited: one icacls read. */
   readonly isUserAlone: (path: string, account: string) => Promise<boolean>;
-  /** The size of a file in bytes (S15a R16). */
+  /** The size of a file in bytes. */
   readonly fileSize: (path: string) => Promise<number>;
-  /** S46 D-S46-2: whether a process of one of these image names runs (any letter case); a listing that fails throws. */
+  /** Whether a process of one of these image names runs (any letter case); a listing that fails throws. */
   readonly processRunning: (imageNames: readonly string[]) => Promise<boolean>;
-  /** S48 D-S48-22: a text value of a registry key, in any script, null when the key or the value is absent. */
+  /** A text value of a registry key, in any script, null when the key or the value is absent. */
   readonly registryText: (key: string, name: string, signal: AbortSignal) => Promise<string | null>;
 };
 
@@ -69,7 +69,7 @@ const isUserAlone = async (tool: RightsTool, path: string, account: string): Pro
 
 const restrictToUser = async (tool: RightsTool, path: string, account: string): Promise<void> => {
   // In a folder that hands no rights down Windows gives a new file the login's default ones as its own, and /inheritance:r leaves
-  // those (25.12.2026: SYSTEM and Administrators in an elevated login). The reset takes them; it asks for no other switch beside it.
+  // those (SYSTEM and Administrators in an elevated login). The reset takes them; it asks for no other switch beside it.
   for (const rights of [['/reset'], ['/inheritance:r', '/grant:r', `${account}:F`]]) {
     await runRights(tool, [path, ...rights]);
   }
@@ -136,7 +136,7 @@ export const createFsAdapter = (rights: RightsTool = ICACLS): FsAdapter => ({
   registryText,
 });
 
-/** S6 R14: game-data's synchronous reads of its data folder; an unreadable file is the refusal naming why. */
+/** game-data's synchronous reads of its data folder; an unreadable file is the refusal naming why. */
 export const readDataFile = (path: string): Result<Uint8Array, string> => {
   try {
     return { ok: true, value: readFileSync(path) };

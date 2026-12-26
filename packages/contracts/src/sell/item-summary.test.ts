@@ -1,4 +1,4 @@
-// @layer unit. S15b R2 / AC3: itemSummaryOf answers the name over the type line, the base type, then the fallback, and the mod lines in their array order, never throwing.
+// @layer unit. itemSummaryOf answers the name over the type line, the base type, then the fallback, and the mod lines in their array order, never throwing.
 import { describe, expect, it } from 'vitest';
 import { itemSummaryOf } from './item-summary.ts';
 

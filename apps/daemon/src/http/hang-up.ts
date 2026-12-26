@@ -1,4 +1,4 @@
-// A caller's hang-up as a signal (S6 R23, S39 R21): hangUpOf aborts once the client's socket closed before its answer was written.
+// A caller's hang-up as a signal: hangUpOf aborts once the client's socket closed before its answer was written.
 import type { FastifyReply, FastifyRequest } from 'fastify';
 
 /** Aborted at once when the socket closed before the handler ran. */

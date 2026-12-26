@@ -1,4 +1,4 @@
-// @layer module. S35 R13-R15 (AC13, AC15): the build doors through the daemon's real server and the agent scope, over a builds
+// @layer module. The build doors through the daemon's real server and the agent scope, over a builds
 // peer whose PoE2 store holds the builds fixture's archive: every fixture request answers its response, the 400s and the 503s
 // in the fixture's words, and an empty league answers what the archive holds without sending anything.
 import { readFixture } from '@exile-workbench/config/testing';

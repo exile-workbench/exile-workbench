@@ -1,4 +1,4 @@
-// @layer unit. S9 R27, R28, AC35: repair over MemoryArchive, a memory database, a fake submit and the fake monotonic clock.
+// @layer unit. Repair over MemoryArchive, a memory database, a fake submit and the fake monotonic clock.
 import Database from 'better-sqlite3';
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';

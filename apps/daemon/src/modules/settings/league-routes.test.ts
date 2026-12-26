@@ -1,5 +1,5 @@
-// @layer module. S16 R38, R39 (amendment of 09.12.2026), AC39-AC42: the league switch through the daemon's server and
-// its guards over the in-memory settings writer (S16 Task 3's), the league list the recorded one, no site.
+// @layer module. The league switch through the daemon's server and
+// its guards over the in-memory settings writer, the league list the recorded one, no site.
 import { readFixture } from '@exile-workbench/config/testing';
 import {
   parseJson,
@@ -203,7 +203,7 @@ describe('POST /leagues/switch and /leagues/dismiss', () => {
         })
       ).statusCode,
       (await send(rig.app, { path: '/leagues/dismiss', body: NEW, token: null })).statusCode,
-      // Review C1: listed, but SSF: the trade site holds no listings there.
+      // Listed, but SSF: the trade site holds no listings there.
       (
         await send(rig.app, {
           body: JSON.stringify({ game: 'poe2', league: 'SSF Conquerors of Wraeclast' }),

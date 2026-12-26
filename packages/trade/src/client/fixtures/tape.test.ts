@@ -1,4 +1,4 @@
-// @layer unit. The tape helper over a recorded tape and the synthetic tapes Tasks 3, 5, 7, 9, 10 and 11 replay.
+// @layer unit. The tape helper over a recorded tape and the synthetic tapes the client tests replay.
 import { readFixture } from '@exile-workbench/config/testing';
 import { parseJson } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';

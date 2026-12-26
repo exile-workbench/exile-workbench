@@ -1,4 +1,4 @@
-// The tail repair (S9 R29): per deriver, from the day file of the table's newest row by id through the stream's newest file, through the repair loop, rows inserted logged per file.
+// The tail repair: per deriver, from the day file of the table's newest row by id through the stream's newest file, through the repair loop, rows inserted logged per file.
 import type Database from 'better-sqlite3';
 import type { Deriver, DerivedRow } from './deriver.ts';
 import { DERIVERS } from './derivers.ts';
@@ -19,7 +19,7 @@ const newestFile = (db: Database.Database, table: string): string | null => {
   return typeof file === 'string' ? file : null;
 };
 
-/** A newest row whose file names no day reads every file: every op is idempotent (R27). */
+/** A newest row whose file names no day reads every file: every op is idempotent. */
 const planOf = (db: Database.Database, deriver: Deriver<DerivedRow>): RepairPlan => {
   const file = newestFile(db, deriver.table);
   const day = file === null ? undefined : FILE_DAY.exec(file)?.[1];
@@ -36,7 +36,7 @@ const failed = (error: unknown): RepairReport => ({
   },
 });
 
-/** R29: started after an unclean start whose quick_check passed. Never rejects: a failure is `incomplete`. */
+/** Started after an unclean start whose quick_check passed. Never rejects: a failure is `incomplete`. */
 export const runTailRepair = async (deps: RebuildDeps): Promise<RepairReport> => {
   let plans: RepairPlan[];
   try {

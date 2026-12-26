@@ -1,4 +1,4 @@
-// The panel's sheet (S20 R1, R3, R5, R6): Tailwind 4 compiles panel.css, a post-step puts every style rule inside one
+// The panel's sheet: Tailwind 4 compiles panel.css, a post-step puts every style rule inside one
 // @scope (.ew-ui) block so nothing reaches EE2's Tailwind 3 page, and a Vite plugin hands the text to `panel.css?raw`.
 import { readFileSync } from 'node:fs';
 import { dirname } from 'node:path';
@@ -87,7 +87,7 @@ function refuse(why) {
 
 /** @typedef {{ readonly name: string, readonly enforce: 'pre', readonly load: (id: string) => string | null }} PanelCssPlugin */
 
-// S21 R32: the sheet lives in the price panel package; the old poe2-panel path answers null.
+// The sheet lives in the price panel package; the old poe2-panel path answers null.
 const RAW_ID = /\/packages\/price-panel\/src\/panel\.css\?raw$/u;
 
 /**

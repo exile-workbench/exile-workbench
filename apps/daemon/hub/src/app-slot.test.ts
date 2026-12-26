@@ -1,4 +1,4 @@
-// @layer unit. S48 R31 / AC27, S14 R21: the mounted shell puts the view of a plugin in place of the Meta screen's note, and its menu names a page that is not built only where such a view stands in for it.
+// @layer unit. The mounted shell puts the view of a plugin in place of the Meta screen's note, and its menu names a page that is not built only where such a view stands in for it.
 // @vitest-environment happy-dom
 import type { HubScreensAnswer } from '@exile-workbench/contracts';
 import type { PluginsAnswer } from '@exile-workbench/contracts/plugins';

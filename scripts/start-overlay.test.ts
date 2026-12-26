@@ -1,4 +1,4 @@
-// @layer module. S16 R33, R49, AC51, AC64: start-overlay.ps1 over a planted repo whose build check, notice box and overlay exe are stubs: when a box is shown, what it says, that the rebuild's box is gone after, the exit code, and that an open overlay's build is left alone and a closing one is waited for. No window opens.
+// @layer module. start-overlay.ps1 over a planted repo whose build check, notice box and overlay exe are stubs: when a box is shown, what it says, that the rebuild's box is gone after, the exit code, and that an open overlay's build is left alone and a closing one is waited for. No window opens.
 import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';

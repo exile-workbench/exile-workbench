@@ -1,4 +1,4 @@
-// @layer e2e. S48 R4-R10, D-S48-11 / AC1, AC2, AC15: plugins in the composed daemon over a temp data folder (the spy importer hands their default exports), and the plugin step over a hand-driven clock and a real server.
+// @layer e2e. Plugins in the composed daemon over a temp data folder (the spy importer hands their default exports), and the plugin step over a hand-driven clock and a real server.
 import { join } from 'node:path';
 import { parseJsonText } from '@exile-workbench/contracts';
 import type { PluginContext, PluginDefinition } from '@exile-workbench/plugin-api';

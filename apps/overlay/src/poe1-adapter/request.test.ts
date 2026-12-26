@@ -1,4 +1,4 @@
-// @layer unit. S24 R11, R12, AC7: the PoE1 adapter's requestOf answers the poe1 branch of PriceRequest with APT's raw
+// @layer unit. The PoE1 adapter's requestOf answers the poe1 branch of PriceRequest with APT's raw
 // item text unchanged and the unit the panel holds, chaos when nothing is chosen.
 import { PriceRequestSchema } from '@exile-workbench/contracts';
 import type { PanelHost } from '@exile-workbench/price-panel/adapter';

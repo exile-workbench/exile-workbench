@@ -1,4 +1,4 @@
-// S13 R24: the value key `nt:<name>#T<tier>` of a stat (`Ladder/DropOrder.cs:211-234`).
+// The value key `nt:<name>#T<tier>` of a stat (`Ladder/DropOrder.cs:211-234`).
 import type { StatFilter } from '../types.ts';
 
 /** The source with the lowest tier above 0 and a non-empty name, the first on a tie, else null. */

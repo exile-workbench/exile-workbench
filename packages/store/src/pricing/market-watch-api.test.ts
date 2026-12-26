@@ -1,4 +1,4 @@
-// @layer unit (in-memory SQLite migrated with every module's folders, the writer over a memory archive and fake clocks). S12b R12, R14, E-S12b-11, E-S12b-22: the price module's store API for market-watch.
+// @layer unit (in-memory SQLite migrated with every module's folders, the writer over a memory archive and fake clocks). The price module's store API for market-watch.
 import type Database from 'better-sqlite3';
 import { describe, expect, it } from 'vitest';
 import { readFixture } from '@exile-workbench/config/testing';

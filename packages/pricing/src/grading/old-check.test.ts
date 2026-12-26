@@ -1,4 +1,4 @@
-// @layer unit. S18 R19, AC20: the old pricer's exported check parses as the old audit's parsePoe2Check did, over the old tests' rows.
+// @layer unit. The old pricer's exported check parses as the old audit's parsePoe2Check did, over the old tests' rows.
 import { z } from 'zod';
 import { describe, expect, it } from 'vitest';
 import { readFixture } from '@exile-workbench/config/testing';

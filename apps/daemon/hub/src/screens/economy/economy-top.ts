@@ -1,4 +1,4 @@
-// useEconomyTop (S15c R30): the highest price of the shown game and category, whatever the search, the floor and the order on screen. Pure of vue's templates.
+// useEconomyTop: the highest price of the shown game and category, whatever the search, the floor and the order on screen. Pure of vue's templates.
 import type { EconomyAnswer, EconomyRow } from '@exile-workbench/contracts';
 import { computed, ref, type ComputedRef } from 'vue';
 import type { HubRead } from '../../shell/api.ts';

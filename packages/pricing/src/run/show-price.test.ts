@@ -1,4 +1,4 @@
-// @layer unit. S4 Task 18 (R35, AC38): the shown block in the page's unit and rounding.
+// @layer unit. The shown block in the page's unit and rounding.
 import {
   ChaosSchema,
   CurrencyIdSchema,
@@ -10,7 +10,7 @@ import { describe, expect, it } from 'vitest';
 import { summarise } from '../band/summarise.ts';
 import { listingOf, ratesOf } from '../testing/market.ts';
 import { loadPagePrice } from '../testing/old-pricer/page-price.ts';
-import { clipboardOf, showPrice, type ShowPriceRun } from './show-price.ts';
+import { showPrice, type ShowPriceRun } from './show-price.ts';
 
 const LADDER_CASES = [
   'ringExalted',
@@ -46,7 +46,7 @@ const caseOf = (
 const THIN_ANCHOR_ASKS = [44, 40] as const;
 const DEFAULT_RELAXED = Array.from({ length: 20 }, (_, n) => 8 + (n % 5));
 
-/** D-173: thinAnchor's run holds the relaxed page's band (summarise over the script) and the anchor asks. */
+/** ThinAnchor's run holds the relaxed page's band (summarise over the script) and the anchor asks. */
 const thinInfoOf = (answer: PriceAnswer, reason: string): ShowPriceRun['info'] => {
   const { exalted } = answer.rates;
   if (exalted === undefined) {
@@ -87,7 +87,7 @@ const infoOf = (name: string, answer: PriceAnswer): ShowPriceRun['info'] => {
   return name === 'thinAnchor' ? thinInfoOf(answer, reason) : { ...ring, reason };
 };
 
-// S21 R6: the members the market strip reads, at 0 so the recorded cases carry no `market`.
+// The members the market strip reads, at 0 so the recorded cases carry no `market`.
 const NO_MARKET = {
   marketAsks: null,
   comparables: 0,
@@ -95,7 +95,7 @@ const NO_MARKET = {
   droppedMine: 0,
 } as const;
 
-// S21 R6: the recorded page predates `alt` and `market`; S21's own test pins them (show-price-alt.test.ts).
+// The recorded page predates `alt` and `market`; its own test pins them (show-price-alt.test.ts).
 const S21_MEMBERS: readonly string[] = ['alt', 'market'] as const;
 const s1Shown = (shown: Shown): Readonly<Record<string, unknown>> =>
   Object.fromEntries(Object.entries(shown).filter(([key]) => !S21_MEMBERS.includes(key)));
@@ -149,7 +149,7 @@ describe('showPrice', () => {
       ...NO_MARKET,
     });
     // One ask of 493 chaos at 100 per divine: the asks read in divine, one decimal; the similar band 3..4 chaos
-    // picks its own unit by its low (R35), never 0.1 - 0.1 divine.
+    // picks its own unit by its low, never 0.1 - 0.1 divine.
     expect(showPrice(thin([493], 3, 4), 'exalted')).toStrictEqual({
       unit: 'divine',
       price: null,
@@ -202,16 +202,6 @@ describe('showPrice', () => {
   it('a stack total is converted and rounded like the price (currencyStack)', () => {
     const { unit, answer } = caseOf('currencyStack');
     expect(s1Shown(showPrice(runOf(answer), unit))).toEqual(answer.shown);
-  });
-
-  it('the clipboard value is "<price> <unit>", none when price is null', () => {
-    expect(clipboardOf(showPrice(runOf(caseOf('ringDivine').answer), 'exalted'))).toBe(
-      '1.1 divine',
-    );
-    expect(clipboardOf(showPrice(runOf(caseOf('ringExalted').answer), 'exalted'))).toBe(
-      '40 exalted',
-    );
-    expect(clipboardOf(showPrice(runOf(caseOf('noMarket').answer), 'exalted'))).toBeNull();
   });
 
   it('rounds half away from zero and keeps a positive amount at one step at least', () => {

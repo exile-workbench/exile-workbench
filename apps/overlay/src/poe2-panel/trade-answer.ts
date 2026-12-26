@@ -1,4 +1,4 @@
-// What the trade list says when a search failed (S6 R44), for both games (ee2/0015, apt/0007): tradeErrorText. A broken answer
+// What the trade list says when a search failed, for both games (ee2/0015, apt/0007): tradeErrorText. A broken answer
 // reaches it as the SyntaxError of the JSON parse, or of a body with no listings.
 const UNREADABLE = 'The trade site sent an answer that could not be read: search again.';
 const NO_SERVICE =

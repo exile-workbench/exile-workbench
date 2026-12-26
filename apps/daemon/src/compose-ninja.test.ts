@@ -1,4 +1,4 @@
-// @layer module. S8 R3, spec Q9, Q12: the composition root's poe.ninja transport, the store parts a module gets and the status module's workers and ninja parts.
+// @layer module. The composition root's poe.ninja transport, the store parts a module gets and the status module's workers and ninja parts.
 // eslint-disable-next-line no-restricted-imports -- the test builds and removes its own temp data folder
 import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -209,7 +209,7 @@ describe('compose ninja', () => {
       },
     ]);
 
-    // Spec Q12: a missing contact builds no ninja transport.
+    // A missing contact builds no ninja transport.
     expect(composeTrade(options(undefined)).ninja).toBeNull();
 
     // The store parts a module gets reach the opened store's.
@@ -273,7 +273,7 @@ describe('compose ninja', () => {
     expect(stored.ok).toBe(true);
     expect(calls).toEqual(['newest Dawn 1', `appendAnswer ninja ${ANSWER.url}`]);
 
-    // Spec Q9: without the peers /status reads workers [] and ninja null, with them their values.
+    // Without the peers /status reads workers [] and ninja null, with them their values.
     const bare = useZodProvider(fastify());
     await statusModule.start(
       statusContext(bare, { game: unused, recordViolation: unused, bankStatus: () => null }),

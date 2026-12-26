@@ -1,5 +1,5 @@
 <script setup lang="ts" generic="T">
-// WindowedRows (S14 HS6, R34): a fixed-height scroll box that keeps only the rows in view plus overscan in the DOM. A focus ring is drawn inside its element: the box clips what stands out.
+// WindowedRows: a fixed-height scroll box that keeps only the rows in view plus overscan in the DOM. A focus ring is drawn inside its element: the box clips what stands out.
 import { computed, ref } from 'vue';
 import { windowOf } from './window.ts';
 

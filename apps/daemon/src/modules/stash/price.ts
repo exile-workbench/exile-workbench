@@ -1,4 +1,4 @@
-// The stash items' price (S29 R14, R14a, Q1, D18): over the raw blocks of the stored PoE1 poe.ninja pass, a unique by its
+// The stash items' price: over the raw blocks of the stored PoE1 poe.ninja pass, a unique by its
 // name and base, a Viscera by its name and the variant its modifier reads as, any other item by its type line. What does
 // not match is `none` with no price, never zero.
 import {
@@ -14,7 +14,7 @@ type Prices = {
   readonly unique: ReadonlyMap<string, readonly NinjaPoe1Line[]>;
   /** Type line to price: the lines that name no variant. */
   readonly stackable: ReadonlyMap<string, number>;
-  /** R14a: a Viscera's lines by name, each variant a modifier's template (`#` for every number). */
+  /** A Viscera's lines by name, each variant a modifier's template (`#` for every number). */
   readonly byMod: ReadonlyMap<string, readonly NinjaPoe1Line[]>;
 };
 
@@ -47,7 +47,7 @@ const RARE = 2;
 const UNIQUE = 3;
 const RELIC = 9;
 
-/** The block whose variant names the item's modifier (3.30 Viscera: a name and one mod, poe.ninja 09.12.2026). */
+/** The block whose variant names the item's modifier (3.30 Viscera: a name and one mod). */
 const VISCERA_BLOCK = 'Viscera';
 
 const NUMBER = /\d+(?:\.\d+)?/g;
@@ -57,7 +57,7 @@ const OverviewsSchema = z.looseObject({
   itemOverviews: z.unknown().optional(),
 });
 
-/** Every block of the body, currency first: the first line of a type line wins (`old: StashPricer.cs` From). */
+/** Every block of the body, currency first: the first line of a type line wins. */
 const blocksOf = (body: string) => {
   const json = parseJsonText(body);
   const root = OverviewsSchema.safeParse(json.ok ? json.value : null);
@@ -99,7 +99,7 @@ const isLinked = (line: NinjaPoe1Line): boolean =>
   tokensOf(line).some((token) => token === '5L' || token === '6L');
 
 /**
- * D18 (`old: StashPricer.cs` CheapestUnique): the lines naming the item's base, else all; never a 5L or 6L one, the stash
+ * The lines naming the item's base, else all; never a 5L or 6L one, the stash
  * row holds no links. Several left are rolls this side cannot tell apart: the cheapest, as `approx`.
  */
 const uniquePrice = (lines: readonly NinjaPoe1Line[], item: StashItemDraft): Price => {
@@ -114,7 +114,7 @@ const uniquePrice = (lines: readonly NinjaPoe1Line[], item: StashItemDraft): Pri
 };
 
 /**
- * R14a: the lines whose variant one of the item's modifiers reads as once its numbers are `#`; exactly one variant
+ * The lines whose variant one of the item's modifiers reads as once its numbers are `#`; exactly one variant
  * matched prices at its lines (one price `exact`, differing prices the cheapest as `approx`, as a unique), none or
  * several leave it unpriced, never a guess.
  */

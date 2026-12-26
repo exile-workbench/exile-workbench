@@ -1,4 +1,4 @@
-// S13 R34, R35: which fill terms a fetched listing fails, and the mod the page names (`CountOracle.cs:268-358`).
+// Which fill terms a fetched listing fails, and the mod the page names (`CountOracle.cs:268-358`).
 import { z } from 'zod';
 import {
   bestRolls,
@@ -42,7 +42,7 @@ const isHashed = (id: string): boolean => {
   return HASHED_DOMAINS.some((hashed) => hashed === domain);
 };
 
-/** R34 for one term: a folded pseudo id by its total, a hashed id by presence then its roll, any other never. */
+/** The vote for one term: a folded pseudo id by its total, a hashed id by presence then its roll, any other never. */
 type ListingRead = {
   readonly listing: ListingLike;
   readonly present: ReadonlySet<string>;
@@ -65,7 +65,7 @@ const termMissing = (read: ListingRead, f: FillFilter, reader: PseudoReader | nu
   return roll !== undefined && outOfBounds(roll, f);
 };
 
-/** R34: the fill terms this listing fails, in fill order. */
+/** The fill terms this listing fails, in fill order. */
 export const missingIds = (
   listing: ListingLike,
   fill: readonly FillFilter[],
@@ -107,7 +107,7 @@ const basisOf = (topExact: string | null, winner: string | null): Basis | null =
   return winner === null ? null : 'any-missing';
 };
 
-/** R35: the winner of the listings missing exactly one term, else of every missing term. */
+/** The winner of the listings missing exactly one term, else of every missing term. */
 export const dominantMissing = (
   listings: readonly ListingLike[],
   fill: readonly FillFilter[],

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// The select (S14 HS6): shadcn-vue's select on Reka's parts in one component, a 32 px trigger and a
+// The select: shadcn-vue's select on Reka's parts in one component, a 32 px trigger and a
 // portalled list of the given options.
 import {
   SelectContent,
@@ -14,7 +14,6 @@ import {
 import { computed, type HTMLAttributes } from 'vue';
 import { cn } from '../../lib/cn.ts';
 
-/** @public HS6 seam for the screens. */
 export type SelectOption = { readonly value: string; readonly label: string };
 
 const props = defineProps<{

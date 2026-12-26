@@ -1,4 +1,4 @@
-// @layer module. S5 R18, R19: close drains, flushes meta, flags a clean stop, truncates the WAL and frees the lock; an open after a kill is ready before quick_check, whose failure stops every write.
+// @layer module. Close drains, flushes meta, flags a clean stop, truncates the WAL and frees the lock; an open after a kill is ready before quick_check, whose failure stops every write.
 // eslint-disable-next-line no-restricted-imports -- the test reads the state file and its WAL back
 import { existsSync, mkdtempSync, readFileSync, rmSync, statSync } from 'node:fs';
 import { once } from 'node:events';
@@ -169,7 +169,7 @@ const openAndKill = async (dataDir: string): Promise<void> => {
 
 const PUT_KEY = 'bank_snapshot:close';
 
-/** The R18 parts over one memory database whose first batch attempt fails with `SQLITE_BUSY`. */
+/** The parts close drains over one memory database whose first batch attempt fails with `SQLITE_BUSY`. */
 const failingOnce = (failures = 1, logger: StoreLogger = silent) => {
   const clocks = fakeClocks();
   const db = migratedMemoryDb(M1_FOLDERS);
@@ -194,7 +194,7 @@ const failingOnce = (failures = 1, logger: StoreLogger = silent) => {
     },
   });
   late.writer = writer;
-  // The Store's refuse gate (R18 step 1), one macrotask slower than the writer: a put's next op is queued after the drain.
+  // The Store's refuse gate, one macrotask slower than the writer: a put's next op is queued after the drain.
   const gate = { open: true };
   const slowerWriter = {
     submit: async (op: SqlOp) => {
@@ -277,7 +277,7 @@ describe('store close', { timeout: TEST_TIMEOUT_MS }, () => {
     store.meta.put('bank_snapshot:close', 'pending-value');
     expect(store.health().queued).toBe(21);
     const closing = store.close();
-    // R18 step 1: an op handed after close began is refused.
+    // An op handed after close began is refused.
     const late = await store.pricing.recordAsk(ask(99));
     await closing;
 
@@ -323,7 +323,7 @@ describe('store close', { timeout: TEST_TIMEOUT_MS }, () => {
       h.pricing.recordAsk(ask(n)),
     );
     h.meta.put(PUT_KEY, 'pending-value');
-    // Runs in close's retry batch, after close began: edges, a put after close() is dropped and counted.
+    // Runs in close's retry batch, after close began: a put after close() is dropped and counted.
     const inBatch = h.writer.submit({
       kind: 'test.put-in-batch',
       bytes: 1,
@@ -418,7 +418,7 @@ describe('store close', { timeout: TEST_TIMEOUT_MS }, () => {
     expect([fileBytes(path), fileBytes(`${path}-wal`)]).toEqual(before);
     await store.close();
     opened.splice(0);
-    // R19 holds through close: no checkpoint folds the WAL into the main file.
+    // The checkpoint rule holds through close: no checkpoint folds the WAL into the main file.
     expect([fileBytes(path), fileBytes(`${path}-wal`)]).toEqual(before);
 
     // Until restart: the failed check left the flag at 0, so the next open checks again, here for real.
@@ -450,7 +450,7 @@ describe('store close', { timeout: TEST_TIMEOUT_MS }, () => {
 
     await store.close();
 
-    // R19: an idle read connection holds no lock, so the read-write close alone would checkpoint.
+    // An idle read connection holds no lock, so the read-write close alone would checkpoint.
     expect([fileBytes(path), fileBytes(`${path}-wal`)]).toEqual(before);
   });
 });

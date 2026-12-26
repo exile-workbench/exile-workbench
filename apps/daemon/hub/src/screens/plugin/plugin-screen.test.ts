@@ -1,4 +1,4 @@
-// @layer unit. S48 R13, D-S48-5 / AC6 (Hub half): the plugin screen imports the page from the hashed URL GET /v1/plugins names, mounts it with a hubApi held to the plugin's prefix and bus kinds, and a throwing page shows its line in its screen only.
+// @layer unit. The plugin screen imports the page from the hashed URL GET /v1/plugins names, mounts it with a hubApi held to the plugin's prefix and bus kinds, and a throwing page shows its line in its screen only.
 // @vitest-environment happy-dom
 import type { PluginsAnswer } from '@exile-workbench/contracts/plugins';
 import { mount } from '@vue/test-utils';

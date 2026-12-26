@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// The Logs screen (S15a R2, R3, R18): the day list at mount, the lines on every filter change and, while follow is on, every 5000 ms; contains applied 300 ms after the last keystroke, a reqId token drills at once.
+// The Logs screen: the day list at mount, the lines on every filter change and, while follow is on, every 5000 ms; contains applied 300 ms after the last keystroke, a reqId token drills at once.
 import {
   LogDaysAnswerSchema,
   LogsAnswerSchema,
@@ -40,7 +40,7 @@ const POLL_MS = 5000;
 const N = 500;
 // One row: closer to the end than this is at it.
 const END_PX = 32;
-// The route's own cap (S15a R11).
+// The route's own cap.
 const CONTAINS_MAX = 200;
 
 const deps = useHubDeps();
@@ -91,7 +91,7 @@ const readLines = async (): Promise<void> => {
   try {
     const r = await deps.read(linesPath(), LogsAnswerSchema);
     if (r.kind === 'ok') {
-      // eslint-disable-next-line no-restricted-properties -- the answer's read time (R4); HUB_DEPS has no clock (D-S15a-X1), the screen tests fake it
+      // eslint-disable-next-line no-restricted-properties -- the answer's read time; HUB_DEPS has no clock, the screen tests fake it
       last.value = { answer: r.value, readAt: Date.now() };
       failure.value = null;
     } else {

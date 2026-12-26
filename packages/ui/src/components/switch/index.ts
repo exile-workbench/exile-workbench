@@ -1,2 +1,2 @@
-// The kit's switch (S14 HS6).
+// The kit's switch.
 export { default as Switch } from './Switch.vue';

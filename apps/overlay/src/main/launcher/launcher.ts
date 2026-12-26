@@ -1,4 +1,4 @@
-// The daemon launcher's parts (S6 R25, X42, X43, ADR-0003) the supervisor (supervisor.ts, S16 R26-R31) composes: settings.json's port, the /status probe, the child's exit reason, whether the daemon outlives the quit.
+// The daemon launcher's parts (ADR-0003) the supervisor (supervisor.ts) composes: settings.json's port, the /status probe, the child's exit reason, whether the daemon outlives the quit.
 import { join } from 'node:path';
 import { DEFAULT_DAEMON_PORT, parseJson } from '@exile-workbench/contracts';
 import { z } from 'zod';
@@ -32,7 +32,7 @@ export type LaunchOptions = {
   readonly dataDir: string;
   readonly nodeExe: string;
   readonly bundle: string;
-  /** This build's commit: only a daemon of the same one may be restarted when reused (S38 R17). Absent = none is. */
+  /** This build's commit: only a daemon of the same one may be restarted when reused. Absent = none is. */
   readonly revision?: string;
   readonly log: (line: string) => void;
   readonly readText: ReadText;
@@ -43,11 +43,11 @@ export type LaunchPorts = {
   readonly spawn: Spawner;
   readonly wait: (ms: number) => Promise<void>;
   readonly now: () => number;
-  /** Whether a process runs (S38 R17): a reused daemon is gone, its daemon.lock free, only when its process is. Absent = unknown. */
+  /** Whether a process runs: a reused daemon is gone, its daemon.lock free, only when its process is. Absent = unknown. */
   readonly alive?: (pid: number) => boolean;
-  /** The processes that run a daemon.mjs (S6 R25), null when the list could not be read. Absent = not known. */
+  /** The processes that run a daemon.mjs, null when the list could not be read. Absent = not known. */
   readonly daemons?: () => Promise<readonly DaemonProcess[] | null>;
-  /** Ends a process at once (S6 R25): a daemon this overlay did not spawn that outlived its stop. Null, or why it was not. */
+  /** Ends a process at once: a daemon this overlay did not spawn that outlived its stop. Null, or why it was not. */
   readonly kill?: (pid: number) => string | null;
   readonly net?: DaemonClientDeps;
 };
@@ -94,7 +94,7 @@ export const readStatus = async (client: Pick<DaemonClient, 'status'>): Promise<
   return body.value.ready === true ? 'ready' : 'not-ready';
 };
 
-/** R25's probe: a /status read cut at 1000 ms; the read itself goes on. */
+/** The probe: a /status read cut at 1000 ms; the read itself goes on. */
 export const cutRead = async (
   read: Promise<StatusRead>,
   ports: Pick<LaunchPorts, 'wait'>,
@@ -115,7 +115,7 @@ export const exitReason = (exit: DaemonExit): string => {
   return `daemon exited with code ${exitCodeText(exit.code)} before ready`;
 };
 
-/** R25: whether settings.json keeps the daemon running after the overlay's quit, as the file says at the quit; a refused one does not. */
+/** Whether settings.json keeps the daemon running after the overlay's quit, as the file says at the quit; a refused one does not. */
 export const keepsRunning = (options: ConnectOptions): boolean => {
   const settings = readSettings(options);
   return settings.ok && settings.value.keepRunning;
@@ -130,7 +130,7 @@ type Connection =
     }
   | { readonly ok: false; readonly reason: string };
 
-/** Reads settings.json and builds the client on its port (R25, X42). */
+/** Reads settings.json and builds the client on its port. */
 export const connectDaemon = (
   options: ConnectOptions,
   ports: Pick<LaunchPorts, 'net'>,

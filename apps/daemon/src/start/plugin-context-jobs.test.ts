@@ -1,4 +1,4 @@
-// @layer module. S48 R34 / AC32: a job a plugin defined and never started is named in one warning when its register window closes.
+// @layer module. A job a plugin defined and never started is named in one warning when its register window closes.
 import type { M2Job } from '@exile-workbench/workers';
 import { describe, expect, it } from 'vitest';
 import { tickJob, world } from './plugin-context.testing.ts';

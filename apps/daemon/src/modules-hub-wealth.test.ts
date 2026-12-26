@@ -1,4 +1,4 @@
-// @layer module. S15d AC4, R5: the composed daemon (runMain) over the real MODULES registers stash and snapshots in section wealth for PoE1, stash sits after lifecycle and before hub, and screens.ts holds both lines in nav order.
+// @layer module. The composed daemon (runMain) over the real MODULES registers stash and snapshots in section wealth for PoE1, stash sits after lifecycle and before hub, and screens.ts holds both lines in nav order.
 import { HubScreensAnswerSchema } from '@exile-workbench/contracts';
 import { afterEach, describe, expect, it } from 'vitest';
 import { callComposed as call, composedDaemons, screensTsIds } from './composed-daemon.testing.ts';
@@ -15,7 +15,7 @@ describe('Wealth screens registration', () => {
   it(
     'stash is the last module and records stash and snapshots in section wealth for poe1, and screens.ts holds both ids',
     async () => {
-      // D-S15d-X1: S14 R1 keeps hub last, so stash is the last module before it.
+      // The hub is always last, so stash is the last module before it.
       expect(MODULES.map((m) => m.name).slice(-3)).toEqual(['lifecycle', 'stash', 'hub']);
 
       const daemon = await daemons.start(await daemons.folder('ew-hub-wealth-'));

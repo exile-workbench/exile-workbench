@@ -1,4 +1,4 @@
-// @layer module. S29 R7, AC5: the PoE1 stash call, its path, family and archive stream, home only and never a chooser, and its refusals.
+// @layer module. The PoE1 stash call, its path, family and archive stream, home only and never a chooser, and its refusals.
 import { describe, expect, it } from 'vitest';
 import type { TransportResponse } from '../bank/types.ts';
 import { createFakeClock } from '../testing/fake-clock.ts';

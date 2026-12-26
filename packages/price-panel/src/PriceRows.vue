@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// The price's rows (S20 R33, S21 R24, R25): the headline with the smaller units in brackets, a stack's price of one, the
+// The price's rows: the headline with the smaller units in brackets, a stack's price of one, the
 // copy mark (the slot) and the band. Every amount is a button that emits `copy` with its unit.
 import type { ShownUnit } from '@exile-workbench/contracts';
 import { cn } from '@exile-workbench/ui/recipes';

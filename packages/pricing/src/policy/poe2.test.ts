@@ -1,4 +1,4 @@
-// @layer unit. S23 AC12 (R17, R18): the PoE2 policy holds today's facts; its readers answer what is-identity.ts,
+// @layer unit. The PoE2 policy holds today's facts; its readers answer what is-identity.ts,
 // depth.ts and build-query.ts answer (unchanged since f8a46333) for every poe2-statset case.
 import { describe, expect, it } from 'vitest';
 import { buildQuery } from '../query/build-query.ts';

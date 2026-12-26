@@ -1,4 +1,4 @@
-// The package check (S38 R5, R6): every staged file, binaries included, is read for a private module's file, a build leftover, a data or secret file, a local path and the user's own values. A finding names the file and the kind, never the value. Exports ownerValues, privateHashes, comparandsOf, checkPackage, staleParts.
+// The package check: every staged file, binaries included, is read for a private module's file, a build leftover, a data or secret file, a local path and the user's own values. A finding names the file and the kind, never the value. Exports ownerValues, privateHashes, comparandsOf, checkPackage, staleParts.
 import { Buffer } from 'node:buffer';
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
@@ -15,7 +15,7 @@ const STAMPED = Object.freeze([
 ]);
 
 /**
- * R2: a part of another commit never ships (a --skip-build run, or an edit during the build): one line for each.
+ * A part of another commit never ships (a --skip-build run, or an edit during the build): one line for each.
  * @param {string} dir @param {string} revision
  */
 export const staleParts = (dir, revision) =>
@@ -140,7 +140,7 @@ export const privateHashes = (root) => {
 };
 
 /**
- * R6: what the package is compared with on this PC, and in words what is not here to compare with.
+ * What the package is compared with on this PC, and in words what is not here to compare with.
  * @param {{ readonly ownerData: string, readonly checkouts: readonly string[] }} from `checkouts`: this one, and for a worktree the main one, where private/ stands
  */
 export const comparandsOf = ({ ownerData, checkouts }) => {

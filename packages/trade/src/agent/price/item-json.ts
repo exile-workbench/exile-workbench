@@ -1,5 +1,5 @@
-// S34 R18: a PoE1 ask's `item` (GGG's item object) read as the old door read it (`old: AgentPriceRoutes.cs:734-745`,
-// `ItemShell.cs:100-125`): the rarity first, then each member's JSON kind, then D8's refusals, then the mod lines by kind.
+// A PoE1 ask's `item` (GGG's item object) read as the old door read it (`old: AgentPriceRoutes.cs:734-745`,
+// `ItemShell.cs:100-125`): the rarity first, then each member's JSON kind, then the refusals, then the mod lines by kind.
 // Nothing is rendered to text: the read item is the JSON's own members. readPoe1ItemJson.
 import type { Result } from '@exile-workbench/contracts';
 
@@ -166,7 +166,7 @@ const modsOf = (item: Json): Read<Poe1ItemJson['mods']> => {
 /** The read item, or the text after `bad agent price: ` that refuses it, in the old door's order. */
 export const readPoe1ItemJson = (item: Json): Read<Poe1ItemJson> => {
   const frameType = item['frameType'];
-  // The rarity before the shell: an item out of scope answers D5's text, never a shell refusal.
+  // The rarity before the shell: an item out of scope answers its own text, never a shell refusal.
   if (frameType !== 1 && frameType !== 2) {
     return { ok: false, error: ITEM_JSON_TEXT.notRare };
   }

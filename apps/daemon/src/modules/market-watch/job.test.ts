@@ -1,4 +1,4 @@
-// @layer unit. S12b R16, AC19: the job's schedule and its enabled rule.
+// @layer unit. The job's schedule and its enabled rule.
 import { describe, expect, it } from 'vitest';
 import { outcomeOf } from './tick.ts';
 import { enabledOf, marketWatchJobSpec } from './job.ts';

@@ -1,4 +1,4 @@
-// @layer unit. The bank's stop on invalid answers (S2 R35, R36, AC70, AC71), as the daemon composes it over the core.
+// @layer unit. The bank's stop on invalid answers, as the daemon composes it over the core.
 import type { Family, Priority } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';
 import { accountRead } from '../client/account-read.ts';
@@ -19,7 +19,7 @@ const request = (identity: string, family: Family, priority: Priority = 'click')
   identity,
 });
 
-// R35, R36: GGG restricts an address that sends many 4xx in a short time.
+// GGG restricts an address that sends many 4xx in a short time.
 describe('bank invalid answers', () => {
   const SECOND: TransportIdentity = { id: 'second', account: 'second#1111', exit: 'proxied' };
   const ACCOUNT = accountRead().family;
@@ -221,7 +221,7 @@ describe('bank invalid answers', () => {
     expect(granted(grants)).toBe(30);
   });
 
-  // C2: an answer names its own request; grants answered outside, out of order or never leave nothing to pair with.
+  // An answer names its own request; grants answered outside, out of order or never leave nothing to pair with.
   const outside = (h: Harness, family: Family, status: number): void => {
     h.bank.observe(
       { identity: 'own', family, spender: 'outside', status, headers: {} },

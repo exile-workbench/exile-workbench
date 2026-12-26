@@ -1,120 +1,30 @@
 # Source of the PoE2 corpus
 
 Byte copies from the old pricer repo `old-pricer/` at commit
-`6348fa105c959180e2e292a2d7d35c283bf39de6` (`git -C <old repo> log -1 --format=%H`), never edited
-except as noted below. Sources below are relative to its root. `src/corpus.test.ts` checks every row.
+`6348fa105c959180e2e292a2d7d35c283bf39de6`, never edited except as noted below. Sources below are
+relative to its root. `src/corpus.test.ts` checks every row.
 
-- `items/`: `contract-fixtures/poe2/items/`, 251 files (250 item texts and `sources.json`, its archive paths shortened, the
-  listing archive of 197 of them).
-- `expected/`: `contract-fixtures/poe2/expected/`, 250 files, one per item text. Owner decision D38:
-  each `rung0.body` with `bodyError: null` (249) carries S4 R5's `misc_filters.filters.identified`
-  (`"true"`, or `"false"` on an unidentified item) as the first misc member, the group added last
-  where the old body had none. Owner decision D38 (28.10): the `rung0.body` of the three items the
-  old door prices by its exact search (`spec-hand-magic-waystone`, `spec-hand-unique-charm`,
-  `spec-rare-map`) is that door's own body, `Poe2Rung0Pipeline.RunForDoor` of the commit above run
-  over the item text with the corpus options, never EE2's ladder preset. The sha256 column is of
-  the edited files.
-- EE2 pin `d95f53e1` -> `be294a96` (29.11.2026): 122 `expected/` files take EE2's new `parsed`,
-  `filters` and `stats` (and 3 their `rung0.body`), each change one of these upstream commits; no
-  `rung0.stats` changed.
-  - D-EE2-1 (1631ee20, crit chance in hundredths): the weapon crit pseudo row's `roll.dp` is `2` and
-    its bounds keep two places; a parsed explicit crit stat's `roll.dp` is `2`. Rung 0 reads a
-    numeric `dp` as a decimal roll (`stat-selection.ts`). 11 files: `spec-bow-fractured`,
-    `spec-bow-rare-item`, `spec-bow-three-augments`, `spec-crossbow-all-modifier-types`,
-    `spec-crossbow-high-damage`, `spec-hand-one-hand-mace-lightning`,
-    `spec-hand-quarterstaff-physical`, `spec-hand-talisman`,
-    `spec-hand-two-hand-mace-corrupted-sockets`, `spec-hand-two-hand-sword-corrupted-low-quality`,
-    `spec-magic-item`.
-  - D-EE2-2 (9cca3261, charm base type): a charm's relaxed category is disabled, so its body
-    searches its base type, not `flask.charm`: `spec-game-magic-charm`,
-    `spec-hand-magic-charm-quality-23` (filters and body).
-  - D-EE2-3 (9cca3261, `searchInRange = 0` for relics): a magic relic's stat minimums are its own
-    values, 5 -> 6 and 9 -> 10: `spec-game-magic-relic` (stats and body).
-  - D-EE2-4 (f415a716 `available` sockets, be294a96 the filter reads it): `filters.augmentSockets`
-    now counts the unfilled socket slots EE2 pads to the base's maximum, so 109 modifiable items
-    with no `Sockets:` line gain a disabled filter at that maximum and `spec-hand-normal-bow` (one
-    socket of two) goes 1 -> 2, disabled. A disabled filter is never sent: no body changed. The
-    pricing input's `filters` still carry it and `rung0Hash` hashes them (`rung0-hash.ts:37`), so
-    about 110 items get a new rung-0 hash: the 48 h ask cache misses once for each and their
-    `price_checks` rows start a new `(league, rung0_hash)` series. Nothing is lost.
-  - D-EE2-5 (2e86db4d data update): `en/stats.ndjson` gives `stat_731781020` a fractured trade id:
-    `belt-0c0861dcc444`, `belt-f10ac7961e6f` (parsed only).
-- EE2 pin `be294a96` -> `0b6b65cb` (09.12.2026, the vendor-repin runbook): 249 `expected/` files
-  take EE2's new `parsed`, `filters` and `stats`, 93 their `rung0.stats`, 95 their `rung0.body`; each change
-  is one of these upstream commits.
-  - D-EE2-6 (e131141f, twice corrupted): `parsed.isCorrupted` is an object present only on a corrupted
-    item; the corpus harness records it as the old boolean. Every preset's `filters.corrupted` gains
-    `twice: false` (247 files). EE2 sends `misc_filters.twice_corrupted` `false` for a once-corrupted
-    item and nothing for a twice-corrupted or clean one (`renderer/src/web/price-check/trade/
-    pathofexile-trade.ts:812-822` at `0b6b65cb`); our query builder follows it (D44, `misc-flags.ts`),
-    so the 9 corrupted items' `rung0.body` gain `"twice_corrupted":{"option":"false"}` (e.g.
-    `belt-b607149d0b95`, `spec-bow-three-augments`, `spec-crossbow-all-modifier-types`) and their
-    rung-0 hash changes. The vendored source names the filter id; the trade site's acceptance of it is
-    not checked live.
-  - D-EE2-7 (0b6b65cb, magic rarity on exact): `filters.rarity` carries `disabled: false` (236 files) or
-    `true` (`spec-game-magic-relic`); the three magic flasks search rarity `nonunique`, not `magic`
-    (`spec-hand-magic-flask-enchant`, `spec-hand-magic-life-flask`, `spec-hand-magic-mana-flask`).
-  - D-EE2-8 (ccdd91b8 "Data format fixes"): `en/stats.ndjson` drops 111 trade ids from 41 stat refs
-    (a ref that named a local and a global id keeps one), so a rung-0 count group of two ids becomes
-    one id: `explicit.stat_3917489142+explicit.stat_2306002879` -> `explicit.stat_3917489142` (33
-    files), `explicit.stat_691932474+explicit.stat_803737631` -> `explicit.stat_803737631` (26) and
-    seven more pairs; 93 files change `rung0.stats` and 95 `rung0.body`, so their rung-0 hash changes.
-  - D-EE2-9 (ccdd91b8, an upstream regression): the movement-speed stat's `Players have` matcher moves
-    to its own row, which alone holds the sanctum id, so the relic line `6(5-6)% increased Movement
-    Speed` is an unknown modifier and `spec-game-magic-relic` refuses (`unmapped-lines`): `rung0.bodyError` records that refusal,
-    its old body is kept for the day upstream reads the line again.
-  - D-EE2-10 (420f2a60, the online filter saved from upstream): `filters.trade.listed` is `null`, not
-    absent (249 files); no body changed by it.
-  - D-EE2-11 (aa52f640 "data update for 1.0"): `en/stats.ndjson` renames 64 stat texts, so five pre-1.0
-    lines are unknown modifiers and their copies refuse (`unmapped-lines`, `rung0.bodyError`, old body
-    kept): `Allocates Serrated Edges` (`amulet-e6a829605f59`), `increased Crossbow Reload Speed`
-    (`jewel-800559d21386`), `increased Charges` (`spec-game-magic-charm`,
-    `spec-hand-magic-charm-quality-23`), `Surpassing chance to fire an additional Arrow`
-    (`spec-hand-rare-quiver`); `Chance to gain a Charge when you kill an enemy` is unknown on
-    `spec-hand-unique-charm` too (7 files change `parsed`, `stats`, 4 `rung0.stats`). `en/items.ndjson`
-    drops the bases Wyrm Quarterstaff and Ultra Greatsword, so `spec-hand-quarterstaff-physical` and
-    `spec-hand-two-hand-sword-corrupted-low-quality` are EE2 parse errors (`item.unknown`); it moves 40
-    shield bases to the category `Targe`, so `spec-hand-shield-hybrid-block` (Venerable Defender) parses
-    and searches as `Targe`.
-  - D-EE2-12 (our data supplement, S6 R14 of 13.12.2026, no upstream commit): five stats EE2 knows gain a mod
-    type the trade site lists and EE2's row lacks, so `parsed.newMods[].stats[].trade.ids` holds it too:
-    `rune.stat_2881298780` (10 lines), `implicit.stat_3033371881` (5 lines), `desecrated.stat_731781020`,
-    `fractured.stat_3954735777` and `implicit.stat_55876295` (19 files in all, additions only; no filter,
-    stat, rung-0 selection or body changed).
-  - D-EE2-13 (our ee2/0012, S6 R14 of 13.12.2026, no upstream commit): a talisman's physical dps is searched:
-    `spec-hand-talisman` (its property row, rung-0 selection and body).
-  - D-EE2-14 (our ee2/0012, the same amendment): the 20% quality minimums of armour, evasion, energy shield and
-    physical dps stand at or under the number the trade site shows for the item: 16 files. 14 bodies change, 13 by one
-    minimum 1 lower and `spec-magic-item` by its pdps 2 lower; in `spec-bow-rare-item` (pdps 1 lower) and
-    `spec-hand-one-hand-mace-lightning` (pdps 2 lower) only a row the search leaves out moves.
-  - D-EE2-15 (949d4a76, EE2's data update of 13-16.12.2026 over aa52f640): EE2's own rows now hold the trade ids
-    that D-EE2-12's supplement added, in EE2's order (`desecrated` before `crafted`): the key order of
-    `parsed.newMods[].stats[].stat.trade.ids` changes in 18 files (belts, body armours, boots, gloves, a helmet, a bow),
-    the content does not (checked against the old files with the keys sorted).
-  - D-EE2-16 (66029a3d "Shield types"): the data's `Shield` category is the tower shield (`armour.towershield`), a
-    `Targe` is `armour.targe`, a `CrestShield` is `armour.crestshield` (EE2's `CATEGORY_TO_TRADE_ID`; the one id
-    `armour.shield` is gone): `rung0.body` of `spec-hand-magic-shield` (`armour.shield` to `armour.towershield`) and
-    `spec-hand-shield-hybrid-block` (a Targe, `armour.targe`). The three ids answer 200 live (19.12.2026, S6 R15 amendment).
-  - D-EE2-17 (de369320 "Delete the cannons"): a crossbow that is no cannon gains a `not` stat filter for the implicit
-    `Cannot load or fire Ammunition` (`implicit.stat_3663551379`, hidden in the relaxed preset): `stats` of
-    `spec-crossbow-all-modifier-types` and `spec-crossbow-high-damage`; their `rung0.stats` and `rung0.body` do not move.
-  - D-EE2-18 (create-item-filters.ts, 949d4a76): a magic relic's rarity filter is enabled (`filters.rarity.disabled`
-    `false`): `spec-game-magic-relic`.
-  - D-EE2-19 (create-presets.ts, 949d4a76 over aa52f640): a non-unique waystone takes the exact preset like a relic or
-    a tablet, so `filters.fractured` is `false` and the body asks `fractured_item` `false`: `spec-hand-magic-waystone`,
-    `spec-rare-map` (`filters.fractured`, `rung0.body`). Both copies start their property section with `Revives
-    Available`; EE2's own 4650bea2 reads a waystone by a leading `Monster Level` line, so `ee2/0013` takes a section
-    with either line and both still read as maps (tier, revives, pack size, drop chance unchanged).
-  - D-EE2-20 (S6 R18, no upstream commit): a fractured line EE2 hides inside a total or a dps row is
-    searched by its own `fractured.` id beside it: `rung0.stats` and `rung0.body` of `amulet-f95f026cd5e4`,
-    `spec-bow-fractured`, `spec-crossbow-high-damage`.
-  - D-EE2-21 (ours, 25.12.2026, S6 R18, no upstream commit): a whole minimum EE2 rounds one step under a roll of 5 or less
-    is the roll itself (3 -> 4, 2 -> 3, 1 -> 2): `rung0.body` of `amulet-df65164956cd`, `gloves-ad72e4d5cfd7`,
-    `jewel-2f182504c1a0`, `jewel-a64fb1cd34fb`, `jewel-a9b0318e5b57`, `jewel-b4bd5678ef9c`, `jewel-dcfec62c198c`,
-    `jewel-fd31041c8bcb`, `ring-d2e7e0a76e4c`, `spec-hand-unique-jewel-help`, `spec-hand-unique-jewel-radius`. `stats`,
-    EE2's own rows, are unchanged.
-- `tfx/`: the 68 `service-dotnet/tests/fixtures/poe2/*.txt` (the folder's JSON files and
-  `pseudo-arms/` are not copied).
+- `items/`: 250 item texts and `sources.json`, the listing archive of 197 of them.
+- `tfx/`: 68 more item texts.
+- `expected/`: one file per item text, what the old pricer made of it, brought to what the pinned EE2 and
+  our patches make of it. The sha256 column is of the edited files. What differs from the old recording:
+
+| Cause | What it changed in `expected/` |
+| ----- | ------------------------------- |
+| our query | `rung0.body` asks `misc_filters.filters.identified`; `spec-hand-magic-waystone`, `spec-hand-unique-charm` and `spec-rare-map` hold the body of the exact search |
+| our query | a fractured line is searched by its own id beside a total; a whole minimum one step under a roll of 5 or less is the roll itself |
+| `patches/ee2/0012`, `0013` | a talisman's physical dps is searched, the 20% quality minimums stand at or under the number the trade site shows, a waystone is read with either property line first |
+| our data supplement | five stats gained a mod type the trade site lists (`parsed.newMods`) |
+| EE2 1631ee20 | `roll.dp` of a crit chance is `2`: hundredths |
+| EE2 9cca3261 | a charm is searched by its base type; a relic's minimums are its own values |
+| EE2 f415a716, be294a96 | `filters.augmentSockets` counts the empty sockets up to the base's maximum, disabled |
+| EE2 e131141f | `filters.corrupted` has `twice`; `parsed.isCorrupted` is recorded as the old boolean |
+| EE2 0b6b65cb | `filters.rarity` has `disabled`; the three magic flasks search rarity `nonunique` |
+| EE2 420f2a60 | `filters.trade.listed` is `null`, not absent |
+| EE2 ccdd91b8, aa52f640, 949d4a76 | stat texts, trade ids and bases renamed or dropped. A copy with a line or a base EE2 no longer knows refuses (`rung0.bodyError`), its old body is kept |
+| EE2 66029a3d | shields are `armour.towershield`, `armour.targe` and `armour.crestshield` |
+| EE2 de369320 | a crossbow that is no cannon has a `not` filter for `Cannot load or fire Ammunition` |
+| EE2 949d4a76 | a magic relic's rarity filter is on; a waystone takes the exact preset, so it asks `fractured_item` `false` |
 
 | Fixture | Source | sha256 |
 | ------- | ------ | ------ |

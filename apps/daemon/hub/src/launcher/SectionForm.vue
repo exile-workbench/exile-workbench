@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// One settings section as a panel (S16 R17 to R20): a field per schema property, one Save while the panel changed and every edit passes its bounds, the saved and restart chips, a refusal in the panel's banner.
+// One settings section as a panel: a field per schema property, one Save while the panel changed and every edit passes its bounds, the saved and restart chips, a refusal in the panel's banner.
 import { SettingsPutAnswerSchema, type SettingsSection } from '@exile-workbench/contracts';
 import { Badge } from '@exile-workbench/ui/components/badge';
 import { Banner } from '@exile-workbench/ui/components/banner';
@@ -19,7 +19,7 @@ import LeagueField from './LeagueField.vue';
 
 const props = defineProps<{
   section: SettingsSection;
-  /** GGG's league ids for `trade.poe2League`, null when the list failed, 'trade-off' when none was read (D-S16-X11). */
+  /** GGG's league ids for `trade.poe2League`, null when the list failed, 'trade-off' when none was read. */
   leagues: readonly string[] | null | 'trade-off';
   /** The wall clock in ms, the page's one (main.ts hands it in). */
   nowMs: () => number;

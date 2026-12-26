@@ -38,7 +38,7 @@ const indexViolation = (root: string, name: string): readonly string[] => {
 };
 
 /**
- * TS-MOD-11: one line per module folder under `root` that breaks the shape. The migrations half is S9 R32's:
+ * TS-MOD-11: one line per module folder under `root` that breaks the shape. The migrations half is another check's:
  * `fullSchemaFolders` throws on a table owner without its folder.
  */
 export const moduleShapeViolations = (root: string): readonly string[] =>

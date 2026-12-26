@@ -1,4 +1,4 @@
-// @layer unit. The store's held logger (S5 R23's refusal line reaches the daemon log): lines before attach are held in order, then forwarded, past the hold bound counted.
+// @layer unit. The store's held logger (a refusal line of the open reaches the daemon log): lines before attach are held in order, then forwarded, past the hold bound counted.
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';
 import { defineModule } from '../define-module.ts';

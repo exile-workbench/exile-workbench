@@ -1,4 +1,4 @@
-// @layer unit. S20 R4, R15, AC5, AC9: the quick widget keeps EE2's surface and gains ew-ui, its name truncates in the
+// @layer unit. The quick widget keeps EE2's surface and gains ew-ui, its name truncates in the
 // muted ink, the close X is the kit's ghost icon button, and the widget with its PricePanel adds one panel sheet.
 // @vitest-environment happy-dom
 import { buttonVariants } from '@exile-workbench/ui/recipes';
@@ -143,7 +143,7 @@ describe('quick layout', () => {
   });
 });
 
-/** A ladder step of the answer (S21 R5): the compact block draws none. */
+/** A ladder step of the answer: the compact block draws none. */
 const STEP = {
   index: 1,
   kind: 'search',

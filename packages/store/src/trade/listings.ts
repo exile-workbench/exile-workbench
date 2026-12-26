@@ -1,4 +1,4 @@
-// listing_snapshots read (S5 data listing_snapshots): the rows of a run's query ids, by (league, query_id).
+// listing_snapshots read: the rows of a run's query ids, by (league, query_id).
 import type Database from 'better-sqlite3';
 import {
   DummyDriver,
@@ -54,7 +54,7 @@ export type TradeStore = {
   ) => Result<readonly ListingSnapshotRow[], StoreReadError>;
 };
 
-// A compile-only Kysely: no driver ever runs a query, the compiled SQL runs on better-sqlite3 (R6).
+// A compile-only Kysely: no driver ever runs a query, the compiled SQL runs on better-sqlite3.
 const tradeDb = (): Kysely<TradeDb> =>
   new Kysely<TradeDb>({
     dialect: {

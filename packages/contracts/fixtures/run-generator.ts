@@ -1,4 +1,4 @@
-// A seeded generator of valid PriceRun values (S1 AC14): run-ring with its shared members drawn per status and basis.
+// A seeded generator of valid PriceRun values: run-ring with its shared members drawn per status and basis.
 // The PRNG is Park-Miller's minimal standard (state * 48271 mod 2^31 - 1), exact in doubles, no dependency, no Math.random.
 // Each run is parsed by PriceRunSchema before it is returned: a run that does not parse is a broken generator and throws.
 import { readFixture } from '@exile-workbench/config/testing';

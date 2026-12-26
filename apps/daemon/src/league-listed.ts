@@ -1,4 +1,4 @@
-// S16 R46 (amendment of 09.12.2026): a worker of a game whose configured league the trade site no longer lists stands
+// A worker of a game whose configured league the trade site no longer lists stands
 // down (its /status row reads `enabled: false`, /status.leagues names why) instead of failing every tick on the site's
 // 400. An unknown list or no settings module never stands a worker down.
 import type { Game } from '@exile-workbench/contracts';

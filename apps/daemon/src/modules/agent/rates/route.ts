@@ -1,6 +1,6 @@
-// S34 R22: GET /v1/agent/rates. The tables are the price check's own: S8's view through the ninja peer (`view`, then
+// GET /v1/agent/rates. The tables are the price check's own: the ninja module's view through the ninja peer (`view`, then
 // `toAgentRates`), the stored PoE1 pass through the ninja-poe1 peer (`asked(league).pass`, as `price/index.ts` reads it:
-// an ask with no fresh pass marks it wanted, S23 R25).
+// an ask with no fresh pass marks it wanted).
 import {
   AgentRatesAnswerSchema,
   AgentRatesPoe1AnswerSchema,
@@ -18,7 +18,7 @@ import { peerOff, serveQueryDoor, type AgentRouteParts, type Scoped } from '../p
 
 type NinjaPeer = NonNullable<Peers['ninja']>;
 
-/** A ready view always has rates (S8 R32); the guard only narrows the view for `refusalOfMissingView`. */
+/** A ready view always has rates; the guard only narrows the view for `refusalOfMissingView`. */
 const missOf = (view: NinjaView) =>
   view.kind === 'missing'
     ? refusalOfMissingView(view)
@@ -33,7 +33,7 @@ const poe2RatesOf = (
   return answer === null ? { ok: false, error: missOf(view) } : { ok: true, value: answer };
 };
 
-/** Each game's reader, present only while its module is registered and ready (R1). */
+/** Each game's reader, present only while its module is registered and ready. */
 export const ratesDepsOf = ({ peers, leagueOf, view }: AgentRouteParts): AgentRatesDeps => {
   const ninja = peerOff(view, 'ninja') ? undefined : peers.ninja;
   const poe1 = peerOff(view, 'ninja-poe1') ? undefined : peers.ninjaPoe1;

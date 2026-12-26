@@ -1,4 +1,4 @@
-// @layer unit. S15a R5 (amended 20.12.2026): a table row is one Tab stop, the arrow keys move inside it and between rows.
+// @layer unit. A table row is one Tab stop, the arrow keys move inside it and between rows.
 // @vitest-environment happy-dom
 import { mount } from '@vue/test-utils';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';

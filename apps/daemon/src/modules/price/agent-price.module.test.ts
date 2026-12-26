@@ -1,7 +1,7 @@
-// @layer module. S34 R19, R5 (AC19 through the composed module): the price module as registered hands the agent door
+// @layer module. The price module as registered hands the agent door
 // its own paid ask: an agent ask and an overlay POST /price of one key share one flight, every trade call of the run
 // (the league-list read of its refusal included) goes at priority agent, origin agent-price, and the price_checks row
-// carries origin agent. S42 AC59: the agent ask's own limit of searches.
+// carries origin agent. The agent ask's own limit of searches.
 import { LeagueIdSchema, type PriceRefusal } from '@exile-workbench/contracts';
 import type { GameData } from '@exile-workbench/game-data';
 import type { TradeClientOf } from '@exile-workbench/trade';
@@ -66,7 +66,7 @@ const clientOf = () => {
 
 const contextOf = (poe1: TradeClientOf<'poe1'>) => {
   const store = memoryStore({ readFails: false, nowMs: NOW_MS });
-  // Each ask reads ownAccounts once, first (S12a R32): the count tells an ask has started.
+  // Each ask reads ownAccounts once, first: the count tells an ask has started.
   const asks = { n: 0 };
   const ctx = poe1Context(poe1, store, {
     ownAccounts: () => {

@@ -1,4 +1,4 @@
-// @layer e2e. S41 AC5, R35: a build made by `change` of each kind and loaded by a fresh engine reads what `try` said of the same change, in PoE2. PoE1 stands in change-kinds-poe1.e2e.test.ts, the kinds of S43 in change-kinds-made-s43.e2e.test.ts.
+// @layer e2e. A build made by `change` of each kind and loaded by a fresh engine reads what `try` said of the same change, in PoE2. PoE1 stands in change-kinds-poe1.e2e.test.ts, the kinds that carry a state over in change-kinds-made-s43.e2e.test.ts.
 import { loadScaledMs } from '@exile-workbench/config/testing';
 import { describe, expect, it } from 'vitest';
 import { compareMade, on, ring } from './made-kinds.testkit.ts';

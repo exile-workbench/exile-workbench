@@ -1,4 +1,4 @@
-// The scanner tick (S29 R2-R4): per picked query one fetch at priority background, then one run row, with the missing
+// The scanner tick: per picked query one fetch at priority background, then one run row, with the missing
 // listings as vanishes only when every asked id was answered: a partial answer judges nothing.
 import type { LeagueId } from '@exile-workbench/contracts';
 import type { PickedQuery, ScannerStore, ScanRunWrite } from '@exile-workbench/store';
@@ -8,7 +8,7 @@ import { clientErrorText, clientErrorYields } from '../../client-error.ts';
 import type { JobLog } from '../../job-log.ts';
 import { pickInputOf } from './pick.ts';
 
-/** The job's name and bank origin (E8). */
+/** The job's name and bank origin. */
 export const SCANNER_ORIGIN = 'scanner-poe1';
 
 type Fetch = Poe1TradeClient['fetch'];
@@ -47,7 +47,7 @@ const errorCut = (error: ClientError, alive: number): Cut => ({
   alive,
 });
 
-/** R4: null when every asked id was answered, with its listing or with a null. An unset `absent` proves nothing. */
+/** Null when every asked id was answered, with its listing or with a null. An unset `absent` proves nothing. */
 const cutOf = (answer: Answer): Cut | null => {
   if (!answer.ok) {
     return errorCut(answer.error, 0);
@@ -60,7 +60,7 @@ const cutOf = (answer: Answer): Cut | null => {
   return error === null ? { text: CANCELLED, yields: true, alive } : errorCut(error, alive);
 };
 
-/** R4: a null is a vanish, only in an answer that left no asked id out. */
+/** A null is a vanish, only in an answer that left no asked id out. */
 const vanishedOf = (picked: PickedQuery, answer: Answer): PickedQuery['listings'] => {
   const gone = new Set<string>(answer.ok ? answer.value.missing : []);
   return picked.listings.filter((listing) => gone.has(listing.listingId));

@@ -1,4 +1,4 @@
-// @layer module. S12c R13, R22 / AC16, AC23: the bank's default identity takes the first own account at start, a null
+// @layer module. The bank's default identity takes the first own account at start, a null
 // account refuses history no-account, and history grants stay outside the background search ceiling.
 import type { Result } from '@exile-workbench/contracts';
 import type { StoreReadError } from '@exile-workbench/store';

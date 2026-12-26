@@ -1,16 +1,16 @@
-// The bank's wait queue (R11): click first, then agent and background as one FIFO by arrival `seq`.
+// The bank's wait queue: click first, then agent and background as one FIFO by arrival `seq`.
 import type { Family, Priority } from '@exile-workbench/contracts';
 
 /** 0 = click, 1 = agent and background (one FIFO). A lower number is the higher rank. */
 export type QueueRank = 0 | 1;
 
-/** What the queue reads of a job. The pump (Task 18) extends it with its own fields. */
+/** What the queue reads of a job. The pump extends it with its own fields. */
 export type QueueJob = {
   readonly rank: QueueRank;
-  /** Arrival sequence, unique and increasing. Never a timestamp (R11). */
+  /** Arrival sequence, unique and increasing. Never a timestamp. */
   readonly seq: number;
   readonly family: Family;
-  /** Monotonic ms, `null` for background (R17). */
+  /** Monotonic ms, `null` for background. */
   readonly deadline: number | null;
   readonly signal: AbortSignal;
 };
@@ -19,11 +19,11 @@ export type Queue<J extends QueueJob> = {
   push: (job: J) => void;
   /** True when the job was queued. */
   remove: (job: J) => boolean;
-  /** The jobs of `job`'s family served before it: a higher rank, or an equal rank with a lower `seq` (R17). */
+  /** The jobs of `job`'s family served before it: a higher rank, or an equal rank with a lower `seq`. */
   ahead: (job: J) => readonly J[];
-  /** Removes and returns, in serve order, every job matching `pred` (R14, R29, R31). */
+  /** Removes and returns, in serve order, every job matching `pred`. */
   evictWhere: (pred: (job: J) => boolean) => readonly J[];
-  /** Every queued job in serve order (R11). A copy: the pump may remove while it walks it. */
+  /** Every queued job in serve order. A copy: the pump may remove while it walks it. */
   serveOrder: () => readonly J[];
   size: () => number;
 };

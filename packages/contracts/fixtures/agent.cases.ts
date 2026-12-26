@@ -1,4 +1,4 @@
-// The agent family's schema cases (S1 R25, R28, AC28): the scrubbed pricer contracts, each under its strict schema and its partial view.
+// The agent family's schema cases: the scrubbed pricer contracts, each under its strict schema and its partial view.
 import type { z } from 'zod';
 import {
   AgentPriceItemAnswerPartialSchema,
@@ -32,7 +32,7 @@ export const AGENT_SEARCH_FILE = 'packages/contracts/fixtures/agent/agent-trade-
 export const AGENT_PRICE_FILE = 'packages/contracts/fixtures/agent/agent-price-item-poe2.json';
 export const AGENT_RATES_FILE = 'packages/contracts/fixtures/agent/agent-rates-poe2.json';
 
-/** The search door's kept answers (AC28 names all but pageAgainResponse, kept too). */
+/** The search door's answers. */
 export const SEARCH_ANSWERS = [
   'response',
   'pageResponse',
@@ -43,7 +43,7 @@ export const SEARCH_ANSWERS = [
   'nearResponse',
 ] as const;
 
-/** The search door's kept error bodies (the old routing case and `blocked` were dropped by the scrub, R10). */
+/** The search door's kept error bodies. */
 export const SEARCH_ERRORS = [
   'rateLimited',
   'sessionRefused',
@@ -113,7 +113,7 @@ const ratesAnswers = (): FixtureRef[] => [
   { file: `${AGENT_RATES_FILE}#/response`, label: 'response' },
 ];
 
-/** The partial view parse of AC28: the contract with its `comment` removed. */
+/** The partial view parse: the contract with its `comment` removed. */
 const partialParse =
   (schema: z.ZodType, name: string): SchemaCase['parse'] =>
   (raw) =>
@@ -351,6 +351,6 @@ export const agentCases: readonly SchemaCase[] = [
   ...agentBuildSiteCases,
 ] as const;
 
-/** The partial-view cases of AC28, by schema name. */
+/** The partial-view cases, by schema name. */
 export const agentPartialCases = (): SchemaCase[] =>
   agentCases.filter((c) => c.name.endsWith('Partial'));

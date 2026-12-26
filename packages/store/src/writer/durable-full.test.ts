@@ -1,4 +1,4 @@
-// @layer unit. S9 R30: a putDurable runs under synchronous FULL only while store.durableFull is true, every other batch under NORMAL (AC41, AC46).
+// @layer unit. A putDurable runs under synchronous FULL only while store.durableFull is true, every other batch under NORMAL.
 import type Database from 'better-sqlite3';
 import { describe, expect, it } from 'vitest';
 import { FakeMonoClock, FakeWallClock, fakeStoreClocks } from '../../testing/fake-clocks.ts';

@@ -1,4 +1,4 @@
-// The sign-in of a plugin's identity (S48 R40 to R43, S16 R57, R58): the identities the ready plugins offer, read for the
+// The sign-in of a plugin's identity: the identities the ready plugins offer, read for the
 // tray, the plugin's `prepare` before any window, one login window per identity through the proxy the plugin named, and
 // the session handed to the plugin's own route. Mediator between the plugin hop, the tray and createTradeLogin.
 import { parseJsonText, type Result } from '@exile-workbench/contracts';
@@ -20,7 +20,7 @@ import type { TradeLogin, TradeLoginDeps } from './login-window.ts';
 export type SignInItem = { readonly plugin: string; readonly id: string; readonly title: string };
 
 /**
- * R57: in memory, one per identity, never home's; the dot is in no plugin name or id, so two identities never share one.
+ * In memory, one per identity, never home's; the dot is in no plugin name or id, so two identities never share one.
  * @public the e2e harness opens the window as main does.
  */
 export const signInPartition = ({ plugin, id }: Pick<SignInItem, 'plugin' | 'id'>): string =>
@@ -57,7 +57,7 @@ const parsed = <T>(asked: Asked, schema: z.ZodType<T>): Result<T, string> => {
     : { ok: false, error: 'its answer is unreadable' };
 };
 
-/** R40: the identities of every ready plugin that answers its list; a plugin that does not offers none. */
+/** The identities of every ready plugin that answers its list; a plugin that does not offers none. */
 const listSignIns = async (hop: PluginHop): Promise<readonly SignInItem[]> => {
   const rows = parsed(
     await ask(hop, { method: 'GET', path: '/v1/plugins', body: null }),
@@ -80,7 +80,7 @@ const listSignIns = async (hop: PluginHop): Promise<readonly SignInItem[]> => {
 };
 
 /**
- * R42: the value in the body only; an answer that did not come, or not as JSON, leaves the end unknown.
+ * The value in the body only; an answer that did not come, or not as JSON, leaves the end unknown.
  * @public the e2e harness saves as main does.
  */
 export const saveThrough =
@@ -99,7 +99,7 @@ export const saveThrough =
 
 type Prepared = { readonly proxyPort: number; readonly account: string };
 
-/** R41: the plugin's `prepare`: the proxy and the account, or why not now. */
+/** The plugin's `prepare`: the proxy and the account, or why not now. */
 const prepareOf = async (
   hop: PluginHop,
   item: Pick<SignInItem, 'plugin' | 'id'>,
@@ -118,7 +118,7 @@ const prepareOf = async (
 };
 
 /**
- * D-S48-27: `prepare` asked again while the window is open: null while it answers ok, else its why.
+ * `prepare` asked again while the window is open: null while it answers ok, else its why.
  * @public the e2e harness re-checks as main does.
  */
 export const recheckThrough =
@@ -137,14 +137,14 @@ export type IdentitySignInDeps = {
 };
 
 export type IdentitySignIn = {
-  /** R40: reads the list again; the tray is told only of a change. */
+  /** Reads the list again; the tray is told only of a change. */
   readonly refresh: () => Promise<void>;
   readonly items: () => readonly SignInItem[];
-  /** R41, R58: the tray item's click. */
+  /** The tray item's click. */
   readonly open: (item: SignInItem) => void;
-  /** R43: a `plugin.<name>.sign-in` frame's data. */
+  /** A `plugin.<name>.sign-in` frame's data. */
   readonly asked: (plugin: string, data: unknown) => void;
-  /** R40, R43: the list read now and at each hello, and each listed plugin's ask heard. */
+  /** The list read now and at each hello, and each listed plugin's ask heard. */
   readonly listen: (bus: SignInBus) => void;
   readonly destroy: () => void;
 };
@@ -152,13 +152,13 @@ export type IdentitySignIn = {
 /** The members of main's bus the sign-in listens on. */
 type SignInBus = Pick<DaemonBus, 'onReady' | 'onTelemetry'>;
 
-/** R43: the kind of the frame that asks a plugin's window. */
+/** The kind of the frame that asks a plugin's window. */
 export const signInKind = (plugin: string): string => `plugin.${plugin}.${SIGN_IN_ASK}`;
 
 type Windows = Pick<IdentitySignIn, 'open' | 'destroy'>;
 
 /**
- * R41, R58: `prepare` at each ask, then one window per identity, an open one shown; a refusal closes it. An ask while
+ * `prepare` at each ask, then one window per identity, an open one shown; a refusal closes it. An ask while
  * `prepare` runs is dropped.
  */
 const windowsOf = (deps: IdentitySignInDeps): Windows => {
@@ -238,7 +238,7 @@ export const createIdentitySignIn = (deps: IdentitySignInDeps): IdentitySignIn =
       open(item);
     }
   };
-  // R43: one listener per plugin that offers a sign-in; a plugin gone later finds no item.
+  // One listener per plugin that offers a sign-in; a plugin gone later finds no item.
   const hear = (): void => {
     for (const { plugin } of state.items) {
       if (state.bus !== null && !heard.has(plugin)) {

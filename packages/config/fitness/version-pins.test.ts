@@ -1,4 +1,4 @@
-// @layer module. R20, TS-TOOL-9 and TS-TOOL-10: dependencies are exact and shared ones come from the catalog, Node and pnpm are pinned, read from package.json data of planted trees.
+// @layer module. TS-TOOL-9 and TS-TOOL-10: dependencies are exact and shared ones come from the catalog, Node and pnpm are pinned, read from package.json data of planted trees.
 // eslint-disable-next-line no-restricted-imports -- the planted tree is written to a temp folder
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';

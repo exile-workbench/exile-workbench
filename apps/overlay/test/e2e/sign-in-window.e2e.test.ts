@@ -1,4 +1,4 @@
-// @layer e2e. S16 AC59, AC60, S48 AC47: the real login window of a plugin's identity in a hidden Electron: every request of
+// @layer e2e. The real login window of a plugin's identity in a hidden Electron: every request of
 // the site comes through the stub proxy, which alone knows the site's name, none straight; a proxy that answers nothing
 // is a failed load the site never sees; the session goes to the plugin's route once and home's partition keeps nothing.
 import { loadScaledMs, slotPerTest } from '@exile-workbench/config/testing';

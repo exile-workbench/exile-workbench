@@ -1,4 +1,4 @@
-// @layer unit. Refusals (R19): AC33 the client text rounds half away from zero, and retryAfterMs is an integer >= 0.
+// @layer unit. Refusals: the client text rounds half away from zero, and retryAfterMs is an integer >= 0.
 import { describe, expect, it } from 'vitest';
 import { refusalText, refuse } from './refusal.ts';
 

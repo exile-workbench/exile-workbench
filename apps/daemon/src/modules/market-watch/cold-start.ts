@@ -1,5 +1,5 @@
-// The cold start (S12b R5, R12, E-S12b-17): the listing JSON from its archived fetch record, S19's buildListingInput,
-// S4's full ladder through the module's background trade adapter, one price_checks row with its runs row.
+// The cold start: the listing JSON from its archived fetch record, buildListingInput,
+// the pricing run's full ladder through the module's background trade adapter, one price_checks row with its runs row.
 import {
   itemHash,
   parseJsonText,
@@ -37,9 +37,9 @@ import { unjudgedOf, type Refused, type RefusedReason } from './refused.ts';
 import type { MarketWatchPorts } from './store-adapter.ts';
 
 export type ColdStartDeps = {
-  /** S28 R4: the row's origin, absent = ROW_ORIGIN. */
+  /** The row's origin, absent = ROW_ORIGIN. */
   readonly origin?: string;
-  /** S28 R4: a PoE1 run's stored-pass market, tables and body builder; absent = PoE2's ninja peer and tier table. */
+  /** A PoE1 run's stored-pass market, tables and body builder; absent = PoE2's ninja peer and tier table. */
   readonly poe1?: Poe1PaidDeps;
   readonly ports: Pick<
     MarketWatchPorts,
@@ -51,32 +51,32 @@ export type ColdStartDeps = {
   /** Read by a PoE2 run only: the PoE1 job hands none. */
   readonly ninja?: Pick<NonNullable<Peers['ninja']>, 'view' | 'rateTableOf' | 'priceExchange'>;
   readonly tierTable: () => Poe2TierTable | null;
-  /** S13 R39: as the price module, null when game data holds none. */
+  /** As the price module, null when game data holds none. */
   readonly pseudoTables: () => PseudoTables | null;
-  /** X58: read per call. */
+  /** Read per call. */
   readonly ownAccounts: () => readonly string[];
   readonly nowMs: () => number;
   readonly runId: () => string;
-  /** S12b R19: since when the ask has sat at or under the low (under-low.ts), null for no streak. */
+  /** Since when the ask has sat at or under the low (under-low.ts), null for no streak. */
   readonly underLowSinceMs: number | null;
-  /** S19 D18: how often the listing has waited for a complete poe.ninja pass; absent = never (PoE1 waits for none). */
+  /** How often the listing has waited for a complete poe.ninja pass; absent = never (PoE1 waits for none). */
   readonly passMisses?: number;
   readonly storeWritable: () => boolean;
-  /** R18: the searches the bank had room for when the pass started; absent = S4's own budgets. */
+  /** The searches the bank had room for when the pass started; absent = the pricing run's own budgets. */
   readonly maxSearches?: number;
   readonly logger: {
     readonly warn: (obj: Readonly<Record<string, unknown>>, msg: string) => void;
   };
-  /** S4's driver, injected so the tests run it over S4's scripted market. */
+  /** The pricing run's driver, injected so the tests run it over the pricing run's scripted market. */
   readonly runPricing: typeof runPricing;
-  /** S13 R21: the learned liquidity of the run's league and category, as the price module reads it. Absent = the M1 path. */
+  /** The learned liquidity of the run's league and category, as the price module reads it. Absent = no learned order. */
   readonly liquidity?: (
     league: string,
     category: string | null,
   ) => { readonly view: LiquidityView } | { readonly unreadable: string };
 };
 
-/** S13 R21, R23: the run context's liquidity members from one read, as the price module's `liquidityOf`. */
+/** The run context's liquidity members from one read, as the price module's `liquidityOf`. */
 const liquidityOf = (
   deps: ColdStartDeps,
   category: string | null,
@@ -146,14 +146,14 @@ const baseRow = (
   ownKey: ownAccountsKey(deps.ownAccounts()),
 });
 
-/** R5: a refusal of buildListingInput writes a refused row and a runs row with a null status. */
+/** A refusal of buildListingInput writes a refused row and a runs row with a null status. */
 const writeRefused = async (
   listing: OwnListing,
   deps: ColdStartDeps,
   refused: {
     readonly itemText: string;
     readonly reason: RefusedReason;
-    /** Logged only: the row keeps the reason (S19 R15). */
+    /** Logged only: the row keeps the reason. */
     readonly error: string;
   },
 ): Promise<PassResult> => {
@@ -288,7 +288,7 @@ const poe2MarketOf = (deps: ColdStartDeps): RunMarket | null => {
       };
 };
 
-/** S28 R4: the PoE1 price route's parts; with no stored pass the run has no rates. */
+/** The PoE1 price route's parts; with no stored pass the run has no rates. */
 const poe1MarketOf = (
   deps: ColdStartDeps,
   poe1: Poe1PaidDeps,
@@ -315,7 +315,7 @@ const poe1MarketOf = (
 const marketOf = (deps: ColdStartDeps, mode: PricingInput['mode']): RunMarket | null =>
   deps.poe1 === undefined ? poe2MarketOf(deps) : poe1MarketOf(deps, deps.poe1, mode);
 
-/** S4's ladder over the built input (the input's game is its policy), the trade calls through the module's background adapter. */
+/** The pricing run's ladder over the built input (the input's game is its policy), the trade calls through the module's background adapter. */
 const price = async (deps: ColdStartDeps, input: PricingInput) => {
   const market = marketOf(deps, input.mode);
   if (market === null) {
@@ -332,7 +332,7 @@ const price = async (deps: ColdStartDeps, input: PricingInput) => {
       nowMs: deps.nowMs(),
       storeWritable: deps.storeWritable(),
       ...liquidityOf(deps, input.item.category),
-      // S13 R30: a background run skips the oracle.
+      // A background run skips the oracle.
       priority: 'background',
       ...(deps.maxSearches === undefined ? {} : { maxSearches: deps.maxSearches }),
     },
@@ -346,14 +346,14 @@ const price = async (deps: ColdStartDeps, input: PricingInput) => {
   return withWarningsAfter(ran, market.warnings);
 };
 
-/** D-S12bP-7: a runPricing Err writes no row and defers with its kind. */
+/** A runPricing Err writes no row and defers with its kind. */
 const missOf = (kind: string, error: string): PassResult =>
   missed(
     kind === 'budget' || kind === 'rate-limited' ? 'bank-refused' : 'pricing',
     `${kind}: ${error}`,
   );
 
-/** What a refused build answers: S28 R4a's unreadable item text is an archive miss with no row, any other a refused row. */
+/** What a refused build answers: an unreadable item text is an archive miss with no row, any other a refused row. */
 const unbuilt = async (
   listing: OwnListing,
   deps: ColdStartDeps,
@@ -375,7 +375,7 @@ type BuiltInput = Extract<Rung0Outcome, { kind: 'input' }>;
 /** The input a cold start prices, or the reason its refused row stores. */
 const pricedInputOf = (built: Rung0Outcome): Result<BuiltInput, Refused> => {
   if (built.kind === 'unique-candidates') {
-    // Q-S12bP-3: a cold start never asks the user which unique.
+    // A cold start never asks the user which unique.
     return {
       ok: false,
       error: { reason: 'unique-candidates', error: 'the unique is not named' },
@@ -388,7 +388,7 @@ const pricedInputOf = (built: Rung0Outcome): Result<BuiltInput, Refused> => {
 const coldOnce = async (listing: OwnListing, deps: ColdStartDeps): Promise<PassResult> => {
   const build = deps.ports.buildListingInput;
   if (build === null) {
-    // D-S12b-X1: no row, no refused row, no 48 h hold and no deferral while game data has no input builder.
+    // No row, no refused row, no 48 h hold and no deferral while game data has no input builder.
     return missed('no-input', 'game data holds no buildListingInput (S12b Task 14)');
   }
   const read = await readListing(listing, deps);
@@ -437,7 +437,7 @@ const priceAndWrite = async (
   });
 };
 
-/** R6: every throw inside the pass is a miss of this listing. */
+/** Every throw inside the pass is a miss of this listing. */
 export const coldStart = async (listing: OwnListing, deps: ColdStartDeps): Promise<PassResult> => {
   try {
     return await coldOnce(listing, deps);

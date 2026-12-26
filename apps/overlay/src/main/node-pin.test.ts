@@ -1,4 +1,4 @@
-// @layer unit. S6 R25, S7 R11: the launcher starts the branded node copy only when the source hash its stamp records equals tools/node/node.sha256; a mismatch, a missing or a bad stamp is refused, naming the fix.
+// @layer unit. The launcher starts the branded node copy only when the source hash its stamp records equals tools/node/node.sha256; a mismatch, a missing or a bad stamp is refused, naming the fix.
 import type { Result } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';
 import type { Spawner } from './launcher/spawn.ts';

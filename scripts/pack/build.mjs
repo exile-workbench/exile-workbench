@@ -1,4 +1,4 @@
-// The ship build of a checkout, one for the installer (S38 R1) and for the user's own copy (S38 R20). Exports runStep, buildShip.
+// The ship build of a checkout, one for the installer and for the user's own copy. Exports runStep, buildShip.
 import { spawnSync } from 'node:child_process';
 import console from 'node:console';
 import { existsSync } from 'node:fs';
@@ -31,7 +31,7 @@ export const buildShip = (root) => {
     });
   }
   const daemon = join(root, 'apps', 'daemon');
-  // S9 R46: EW_SHIP_BUILD=1 for the steps: only a ship build may run cargo, and it fails without a fresh backup exe.
+  // EW_SHIP_BUILD=1 for the steps: only a ship build may run cargo, and it fails without a fresh backup exe.
   process.loadEnvFile(join(root, 'scripts', 'pack', 'ship-build.env'));
   runStep('build the daemon', process.execPath, {
     args: [join(daemon, 'node_modules', 'tsdown', 'dist', 'run.mjs')],

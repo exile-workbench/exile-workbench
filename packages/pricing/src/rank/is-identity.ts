@@ -1,4 +1,4 @@
-// isIdentity (S4 R8): the PoE2 identity list, relaxed by roll before a drop, a drop is a labelled floor.
+// isIdentity: the PoE2 identity list, relaxed by roll before a drop, a drop is a labelled floor.
 // Old repo: `src/Ladder/Suggest/Poe2LadderPolicy.cs:36-51, 118-133`. Research 47: what prices a PoE2
 // item, a study of 18.10.2026 that is not published. Not identity by the same research: a
 // `desecrated.` id (entry 4, identity once a probe shows it is a strict filter), an anointment (entry 5),

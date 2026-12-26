@@ -1,4 +1,4 @@
-// @layer unit (in-memory SQLite migrated with every module's folders). S12b R12: the market_watch_runs link row and its newest-first read.
+// @layer unit (in-memory SQLite migrated with every module's folders). The market_watch_runs link row and its newest-first read.
 import { describe, expect, it } from 'vitest';
 import { LeagueIdSchema, ListingIdSchema } from '@exile-workbench/contracts';
 import { fullSchemaFolders } from '../../testing/full-schema.ts';

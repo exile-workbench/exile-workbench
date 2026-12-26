@@ -1,16 +1,16 @@
-// The archive record of one request handed to the transport (S3 R19, R20): pure, ids and clock values come in.
+// The archive record of one request handed to the transport: pure, ids and clock values come in.
 import type { Game, LeagueId, Priority, QueryId } from '@exile-workbench/contracts';
 import type { TransportIdentityId, TransportRequest } from '../bank/types.ts';
 import { scrub } from '../session/scrub.ts';
 import type { RecordOutcome, SendKind } from './types.ts';
 
-/** Request header names as sent (R2), lower-cased: never the cookie. */
+/** Request header names as sent, lower-cased: never the cookie. */
 export type TradeRecordRequestHeaders = Readonly<Record<'accept' | 'user-agent', string>> &
   Readonly<Partial<Record<'content-type', string>>>;
 
 /**
- * S3 `data`: the record S5's `AppendTradeRecord` takes. Declared here because `packages/trade` may not
- * import `@exile-workbench/store`; the daemon adapter hands it to S5's `TradeArchiveRecord` and the
+ * The record `AppendTradeRecord` takes. Declared here because `packages/trade` may not
+ * import `@exile-workbench/store`; the daemon adapter hands it to `TradeArchiveRecord` and the
  * compiler checks the fit there.
  */
 export type TradeArchiveRecord = {
@@ -55,7 +55,7 @@ export type RecordAnswer =
     };
 
 export type RecordInput = {
-  /** S25 R12: the call's game; absent = `poe2`, as every M2 caller builds it (S22 sets it per client). */
+  /** The call's game; absent = `poe2`, as a client built without one records it. */
   readonly game?: Game;
   readonly id: string;
   readonly ts: number;
@@ -148,7 +148,7 @@ export const withoutSecrets = (
   requestBody: record.requestBody === null ? null : scrub(record.requestBody, secrets),
 });
 
-/** One record per request handed to the transport (R20): no cookie, no `set-cookie`, no session value. */
+/** One record per request handed to the transport: no cookie, no `set-cookie`, no session value. */
 export const buildRecord = (input: RecordInput): TradeArchiveRecord => ({
   v: 1,
   id: input.id,

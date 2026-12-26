@@ -1,4 +1,4 @@
-// @layer e2e. S41 R1a, AC64: an engine that puts a loaded build back answers as one that loads it anew each time. Real engines
+// @layer e2e. An engine that puts a loaded build back answers as one that loads it anew each time. Real engines
 // both: a kept answer could stand for what an earlier request left behind.
 import { join } from 'node:path';
 import { loadScaledMs } from '@exile-workbench/config/testing';

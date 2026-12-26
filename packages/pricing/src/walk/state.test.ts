@@ -1,4 +1,4 @@
-// @layer unit. S4 Task 10: newRunState builds one fresh state per run, no state shared between runs.
+// @layer unit. newRunState builds one fresh state per run, no state shared between runs.
 import { describe, expect, it } from 'vitest';
 import type { Poe2TierTable, StatFilter } from '../types.ts';
 import { pseudoReaderOf } from '../oracle/pseudo-reader.ts';

@@ -1,4 +1,4 @@
-// @layer unit (in-memory SQLite migrated with every module's folders). S12b R13: the market_vanishes append and its one-row-per-vanish skip.
+// @layer unit (in-memory SQLite migrated with every module's folders). The market_vanishes append and its one-row-per-vanish skip.
 import { describe, expect, it } from 'vitest';
 import { LeagueIdSchema, ListingIdSchema } from '@exile-workbench/contracts';
 import { fullSchemaFolders } from '../../testing/full-schema.ts';

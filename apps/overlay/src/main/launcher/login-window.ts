@@ -1,4 +1,4 @@
-// createTradeLogin (S16 R51 to R55): the one window on the trade site's login page, in a partition of its own, locked to login-places.ts, its arrivals handed to login-check.ts. Adapter over Electron (BrowserWindow, session).
+// createTradeLogin: the one window on the trade site's login page, in a partition of its own, locked to login-places.ts, its arrivals handed to login-check.ts. Adapter over Electron (BrowserWindow, session).
 import type * as Electron from 'electron';
 import type { DaemonClient } from '../daemon-client/client.ts';
 import { addAddressBar } from './login-bar.ts';
@@ -18,7 +18,7 @@ const TITLE = 'Exile Workbench - log in to the trade site';
 const ASK_WORLD = 1701;
 const LOAD_ERROR = /^ERR_[A-Z0-9_]{1,60}$/u;
 
-/** R51: every page of the window and its pop-ups. No preload, so no page gets a door into the overlay. */
+/** Every page of the window and its pop-ups. No preload, so no page gets a door into the overlay. */
 const LOCKED = {
   contextIsolation: true,
   sandbox: true,
@@ -33,7 +33,7 @@ type LoginElectron = Pick<typeof Electron, 'BrowserWindow' | 'WebContentsView' |
 export type TradeLogin = {
   /** Shows the window, built on the first call after a close. */
   readonly open: () => void;
-  /** R58: whether its window is there. */
+  /** Whether its window is there. */
   readonly shown: () => boolean;
   /** The app's quit. */
   readonly destroy: () => void;
@@ -51,29 +51,29 @@ export type TradeLoginDeps = {
   /** Runs once the daemon stored the session, after the window is gone. */
   readonly saved: () => void;
   /**
-   * S16 R57: a plugin's identity: every request of the window through `127.0.0.1:<proxyPort>`, never direct, the account
-   * it must name and the plugin's save. Absent = home's window (R51).
+   * A plugin's identity: every request of the window through `127.0.0.1:<proxyPort>`, never direct, the account
+   * it must name and the plugin's save. Absent = home's window.
    */
   readonly identity?: IdentityOwner & {
     readonly proxyPort: number;
     readonly title: string;
-    /** D-S48-27: the plugin's check asked again, null while it holds, else why the window closes. */
+    /** The plugin's check asked again, null while it holds, else why the window closes. */
     readonly recheck: () => Promise<string | null>;
   };
 };
 
-/** R57: every scheme through the one proxy, no `direct://` entry, loopback not bypassed, so a dead proxy is a failed load. */
+/** Every scheme through the one proxy, no `direct://` entry, loopback not bypassed, so a dead proxy is a failed load. */
 const proxyOf = (port: number): Electron.ProxyConfig => ({
   mode: 'fixed_servers',
   proxyRules: `127.0.0.1:${String(port)}`,
   proxyBypassRules: '<-loopback>',
 });
 
-/** S16 R57: an identity's window opens no devtools, by Ctrl+Shift+I or a menu; home's stays as it was. */
+/** An identity's window opens no devtools, by Ctrl+Shift+I or a menu; home's stays as it was. */
 const noDevTools = (identity: TradeLoginDeps['identity']): { readonly devTools?: false } =>
   identity === undefined ? {} : { devTools: false };
 
-/** S16 R57: an identity's window and pop-ups have no menu, so no menu item opens devtools. */
+/** An identity's window and pop-ups have no menu, so no menu item opens devtools. */
 const bare = (window: Electron.BrowserWindow, tools: { readonly devTools?: false }): void => {
   if (tools.devTools === false) {
     window.removeMenu();
@@ -88,7 +88,7 @@ type Lock = {
   /** The window's title, an identity's included; its pop-ups carry it too. */
   readonly title: string;
   readonly refused: (url: string) => void;
-  /** R57: WebRTC only through the proxy. */
+  /** WebRTC only through the proxy. */
   readonly proxied: boolean;
   /** A pop-up is named this window's session, never left to a default. */
   readonly session: Electron.Session;
@@ -109,7 +109,7 @@ type Speaker = {
   readonly forget: () => void;
 };
 
-/** The same words are not shown twice in a row within one try (R55). */
+/** The same words are not shown twice in a row within one try. */
 const createSpeaker = (notice: (text: string) => void): Speaker => {
   const last = { text: '' };
   return {
@@ -143,7 +143,7 @@ const endWith = (opener: Electron.BrowserWindow, popUp: Electron.BrowserWindow):
   });
 };
 
-/** R52: the top frame stays on the places, a pop-up opens only on a provider and is locked the same way. */
+/** The top frame stays on the places, a pop-up opens only on a provider and is locked the same way. */
 const lockDown = (window: Electron.BrowserWindow, lock: Lock): void => {
   const contents = window.webContents;
   if (lock.proxied) {
@@ -181,7 +181,7 @@ const lockDown = (window: Electron.BrowserWindow, lock: Lock): void => {
   });
 };
 
-/** R51: the partition grants nothing and stores no file. */
+/** The partition grants nothing and stores no file. */
 const harden = (session: Electron.Session): void => {
   session.setPermissionRequestHandler((_contents, _permission, callback) => {
     callback(false);
@@ -192,11 +192,11 @@ const harden = (session: Electron.Session): void => {
   });
 };
 
-/** R53: the page's own request, so the site answers it as it answers the user's browsing. */
+/** The page's own request, so the site answers it as it answers the user's browsing. */
 const askCode = (site: string, limitMs: number): string =>
   `fetch(${JSON.stringify(new URL('/my-account', site).href)}, { redirect: 'manual', credentials: 'include', signal: AbortSignal.timeout(${String(limitMs)}) }).then(async (r) => ({ status: r.status, redirected: r.type === 'opaqueredirect', body: r.status === 200 ? await r.text() : '' }))`;
 
-/** D-S48-27: a tunnel that dropped or an exit gone shared since `prepare` closes the window before any check. */
+/** A tunnel that dropped or an exit gone shared since `prepare` closes the window before any check. */
 const recheckOf =
   (window: Electron.BrowserWindow, deps: TradeLoginDeps) =>
   (next: () => void): void => {
@@ -226,7 +226,7 @@ const recheckOf =
     );
   };
 
-/** R53: each arrival past the login page is checked. */
+/** Each arrival past the login page is checked. */
 const checkArrivals = (
   window: Electron.BrowserWindow,
   deps: TradeLoginDeps,
@@ -288,7 +288,7 @@ const checkArrivals = (
   });
 };
 
-/** Loads the login page, or an address typed (R59), once `ready` (R57's proxy) settled; a failure is said and kept, so that the next click loads the login page again. */
+/** Loads the login page, or an address typed, once `ready` (the proxy) settled; a failure is said and kept, so that the next click loads the login page again. */
 const createLoader = (
   window: Electron.BrowserWindow,
   { deps, speaker, ready }: { deps: TradeLoginDeps; speaker: Speaker; ready: Promise<void> },
@@ -334,7 +334,7 @@ const createLoader = (
   };
 };
 
-/** R51: the window's partition is emptied once it closed. */
+/** The window's partition is emptied once it closed. */
 const emptyOnClose = (
   window: Electron.BrowserWindow,
   session: Electron.Session,
@@ -347,7 +347,7 @@ const emptyOnClose = (
   });
 };
 
-/** Says that an address was not opened, by its host alone (R52, R59). */
+/** Says that an address was not opened, by its host alone. */
 const refusalOf =
   (deps: TradeLoginDeps, speaker: Speaker) =>
   (url: string): void => {
@@ -428,7 +428,7 @@ export const createTradeLogin = (electron: LoginElectron, deps: TradeLoginDeps):
     if (state.session === null) {
       state.session = electron.session.fromPartition(deps.partition);
       harden(state.session);
-      // R57: nothing loads before the proxy is set; a failed set loads nothing.
+      // Nothing loads before the proxy is set; a failed set loads nothing.
       state.ready =
         deps.identity === undefined
           ? Promise.resolve()

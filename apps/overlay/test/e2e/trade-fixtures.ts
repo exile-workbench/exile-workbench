@@ -1,5 +1,5 @@
 // GGG's trade API as the daemon's proxy relays it, for the scenario e2e: the search and fetch answers of 20 distinct
-// listings, GGG's rate headers from the live probe on 29.10.2026, each fetch's arrival time kept.
+// listings, GGG's rate headers as recorded on 29.10.2026, each fetch's arrival time kept.
 import { createClock } from '../../src/adapters/clock.ts';
 import type { FakeHandler, FakeReply } from '../fake-daemon.ts';
 

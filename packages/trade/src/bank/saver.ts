@@ -1,14 +1,14 @@
-// The durable saver (R22, R24): one save at a time with the newest rows, each putDurable attempt raced against 250 ms, one retry.
+// The durable saver: one save at a time with the newest rows, each putDurable attempt raced against 250 ms, one retry.
 import { PUT_DURABLE_ATTEMPT_TIMEOUT_MS } from './constants.ts';
 import type { BankStorePort } from './store-port.ts';
 import type { BankLog, MonotonicClock, RowKey } from './types.ts';
 
 export type SaveRow = { readonly row: RowKey; readonly json: string };
 
-/** `atMs` = the monotonic instant the save resolved or failed (R6 stamps releases at it). A skipped save is `ok`. */
+/** `atMs` = the monotonic instant the save resolved or failed (releases are stamped at it). A skipped save is `ok`. */
 type SaveOutcome = { readonly ok: boolean; readonly atMs: number };
 
-/** R24, R30 `persisted`: `lastStoredMs` is the monotonic instant of the last good save, `null` before the first. */
+/** `persisted`: `lastStoredMs` is the monotonic instant of the last good save, `null` before the first. */
 export type SaveHealth = {
   readonly consecutiveFailures: number;
   readonly lastStoredMs: number | null;
@@ -28,7 +28,7 @@ export type SaverDeps = {
   readonly log: BankLog;
 };
 
-/** R24: a failed attempt is retried once at once, then the save counts as failed. */
+/** A failed attempt is retried once at once, then the save counts as failed. */
 const ATTEMPTS = 2;
 
 type Waiter = (outcome: SaveOutcome) => void;
@@ -99,7 +99,7 @@ const runAttempts = (
 };
 
 export const createSaver = (deps: SaverDeps): Saver => {
-  /** The bytes each row last stored, for the R22 skip. */
+  /** The bytes each row last stored, for the skip of an unchanged row. */
   const stored = new Map<string, string>();
   const attemptDeps: AttemptDeps = { ...deps, stored };
   let consecutiveFailures = 0;
@@ -120,7 +120,7 @@ export const createSaver = (deps: SaverDeps): Saver => {
     }
     pending = null;
     // Rows given as a function are encoded now, when the save starts: a held slot stamped from here
-    // resolves within the save's 500 ms bound even after waiting behind another save (R6, I5).
+    // resolves within the save's 500 ms bound even after waiting behind another save.
     const rows = new Map<string, SaveRow>();
     for (const part of next.parts) {
       for (const r of typeof part === 'function' ? part() : part) {

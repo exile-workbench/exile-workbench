@@ -1,4 +1,4 @@
-// @layer unit. S6 R13: the user action set-clipboard writes its text through main's clipboard; fake event pipe and clipboard, no window, so no focus.
+// @layer unit. The user action set-clipboard writes its text through main's clipboard; fake event pipe and clipboard, no window, so no focus.
 import { describe, expect, it } from 'vitest';
 import { attachSetClipboard } from './set-clipboard.ts';
 

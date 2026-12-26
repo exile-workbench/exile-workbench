@@ -1,4 +1,4 @@
-// The replay pass (S12b R6, R9-R14, R25): the source's stored body resent, the page priced by S4's summary, the vanish
+// The replay pass: the source's stored body resent, the page priced by the pricing run's summary, the vanish
 // diff, the verdict, then one price_checks row with its run row, vanish rows and deferral reset in one transaction.
 import {
   ItemHashSchema,
@@ -25,11 +25,11 @@ import { ownAccountsKey } from './own-key.ts';
 import { messageOf, missed, type PassLogger, type PassResult } from './pass.ts';
 import type { MarketWatchPorts } from './store-adapter.ts';
 
-/** S12b R12: the origin of every price_checks row of the PoE2 job, and of a pass that names none. */
+/** The origin of every price_checks row of the PoE2 job, and of a pass that names none. */
 export const ROW_ORIGIN = 'market-watch';
 
 export type PassDeps = {
-  /** S28 R4: the row's origin, absent = ROW_ORIGIN. */
+  /** The row's origin, absent = ROW_ORIGIN. */
   readonly origin?: string;
   readonly ports: Pick<MarketWatchPorts, 'ownIds' | 'record' | 'passTail'>;
   readonly trade: ReplayDeps;
@@ -37,10 +37,10 @@ export type PassDeps = {
   readonly nowMs: () => number;
   /** 32 lower-case hex characters. */
   readonly runId: () => string;
-  /** S12b R19: since when the ask has sat at or under the low (under-low.ts), null for no streak. */
+  /** Since when the ask has sat at or under the low (under-low.ts), null for no streak. */
   readonly underLowSinceMs: number | null;
   readonly rates: () => RateTable | null;
-  /** X58: read per call. */
+  /** Read per call. */
   readonly ownAccounts: () => readonly string[];
   readonly logger: PassLogger;
 };
@@ -75,7 +75,7 @@ const priceReplay = async (
   if (run.queryBody === null) {
     return { ok: false, error: missed('invalid-run', 'the source holds no queryBody') };
   }
-  // One rate table and one own list per pass: the sweep and the summary price the page alike (S4 R48).
+  // One rate table and one own list per pass: the sweep and the summary price the page alike.
   const rates = deps.rates();
   const accounts = deps.ownAccounts();
   const pricing = { game: run.game, nowMs: deps.nowMs(), rates, ownAccounts: accounts };
@@ -102,7 +102,7 @@ const priceReplay = async (
     { nowMs, rates, ownAccounts: accounts, runId: deps.runId() },
   );
   if (!assembled.ok) {
-    // R11: logged with the listing id, never written.
+    // Logged with the listing id, never written.
     deps.logger.warn(
       { listingId: listing.listingId, detail: assembled.error.detail },
       'market-watch replay run invalid',
@@ -115,7 +115,7 @@ const priceReplay = async (
   };
 };
 
-/** R12, R13, R14: the reprice row, its runs row and vanish rows in one transaction. */
+/** The reprice row, its runs row and vanish rows in one transaction. */
 const writeReplay = async (
   pass: { readonly listing: OwnListing; readonly source: Source; readonly priced: Priced },
   deps: PassDeps,
@@ -186,7 +186,7 @@ const replayOnce = async (
   return priced.ok ? writeReplay({ listing, source, priced: priced.value }, deps) : priced.error;
 };
 
-/** R6: every throw inside the pass is a miss of this listing, never the loop's end. */
+/** Every throw inside the pass is a miss of this listing, never the loop's end. */
 export const replayPass = async (
   listing: OwnListing,
   source: { readonly row: SourceRow; readonly run: PriceRun },

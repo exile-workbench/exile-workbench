@@ -1,4 +1,4 @@
-// @layer unit. S24 R19b, AC13d (D1 review C1, W4): the same-game restart driven through the production derivation over
+// @layer unit. The same-game restart driven through the production derivation over
 // hours of fake-clock time: each overlay process takes its attached title from its start's open windows (gameTitlesOf,
 // hostAttach), polls through autoSwitchStarter, restarts through createGameSwitch.restartFor, and the next process gets
 // exactly the arguments that relaunch built. Never more than RETITLE_CAP restarts in any RETITLE_WINDOW_MS, and the cap

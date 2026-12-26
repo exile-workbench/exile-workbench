@@ -1,4 +1,4 @@
-// The vitest globalSetup of the browser-ext-e2e project (S32 R5, R19): builds the extension once per run with wxt build, so the e2e files only read apps/browser-ext/.output/chrome-mv3 and no two of them write it at once. Exports setup.
+// The vitest globalSetup of the browser-ext-e2e project: builds the extension once per run with wxt build, so the e2e files only read apps/browser-ext/.output/chrome-mv3 and no two of them write it at once. Exports setup.
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { runNode } from './build-daemon.ts';

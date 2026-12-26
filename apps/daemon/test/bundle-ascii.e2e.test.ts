@@ -1,4 +1,4 @@
-// @layer e2e. S7 R17a, AC18a: what the built daemon holds as text for its whole life is ASCII, one byte a character, and no core brings Babel's parser.
+// @layer e2e. What the built daemon holds as text for its whole life is ASCII, one byte a character, and no core brings Babel's parser.
 import { join } from 'node:path';
 import { testDaemonDist } from '@exile-workbench/config/testing';
 import { describe, expect, it } from 'vitest';

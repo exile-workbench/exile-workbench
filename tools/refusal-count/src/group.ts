@@ -1,4 +1,4 @@
-// S19 R15: refused price checks grouped by reason and the copy's Item Class and Rarity lines, newest group first.
+// Refused price checks grouped by reason and the copy's Item Class and Rarity lines, newest group first.
 
 /** A refused `price_checks` row, declared here by shape: the tool imports no store internals. */
 export type RefusedCheck = {

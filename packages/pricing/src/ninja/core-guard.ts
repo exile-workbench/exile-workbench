@@ -1,8 +1,8 @@
-// guardCoreRates (S17 R11, S8 Q8): the core-rate guard, applied once at write. Chaos per divine and exalted per divine are
+// guardCoreRates: the core-rate guard, applied once at write. Chaos per divine and exalted per divine are
 // each guarded alone against the 6 newest earlier rows: a 10x step either way is stored at the bound for one pass.
 import type { CoreGuard, NinjaPriceTable } from '@exile-workbench/contracts';
 
-// The S8 spike guard's numbers (`spike-guard.ts:7-9`).
+// The spike guard's numbers.
 const HISTORY_ROWS = 6;
 export const MIN_POINTS = 3;
 const FACTOR = 10;

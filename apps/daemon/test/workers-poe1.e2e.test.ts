@@ -1,4 +1,4 @@
-// @layer e2e. S28 R3, R4, R5, R7, R8, AC12: the composed daemon (runMain) over a temp data folder, a fake GGG counting requests and
+// @layer e2e. The composed daemon (runMain) over a temp data folder, a fake GGG counting requests and
 // a job clock of its own: an hour of fake time with the PoE1 workers off, and the same hour with one on as the control.
 // lift-verified 2026-11-30 no-restricted-imports fires on node:fs/promises without it
 // eslint-disable-next-line no-restricted-imports -- the test builds and removes its own temp data folders and reads its token
@@ -267,7 +267,7 @@ describe('PoE1 workers e2e', () => {
       ).toEqual(POE1.map((name) => [name, 'poe1', false, null]));
       expect(fresh.workers.filter((row) => row.game === 'poe2').map((row) => row.name)).toEqual([
         'ninja-poe2',
-        // S37 R7: the PoE2 rates-fallback job.
+        // The PoE2 rates-fallback job.
         'rates-fallback',
         'backup',
         'grading-poe2',

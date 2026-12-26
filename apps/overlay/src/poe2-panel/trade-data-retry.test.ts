@@ -1,4 +1,4 @@
-// @layer unit. S6 R7, AC7: a failed trade-data load retries after 5000 ms, x1.5 each, capped at 60000 ms, at most 20 attempts.
+// @layer unit. A failed trade-data load retries after 5000 ms, x1.5 each, capped at 60000 ms, at most 20 attempts.
 import { describe, expect, it } from 'vitest';
 import { loadTradeDataWithRetry } from './trade-data-retry.ts';
 

@@ -1,4 +1,4 @@
-# cargo-deny over the native workspace (S9 R47): licences, bans and sources, run --offline.
+# cargo-deny over the native workspace: licences, bans and sources, run --offline.
 [graph]
 targets = ["x86_64-pc-windows-msvc"]
 

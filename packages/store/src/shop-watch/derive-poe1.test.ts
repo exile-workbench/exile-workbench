@@ -1,4 +1,4 @@
-// @layer unit. S28 R3, AC4: the my_listing_asks deriver over the PoE1 shop walk's fetch lines of trade-fetch.
+// @layer unit. The my_listing_asks deriver over the PoE1 shop walk's fetch lines of trade-fetch.
 import { describe, expect, it } from 'vitest';
 import { myListingAsksDeriver } from './derive.ts';
 

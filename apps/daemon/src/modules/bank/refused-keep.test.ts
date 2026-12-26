@@ -1,4 +1,4 @@
-// @layer module. S2 R35 (review round 3): the refused-session fingerprint is an HMAC under a per-install key in the data folder.
+// @layer module. The refused-session fingerprint is an HMAC under a per-install key in the data folder.
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 import type { Meta } from '@exile-workbench/store';

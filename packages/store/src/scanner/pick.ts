@@ -1,6 +1,6 @@
-// The scanner's pick (S29 R2): one statement over listing_snapshots, read only (its writer is the trade module's ingest),
+// The scanner's pick: one statement over listing_snapshots, read only (its writer is the trade module's ingest),
 // and scan_runs. The query's earliest row decides its window and origin, so the scanner's own later rows never exclude a query.
-// yagni: the earliest row per query walks the league's query-id index with no (league, ts) one (D-S29P-5); at 400,000 rows of the league it moves to the read worker (S9 R17).
+// yagni: the earliest row per query walks the league's query-id index with no (league, ts) one; at 400,000 rows of the league it moves to the read worker.
 import type Database from 'better-sqlite3';
 import {
   DummyDriver,
@@ -34,7 +34,7 @@ export const scannerDb = (): Kysely<ScannerDb> =>
 export const allOf = (db: Database.Database, q: CompiledQuery): unknown[] =>
   db.prepare(q.sql).all(...q.parameters);
 
-/** R2: an own-shop walk, a re-fetch of this module or an imported row is no search of the user's. */
+/** An own-shop walk, a re-fetch of this module or an imported row is no search of the user's. */
 const EXCLUDED_ORIGINS = ['shop-watch-', 'scanner-', 'export-pg'] as const;
 
 // Compared by substr: `_` and `%` of a LIKE pattern are wildcards.
@@ -44,14 +44,14 @@ const originAllowed = () =>
     sql` AND `,
   );
 
-/** R2: whether a listing_snapshots row is the user's own, as the trade settings name them. NOCASE folds ASCII only. */
+/** Whether a listing_snapshots row is the user's own, as the trade settings name them. NOCASE folds ASCII only. */
 const ownRow = (alias: 's' | 'x', ownAccounts: readonly string[]) => {
   const column = `${alias}.account_name`;
   const names = JSON.stringify(ownAccounts.filter((name) => name !== ''));
   return sql<number>`COALESCE(${sql.ref(column)} COLLATE NOCASE IN (SELECT value FROM json_each(${names})), 0)`;
 };
 
-/** The queries of the window, in pick order (R2). */
+/** The queries of the window, in pick order. */
 const withPicked = (o: PickInput) =>
   scannerDb()
     .with('firsts', (db) =>

@@ -1,4 +1,4 @@
-// @layer unit. S4 R44a: the stopped page and its resend joined in the requested order.
+// @layer unit. The stopped page and its resend joined in the requested order.
 import { ListingIdSchema, type ListingId } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';
 import { listingOf } from '../testing/market.ts';

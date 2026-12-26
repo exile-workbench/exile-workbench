@@ -1,4 +1,4 @@
-// @layer unit. S31 AC8, R8: the nav over the two Wealth screens' rows; s31-screens.module.test.ts proves the registry still holds them poe1 only.
+// @layer unit. The nav over the two Wealth screens' rows; s31-screens.module.test.ts proves the registry still holds them poe1 only.
 import { describe, expect, it } from 'vitest';
 import { navOf, type RegisteredScreen } from '../../shell/nav.ts';
 

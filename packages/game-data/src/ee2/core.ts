@@ -1,12 +1,12 @@
-// The EE2 core loader (S6 R14): loads the generated EE2 bundle by its injected URL, binds its data reader and runs init('en') and updateConfig once: createEe2CoreLoader.
+// The EE2 core loader: loads the generated EE2 bundle by its injected URL, binds its data reader and runs init('en') and updateConfig once: createEe2CoreLoader.
 
-/** EE2's parseClipboard and createPresets, untyped past the bundle edge: Task 8's buildInput narrows what it reads. */
+/** EE2's parseClipboard and createPresets, untyped past the bundle edge: buildInput narrows what it reads. */
 export type Ee2Core = {
   parseClipboard: (text: string) => unknown;
   createPresets: (item: unknown, opts: unknown) => unknown;
 };
 
-/** S13 R39: EE2's pseudo rules and its stat table by ref, untyped past the bundle edge: `pseudoTablesOf` narrows them. */
+/** EE2's pseudo rules and its stat table by ref, untyped past the bundle edge: `pseudoTablesOf` narrows them. */
 export type Ee2PseudoSource = {
   readonly pseudoRules: unknown;
   readonly statByRef: (ref: string) => unknown;
@@ -34,7 +34,7 @@ const isEe2CoreModule = (mod: unknown): mod is Ee2CoreModule =>
   MEMBERS.every((name) => typeof Reflect.get(mod, name) === 'function') &&
   Array.isArray(Reflect.get(mod, 'PSEUDO_RULES'));
 
-/** A fresh install's members, as R14 names them: the parse path reads the language and the price-check widget's savedAugments. */
+/** A fresh install's members: the parse path reads the language and the price-check widget's savedAugments. */
 const freshConfig = () => ({
   fontSize: 16,
   language: 'en',
@@ -45,7 +45,7 @@ const freshConfig = () => ({
 type Deps = { readBytes: (relPath: string) => Uint8Array | null; bundleUrl: URL };
 
 const load = async (deps: Deps): Promise<Ee2Core & Ee2PseudoSource> => {
-  // eslint-disable-next-line no-restricted-syntax -- R14: the bundle is generated and gitignored, its URL is injected (plan C3), never a literal path
+  // eslint-disable-next-line no-restricted-syntax -- the bundle is generated and gitignored, its URL is injected, never a literal path
   const mod: unknown = await import(deps.bundleUrl.href);
   if (!isEe2CoreModule(mod)) {
     throw new Error(

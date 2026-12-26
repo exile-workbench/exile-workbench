@@ -1,4 +1,4 @@
-//! The vision copies (S9 R11): each `vision\<game>\<sha256>.png` with no copy is copied and its
+//! The vision copies: each `vision\<game>\<sha256>.png` with no copy is copied and its
 //! sha256 checked against its name. A missing folder is no failure.
 use crate::archive::list_or_empty;
 use crate::args::Game;

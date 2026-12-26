@@ -1,5 +1,6 @@
-// Release-day update of one vendored upstream (the vendor-repin runbook): fetches the upstream's policy branch, reports what moved, moves the pin through vendor-sync.mjs, regenerates the derived data, runs every check and prints what changed in the game data.
+// Release-day update of one vendored upstream: fetches the upstream's policy branch, reports what moved, moves the pin through vendor-sync.mjs, regenerates the derived data, runs every check and prints what changed in the game data.
 // Usage: node scripts/vendor-update.mjs <ee2|pob2|apt|pob1> [<commit>] [--root <dir>]. Exit 0 pinned, regenerated and checked; 1 a patch, a generator or a check failed (named); 2 did not run.
+// After a move of ee2 the recorded answers of the PoE2 corpus are written anew by rebase-poe2-corpus.mjs.
 import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import console from 'node:console';

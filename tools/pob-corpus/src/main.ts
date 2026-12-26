@@ -1,4 +1,4 @@
-// pob-corpus: `write` measures the corpus builds on PoB itself and writes `expected/`, `check` measures again and compares (the corpus spec C6).
+// pob-corpus: `write` measures the corpus builds on PoB itself and writes `expected/`, `check` measures again and compares.
 import { execFile } from 'node:child_process';
 import { readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';

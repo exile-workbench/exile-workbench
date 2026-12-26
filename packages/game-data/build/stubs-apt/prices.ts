@@ -1,4 +1,4 @@
-// Stub for APT's @/web/background/Prices in the core bundle (S23 R4): poe.ninja is the daemon's (R25), never APT's.
+// Stub for APT's @/web/background/Prices in the core bundle: poe.ninja is the daemon's, never APT's.
 /** APT's usePoeninja: no rate, no line, no download. */
 type ChaosValue = { readonly min: number; readonly max: number; readonly currency: 'chaos' };
 

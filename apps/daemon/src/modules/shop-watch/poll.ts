@@ -1,4 +1,4 @@
-// The poll write (S12a R17, R20-R25): one tick's union judged once against the inputs read at its start, its stamps
+// The poll write: one tick's union judged once against the inputs read at its start, its stamps
 // built from the account's unstamped rows, one recordPoll, then the relist, anomaly and tick logs after the commit.
 import { createHash } from 'node:crypto';
 import type { LeagueId, ListingId, Result } from '@exile-workbench/contracts';
@@ -17,7 +17,7 @@ import { STOPS, type WalkResult } from './walk.ts';
 
 const FAILED_PAGE = 'a page failed: ';
 
-/** D-S12aP-7: a walk that did not run to its end stamps nothing, whatever its union says. */
+/** A walk that did not run to its end stamps nothing, whatever its union says. */
 const isInterrupted = (stopped: string | null): boolean =>
   stopped === STOPS.budget ||
   stopped === STOPS.rateLimited ||
@@ -69,7 +69,7 @@ const readAll = (deps: PollDeps, input: PollInput): Reads | null => {
   };
 };
 
-/** The walk's ids, then the sweep's ids it did not enumerate (`SW:305-308`: disjoint by construction). */
+/** The walk's ids, then the sweep's ids it did not enumerate (disjoint by construction). */
 const unionOf = (input: PollInput): readonly ListingId[] => {
   const walked = new Set(input.walk.ids);
   const resolved = (input.sweep?.resolved ?? []).filter((id) => !walked.has(id));
@@ -108,7 +108,7 @@ const contextOf = (input: PollInput, reads: Reads, ts: number): PollCtx => {
   };
 };
 
-/** R17, D-S12aP-7: an interrupted walk refuses with the judge's text or its stop, carrying the count. */
+/** An interrupted walk refuses with the judge's text or its stop, carrying the count. */
 const decide = (ctx: PollCtx): JudgeDecision => {
   const { inputs } = ctx.reads;
   const judged = judgeShopPoll({
@@ -133,7 +133,7 @@ const decide = (ctx: PollCtx): JudgeDecision => {
 
 type Stamp = ShopPollWrite['stamps'][number];
 
-/** R20: on delist every unstamped absent row, else the vanished window of a chain with two baselines. */
+/** On delist every unstamped absent row, else the vanished window of a chain with two baselines. */
 const stampsOf = (ctx: PollCtx, decision: JudgeDecision): readonly Stamp[] => {
   if (decision.refusal !== null) {
     return [];
@@ -156,7 +156,7 @@ const stampsOf = (ctx: PollCtx, decision: JudgeDecision): readonly Stamp[] => {
     .map(stamp('vanished'));
 };
 
-/** R25: a stamping poll's audit line against the baseline it was judged by, '' when none. */
+/** A stamping poll's audit line against the baseline it was judged by, '' when none. */
 const evidence = (ctx: PollCtx, stamped: number): string => {
   const { baseline } = ctx.reads.inputs;
   const { total } = ctx.input.walk;
@@ -217,7 +217,7 @@ const buildWrite = (ctx: PollCtx): Built => {
 
 type Committed = { readonly built: Built; readonly relisted: RecordedPoll['relisted'] };
 
-/** R21, R23, R24: every line after the commit (R18). */
+/** Every line after the commit. */
 const logCommitted = (deps: PollDeps, input: PollInput, committed: Committed): void => {
   const { league } = input;
   const { built, relisted } = committed;
@@ -271,7 +271,7 @@ const viewOf = (pollId: number, poll: ShopPollWrite['poll']): ShopPollView => ({
   added: poll.added,
 });
 
-/** One poll: three reads at the start (R22), one op (R17), the logs after its commit. */
+/** One poll: three reads at the start, one op, the logs after its commit. */
 export const writePoll = async (
   deps: PollDeps,
   input: PollInput,

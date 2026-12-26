@@ -1,4 +1,4 @@
-// @layer module. S48 R18, R20 / AC11: three files hold a computed import(), one names the plugins folder, the plugins section's own files alone name its members; a planted tree shows each rule fails naming the file.
+// @layer module. Three files hold a computed import(), one names the plugins folder, the plugins section's own files alone name its members; a planted tree shows each rule fails naming the file.
 import { describe, expect, it } from 'vitest';
 import { repoRoot, tree } from './cruise.ts';
 import { sourceFiles } from './local-modules.ts';

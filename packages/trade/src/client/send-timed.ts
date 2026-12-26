@@ -1,4 +1,4 @@
-// One bounded hand-over of a request to a transport (S3 R17, R18): raced against its timer and the caller's abort. The client's send and a local module's exit probe (S27 R11a).
+// One bounded hand-over of a request to a transport: raced against its timer and the caller's abort. The client's send and a local module's exit probe.
 import type { Result } from '@exile-workbench/contracts';
 import type {
   MonotonicClock,
@@ -17,7 +17,7 @@ const abortReason = (name: string, message: string): Error => {
 };
 
 /**
- * S27 R17a: why the signal a transport holds was aborted (`signal.reason`). A local module with no runtime import
+ * Why the signal a transport holds was aborted (`signal.reason`). A local module with no runtime import
  * compares `signal.reason.name`. The daemon's stops abort their own signals with `stopped`; any other reason of the
  * caller reads as `withdrawn`. The container is frozen, the errors are not: a fetch and a log serializer write on them.
  */

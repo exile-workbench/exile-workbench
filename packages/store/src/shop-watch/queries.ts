@@ -1,7 +1,7 @@
-// shop-watch reads and the poll write (S12a R15, R17, R20-R22, R26): Kysely builds every statement, better-sqlite3 runs
+// shop-watch reads and the poll write: Kysely builds every statement, better-sqlite3 runs
 // it synchronously (ADR-0007). Every value is a bound parameter, every id list one `json_each` over a bound JSON
 // array, never one statement per id. This module holds the shop-watch module's only UPDATE statements, on
-// my_listings (X49, MUTABLE_TABLES).
+// my_listings (MUTABLE_TABLES).
 import type Database from 'better-sqlite3';
 import { z } from 'zod';
 import {
@@ -37,7 +37,7 @@ import type {
   ShopPollWrite,
 } from './types.ts';
 
-/** A queued op's fixed share of the queue bound beside its row bytes (S5 R20). */
+/** A queued op's fixed share of the queue bound beside its row bytes. */
 const OP_OVERHEAD_BYTES = 64;
 
 /** The judge reads' SQL, each bound with (league, account): the plan tests run them as compiled. */
@@ -134,7 +134,7 @@ const pollOf = (row: z.infer<typeof PollRowSchema>): ShopPollRow => ({
   evidence: row.evidence,
 });
 
-/** R22: the newest two baselines, the newest observed total outside a counting collapse, the newest poll's count. */
+/** The newest two baselines, the newest observed total outside a counting collapse, the newest poll's count. */
 export const readJudgeInputs = (
   db: Database.Database,
   league: LeagueId,
@@ -144,7 +144,7 @@ export const readJudgeInputs = (
   const observed = ObservedRowSchema.optional().parse(getOf(db, observedQuery(league, account)));
   const newest = CollapseRowSchema.optional().parse(getOf(db, newestPollQuery(league, account)));
   const [first, second] = baselines;
-  // A re-base (`delisted`) starts a chain: no vanish window reaches across it (R20).
+  // A re-base (`delisted`) starts a chain: no vanish window reaches across it.
   const prevBaselineTs = first !== undefined && first.delisted === 0 ? (second?.ts ?? null) : null;
   return {
     baseline:
@@ -174,7 +174,7 @@ export const readNewestPolls = (
     .parse(allOf(db, newestPollsQuery(q)))
     .map(pollOf);
 
-/** R15: the newest own ask of each id, by one statement. */
+/** The newest own ask of each id, by one statement. */
 export const readNewestAsks = (
   db: Database.Database,
   league: LeagueId,
@@ -197,7 +197,7 @@ export const readNewestAsks = (
   );
 };
 
-/** R26: the account's rows by first sighting, then id, each with its newest ask: one indexed read, one asks read. */
+/** The account's rows by first sighting, then id, each with its newest ask: one indexed read, one asks read. */
 export const readListings = (
   db: Database.Database,
   q: { readonly league: LeagueId; readonly account: string; readonly gone: boolean },
@@ -238,7 +238,7 @@ export type PollOp = SqlOp & {
   readonly relisted: () => RecordedPoll['relisted'];
 };
 
-/** R17: the whole poll as one op, so the writer commits it in one transaction. */
+/** The whole poll as one op, so the writer commits it in one transaction. */
 export const pollOp = (write: ShopPollWrite): PollOp => {
   const { poll } = write;
   const state: { pollId: number | null; relisted: RecordedPoll['relisted'] } = {

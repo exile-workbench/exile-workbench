@@ -1,4 +1,4 @@
-// @layer unit. S27 R11a, R11b / AC16: the log line of a local module's refused or failed read, over fake transports.
+// @layer unit. The log line of a local module's refused or failed read, over fake transports.
 import { describe, expect, it } from 'vitest';
 import type { Grant, TradeTransport, TransportFailure } from '@exile-workbench/trade';
 import { createLocalModuleHost, type AttachedBank } from './plugin-host.ts';

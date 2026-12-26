@@ -1,4 +1,4 @@
-// @layer module. S21 R12, R13, AC31: the daemon's real bank and trade modules composed by the module registry over a
+// @layer module. The daemon's real bank and trade modules composed by the module registry over a
 // fake trade transport and a fake clock, the price module's paid ask over the composed trade2 peer: the second search
 // waits behind the full search window, so its frame carries the bank's projected wait and the next one clears it. The
 // hooks cross both forwardings (trade's acquireOf, the bank's bankAcquire peer); one that drops them loses the frame.
@@ -87,7 +87,7 @@ const ringRun = (): PriceRun => {
   return parsed.value;
 };
 
-/** S4 scripted: two searches, onCall before each. */
+/** The pricing run scripted: two searches, onCall before each. */
 const twoSearches: typeof runPricing = async (_input, ctx, deps) => {
   for (const n of [1, 2]) {
     deps.onCall?.({ family: 'search', searchN: n, budget: 5 });

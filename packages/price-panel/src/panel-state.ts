@@ -1,5 +1,5 @@
-// Panel state (S6 R30): the price door's reply in, the panel's view out. A view follows the answer's status and the
-// refusal's reason, never the words of `error` (S1 R17).
+// Panel state: the price door's reply in, the panel's view out. A view follows the answer's status and the
+// refusal's reason, never the words of `error`.
 import {
   DaemonUnavailableSchema,
   parseJson,
@@ -31,21 +31,21 @@ export type PriceReply =
 type Reading =
   | { readonly kind: 'answer'; readonly answer: PriceAnswer }
   | { readonly kind: 'refusal' }
-  /** S16 R34: main's daemon is starting or restarting, a state to wait out, not a fault. */
+  /** main's daemon is starting or restarting, a state to wait out, not a fault. */
   | { readonly kind: 'starting'; readonly daemon: DaemonDown }
   | { readonly kind: 'fault'; readonly fault: Fault };
 
 /** A fault's sentence and its raw cause, drawn small under it. */
 type Fault = { readonly text: string; readonly detail: string | null };
 
-/** S16 R35: the wait ended and the daemon is still not ready; the user's key is the next step. */
+/** The wait ended and the daemon is still not ready; the user's key is the next step. */
 export const STILL_NOT_READY =
   'The price service is still not ready: press the price key again in a moment.';
 /** No answer at all, or one that names no cause a player can act on. */
 const NO_ANSWER =
   'The price service does not answer: try again, or restart Exile Workbench if it stays so.';
 
-/** A refusal S4's schema does not take: the old door's without a reason, or a newer daemon's with one unknown here. */
+/** A refusal the schema does not take: the old door's without a reason, or a newer daemon's with one unknown here. */
 const OtherRefusalSchema = z.looseObject({
   ok: z.literal(false),
   error: z.string(),
@@ -73,11 +73,11 @@ const daemonBodyOf = (reply: PriceReply): DaemonUnavailable | null => {
   return body.ok ? body.value : null;
 };
 
-/** S16 R34: the daemon's typed state in main's 502, null for every other reply. */
+/** The daemon's typed state in main's 502, null for every other reply. */
 export const daemonDownOf = (reply: PriceReply): DaemonDown | null =>
   daemonBodyOf(reply)?.daemon ?? null;
 
-/** S16 R34: whether main's 502 names a daemon being restarted (the chip says restarting). */
+/** Whether main's 502 names a daemon being restarted (the chip says restarting). */
 export const restartingOf = (reply: PriceReply | null): boolean =>
   reply !== null && daemonDownOf(reply)?.state === 'restarting';
 
@@ -108,11 +108,11 @@ const read = (reply: PriceReply): Reading => {
   const other = parseJson(reply.text, OtherRefusalSchema, 'refusal');
   const error = other.ok ? other.value.error : undefined;
   // main's own 502 (daemon down, `{ok:false,error:"daemon unavailable: ..."}`) is a failure to reach the daemon: fault,
-  // shown with the daemon's start reason (AC25).
+  // shown with the daemon's start reason.
   if (reply.httpStatus === HTTP_BAD_GATEWAY) {
     return error === undefined ? UNREADABLE : noAnswer(error);
   }
-  // The old door's refusals carry no reason (S1 page-price-item-poe2.json `errors`): refused.
+  // The old door's refusals carry no reason (page-price-item-poe2.json `errors`): refused.
   return error === undefined ? UNREADABLE : { kind: 'refusal' };
 };
 
@@ -127,7 +127,7 @@ const answerView = (answer: PriceAnswer): PanelView => {
   }
 };
 
-/** The refresh button shows only on a cached answer (R29). */
+/** The refresh button shows only on a cached answer. */
 export const canRefresh = (reply: PriceReply): boolean => {
   const reading = read(reply);
   return reading.kind === 'answer' && reading.answer.cached;
@@ -140,7 +140,7 @@ export type Refusal = {
   readonly retryAfterSec?: number;
 };
 
-/** S21 (D-S21X-21, moved from the block): both refusal shapes (S4's with a reason, the old door's or a newer daemon's without one known) carry `error` and `retryAfterSec`; null for anything else. */
+/** Both refusal shapes (the one with a reason, the old door's or a newer daemon's without one known) carry `error` and `retryAfterSec`; null for anything else. */
 export const refusalOf = (text: string): Refusal | null => {
   const current = parseJson(text, PriceRefusalSchema, 'PriceRefusal');
   const body = current.ok ? current : parseJson(text, OtherRefusalSchema, 'refusal');
@@ -170,7 +170,7 @@ export const reduceAnswer = (answer: PriceReply): PanelView => {
   }
 };
 
-/** The details' daemon line (S16 R34): main's sentence for a fault with its cause apart (W5), the typed state's words for a start to wait out. */
+/** The details' daemon line: main's sentence for a fault with its cause apart, the typed state's words for a start to wait out. */
 export const downLineOf = (
   view: PanelView,
   reply: PriceReply | null,

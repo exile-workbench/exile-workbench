@@ -1,4 +1,4 @@
-// @layer unit. S15c R1, R2, R3 / AC1, AC2, AC3: the Economy query coerces and refuses, every fixture answer parses and its mutations refuse.
+// @layer unit. The Economy query coerces and refuses, every fixture answer parses and its mutations refuse.
 import { readFixture } from '@exile-workbench/config/testing';
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';

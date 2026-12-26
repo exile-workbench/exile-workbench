@@ -1,4 +1,4 @@
-// The supervisor's state (S16 R26-R31): the view the overlay shows, the tracked child, the counters, behind small cells so each step of supervisor.ts reads and writes it without owning it. Exports the view types, viewText, trackChild, createCore.
+// The supervisor's state: the view the overlay shows, the tracked child, the counters, behind small cells so each step of supervisor.ts reads and writes it without owning it. Exports the view types, viewText, trackChild, createCore.
 import type { DaemonClient } from '../daemon-client/client.ts';
 import { messageOf } from '../error-text.ts';
 import { NO_LOG, type DaemonLogRead } from './daemon-log.ts';
@@ -20,14 +20,14 @@ export type DaemonView =
       readonly origin: 'started' | 'reused';
       readonly client: DaemonClient;
     }
-  /** `reason`: what happened, in the user's words; `detail`: the cause for a copyable second line (W5). */
+  /** `reason`: what happened, in the user's words; `detail`: the cause for a copyable second line. */
   | { readonly kind: 'failed'; readonly reason: string; readonly detail?: string }
   | { readonly kind: 'stopped' };
 
 /** Whole seconds, as the state's words show them. */
 export const seconds = (ms: number): string => String(Math.max(0, Math.floor(ms / 1000)));
 
-/** The state in the words the panel and the tray show (R26-R28). */
+/** The state in the words the panel and the tray show. */
 export const viewText = (view: DaemonView, nowMs: number): string => {
   switch (view.kind) {
     case 'starting': {
@@ -65,7 +65,7 @@ export type Child = {
   readonly sinceWall: number;
   /** A restart child's early exit is one more crash; a launch child's is the launch's failure. */
   readonly mode: 'launch' | 'restart';
-  /** The launch probe's own read, still open when its cut passed: a late answer is another daemon's on the port (R26). Null: none was asked. */
+  /** The launch probe's own read, still open when its cut passed: a late answer is another daemon's on the port. Null: none was asked. */
   readonly asked: Promise<StatusRead> | null;
   readonly exit: Cell<DaemonExit | null>;
   readonly deliberate: Cell<boolean>;
@@ -93,7 +93,7 @@ export type SupervisorDeps = {
   readonly daemonLog?: (sinceWallMs: number) => DaemonLogRead;
   /** Wall ms for the log's `time`; absent = 0, every line counts. */
   readonly nowWall?: () => number;
-  /** R28, A5: the give-up notification, never a window. */
+  /** The give-up notification, never a window. */
   readonly alert?: (text: string) => void;
 };
 
@@ -117,9 +117,9 @@ export type Core = {
   readonly gen: Cell<number>;
   readonly child: Cell<Child | null>;
   readonly crashes: Cell<number>;
-  /** S16 R29a: asked-for restarts in a row (POST /restart), bounded like the crashes. */
+  /** asked-for restarts in a row (POST /restart), bounded like the crashes. */
   readonly restarts: Cell<number>;
-  /** R30: the next exit 75 answers the overlay's own POST /restart, never counted. */
+  /** The next exit 75 answers the overlay's own POST /restart, never counted. */
   readonly ownRestart: Cell<boolean>;
   readonly readyAt: Cell<number | null>;
   readonly quitting: Cell<boolean>;

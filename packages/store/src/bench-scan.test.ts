@@ -1,5 +1,5 @@
-// @layer module. The bench contract scan (S9 R39, AC59): nothing the gate runs names the durability program, and its pre-registration is fixed with an empty results section.
-// eslint-disable-next-line no-restricted-imports -- S9 R39: the scan reads every test file, script and package manifest on disk
+// @layer module. The bench contract scan: nothing the gate runs names the durability program, and its pre-registration is fixed with an empty results section.
+// eslint-disable-next-line no-restricted-imports -- the scan reads every test file, script and package manifest on disk
 import { readdirSync, readFileSync } from 'node:fs';
 import { basename, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -96,8 +96,8 @@ describe('bench scan', () => {
     for (const name of SECTIONS) {
       expect(section(prereg, name), name).toMatch(/\S/u);
     }
-    expect(section(prereg, 'Rule')).toContain('`S5:328`');
-    expect(section(prereg, 'Rule')).toContain('`S2:102`');
+    expect(section(prereg, 'Rule')).toContain('60 ms');
+    expect(section(prereg, 'Rule')).toContain('250 ms');
     expect(section(prereg, 'Results')).toBe('');
   });
 

@@ -1,5 +1,5 @@
-// @layer module. S35 R12 (AC12): `daemon --rebuild builds` over a store whose archive holds the three export-pg build
-// streams as S11 writes them; the store opening is handed in, so the lock's refusal is the opener's answer.
+// @layer module. `daemon --rebuild builds` over a store whose archive holds the three export-pg build
+// streams as the export writes them; the store opening is handed in, so the lock's refusal is the opener's answer.
 import { describe, expect, it, vi } from 'vitest';
 import { LeagueIdSchema, parseJsonText } from '@exile-workbench/contracts';
 import { createTestStore, fullSchemaFolders, type TestStore } from '@exile-workbench/store/testing';

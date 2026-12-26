@@ -1,4 +1,4 @@
-// @layer module. S24 R6, AC3, S39 R1: apt/0008 only adds the quick widget's registration, the price-check widget's members
+// @layer module. apt/0008 only adds the quick widget's registration, the price-check widget's members
 // and their defaults, the hotkey rows of the quick and the screen key and their copy-item actions, the auto-copy checkbox
 // and the every-load upgrade, with APT's configVersion left as it is; the logic is the mount's (poe1-adapter/quick-config.ts).
 import { readFileSync, rmSync } from 'node:fs';

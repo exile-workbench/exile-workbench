@@ -1,4 +1,4 @@
-// The Stash view (S31 R5, R6, R8): pure cells of the wealth total, its chart, the tabs and the texts of every empty state, no vue.
+// The Stash view: pure cells of the wealth total, its chart, the tabs and the texts of every empty state, no vue.
 import type { StashSnapshotsAnswer, StashTabsAnswer, Status } from '@exile-workbench/contracts';
 import { readErrorText, type HubRead } from '../../shell/api.ts';
 import { fmtDateTime } from '../../shell/time.ts';
@@ -7,12 +7,12 @@ import { groupedAmount, MISSING } from '../shared/text.ts';
 export type StashSnapshot = StashSnapshotsAnswer['snapshots'][number];
 export type StashTab = StashTabsAnswer['tabs'][number];
 
-/** R8: what Stash and Snapshots paint with no snapshot. */
+/** What Stash and Snapshots paint with no snapshot. */
 export const NO_SNAPSHOT = 'no stash snapshot yet';
-/** R8: the job both screens live on. */
+/** The job both screens live on. */
 export const STASH_WATCH = 'stash-watch';
 
-/** R8: `stash-watch-poe1` absent from /status or disabled. */
+/** `stash-watch-poe1` absent from /status or disabled. */
 export const stashWatchOff = (status: Pick<Status, 'workers'>): boolean =>
   !status.workers.some((w) => w.name === 'stash-watch-poe1' && w.enabled);
 
@@ -23,7 +23,7 @@ export const UNKNOWN = 'unknown';
 export const chaosText = (chaos: number | null): string =>
   chaos === null ? UNKNOWN : `${groupedAmount(chaos)} chaos`;
 
-/** A total in divines, the missing mark with no rate (R5). */
+/** A total in divines, the missing mark with no rate. */
 export const divinesText = (divines: number | null): string =>
   divines === null ? MISSING : `${groupedAmount(divines)} divine`;
 
@@ -33,7 +33,7 @@ export type Wealth =
       readonly kind: 'total';
       /** Null reads unknown. */
       readonly chaos: number | null;
-      /** Null reads the missing mark (R5). */
+      /** Null reads the missing mark. */
       readonly divines: number | null;
       readonly takenAt: string;
       /** The poe.ninja pass that priced the items, null with none. */
@@ -47,7 +47,7 @@ const PRICED_ONLY = 'priced items only, the cheapest line where several fit one 
 
 const itemsText = (n: number): string => `${groupedAmount(n)} item${n === 1 ? '' : 's'}`;
 
-/** A pass that priced none of a non-empty stash's items: its total of 0 is no value (S29 R14 sums priced items only). */
+/** A pass that priced none of a non-empty stash's items: its total of 0 is no value (the sum holds priced items only). */
 const pricedNone = ({ itemCounts }: StashSnapshot): boolean =>
   itemCounts !== undefined && itemCounts.priced === 0 && itemCounts.total > 0;
 
@@ -68,13 +68,13 @@ const captionOf = (s: StashSnapshot): string => {
 export const totalOf = (s: StashSnapshot): number | null =>
   s.totalChaos === null || pricedNone(s) ? null : s.totalChaos;
 
-/** R5: total over the pass's divine rate, null when either is unknown. */
+/** Total over the pass's divine rate, null when either is unknown. */
 export const divinesOf = (s: Pick<StashSnapshot, 'totalChaos' | 'divineChaos'>): number | null =>
   s.totalChaos === null || s.divineChaos === null || s.divineChaos <= 0
     ? null
     : s.totalChaos / s.divineChaos;
 
-/** R5: the newest complete snapshot of a list newest first. */
+/** The newest complete snapshot of a list newest first. */
 export const wealthOf = (snapshots: readonly StashSnapshot[]): Wealth => {
   const newest = snapshots.find((s) => s.complete === true);
   if (newest === undefined) {
@@ -94,7 +94,7 @@ export const wealthOf = (snapshots: readonly StashSnapshot[]): Wealth => {
 
 export type ChartPoint = { readonly takenAtMs: number; readonly chaos: number | null };
 
-/** R5: the complete snapshots oldest first, cut to the span between the first and the last known total. */
+/** The complete snapshots oldest first, cut to the span between the first and the last known total. */
 export const chartOf = (snapshots: readonly StashSnapshot[]): readonly ChartPoint[] => {
   const points = snapshots
     .filter((s) => s.complete === true)
@@ -110,7 +110,7 @@ export const tabTypeText = (type: string): string => {
   return words === '' ? type : words.slice(0, 1) + words.slice(1).toLowerCase();
 };
 
-/** R6: why a press of the tracked switch changed nothing. */
+/** Why a press of the tracked switch changed nothing. */
 export const trackFailureText = (r: Exclude<HubRead<unknown>, { readonly kind: 'ok' }>): string => {
   switch (r.kind) {
     case 'refused':

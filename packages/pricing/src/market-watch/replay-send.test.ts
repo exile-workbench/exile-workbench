@@ -1,4 +1,4 @@
-// @layer unit (fake deps, the fake delay resolves at once). S12b R25, R8, AC4, AC5, AC11: the replay send.
+// @layer unit (fake deps, the fake delay resolves at once). The replay send.
 import { describe, expect, it } from 'vitest';
 import { readFixture } from '@exile-workbench/config/testing';
 import {
@@ -19,7 +19,7 @@ type FetchAnswer = Result<Trade2FetchOutcome, CallError>;
 import { sendReplay, type ReplayDeps, type ReplayPricing } from './replay-send.ts';
 
 const QUERY = QueryIdSchema.parse('q1');
-/** Every listing below asks 1 exalted, worth less than 1 of any other main currency: no sweep (S4 R48). */
+/** Every listing below asks 1 exalted, worth less than 1 of any other main currency: no sweep. */
 const PRICING = (): ReplayPricing => ({
   game: 'poe2',
   nowMs: 0,
@@ -29,7 +29,7 @@ const PRICING = (): ReplayPricing => ({
 const AMULET_BODY =
   '{"query":{"status":{"option":"securable"},"filters":{"type_filters":{"filters":{"category":{"option":"accessory.amulet"}}}}},"sort":{"price":"asc"}}';
 
-/** S4 R48's case: the site puts 60 asks of 1 chaos before the 40 of 1 exalted. */
+/** The site puts 60 asks of 1 chaos before the 40 of 1 exalted. */
 const amulets = () => [
   ...asksOf('c', 60, { amount: 1, currency: 'chaos' }),
   ...asksOf('e', 40, { amount: 1, currency: 'exalted' }),
@@ -183,7 +183,7 @@ describe('replay send', () => {
     expect(twice.delays).toEqual([60_000]);
     expect(refused).toMatchObject({ ok: false, error: { kind: 'bank-refused' } });
 
-    // The search itself refused: no paid call came before it, so no wait (S4 R44), a bank refusal.
+    // The search itself refused: no paid call came before it, so no wait, a bank refusal.
     const first = recorder([{ ok: false, error: budget(60_000) }], []);
     expect(await sendReplay(body, PRICING(), first.deps)).toMatchObject({
       ok: false,

@@ -1,10 +1,10 @@
-// Which snapshots lose their items (S29 R16): all past 7 days but the last complete one of each local day. One rule for the prune job and the PoE1 export (S36 R8, D-S36-7).
+// Which snapshots lose their items: all past 7 days but the last complete one of each local day. One rule for the prune job and the PoE1 export.
 import type { HeldSnapshot } from './types.ts';
 
 /** The user's rule: a week of every item. */
 const KEPT_MS = 604_800_000;
 
-/** The machine's local day by Date's local getters, as the Hub paints it (S14 HS10): a DST day ends at its own midnight. */
+/** The machine's local day by Date's local getters, as the Hub paints it: a DST day ends at its own midnight. */
 const dayOf = (ms: number): string => {
   const d = new Date(ms);
   return [d.getFullYear(), d.getMonth(), d.getDate()].join('-');

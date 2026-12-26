@@ -1,4 +1,4 @@
-// @layer unit. The wait estimate (R18): AC32 the cold seed, a gate and the recorded trade2 search tier.
+// @layer unit. The wait estimate: the cold seed, a gate and the recorded trade2 search tier.
 import { readFixture } from '@exile-workbench/config/testing';
 import { parseJson } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';

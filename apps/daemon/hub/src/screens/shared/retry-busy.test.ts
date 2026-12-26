@@ -1,4 +1,4 @@
-// @layer unit. S14 R31: the Retry of a failed read says it is under way on every screen whose read is a loader's.
+// @layer unit. The Retry of a failed read says it is under way on every screen whose read is a loader's.
 // @vitest-environment happy-dom
 import type { HubGame } from '@exile-workbench/contracts';
 import { mount } from '@vue/test-utils';

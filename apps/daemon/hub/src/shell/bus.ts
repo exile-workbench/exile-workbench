@@ -1,4 +1,4 @@
-// The Hub page's bus client (S14 HS4, R24): the Vue wrapper over the shared core of `@exile-workbench/contracts/hub/bus-client`. Factory: createBusClient(deps) over a socket and timers; useBus, useResync and useLive register on the one page-wide client.
+// The Hub page's bus client: the Vue wrapper over the shared core of `@exile-workbench/contracts/hub/bus-client`. Factory: createBusClient(deps) over a socket and timers; useBus, useResync and useLive register on the one page-wide client.
 import type { BusFrame } from '@exile-workbench/contracts';
 import {
   createBusConnection,
@@ -7,7 +7,7 @@ import {
   type BusState,
   type SocketLike,
 } from '@exile-workbench/contracts/hub/bus-client';
-import { computed, onUnmounted, readonly, ref, type ComputedRef, type Ref } from 'vue';
+import { onUnmounted, readonly, ref, type Ref } from 'vue';
 import { useHubDeps } from './deps.ts';
 import { readToken } from './token.ts';
 
@@ -65,29 +65,14 @@ export const pageBus = (): BusClient => {
   return page.client;
 };
 
-/**
- * Runs `handler` for every frame of `kind` while the calling component is mounted.
- * @public S15a-d screens call it (HS4).
- */
+/** Runs `handler` for every frame of `kind` while the calling component is mounted. */
 export const useBus = (kind: string, handler: (frame: BusFrame) => void): void => {
   const off = useHubDeps().on(kind, handler);
   onUnmounted(off);
 };
 
-/**
- * Runs `read` on every hello and every gap while the calling component is mounted.
- * @public S15a-d screens call it (HS4).
- */
+/** Runs `read` on every hello and every gap while the calling component is mounted. */
 export const useResync = (read: () => void): void => {
   const off = useHubDeps().onResync(read);
   onUnmounted(off);
-};
-
-/**
- * True while the page's bus is live (after hello).
- * @public S15a-d screens call it (HS4).
- */
-export const useLive = (): ComputedRef<boolean> => {
-  const client = pageBus();
-  return computed(() => client.state.value === 'live');
 };

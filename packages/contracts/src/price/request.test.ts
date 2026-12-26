@@ -1,4 +1,4 @@
-// @layer unit. S1 R11, AC11: PriceRequest is strict with no league member, and a body over 1048576 UTF-8 bytes is refused before any parse.
+// @layer unit. PriceRequest is strict with no league member, and a body over 1048576 UTF-8 bytes is refused before any parse.
 import { readFixture } from '@exile-workbench/config/testing';
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';

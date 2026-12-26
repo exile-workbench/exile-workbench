@@ -1,4 +1,4 @@
-// @layer module. S34 R12, R13, R17, AC17: the search door's three rows (a fresh call, a page fetch, a pure replay) as
+// @layer module. The search door's three rows (a fresh call, a page fetch, a pure replay) as
 // written, and the replay reads over them: the anchor is the fresh row only, its family newest first.
 import { describe, expect, it } from 'vitest';
 import { LeagueIdSchema } from '@exile-workbench/contracts';

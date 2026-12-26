@@ -1,4 +1,4 @@
-// @layer unit. S8 Task 14 (R2, R8, R9, R29): what one tick of the ninja job is due to do, on injected clocks.
+// @layer unit. What one tick of the ninja job is due to do, on injected clocks.
 import {
   LeagueIdSchema,
   NINJA_EXCHANGE_TYPES,
@@ -53,7 +53,7 @@ const rowAged = (ageMs: number): State['newestRow'] => ({
 const actOf = (s: State): string => decideTick(s, NOW).act;
 
 describe('due', () => {
-  // S16 A16: a fresh row from before the league epoch is no stored pass: the job fetches the league's new economy.
+  // A fresh row from before the league epoch is no stored pass: the job fetches the league's new economy.
   it('A16: a row 10 minutes old is fresh, the same row before the league epoch is not: the tick is no idle fresh', () => {
     expect(decideTick(state({ newestRow: rowAged(600_000) }), NOW)).toEqual({
       act: 'idle',
@@ -61,7 +61,7 @@ describe('due', () => {
     });
     const before = state({ newestRow: rowAged(600_000), notBeforeMs: WALL_MS - 300_000 });
     expect(decideTick(before, NOW)).not.toEqual({ act: 'idle', why: 'fresh' });
-    // Review W1: the epoch is always finite, so the first pass stored after it is fresh and the job stops fetching.
+    // The epoch is always finite, so the first pass stored after it is fresh and the job stops fetching.
     const after = state({ newestRow: rowAged(600_000), notBeforeMs: WALL_MS - 700_000 });
     expect(decideTick(after, NOW)).toEqual({ act: 'idle', why: 'fresh' });
   });
@@ -198,7 +198,7 @@ describe('decideTick', () => {
     expect(row(JSON.stringify(NINJA_TYPES), '[]')).toBe(true);
     const [given, ...read] = NINJA_TYPES;
     expect(row(JSON.stringify(read), JSON.stringify([given]))).toBe(true);
-    // A full row from before Forgemarks joined the table (23.12.2026).
+    // A full row from before Forgemarks joined the table.
     expect(row(JSON.stringify(NINJA_TYPES.filter((t) => t !== 'Forgemarks')), '[]')).toBe(false);
     expect(row('not json', 'not json')).toBe(false);
   });

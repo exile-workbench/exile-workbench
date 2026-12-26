@@ -1,5 +1,5 @@
-// @layer unit. S8 Task 18 (R4, R9, R15, R16, R27, R28, R31, AC4, AC18, AC33): the composed ninja job on a fake monotonic clock, a seeded rng and instant answers.
-// S17 R1, R3 (AC3): a click fill asks the 15 exchange types, the next pass all 23 at background.
+// @layer unit. The composed ninja job on a fake monotonic clock, a seeded rng and instant answers.
+// A click fill asks the 15 exchange types, the next pass all 23 at background.
 import { createHash } from 'node:crypto';
 import {
   LeagueIdSchema,
@@ -72,7 +72,7 @@ const answerOf = (body: string, status = 200): Sent => ({
   },
 });
 
-// ctx.jobs.define for a test: the engine on the test's clock, its stop settling once `settles` does (R14).
+// ctx.jobs.define for a test: the engine on the test's clock, its stop settling once `settles` does.
 const defineOn =
   (deps: Parameters<typeof createJob>[1], settles: Promise<unknown> = Promise.resolve()) =>
   (spec: InProcessSpec): M2Job => {
@@ -111,7 +111,7 @@ const rig = (o: {
   readonly failOthers?: true;
   /** Every send answers 500. */
   readonly failAll?: true;
-  /** When the job's own stop settles (R14); at once by default. */
+  /** When the job's own stop settles; at once by default. */
   readonly jobStop?: Promise<unknown>;
   /** Whether poe.ninja knows the league now: while false Currency answers 200 with no lines. Default always. */
   readonly ninjaKnows?: () => boolean;
@@ -231,7 +231,7 @@ describe('ninja job', () => {
         NINJA_EXCHANGE_TYPES.map(() => 'click'),
       );
 
-      // The stored fill asked no unique type: the next pass runs at background over all 23 (S17 R1).
+      // The stored fill asked no unique type: the next pass runs at background over all 23.
       await r.advance(2_200_000);
       const next = r.sends.slice(NINJA_EXCHANGE_TYPES.length);
       const stamps = next.map((s) => s.monoMs);
@@ -283,8 +283,8 @@ describe('ninja job', () => {
     }
   });
 
-  // Release-day rehearsal: the user switches to a new league poe.ninja does not list yet. Amendment 11.12.2026 (S8 R27
-  // amendment, approved): with no stored pass its empty Currency answers do not stand the job down, so the rates
+  // Release-day rehearsal: the user switches to a new league poe.ninja does not list yet.
+  // With no stored pass its empty Currency answers do not stand the job down, so the rates
   // reach the price checks within one pass hold plus one tick (339000 ms in the first hour) of poe.ninja listing it.
   it('a new league poe.ninja lists 20 min after the switch: empty Currency answers stand nothing down, price-check reads find the held rates within 339000 ms of the listing, and the fill stores', async () => {
     const listed = { now: false };

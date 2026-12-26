@@ -1,4 +1,4 @@
-// @layer unit. S15b AC19, AC23, R19, R21: the Sales row cells and the three KPI totals, each row at its own rates.
+// @layer unit. The Sales row cells and the three KPI totals, each row at its own rates.
 import { ListingIdSchema, type SalesRow } from '@exile-workbench/contracts';
 import { fmtAgo, fmtDateTime } from '../../shell/time.ts';
 import { describe, expect, it } from 'vitest';

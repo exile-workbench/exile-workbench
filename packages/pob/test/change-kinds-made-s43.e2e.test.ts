@@ -1,4 +1,4 @@
-// @layer e2e. S41 AC5 for the kinds S43 adds: a build `change` made in the caller's words, loaded by a fresh engine, reads what `try` said. The engine's own side of them stands in change-kinds-s43.e2e.test.ts and compare-tree.e2e.test.ts.
+// @layer e2e. The kinds that carry a state over: a build `change` made in the caller's words, loaded by a fresh engine, reads what `try` said. The engine's own side of them stands in change-kinds-s43.e2e.test.ts and compare-tree.e2e.test.ts.
 import { loadScaledMs } from '@exile-workbench/config/testing';
 import { describe, expect, it } from 'vitest';
 import type { Vendor } from './corpus.testkit.ts';

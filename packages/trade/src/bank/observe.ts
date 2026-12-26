@@ -1,4 +1,4 @@
-// Observe one answer (R20): resync the family's windows, gate on a 429 (R12) or a restriction (R13), count strikes, record incidents, log.
+// Observe one answer: resync the family's windows, gate on a 429 or a restriction, count strikes, record incidents, log.
 import type { Family } from '@exile-workbench/contracts';
 import { capacityFor, type ForeignBurn } from './capacity.ts';
 import { FOREIGN_BURST_WINDOW_MS, FOREIGN_WINDOW_MS, TOO_MANY_REQUESTS } from './constants.ts';
@@ -17,20 +17,20 @@ import type { ResyncResult } from './resync.ts';
 import type { BankLog, ObserveInput, ObserveResult, TransportIdentityId } from './types.ts';
 
 export type ObserveState = {
-  /** The family's limiter, `null` for `history` with no account or a family no one declared, S48 R23 (nothing is learned). */
+  /** The family's limiter, `null` for `history` with no account or a family no one declared (nothing is learned). */
   readonly limiterFor: (identity: TransportIdentityId, family: Family) => FamilyLimiter | null;
   readonly incidentsFor: (identity: TransportIdentityId) => IncidentRing;
   readonly log: BankLog;
 };
 
-/** Monotonic `nowMs`, and the incident's `origin` and `traceId` (not in `ObserveInput`, X16). */
+/** Monotonic `nowMs`, and the incident's `origin` and `traceId` (not in `ObserveInput`). */
 export type ObserveContext = {
   readonly nowMs: number;
   readonly origin: string;
   readonly traceId: string;
 };
 
-/** A gate R12 or R13 just set: the pump (Task 18) evicts with `appliedMs` as retryAfter (R14). */
+/** A gate just set: the pump evicts with `appliedMs` as retryAfter. */
 export type GateSet = {
   readonly identity: TransportIdentityId;
   readonly family: Family;
@@ -38,7 +38,7 @@ export type GateSet = {
   readonly gateUntilMs: number;
 };
 
-/** `windowsChanged` = the resync destroyed, created or pushed: the R22 burn save point. */
+/** `windowsChanged` = the resync destroyed, created or pushed: a save point. */
 export type ObserveOutcome = ObserveResult & {
   readonly gated: GateSet | null;
   readonly windowsChanged: boolean;
@@ -100,7 +100,7 @@ const logLearned = (
   }
 };
 
-// Extends the gate (never shortens) and logs the clamp when the asked gate passed the ceiling (R32).
+// Extends the gate (never shortens) and logs the clamp when the asked gate passed the ceiling.
 const setGate = (
   state: ObserveState,
   input: ObserveInput,
@@ -125,7 +125,7 @@ const setGate = (
 
 const gateSec = (gated: GateSet): number => Math.trunc(gated.appliedMs / 1000);
 
-// The 429 line and incident: the gate applied, the strikes after this one, the caller's origin (R12, R32).
+// The 429 line and incident: the gate applied, the strikes after this one, the caller's origin.
 const recordTooMany = (
   state: ObserveState,
   input: ObserveInput,
@@ -158,7 +158,7 @@ const recordTooMany = (
   });
 };
 
-// The restriction line and incident: no strike and an empty origin, the restriction is not ours (R13).
+// The restriction line and incident: no strike and an empty origin, the restriction is not ours.
 const recordRestriction = (
   state: ObserveState,
   input: ObserveInput,
@@ -185,9 +185,9 @@ const recordRestriction = (
 };
 
 /**
- * R20: `status: null` learns nothing and changes nothing. Any other answer resyncs (R5). A 429 gates per
- * R12 and adds a strike, an incident and 1 to `tooManyRequests`. Any other status resets the strikes and
- * gates only on a restriction (R13), so a trade error answer never gates unless it is a 429 (R27).
+ * `status: null` learns nothing and changes nothing. Any other answer resyncs. A 429 gates the
+ * family and adds a strike, an incident and 1 to `tooManyRequests`. Any other status resets the strikes and
+ * gates only on a restriction, so a trade error answer never gates unless it is a 429.
  */
 export const observe = (
   state: ObserveState,
@@ -203,7 +203,7 @@ export const observe = (
   const result = parsed === null ? NO_RESYNC : limiter.learn(parsed, nowMs);
   logLearned(state, input, { result, limiter, nowMs });
   const learned = {
-    // An answer that says nothing about pacing is not an observation (R3, AC35), though it still resets strikes (R13).
+    // An answer that says nothing about pacing is not an observation, though it still resets strikes.
     observed: parsed !== null,
     burned: result.requests,
     windowsChanged: result.destroyed > 0 || result.created > 0 || result.burned > 0,

@@ -1,4 +1,4 @@
-// Plugins (S48 R1-R4, R10, R21, D-S48-8, ADR-0013): the one reader of `<dataDir>\plugins\`, the enable check, the one computed import, the shape check and the transports against S27's one 2000 ms timer, the rows and the stops.
+// Plugins (ADR-0013): the one reader of `<dataDir>\plugins\`, the enable check, the one computed import, the shape check and the transports against the bank's one 2000 ms timer, the rows and the stops.
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { parseJsonText, type BankIdentitiesAnswer } from '@exile-workbench/contracts';
@@ -28,28 +28,28 @@ import { loadedRow, rowState, type PluginRowState } from './plugin-rows.ts';
 import { moveLocalData } from './plugins-migration.ts';
 import { checkedParts, holdsIn, stopArrived, type ReadyModule } from './plugin-transports.ts';
 
-/** D-S48-10: the code folders and, apart, the data folders. */
+/** The code folders and, apart, the data folders. */
 const PLUGINS_FOLDER = 'plugins';
 
-/** R18: `<dataDir>\plugins\`, named here alone; the crash note matches stacks against it. */
+/** `<dataDir>\plugins\`, named here alone; the crash note matches stacks against it. */
 export const pluginsFolderOf = (dataDir: string): string => join(dataDir, PLUGINS_FOLDER);
 const PLUGIN_DATA_FOLDER = 'plugin-data';
 const MANIFEST_FILE = 'plugin.json';
-/** S27 R5: one timer for every plugin's import, shape check and transports. */
+/** One timer for every plugin's import, shape check and transports. */
 const LOAD_BOUND_MS = 2000;
 
-/** R21: why no plugin is imported this start, or `normal`. */
+/** Why no plugin is imported this start, or `normal`. */
 type PluginMode = 'normal' | 'safe-start' | 'no-plugins';
 
 export type EnabledPlugins = {
   readonly mode: PluginMode;
-  /** D-S48-7: the `plugins` section's enabled names with their recorded versions. */
+  /** The `plugins` section's enabled names with their recorded versions. */
   readonly enabled: ReadonlyMap<string, { readonly version: string }>;
-  /** R17: plugins held off this start with their row's reason (a crash note named them). */
+  /** Plugins held off this start with their row's reason (a crash note named them). */
   readonly off?: ReadonlyMap<string, string>;
 };
 
-/** One folder of `plugins\`, read and judged before the server exists (D-S48-8). */
+/** One folder of `plugins\`, read and judged before the server exists. */
 export type FoundPlugin = {
   readonly folder: string;
   readonly dir: string;
@@ -67,7 +67,7 @@ export type PluginEntry = {
   readonly dataDir: string;
   readonly plugin: LoadedPlugin | null;
   readonly parts: ReadyModule | null;
-  /** S27's host over the plugin's data folder, null when it did not load. */
+  /** The host over the plugin's data folder, null when it did not load. */
   readonly host: LocalModuleHost | null;
 };
 
@@ -76,14 +76,14 @@ type BankRow = BankIdentitiesAnswer['modules'][number];
 export type LoadedPlugins = {
   /** Every found plugin in load order. */
   readonly entries: readonly PluginEntry[];
-  /** S27's bank rows: the plugins that hand transports. */
+  /** The bank's rows: the plugins that hand transports. */
   readonly rows: readonly BankRow[];
   /** The ready transport parts, in load order. */
   readonly ready: readonly ReadyModule[];
   readonly chooser: TransportChooser | null;
   readonly attach: (bank: AttachedBank) => void;
   readonly endReads: () => void;
-  /** Review C1: the one check whether an identity is one a plugin's `transports` handed. */
+  /** The one check whether an identity is one a plugin's `transports` handed. */
   readonly holds: (plugin: string) => (identity: string) => boolean;
 };
 
@@ -93,19 +93,19 @@ export type PluginsDeps = Omit<
 > & {
   readonly dataDir: string;
   readonly dpapi: () => Dpapi;
-  /** S27 R8: whether an own transport will stand, so a plugin's transports can join. */
+  /** Whether an own transport will stand, so a plugin's transports can join. */
   readonly canJoin: () => boolean;
   /** Absent = the runtime's own import of a file URL. */
   readonly importModule?: ((url: string) => Promise<unknown>) | undefined;
-  /** R17: each plugin's name as its import starts, so the crash note can name it. */
+  /** Each plugin's name as its import starts, so the crash note can name it. */
   readonly onImport?: ((name: string) => void) | undefined;
-  /** The test seam of S27's data move (R16); absent = `moveLocalData` on the disk. */
+  /** The test seam of the old local module's data move; absent = `moveLocalData` on the disk. */
   readonly moveData?: typeof moveLocalData | undefined;
 };
 
 const byCodeUnit = (a: string, b: string): number => (a < b ? -1 : Number(a > b));
 
-// ADR-0013, S48 R18: the daemon's one computed import, of an entry a checked manifest names inside its own plugin folder.
+// ADR-0013: the daemon's one computed import, of an entry a checked manifest names inside its own plugin folder.
 const importFile = async (url: string): Promise<unknown> => import(url);
 
 const failedFound = (folder: string, dir: string, problem: string): FoundPlugin => ({
@@ -151,7 +151,7 @@ const nameProblem = (name: string, folder: string, taken: Taken): string | null 
   return name === folder ? null : 'manifest name is not the folder name';
 };
 
-// R3: a repeated name or a built-in module's name fails the later folder; then the name must be its folder's.
+// A repeated name or a built-in module's name fails the later folder; then the name must be its folder's.
 const judgeNames = (found: readonly FoundPlugin[], builtIn: ReadonlySet<string>): FoundPlugin[] => {
   const seen = new Set<string>();
   return found.map((one) => {
@@ -165,7 +165,7 @@ const judgeNames = (found: readonly FoundPlugin[], builtIn: ReadonlySet<string>)
   });
 };
 
-/** R1, R3: the direct child folders of `<dataDir>\plugins\` in code-unit order, at most 16; a file there is no row. */
+/** The direct child folders of `<dataDir>\plugins\` in code-unit order, at most 16; a file there is no row. */
 export const discoverPlugins = async (
   dataDir: string,
   builtIn: ReadonlySet<string>,
@@ -261,7 +261,7 @@ const loadingOf = (found: FoundPlugin, manifest: PluginManifest, dataDir: string
 
 type HostFor = (loading: Loading) => Promise<ReturnType<typeof createLocalModuleHost>>;
 
-// R4: import, shape, data folder, transports; each step's rule names it. A step settling after the bound changes nothing.
+// import, shape, data folder, transports; each step's rule names it. A step settling after the bound changes nothing.
 const loadOne = async (deps: PluginsDeps, loading: Loading, hostFor: HostFor): Promise<void> => {
   const url = pathToFileURL(join(loading.found.dir, loading.manifest.entry)).href;
   deps.onImport?.(loading.manifest.name);
@@ -283,7 +283,7 @@ const loadOne = async (deps: PluginsDeps, loading: Loading, hostFor: HostFor): P
     return;
   }
   const plugin = defined.value;
-  // R16: S27's folder moves before the host makes the new one and before transports run; never after the bound.
+  // The old local module's folder moves before the host makes the new one and before transports run; never after the bound.
   const move = deps.moveData ?? moveLocalData;
   const moved = await move(deps.dataDir, loading.manifest.name, createFsAdapter());
   if (loading.closed()) {
@@ -359,7 +359,7 @@ const entryOf = (found: FoundPlugin, enabled: EnabledPlugins, dataDir: string) =
   };
 };
 
-// S27 R5: one timer bounds every load; a load that throws past its own catch is an import failure.
+// One timer bounds every load; a load that throws past its own catch is an import failure.
 const loadAll = async (deps: PluginsDeps, loadings: readonly Loading[], hostFor: HostFor) => {
   const cancel =
     loadings.length === 0
@@ -381,7 +381,7 @@ const loadAll = async (deps: PluginsDeps, loadings: readonly Loading[], hostFor:
   return outcomes;
 };
 
-// S27's bank rows: every enabled plugin that hands transports, and every enabled one that failed before it could say.
+// The bank's rows: every enabled plugin that hands transports, and every enabled one that failed before it could say.
 const bankRows = (entries: readonly PluginEntry[], enabled: EnabledPlugins): BankRow[] =>
   entries
     .filter(
@@ -399,7 +399,7 @@ const bankRows = (entries: readonly PluginEntry[], enabled: EnabledPlugins): Ban
       identities: e.parts?.transports.length ?? 0,
     }));
 
-/** R2, R4, R21: every enabled plugin imported, checked and its transports started against one 2000 ms timer. */
+/** Every enabled plugin imported, checked and its transports started against one 2000 ms timer. */
 export const loadPlugins = async (
   deps: PluginsDeps,
   found: readonly FoundPlugin[],

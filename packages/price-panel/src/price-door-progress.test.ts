@@ -1,4 +1,4 @@
-// @layer unit. S21 R19, R20, AC16: the door sends a fresh ask id per send as x-ew-ask, takes the host's progress events
+// @layer unit. The door sends a fresh ask id per send as x-ew-ask, takes the host's progress events
 // of its current send only while it runs, in rising seq, drops them on a new item and leaves no host listener at close.
 import type { PriceProgress, PriceRequest } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';

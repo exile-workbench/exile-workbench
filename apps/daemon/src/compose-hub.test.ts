@@ -1,4 +1,4 @@
-// @layer module. S14 R18, R8, D-S14-12: an open /bus socket is no request in flight for the stop's drain and the hub's stop closes it 1001 before the store closes; a Hub screen registered after the register loop throws.
+// @layer module. An open /bus socket is no request in flight for the stop's drain and the hub's stop closes it 1001 before the store closes; a Hub screen registered after the register loop throws.
 import type { HubScreen } from '@exile-workbench/contracts';
 import { pino } from 'pino';
 import { describe, expect, it } from 'vitest';
@@ -64,8 +64,8 @@ const turns = async (): Promise<void> => {
   }
 };
 
-// The store close's assumed duration: its queued writes and meta flush (S5 R18). AC21 is the healthy path: it holds
-// while the hub's 1000 ms socket bound plus this stays under 1500 ms; S7 R8's closer bounds are the ceiling past it.
+// The store close's assumed duration: its queued writes and meta flush. The healthy path holds
+// while the hub's 1000 ms socket bound plus this stays under 1500 ms; the stop's closer bounds are the ceiling past it.
 const STORE_CLOSE_MS = 400;
 
 describe('hub stop on a fake clock (S14 AC21, unscaled)', () => {
@@ -138,7 +138,7 @@ describe('hub stop', () => {
   it('an open /bus socket is not counted in the drain and the hub stop closes it 1001 before the store closes', async () => {
     const order: string[] = [];
     const sleeps: number[] = [];
-    // A sleep that never ends on its own: a closer's bound (S7 R8) is cancelled once the closer settles.
+    // A sleep that never ends on its own: a closer's bound is cancelled once the closer settles.
     const life = createLife(
       { stdout: () => undefined, stderr: () => undefined },
       async (ms, signal) => {
@@ -311,7 +311,7 @@ describe('hub registry', () => {
       hub: { registry, bus: createBus({ nowMs: () => 0, log: pino({ level: 'silent' }) }) },
     });
 
-    // S48 D-S48-8: the root closes the list after the plugin step, not registerModules.
+    // The root closes the list after the plugin step, not registerModules.
     registry.close();
 
     expect(registered.ok).toBe(true);

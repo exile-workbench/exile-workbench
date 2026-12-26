@@ -1,4 +1,4 @@
-// @layer unit. S43 R20, R21, AC65: the wait after a 429 over restarts, clock steps, broken headers and a store that fails.
+// @layer unit. The wait after a 429 over restarts, clock steps, broken headers and a store that fails.
 import { describe, expect, it } from 'vitest';
 import { createFakeClock, type FakeClock } from '../testing/fake-clock.ts';
 import { createWaits, type Waits, type WaitsMeta } from './waits.ts';

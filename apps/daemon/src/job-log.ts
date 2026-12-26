@@ -1,4 +1,4 @@
-// The log of one game's job (S28): the module's logger, each line carrying the extra fields that name the game.
+// The log of one game's job: the module's logger, each line carrying the extra fields that name the game.
 import type { BaseContext } from './define-module.ts';
 
 type Fields = Readonly<Record<string, unknown>>;

@@ -1,4 +1,4 @@
-// @layer unit. S23 R37, AC31: a copy of the other game or one that ends early is named, a whole copy of its own game never.
+// @layer unit. A copy of the other game or one that ends early is named, a whole copy of its own game never.
 import { readFixture } from '@exile-workbench/config/testing';
 import { describe, expect, it } from 'vitest';
 import { copyDoubts } from './copy-doubts.ts';

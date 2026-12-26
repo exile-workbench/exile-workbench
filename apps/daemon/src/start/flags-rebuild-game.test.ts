@@ -1,4 +1,4 @@
-// @layer unit. S26 R8, S30 R5: the rebuild command line's --game, which every mode takes for either game.
+// @layer unit. The rebuild command line's --game, which every mode takes for either game.
 import { describe, expect, it } from 'vitest';
 import { parseRebuildFlags } from './flags.ts';
 
@@ -50,7 +50,7 @@ describe('rebuild --game', () => {
           value: { dataDir: DATA_DIR, mode, game, from: '2026-10-30' },
         });
       }
-      // No game member: runRebuild reads its absence as poe2, as S9's command lines did.
+      // No game member: runRebuild reads its absence as poe2, as the store's command lines did.
       const absent = parsed(['--rebuild', mode]).flags;
       expect(absent).toStrictEqual({ ok: true, value: { dataDir: DATA_DIR, mode, from: null } });
       for (const game of ['poe3', 'POE1', '']) {

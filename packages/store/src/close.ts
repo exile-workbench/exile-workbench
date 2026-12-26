@@ -1,4 +1,4 @@
-// Store close (S5 R18): refuse new ops, drain, flush meta.put, store_clean_shutdown=1, checkpoint, close connections and archive handles. Safe to call twice.
+// Store close: refuse new ops, drain, flush meta.put, store_clean_shutdown=1, checkpoint, close connections and archive handles. Safe to call twice.
 import type Database from 'better-sqlite3';
 import type { Appender } from './archive/appender.ts';
 import type { StoreClocks, StoreLogger } from './deps.ts';
@@ -11,9 +11,9 @@ import type { Writer } from './writer/writer.ts';
 export type CloseDeps = {
   /** Step 1: from here every new op is refused. */
   readonly refuse: () => void;
-  /** S9 R22, step 1: the read pool's stop, awaited before the checkpoint and before any handle closes. */
+  /** Step 1: the read pool's stop, awaited before the checkpoint and before any handle closes. */
   readonly stopReads: () => Promise<void>;
-  /** S9 R29, step 1: the tail repair reads and queues nothing more. */
+  /** Step 1: the tail repair reads and queues nothing more. */
   readonly stopTail: () => void;
   /** Resolves when every archive append accepted before `refuse` settled (its listing op is queued by then). */
   readonly appendsSettled: () => Promise<void>;
@@ -33,7 +33,7 @@ export type CloseDeps = {
 const messageOf = (error: unknown): string =>
   error instanceof Error ? error.message : String(error);
 
-/** Steps 2-5. After a failed quick_check (R19) the file is left as it is: no flag, no checkpoint. */
+/** Steps 2-5. After a failed quick_check the file is left as it is: no flag, no checkpoint. */
 const flush = async (deps: CloseDeps, readsStopped: Promise<void>): Promise<void> => {
   const { writer, logger } = deps;
   await deps.appendsSettled();
@@ -45,7 +45,7 @@ const flush = async (deps: CloseDeps, readsStopped: Promise<void>): Promise<void
   }
   const left = writer.state().queued;
   if (left > 0) {
-    // Failure matrix: the writer queue is lost with the process. Waiting for the meta puts in it
+    // The writer queue is lost with the process. Waiting for the meta puts in it
     // would wait out the outage, so they are given up and counted.
     logger.error({ queued: left }, 'store close: queued ops lost with the process');
     const keys = deps.meta.abandonPending();
@@ -64,7 +64,7 @@ const flush = async (deps: CloseDeps, readsStopped: Promise<void>): Promise<void
   } catch (error) {
     logger.error({ error: messageOf(error) }, 'store_clean_shutdown not written');
   }
-  // S9 R22: a live worker reader would hold the checkpoint back.
+  // A live worker reader would hold the checkpoint back.
   await readsStopped;
   try {
     deps.db.pragma('wal_checkpoint(TRUNCATE)');
@@ -75,7 +75,7 @@ const flush = async (deps: CloseDeps, readsStopped: Promise<void>): Promise<void
 };
 
 /**
- * R19: a read-only handle in WAL mode holds its shared lock from its first read until it closes, and
+ * A read-only handle in WAL mode holds its shared lock from its first read until it closes, and
  * SQLite skips the close checkpoint while another connection holds one. An idle handle holds none.
  */
 const holdReadLock = (deps: CloseDeps): void => {
@@ -90,7 +90,7 @@ const holdReadLock = (deps: CloseDeps): void => {
 
 /**
  * Step 6: every handle closes even when an earlier one fails. SQLite checkpoints at the last close:
- * after a failed quick_check (R19) the read-only handle, holding its read lock, closes last, so
+ * after a failed quick_check the read-only handle, holding its read lock, closes last, so
  * nothing folds the WAL in.
  */
 const release = async (deps: CloseDeps, readsStopped: Promise<void>): Promise<void> => {
@@ -119,7 +119,7 @@ const release = async (deps: CloseDeps, readsStopped: Promise<void>): Promise<vo
   }
 };
 
-/** R18's order. The lock (step 7) is the opener's: it releases it after this resolves. */
+/** Closes in the order above. The lock (step 7) is the opener's: it releases it after this resolves. */
 export const createClose = (deps: CloseDeps): (() => Promise<void>) => {
   let closing: Promise<void> | null = null;
   return async () => {

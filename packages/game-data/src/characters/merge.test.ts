@@ -1,4 +1,4 @@
-// @layer unit. S48 R35, D-S48-19, D-S48-21: the loaded and the seen characters as one list, and which build is whose.
+// @layer unit. The loaded and the seen characters as one list, and which build is whose.
 import type { LoadedCharacter } from '@exile-workbench/contracts/pob';
 import { describe, expect, it } from 'vitest';
 import { charactersOf } from './merge.ts';
@@ -19,7 +19,7 @@ const seen = (given: Partial<SeenCharacter> = {}): SeenCharacter => ({
 
 const BUILD = { code: 'eNcode', mainSkill: 'Spark', loadedAtMs: 1000 } as const;
 
-describe('S48 R35: the characters of a game', () => {
+describe('the characters of a game', () => {
   it('a loaded one has its build, one from the log alone has none, the last seen first', () => {
     const party = seen({
       name: 'Other1',

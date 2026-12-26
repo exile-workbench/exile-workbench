@@ -1,5 +1,5 @@
-// @layer unit. S8 Task 17 (R16, R15, R29, R30, AC18, AC39): the view answers from memory, a read with no servable pass asks the job.
-// S17 R25, R28 (AC26): v1 rows still serve and guard, the unique types' age from memory.
+// @layer unit. The view answers from memory, a read with no servable pass asks the job.
+// v1 rows still serve and guard, the unique types' age from memory.
 import { readFixture } from '@exile-workbench/config/testing';
 import {
   LeagueIdSchema,
@@ -176,7 +176,7 @@ describe('read path', () => {
   });
 });
 
-/** An M1 row's prices, written as S8 wrote them: v 1, no uniques. */
+/** An old row's prices: v 1, no uniques. */
 const v1Prices = (divineChaos: number): string =>
   JSON.stringify({
     v: 1,

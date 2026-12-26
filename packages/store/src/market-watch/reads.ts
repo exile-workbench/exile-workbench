@@ -1,4 +1,4 @@
-// The market-watch queue view (S12b R2, R3, R21): the league's runs and deferrals, read once and joined per listing.
+// The market-watch queue view: the league's runs and deferrals, read once and joined per listing.
 import type Database from 'better-sqlite3';
 import type { LeagueId, ListingId, Result } from '@exile-workbench/contracts';
 import type { StoreLogger } from '../deps.ts';
@@ -7,7 +7,7 @@ import { deferralsOf, type Deferral } from './deferrals.ts';
 import { newestRuns, type RunLink } from './runs.ts';
 
 export type QueueView = {
-  /** R2's `last_asked_at`: the newest run's ts, 0 when never asked. */
+  /** The newest run's ts, 0 when never asked. */
   readonly lastAskedAt: (id: ListingId) => number;
   readonly newestRun: (id: ListingId) => RunLink | null;
   /** Every run of the listing, newest first by check_id. */

@@ -1,4 +1,4 @@
-// The reader of the game's client log (S48 R37): once whole, then only what was added, over a file the game holds open, cuts or replaces. What it answers is all the store needs to go on after a restart.
+// The reader of the game's client log: once whole, then only what was added, over a file the game holds open, cuts or replaces. What it answers is all the store needs to go on after a restart.
 import { createHash } from 'node:crypto';
 import { z } from 'zod';
 import { factsOf, type LogFact } from './log-lines.ts';

@@ -1,4 +1,4 @@
-// @layer unit. Client state (R21, R25): the archive-degraded flag and its recovery, and the /status snapshot.
+// @layer unit. Client state: the archive-degraded flag and its recovery, and the /status snapshot.
 import { describe, expect, it } from 'vitest';
 import { createFakeClock } from '../testing/fake-clock.ts';
 import {
@@ -23,7 +23,7 @@ describe('state', () => {
     expect(Object.values(start.sent).every((n) => n === 0)).toBe(true);
     expect(Object.values(start.outcomes).every((n) => n === 0)).toBe(true);
 
-    // AC20's five requests: a search, a 3-chunk fetch and an exchange, all answered 200.
+    // The five requests: a search, a 3-chunk fetch and an exchange, all answered 200.
     state.noteSent('search');
     state.noteOutcome('ok', null, 200);
     for (let i = 0; i < 3; i += 1) {

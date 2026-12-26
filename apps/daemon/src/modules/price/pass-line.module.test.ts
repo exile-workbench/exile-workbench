@@ -1,4 +1,4 @@
-// @layer module. S19 D18, S5 R14: POST /price and the agent door over the real game data and S8's view of a stored, a held, an
+// @layer module. POST /price and the agent door over the real game data and the ninja module's view of a stored, a held, an
 // incomplete and a thin poe.ninja pass: an item with no exchange record is priced by its line, told what the pass lacks, or
 // searched, and an answer off a pass is repeated only while that pass is held.
 import { fileURLToPath } from 'node:url';
@@ -68,7 +68,7 @@ describe('a price check of an item its poe.ninja pass may hold', () => {
     });
   const UNKNOWN_GEM = LINEAGE_GEM.replace("Ahn's Citadel", 'Nonesuch Lead');
 
-  // S19 D18 (14.12.2026): a pass that cannot say yet is no pass without the line.
+  // A pass that cannot say yet is no pass without the line.
   it.each([
     {
       when: 'with its rates held',
@@ -111,7 +111,7 @@ describe('a price check of an item its poe.ninja pass may hold', () => {
     expect(await bothDoors(empty, LINEAGE_GEM)).toEqual([lacking, lacking]);
   });
 
-  // D18 (13.12.2026): the user's door and the agent's price a name of the newest pass with no trade call.
+  // The user's door and the agent's price a name of the newest pass with no trade call.
   it("a lineage support gem and a gem EE2 does not know price off the newest pass's lines, at 0 searches, at both doors", async () => {
     const r = await rig(firstHourWorld(NEW_LEAGUE), realData());
     const line = { type: 'LineageSupportGems', divines: 2, chaos: 120, thin: false } as const;
@@ -124,7 +124,7 @@ describe('a price check of an item its poe.ninja pass may hold', () => {
     expect(r.sent).toEqual([]);
   });
 
-  // S19 D18 (14.12.2026): less than one unit traded at a thin line, so listings say more where the item has them.
+  // Less than one unit traded at a thin line, so listings say more where the item has them.
   it('a thin line prices a soul core only when its search finds no market, at both doors, and a lineage gem with no search', async () => {
     const line = { type: 'SoulCores', divines: 2, chaos: 120, thin: true } as const;
     const thin = pass({ lines: { 'Soul Core of Vizoma': line, "Ahn's Citadel": line } });
@@ -167,7 +167,7 @@ describe('a price check of an item its poe.ninja pass may hold', () => {
     expect(await bothDoors(unsold, SOUL_CORE)).toEqual(['ok', 'ok']);
   });
 
-  // S5 R14 (14.12.2026): the price is the pass's own, so it is served again only while that pass is the one held.
+  // The price is the pass's own, so it is served again only while that pass is the one held.
   it.each([
     { what: 'a gem by its pass line', itemText: LINEAGE_GEM, refName: "Ahn's Citadel" },
     { what: 'a tagged currency', itemText: ALCHEMY, refName: 'Orb of Alchemy' },
@@ -196,7 +196,7 @@ describe('a price check of an item its poe.ninja pass may hold', () => {
     },
   );
 
-  // (S19 AC14 amend): EE2 aa52f640 carries no exchange tag for a gem any more.
+  // EE2 aa52f640 carries no exchange tag for a gem any more.
   it("a lineage support gem copy with no pass line prices off a trade search by its type Ahn's Citadel, not corrupted, recorded with its item text", async () => {
     const r = await rig(firstHourWorld(NEW_LEAGUE), realData());
 

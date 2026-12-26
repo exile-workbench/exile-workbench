@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// The tooltip surface (S14 HS6) on Reka's TooltipContent: portalled, placed by Reka's popper, closed
+// The tooltip surface on Reka's TooltipContent: portalled, placed by Reka's popper, closed
 // by Escape. Used inside Tooltip (Reka's TooltipRoot) under one TooltipProvider.
 import { TooltipContent, TooltipPortal } from 'reka-ui';
 import type { HTMLAttributes } from 'vue';

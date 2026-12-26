@@ -1,4 +1,4 @@
-// @layer unit. S16 R46, AC48 (amendment of 09.12.2026): a worker stands down only while its game's league is known not listed.
+// @layer unit. A worker stands down only while its game's league is known not listed.
 import type { LeagueWatch } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';
 import { unlessUnlisted } from './league-listed.ts';

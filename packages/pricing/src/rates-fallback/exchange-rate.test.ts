@@ -1,4 +1,4 @@
-// @layer unit. S37 AC4 (R8): the median of MAD-kept offers that can fill once, none under 5 kept offers.
+// @layer unit. The median of MAD-kept offers that can fill once, none under 5 kept offers.
 import {
   CurrencyIdSchema,
   Trade2ExchangeAnswerSchema,

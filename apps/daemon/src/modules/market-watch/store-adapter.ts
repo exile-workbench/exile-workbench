@@ -1,6 +1,5 @@
-// The market-watch ports (S12b R1, R12, R22): the shop through ctx.peers.shopWatch, the price rows through the price
-// module's store API, the archive through its read, never another module's tables. A narrow deps type, so the tick,
-// the passes and the route compile against ports before the wire-up widens ctx.
+// The market-watch ports: the shop through ctx.peers.shopWatch, the price rows through the price
+// module's store API, the archive through its read, never another module's tables.
 import {
   ListingIdSchema,
   type LeagueId,
@@ -30,18 +29,18 @@ import type {
   StoreWriteError,
 } from '@exile-workbench/store';
 
-/** R26's game-data entry (S12b Task 14), a port so the passes never wait on it. */
+/** The game-data entry, a port so the passes never wait on it. */
 export type BuildListingInput = (req: {
   readonly listing: unknown;
   readonly league: LeagueId;
   readonly trade: TradeOptions;
-  /** S19 D18: an incomplete pass is waited for no longer: what it lacks counts as no line. */
+  /** An incomplete pass is waited for no longer: what it lacks counts as no line. */
   readonly passSettled?: boolean;
 }) => Result<Rung0Outcome, ListingRefusal>;
 
 /**
- * E-S12b-6: game data's buildListingInput, null when game data did not load (the cold start yields no-input). `passLine` is
- * the PoE2 side's: a listing with a line in the league's poe.ninja pass is an exchange item (S19 D18), one the pass cannot
+ * Game data's buildListingInput, null when game data did not load (the cold start yields no-input). `passLine` is
+ * the PoE2 side's: a listing with a line in the league's poe.ninja pass is an exchange item, one the pass cannot
  * speak for yet is waited for as one until `passSettled`.
  */
 export const buildListingInputOf = (
@@ -73,19 +72,19 @@ export type MarketWatchCtx = {
   readonly archive: Pick<Archive, 'read'>;
   /** Null when game data did not load: the cold start yields no-input. */
   readonly buildListingInput: BuildListingInput | null;
-  /** S12c R17: read at each use, absent = no sales-watch module. */
+  /** Read at each use, absent = no sales-watch module. */
   readonly salesWatch: () => Pick<SalesWatchPeer, 'soldMap'> | undefined;
 };
 
 export type MarketWatchPorts = {
-  /** R1: the listed own listings in the peer's (first_seen_ms, listing_id) order. */
+  /** The listed own listings in the peer's (first_seen_ms, listing_id) order. */
   readonly listings: (league: LeagueId) => Result<readonly OwnListing[], StoreReadError>;
-  /** R15: every own listing id, gone or not. */
+  /** Every own listing id, gone or not. */
   readonly ownIds: (league: LeagueId) => Result<ReadonlySet<string>, StoreReadError>;
   readonly queueView: MarketWatchStore['queueView'];
-  /** R4: the listing's linked price_checks rows, newest first as its runs. */
-  /** R21: the rows of the listings' newest runs. */
+  /** The rows of the listings' newest runs. */
   readonly checksByIds: Pricing['checksByIds'];
+  /** The listing's linked price_checks rows, newest first as its runs. */
   readonly sourceRows: (
     view: QueueView,
     id: ListingId,
@@ -98,7 +97,7 @@ export type MarketWatchPorts = {
   readonly passTail: MarketWatchStore['passTail'];
   readonly defer: (d: DeferDraft) => Promise<Result<void, StoreWriteError>>;
   readonly buildListingInput: BuildListingInput | null;
-  /** S12c R15, R17: every sold listing by the one sold rule, an absent salesWatch peer an empty map. */
+  /** Every sold listing by the one sold rule, an absent salesWatch peer an empty map. */
   readonly soldMap: (league: LeagueId) => Result<ReadonlyMap<ListingId, Sold>, StoreReadError>;
 };
 
@@ -127,7 +126,7 @@ export const marketWatchPorts = (ctx: MarketWatchCtx): MarketWatchPorts => ({
   soldMap: (league) => ctx.salesWatch()?.soldMap(league) ?? { ok: true, value: new Map() },
 });
 
-/** The store's queue view in the shape pricing's queueOf reads (R2, R3, R7); `newestRun` as `currentRunOf` answers it. */
+/** The store's queue view in the shape pricing's queueOf reads; `newestRun` as `currentRunOf` answers it. */
 export const queueReadsOf = (
   view: QueueView,
   newestRun: QueueView['newestRun'] = view.newestRun,

@@ -1,4 +1,4 @@
-// @layer unit. buildStatus (S1 R18, R19; S13 R40, AC38 from memory):a throwing source shows its empty value and fails its owner's row with the error text, the row added when missing.
+// @layer unit. buildStatus: a throwing source shows its empty value and fails its owner's row with the error text, the row added when missing.
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';
 import { readFixture } from '@exile-workbench/config/testing';

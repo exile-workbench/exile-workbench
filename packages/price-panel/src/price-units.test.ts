@@ -1,4 +1,4 @@
-// @layer unit. S20 R33, AC30-AC32: the card draws a PoE2 price in the largest unit it reaches with the smaller ones in brackets, its band and the market asks in that unit, each amount copied with its unit, and auto-copy still writes the answer's own unit; PoE1's card stays as it was. Every shown block is the daemon's own showPrice.
+// @layer unit. The card draws a PoE2 price in the largest unit it reaches with the smaller ones in brackets, its band and the market asks in that unit, each amount copied with its unit, and auto-copy still writes the answer's own unit; PoE1's card stays as it was. Every shown block is the daemon's own showPrice.
 // @vitest-environment happy-dom
 import { ChaosSchema, PriceProgressSchema } from '@exile-workbench/contracts';
 import { showPrice } from '@exile-workbench/pricing';

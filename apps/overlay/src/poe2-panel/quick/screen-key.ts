@@ -1,4 +1,4 @@
-// The screen price key (S39 R1): its default, its host action (marked, so main reads the screen in place of the copy), the player's binding it never takes, and its row in the key settings; and the keys that do copy, for its messages. Both games and main use it, so no Vue here.
+// The screen price key: its default, its host action (marked, so main reads the screen in place of the copy), the player's binding it never takes, and its row in the key settings; and the keys that do copy, for its messages. Both games and main use it, so no Vue here.
 
 /** The price-check widget's member that holds the key; null = the player cleared it, no key is registered. */
 const SCREEN_KEY = 'screenPriceKey';
@@ -22,7 +22,7 @@ const keyOf = (priceCheck: unknown, name = SCREEN_KEY): string | null => {
   return typeof key === 'string' && key !== '' ? key : null;
 };
 
-/** R1, R2: APT has no action of this kind, so it goes to main as a marked copy, which main answers with a picture alone. */
+/** APT has no action of this kind, so it goes to main as a marked copy, which main answers with a picture alone. */
 export const screenAction = (priceCheck: object): ScreenAction | null => {
   const shortcut = keyOf(priceCheck);
   return shortcut === null

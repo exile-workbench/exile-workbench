@@ -1,4 +1,4 @@
-// @layer unit. D1 (10.12.2026, PoE2 1.0 eve): a stat id the trade site's held stats list lacks is dropped from the
+// @layer unit. A stat id the trade site's held stats list lacks is dropped from the
 // price input before any search, its line named in a warning; no list, a failed read or a short list drops nothing. An
 // option-valued line is live in either listed shape (`id|option`, or a bare id carrying `option.options`). The held
 // list over the real client: live-stats.module.test.ts.
@@ -202,7 +202,7 @@ describe('withLiveStats over option-valued stats (C1): the id is sent as id|opti
     const massive = stat(['explicit.stat_3642528642'], 'Massive Ring line', { option: 6 });
     const out = withLiveStats(inputOf([medium, massive]), listOfEntries(RING_SPLIT));
     expect(out.input.stats).toEqual([medium, { ...massive, disabled: true }]);
-    // W6: the stat is listed, only this option is not.
+    // The stat is listed, only this option is not.
     expect(out.warnings).toEqual([
       '1 line is not in the search, the trade site does not list this choice of it: Massive Ring line',
     ]);

@@ -1,4 +1,4 @@
-// The truth rule (S18 R6, R7): the schema of docs/grading/truth-rule-v<n>.json (PoE1's in docs/grading/poe1/, S30 R9) and the pure lock check that picks the rule a run grades under.
+// The truth rule: the schema of docs/grading/truth-rule-v<n>.json (PoE1's in docs/grading/poe1/) and the pure lock check that picks the rule a run grades under.
 import { z } from 'zod';
 import {
   GameSchema,
@@ -9,12 +9,12 @@ import {
 } from '@exile-workbench/contracts';
 import { MAX_SEED, type ShuffleRule } from './chance.ts';
 
-/** The closed list of truth sources R16-R21 implement. A rule file's `sources` picks and orders them (D-S18-8). */
+/** The closed list of truth sources the code implements. A rule file's `sources` picks and orders them. */
 const TRUTH_SOURCES = ['vanish', 'ledger', 'note', 'old-note', 'harvest'] as const;
 
 type TruthSource = (typeof TRUTH_SOURCES)[number];
 
-/** Rule v2 (R31-R33): how far apart two searches of one body are compared, and the shuffles a grade must beat. */
+/** Rule v2: how far apart two searches of one body are compared, and the shuffles a grade must beat. */
 type RepeatRule = {
   readonly minGapMs: number;
   readonly maxGapMs: number;
@@ -88,7 +88,7 @@ const invalid = (detail: string): Result<never, RuleRefusal> => ({
   error: { code: 'grading.rule-invalid', detail },
 });
 
-/** The highest-numbered rule file the lock names: its bytes must hash to the lock line and parse by TruthRuleSchema (R7). */
+/** The highest-numbered rule file the lock names: its bytes must hash to the lock line and parse by TruthRuleSchema. */
 export const checkRule = (input: {
   readonly lock: unknown;
   readonly files: ReadonlyMap<string, Uint8Array>;

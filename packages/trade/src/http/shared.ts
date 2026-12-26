@@ -1,4 +1,4 @@
-// HTTP pieces the trade transports share (S3 R2, R19): the fetch-shaped function they take, its global binding, a bounded body read and the answer classification.
+// HTTP pieces the trade transports share: the fetch-shaped function they take, its global binding, a bounded body read and the answer classification.
 import type { Result } from '@exile-workbench/contracts';
 import type { TransportFailure, TransportResponse } from '../bank/types.ts';
 import { scrubBytes } from '../session/scrub.ts';
@@ -18,11 +18,11 @@ export type BoundedRead =
   | { readonly kind: 'ok'; readonly bytes: Uint8Array }
   | { readonly kind: 'too-large'; readonly bytesRead: number };
 
-/** R2: the User-Agent of every trade request (an empty one answers 403). The transport and the client record share it. */
+/** The User-Agent of every trade request (an empty one answers 403). The transport and the client record share it. */
 export const userAgentOf = (o: { readonly version: string; readonly contact: string }): string =>
   `ExileWorkbench/${o.version} (contact: ${o.contact})`;
 
-/** The global `fetch`, allowed only in this folder (S3 R24). */
+/** The global `fetch`, allowed only in this folder. */
 export const createGlobalHttp = (): HttpFn => async (url, init) => await fetch(url, init);
 
 const concat = (chunks: readonly Uint8Array[], total: number): Uint8Array => {
@@ -120,7 +120,7 @@ const isRedirect = (response: Response): boolean =>
   (response.status >= 300 && response.status < 400);
 
 /**
- * R2: a 3xx (or an opaque redirect) is an `http` failure. R19: a body past `maxBytes` is `too-large`
+ * A 3xx (or an opaque redirect) is an `http` failure. A body past `maxBytes` is `too-large`
  * with the bytes read. A body that breaks off is `network` with the status and headers it got. Any other status is the caller's to classify.
  */
 export const answer = async (

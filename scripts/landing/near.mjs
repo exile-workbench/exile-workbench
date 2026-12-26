@@ -64,7 +64,6 @@ const VENDORED = 'reads a vendored client, which not every worktree has';
 /** The judges of the whole tree `pnpm t` leaves out, each with why. A new one runs until it stands here. @type {Readonly<Record<string, string>>} */
 export const LEFT_TO_THE_WHOLE_RUN = Object.freeze({
   'packages/config/fitness/boundaries.test.ts': CRUISE,
-  'packages/config/fitness/export-pg-boundaries.test.ts': CRUISE,
   'packages/config/fitness/grading-boundaries.test.ts': CRUISE,
   'packages/config/fitness/max-inheritance-depth.test.ts': 'reads every type, 2.3 s',
   'apps/overlay/build/brand-install.test.ts': 'brands two programs, 10 s',

@@ -1,4 +1,4 @@
-// @layer e2e. S43 R12, R37, AC70: the kinds `weapon-sets`, `skill-choices`, `skill-group` and `custom-mods` on a real PoB. The kind `tree` has compare-tree.e2e.test.ts.
+// @layer e2e. The kinds `weapon-sets`, `skill-choices`, `skill-group` and `custom-mods` on a real PoB. The kind `tree` has compare-tree.e2e.test.ts.
 import { loadScaledMs } from '@exile-workbench/config/testing';
 import { describe, expect, it } from 'vitest';
 import type { Change, MainSkill, Measured } from '../src/engine/protocol.ts';

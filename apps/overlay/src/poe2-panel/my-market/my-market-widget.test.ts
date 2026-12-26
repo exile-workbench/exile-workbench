@@ -1,4 +1,4 @@
-// @layer module. S20 R29-R31, AC22-AC24: the My Market widget over the daemon's recorded answers: the Hub's words and order, a sentence for each empty state, its reads only main's stored-row routes, on opening and every 3 min on screen, none while closed.
+// @layer module. The My Market widget over the daemon's recorded answers: the Hub's words and order, a sentence for each empty state, its reads only main's stored-row routes, on opening and every 3 min on screen, none while closed.
 // @vitest-environment happy-dom
 import { flushPromises, mount } from '@vue/test-utils';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';

@@ -1,4 +1,4 @@
-// Mutation tables (S1 R25) for S22's PoeLeaguesAnswer over the synthetic PoE1 leagues answer (D-S22-6).
+// Mutation tables for PoeLeaguesAnswer over the synthetic PoE1 leagues answer.
 import { parsePoeLeagues, PoeLeaguesAnswerSchema } from '../src/trade/leagues.ts';
 import type { SchemaCase } from './mutate.ts';
 

@@ -1,4 +1,4 @@
-// @layer unit. S15a AC20, AC21, R19, R20: the Budget panels from a BankStatus and its read time, and the window, tone and spend derivations.
+// @layer unit. The Budget panels from a BankStatus and its read time, and the window, tone and spend derivations.
 import type { BankFamilyStatus, BankStatus } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';
 import { fmtAgo, fmtDateTime, fmtIn } from '../../shell/time.ts';

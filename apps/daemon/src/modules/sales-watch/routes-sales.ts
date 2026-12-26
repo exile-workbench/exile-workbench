@@ -1,4 +1,4 @@
-// GET /sales (S12c R18, S28 R12): one game's ledger page newest (sold_at, listing_id) first, each row with its stamp and the newest own
+// GET /sales: one game's ledger page newest (sold_at, listing_id) first, each row with its stamp and the newest own
 // ask shop-watch holds for it. Behind the daemon's token guard; a store or peer read failure answers 503.
 import {
   ApiErrorSchema,
@@ -26,7 +26,7 @@ type SalesSide = {
 };
 
 export type SalesRouteDeps = SalesSide & {
-  /** S28 R12: PoE1's store and shop, absent while its store is not open. */
+  /** PoE1's store and shop, absent while its store is not open. */
   readonly poe1?: SalesSide;
 };
 
@@ -105,7 +105,7 @@ const pageOf = (
   };
 };
 
-/** S28 R12: the query's game picks the side, PoE2's unless it names poe1. */
+/** The query's game picks the side, PoE2's unless it names poe1. */
 const sideOf = (deps: SalesRouteDeps, game: Game | undefined): SalesSide | undefined =>
   game === 'poe1' ? deps.poe1 : deps;
 

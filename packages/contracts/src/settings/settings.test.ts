@@ -1,4 +1,4 @@
-// @layer unit. S16 R3, R4: the settings answers are strict, a put answer is ok true only.
+// @layer unit. The settings answers are strict, a put answer is ok true only.
 import { describe, expect, it } from 'vitest';
 import { SettingsAnswerSchema, SettingsPutAnswerSchema } from './settings.ts';
 

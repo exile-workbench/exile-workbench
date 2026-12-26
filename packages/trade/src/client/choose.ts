@@ -1,4 +1,4 @@
-// The transport choice of the send step (S27 R15-R18, Strategy: the chooser is handed in): which identities a request may ask a grant on, home unless its game and kind may leave it and it names no own account.
+// The transport choice of the send step (Strategy: the chooser is handed in): which identities a request may ask a grant on, home unless its game and kind may leave it and it names no own account.
 import type { Family, Game, Priority } from '@exile-workbench/contracts';
 import type { TradeTransport, TransportIdentityId } from '../bank/types.ts';
 import type { RequestKind } from './types.ts';
@@ -11,14 +11,14 @@ type ChoiceRequest = {
   readonly game: Game;
 };
 
-/** S27 R15: at most two identity ids in order; called synchronously, with no I/O of the caller's. */
+/** At most two identity ids in order; called synchronously, with no I/O of the caller's. */
 export type TransportChooser = (request: ChoiceRequest) => readonly TransportIdentityId[];
 
-/** The most candidates a request asks a grant on (R15, R17). */
+/** The most candidates a request asks a grant on. */
 const MAX_CANDIDATES = 2;
 
 /**
- * R16, D-S27-5: an allow list by game and kind, so `account`, `history` and every kind added later stay home. PoE2's
+ * An allow list by game and kind, so `account`, `history` and every kind added later stay home. PoE2's
  * exchange, leagues and trade-data were never measured on another identity (`old: TradeEgressPolicy.cs:495-507`).
  */
 const LEAVES_HOME: Readonly<Record<Game, Readonly<Partial<Record<RequestKind, true>>>>> = {
@@ -27,7 +27,7 @@ const LEAVES_HOME: Readonly<Record<Game, Readonly<Partial<Record<RequestKind, tr
 } as const;
 
 type Choice = ChoiceRequest & {
-  /** R16: the request names the user's own account, so it leaves from home only. */
+  /** The request names the user's own account, so it leaves from home only. */
   readonly namesOwnAccount: boolean;
   readonly chooser: TransportChooser | undefined;
   /** Every transport the client holds, home included. */
@@ -35,7 +35,7 @@ type Choice = ChoiceRequest & {
   readonly home: TradeTransport;
 };
 
-// R18: a throw, or an answer that is no array, is an empty answer.
+// A throw, or an answer that is no array, is an empty answer.
 const namedIds = (chooser: TransportChooser, request: ChoiceRequest): readonly unknown[] => {
   const ids: unknown[] = [];
   try {

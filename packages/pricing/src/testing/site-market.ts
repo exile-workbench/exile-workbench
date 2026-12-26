@@ -1,4 +1,4 @@
-// Test support (S4 R48): a market answered as the trade site answers it, its page in the site's own currency order and,
+// Test support: a market answered as the trade site answers it, its page in the site's own currency order and,
 // for a body that names one currency, only the listings priced in it, cheapest first.
 import {
   CurrencyIdSchema,
@@ -83,7 +83,7 @@ export const siteMarket = (
       ok: true,
       value: {
         answer: {
-          // trade2 names no query id for an empty answer (S1 R6).
+          // trade2 names no query id for an empty answer.
           ...(found.length === 0 ? {} : { id: QueryIdSchema.parse(`q${String(searches)}`) }),
           result: found.slice(0, MAX_SEARCH_IDS).map((listing) => listing.id),
           total: found.length,

@@ -1,5 +1,5 @@
-// The state snapshot (S9 R4): one VACUUM INTO on its own read-only connection, the read-write fallback only when that is refused (Q1), the copy left in rollback-journal mode.
-// eslint-disable-next-line no-restricted-imports -- R4 refuses an existing dest by a stat and answers the copy's size
+// The state snapshot: one VACUUM INTO on its own read-only connection, the read-write fallback only when that is refused, the copy left in rollback-journal mode.
+// eslint-disable-next-line no-restricted-imports -- it refuses an existing dest by a stat and answers the copy's size
 import { lstatSync, statSync, unlinkSync } from 'node:fs';
 import Database from 'better-sqlite3';
 import type { Result } from '@exile-workbench/contracts';
@@ -34,7 +34,7 @@ const failure = (cause: SnapshotError['cause'], detail: string): Result<never, S
   error: { kind: 'snapshot', cause, detail },
 });
 
-// R4's error map. `onDest` marks a step that opens or writes `dest`, where a can't-open is an I/O fault.
+// The error map. `onDest` marks a step that opens or writes `dest`, where a can't-open is an I/O fault.
 const mapped = (
   error: unknown,
   step: { readonly onDest: boolean },
@@ -57,7 +57,7 @@ const mapped = (
 // SQLite answers SQLITE_READONLY* when a read-only connection may not run the statement.
 const refusedAsReadonly = (error: unknown): boolean => codeOf(error).startsWith('SQLITE_READONLY');
 
-// R4: `synchronous=FULL` first on the read-only path only, the read-write fallback runs only the statement.
+// `synchronous=FULL` first on the read-only path only, the read-write fallback runs only the statement.
 const vacuumInto = (
   db: Database.Database,
   dest: string,
@@ -99,9 +99,9 @@ const attempt = (source: string, dest: string, mode: { readonly readonly: boolea
 type AttemptFn = (source: string, dest: string, mode: { readonly readonly: boolean }) => Attempt;
 
 /**
- * Runs the statement on a read-only connection, or on a read-write one only when that is refused (Q1). The read-only
+ * Runs the statement on a read-only connection, or on a read-write one only when that is refused. The read-only
  * attempt is a parameter: this machine never refuses it, a test does. A refused statement may have created `dest`,
- * which did not exist before: it is removed before the fallback, as the Rust side does.
+ * which did not exist before: it is removed before the fallback.
  */
 export const runVacuum = (
   source: string,
@@ -141,7 +141,7 @@ export const snapshotStateFile = async (
   options: SnapshotOptions,
 ): Promise<Result<{ bytes: number }, SnapshotError>> => {
   const { source, dest, signal, logger } = options;
-  // The statement is synchronous: the await keeps the seam async for an injected fake (S9 Task 9).
+  // The statement is synchronous: the await keeps the seam async for an injected fake.
   await Promise.resolve();
   if (signal.aborted) {
     return failure('aborted', 'aborted before the snapshot started');

@@ -1,4 +1,4 @@
-// @layer module (createServer's guards and inject over a real store). S29 R15, AC12: the /stash routes.
+// @layer module (createServer's guards and inject over a real store). The /stash routes.
 import { LeagueIdSchema, StashTabsAnswerSchema } from '@exile-workbench/contracts';
 import type { StashItemRow, StashStore } from '@exile-workbench/store';
 import { createTestStore, type TestStore } from '@exile-workbench/store/testing';

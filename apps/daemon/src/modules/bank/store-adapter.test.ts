@@ -1,4 +1,4 @@
-// @layer unit. The bank's store adapter over meta (S2 R22, R24): the four key spellings, durable vs coalesced writes, a read error kept as an error.
+// @layer unit. The bank's store adapter over meta: the four key spellings, durable vs coalesced writes, a read error kept as an error.
 import type { Result } from '@exile-workbench/contracts';
 import type { StoreReadError } from '@exile-workbench/store';
 import {

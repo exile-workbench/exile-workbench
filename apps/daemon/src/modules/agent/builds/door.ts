@@ -1,5 +1,5 @@
-// GET /v1/agent/builds and /v1/agent/builds/summary (S35 R13-R15): read the strict query, then one store read of the game's
-// archive for `leagueOf(game)`. No grant, no request: the doors read the exported archive only (D-S35-3).
+// GET /v1/agent/builds and /v1/agent/builds/summary: read the strict query, then one store read of the game's
+// archive for `leagueOf(game)`. No grant, no request: the doors read the exported archive only.
 import { z } from 'zod';
 import {
   GameSchema,
@@ -41,7 +41,7 @@ const badRequest = (reason: string): StrictRead<never> => ({
 const paramsOf = (rawQuery: string): URLSearchParams =>
   new URLSearchParams(rawQuery.startsWith('?') ? rawQuery.slice(1) : rawQuery);
 
-// R13: `game` is required here, so its absence is refused before anything reads it as PoE1.
+// `game` is required here, so its absence is refused before anything reads it as PoE1.
 const GAME_REQUIRED = 'game is required: poe1 or poe2';
 
 /** The list door's query: `game` present, then the contract's strict schema (its range texts are the fixture's). */
@@ -72,7 +72,7 @@ type Opened = {
   readonly store: Pick<BuildsStore, 'list' | 'summary'>;
 };
 
-// R15: a closed store is 503 naming the game in the builds fixture's words (`errors.noArchive`), an unset league 503 naming it.
+// A closed store is 503 naming the game in the builds fixture's words (`errors.noArchive`), an unset league 503 naming it.
 const openedOf = (deps: BuildsDoorDeps, game: Game): Result<Opened, AgentAnswer> => {
   const store = deps.buildsFor(game);
   if (store === undefined) {
@@ -106,7 +106,7 @@ const rowOf = (row: BuildListRow, q: AgentBuildsQuery): AgentBuildsRow => ({
   ...(q.includePob ? { pob: row.pob } : {}),
 });
 
-/** R13: the characters of `leagueOf(game)`, each at its newest row, the page the query asks. */
+/** The characters of `leagueOf(game)`, each at its newest row, the page the query asks. */
 export const listBuilds = (
   deps: BuildsDoorDeps,
   rawQuery: string,
@@ -140,7 +140,7 @@ export const listBuilds = (
   };
 };
 
-// R14: a run of another league names it (`league`), the asked league's runs do not.
+// A run of another league names it (`league`), the asked league's runs do not.
 const runOf = (run: BuildRun | null, league: LeagueId): AgentBuildsRun | null => {
   if (run === null) {
     return null;
@@ -155,7 +155,7 @@ const runOf = (run: BuildRun | null, league: LeagueId): AgentBuildsRun | null =>
   return run.league === league ? head : { ...head, league: LeagueIdSchema.parse(run.league) };
 };
 
-/** R14, R15: the league's newest ok run and its counts, the newest run in any state, else any league's newest. */
+/** The league's newest ok run and its counts, the newest run in any state, else any league's newest. */
 export const summariseBuilds = (
   deps: BuildsDoorDeps,
   rawQuery: string,

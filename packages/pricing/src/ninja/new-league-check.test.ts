@@ -1,4 +1,4 @@
-// @layer unit. S37 AC16 (R11, 10.12.2026): a new league's poe.ninja exalted per divine, while the core guard has fewer than 3
+// @layer unit. A new league's poe.ninja exalted per divine, while the core guard has fewer than 3
 // earlier passes, against the rates fallback's independent rate of the same league.
 import { NinjaPriceTableSchema, type NinjaPriceTable } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';

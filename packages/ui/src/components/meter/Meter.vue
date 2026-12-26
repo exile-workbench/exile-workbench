@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// Meter (S15a R28): one full-width track, a bar of pct percent clamped to 0..100, coloured by its tone or the neutral bar.
+// Meter: one full-width track, a bar of pct percent clamped to 0..100, coloured by its tone or the neutral bar.
 import { computed } from 'vue';
 import { cn } from '../../lib/cn.ts';
 

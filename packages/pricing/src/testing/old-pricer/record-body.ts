@@ -1,4 +1,4 @@
-// record-body.json: stored price-check rows and the record body the old pricer rebuilt from each (AC46, AC47).
+// record-body.json: stored price-check rows and the record body the old pricer rebuilt from each.
 import { z } from 'zod';
 import { looseSchema, type Loose } from './parts.ts';
 import { loadFixture, oldPricerPath } from './read.ts';

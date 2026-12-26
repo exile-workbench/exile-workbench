@@ -1,5 +1,5 @@
-// @layer module. S13 R14, AC10: the drain composed in the daemon over a temp data folder: runMain with MODULES, the
-// day log read back. AC14 lives in compose-learning.test.ts (a module imports only types from another).
+// @layer module. The drain composed in the daemon over a temp data folder: runMain with MODULES, the
+// day log read back.
 // eslint-disable-next-line no-restricted-imports -- the test builds and removes its own temp data folders and reads their day logs
 import { mkdtemp, readdir, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -34,7 +34,7 @@ const clock = {
   runId: () => 'c'.repeat(32),
 } as const satisfies Clock;
 
-/** An M1 run row: one rung that dropped a stat. */
+/** An old run row: one rung that dropped a stat. */
 const m1Ask = (n: number): AskRecord => ({
   kind: 'run',
   rulesV: null,

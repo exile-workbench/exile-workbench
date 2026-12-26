@@ -1,4 +1,4 @@
-// R44a: a fetch stopped by a refusal and its waited resend of the `unasked` ids, joined into one page in
+// A fetch stopped by a refusal and its waited resend of the `unasked` ids, joined into one page in
 // the order of the ids the walk asked for.
 import type { ListingId, Trade2Listing } from '@exile-workbench/contracts';
 

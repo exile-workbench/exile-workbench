@@ -1,6 +1,6 @@
-// The update check's seam (S38 R14, O2): the repo is private and nothing is published, so no source is configured and nothing is requested. Exports updateText.
+// The update check's seam: no source of releases is configured, so nothing is requested. Exports updateText.
 
-/** Where the newest release is named; the first one comes with the public repo (M7). */
+/** Where the newest release is named. */
 type UpdateSource = { readonly name: string };
 
 /** What the version line says of the check. */

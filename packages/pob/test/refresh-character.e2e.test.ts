@@ -1,4 +1,4 @@
-// @layer e2e. S40 R31, AC64: the daemon's own import on a real PoB: a character of another day in the place of the older one, on the main skill and the config he saved, on PoB's own choice once he has that skill no more.
+// @layer e2e. The daemon's own import on a real PoB: a character of another day in the place of the older one, on the main skill and the config he saved, on PoB's own choice once he has that skill no more.
 import { loadScaledMs } from '@exile-workbench/config/testing';
 import { AgentCharacterPoe2AnswerSchema } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';

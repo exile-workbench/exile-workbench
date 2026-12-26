@@ -1,4 +1,4 @@
-// POST /vision/read (S39 R21): the game and the cursor in, a VisionAnswer out, for the overlay only: a request with any Origin (a page, the Hub, the extension) is refused before the body is read.
+// POST /vision/read: the game and the cursor in, a VisionAnswer out, for the overlay only: a request with any Origin (a page, the Hub, the extension) is refused before the body is read.
 import { ApiErrorSchema } from '@exile-workbench/contracts';
 import {
   VisionAnswerSchema,
@@ -22,7 +22,7 @@ const routes =
   (instance, _options, done) => {
     const scope = instance.withTypeProvider<ZodTypeProvider>();
     scope.setErrorHandler(apiErrorHandler);
-    // The overlay calls from its main process, which sends no Origin (S14 R6).
+    // The overlay calls from its main process, which sends no Origin.
     scope.addHook('onRequest', refuseEveryOrigin);
     scope.post(
       '/vision/read',

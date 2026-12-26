@@ -1,4 +1,4 @@
-// S34 R3, S35 R1, R13: the strict reading of a door's body; every refusal a 400 with the door's prefix and the old wire's text.
+// The strict reading of a door's body; every refusal a 400 with the door's prefix and the old wire's text.
 import type { z } from 'zod';
 import { parseJsonText } from '@exile-workbench/contracts';
 import type { AgentFailure } from './refusal.ts';

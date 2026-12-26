@@ -1,5 +1,5 @@
-// @layer module. S19 R14, AC15: every key of KNOWN_UNNAMED_BASES still names a line of the pinned items table, so a stale entry fails here.
-// eslint-disable-next-line no-restricted-imports -- S19 AC15 reads the pinned items table beside the bundle, which readFixture cannot
+// @layer module. Every key of KNOWN_UNNAMED_BASES still names a line of the pinned items table, so a stale entry fails here.
+// eslint-disable-next-line no-restricted-imports -- the test reads the pinned items table beside the bundle, which readFixture cannot
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { beforeAll, describe, expect, it } from 'vitest';

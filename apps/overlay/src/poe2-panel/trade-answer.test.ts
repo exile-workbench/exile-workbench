@@ -1,4 +1,4 @@
-// @layer unit. S6 R44, AC44: what the trade list says for each failed search.
+// @layer unit. What the trade list says for each failed search.
 import { describe, expect, it } from 'vitest';
 import { tradeErrorText } from './trade-answer.ts';
 

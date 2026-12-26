@@ -1,5 +1,5 @@
-// Writes the PoE2 data supplement (S6 R14, amended 13.12.2026): EE2-shaped rows for the items and stats the trade site knows and the pinned vendor/ee2 tables lack, from its recorded inputs in scripts/data/poe2-supplement-sources.json, so a build needs no network.
-// Usage: node scripts/gen-poe2-supplement.mjs [--check] [--root <dir>] [--out <dir>]; --record <dir> re-records the inputs from the RAW files saved there (their origins: the poe2-supplement notes). After a vendor/ee2 bump run it plain: rows EE2 caught up on drop out.
+// Writes the PoE2 data supplement: EE2-shaped rows for the items and stats the trade site knows and the pinned vendor/ee2 tables lack, from its recorded inputs in scripts/data/poe2-supplement-sources.json, so a build needs no network.
+// Usage: node scripts/gen-poe2-supplement.mjs [--check] [--root <dir>] [--out <dir>]; --record <dir> re-records the inputs from the RAW files saved there. After a vendor/ee2 bump run it plain: rows EE2 caught up on drop out.
 // Exit 0 written, equal or recorded, 1 a differing file (named), 2 did not run (an input missing).
 import console from 'node:console';
 import { createHash } from 'node:crypto';

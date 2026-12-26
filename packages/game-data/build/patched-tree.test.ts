@@ -1,4 +1,4 @@
-// @layer module. S6 R14 amendment (11.12.2026), review W1: each build patches its own tree folder, so two builds at once
+// @layer module. Each build patches its own tree folder, so two builds at once
 // never bundle from a tree the other emptied; the folder goes after the build, also on a failure, and a crashed run's
 // leftover older than an hour is swept.
 import {

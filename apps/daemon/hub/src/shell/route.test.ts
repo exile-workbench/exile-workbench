@@ -1,4 +1,4 @@
-// @layer unit. S14 AC25, R22: the route parses, lands on the first shown screen when it names none, takes the game from the hash, the stored pick or PoE2, and a game switch replaces the hash and stores the pick.
+// @layer unit. The route parses, lands on the first shown screen when it names none, takes the game from the hash, the stored pick or PoE2, and a game switch replaces the hash and stores the pick.
 // @vitest-environment happy-dom
 import { mount } from '@vue/test-utils';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';

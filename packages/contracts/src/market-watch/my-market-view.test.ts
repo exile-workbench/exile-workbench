@@ -1,4 +1,4 @@
-// @layer unit. S15b AC8-AC13, R8-R13: the My market rows, triage groups, cells, rounding, sort and filter, pure.
+// @layer unit. The My market rows, triage groups, cells, rounding, sort and filter, pure.
 import {
   ItemSummarySchema,
   ListingIdSchema,

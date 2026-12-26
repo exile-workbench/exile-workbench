@@ -1,5 +1,5 @@
-// @layer module. S18 R3-R5, R7, R12, AC3-AC5, AC7, AC13: the grading run over a temp data folder, every port injected.
-// eslint-disable-next-line no-restricted-imports -- the run reads and writes a temp data folder and a copy of the rule folder (S18 constraints)
+// @layer module. The grading run over a temp data folder, every port injected.
+// eslint-disable-next-line no-restricted-imports -- the run reads and writes a temp data folder and a copy of the rule folder
 import {
   cpSync,
   existsSync,

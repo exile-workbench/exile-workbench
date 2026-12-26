@@ -1,4 +1,4 @@
-// @layer unit. S6 R19, S8 R20: the items table's trade-tagged records in table order and the trade tag to refName map, as EE2's TRADE_TAG_TO_REF builds it.
+// @layer unit. The items table's trade-tagged records in table order and the trade tag to refName map, as EE2's TRADE_TAG_TO_REF builds it.
 import { describe, expect, it } from 'vitest';
 import { readTradeTagRecords, tradeTagToRefName } from './trade-tags.ts';
 
@@ -26,7 +26,7 @@ describe('trade tags', () => {
     });
   });
 
-  // S19 R13 (branch W). Non-ASCII text is written as \u escapes, so no editor normalisation can change it.
+  // Non-ASCII text is written as \u escapes, so no editor normalisation can change it.
   it('a tagged line whose tag is not NFC, or holds a Cyrillic letter, refuses the table naming its line', () => {
     const cyrillic = readTradeTagRecords(
       `${LINES[0]}\n{"name": "Chaos", "refName": "Chaos", "namespace": "ITEM", "tags": [], "tradeTag": "\u0441haos"}\n`,

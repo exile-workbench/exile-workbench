@@ -1,4 +1,4 @@
-// @exile-workbench/store/duckdb: the grading child's one door to DuckDB, Parquet and the snapshot copy (S18 R28). Only apps/daemon/src/modules/grading/worker imports it.
+// @exile-workbench/store/duckdb: the grading child's one door to DuckDB, Parquet and the snapshot copy. Only apps/daemon/src/modules/grading/worker imports it.
 export { createNodeArchiveFs } from '../archive/node-fs.ts';
 export { CAP_BYTES, compactArchive } from '../parquet/compact.ts';
 export { streamLines } from '../parquet/lines.ts';
@@ -17,7 +17,6 @@ export {
 } from './old-checks.ts';
 export { openDuckDb } from './open.ts';
 export {
-  gradedChecks,
   ledgerCandidates,
   noteCandidates,
   scanVanishCandidates,

@@ -1,4 +1,4 @@
-// @layer unit. S14 R8, AC10: HubScreenSchema takes the HS1 bounds and refuses each shape outside them.
+// @layer unit. HubScreenSchema takes its bounds and refuses each shape outside them.
 import { describe, expect, it } from 'vitest';
 import { HubScreenSchema, HubScreensAnswerSchema } from './screen.ts';
 

@@ -1,4 +1,4 @@
-// @layer unit. S14 AC37, R35: every Hub date on local time, DD.MM.YYYY and the 24-hour clock, never AM or PM.
+// @layer unit. Every Hub date on local time, DD.MM.YYYY and the 24-hour clock, never AM or PM.
 import { describe, expect, it } from 'vitest';
 import {
   fmtAgo,

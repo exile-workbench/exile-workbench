@@ -1,5 +1,5 @@
-// Test-only seeding for the grading worker's tests (S18 Tasks 14, 15): a fully migrated state-poe2.db on disk, rows put through the store's own better-sqlite3, and archive lines.
-// eslint-disable-next-line no-restricted-imports -- the grading tests build a temp data folder: a state file and archive day files (S18 constraints)
+// Test-only seeding for the grading worker's tests: a fully migrated state-poe2.db on disk, rows put through the store's own better-sqlite3, and archive lines.
+// eslint-disable-next-line no-restricted-imports -- the grading tests build a temp data folder: a state file and archive day files
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
@@ -48,16 +48,6 @@ export const seedState = (
   return path;
 };
 
-/** Runs one statement on the state file (a test's DROP TABLE). */
-export const execState = (path: string, sql: string): void => {
-  const db = openDb(path);
-  try {
-    db.prepare(sql).run();
-  } finally {
-    db.close();
-  }
-};
-
 /** Writes archive lines under `<dataDir>/archive/poe2/<rel>`. */
 export const writeArchive = (dataDir: string, rel: string, lines: readonly string[]): void => {
   const path = join(dataDir, 'archive', 'poe2', rel);
@@ -65,7 +55,7 @@ export const writeArchive = (dataDir: string, rel: string, lines: readonly strin
   writeFileSync(path, lines.map((l) => `${l}\n`).join(''));
 };
 
-/** A price_checks row of S5's columns with a PriceRun-shaped answer holding a band, rates and a mod vector. */
+/** A price_checks row of the store's columns with a PriceRun-shaped answer holding a band, rates and a mod vector. */
 export const checkRow = (over: {
   readonly ts: number;
   readonly league?: string;

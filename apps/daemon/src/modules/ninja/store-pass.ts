@@ -1,4 +1,4 @@
-// Storing a complete pass (S8 R10, R14, R31, S17 R5, R13): one ninja_passes row built once (prices v2, types and missing over
+// Storing a complete pass: one ninja_passes row built once (prices v2, types and missing over
 // NinjaType), a single insertPass in flight, a refused row held 300000 ms, one ninja.core-guard line per guarded rate.
 import { createHash } from 'node:crypto';
 import {
@@ -24,31 +24,31 @@ import type { MonotonicClock } from '@exile-workbench/workers';
 import { firstDownloadMsOf } from './due.ts';
 import { storedPassOf } from './start-read.ts';
 
-/** R27, R31: a refused row waits this much monotonic time before its next `insertPass`. */
+/** A refused row waits this much monotonic time before its next `insertPass`. */
 export const REFUSED_HOLD_MS = 300_000;
 
-/** R13: the spike guard reads the 6 newest earlier rows of the league. */
+/** The spike guard reads the 6 newest earlier rows of the league. */
 const HISTORY_ROWS = 6;
 
-/** S17 R25: the table version new rows carry. */
+/** The table version new rows carry. */
 const PRICES_V = 2;
 
 /** One pass to store: every column but the rowid (the store's NinjaPassInsert). */
 type NinjaPassInsert = Parameters<NinjaStore['insertPass']>[0];
 
-/** One answer that joined the pass: its body as received and the durable archive line it was written to (R10). */
+/** One answer that joined the pass: its body as received and the durable archive line it was written to. */
 type PassAnswer = {
   /** The exact UTF-8 text of the body bytes. */
   readonly body: string;
   readonly ref: ArchiveRef;
-  /** Wall ms when it arrived (R8). */
+  /** Wall ms when it arrived. */
   readonly wallMs: number;
 } & (
   | { readonly type: NinjaExchangeType; readonly overview: NinjaExchangeOverview }
   | { readonly type: NinjaUniqueType; readonly overview: NinjaStashOverview }
 );
 
-/** A pass with nothing left to download: every type answered or given up (R6). */
+/** A pass with nothing left to download: every type answered or given up. */
 type CompletePass = {
   readonly league: LeagueId;
   readonly answers: readonly PassAnswer[];
@@ -56,7 +56,7 @@ type CompletePass = {
   readonly missing: readonly NinjaType[];
 };
 
-/** The pass's Currency body derived alone, as the view serves it while no row holds it (R15, R31). */
+/** The pass's Currency body derived alone, as the view serves it while no row holds it. */
 type HeldRates = {
   readonly league: LeagueId;
   readonly downloadedMs: number;
@@ -70,11 +70,11 @@ type StoreLog = {
 
 type PassStoreDeps = {
   readonly store: Pick<NinjaStore, 'insertPass' | 'newest'>;
-  /** The job's monotonic clock: the refusal's stamp the hold runs from (R27). */
+  /** The job's monotonic clock: the refusal's stamp the hold runs from. */
   readonly clock: Pick<MonotonicClock, 'now'>;
   /** Epoch ms, the wall clock adapter: the row's `ts` only. */
   readonly wallMs: () => number;
-  /** Trade id to the `refName` of its Currency item; absent = an empty map (Task 18). */
+  /** Trade id to the `refName` of its Currency item; absent = an empty map. */
   readonly tradeTagToRefName?: () => ReadonlyMap<CurrencyId, string>;
   /** The runtime's `onStored`: a row committed. */
   readonly onStored: (row: NinjaPassRow) => void;
@@ -82,31 +82,31 @@ type PassStoreDeps = {
   readonly onHeld: (held: HeldRates) => void;
   readonly logger: StoreLog;
   /**
-   * S37 R11 (10.12.2026): the rates fallback's exalted per divine of a league, read only for a pass with fewer than 3
-   * earlier passes, answering null when none is held. Required (review W10): `null` = no check, written out where a
+   * The rates fallback's exalted per divine of a league, read only for a pass with fewer than 3
+   * earlier passes, answering null when none is held. Required: `null` = no check, written out where a
    * test or a caller wants the pass stored as before, so a dropped wire fails tsc.
    */
   readonly independentRate: ((league: LeagueId) => number | null) | null;
-  /** S16 A16: the game's league epoch; rows downloaded before it are no history of the league. Absent = none. */
+  /** The game's league epoch; rows downloaded before it are no history of the league. Absent = none. */
   readonly notBeforeMs: () => number | null;
 };
 
 /**
- * `not-rebased`: the pass holds an exalted-quoted answer at a rate the core guard clamps (S37 R11): drop it.
- * `rate-refused`: a new league's pass more than 2x off the independent rate (S37 R11, 10.12.2026): drop it.
+ * `not-rebased`: the pass holds an exalted-quoted answer at a rate the core guard clamps: drop it.
+ * `rate-refused`: a new league's pass more than 2x off the independent rate: drop it.
  */
 type SubmitAnswer = 'stored' | 'pending' | 'refused' | 'not-rebased' | 'rate-refused';
 
-/** The pass being stored: its row, built once, so a retry writes the same row (R31). */
+/** The pass being stored: its row, built once, so a retry writes the same row. */
 type Entry = {
   readonly key: string;
   readonly row: NinjaPassInsert;
   readonly held: HeldRates;
-  /** S17 R13: the rates the derivation guarded, logged once the row commits. */
+  /** The rates the derivation guarded, logged once the row commits. */
   readonly core: NinjaPriceTable['core'];
 };
 
-/** A pass's entry, or why it is not stored: S37 R11's clamped re-base, or (10.12.2026) a new league's rate refused. */
+/** A pass's entry, or why it is not stored: a clamped re-base, or a new league's rate refused. */
 type Gated =
   | { readonly kind: 'entry'; readonly entry: Entry }
   | { readonly kind: 'not-rebased' }
@@ -122,7 +122,7 @@ type State = {
   inFlight: boolean;
   /** Bumped by `drop`: an `insertPass` started under an older generation settles ignored. */
   generation: number;
-  /** No `insertPass` starts before this monotonic time (R27). */
+  /** No `insertPass` starts before this monotonic time. */
   retryAtMs: number;
 };
 
@@ -149,17 +149,17 @@ const currencyOf = (pass: CompletePass): PassAnswer => {
 
 type History = readonly (NinjaPriceTable | null)[];
 
-/** Amendment 11.12.2026 (S37 R11): `firstRefusal` is true once per change of a league to refused (one warn line). */
+/** `firstRefusal` is true once per change of a league to refused (one warn line). */
 type Deps = PassStoreDeps & { readonly firstRefusal: (league: LeagueId) => boolean };
 
-/** R13: the earlier rows' tables, newest first, or null (logged) on a failed read. */
+/** The earlier rows' tables, newest first, or null (logged) on a failed read. */
 const historyReadOf = (deps: PassStoreDeps, league: LeagueId): History | null => {
   const read = deps.store.newest(league, HISTORY_ROWS);
   if (!read.ok) {
     deps.logger.warn({ event: 'ninja.history-unread', league, detail: read.error.detail });
     return null;
   }
-  // A16: a row from before the league epoch priced another economy under this league name.
+  // A row from before the league epoch priced another economy under this league name.
   const notBeforeMs = deps.notBeforeMs() ?? -Infinity;
   return read.value
     .map(storedPassOf)
@@ -167,11 +167,11 @@ const historyReadOf = (deps: PassStoreDeps, league: LeagueId): History | null =>
     .map((pass) => pass.table);
 };
 
-/** A failed read guards nothing (fail-open on thin history, D2). */
+/** A failed read guards nothing (fail-open on thin history). */
 const historyOf = (deps: PassStoreDeps, league: LeagueId): History =>
   historyReadOf(deps, league) ?? [];
 
-/** S37 R11 (10.12.2026): the independent rate, or null when the read throws (logged): never a crashed pass. */
+/** The independent rate, or null when the read throws (logged): never a crashed pass. */
 const independentOf = (deps: PassStoreDeps, league: LeagueId): number | null => {
   let rate: number | null = null;
   try {
@@ -188,7 +188,7 @@ const checkedOf = (
   league: LeagueId,
   o: { readonly prices: NinjaPriceTable; readonly history: History | null },
 ): { readonly prices: NinjaPriceTable } | { readonly why: string } => {
-  // Review W8, D2: an unread history is no evidence of a new league: the check is skipped, as the core guard is.
+  // An unread history is no evidence of a new league: the check is skipped, as the core guard is.
   if (deps.independentRate === null || o.history === null) {
     return { prices: o.prices };
   }
@@ -210,7 +210,7 @@ const checkedOf = (
 };
 
 /**
- * Review W7: a Currency's held table under the new-league check before it is served (R15): null (logged) = refused,
+ * A Currency's held table under the new-league check before it is served: null (logged) = refused,
  * not held; marked when unconfirmed; unchanged for a settled league or an unread history.
  */
 const heldChecked = (
@@ -273,7 +273,7 @@ const entryOf = (
       missing,
     }),
   };
-  // Review W7: a refused write serves the held rates (R31), marked as the stored table is.
+  // A refused write serves the held rates, marked as the stored table is.
   const heldTable = {
     ...derivePriceTable({ bodies: [currency], currencySha256, tradeTagToRefName, history: [] }),
     ...(prices.unconfirmed === undefined ? {} : { unconfirmed: prices.unconfirmed }),
@@ -287,7 +287,7 @@ const entryOf = (
   return { kind: 'entry', entry };
 };
 
-/** S37 R11 (10.12.2026): a new league's pass refused by the independent rate is logged with its reason. */
+/** A new league's pass refused by the independent rate is logged with its reason. */
 const loggedRateRefusal = (deps: Deps, league: LeagueId, gated: Gated): Gated => {
   if (gated.kind === 'rate-refused' && deps.firstRefusal(league)) {
     deps.logger.warn({ event: 'ninja.new-league-refused', league, why: gated.why });
@@ -296,7 +296,7 @@ const loggedRateRefusal = (deps: Deps, league: LeagueId, gated: Gated): Gated =>
 };
 
 /**
- * S37 R11 (review C1): the pass's entry, or why it is refused (logged): an exalted rate the core guard clamps fails it
+ * The pass's entry, or why it is refused (logged): an exalted rate the core guard clamps fails it
  * closed (`not-rebased`), a new league's rate more than 2x off the independent rate (`rate-refused`).
  */
 const entryUnlessRefused = (deps: Deps, pass: CompletePass): Gated => {
@@ -309,7 +309,7 @@ const entryUnlessRefused = (deps: Deps, pass: CompletePass): Gated => {
   if (scope === 'pass') {
     return { kind: 'not-rebased' };
   }
-  // Review NC1: only the exalted-quoted types leave the pass (given up, as main gives up any failed type); the rest is
+  // Only the exalted-quoted types leave the pass (given up, as main gives up any failed type); the rest is
   // stored, so the guarded row records `core.raw` and the guard's band follows a real move on the next pass.
   const kept: CompletePass = {
     league: pass.league,
@@ -344,7 +344,7 @@ const gateOf = (
   return null;
 };
 
-/** S17 R13: one warn line per guarded core rate, chaos before exalted, once the row committed. */
+/** One warn line per guarded core rate, chaos before exalted, once the row committed. */
 const logCoreGuard = (deps: PassStoreDeps, entry: Entry): void => {
   for (const rate of ['chaos', 'exalted'] as const) {
     const guard = entry.core?.[rate];
@@ -360,7 +360,7 @@ const logCoreGuard = (deps: PassStoreDeps, entry: Entry): void => {
   }
 };
 
-/** R31: held rates no row holds are lost: one line names them. */
+/** Held rates no row holds are lost: one line names them. */
 const logDropped = (deps: PassStoreDeps, entry: Entry): void => {
   deps.logger.warn({
     event: 'ninja.held-dropped',
@@ -370,7 +370,7 @@ const logDropped = (deps: PassStoreDeps, entry: Entry): void => {
   });
 };
 
-/** R31: the refused pass stays in memory, its Currency rates served held. */
+/** The refused pass stays in memory, its Currency rates served held. */
 const noteRefused = (deps: PassStoreDeps, entry: Entry, error: StoreWriteError): void => {
   deps.logger.warn({
     event: 'ninja.store-refused',
@@ -402,7 +402,7 @@ const settle = (deps: PassStoreDeps, state: State, settled: Settled): void => {
   Object.assign(state, { inFlight: false });
   const current = settled.generation === state.generation;
   if (result.ok) {
-    // A row committed after its pass was dropped is still the league's newest row: the memo follows it (R15).
+    // A row committed after its pass was dropped is still the league's newest row: the memo follows it.
     const { id } = result.value;
     if (current) {
       Object.assign(state, { storedId: id });
@@ -421,12 +421,12 @@ const settle = (deps: PassStoreDeps, state: State, settled: Settled): void => {
     });
     return;
   }
-  // The same row waits out the hold (R27).
+  // The same row waits out the hold.
   Object.assign(state, { refusalUnseen: true, retryAtMs: deps.clock.now() + REFUSED_HOLD_MS });
   noteRefused(deps, entry, result.error);
 };
 
-/** Amendment 11.12.2026 (S37 R11): the league last warned as refused; a row the league stores clears it. */
+/** The league last warned as refused; a row the league stores clears it. */
 const withRefusalSlot = (outer: PassStoreDeps) => {
   const slot: { refused: string | null } = { refused: null };
   const firstRefusal = (league: string): boolean => {
@@ -442,14 +442,14 @@ const withRefusalSlot = (outer: PassStoreDeps) => {
 };
 
 /**
- * `submit(pass, monoMs)`: `stored` once a row holds the pass, `refused` once per store refusal (the tick fails, R27),
+ * `submit(pass, monoMs)`: `stored` once a row holds the pass, `refused` once per store refusal (the tick fails),
  * else `pending` (an `insertPass` in flight or the refused row's hold).
  */
 export const createPassStore = (outer: PassStoreDeps) => {
   const deps = withRefusalSlot(outer);
   const state = initialState();
 
-  /** R10: the one `insertPass` in flight; its answer arrives through `settle`, never twice. */
+  /** The one `insertPass` in flight; its answer arrives through `settle`, never twice. */
   const startInsert = (entry: Entry): void => {
     state.inFlight = true;
     const { generation } = state;
@@ -465,7 +465,7 @@ export const createPassStore = (outer: PassStoreDeps) => {
     );
   };
 
-  /** Replaces the current pass; its held rates, if no row holds them, are logged as dropped (R31). */
+  /** Replaces the current pass; its held rates, if no row holds them, are logged as dropped. */
   const replace = (next: Entry | null): void => {
     if (state.current !== null && state.storedId === null) {
       logDropped(deps, state.current);
@@ -494,9 +494,9 @@ export const createPassStore = (outer: PassStoreDeps) => {
   };
 
   /**
-   * The pass under way is dropped (R2, R8, R9): the job logs its held rates from the runtime, once (R31). An insert
-   * in flight stays the one in flight (R10): a committed row still moves the memo, a refusal is ignored. The hold
-   * belongs to the refused row (R27, R31), so the next pass's first insert waits for none.
+   * The pass under way is dropped: the job logs its held rates from the runtime, once. An insert
+   * in flight stays the one in flight: a committed row still moves the memo, a refusal is ignored. The hold
+   * belongs to the refused row, so the next pass's first insert waits for none.
    */
   const drop = (): void => {
     Object.assign(state, {

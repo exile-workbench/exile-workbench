@@ -1,4 +1,4 @@
-// @layer module. S5 R4: every migration folder on main passes the lint and gives STRICT tables with a primary key, the declared indexes and no UNIQUE, CHECK or FOREIGN KEY.
+// @layer module. Every migration folder on main passes the lint and gives STRICT tables with a primary key, the declared indexes and no UNIQUE, CHECK or FOREIGN KEY.
 // eslint-disable-next-line no-restricted-imports -- the test lists the module migration folders on disk, so a new one goes red here
 import { existsSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -20,7 +20,7 @@ const moduleFolder = (module: string): MigrationFolder => ({
   ),
 });
 
-/** Every migration folder on main in the daemon's apply order (`apps/daemon/src/migration-folders.ts`): M1 first, then ninja, liquidity, jobs, shop-watch, market-watch, sales-watch, scanner, stash, agent and builds. */
+/** Every migration folder in the daemon's apply order (`apps/daemon/src/migration-folders.ts`). */
 const ALL_FOLDERS: readonly MigrationFolder[] = [
   ...M1_FOLDERS,
   moduleFolder('ninja'),

@@ -1,4 +1,4 @@
-// @layer unit. S5 R18, AC38, failure matrix: close drains what was submitted right before it, and gives up the meta puts an outage holds instead of waiting for them.
+// @layer unit. close drains what was submitted right before it, and gives up the meta puts an outage holds instead of waiting for them.
 import { describe, expect, it, vi } from 'vitest';
 import { flush } from '@exile-workbench/config/testing';
 import { FakeMonoClock, FakeWallClock, fakeStoreClocks } from '../testing/fake-clocks.ts';
@@ -33,7 +33,7 @@ const insertCheck = (hash: string): SqlOp => {
   };
 };
 
-/** The R18 parts over one memory database, `fault` the fake database's answer to every batch attempt. */
+/** The parts close drains over one memory database, `fault` the fake database's answer to every batch attempt. */
 const harness = (fault: () => string | null) => {
   const errors: { obj: object; msg: string }[] = [];
   const logger: StoreLogger = {

@@ -1,4 +1,4 @@
-// @layer module. S23 R14, AC10: a Foulborn name with U+0020 or U+00A0 compares and searches undecorated, and the
+// @layer module. A Foulborn name with U+0020 or U+00A0 compares and searches undecorated, and the
 // foulborn filter is set true only for the Foulborn item (patches/apt/0012), false for a plain unique.
 import { beforeAll, describe, expect, it } from 'vitest';
 import { LeagueIdSchema } from '@exile-workbench/contracts';

@@ -1,5 +1,5 @@
-// @layer module. R27: the session file store over a temp folder and a reversible fake DPAPI.
-// eslint-disable-next-line no-restricted-imports -- the test builds and reads its own temp data folder (S3 R27)
+// @layer module. The session file store over a temp folder and a reversible fake DPAPI.
+// eslint-disable-next-line no-restricted-imports -- the test builds and reads its own temp data folder
 import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 // eslint-disable-next-line no-restricted-imports -- the fake DPAPI lists the folder inside its synchronous call, while the save's tmp file is there
 import { readdirSync } from 'node:fs';
@@ -79,7 +79,7 @@ describe('session store', () => {
     expect(await readdir(dir)).toEqual([FILE]);
     expect(await store.source()).toEqual({ ok: true, value: VALUE });
 
-    // a broken R4 rule writes nothing
+    // a broken cookie rule writes nothing
     expect(await store.save('ab;c')).toEqual({ ok: false, error: { rule: 'semicolon' } });
     expect(await readFile(join(dir, FILE))).toEqual(blob);
 
@@ -220,15 +220,5 @@ describe('session store', () => {
     expect(new Set(await readdir(dir)).has(names.own)).toBe(true);
     const absent = createSessionStore({ dir: join(dir, 'absent'), dpapi: fakeDpapi() });
     expect(await absent.source()).toEqual({ ok: false, error: 'missing' });
-  });
-
-  it('the fixed tmp name of an earlier version is deleted only by an opener that holds the folder, and kept by any other', async () => {
-    const dir = await tempDir();
-    const fixed = `${FILE}.tmp`;
-    await writeFile(join(dir, fixed), 'blob');
-    createSessionStore({ dir, dpapi: fakeDpapi() });
-    expect(await readdir(dir)).toEqual([fixed]);
-    createSessionStore({ dir, dpapi: fakeDpapi(), holdsFolder: true });
-    expect(await readdir(dir)).toEqual([]);
   });
 });

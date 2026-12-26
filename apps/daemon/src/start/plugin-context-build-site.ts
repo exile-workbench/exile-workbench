@@ -1,4 +1,4 @@
-// `ctx.buildSite` of the plugin context (S48 R39): a build link asked at the daemon's one link door, every failure a refusal with its reason, the switch-off included.
+// `ctx.buildSite` of the plugin context: a build link asked at the daemon's one link door, every failure a refusal with its reason, the switch-off included.
 import type { Peers } from '../define-module.ts';
 import type { PluginBuildSite } from '@exile-workbench/plugin-api';
 import type { FastifyBaseLogger } from 'fastify';
@@ -18,7 +18,7 @@ const refusal = (code: 'off' | 'link-unknown', message: string): PluginBuildSite
   message,
 });
 
-/** R39: the door holds 30 links of a host for all its callers, so no plugin fills it. */
+/** The door holds 30 links of a host for all its callers, so no plugin fills it. */
 const MAX_WAITING = 2;
 const TOO_MANY = {
   ok: false,

@@ -1,9 +1,9 @@
-// SCREENS (S14 HS2, E2): one line per Hub screen id, `'<id>': () => import('./screens/<id>/<Name>Screen.vue'),`. The line order is the nav order inside a section (D-S14-7). Each id must be one a module registers (the hub e2e contract check). Empty until S15a-d add their screens.
+// SCREENS: one line per Hub screen id, `'<id>': () => import('./screens/<id>/<Name>Screen.vue'),`. The line order is the nav order inside a section. Each id must be one a module registers (the hub e2e contract check).
 import type { Component } from 'vue';
 
-// HS2's quoted `'<id>': () => import(` line form, which the hub e2e reads by text: prettier would unquote the keys, promise-function-async would add `async`.
+// The quoted `'<id>': () => import(` line form, which the hub e2e reads by text: prettier would unquote the keys, promise-function-async would add `async`.
 // lift-verified 2026-11-01 promise-function-async fires on each line without it.
-/* eslint-disable @typescript-eslint/promise-function-async -- HS2's line form, read by text in the hub e2e */
+/* eslint-disable @typescript-eslint/promise-function-async -- the line form, read by text in the hub e2e */
 // prettier-ignore
 export const SCREENS: Readonly<Record<string, () => Promise<Component>>> = Object.freeze({
   'status': () => import('./screens/status/StatusScreen.vue'),
@@ -14,7 +14,7 @@ export const SCREENS: Readonly<Record<string, () => Promise<Component>>> = Objec
   'stash': () => import('./screens/stash/StashScreen.vue'),
   'snapshots': () => import('./screens/snapshots/SnapshotsScreen.vue'),
   // lift-verified 2026-11-01 naming-convention fires on this key without it.
-  // eslint-disable-next-line @typescript-eslint/naming-convention -- a Hub screen id is kebab-case (HS1) and the key is the id
+  // eslint-disable-next-line @typescript-eslint/naming-convention -- a Hub screen id is kebab-case and the key is the id
   'my-market': () => import('./screens/my-market/MyMarketScreen.vue'),
   'sales': () => import('./screens/sales/SalesScreen.vue'),
   'economy': () => import('./screens/economy/EconomyScreen.vue'),

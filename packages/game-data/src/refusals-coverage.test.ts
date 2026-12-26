@@ -1,5 +1,5 @@
-// @layer module. S19 R2, R3, R4, AC2, AC3, AC4, AC19: every refusal corpus copy equals its expected outcome, with S4's preflight on each non-exchange input.
-// eslint-disable-next-line no-restricted-imports -- the test serves the generated data folder beside the bundle and lists the refusal corpus folder, which readFixture cannot (S19 R2)
+// @layer module. Every refusal corpus copy equals its expected outcome, with the pricing run's preflight on each non-exchange input.
+// eslint-disable-next-line no-restricted-imports -- the test serves the generated data folder beside the bundle and lists the refusal corpus folder, which readFixture cannot
 import { readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { readFixture } from '@exile-workbench/config/testing';

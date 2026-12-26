@@ -1,5 +1,5 @@
-// @layer module. S37 R1, R12, AC9: the registered module reads a digest hour over the `cdn` transport and the bank, offers
-// only its own peer, and leaves S8's `rateTableOf` (what market-watch and sales-watch read) null while it serves rates.
+// @layer module. The registered module reads a digest hour over the `cdn` transport and the bank, offers
+// only its own peer, and leaves the ninja module's `rateTableOf` (what market-watch and sales-watch read) null while it serves rates.
 import { readFixture } from '@exile-workbench/config/testing';
 import { CurrencyIdSchema, LeagueIdSchema } from '@exile-workbench/contracts';
 import { buildNinjaView, priceExchange, rateTableOf, toAgentRates } from '@exile-workbench/pricing';
@@ -44,7 +44,7 @@ const cdnOf = (paths: string[]): TradeTransport => ({
   },
 });
 
-/** S8's peer over a view with no pass: its rate table is null. */
+/** The ninja module's peer over a view with no pass: its rate table is null. */
 const ninjaPeer = (): NonNullable<Peers['ninja']> => ({
   view: (league) =>
     buildNinjaView({
@@ -133,7 +133,7 @@ describe('the rates-fallback module (S37)', () => {
       33031 / 5587,
     );
     expect(ninja.rateTableOf(ninja.view(STANDARD))).toBeNull();
-    // S16 A16, review W3: the settings module's leagueEpochMs peer, read per call: an hour started before it serves nothing.
+    // The settings module's leagueEpochMs peer, read per call: an hour started before it serves nothing.
     epoch.ms = HOUR_START + 1;
     const after = started.provides?.ratesFallback?.ratesOf(STANDARD);
     expect(after?.ok === false && after.digestWhy).toContain(

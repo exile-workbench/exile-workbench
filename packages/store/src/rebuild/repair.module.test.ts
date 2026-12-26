@@ -1,9 +1,9 @@
-// @layer module. S9 R27, R28, AC36: repair over a temp data folder written by openStore, through the store's writer on the state file.
-// eslint-disable-next-line no-restricted-imports -- AC36 builds a temp data dir and removes it (S9 constraints)
+// @layer module. Repair over a temp data folder written by openStore, through the store's writer on the state file.
+// eslint-disable-next-line no-restricted-imports -- the test builds a temp data dir and removes it
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-// eslint-disable-next-line no-restricted-imports -- repair's yieldMacrotask is a real macrotask here, as the daemon's (S9 R29)
+// eslint-disable-next-line no-restricted-imports -- repair's yieldMacrotask is a real macrotask here, as the daemon's
 import { setImmediate as nextMacrotask } from 'node:timers/promises';
 import Database from 'better-sqlite3';
 import { afterEach, describe, expect, it } from 'vitest';
@@ -13,7 +13,7 @@ import { createAppender } from '../archive/appender.ts';
 import { createNodeArchiveFs } from '../archive/node-fs.ts';
 import type { StoreClocks, StoreLogger } from '../deps.ts';
 import { openStore, type Store } from '../open.ts';
-// S9's listing deriver alone: these cases count listing_snapshots rows, my_listing_asks has its own (S12a AC37).
+// The listing deriver alone: these cases count listing_snapshots rows, my_listing_asks has its own.
 import { listingSnapshotsDeriver } from '../trade/deriver.ts';
 import { createWriter, type Writer } from '../writer/writer.ts';
 import { repairFromArchive, type RepairReport } from './repair.ts';

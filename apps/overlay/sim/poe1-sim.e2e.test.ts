@@ -1,7 +1,7 @@
-// @layer e2e. S24 R3, R23, AC22 (with EW_SIM=1, host only: every window hidden, no focus, no key, the fake daemon): two
+// @layer e2e. With EW_SIM=1 (host only: every window hidden, no focus, no key, the fake daemon): two
 // real starts on one temp app-data folder. The second, flagged with the other game, ends before ready on the shared
 // single-instance lock: no window, no choice-file write, no presence post; the first keeps its profile and its build.
-// S24 R19-R21, AC20 in part: an unflagged hidden start beside hidden fake games titled as the games chooses by the real
+// An unflagged hidden start beside hidden fake games titled as the games chooses by the real
 // windows, else the last choice, logs its line and writes the choice; the tray's switch from each profile writes the
 // other game and relaunches with --game=<other>, and no Electron process naming the run's home remains.
 import { existsSync, readFileSync, statSync } from 'node:fs';
@@ -162,7 +162,7 @@ type ChoiceCase = {
   readonly asked?: true;
 };
 
-// R21: the one running game, else the last choice, else poe1 asked once; the plan line names flag, running,
+// The one running game, else the last choice, else poe1 asked once; the plan line names flag, running,
 // last (none with no choice file) and the result.
 const CASES = [
   {
@@ -321,9 +321,8 @@ describe('PoE1 host scenarios switch', () => {
           `console.log(${JSON.stringify(TRAY_CLICK_MARK + SWITCH_LABEL[first])})`,
         );
 
-        // The switching instance exits (D-S24F-2: a quit re-asked inside will-quit was ignored and it never did), then
-        // the relaunched one runs the same wrapper on the same folders: its start's plan line is the proof. It exits 0:
-        // the 134 D-S24F-2 saw once did not come back in 17 switches (D-TAILS-11), so a code asserted turns it red.
+        // The switching instance exits, then the relaunched one runs the same wrapper on the same folders: its start's plan line is the
+        // proof. It exits 0.
         await vi.waitFor(
           () => {
             expect(current.exitCode()).not.toBeNull();
