@@ -178,6 +178,20 @@ describe('outfit', () => {
     expect(textOf(value)).toContain('- bannerPlanted = false: Fire resistance ');
   });
 
+  it('measures a better set in the other state though a guess speaks against it', async () => {
+    // The strong gloves cost 100 life as the build is given and nothing with the option off: the guess takes the 100 there too.
+    const down = { kind: 'config', option: 'bannerPlanted', value: false } as const;
+    const { answer } = await outfit({
+      ask: {
+        hold: [{ stat: 'Life', least: LIFE - 100 }],
+        alsoIn: [{ name: 'bannerPlanted = false', changes: [down] }],
+      },
+      down: (ids) => (ids.includes('strong') ? -50 : -150),
+    });
+
+    expect(idsIn(valueIn(answer))[0]).toBe('best: strong, quick, fine');
+  });
+
   it('names the option when the build counts a planted banner and no other state was asked for', async () => {
     const counted = valueIn((await outfit({ banner: true })).answer);
     expect(textOf(counted)).toContain('This build counts a planted banner (bannerPlanted)');

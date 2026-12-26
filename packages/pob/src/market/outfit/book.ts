@@ -33,6 +33,9 @@ type Changed = Pick<MeasuredRow, 'name' | 'changes' | 'marks'>;
 const scoreOf = ({ score }: Pick<Row, 'score'>): number | null =>
   typeof score === 'number' ? score : null;
 
+/** Of the sets a guess speaks against, those that are measured in the other states all the same. */
+const MOST_DOUBTED = 8;
+
 export class SetBook {
   readonly rules: SetRules;
   readonly states: readonly SetState[];
@@ -47,6 +50,7 @@ export class SetBook {
   readonly #rows = new Map<string, MeasuredRow>();
   /** What was measured of a set in the other states. */
   readonly #told = new Map<string, readonly StateTold[]>();
+  #doubtedLeft = MOST_DOUBTED;
   /** The slots in the order of the search. */
   #places: readonly string[] = [];
 
@@ -174,7 +178,7 @@ export class SetBook {
     return chosenSets(this.known().filter(isAnswered), this.#ask);
   }
 
-  /** The sets that would be answered and wait for the other states. One that is likely to break something there waits until no other is left. */
+  /** The sets that would be answered and wait for the other states. One that is likely to break something there comes after them, when it scores more than the best that holds. */
   unproven(): readonly MeasuredSet[] {
     if (this.states.length === 0) {
       return [];
@@ -186,8 +190,27 @@ export class SetBook {
     const known = this.known();
     const likely = known.filter((set) => !isWaiting(set) || isLikely(set));
     const finalists = chosenSets(likely, this.#ask);
-    const from = finalists.length === 0 ? chosenSets(known, this.#ask) : finalists;
-    return from.map(({ set }) => set).filter(isWaiting);
+    const [best] = finalists;
+    if (best === undefined) {
+      return chosenSets(known, this.#ask).map(({ set }) => set);
+    }
+    const waiting = finalists.map(({ set }) => set).filter(isWaiting);
+    return waiting.length > 0 ? waiting : this.#doubted(known.filter(isWaiting), best.set);
+  }
+
+  /** The best of the sets a guess speaks against: a guess alone leaves none of them out. */
+  #doubted(waiting: readonly MeasuredSet[], best: MeasuredSet): readonly MeasuredSet[] {
+    const better = waiting
+      .filter(
+        ({ items, broken, score }) =>
+          broken.length === 0 &&
+          isWithin(priceOf(items), this.#ask.budget) &&
+          (score ?? 0) > (best.score ?? 0),
+      )
+      .toSorted((a, b) => (b.score ?? 0) - (a.score ?? 0))
+      .slice(0, this.#doubtedLeft);
+    this.#doubtedLeft -= better.length;
+    return better;
   }
 
   /** What a set has in the other states. What it breaks there it breaks for the answer too. */
