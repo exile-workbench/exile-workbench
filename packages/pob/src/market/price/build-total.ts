@@ -181,9 +181,8 @@ const corruptedBeside = async (
 
 type Beside = ReadonlyMap<WornItem, CorruptedCopies>;
 
-/** By its own lines, runes and anoint. The cheapest corrupted copy is found by its name alone. */
 const isSearched = (price: ItemPrice): boolean =>
-  price.kind === 'priced' && price.source.kind !== 'poe.ninja' && price.copies?.of !== 'corrupted';
+  price.kind === 'priced' && price.source.kind !== 'poe.ninja';
 
 type Prices = { readonly named: Named; readonly anoints: Named };
 

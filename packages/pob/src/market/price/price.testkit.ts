@@ -1,6 +1,7 @@
 // An item of a build and a desk over the fake market for the price tests. Test code only.
 import { fakeClock } from '@exile-workbench/config/testing';
 import {
+  AgentNinjaPricesAnswerSchema,
   AgentNinjaPricesPoe2AnswerSchema,
   LeagueIdSchema,
   ListingIdSchema,
@@ -92,6 +93,26 @@ export const list = (
           ...(corrupted.includes(name) ? { corrupted: true } : { corrupted: false }),
         };
       }),
+    }),
+  );
+};
+
+/** A pass of PoE1 that has one line of the unique, of this variant. */
+export const listVariant = (market: FakeMarket, variant: string): void => {
+  market.ninja.standing(({ items }: NinjaAsk) =>
+    AgentNinjaPricesAnswerSchema.parse({
+      ok: true,
+      league: 'Allflame',
+      fetchedAt: '2026-08-06T07:06:40.000Z',
+      prices: items.map(({ key }) => ({
+        key,
+        divine: 2,
+        chaos: 400,
+        variant,
+        listingCount: null,
+        match: 'exact',
+        candidates: [],
+      })),
     }),
   );
 };

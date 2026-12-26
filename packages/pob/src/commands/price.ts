@@ -325,7 +325,7 @@ export const priceRunText =
 export const priceCommand: Command = command({
   name: 'price',
   purpose:
-    'Says what an item is asked for now: use it for a found listing by its handle, for an item text, for the worn item of a slot, or with `all` for a whole build, every rune, anoint and gem included. Each price comes with its source and time, how sure it is and the lines it does not count; a build gets three sums that share nothing: sure, guessed, left out by name. An exchange good and a PoE1 unique cost no search, a PoE2 unique one for what its corrupted copies ask, another item at most 6, a build at most 60 and minutes: past `wait_s` it answers what is ready with a `run_id` for `run`. It prices what others ask, not what was paid.',
+    'Says what an item is asked for now: use it for a found listing by its handle, for an item text, for the worn item of a slot, or with `all` for a whole build, every rune, anoint and gem included. Each price comes with its source and time, how sure it is and the lines it does not count; a build gets three sums that share nothing: sure, guessed, left out by name. An exchange good and a PoE1 unique cost no search, a PoE2 unique that is not corrupted one for what corrupted copies ask, another item at most 6, a build at most 60 and minutes: past `wait_s` it answers what is ready with a `run_id` for `run`. It prices what others ask, not what was paid.',
   args: z.strictObject({
     item_id: z
       .string()

@@ -2,7 +2,14 @@
 import type { EquippedItem } from '../../engine/protocol.ts';
 import { listingPriceOf } from '../cap.ts';
 import type { MarketCaller, MarketPort, MarketRefusal, PriceForm, RatesAnswer } from '../port.ts';
-import type { HandlePrice, ItemPrice, PriceCertainty, SearchEnd, StoredListing } from '../types.ts';
+import type {
+  HandlePrice,
+  ItemPrice,
+  NotPriced,
+  PriceCertainty,
+  SearchEnd,
+  StoredListing,
+} from '../types.ts';
 import type { Asker } from '../waits.ts';
 import { itemPriceOf, type AskedItem } from './answer.ts';
 import { priceByName, refusedPrice } from './by-name.ts';
@@ -177,13 +184,24 @@ const plainPrice = async (
     : named;
 };
 
+/** The search found no price for its own lines: then what its kind asks by name says more than nothing. */
+const foundNone = ({ code }: Pick<NotPriced, 'code'>): boolean =>
+  code === 'no-market' || code === 'too-few-asks';
+
+/** A corrupted item's price. The price check holds it against corrupted copies alone. */
 const ofCorrupted = async (
-  unique: AskedUnique,
-  from: Parameters<typeof corruptedPrice>[1],
+  own: ItemPrice,
+  { unique, ...from }: { readonly unique: AskedUnique } & Parameters<typeof corruptedPrice>[1],
   signal: AbortSignal,
 ): Promise<ItemPrice> => {
+  if (own.kind === 'priced') {
+    return { ...own, copies: { of: 'corrupted' } };
+  }
+  if (!foundNone(own) && own.code !== 'nothing-to-search') {
+    return own;
+  }
   const found = await corruptedPrice(unique, from, signal);
-  return found.kind === 'refused' || found.kind === 'limit' ? endPrice(found) : found;
+  return found.kind === 'refused' || found.kind === 'limit' ? own : found;
 };
 
 /** The price with what corrupted copies ask beside it, where that says more: not of a refusal, nor beside a price that is of them. */
@@ -192,29 +210,27 @@ const besideCorrupted = async (
   { unique, desk }: { readonly unique: AskedUnique | null; readonly desk: PriceDesk },
   signal: AbortSignal,
 ): Promise<ItemPrice> => {
-  const wanted =
-    price.kind === 'priced'
-      ? price.copies?.of !== 'corrupted'
-      : price.code === 'no-market' || price.code === 'too-few-asks';
+  const wanted = price.kind === 'priced' ? price.copies?.of !== 'corrupted' : foundNone(price);
   return unique === null || !wanted
     ? price
     : withCorrupted(price, await corruptedCopies(unique, desk, signal));
 };
 
-/** Of corrupted copies: poe.ninja's where its line is of them, else what the site lists. */
+/** Of corrupted copies: poe.ninja's where its line is of them, else what the site lists. No price of the others stands in for it. */
 const priceOfCorrupted = async (
   unique: AskedUnique,
   { priced, desk }: { readonly priced: PricedItem; readonly desk: PriceDesk },
   signal: AbortSignal,
 ): Promise<ItemPrice> => {
-  if (priced.kind === 'item') {
-    const ask = { kind: 'unique', item: priced.item, key: KEY } as const;
-    const named = (await priceByName([ask], desk, signal)).get(KEY);
-    if (named?.kind === 'priced' && named.copies?.of === 'corrupted') {
-      return named;
-    }
+  if (priced.kind !== 'item') {
+    return ofCorrupted(await plainPrice(priced, desk, signal), { unique, desk }, signal);
   }
-  return ofCorrupted(unique, { desk }, signal);
+  const { item } = priced;
+  const ask = { kind: 'unique', item, key: KEY } as const;
+  const named = (await priceByName([ask], desk, signal)).get(KEY);
+  return named?.kind === 'priced' && named.copies?.of === 'corrupted'
+    ? named
+    : ofCorrupted(await searchedItem(item, desk, signal), { unique, desk }, signal);
 };
 
 const uniqueOf = (priced: PricedItem, { caller: { game } }: PriceDesk): AskedUnique | null => {
@@ -250,15 +266,12 @@ export const priceHandle = async (
   const form = { kind: 'listing', listingId, item, asked: price } as const;
   const asked = { notSearched: null, certainty: SURE, warnings: [] };
   const unique = uniqueOfListing(stored);
+  const own = await searched({ form, asked }, desk, signal);
   return {
     seller: { price: listingPriceOf(price, null, desk.rates), seenAtMs },
     others:
       unique?.corrupted === true
-        ? await ofCorrupted(unique, { desk, leaveOut: listingId }, signal)
-        : await besideCorrupted(
-            await searched({ form, asked }, desk, signal),
-            { unique, desk },
-            signal,
-          ),
+        ? await ofCorrupted(own, { unique, desk, leaveOut: listingId }, signal)
+        : await besideCorrupted(own, { unique, desk }, signal),
   };
 };

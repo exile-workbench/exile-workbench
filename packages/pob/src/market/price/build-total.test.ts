@@ -408,20 +408,15 @@ describe('uniques of PoE2 in a build', () => {
     expect(price.spend.searches).toBe(2);
   });
 
-  it('that are corrupted count by a corrupted copy, a guess, with the runes in them', async () => {
-    const t = market({ Headhunter: 300, 'Iron Rune': 0.25 });
-    const worn = {
-      ...headhunter(),
-      states: ['corrupted'],
-      sockets: [{ rune: 'Iron Rune' }],
-    } as const;
+  it('that are corrupted are priced by a search of their own kind, never by the price of the others', async () => {
+    const t = market({ Headhunter: 300 });
 
-    const total = totalOf((await t.all({ items: [worn] })).parts);
+    const { parts } = await t.all({ items: [{ ...headhunter(), states: ['corrupted'] }] });
 
-    expect(total.guessed).toMatchObject([
-      { name: 'Belt: Headhunter, Heavy Belt', price: { divine: 0.5, copies: { of: 'corrupted' } } },
+    expect(parts).toMatchObject([
+      { price: { source: { kind: 'trade' }, copies: { of: 'corrupted' } } },
     ]);
-    expect(names(total.sure)).toEqual(['Iron Rune in Belt']);
+    expect(t.market.calls()).toMatchObject({ price: 1, search: 0 });
   });
 
   it('wait for the rares, which have no price without a search', async () => {

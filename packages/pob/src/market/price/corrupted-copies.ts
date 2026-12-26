@@ -126,12 +126,10 @@ export const withCorrupted = (price: ItemPrice, corrupted: CorruptedCopies): Ite
     const { of } = price.copies ?? { of: 'not-corrupted' };
     return of === 'corrupted' ? price : { ...price, copies: { of, corrupted } };
   }
-  return price.code === 'no-market' || price.code === 'too-few-asks'
-    ? {
-        ...price,
-        text: `${price.text}, of copies that are not corrupted; ${corruptedText(corrupted)}`,
-      }
-    : price;
+  return {
+    ...price,
+    text: `${price.text}, of copies that are not corrupted; ${corruptedText(corrupted)}`,
+  };
 };
 
 const MINUTE_MS = 60_000;
@@ -143,7 +141,7 @@ const smallOf = (divine: number, rates: RatesAnswer | null): KnownPrice['small']
   return per === null ? null : { amount: divine * per.amount, currency: per.currency };
 };
 
-/** The price of a corrupted copy: the cheapest one listed, for no search knows what the corruption did to it. */
+/** The price of a corrupted copy nothing comparable is listed for: the cheapest of its name and base. */
 export const corruptedPrice = async (
   unique: AskedUnique,
   { desk, leaveOut }: { readonly desk: PricingDesk; readonly leaveOut?: string },

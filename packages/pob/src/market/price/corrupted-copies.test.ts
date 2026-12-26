@@ -12,6 +12,7 @@ import {
   headhunter,
   itemOf,
   list,
+  listVariant,
   NOW_MS,
   priceDesk,
   stored,
@@ -90,6 +91,7 @@ describe('a unique priced by its name', () => {
 
   it('of PoE1 is priced as before: no search, no word of corruption', async () => {
     const { market, desk: at, signal } = priceDesk('poe1');
+    listVariant(market, 'Gavel');
     const mjolner = itemOf([], { name: 'Mjolner', base: 'Gavel', rarity: 'UNIQUE' });
 
     const price = await priceOne({ kind: 'item', item: mjolner }, at, signal);
@@ -107,8 +109,20 @@ describe('a unique priced by its name', () => {
 describe('a corrupted unique', () => {
   const corrupted = { ...headhunter(), states: ['corrupted'] } as const;
 
-  it('has the price of the cheapest corrupted copy, never of the others, and it is a guess', async () => {
+  it('has the price of its own search, which the price check holds to corrupted copies, not the one of the others', async () => {
     const { market, desk: at, signal } = desk();
+
+    const price = await priceOne({ kind: 'item', item: corrupted }, at, signal);
+
+    expect(price).toMatchObject({ source: { kind: 'trade' }, copies: { of: 'corrupted' } });
+    expect(said(price)).toContain('; sure; of corrupted copies; source: trade');
+    expect(market.itemCopy.asked()).toMatchObject([{ item: { states: ['corrupted'] } }]);
+    expect(market.calls().search).toBe(0);
+  });
+
+  it('nothing comparable is listed for has the price of the cheapest corrupted copy, as a guess', async () => {
+    const { market, desk: at, signal } = desk();
+    market.price.next(recordedPrice('poe2', 'noMarket'));
     market.search.next(corruptedFrom([2, 1, 4], 30));
 
     const price = await priceOne({ kind: 'item', item: corrupted }, at, signal);
@@ -118,11 +132,11 @@ describe('a corrupted unique', () => {
       source: { kind: 'trade', asks: 3, band: { low: 0.1, high: 0.4 } },
       certainty: { kind: 'guess', match: 'any-roll' },
     });
-    expect(said(price)).toContain('of corrupted copies');
   });
 
-  it('with none listed has no price, and does not take the one of the others', async () => {
+  it('with none listed at all has no price, and does not take the one of the others', async () => {
     const { market, desk: at, signal } = desk();
+    market.price.next(recordedPrice('poe2', 'noMarket'));
     market.search.next(corruptedFrom([]));
 
     const price = await priceOne({ kind: 'item', item: corrupted }, at, signal);
@@ -135,24 +149,30 @@ describe('a corrupted unique', () => {
   });
 
   it('by its text is priced by its own kind too, one that is not by the price check with the other kind beside', async () => {
-    const { market, desk: at, signal } = desk();
-    market.search.standing(() => corruptedFrom([1]));
-    const text = async (itemText: string) => priceOne({ kind: 'text', itemText }, at, signal);
+    const asked = async (itemText: string) => {
+      const { market, desk: at, signal } = desk();
+      market.search.standing(() => corruptedFrom([1]));
+      const price = await priceOne({ kind: 'text', itemText }, at, signal);
+      return { price, looks: market.calls().search };
+    };
 
-    expect(await text(copyOf('--------', 'Corrupted'))).toMatchObject({
-      divine: 0.1,
+    const corruptedOne = await asked(copyOf('--------', 'Corrupted'));
+    const other = await asked(copyOf());
+
+    expect(corruptedOne.price).toMatchObject({
+      source: { kind: 'trade' },
       copies: { of: 'corrupted' },
     });
-    expect(market.calls().price).toBe(0);
-    expect(await text(copyOf())).toMatchObject({
+    expect(other.price).toMatchObject({
       source: { kind: 'trade' },
       copies: { of: 'not-corrupted', corrupted: { kind: 'listed', listed: 1 } },
     });
-    expect(market.calls().price).toBe(1);
+    expect([corruptedOne.looks, other.looks]).toEqual([0, 1]);
   });
 
   it('by its handle leaves its own listing out', async () => {
     const { market, desk: at, signal } = desk();
+    market.price.next(recordedPrice('poe2', 'noMarket'));
     market.search.next(corruptedFrom([1, 3]));
     const listing = {
       ...stored(),
