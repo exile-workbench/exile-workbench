@@ -104,7 +104,7 @@ describe('the floors of the default score', () => {
     expect(textOf(value)).toMatch(
       /^The best set .* \+60% by the score, damage -15%, so it lowers the damage, and it breaks/u,
     );
-    expect(textOf(value)).not.toContain('Kept without being asked');
+    expect(textOf(value)).not.toContain('at most 1% less');
   });
 });
 

@@ -81,6 +81,14 @@ export const scoreFloors = (
       : [],
   );
 
+const SPEED = 'EffectiveMovementSpeedMod';
+
+/** The movement speed, which no score counts: a slower character is no gain. */
+export const speedFloor = (outputs: Outputs, hold: readonly Hold[]): readonly Hold[] => {
+  const least = numberOf(outputs, SPEED);
+  return least === null || hold.some(({ stat }) => stat === SPEED) ? [] : [{ stat: SPEED, least }];
+};
+
 const lessBy = (outputs: Outputs, name: string, need: string): number =>
   (numberOf(outputs, name) ?? 0) - (numberOf(outputs, need) ?? 0);
 

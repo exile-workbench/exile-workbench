@@ -21,6 +21,9 @@ type Made = {
   readonly pool?: number;
   /** What its damage is worth in another state of the config, where that is not the same. */
   readonly there?: number;
+  /** What it does to the fire resistance, and to the movement speed as a share of it. */
+  readonly fire?: number;
+  readonly speed?: number;
   /** An immunity it takes away, which has no size. */
   readonly breaks?: string;
 };
@@ -59,7 +62,10 @@ export const siteOf =
   };
 
 /** Gains multiply, life adds up. `down` = the life that goes in another state of the config. */
-const worthIn = (shop: Shop, { down, weaker }: Required<Pick<Asked, 'down' | 'weaker'>>) => {
+const worthIn = (
+  shop: Shop,
+  { down, weaker, fire }: Required<Pick<Asked, 'down' | 'weaker'>> & Pick<Asked, 'fire'>,
+) => {
   const all = new Map(Object.values(shop).flatMap((items) => Object.entries(items)));
   const now = {
     CombinedDPS: nowIn('CombinedDPS'),
@@ -88,9 +94,30 @@ const worthIn = (shop: Shop, { down, weaker }: Required<Pick<Asked, 'down' | 'we
       .map((name) => ({
         ...{ name, from: valueOf(now[name]), to: valueOf(now[name] * (1 + moves[name])) },
       }));
-    return { gain, pool, parts: { losses, moved } };
+    const lost = made.reduce(
+      (sum, { fire: own = 0 }) => sum + own,
+      isThere ? -(fire?.down ?? 0) : 0,
+    );
+    const burnt = fire === undefined ? [] : Object.entries(fireOf(fire.total + lost));
+    const speed = made.reduce((product, { speed: own = 0 }) => product * (1 + own), 1);
+    const others = [...burnt, ...(speed === 1 ? [] : [[SPEED, nowIn(SPEED) * speed] as const])].map(
+      ([name, value]) => ({ name, from: valueOf(0), to: valueOf(value) }),
+    );
+    return { gain, pool, parts: { losses, moved: [...moved, ...others] } };
   };
 };
+
+type Fire = { readonly total: number; readonly down: number };
+
+const FIRE_CAP = 75;
+const SPEED = 'EffectiveMovementSpeedMod';
+
+/** The outputs a total fire resistance gives. */
+const fireOf = (total: number): Readonly<Record<string, number>> => ({
+  FireResistTotal: total,
+  FireResist: Math.min(FIRE_CAP, total),
+  MissingFireResist: Math.max(0, FIRE_CAP - total),
+});
 
 type Asked = {
   readonly shop?: Shop;
@@ -99,26 +126,36 @@ type Asked = {
   readonly down?: (ids: string) => number;
   /** The share of its damage the build has in the other state. */
   readonly weaker?: number;
+  /** The fire resistance of the build, and what of it goes in the other state. */
+  readonly fire?: Fire;
   /** The build counts a planted banner. */
-  readonly banner?: true;
+  readonly banner?: boolean;
   /** Which rows come back without numbers, because the engine was over its time. */
-  readonly late?: (items: number) => boolean;
+  readonly late?: (items: number, name: string) => boolean;
   readonly before?: (world: UpgradeWorld) => void;
   /** Told with every report. */
   readonly onReport?: (soFar: Outfit, world: UpgradeWorld) => void;
 };
 
-/** The same parts for a build whose config has the banner planted. */
-const withBanner = (parts: UpgradeWorld['parts']): UpgradeWorld['parts'] => ({
+/** The same parts for a build with these outputs, and with the banner planted where it is. */
+const withBase = (
+  parts: UpgradeWorld['parts'],
+  { banner, fire }: Pick<Asked, 'banner' | 'fire'>,
+): UpgradeWorld['parts'] => ({
   ...parts,
   measure: async (ask) => {
     const done = await parts.measure(ask);
     if (!done.ok) {
       return done;
     }
-    const { facts } = done.value.base;
-    const input = new Map([...facts.config.input, ['bannerPlanted', true] as const]);
-    const base = { ...done.value.base, facts: { ...facts, config: { ...facts.config, input } } };
+    const { facts, outputs: own } = done.value.base;
+    const planted = banner === true ? [['bannerPlanted', true] as const] : [];
+    const input = new Map([...facts.config.input, ...planted]);
+    const outputs = new Map([
+      ...own,
+      ...(fire === undefined ? [] : Object.entries(fireOf(fire.total))),
+    ]);
+    const base = { outputs, facts: { ...facts, config: { ...facts.config, input } } };
     return { ok: true, value: { ...done.value, base } };
   },
 });
@@ -128,14 +165,14 @@ const LATE = { code: 'engine-timeout', message: 'over 60 s' } as const;
 /** The same parts with an engine that is too slow for some rows. */
 const withLate = (
   parts: UpgradeWorld['parts'],
-  late: (items: number) => boolean,
+  late: (items: number, name: string) => boolean,
 ): UpgradeWorld['parts'] => ({
   ...parts,
   measure: async (ask) => {
     const done = await parts.measure(ask);
     const rowOf = (row: Row): Row => {
       const { name, changes, marks } = row;
-      return late(changes.length)
+      return late(changes.length, name)
         ? { ...NO_NUMBERS, name, changes, marks, status: 'not-measured', reason: LATE }
         : row;
     };
@@ -149,15 +186,21 @@ type Ran = { readonly world: UpgradeWorld; readonly answer: Result<Outfit, Refus
 
 export const outfit = async (asked: Asked = {}): Promise<Ran> => {
   const { shop = SHOP, items, ask = {}, before, onReport, down = () => 0, banner } = asked;
-  const { late = () => false, weaker = 1 } = asked;
+  const { late = () => false, weaker = 1, fire } = asked;
   const slots = ['Gloves', 'Boots', 'Belt'];
   const world = upgradeWorld(
     items ?? slots.map((slot) => worn(slot)),
-    worthIn(shop, { down, weaker }),
+    worthIn(shop, { down, weaker, ...(fire === undefined ? {} : { fire }) }),
   );
   world.market.search.standing(siteOf(shop));
   before?.(world);
-  const parts = withLate(banner === true ? withBanner(world.parts) : world.parts, late);
+  const parts = withLate(
+    withBase(world.parts, {
+      ...(banner === undefined ? {} : { banner }),
+      ...(fire === undefined ? {} : { fire }),
+    }),
+    late,
+  );
   const answer = await createOutfit(parts)(
     {
       ...{ build: world.ask.build, budget: DivineSchema.parse(3), slots },

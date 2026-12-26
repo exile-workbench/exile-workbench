@@ -164,10 +164,10 @@ describe('outfit', () => {
     expect(idsIn(valueIn(answer))[0]).toBe('best: strong, quick, fine');
   });
 
-  it('names the option when the build counts a planted banner and no other state was asked for', async () => {
+  it('says what is left out when the state without the banner was switched off', async () => {
     const counted = valueIn((await outfit({ banner: true })).answer);
     expect(textOf(counted)).toContain('This build counts a planted banner (bannerPlanted)');
-    expect(textOf(counted)).toContain('"option":"bannerPlanted","value":false');
+    expect(textOf(counted)).toContain('the sets were not measured without it');
     expect(textOf(valueIn((await outfit()).answer))).not.toContain('planted banner');
   });
 

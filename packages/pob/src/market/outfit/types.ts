@@ -18,8 +18,8 @@ export type OutfitAsk = {
   readonly slots: readonly string[] | null;
   readonly hold: readonly Hold[];
   readonly later: boolean;
-  /** Other states of the build that every answered set has to hold in too. */
-  readonly alsoIn: readonly AskedState[];
+  /** Other states of the build that every answered set has to hold in too. Null = the one with its banner down, where it counts one. */
+  readonly alsoIn: readonly AskedState[] | null;
   /** How many sets are answered. */
   readonly top: number;
 };
@@ -115,8 +115,13 @@ export type Outfit = {
     /** The floors the build itself is under in a state, so that a set is held to a lower one there. */
     readonly floors: readonly { readonly state: string; readonly floors: readonly LowerFloor[] }[];
   };
-  /** The build counts a planted banner, and no other state was asked for. */
-  readonly countsBanner: boolean;
+  /**
+   * Of a build that counts a planted banner: whether its sets were held with it down without being asked. Null = it counts none, or
+   * the caller named other states.
+   */
+  readonly banner: 'held' | 'off' | 'failed' | null;
+  /** The movement speed of the build, where the caller gave no floor for it. */
+  readonly speed: readonly Hold[];
   /** The best first. */
   readonly sets: readonly OutfitSet[];
   /** Without any set: the best one by the score that breaks something. Null when there is a set, or no such one. */

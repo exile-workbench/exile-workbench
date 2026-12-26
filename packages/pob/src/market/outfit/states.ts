@@ -10,6 +10,11 @@ import type { Broken } from './sets.ts';
 /** PoB's config option of both games (`vendor/pob2/src/Modules/ConfigOptions.lua:203`). */
 export const BANNER = 'bannerPlanted';
 
+/** The state every build with a planted banner is in when it is down. */
+export const BANNER_DOWN: readonly AskedState[] = [
+  { name: `${BANNER} = false`, changes: [{ kind: 'config', option: BANNER, value: false }] },
+] as const;
+
 /** A state as it is asked for: its name in words and the changes that make it. */
 export type AskedState = { readonly name: string; readonly changes: readonly Change[] };
 
@@ -70,6 +75,8 @@ export class SetState {
   /** What the state itself breaks: no set can answer for it. */
   readonly #brokenNow: ReadonlySet<string>;
   readonly #figures: readonly string[];
+  /** The figures with a floor that are no resistance: damage and pools multiply. */
+  readonly #shares: ReadonlySet<string>;
 
   constructor({ state, row, base, hold, later }: StateAsk) {
     this.asked = state;
@@ -81,19 +88,24 @@ export class SetState {
     const held = [...asAsked, ...this.floors, ...squireHolds(there)];
     this.#rules = setRules({ base: there, hold: held, later });
     this.#brokenNow = new Set(this.#rules.brokenBy({ ...row, moved: [] }).map(({ what }) => what));
+    this.#shares = new Set(hold.map(({ stat }) => stat).filter((stat) => !stat.includes('Resist')));
     this.#figures = [
       ...new Set([...ELEMENTS.map((type) => `${type}Resist`), ...held.map(({ stat }) => stat)]),
     ];
   }
 
-  /** A guess: the state takes from a set what it takes from the build now. */
+  /**
+   * A guess: the state takes from a set what it takes from the build now, a resistance point by point and a figure with a floor by its
+   * share. So a set that loses a cap here is known without being measured.
+   */
   marginsOf(row: Pick<Row, 'moved'>): readonly number[] {
     const [given, set] = [this.#base.outputs, outputsAfter(this.#base, row)];
     const guessed = new Map(this.#now);
     for (const [name, value] of set) {
       const [now, before] = [numberOf(this.#now, name), numberOf(given, name)];
       if (typeof value === 'number' && now !== null && before !== null) {
-        guessed.set(name, now + value - before);
+        const isShare = this.#shares.has(name) && before > 0;
+        guessed.set(name, isShare ? (now * value) / before : now + value - before);
       }
     }
     // What has no size is counted in the state as given, and here only once it is measured.

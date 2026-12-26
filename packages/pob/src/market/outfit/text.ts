@@ -104,7 +104,19 @@ const lowerText = ({ stat, least, asked, has }: LowerFloor): string =>
   `${stat} at least ${numberText(least)} (asked ${numberText(asked)}, the build has ${numberText(has)})`;
 
 /** What the best set has in the other states, and the option to ask them by. */
-const stateLines = ({ sets: [best], inStates, countsBanner }: Outfit): readonly string[] => {
+const BANNER_LINES = {
+  held: [
+    `This build counts a planted banner (${BANNER}), so the sets are held in the state with it down too, without being asked. States in \`also_in\` stand in its place, and an empty list switches it off`,
+  ],
+  off: [
+    `This build counts a planted banner (${BANNER}): what the banner gives is gone when it is down, and the sets were not measured without it. Without \`also_in\` they are`,
+  ],
+  failed: [
+    `This build counts a planted banner (${BANNER}): what the banner gives is gone when it is down. The build could not be measured with it down, so no set was held there`,
+  ],
+} as const satisfies Readonly<Record<NonNullable<Outfit['banner']>, readonly string[]>>;
+
+const stateLines = ({ sets: [best], inStates, banner }: Outfit): readonly string[] => {
   const { names, measured, isCut, floors } = inStates;
   const which = `${names.join('; ')} (${countText(measured, 'measurement', 'measurements')})`;
   return [
@@ -128,11 +140,7 @@ const stateLines = ({ sets: [best], inStates, countsBanner }: Outfit): readonly 
     ...(isCut
       ? ['Not every finalist was measured in the other states, so a better set can be missing']
       : []),
-    ...(countsBanner
-      ? [
-          `This build counts a planted banner (${BANNER}): what the banner gives is gone when it is down, and the sets were not measured without it. Ask with \`also_in\` [[{"kind":"config","option":"${BANNER}","value":false}]]`,
-        ]
-      : []),
+    ...(banner === null ? [] : BANNER_LINES[banner]),
   ];
 };
 
@@ -153,11 +161,15 @@ const orderLines = ({ order }: Outfit): readonly string[] => {
 
 const holdText = ({ stat, least }: Hold): string => `${stat} at least ${numberText(least)}`;
 
-const heldLine = ({ capped, squireHeld, hold, later }: Outfit): string => {
+const heldLine = ({ capped, squireHeld, hold, later, speed }: Outfit): string => {
   const kept = [
     ...(later ? [] : ['what its wearer needs to wear it']),
     'Spirit and the other costs',
     ...(capped.length === 0 ? [] : [`${capped.join(', ')} resistance at the cap`]),
+    ...speed.map(
+      (floor) =>
+        `movement speed, ${holdText(floor)} (\`hold\` with a lower \`least\` for it stands in its place)`,
+    ),
     ...[...squireHeld, ...hold].map(holdText),
   ];
   const left = later
@@ -362,15 +374,15 @@ const itemData = (item: OutfitItem): object => ({
 /** The answer as data. */
 export const outfitData = (answer: Outfit): object => {
   const { found, sets, broken, order, counts, missed, setsMeasured, budget, hold } = answer;
-  const { inStates, countsBanner } = answer;
+  const { inStates, banner } = answer;
   const { build, spend, rates, ruler, control, ended, done } = found;
   return {
     ...{ build: build.id, game: build.game, budget_divine: budget, hold, done, ended },
     later: answer.later,
     ...{ spend, rates, ruler, control, sets_measured: setsMeasured, stopped: answer.stopped },
     sets_without_numbers: answer.withoutNumbers,
-    floors: answer.floors,
-    ...{ also_in: inStates, counts_planted_banner: countsBanner },
+    ...{ floors: answer.floors, movement_speed: answer.speed },
+    ...{ also_in: inStates, planted_banner: banner },
     held: { at_their_cap: answer.capped, squire: answer.squireHeld },
     sets: sets.map(({ role, price, items, row, dressed, states }) => ({
       ...{ role, price_divine: price, items: items.map(itemData), row, with_worn_parts: dressed },

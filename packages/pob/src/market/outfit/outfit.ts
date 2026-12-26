@@ -13,8 +13,9 @@ import { SetBook } from './book.ts';
 import { SetMarket } from './find.ts';
 import { orderOf, type BuyOrder } from './order.ts';
 import { holdsRefusal, placesOf, slotsOf } from './places.ts';
-import { scoreFloors, squireHolds, type Hold } from './rules.ts';
-import { BANNER, SetState, stateRefusal } from './states.ts';
+import { scoreFloors, speedFloor, squireHolds, type Hold } from './rules.ts';
+import { BANNER, BANNER_DOWN, SetState, stateRefusal } from './states.ts';
+import type { AskedState } from './states.ts';
 import { searchSets } from './search.ts';
 import {
   priceOf,
@@ -43,7 +44,11 @@ type SearchParts = {
   readonly states: readonly SetState[];
   /** Those of the default score. */
   readonly floors: readonly Hold[];
+  readonly speed: readonly Hold[];
 };
+
+const countsBanner = ({ head: { base } }: Opened): boolean =>
+  base.facts.config.input.get(BANNER) === true;
 
 class OutfitSearch {
   readonly #opened: Opened;
@@ -51,6 +56,7 @@ class OutfitSearch {
   readonly #tell: OutfitRun['report'];
   readonly #book: SetBook;
   readonly #floors: readonly Hold[];
+  readonly #speed: readonly Hold[];
   readonly #startedMs: number;
   #market: SetMarket | null = null;
   #skipped: readonly SlotOutcome[] = [];
@@ -63,15 +69,16 @@ class OutfitSearch {
   #inStates = { measured: 0, isCut: false };
   #stopped: string | null = null;
 
-  constructor({ opened, ask, tell, states, floors }: SearchParts) {
+  constructor({ opened, ask, tell, states, floors, speed }: SearchParts) {
     this.#opened = opened;
     this.#ask = ask;
     this.#tell = tell;
     this.#startedMs = opened.parts.clock.monoMs();
     const { base, control, ruler } = opened.head;
     this.#floors = floors;
+    this.#speed = speed;
     this.#book = new SetBook({
-      ask: { ...ask, hold: [...ask.hold, ...floors] },
+      ask: { ...ask, hold: [...ask.hold, ...floors, ...speed] },
       ...{ base, control, states, ruler },
     });
   }
@@ -271,7 +278,7 @@ class OutfitSearch {
         budget,
         hold,
         later,
-        floors: this.#floors,
+        ...{ floors: this.#floors, speed: this.#speed },
         withoutNumbers: this.#withoutNumbers,
         capped: book.rules.capped,
         stopped: this.#stopped,
@@ -289,18 +296,27 @@ class OutfitSearch {
         states: book.toldOf(set),
       })),
       inStates: {
-        ...{ ...this.#inStates, names: this.#ask.alsoIn.map(({ name }) => name) },
+        ...{ ...this.#inStates, names: book.states.map(({ asked }) => asked.name) },
         ...{ isWaiting: book.isWaiting(), refused: book.refusedThere() },
         floors: book.states.flatMap(({ asked: { name }, floors }) =>
           floors.length === 0 ? [] : [{ state: name, floors }],
         ),
       },
-      countsBanner:
-        this.#ask.alsoIn.length === 0 &&
-        this.#opened.head.base.facts.config.input.get(BANNER) === true,
+      banner: this.#banner(),
       broken: chosen.length > 0 ? null : this.#bestBroken(),
       order: this.#orderTold(),
     };
+  }
+
+  #banner(): Outfit['banner'] {
+    const { alsoIn } = this.#ask;
+    if (!countsBanner(this.#opened) || (alsoIn !== null && alsoIn.length > 0)) {
+      return null;
+    }
+    if (alsoIn !== null) {
+      return 'off';
+    }
+    return this.#book.states.length > 0 ? 'held' : 'failed';
   }
 
   #told(set: MeasuredSet): Pick<OutfitSet, 'items' | 'price' | 'row'> {
@@ -341,7 +357,14 @@ class OutfitSearch {
 /** The build in each of the asked states, or why one of them has no numbers. */
 const statesOf = async (
   { parts, run, head: { base } }: Opened,
-  { build, alsoIn, hold, later }: OutfitAsk,
+  {
+    build,
+    alsoIn,
+    hold,
+    later,
+  }: Omit<OutfitAsk, 'alsoIn'> & {
+    readonly alsoIn: readonly AskedState[];
+  },
 ): Promise<Result<readonly SetState[], Refusal>> => {
   if (alsoIn.length === 0) {
     return { ok: true, value: [] };
@@ -386,10 +409,16 @@ export const createOutfit =
       return { ok: false, error: refusal };
     }
     const floors = by === undefined ? scoreFloors(opened.value.head.control, ask.hold) : [];
-    const states = await statesOf(opened.value, { ...ask, hold: [...ask.hold, ...floors] });
-    return states.ok
-      ? new OutfitSearch({
-          ...{ opened: opened.value, ask, tell: run.report, states: states.value, floors },
-        }).run()
-      : states;
+    const speed = speedFloor(opened.value.head.base.outputs, ask.hold);
+    const alsoIn = ask.alsoIn ?? (countsBanner(opened.value) ? BANNER_DOWN : []);
+    const hold = [...ask.hold, ...floors, ...speed];
+    const states = await statesOf(opened.value, { ...ask, alsoIn, hold });
+    // A state nobody asked for keeps nobody from an answer: it says that the sets were not measured there.
+    if (!states.ok && ask.alsoIn !== null) {
+      return states;
+    }
+    return new OutfitSearch({
+      ...{ opened: opened.value, ask, tell: run.report, floors, speed },
+      states: states.ok ? states.value : [],
+    }).run();
   };

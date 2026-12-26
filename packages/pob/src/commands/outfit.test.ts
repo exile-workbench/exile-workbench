@@ -37,6 +37,9 @@ describe('outfit', () => {
     expect(await text('conditionEnemyShocked')).toContain(
       'Every set answered was measured in these states too: conditionEnemyShocked = true',
     );
+    expect(await t.text('outfit', { build_id: id, ...ARGS, also_in: [] })).toMatch(
+      /^The best set /u,
+    );
     const searches = t.market.market.calls().search;
     expect(await text('conditionEnemyShoked')).toMatch(/^[a-z-]+: .*conditionEnemyShoked/u);
     expect(t.market.market.calls().search).toBe(searches);
