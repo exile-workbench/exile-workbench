@@ -20,7 +20,7 @@ daemon, no store and no trade: the clock, the log, the doors to a site and the s
 | `src/import/`   | a character of GGG's JSON, a link or a ladder build made into a build, with what is missing                                            |
 | `src/save/`     | a build written into a file, an old file never lost (`replace.ts`), the export code                                                    |
 | `src/items/`    | the item texts and their ids                                                                                                           |
-| `src/market/`   | the commands `upgrades` and `price`: plans, searches, prices, stored listings                                                          |
+| `src/market/`   | the commands `upgrades`, `outfit` (`outfit/`) and `price`: plans, searches, sets of items, prices, stored listings                     |
 | `src/plan/`     | where passive points go                                                                                                                |
 | `src/waystone/` | what the modifiers of a PoE2 waystone cost a build                                                                                     |
 | `src/config/`   | the config options and what on a character can produce each                                                                            |

@@ -109,8 +109,8 @@ export type SlotOutcome = { readonly slot: string; readonly worn: EquippedItem |
 
 export type LookedSlot = Extract<SlotOutcome, { readonly kind: 'looked' }>;
 
-/** The slot is his, or he deals more than the character's main skill. */
-export type SquireReason = 'his-slot' | 'his-damage';
+/** The slot is his, some of the slots are, or he deals more than the character's main skill. */
+export type SquireReason = 'his-slot' | 'his-and-own' | 'his-damage';
 
 export type PartPrice = { readonly what: string; readonly price: ItemPrice };
 

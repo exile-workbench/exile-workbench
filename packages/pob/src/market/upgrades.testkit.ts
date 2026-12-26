@@ -8,6 +8,7 @@ import { listingsFolder } from './listings/listings.testkit.ts';
 import type { SearchAsk } from './port.ts';
 import { page, slotWorld, wearing, type SlotWorld, type Worth } from './slot.testkit.ts';
 import { SPEND_LIMITS, type WeightedLine } from './types.ts';
+import { openRun, type Opened } from './upgrade-run.ts';
 import type { UpgradeAsk, UpgradeParts, UpgradeRun, Upgrades } from './upgrade-types.ts';
 
 const LIFE: WeightedLine = {
@@ -48,6 +49,18 @@ export const thirtyEach = (ask: SearchAsk): AgentSearchAnswer => {
   const sort = isByPrice(ask) ? 'price' : 'sum';
   const { offset = 0 } = ask;
   return page(`${searchedFor(ask).replaceAll(/[^A-Za-z]/gu, '')}${sort}`, { offset });
+};
+
+/** The run of a whole build, opened: what the parts of a search take. */
+export const openedOn = async ({ parts, ask, upgradeRun }: UpgradeWorld): Promise<Opened> => {
+  const opened = await openRun(parts, {
+    ...{ ask, run: upgradeRun, scope: 'all', purpose: 'a test' },
+    ...{ limits: SPEND_LIMITS.outfit, slots: [] },
+  });
+  if (!opened.ok) {
+    throw new Error(opened.error.message);
+  }
+  return opened.value;
 };
 
 export const upgradeWorld = (

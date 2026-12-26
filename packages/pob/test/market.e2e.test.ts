@@ -1,6 +1,9 @@
 // @layer e2e. PoE2: the rows of `upgrades` on a real PoB against `try` on their handles, and the queries of two engines. The market is recorded: no request leaves.
+import { loadScaledMs } from '@exile-workbench/config/testing';
 import { describe, expect, it } from 'vitest';
-import { onMarket, worthOf } from './market-parts.testkit.ts';
+import { z } from 'zod';
+import { RowSchema } from '../src/measure/row.ts';
+import { onMarket, withGame, worthOf } from './market-parts.testkit.ts';
 
 const seen = onMarket('poe2');
 
@@ -37,6 +40,38 @@ describe('a printed row', () => {
       gloves.map(({ first }) => first.moved),
     );
   });
+});
+
+const BestSchema = z.object({
+  best_that_breaks: z.object({
+    items: z.array(z.object({ slot: z.string(), handle: z.string() })),
+    row: RowSchema,
+  }),
+});
+
+// The seam: the items of several slots go into one state of a real PoB, and it is the state `try` makes of them.
+describe('a set of `outfit`', () => {
+  it(
+    'equals try on all its handles at once',
+    async () => {
+      const { best, tried } = await withGame('poe2', async ({ pob, id }) => {
+        const by = ['FireResistTotal', 'LightningResistTotal'].map((stat) => ({ stat, weight: 1 }));
+        // No set reaches the floor, so the best one by the score is told: an item in each slot.
+        const hold = [{ stat: 'FireResistTotal', least: 9000 }];
+        const slots = ['Ring 1', 'Gloves'];
+        const { data } = await pob.answered('outfit', { build_id: id, slots, budget: 9, by, hold });
+        const { best_that_breaks: set } = BestSchema.parse(data);
+        const changes = set.items.map(({ slot, handle }) => ({ kind: 'item', slot, id: handle }));
+        const answer = await pob.answered('try', { build_id: id, changes });
+        return { best: set, tried: z.object({ row: RowSchema }).parse(answer.data).row };
+      });
+
+      expect(best.items.map(({ slot }) => slot)).toEqual(['Ring 1', 'Gloves']);
+      expect(best.row.moved.length).toBeGreaterThan(0);
+      expect(best.row.moved).toEqual(tried.moved);
+    },
+    loadScaledMs(120_000),
+  );
 });
 
 describe('a slot weighed on two engines', () => {

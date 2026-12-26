@@ -54,7 +54,7 @@ export const lookText = (look: LookId): string => LOOKS[look];
 const refusalText = ({ text, retryAfterS }: MarketRefusal): string =>
   retryAfterS === null ? text : `${text}, ask again in ${String(retryAfterS)} s`;
 
-const cutText = (why: CutShort): string => {
+export const cutText = (why: CutShort): string => {
   switch (why.kind) {
     case 'refused':
       return refusalText(why.refusal);
@@ -366,11 +366,12 @@ const budgetText = ({ cap, must }: Upgrades): string => {
 const listed = (league: string | undefined): string =>
   `listings with an instant buyout only${after(', league ', league ?? '')}`;
 
-const countText = (count: number, one: string, many: string): string =>
+export const countText = (count: number, one: string, many: string): string =>
   `${String(count)} ${count === 1 ? one : many}`;
 
 const BY_SQUIRE = {
   'his-slot': 'the slot is his',
+  'his-and-own': 'some of the slots are his',
   'his-damage': 'his damage is the damage of this build',
 } as const satisfies Readonly<Record<SquireReason, string>>;
 

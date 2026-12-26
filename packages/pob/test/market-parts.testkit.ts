@@ -232,7 +232,7 @@ const checkedSlot = async (held: Held, slot: string): Promise<readonly Checked[]
 };
 
 /** The build of a game on an engine that has seen no other one, gone after `use`. */
-const withGame = async <T>(game: Game, use: (held: Held) => Promise<T>): Promise<T> =>
+export const withGame = async <T>(game: Game, use: (held: Held) => Promise<T>): Promise<T> =>
   await withPob(async (pob) => {
     openMarket(game, pob.market);
     return await use({ pob, id: await pob.made('load', { xml: fileOf(PLACES[game].corpus) }) });

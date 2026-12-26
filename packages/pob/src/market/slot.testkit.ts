@@ -85,13 +85,16 @@ export type Worth = {
   readonly parts?: Partial<RowParts>;
 };
 
-const textOf = (changes: readonly Change[]): string => {
-  const [change] = changes;
-  if (change?.kind === 'empty') {
+const changeOf = (change: Change): string => {
+  if (change.kind === 'empty') {
     return `empty ${change.slot}`;
   }
-  return change?.kind === 'item' ? [change.text, ...change.carry].join(' + ') : 'control';
+  return change.kind === 'item' ? [change.text, ...change.carry].join(' + ') : change.kind;
 };
+
+/** Several items at once stand with ` & ` between them. */
+const textOf = (changes: readonly Change[]): string =>
+  changes.length === 0 ? 'control' : changes.map(changeOf).join(' & ');
 
 type FakeEngine = {
   /** The same with the build, its base and the guide: what `upgrades` measures with. */

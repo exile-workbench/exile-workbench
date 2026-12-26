@@ -117,7 +117,7 @@ The same commands without an assistant. After a build from source `ew-pob` lies 
 
 ```powershell
 cd apps\daemon\dist
-.\ew-pob help                                # all commands: try a change, rank items, explain a number, search upgrades, ...
+.\ew-pob help                                # all commands: try a change, rank items, explain a number, search upgrades, the best set for a budget, ...
 .\ew-pob load --file C:\path\to\build.xml    # reads a build and gives its id
 .\ew-pob defence --build_id <id>             # the smallest hit that kills this build
 ```

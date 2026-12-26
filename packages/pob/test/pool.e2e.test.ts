@@ -66,6 +66,7 @@ const callAll = async (
   await call('defence', { build_id: id });
   await call('characters', { game });
   await call('upgrades', { build_id: id, slot: 'Ring 1' });
+  await call('outfit', { build_id: id, slots: ['Ring 1'], budget: 1 });
   await call('listing', { item_id: await stored(listings, seenListing({}, game)) });
   await call('price', { text: ring(game), game });
   await call('guide', { build_id: id, guide_build_id: other });
