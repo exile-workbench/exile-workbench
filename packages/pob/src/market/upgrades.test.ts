@@ -1,6 +1,7 @@
 // @layer unit. `upgrades` for one slot over the fake market: what its plan is made of, and what stops it before any search.
 import { DivineSchema } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';
+import { NO_GEAR_FACTS } from '../engine/squire-facts.testkit.ts';
 import { RunEnd } from '../runs/runs.ts';
 import { recordedRates, refusal } from './market.testkit.ts';
 import type { LookedSlot, UpgradeAsk, UpgradeParts, Upgrades } from './upgrade-types.ts';
@@ -246,6 +247,26 @@ describe('nothing is searched', () => {
 
     expect(answer).toMatchObject({ ok: false, error: { code: 'line-not-mapped' } });
     expect(answer.ok ? '' : answer.error.message).toContain('"Makes tea"');
+    expect(world.market.calls().search).toBe(0);
+  });
+
+  // The engine tells the same of no set of his and of the player's: squire.e2e.test.ts.
+  it.each([
+    ['no set of his own', NO_GEAR_FACTS],
+    ['a set of his own with nothing in it', { ...NO_GEAR_FACTS, itemSetId: 2 }],
+  ])('for a slot of a Squire with %s, and what to do is said', async (_, squire) => {
+    const world = upgradeWorld([worn('Gloves')], undefined, squire);
+
+    const answer = await answerOf(world, { slot: 'Squire Gloves' });
+
+    expect(answer).toEqual({
+      ok: false,
+      error: {
+        code: 'bad-arguments',
+        message:
+          'Nothing was searched: the build gives the Squire no gear of his own, so nothing of his can be weighed: put an item on him first.',
+      },
+    });
     expect(world.market.calls().search).toBe(0);
   });
 

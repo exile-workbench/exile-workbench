@@ -1,4 +1,5 @@
 // What a search is weighed by when the caller named nothing and the Squire is what the build lives by.
+import type { Refusal } from '../answers/answer.ts';
 import { damageRows, isMainSquire, squireDamageRows } from '../answers/damage.ts';
 import { HIS_OUTPUT, isHisSlot } from '../answers/squire.ts';
 import type { AnswerRow } from '../answers/value.ts';
@@ -28,12 +29,25 @@ const dealsMore = ({ outputs, facts }: Measurement): boolean => {
   return sizeOf(his) > 0 && (isMainSquire(facts) || (isAlike && sizeOf(his) > sizeOf(main)));
 };
 
+const hasGear = ({ facts: { squire } }: Measurement): boolean =>
+  squire !== undefined && squire.attributes !== null;
+
+/** Why a slot of his is not searched in a build that gives him nothing. Null = nothing is in the way. */
+export const noGearRefusal = (base: Measurement, slots: readonly string[]): Refusal | null =>
+  base.facts.squire === undefined || hasGear(base) || !slots.some(isHisSlot)
+    ? null
+    : {
+        code: 'bad-arguments',
+        message:
+          'Nothing was searched: the build gives the Squire no gear of his own, so nothing of his can be weighed: put an item on him first.',
+      };
+
 /** `slots` = those asked for by name. Null = the ruler of every other command. */
 export const squireBy = (
   base: Measurement,
   slots: readonly string[],
 ): { readonly by: By; readonly reason: SquireReason } | null => {
-  if (base.facts.squire !== undefined && slots.length > 0 && slots.every(isHisSlot)) {
+  if (hasGear(base) && slots.length > 0 && slots.every(isHisSlot)) {
     return { by: HIS_BY, reason: 'his-slot' };
   }
   return dealsMore(base) ? { by: FOR_THE_CHARACTER, reason: 'his-damage' } : null;

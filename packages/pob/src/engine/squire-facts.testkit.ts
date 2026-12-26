@@ -11,3 +11,9 @@ export const HIS_FACTS: SquireFacts = {
   },
   unmet: [],
 } as const;
+
+/** The build gives him nothing: he has no set, or the one his gem names is the player's. */
+export const NO_GEAR_FACTS: SquireFacts = {
+  ...{ itemSetId: null, itemSet: null, skill: null, disabled: null, read: [] },
+  ...{ level: null, attributes: null, unmet: [] },
+} as const;

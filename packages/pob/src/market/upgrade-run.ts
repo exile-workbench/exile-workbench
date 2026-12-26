@@ -17,7 +17,7 @@ import {
 } from './plan/slot-plan.ts';
 import type { MarketCaller } from './port.ts';
 import type { SlotLooks, SlotSearch } from './slot-looks.ts';
-import { squireBy } from './squire-by.ts';
+import { noGearRefusal, squireBy } from './squire-by.ts';
 import type { Cap, SlotRow, SpendLimit } from './types.ts';
 import { bestUniques, uniquePrices, type MeasureRows } from './uniques.ts';
 import type {
@@ -112,6 +112,10 @@ export const openRun = async (
     return measured;
   }
   const { base, control, ruler, guide: rows } = measured.value;
+  const noGear = noGearRefusal(base, slots);
+  if (noGear !== null) {
+    return { ok: false, error: noGear };
+  }
   const his = by === undefined ? squireBy(base, slots) : null;
   const chosen = his === null ? ask : { ...ask, by: his.by };
   const { cap, rates, ratesRefused } = priced.value;

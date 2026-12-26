@@ -325,10 +325,15 @@ const ratesText = (
   return `Rates: 1 divine is ${divineText(rates)}, by poe.ninja, league ${rates.league}, ${whenText(atMs, nowMs)}${old}`;
 };
 
+/** What the ids of the must lines leave out. */
+export const MUST_ASKS =
+  'asked for by the id of its explicit line where the trade site has one, so an item that has it only by an implicit or a rune is not found';
+
 const budgetText = ({ cap, must }: Upgrades): string => {
   const budget = cap === null ? 'no budget was given' : `at most ${numberText(cap.divine)} divine`;
   const lines = must.map((line) => `"${line}"`).join(' and ');
-  return `${budget}${after('; every item has ', lines)}`;
+  const asked = after(', ', lines === '' ? '' : MUST_ASKS);
+  return `${budget}${after('; every item has ', lines)}${asked}`;
 };
 
 const listed = (league: string | undefined): string =>

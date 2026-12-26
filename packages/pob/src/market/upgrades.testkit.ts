@@ -3,9 +3,10 @@ import type { AgentSearchAnswer } from '@exile-workbench/contracts';
 import { buildOf } from '../answers/answers.testkit.ts';
 import { equippedItem } from '../engine/equipped-item.testkit.ts';
 import type { EquippedItem } from '../engine/protocol.ts';
+import type { SquireFacts } from '../engine/squire-facts.ts';
 import { listingsFolder } from './listings/listings.testkit.ts';
 import type { SearchAsk } from './port.ts';
-import { page, slotWorld, type SlotWorld, type Worth } from './slot.testkit.ts';
+import { page, slotWorld, wearing, type SlotWorld, type Worth } from './slot.testkit.ts';
 import { SPEND_LIMITS, type WeightedLine } from './types.ts';
 import type { UpgradeAsk, UpgradeParts, UpgradeRun, Upgrades } from './upgrade-types.ts';
 
@@ -52,8 +53,9 @@ export const thirtyEach = (ask: SearchAsk): AgentSearchAnswer => {
 export const upgradeWorld = (
   items: readonly EquippedItem[],
   worth: (text: string) => Worth = () => ({ gain: 0 }),
+  squire?: SquireFacts,
 ): UpgradeWorld => {
-  const world = slotWorld(worth, SPEND_LIMITS.slot, items);
+  const world = slotWorld(worth, SPEND_LIMITS.slot, wearing(items, squire));
   const { time, market, engine, run } = world;
   market.search.standing(thirtyEach);
   const folder = listingsFolder();

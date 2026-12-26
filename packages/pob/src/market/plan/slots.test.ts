@@ -283,6 +283,40 @@ describe('an empty slot', () => {
     });
   });
 
+  it('of the Squire offers what PoB lets him hold, and refuses the rest', () => {
+    const tools = readPob('poe2', 'Modules/ItemTools.lua');
+    const data = readPob('poe2', 'Modules/Data.lua');
+    const weapons = data.split('\ndata.weaponTypeInfo = {')[1]?.split('\n}')[0] ?? '';
+    const melee = new Set(
+      Array.from(weapons.matchAll(/\["([^"]+)"\] = \{[^}]*melee = true/gu), ([, name]) => name),
+    );
+    // PoB's rule. Where it reads another way, the list of what is not for him is read again too.
+    expect(tools).toContain('if minionType ~= "Squire" or item.base.tags.shield then');
+    expect(tools).toContain(
+      'return item.base.weapon and info and info.melee and item.type ~= "Talisman"',
+    );
+    const canHold = ({ type, tags }: PobBase): boolean =>
+      tags.includes('shield') || (melee.has(type.split(':')[0]) && type !== 'Talisman');
+    const holds = (slot: string): readonly string[] => {
+      const fits = basesOf('poe2').filter(canHold);
+      const names = Object.entries(slotsPoe2().rows)
+        .filter(([, row]) => row.slots.includes(slot))
+        .map(([name]) => name);
+      return names.filter((name) => fits.some(({ type }) => (type.split(':')[0] ?? '') === name));
+    };
+    const offered = (slot: string) => said(slotRowOf('poe2', ask(slot))).split(', ');
+
+    expect(offered('Squire Weapon 1')).toEqual(holds('Weapon 1'));
+    expect(offered('Squire Weapon 2')).toEqual(holds('Weapon 2'));
+    expect(offered('Squire Weapon 1')).toContain('Quarterstaff');
+    expect(offered('Squire Weapon 2')).toContain('Tower Shield');
+    // The character's own hands are as they were.
+    expect(offered('Weapon 1')).toEqual(expect.arrayContaining(['Bow', 'Talisman', 'Trap']));
+    expect(said(slotRowOf('poe2', ask('Squire Weapon 1', { type: 'Bow' })))).toBe(
+      holds('Weapon 1').join(', '),
+    );
+  });
+
   it('refuses a type it does not take, and one no search is made for', () => {
     const socket = (type: string) => said(slotRowOf('poe1', ask('Jewel 7960', { type })));
 

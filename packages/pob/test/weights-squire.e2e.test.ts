@@ -2,7 +2,6 @@
 import { loadScaledMs } from '@exile-workbench/config/testing';
 import { describe, expect, it } from 'vitest';
 import type { WeightsRequest } from '../src/engine/weights-request.ts';
-import { slotsPoe2 } from '../src/market/plan/slots-poe2.ts';
 import { measuredOf, sharedEngine, type Ask } from './corpus.testkit.ts';
 import { put } from './kinds-items.testkit.ts';
 import { noGearXml, otherMainXml, squireXml } from './squire.testkit.ts';
@@ -171,8 +170,8 @@ describe("the lines PoB's file lacks", () => {
         expect(texts).toContain('+# to maximum Life');
         expect(texts).toContain('#% increased Block chance');
         expect(texts).toContain('#% increased Armour');
-        // A tower shield is of Strength alone.
-        expect(texts).not.toContain('+# to maximum Energy Shield');
+        // PoB's one tower shield of no attribute would let these in: every other one is of Strength.
+        expect(texts.filter((text) => /Energy Shield|Evasion|Parried/u.test(text))).toEqual([]);
         const life = lines.find(({ id }) => id === 'explicit.stat_3299347043');
         expect(life?.gain).toBeGreaterThan(0);
         const place = { xml, place: SHIELD, output: 'TotalEHP' };
@@ -201,15 +200,16 @@ describe("the lines PoB's file lacks", () => {
   );
 
   it(
-    'as those of every row of the slot table are found, and no slot of another kind is moved by them',
+    'as those of its five kinds of item are found, and no slot of another kind is moved by them',
     async () => {
       await onEngine('pob2', async (ask) => {
         const xml = squireXml();
         const before = await pageOf(ask, asked(xml, HIS_GLOVES));
         const said: string[] = [];
-        for (const [name, { queryModsKey: category }] of Object.entries(slotsPoe2().rows)) {
+        // Every other row has its lines in the file: slots.test.ts.
+        for (const category of ['TowerShield', 'Targe', 'CrestShield', 'Buckler', 'Quarterstaff']) {
           // The lines are looked up before the slot.
-          const why = await refusedOf(ask, asked(xml, { slot: 'Nose', category, base: name }));
+          const why = await refusedOf(ask, asked(xml, { slot: 'Nose', category, base: 'Any' }));
           said.push(...(why === 'unknown-slot: the build has no slot Nose' ? [] : [why]));
         }
 

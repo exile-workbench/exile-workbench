@@ -60,10 +60,23 @@ local function canHave(tags, mod)
 	return false
 end
 
+-- Every piece of armour a rare item stands on is of some attribute. The Golden Shield is of none.
+local function canBeRare(base)
+	if not base.tags.armour then
+		return true
+	end
+	for tag in pairs(base.tags) do
+		if tag:find("^str_") or tag:find("^dex_") or tag:find("^int_") then
+			return true
+		end
+	end
+	return false
+end
+
 local function rolledOn(type)
 	local found = { }
 	for _, base in pairs(data.itemBases) do
-		if base.type == type and not base.hidden then
+		if base.type == type and not base.hidden and canBeRare(base) then
 			for _, name in ipairs(ROLLED) do
 				for key, mod in pairs(data.itemMods[name]) do
 					if canHave(base.tags, mod) then

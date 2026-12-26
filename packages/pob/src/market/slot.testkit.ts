@@ -8,6 +8,7 @@ import {
 } from '@exile-workbench/contracts';
 import { buildOf, corpusState } from '../answers/answers.testkit.ts';
 import { isHisSlot } from '../answers/squire.ts';
+import type { SquireFacts } from '../engine/squire-facts.ts';
 import { HIS_FACTS } from '../engine/squire-facts.testkit.ts';
 import type { Change, EquippedItem, Measurement } from '../engine/protocol.ts';
 import { createMeasure } from '../measure/measure.ts';
@@ -104,11 +105,11 @@ type FakeEngine = {
 
 const DAMAGE = { own: 'CombinedDPS', his: 'Squire.CombinedDPS' } as const;
 
-/** A build with these items. One with something on the Squire has him, and he deals 20 times the damage of the character. */
-const wearing = (items: readonly EquippedItem[]): Measurement => {
+/** A build with these items. One with something on the Squire has him, and he deals 20 times the damage of the character. `squire` is for one that gives him nothing. */
+export const wearing = (items: readonly EquippedItem[], squire?: SquireFacts): Measurement => {
   const { outputs, facts } = corpusState('p2-flameblast');
   if (!items.some(({ slot }) => isHisSlot(slot))) {
-    return { outputs, facts: { ...facts, items } };
+    return { outputs, facts: { ...facts, items, ...(squire === undefined ? {} : { squire }) } };
   }
   const his = {
     ...{ [DAMAGE.his]: 20 * Number(outputs.get(DAMAGE.own)), 'Squire.TotalDPS': 1000 },
@@ -122,9 +123,8 @@ const wearing = (items: readonly EquippedItem[]): Measurement => {
 };
 
 /** An engine that knows each item by its text. The control row never waits for `hold`. */
-const engine = (worth: (text: string) => Worth, items: readonly EquippedItem[]): FakeEngine => {
-  const base = wearing(items);
-  const dealt = base.facts.squire === undefined ? DAMAGE.own : DAMAGE.his;
+const engine = (worth: (text: string) => Worth, base: Measurement): FakeEngine => {
+  const dealt = base.outputs.has(DAMAGE.his) ? DAMAGE.his : DAMAGE.own;
   const damage = Number(base.outputs.get(dealt));
   const asked: string[] = [];
   let gate: PromiseWithResolvers<undefined> | null = null;
@@ -183,7 +183,7 @@ export type SlotWorld = {
 export const slotWorld = (
   worth: (text: string) => Worth = () => ({ gain: 0 }),
   limits: SpendLimit = SPEND_LIMITS.slot,
-  items: readonly EquippedItem[] = [],
+  build: Measurement = wearing([]),
 ): SlotWorld => {
   const market = fakeMarket();
   const time = fakeClock();
@@ -194,7 +194,13 @@ export const slotWorld = (
     rates: recordedRates('poe2'),
     report: () => undefined,
   });
-  return { market, time, asker, engine: engine(worth, items), run: new AbortController() };
+  return {
+    market,
+    time,
+    asker,
+    engine: engine(worth, build),
+    run: new AbortController(),
+  };
 };
 
 type PageParts = {

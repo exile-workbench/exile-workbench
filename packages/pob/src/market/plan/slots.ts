@@ -3,7 +3,7 @@ import type { Game } from '@exile-workbench/contracts';
 import { HIS_SLOT, isHisSlot } from '../../answers/squire.ts';
 import type { AtLeastOne, SlotLookup, SlotRefusal } from '../types.ts';
 import { slotsPoe1 } from './slots-poe1.ts';
-import { slotsPoe2, type SlotTable, type TypeRow } from './slots-poe2.ts';
+import { NOT_FOR_SQUIRE, slotsPoe2, type SlotTable, type TypeRow } from './slots-poe2.ts';
 
 export type SlotAsk = {
   /** PoB's slot name, for example 'Weapon 1 Swap', or one of the Squire: 'Squire Gloves'. */
@@ -118,9 +118,11 @@ const wornRow = (search: Search, ask: SlotAsk, baseType: string): SlotLookup => 
 /** The rows an empty slot takes, beside what the other hand holds. */
 const fitting = (
   { game, rows, place }: Search,
-  { otherHand }: Pick<SlotAsk, 'otherHand'>,
+  { slot, otherHand }: Pick<SlotAsk, 'slot' | 'otherHand'>,
 ): readonly Named[] => {
-  const inSlot = rows.filter((row) => goesInto(row, place));
+  const inSlot = rows.filter(
+    (row) => goesInto(row, place) && !(isHisSlot(slot) && NOT_FOR_SQUIRE.includes(row.name)),
+  );
   const other = otherHand === undefined ? undefined : rowOfBase(rows, otherHand, []);
   if (other === undefined) {
     return inSlot;

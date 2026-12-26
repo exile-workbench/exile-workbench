@@ -5,6 +5,7 @@ import type { Refusal } from '../answers/answer.ts';
 import { basisOf, type Basis } from '../answers/basis.ts';
 import type { FileNote, PobBuild } from '../builds/build.ts';
 import { lookedSlots } from '../market/gains.ts';
+import { MUST_ASKS } from '../market/head.ts';
 import type { MarketRefusal } from '../market/port.ts';
 import { upgradesData, upgradesRows } from '../market/rows.ts';
 import type { UpgradeAsk, Upgrades } from '../market/upgrade-types.ts';
@@ -153,7 +154,7 @@ export const upgradesCommand: Command = command({
       .max(MAX_MUST)
       .optional()
       .describe(
-        'Lines every found item has to have, as the game writes them, for example "+10% to all Elemental Resistances". The number is the least that is taken',
+        `Lines every found item has to have, as the game writes them, for example "+10% to all Elemental Resistances". The number is the least that is taken. Each is ${MUST_ASKS}`,
       ),
     by: BySchema.optional(),
     top: z

@@ -2,6 +2,7 @@
 import { join } from 'node:path';
 import { loadScaledMs } from '@exile-workbench/config/testing';
 import { describe, expect, it } from 'vitest';
+import { NO_GEAR_FACTS } from '../src/engine/squire-facts.testkit.ts';
 import { gapsIn, poe2Character, corpusPassives } from './import.testkit.ts';
 import { measuredOf, outputDifferences, sharedEngine, xmlOf, type Ask } from './corpus.testkit.ts';
 import { empty, put, rune } from './kinds-items.testkit.ts';
@@ -276,10 +277,7 @@ describe('a Squire the build gives no gear', () => {
     async () => {
       const { outputs, facts } = await onEngine('pob2', async (ask) => measured(ask, noGearXml()));
 
-      expect(facts.squire).toEqual({
-        ...{ itemSetId: null, itemSet: null, skill: null, disabled: null, read: [] },
-        ...{ level: null, attributes: null, unmet: [] },
-      });
+      expect(facts.squire).toEqual(NO_GEAR_FACTS);
       expect([...outputs.keys()].filter((name) => /^(?:Squire|Minion)\./u.test(name))).toEqual([]);
       expect(facts.items.filter(({ slot }) => slot.startsWith('Squire '))).toEqual([]);
     },
@@ -292,7 +290,7 @@ describe('a Squire the build gives no gear', () => {
       const { outputs, facts } = await onEngine('pob2', async (ask) =>
         measured(ask, playersSetXml(named)),
       );
-      expect(facts.squire?.itemSet).toBeNull();
+      expect(facts.squire).toEqual(NO_GEAR_FACTS);
       expect(facts.items.filter(({ slot }) => slot.startsWith('Squire '))).toEqual([]);
       expect([...hisOutputs(outputs)]).toEqual([]);
     },
