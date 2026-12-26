@@ -10,7 +10,7 @@ import type { Broken } from './sets.ts';
 /** A floor of the caller, by PoB's name of the output. */
 export type Hold = { readonly stat: string; readonly least: number };
 
-const ELEMENTS = ['Fire', 'Cold', 'Lightning', 'Chaos'] as const;
+export const ELEMENTS = ['Fire', 'Cold', 'Lightning', 'Chaos'] as const;
 const ATTRIBUTES = ['Str', 'Dex', 'Int'] as const;
 const NOISE = 1e-9;
 /** An endless margin is only a big one: the search adds margins up. */
@@ -25,9 +25,15 @@ type RulesAsk = {
   readonly later: boolean;
 };
 
+/** What of a row the margins are read from. */
+export type Judged = Pick<Row, 'moved' | 'losses' | 'wearable'>;
+
 export type SetRules = {
-  /** How far a state is from breaking each countable rule, below 0 = broken. */
-  readonly marginsOf: (row: Pick<Row, 'moved'>) => readonly number[];
+  /**
+   * How far a state is from breaking each countable rule, below 0 = broken. The last one is for what a row calls broken, an immunity
+   * for example: it has no size, so it is less by one for each.
+   */
+  readonly marginsOf: (row: Judged) => readonly number[];
   readonly brokenBy: (row: Row) => readonly Broken[];
   /** The resistances that are at their cap now, so that they are held. */
   readonly capped: readonly string[];
@@ -66,7 +72,7 @@ const holdMargin = ({ stat, least }: Hold, outputs: Outputs): number =>
 const marginsIn = (
   now: Outputs,
   capped: readonly string[],
-  hold: readonly Hold[],
+  { hold, later }: Pick<RulesAsk, 'hold' | 'later'>,
 ): readonly Margin[] => {
   const has = (name: string): boolean => numberOf(now, name) !== null;
   return [
@@ -82,11 +88,13 @@ const marginsIn = (
         (outputs) =>
           numberOf(outputs, name) ?? 0,
     ),
-    ...ATTRIBUTES.filter((name) => has(name) && has(`Req${name}`)).map(
-      (name): Margin =>
-        (outputs) =>
-          lessBy(outputs, name, `Req${name}`),
-    ),
+    ...(later ? [] : ATTRIBUTES)
+      .filter((name) => has(name) && has(`Req${name}`))
+      .map(
+        (name): Margin =>
+          (outputs) =>
+            lessBy(outputs, name, `Req${name}`),
+      ),
     ...hold.map(
       (each): Margin =>
         (outputs) =>
@@ -95,9 +103,13 @@ const marginsIn = (
   ];
 };
 
+/** What a broken thing is known by: what it costs or asks for now is another number in every set. */
+const keyOf = (what: string): string =>
+  what.replaceAll(/\b(?<asks>which costs|which asks for) [\d.,]*\d/gu, '$<asks>');
+
 /** A row calls any fall of a resistance under its cap broken: here only one that is at its cap now is held, by its own rule. */
 const lossesHeld = (
-  { losses, wearable }: Row,
+  { losses, wearable }: Judged,
   { later }: Pick<RulesAsk, 'later'>,
 ): readonly Broken[] => {
   const isHeld = ({ breaks, kind }: Loss): boolean =>
@@ -105,7 +117,7 @@ const lossesHeld = (
   const held = losses.filter(isHeld);
   const isTold = held.some(({ kind }) => kind === 'requirement');
   return [
-    ...held.map(({ what }) => ({ what, text: what })),
+    ...held.map(({ what }) => ({ what: keyOf(what), text: what })),
     ...(wearable?.ok === false && !isTold && !later
       ? [{ what: 'requirement', text: 'an item of it cannot be worn now' }]
       : []),
@@ -119,19 +131,26 @@ const holdText = ({ stat, least }: Hold, outputs: Outputs): string => {
 
 export const setRules = ({ base, hold, later }: RulesAsk): SetRules => {
   const capped = cappedIn(base.outputs);
-  const margins = marginsIn(base.outputs, capped, hold);
+  const margins = marginsIn(base.outputs, capped, { hold, later });
+  // A set can raise the cap: a resistance that did not fall is not lost.
+  const isLost = (type: string, outputs: Outputs): boolean =>
+    missing(outputs, type) > 0 &&
+    (numberOf(outputs, `${type}Resist`) ?? 0) < (numberOf(base.outputs, `${type}Resist`) ?? 0);
   return {
     capped,
     marginsOf: (row) => {
       const outputs = outputsAfter(base, row);
-      return margins.map((margin) => Math.max(-ENDLESS, Math.min(ENDLESS, margin(outputs))));
+      return [
+        ...margins.map((margin) => Math.max(-ENDLESS, Math.min(ENDLESS, margin(outputs)))),
+        0 - lossesHeld(row, { later }).length,
+      ];
     },
     brokenBy: (row) => {
       const outputs = outputsAfter(base, row);
       return [
         ...lossesHeld(row, { later }),
         ...capped
-          .filter((type) => missing(outputs, type) > 0)
+          .filter((type) => isLost(type, outputs))
           .map((type) => ({
             what: `${type} resistance`,
             text: `${type} resistance ${numberText(missing(outputs, type))}% under its cap`,

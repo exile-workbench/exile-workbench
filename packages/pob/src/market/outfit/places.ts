@@ -1,6 +1,6 @@
 // Which slots `outfit` searches: those asked for, or the ones of a whole build with what the Squire wears where the build lives by him. And the floors of the caller held against the build.
 import type { Refusal } from '../../answers/answer.ts';
-import { isHisSlot } from '../../answers/squire.ts';
+import { HIS_SLOT_NAMES, isHisSlot } from '../../answers/squire.ts';
 import { numberOf } from '../../answers/value.ts';
 import { closest } from '../../config/closest.ts';
 import type { EquippedItem, Measurement } from '../../engine/protocol.ts';
@@ -8,7 +8,7 @@ import { wornIn } from '../plan/slot-plan.ts';
 import { squireBy } from '../squire-by.ts';
 import type { Opened } from '../upgrade-run.ts';
 import type { SlotOutcome } from '../upgrade-types.ts';
-import { chosenSlots, type Place } from '../whole-build.ts';
+import { chosenSlots, skip, type Place } from '../whole-build.ts';
 import type { Hold } from './rules.ts';
 import type { OutfitAsk } from './types.ts';
 
@@ -43,11 +43,6 @@ export const slotsOf =
 
 type Places = { readonly places: readonly Place[]; readonly skipped: readonly SlotOutcome[] };
 
-/** A weapon of the set the numbers are not measured on changes none of them. */
-const isIdle = ({ worn }: Place): boolean => worn?.use === 'other-weapon-set';
-
-const IDLE = 'it is on the weapon set that is not in use, so nothing it does is in the numbers';
-
 export const placesOf = async (
   opened: Opened,
   { slots }: Pick<OutfitAsk, 'slots'>,
@@ -61,13 +56,16 @@ export const placesOf = async (
   }
   const { places, skipped } = await chosenSlots(opened);
   const his = hisWorn(base).map((worn): Place => ({ slot: worn.slot, worn }));
+  const isHis = (slot: string): boolean => his.some((place) => place.slot === slot);
+  const empty =
+    squireBy(base, []) === null ? [] : HIS_SLOT_NAMES.filter((slot) => wornIn(slot, base) === null);
   return {
-    places: [...places.filter((place) => !isIdle(place)), ...his],
+    places: [...places, ...his],
     skipped: [
-      ...places
-        .filter(isIdle)
-        .map((place): SlotOutcome => ({ ...place, kind: 'skipped', why: IDLE })),
-      ...skipped.filter(({ slot }) => !his.some((place) => place.slot === slot)),
+      ...skipped.filter(({ slot }) => !isHis(slot)),
+      ...empty.map((slot) =>
+        skip(slot, 'it is empty: ask for it by its name, a weapon with a `type`'),
+      ),
     ],
   };
 };

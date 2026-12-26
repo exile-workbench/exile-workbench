@@ -60,14 +60,14 @@ export type OutfitStep = {
   readonly row: MeasuredRow;
 };
 
-export type OutfitOrder = {
+type OutfitOrder = {
   readonly steps: readonly OutfitStep[];
-  /** False = the tries were used up, so an order with smaller steps can exist. */
+  /** False = not every order was measured, so one with smaller steps can exist. */
   readonly isProven: boolean;
 };
 
 /** What came of a slot: how many of its listings were measured, and how many of them went into sets. */
-export type SlotCount = {
+type SlotCount = {
   readonly slot: string;
   readonly measured: number;
   readonly tried: number;
@@ -83,6 +83,8 @@ export type Missed = {
 export type Outfit = {
   readonly budget: Divine;
   readonly hold: readonly Hold[];
+  /** What cannot be worn yet was let in. */
+  readonly later: boolean;
   /** The resistances that are at their cap now, so that they are held. */
   readonly capped: readonly string[];
   /** The same of the Squire, by the least that is held. */
@@ -93,11 +95,15 @@ export type Outfit = {
   readonly missed: readonly Missed[];
   /** How many sets of several items were measured, those of the order among them. */
   readonly setsMeasured: number;
+  /** The sets one engine gave no numbers for, and why the first one. They stand in no answer. */
+  readonly withoutNumbers: { readonly count: number; readonly why: string } | null;
   /** How often a set was measured in another state, and whether that ended before every finalist was. */
   readonly inStates: {
     readonly names: readonly string[];
     readonly measured: number;
     readonly isCut: boolean;
+    /** No set is answered yet, and one that holds as the build is given waits for the other states. */
+    readonly isWaiting: boolean;
   };
   /** The build counts a planted banner, and no other state was asked for. */
   readonly countsBanner: boolean;

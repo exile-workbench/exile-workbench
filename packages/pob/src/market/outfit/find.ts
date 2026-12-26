@@ -1,5 +1,5 @@
 // The candidates of every slot from the market: each slot weighed once, then searched in rounds under several prices, so that dear and cheap items are found, and items that break something alone.
-import { DivineSchema, type Divine } from '@exile-workbench/contracts';
+import type { Divine } from '@exile-workbench/contracts';
 import { capOf } from '../cap.ts';
 import { rowFor } from '../plan/slot-plan.ts';
 import type { SlotLooks } from '../slot-looks.ts';
@@ -15,6 +15,7 @@ import {
 } from '../upgrade-run.ts';
 import type { LookedSlot, SlotOutcome } from '../upgrade-types.ts';
 import type { Place } from '../whole-build.ts';
+import { shareOf } from './sets.ts';
 import type { Missed } from './types.ts';
 
 /** From the start of the run. What is left of it goes to the measuring of the sets and the order. */
@@ -55,26 +56,21 @@ const asOne = (rounds: readonly [LookedSlot, ...LookedSlot[]], budget: Divine): 
   const all = rounds.map(({ looks }) => looks);
   const whole = rounds.filter(({ plan }) => plan.cap?.divine === budget);
   const rows = new Map(all.flatMap((looks) => looks.rows.map((row) => [row.listing.id, row])));
+  const notComparable = new Map(
+    all.flatMap((looks) => looks.notComparable.map((row) => [row.listing.id, row])),
+  );
   return {
     ...first,
     looks: {
       ...first.looks,
       looks: all.flatMap(({ looks }) => looks),
       rows: [...rows.values()],
-      notComparable: all.flatMap(({ notComparable }) => notComparable),
+      notComparable: [...notComparable.values()],
       aboveCap: whole.reduce((sum, { looks: { aboveCap } }) => sum + aboveCap, 0),
       uniques: all.findLast(({ uniques }) => uniques !== null)?.uniques ?? null,
       leftOut: all.flatMap(({ leftOut }) => leftOut),
     },
   };
-};
-
-export type SetMarket = {
-  /** Ends at the limit of the searches, or in time to measure sets. Rejects with the signal's reason. */
-  readonly run: () => Promise<void>;
-  /** One outcome a slot. `ended` = why the run ended before it, for those it did not reach. */
-  readonly outcomes: (ended: string | null) => readonly SlotOutcome[];
-  readonly missed: () => readonly Missed[];
 };
 
 type MarketAsk = {
@@ -161,7 +157,7 @@ class SlotRounds {
     const { budget, opened } = this.#ask;
     const { plan } = weighed.planned;
     const { rates } = opened.head;
-    const cap = capOf(DivineSchema.parse(budget * share), rates, opened.plan.build.game);
+    const cap = capOf(shareOf(budget, share), rates, opened.plan.build.game);
     const needs =
       keeps === 'nothing' ? plan.needs.filter(({ kind }) => kind !== 'resistance') : plan.needs;
     return {
@@ -174,7 +170,8 @@ class SlotRounds {
   }
 }
 
-class RoundSearch implements SetMarket {
+/** The searches of every slot, round by round. */
+export class SetMarket {
   readonly #ask: MarketAsk;
   readonly #slots: readonly SlotRounds[];
   readonly #missed: Missed[] = [];
@@ -184,6 +181,7 @@ class RoundSearch implements SetMarket {
     this.#slots = ask.places.map((place) => new SlotRounds(place, ask));
   }
 
+  /** Ends at the limit of the searches, or in time to measure sets. Rejects with the signal's reason. */
   async run(): Promise<void> {
     const [first, ...later] = roundsFor(this.#slots.length);
     await this.#weighAndSearch(first);
@@ -193,6 +191,7 @@ class RoundSearch implements SetMarket {
     await this.#each('the search for uniques', async (slot) => slot.searchUniques());
   }
 
+  /** One outcome a slot. `ended` = why the run ended before it, for those it did not reach. */
   outcomes(ended: string | null): readonly SlotOutcome[] {
     return this.#slots.map((slot) => slot.outcome(ended));
   }
@@ -242,5 +241,3 @@ class RoundSearch implements SetMarket {
       : null;
   }
 }
-
-export const createSetMarket = (ask: MarketAsk): SetMarket => new RoundSearch(ask);

@@ -106,6 +106,21 @@ describe('a whole build', () => {
     ]);
   });
 
+  it('leaves out the weapons of the set that is not in use, and says so', async () => {
+    const idle = worn('Weapon 1', { type: 'Wand', use: 'other-weapon-set' });
+    const world = upgradeWorld([idle, worn('Weapon 1 Swap', { type: 'Wand' })], worth);
+
+    const { slots } = await whole(world);
+
+    expect(slots.filter(({ slot }) => slot.startsWith('Weapon 1'))).toMatchObject([
+      { slot: 'Weapon 1 Swap', kind: 'looked' },
+      {
+        ...{ slot: 'Weapon 1', kind: 'skipped' },
+        why: 'it is on the weapon set that is not in use, so nothing it does is in the numbers',
+      },
+    ]);
+  });
+
   it('leaves what the Squire wears to a question of its own, and says so', async () => {
     const world = upgradeWorld([worn('Helmet'), worn('Squire Helmet')], worth);
 

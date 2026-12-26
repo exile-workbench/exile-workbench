@@ -18,8 +18,16 @@ export const isHisSlot = (slot: string): boolean => slot.startsWith(HIS_SLOT);
 /** Whether a change is of what he wears. */
 export const isOnHim = (change: Change): boolean => 'slot' in change && isHisSlot(change.slot);
 
-export const HIS_SLOTS =
-  '`Squire Weapon 1`, `Squire Weapon 2`, `Squire Helmet`, `Squire Body Armour`, `Squire Gloves`, `Squire Boots`';
+export const HIS_SLOT_NAMES = [
+  'Squire Weapon 1',
+  'Squire Weapon 2',
+  'Squire Helmet',
+  'Squire Body Armour',
+  'Squire Gloves',
+  'Squire Boots',
+] as const;
+
+export const hisSlotsText = (): string => HIS_SLOT_NAMES.map((slot) => `\`${slot}\``).join(', ');
 
 export const NO_GEAR = 'the build gives the Squire no gear of his own';
 
@@ -191,7 +199,7 @@ export const squireBasisRows = (squire: SquireBasis | undefined): readonly strin
   const { itemSet, skill, disabled, conditions } = squire;
   if (itemSet === null) {
     return [
-      `Squire: not measured, ${NO_GEAR}. A \`change\` of the kind \`item\` puts it on him: ${HIS_SLOTS}`,
+      `Squire: not measured, ${NO_GEAR}. A \`change\` of the kind \`item\` puts it on him: ${hisSlotsText()}`,
     ];
   }
   const textOf = ({ option, words, value }: SquireCondition): string => {

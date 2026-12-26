@@ -10,7 +10,7 @@ import { SPEND_LIMITS } from '../types.ts';
 import { openRun, upgradesOf, type Opened } from '../upgrade-run.ts';
 import type { SlotOutcome, UpgradeParts } from '../upgrade-types.ts';
 import { SetBook } from './book.ts';
-import { createSetMarket, type SetMarket } from './find.ts';
+import { SetMarket } from './find.ts';
 import { orderOf, type BuyOrder } from './order.ts';
 import { holdsRefusal, placesOf, slotsOf } from './places.ts';
 import { squireHolds } from './rules.ts';
@@ -56,6 +56,7 @@ class OutfitSearch {
   #tried: readonly ItemSet[] = [];
   #order: BuyOrder | null = null;
   #setsMeasured = 0;
+  #withoutNumbers: Outfit['withoutNumbers'] = null;
   #inStates = { measured: 0, isCut: false };
   #stopped: string | null = null;
 
@@ -93,7 +94,7 @@ class OutfitSearch {
     const book = this.#book;
     const { places, skipped } = await placesOf(this.#opened, this.#ask);
     this.#skipped = skipped;
-    this.#market = createSetMarket({
+    this.#market = new SetMarket({
       ...{ opened: this.#opened, places, budget: this.#ask.budget },
       startedMs: this.#startedMs,
       report: () => {
@@ -141,14 +142,17 @@ class OutfitSearch {
         }),
       );
       for (const [i, set] of sets.entries()) {
-        const own = rows.slice(i * states.length, (i + 1) * states.length);
-        if (own.length === states.length && own.every(({ status }) => status !== 'not-measured')) {
+        const own = rows
+          .slice(i * states.length, (i + 1) * states.length)
+          .filter((row) => row !== undefined);
+        if (own.length === states.length) {
           book.tell(
             set,
             states.flatMap((state, at) => (own[at] === undefined ? [] : [state.told(own[at])])),
           );
         }
       }
+      this.#countBlind(rows);
       const told = sets.filter((set) => book.toldOf(set).length > 0).length;
       this.#inStates = {
         measured: this.#inStates.measured + told * states.length,
@@ -166,7 +170,8 @@ class OutfitSearch {
     return [...(this.#market?.outcomes(ended) ?? []), ...this.#skipped];
   }
 
-  async #rowsOf(candidates: readonly Candidate[]): Promise<readonly Row[]> {
+  /** In their order, a gap for each one the run ended before. */
+  async #rowsOf(candidates: readonly Candidate[]): Promise<readonly (Row | undefined)[]> {
     const { ask, parts, run } = this.#opened;
     const measured = await parts.measure({
       ...{ build: ask.build, candidates, signal: run.signal },
@@ -176,18 +181,29 @@ class OutfitSearch {
       this.#stopped = measured.error.message;
       return [];
     }
-    return measured.value.rows;
+    // One the engine alone failed on keeps its row: the others go on.
+    return measured.value.rows.map((row) =>
+      run.signal.aborted && row.status === 'not-measured' ? undefined : row,
+    );
+  }
+
+  #countBlind(rows: readonly (Row | undefined)[]): void {
+    const blind = rows.filter((row) => row?.status === 'not-measured');
+    const why = this.#withoutNumbers?.why ?? blind[0]?.reason?.message;
+    if (blind.length > 0 && why !== undefined) {
+      this.#withoutNumbers = { count: (this.#withoutNumbers?.count ?? 0) + blind.length, why };
+    }
   }
 
   readonly #measure: MeasureSets = async (sets) => {
     const rows = await this.#rowsOf(sets.map((items) => this.#book.changedBy(items)));
     const measured = sets.flatMap((items, i) => {
       const row = rows[i];
-      return row === undefined || row.status === 'not-measured'
-        ? []
-        : [this.#book.keep(items, row)];
+      return row === undefined ? [] : [this.#book.keep(items, row)];
     });
-    this.#setsMeasured += measured.length;
+    this.#countBlind(rows);
+    this.#setsMeasured +=
+      measured.length - rows.filter((row) => row?.status === 'not-measured').length;
     this.#tell(this.#answer({ ended: null, done: false }));
     this.#opened.run.signal.throwIfAborted();
     return measured;
@@ -209,7 +225,7 @@ class OutfitSearch {
       const row = rows[i];
       const dressed: Dressed =
         row === undefined || row.reason !== null
-          ? { kind: 'not-measured', why: row?.reason.message ?? 'no row came back' }
+          ? { kind: 'not-measured', why: row?.reason.message ?? 'the run ended before it' }
           : { kind: 'measured', row, broken: book.rules.brokenBy(row).map(({ text }) => text) };
       this.#dressed.set(setKey(items), dressed);
     }
@@ -242,10 +258,17 @@ class OutfitSearch {
     const book = this.#book;
     const slots = this.#outcomes(state.ended);
     book.take(slots);
-    const { budget, hold } = this.#ask;
+    const { budget, hold, later } = this.#ask;
     const chosen = book.chosen();
     return {
-      ...{ budget, hold, capped: book.rules.capped, stopped: this.#stopped },
+      ...{
+        budget,
+        hold,
+        later,
+        withoutNumbers: this.#withoutNumbers,
+        capped: book.rules.capped,
+        stopped: this.#stopped,
+      },
       squireHeld: squireHolds(this.#opened.head.base),
       found: upgradesOf(this.#opened, slots, state),
       counts: (this.#market?.outcomes(state.ended) ?? []).map(({ slot }) => ({
@@ -258,7 +281,10 @@ class OutfitSearch {
         dressed: this.#dressed.get(setKey(set.items)) ?? null,
         states: book.toldOf(set),
       })),
-      inStates: { ...this.#inStates, names: this.#ask.alsoIn.map(({ name }) => name) },
+      inStates: {
+        ...{ ...this.#inStates, names: this.#ask.alsoIn.map(({ name }) => name) },
+        isWaiting: book.isWaiting(),
+      },
       countsBanner:
         this.#ask.alsoIn.length === 0 &&
         this.#opened.head.base.facts.config.input.get(BANNER) === true,

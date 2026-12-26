@@ -26,21 +26,46 @@ const namesOf = (set: MeasuredSet | undefined): readonly string[] =>
   (set?.items ?? []).map(({ id }) => id).toSorted(ordinal);
 
 describe('the search over sets', () => {
-  it('comes to the best of all 625 combinations, or next to it, in 24 random worlds', async () => {
-    const seeds = Array.from({ length: 24 }, (_, i) => i + 1);
+  it.each(Array.from({ length: 24 }, (_, i) => i + 1))(
+    'comes to the best of all 625 combinations in the random world %i',
+    async (seed) => {
+      const world = randomWorld(seed);
+      const best = bestOf(allSets(world).map(world.valueOf))?.score;
 
-    const reached = await Promise.all(
-      seeds.map(async (seed) => {
-        const world = randomWorld(seed);
-        const best = bestOf(allSets(world).map(world.valueOf))?.score ?? 0;
-        const found = bestOf(await searched(world))?.score ?? 0;
-        return { share: best === 0 ? 1 : found / best, asked: world.asked().length };
-      }),
+      expect(bestOf(await searched(world))?.score).toBe(best);
+      expect(world.asked().length).toBeLessThanOrEqual(LIMIT);
+    },
+  );
+
+  it('leaves the worn item in a slot of which every item breaks something', async () => {
+    const world = madeWorld([
+      [1, 2, 3].map((n) =>
+        item('Gloves', `glove${String(n)}`, { score: 0.1 * n, effects: [-1], breaks: true }),
+      ),
+      ...['Boots', 'Belt', 'Helmet', 'Amulet', 'Ring 1'].map((slot) => [
+        item(slot, slot, { divine: 0.5, score: 0.08 }),
+      ]),
+    ]);
+
+    expect(namesOf(bestOf(await searched(world)))).toEqual([
+      ...['Amulet', 'Belt', 'Boots', 'Helmet', 'Ring 1'],
+    ]);
+  });
+
+  it('fills 16 slots where 2 of the 7 items of each break something', async () => {
+    // The two that break gain most, so a search that does not see it takes one of them in nearly every slot.
+    const slots = Array.from({ length: 16 }, (_, s) =>
+      [0, 1, 2, 3, 4, 5, 6].map((i) =>
+        item(`Slot ${String(s)}`, `s${String(s)}i${String(i)}`, {
+          ...{ divine: 0.03 * (i + 1), score: 0.02 * (i + 1) },
+          ...(i < 5 ? {} : { effects: [-1], breaks: true }),
+        }),
+      ),
     );
 
-    expect(Math.max(...reached.map(({ asked }) => asked))).toBeLessThanOrEqual(LIMIT);
-    expect(Math.min(...reached.map(({ share }) => share))).toBeGreaterThan(0.95);
-    expect(reached.filter(({ share }) => share === 1).length).toBeGreaterThanOrEqual(22);
+    const best = bestOf(await searched(madeWorld(slots), { limit: 48 }));
+
+    expect((best?.score ?? 0) / (1.1 ** 16 - 1)).toBeGreaterThan(0.95);
   });
 
   it('repairs with one item what another one loses', async () => {

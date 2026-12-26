@@ -45,7 +45,10 @@ export const setKey = (items: ItemSet): string =>
 export const priceOf = (items: ItemSet): Divine =>
   DivineSchema.parse(items.reduce((sum, { divine }) => sum + divine, 0));
 
+/** A part of a price. */
+export const shareOf = (price: Divine, share: number): Divine => DivineSchema.parse(price * share);
+
 // The last digits of a sum are no price.
 const NOISE = 1e-9;
 
-export const isWithin = (price: number, budget: number): boolean => price <= budget * (1 + NOISE);
+export const isWithin = (price: Divine, budget: Divine): boolean => price <= budget * (1 + NOISE);

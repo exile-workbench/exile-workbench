@@ -66,6 +66,26 @@ describe('the order of buying', () => {
     expect(order.isProven).toBe(true);
   });
 
+  it('says that not every order was measured when a step came back with no numbers', async () => {
+    const world = madeWorld(
+      slots(item('Gloves', 'one', { score: 0.3 }), item('Boots', 'two'), item('Belt', 'three')),
+    );
+    const order = await orderOf({
+      ...{ set: world.valueOf(world.slots.flat()), known: [world.valueOf([])], limit: 60 },
+      isOk: ({ broken }) => broken.length === 0,
+      measure: async (sets) =>
+        Promise.resolve(
+          sets.map((items) => ({
+            ...{ items, score: null, margins: [0] },
+            broken: [{ what: 'not-measured', text: 'over 60 s' }],
+          })),
+        ),
+    });
+
+    expect(namesOf(order)).toEqual([['one', 'two', 'three']]);
+    expect(order.isProven).toBe(false);
+  });
+
   it('says when its tries were used up before an order was found', async () => {
     const many = Array.from({ length: 6 }, (_, i) =>
       item(`Slot ${String(i)}`, `i${String(i)}`, { score: 0.1, effects: [i === 5 ? 50 : -10] }),

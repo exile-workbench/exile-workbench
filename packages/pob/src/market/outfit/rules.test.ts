@@ -36,7 +36,7 @@ const rules = (hold: readonly Hold[] = [], more: { readonly later?: true } = {})
 const textsOf = (each: MeasuredRow, of = rules()): readonly string[] =>
   of.brokenBy(each).map(({ text }) => text);
 
-const loss = (kind: 'cap' | 'requirement' | 'cost', what: string): Loss => ({
+const loss = (kind: 'cap' | 'requirement' | 'cost' | 'immunity', what: string): Loss => ({
   ...{ breaks: true, kind, what, from: null, to: null },
 });
 
@@ -90,13 +90,58 @@ describe('what a set may not take away', () => {
   });
 });
 
+describe('a cap that was raised', () => {
+  it('is no loss while the resistance itself did not fall', () => {
+    expect(textsOf(row({ FireResist: 77, MissingFireResist: 1 }))).toEqual([]);
+    expect(textsOf(row({ MissingFireResist: 3 }))).toEqual([]);
+    expect(textsOf(row({ FireResist: 74, MissingFireResist: 4 }))).toEqual([
+      'Fire resistance 4% under its cap',
+    ]);
+  });
+});
+
+describe('what a broken thing is known by', () => {
+  it('is the same whatever it costs now', () => {
+    const known = (what: string) =>
+      rules()
+        .brokenBy(row({}, [loss('cost', what)]))
+        .map((each) => each.what);
+    const cost = (mana: number) =>
+      `not enough unreserved mana to pay for Flameblast (the main skill, which costs ${String(mana)}), Blink`;
+
+    expect(known(cost(40))).toEqual(known(cost(1052)));
+    expect(known('not enough Strength for Belt, which asks for 80')).toEqual(
+      known('not enough Strength for Belt, which asks for 95'),
+    );
+    expect(known('cannot be worn now: Ring (Squire Weapon 1)')).not.toEqual(
+      known('cannot be worn now: Ring (Squire Weapon 2)'),
+    );
+  });
+});
+
 describe('the margins', () => {
+  it('count what breaks and has no size of its own, so that the search goes round it', () => {
+    const lost = [loss('immunity', 'Immunity to Freeze'), loss('cost', 'mana')];
+
+    expect(rules().marginsOf(row({})).at(-1)).toBe(0);
+    expect(rules().marginsOf(row({}, lost)).at(-1)).toBe(-2);
+  });
+
+  it('leave out what the wearer needs when it is for later', () => {
+    const [now, later] = [rules(), rules([], { later: true })].map((of) =>
+      of.marginsOf(row({ ReqStr: 110 }, [loss('requirement', 'cannot be worn now: Belt')])),
+    );
+
+    expect(now).toEqual([10, 0, 3, -10, -1]);
+    expect(later).toEqual([10, 0, 3, 0]);
+  });
+
   it('count what stands past the cap, Spirit, the attributes over their need and the floors', () => {
     const held = rules([{ stat: 'Life', least: 1500 }]);
 
-    expect(held.marginsOf(row({}))).toEqual([10, 0, 3, 20, 500]);
+    expect(held.marginsOf(row({}))).toEqual([10, 0, 3, 20, 500, 0]);
     expect(
       held.marginsOf(row({ FireResistTotal: 60, SpiritUnreserved: -2, ReqStr: 110, Life: 1000 })),
-    ).toEqual([-15, 0, -2, -10, -500]);
+    ).toEqual([-15, 0, -2, -10, -500, 0]);
   });
 });

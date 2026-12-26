@@ -4,6 +4,8 @@ import { describe, expect, it } from 'vitest';
 import type { Refusal } from '../../answers/answer.ts';
 import { valueOf } from '../../answers/value.ts';
 import type { EquippedItem } from '../../engine/protocol.ts';
+import { NO_NUMBERS } from '../../measure/measure.ts';
+import type { Loss, Row } from '../../measure/row.ts';
 import { madeSearch, refusal } from '../market.testkit.ts';
 import type { SearchAsk } from '../port.ts';
 import { wearing, type Worth } from '../slot.testkit.ts';
@@ -12,7 +14,13 @@ import { createOutfit } from './outfit.ts';
 import { outfitRows } from './text.ts';
 import type { Outfit, OutfitAsk } from './types.ts';
 
-type Made = { readonly divine: number; readonly gain: number; readonly life?: number };
+type Made = {
+  readonly divine: number;
+  readonly gain: number;
+  readonly life?: number;
+  /** An immunity it takes away, which has no size. */
+  readonly breaks?: string;
+};
 type Shop = Readonly<Record<string, Readonly<Record<string, Made>>>>;
 
 const LIFE = Number(wearing([]).outputs.get('Life'));
@@ -50,10 +58,13 @@ const worthIn =
       (sum, { life: own = 0 }) => sum + own,
       text.startsWith('config') ? down(text) : 0,
     );
+    const losses = [...new Set(made.flatMap(({ breaks = [] }) => breaks))].map((what): Loss => ({
+      ...{ breaks: true, kind: 'immunity', what, from: null, to: null },
+    }));
     const moved = { name: 'Life', from: valueOf(LIFE), to: valueOf(LIFE + life) };
     return {
       gain: made.reduce((product, { gain }) => product * (1 + gain), 1) - 1,
-      parts: { moved: life === 0 ? [] : [moved] },
+      parts: { losses, moved: life === 0 ? [] : [moved] },
     };
   };
 
@@ -64,6 +75,8 @@ type Asked = {
   readonly down?: (ids: string) => number;
   /** The build counts a planted banner. */
   readonly banner?: true;
+  /** Which rows come back without numbers, because the engine was over its time. */
+  readonly late?: (items: number) => boolean;
   readonly before?: (world: UpgradeWorld) => void;
   /** Told with every report. */
   readonly onReport?: (soFar: Outfit, world: UpgradeWorld) => void;
@@ -84,13 +97,37 @@ const withBanner = (parts: UpgradeWorld['parts']): UpgradeWorld['parts'] => ({
   },
 });
 
+const LATE = { code: 'engine-timeout', message: 'over 60 s' } as const;
+
+/** The same parts with an engine that is too slow for some rows. */
+const withLate = (
+  parts: UpgradeWorld['parts'],
+  late: (items: number) => boolean,
+): UpgradeWorld['parts'] => ({
+  ...parts,
+  measure: async (ask) => {
+    const done = await parts.measure(ask);
+    const rowOf = (row: Row): Row => {
+      const { name, changes, marks } = row;
+      return late(changes.length)
+        ? { ...NO_NUMBERS, name, changes, marks, status: 'not-measured', reason: LATE }
+        : row;
+    };
+    return done.ok
+      ? { ok: true, value: { ...done.value, rows: done.value.rows.map(rowOf) } }
+      : done;
+  },
+});
+
 const outfit = async (asked: Asked = {}) => {
   const { shop = SHOP, items, ask = {}, before, onReport, down = () => 0, banner } = asked;
+  const { late = () => false } = asked;
   const slots = ['Gloves', 'Boots', 'Belt'];
   const world = upgradeWorld(items ?? slots.map((slot) => worn(slot)), worthIn(shop, down));
   world.market.search.standing(siteOf(shop));
   before?.(world);
-  const answer = await createOutfit(banner === true ? withBanner(world.parts) : world.parts)(
+  const parts = withLate(banner === true ? withBanner(world.parts) : world.parts, late);
+  const answer = await createOutfit(parts)(
     {
       ...{ build: world.ask.build, budget: DivineSchema.parse(3), slots },
       ...{ hold: [], alsoIn: [], later: false, top: 3, ...ask },
@@ -140,6 +177,80 @@ describe('outfit', () => {
     // An answer over its size loses its end, so the order stands before the other sets.
     expect(text.indexOf('The order to buy set 1 in')).toBeLessThan(text.indexOf('Set 2, '));
     expect(text).toMatch(/Spent on the trade site: \d+ searches/u);
+  });
+
+  it('fills the other slots when every item of one breaks what has no size', async () => {
+    const breaks = 'Immunity to Freeze';
+    const gloves: Shop[string] = Object.fromEntries(
+      Array.from({ length: 4 }, (_, i) => [
+        `glove${String(i)}`,
+        { ...{ divine: 0.05 + 0.02 * i, gain: 0.15 + 0.02 * i }, breaks },
+      ]),
+    );
+    const kinds = { Boots: 'armour.boots', Belt: 'accessory.belt', Helmet: 'armour.helmet' };
+    const more = { Amulet: 'accessory.amulet', 'Body Armour': 'armour.chest' };
+    const others = Object.entries({ ...kinds, ...more }).map(([slot, kind]) => ({ slot, kind }));
+    const made: Shop = Object.fromEntries(
+      others.map(({ slot, kind }) => {
+        const id = slot.replaceAll(' ', '');
+        const items = {
+          [`${id}0`]: { divine: 0.1, gain: 0.05 },
+          [id]: { divine: 0.4, gain: 0.08 },
+        };
+        return [kind, items];
+      }),
+    );
+    const { answer } = await outfit({
+      shop: { 'armour.gloves': gloves, ...made },
+      ask: { slots: ['Gloves', ...others.map(({ slot }) => slot)] },
+    });
+
+    expect(idsIn(valueIn(answer))[0]).toBe('best: Boots, Belt, Helmet, Amulet, BodyArmour');
+  });
+
+  it('goes on when a set comes back without numbers, and says how many did', async () => {
+    const value = valueIn((await outfit({ late: (items) => items === 3 })).answer);
+
+    expect(idsIn(value)[0]).toBe('best: strong, quick');
+    expect(value.order?.steps.map(({ items }) => items.length)).toEqual([1, 1]);
+    // Two gloves by two boots, each with the belt.
+    expect(textOf(value)).toContain(
+      '4 sets got no numbers from Path of Building and are left out, the first one because over 60 s',
+    );
+  });
+
+  it('says that the best sets wait for the other states, and not that there is none', async () => {
+    const down = { kind: 'config', option: 'bannerPlanted', value: false } as const;
+    const lines: string[] = [];
+    await outfit({
+      ask: { alsoIn: [{ name: 'bannerPlanted = false', changes: [down] }] },
+      onReport: (soFar) => {
+        lines.push(textOf(soFar).split('\n')[0] ?? '');
+      },
+    });
+
+    expect(new Set(lines)).toContain(
+      'No set for at most 3 divine yet: the best ones are not measured in the other states yet',
+    );
+    expect(lines.filter((line) => line.includes('none is better'))).toEqual([]);
+  });
+
+  it('says that the needs of the wearer are not kept when it is for later', async () => {
+    const [now, later] = await Promise.all([outfit(), outfit({ ask: { later: true } })]);
+
+    expect(textOf(valueIn(now.answer))).toContain('Every set keeps: what its wearer needs to wear');
+    expect(textOf(valueIn(later.answer))).toContain('Every set keeps: Spirit and the other costs');
+    expect(textOf(valueIn(later.answer))).toContain(
+      'What its wearer needs to wear it is not kept: `later` lets in what cannot be worn yet',
+    );
+  });
+
+  it('says how old a listing is, and what a search by single gains can miss', async () => {
+    const text = textOf(valueIn((await outfit()).answer));
+
+    const gloves = text.split('\n').find((line) => line.includes('- Gloves: '));
+    expect(gloves).toMatch(/; (?:when it was )?listed /u);
+    expect(text).toContain('items that gain nothing alone and much together can be missed');
   });
 
   it('keeps a floor by another item, and buys that one first', async () => {
@@ -246,7 +357,7 @@ describe('outfit', () => {
       },
     });
 
-    expect(textOf(valueIn(answer))).toMatch(/In no set, the price cannot be compared: \d+ items/u);
+    expect(textOf(valueIn(answer))).toContain('In no set, the price cannot be compared: 3 items');
   });
 
   it('answers the best measured so far when it is cut short, and says so', async () => {
@@ -313,6 +424,9 @@ describe('outfit', () => {
     const value = valueIn(answer);
 
     expect(value.counts.map(({ slot }) => slot)).toContain('Squire Gloves');
+    expect(textOf(value)).toContain(
+      'Not searched: Squire Weapon 1, Squire Weapon 2, Squire Helmet, Squire Body Armour, Squire Boots: it is empty',
+    );
     expect(value.found.bySquire).toBe('his-and-own');
     expect(value.found.ruler.stats.map(({ stat }) => stat)).toEqual(
       expect.arrayContaining(['TotalEHP', 'Squire.CombinedDPS', 'Squire.TotalEHP']),

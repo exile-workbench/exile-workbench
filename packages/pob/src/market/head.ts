@@ -339,7 +339,7 @@ const budgetText = ({ cap, must }: Upgrades): string => {
 const listed = (league: string | undefined): string =>
   `listings with an instant buyout only${after(', league ', league ?? '')}`;
 
-const countText = (count: number, one: string, many: string): string =>
+export const countText = (count: number, one: string, many: string): string =>
   `${String(count)} ${count === 1 ? one : many}`;
 
 const BY_SQUIRE = {

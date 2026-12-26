@@ -59,11 +59,11 @@ const shownIn = (answer: Upgrades, parts: TextParts): Shown => {
   return { answer, parts, of: (row) => byKey.get(keyOf(row)) };
 };
 
-const handleText = (shown: ShownParts | undefined): string => {
-  if (shown === undefined) {
+export const handleText = (handle: ShownParts['handle'] | null | undefined): string => {
+  if (handle === null || handle === undefined) {
     return 'no handle yet';
   }
-  return shown.handle.ok ? `handle ${shown.handle.value}` : `no handle, ${shown.handle.error}`;
+  return handle.ok ? `handle ${handle.value}` : `no handle, ${handle.error}`;
 };
 
 /** The price, the age, the handle and the search of a listing. */
@@ -72,7 +72,7 @@ const listingText = (row: Placed, { of, parts, answer }: Shown): string =>
     ...(answer.scope === 'all' ? [row.slot] : []),
     `asks ${askedText(row.listing.price)}`,
     listedText(row.listing.listedAt, parts.nowMs),
-    handleText(of(row)),
+    handleText(of(row)?.handle),
     `from ${lookText(row.look)}`,
   ].join('; ');
 
@@ -293,7 +293,7 @@ const bestText = (gain: SlotGain, shown: Shown): string => {
     broken.length === 0
       ? 'and breaks nothing that Path of Building checks'
       : `but it breaks something: ${broken.join('; ')}`;
-  return `${slot}: the best measured listing is ${titleOf(gain)}, ${changeText(gain.score)} by the score as it reads, asks ${askedText(listing.price)}, ${handleText(shown.of(gain))}, ${safe}`;
+  return `${slot}: the best measured listing is ${titleOf(gain)}, ${changeText(gain.score)} by the score as it reads, asks ${askedText(listing.price)}, ${handleText(shown.of(gain)?.handle)}, ${safe}`;
 };
 
 /** The answer itself, on one line. */

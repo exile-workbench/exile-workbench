@@ -7,7 +7,7 @@ import type { MeasuredListing } from '../slot-looks.ts';
 import type { LookedSlot, SlotOutcome } from '../upgrade-types.ts';
 import { fewOf } from './candidates.ts';
 import { chosenSets } from './choose.ts';
-import { setRules, squireHolds, type SetRules } from './rules.ts';
+import { setRules, squireHolds, type Judged, type SetRules } from './rules.ts';
 import { isWithin, priceOf, setKey, type ItemSet, type MeasuredSet, type SetItem } from './sets.ts';
 import type { SetState, StateTold } from './states.ts';
 import type { OutfitAsk } from './types.ts';
@@ -41,6 +41,8 @@ export class SetBook {
   readonly states: readonly SetState[];
   /** The margins of the build as it is: first those of the state as given, then the guessed ones of the others. */
   readonly now: readonly number[];
+  /** How many of them are of the state as given. */
+  readonly #own: number;
   readonly #ask: BookAsk['ask'];
   /** What the build breaks already: no step of the order can answer for it. */
   readonly #brokenNow: ReadonlySet<string>;
@@ -61,13 +63,14 @@ export class SetBook {
       ...{ base, later: ask.later },
       hold: [...ask.hold, ...squireHolds(base)],
     });
+    this.#own = this.rules.marginsOf(control).length;
     this.now = this.#marginsOf(control);
     const broken = this.rules.brokenBy(control);
     this.#brokenNow = new Set(broken.map(({ what }) => what));
     this.#sets.set(setKey([]), { items: [], score: 0, margins: this.now, broken });
   }
 
-  #marginsOf(row: Pick<Row, 'moved'>): readonly number[] {
+  #marginsOf(row: Judged): readonly number[] {
     return [...this.rules.marginsOf(row), ...this.states.flatMap((state) => state.marginsOf(row))];
   }
 
@@ -178,15 +181,19 @@ export class SetBook {
     return chosenSets(this.known().filter(isAnswered), this.#ask);
   }
 
+  /** None is answered yet, and one that holds as the build is given waits for the other states. */
+  isWaiting(): boolean {
+    return this.chosen().length === 0 && chosenSets(this.known(), this.#ask).length > 0;
+  }
+
   /** The sets that would be answered and wait for the other states. One that is likely to break something there comes after them, when it scores more than the best that holds. */
   unproven(): readonly MeasuredSet[] {
     if (this.states.length === 0) {
       return [];
     }
     const isWaiting = ({ items }: MeasuredSet): boolean => !this.#told.has(setKey(items));
-    const own = this.rules.marginsOf({ moved: [] }).length;
     const isLikely = ({ margins }: MeasuredSet): boolean =>
-      margins.slice(own).every((margin) => margin >= -1e-9);
+      margins.slice(this.#own).every((margin) => margin >= -1e-9);
     const known = this.known();
     const likely = known.filter((set) => !isWaiting(set) || isLikely(set));
     const finalists = chosenSets(likely, this.#ask);

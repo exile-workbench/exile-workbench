@@ -1,13 +1,22 @@
 // @layer unit. The command `outfit`: its arguments, its answer through a held run, and a market that let nothing through.
 import { describe, expect, it } from 'vitest';
 import { refusal } from '../market/market.testkit.ts';
+import { page } from '../market/slot.testkit.ts';
+import type { Bench } from './commands.testkit.ts';
 import { marketCommands } from './upgrades.testkit.ts';
 
 const ARGS = { slots: ['Ring 1'], budget: 3 } as const;
 
+/** Every search finds three items, the first of them the good one. */
+const fewCommands = (): Bench => {
+  const t = marketCommands();
+  t.market.market.search.standing(() => page('few', { total: 3 }));
+  return t;
+};
+
 describe('outfit', () => {
   it('names the best set with its handles, and says what its numbers stand on', async () => {
-    const t = marketCommands();
+    const t = fewCommands();
     const text = await t.text('outfit', { build_id: await t.load(), ...ARGS });
 
     expect(text).toMatch(
@@ -18,7 +27,7 @@ describe('outfit', () => {
   });
 
   it('measures a set in the other states that are asked for, and refuses one that cannot be made', async () => {
-    const t = marketCommands();
+    const t = fewCommands();
     const id = await t.load();
     const text = async (option: string) =>
       t.text('outfit', {
@@ -35,12 +44,12 @@ describe('outfit', () => {
   });
 
   it('answers what is ready past its wait, and `run` the rest', async () => {
-    const t = marketCommands();
+    const t = fewCommands();
     const held = t.market.market.search.hold();
     const first = t.text('outfit', { build_id: await t.load(), ...ARGS, wait_s: 5 });
-    await expect.poll(held.waiting).toBe(1);
+    await expect.poll(held.waiting, { interval: 1 }).toBe(1);
     held.letGo();
-    await expect.poll(held.waiting).toBe(1);
+    await expect.poll(held.waiting, { interval: 1 }).toBe(1);
     await t.advance(5000);
     const early = await first;
 
@@ -52,7 +61,7 @@ describe('outfit', () => {
   });
 
   it('needs a budget, and refuses when the market let no search through', async () => {
-    const t = marketCommands();
+    const t = fewCommands();
     t.market.market.search.standing(() => refusal('bank', { retryAfterS: 120 }));
     const id = await t.load();
 

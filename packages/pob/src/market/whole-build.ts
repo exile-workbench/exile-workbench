@@ -29,7 +29,7 @@ const DEEPER = 3;
 export type Place = Pick<SlotOutcome, 'slot' | 'worn'>;
 type Skipped = Extract<SlotOutcome, { readonly kind: 'skipped' }>;
 
-const skip = (slot: string, why: string, worn: EquippedItem | null = null): Skipped => ({
+export const skip = (slot: string, why: string, worn: EquippedItem | null = null): Skipped => ({
   ...{ slot, worn, kind: 'skipped', why },
 });
 
@@ -50,6 +50,8 @@ const leastMissed = (items: readonly EquippedItem[], rows: readonly Row[]): Equi
   }, null);
   return items.find(({ slot }) => slot === best?.name) ?? items[0] ?? null;
 };
+
+const IDLE = 'it is on the weapon set that is not in use, so nothing it does is in the numbers';
 
 type Chosen = { readonly places: readonly Place[]; readonly skipped: readonly Skipped[] };
 
@@ -74,15 +76,17 @@ export const chosenSlots = async ({ ask, run, parts, plan }: Opened): Promise<Ch
   const jewel = leastMissed(jewels, rows);
   const worn = (slot: string): Place => ({ slot, worn: wornIn(slot, base) });
   const weapons = WEAPONS.map(worn);
+  const idle = weapons.filter((place) => place.worn?.use === 'other-weapon-set');
   const left = [...rings, ...jewels].filter((item) => item !== ring && item !== jewel);
   return {
     places: [
-      ...weapons.filter((place) => place.worn !== null),
+      ...weapons.filter((place) => place.worn !== null && !idle.includes(place)),
       ...ARMOUR.map(worn),
       worn(ring?.slot ?? freeRing ?? 'Ring 1'),
       ...(jewel === null ? [] : [worn(jewel.slot)]),
     ],
     skipped: [
+      ...idle.map(({ slot, worn: item }) => skip(slot, IDLE, item)),
       ...weapons
         .filter((place) => place.worn === null)
         .map(({ slot }) => skip(slot, 'it is empty: ask for it by its name with a `type`')),

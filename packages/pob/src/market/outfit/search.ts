@@ -1,6 +1,14 @@
 // The search over sets: a guess on paper from the items measured alone, then rounds of one or two changes to the best measured sets, for the whole budget and for a cheaper one. Every set it answers was measured whole.
-import type { Divine } from '@exile-workbench/contracts';
-import { isWithin, setKey, type ItemSet, type MeasuredSet, type MeasureSets } from './sets.ts';
+import { DivineSchema, type Divine } from '@exile-workbench/contracts';
+import {
+  isWithin,
+  priceOf,
+  setKey,
+  shareOf,
+  type ItemSet,
+  type MeasuredSet,
+  type MeasureSets,
+} from './sets.ts';
 import { CHEAPER_PRICE } from './choose.ts';
 
 /** How many sets go to the engines together. */
@@ -37,7 +45,7 @@ type SearchAsk = {
 /** A choice for one slot: the worn item at 0, then the candidates. `worth` starts as the item's own score and is corrected by what is measured. */
 type Option = {
   readonly id: string | null;
-  readonly divine: number;
+  readonly divine: Divine;
   readonly effects: readonly number[];
   worth: number;
 };
@@ -46,7 +54,7 @@ type Option = {
 type Choice = readonly number[];
 type Guess = {
   readonly pick: Choice;
-  readonly divine: number;
+  readonly divine: Divine;
   readonly score: number;
   readonly margins: readonly number[];
 };
@@ -77,7 +85,7 @@ class SetSearch {
     this.#ask = ask;
     const { slots, margins, known } = ask;
     this.#options = slots.map((items) => [
-      { id: null, divine: 0, effects: margins.map(() => 0), worth: 0 },
+      { id: null, divine: priceOf([]), effects: margins.map(() => 0), worth: 0 },
       ...items.map(({ id, divine, effects, score }) => ({ id, divine, effects, worth: score })),
     ]);
     const all = slots.flat();
@@ -127,7 +135,7 @@ class SetSearch {
     }
     this.#parents.set(pick.join(), {
       ...{ pick, score: set.score, margins: set.margins, isOk: set.broken.length === 0 },
-      divine: set.items.reduce((sum, { divine }) => sum + divine, 0),
+      divine: priceOf(set.items),
     });
   }
 
@@ -154,9 +162,10 @@ class SetSearch {
     );
   }
 
-  /** The guess with other options in some slots, null when two slots would share a listing or the budget is passed. */
-  #moved(from: Guess, moves: readonly Move[], budget: number): Guess | null {
-    let { divine, score } = from;
+  /** The guess with other options in some slots, null when two slots would share a listing or the budget is passed. `budget` null = any price. */
+  #moved(from: Guess, moves: readonly Move[], budget: Divine | null): Guess | null {
+    let { score } = from;
+    let sum: number = from.divine;
     const margins = [...from.margins];
     for (const { slot, to } of moves) {
       const [before, now] = [
@@ -166,13 +175,15 @@ class SetSearch {
       if (before === undefined || now === undefined) {
         return null;
       }
-      divine += now.divine - before.divine;
+      sum += now.divine - before.divine;
       score += now.worth - before.worth;
       for (const i of margins.keys()) {
         margins[i] = (margins[i] ?? 0) + (now.effects[i] ?? 0) - (before.effects[i] ?? 0);
       }
     }
-    if (!isWithin(divine, budget)) {
+    // The last digits of a sum can fall under nothing.
+    const divine = DivineSchema.parse(Math.max(0, sum));
+    if (budget !== null && !isWithin(divine, budget)) {
       return null;
     }
     const pick = withMoves(from.pick, moves);
@@ -188,7 +199,7 @@ class SetSearch {
   #starts(): readonly Guess[] {
     const { budget, margins } = this.#ask;
     let states: readonly Guess[] = [
-      { pick: this.#options.map(() => 0), divine: 0, score: 0, margins },
+      { pick: this.#options.map(() => 0), divine: priceOf([]), score: 0, margins },
     ];
     for (const [slot, options] of this.#options.entries()) {
       states = this.#fewer(
@@ -201,7 +212,7 @@ class SetSearch {
     const chosen = new Map<string, Guess>();
     for (const { share, sets } of STARTS) {
       const fits = ranked.filter(
-        ({ pick, divine }) => this.#isNew(pick) && isWithin(divine, budget * share),
+        ({ pick, divine }) => this.#isNew(pick) && isWithin(divine, shareOf(budget, share)),
       );
       for (const guess of fits.filter(({ pick }) => !chosen.has(pick.join())).slice(0, sets)) {
         chosen.set(guess.pick.join(), guess);
@@ -233,7 +244,7 @@ class SetSearch {
   }
 
   /** The best measured set that breaks nothing, within a price. One that is likely to break something in another state stands behind. */
-  #bestWithin(price: number): readonly Parent[] {
+  #bestWithin(price: Divine): readonly Parent[] {
     return [...this.#parents.values()]
       .filter(({ isOk, divine }) => isOk && isWithin(divine, price))
       .map((parent) => ({ parent, value: this.#valueOf(parent) }))
@@ -244,10 +255,10 @@ class SetSearch {
   }
 
   /** The two budgets that are searched: the whole one, and that of a clearly cheaper set. */
-  #levels(): readonly number[] {
+  #levels(): readonly Divine[] {
     const { budget } = this.#ask;
     const [best] = this.#bestWithin(budget);
-    return [budget, CHEAPER_PRICE * (best?.divine ?? budget)];
+    return [budget, shareOf(best?.divine ?? budget, CHEAPER_PRICE)];
   }
 
   #reached(): readonly number[] {
@@ -281,7 +292,7 @@ class SetSearch {
   }
 
   /** The best that hold, and the best that break something: one more change can repair it. */
-  #parentsFor(price: number): readonly Parent[] {
+  #parentsFor(price: Divine): readonly Parent[] {
     const broken = [...this.#parents.values()]
       .filter(({ isOk, divine }) => !isOk && isWithin(divine, price))
       .toSorted((a, b) => this.#valueOf(b) - this.#valueOf(a))
@@ -289,17 +300,17 @@ class SetSearch {
     return [...this.#bestWithin(price).slice(0, PARENTS), ...broken];
   }
 
-  #childrenOf(parent: Parent, price: number): readonly Child[] {
+  #childrenOf(parent: Parent, price: Divine): readonly Child[] {
     const moves = this.#options.flatMap((options, slot) =>
       options.flatMap((_, to) => (to === parent.pick[slot] ? [] : [{ slot, to }])),
     );
-    const childOf = (made: readonly Move[], budget: number): readonly Child[] => {
+    const childOf = (made: readonly Move[], budget: Divine | null): readonly Child[] => {
       const guess = this.#moved(parent, made, budget);
       return guess === null ? [] : [{ guess, from: parent.pick, value: this.#valueOf(guess) }];
     };
     // The first of a pair can pass the budget alone: the second one frees it.
     const first = moves
-      .flatMap((move) => childOf([move], Infinity).map(({ value }) => ({ move, value })))
+      .flatMap((move) => childOf([move], null).map(({ value }) => ({ move, value })))
       .toSorted((a, b) => b.value - a.value)
       .slice(0, FIRST_OF_PAIR);
     return [

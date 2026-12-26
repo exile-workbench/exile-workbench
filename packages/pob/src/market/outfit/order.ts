@@ -4,7 +4,7 @@ import { setKey, type ItemSet, type MeasuredSet, type MeasureSets, type SetItem 
 /** The next items that are measured at once, the best alone first. */
 const AT_ONCE = 4;
 
-export type BuyStep = {
+type BuyStep = {
   /** More than one = they are changed together. */
   readonly items: ItemSet;
   /** The build with everything bought so far. */
@@ -13,7 +13,7 @@ export type BuyStep = {
 
 export type BuyOrder = {
   readonly steps: readonly BuyStep[];
-  /** False = the tries were used up, so an order with smaller steps can exist. */
+  /** False = not every order was measured, so one with smaller steps can exist. */
   readonly isProven: boolean;
 };
 
@@ -50,6 +50,8 @@ class OrderSearch {
   #longest: readonly BuyStep[] = [];
   #left: number;
   #isCut = false;
+  /** A step came back with no numbers: whether it holds is not known. */
+  #isBlind = false;
 
   constructor(ask: OrderAsk) {
     this.#ask = ask;
@@ -69,7 +71,7 @@ class OrderSearch {
         return { steps, isProven };
       }
       const group = await this.#smallestGroup(steps, rest);
-      isProven = isProven && !this.#isCut;
+      isProven = isProven && !this.#isCut && !this.#isBlind;
       steps = [...steps, group];
     }
   }
@@ -128,6 +130,7 @@ class OrderSearch {
     const measured = taken.length === 0 ? [] : await this.#ask.measure(taken);
     this.#left -= measured.length;
     this.#isCut = this.#isCut || measured.length < fresh.length;
+    this.#isBlind = this.#isBlind || measured.some(({ score }) => score === null);
     for (const set of measured) {
       this.#known.set(setKey(set.items), set);
     }

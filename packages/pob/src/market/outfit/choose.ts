@@ -1,6 +1,6 @@
 // Which of the measured sets are answered: the best for the budget, a clearly cheaper one that keeps most of its gain, then others that are cheaper or better than every set beside them.
 import type { Divine } from '@exile-workbench/contracts';
-import { isWithin, priceOf, type MeasuredSet } from './sets.ts';
+import { isWithin, priceOf, shareOf, type MeasuredSet } from './sets.ts';
 
 /** Of the best set's price: at most this much is clearly cheaper. */
 export const CHEAPER_PRICE = 0.6;
@@ -49,7 +49,7 @@ export const chosenSets = (
   const [cheaper] = rest
     .filter(
       ({ score, price }) =>
-        isWithin(price, best.price * CHEAPER_PRICE) && score > best.score * MOST_OF_GAIN,
+        isWithin(price, shareOf(best.price, CHEAPER_PRICE)) && score > best.score * MOST_OF_GAIN,
     )
     .toSorted((a, b) => kept(b) - kept(a));
   const others = rest.filter((each) => each !== cheaper);

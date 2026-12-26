@@ -4,7 +4,7 @@ import { numberOf, valueOf } from '../../answers/value.ts';
 import type { Change, Measurement, Outputs } from '../../engine/protocol.ts';
 import type { MeasuredRow, Row } from '../../measure/row.ts';
 import { outputsAfter } from '../plan/slot-plan.ts';
-import { setRules, squireHolds, type Hold, type SetRules } from './rules.ts';
+import { ELEMENTS, setRules, squireHolds, type Hold, type SetRules } from './rules.ts';
 import type { Broken } from './sets.ts';
 
 /** PoB's config option of both games (`vendor/pob2/src/Modules/ConfigOptions.lua:203`). */
@@ -32,8 +32,6 @@ type StateAsk = {
   readonly hold: readonly Hold[];
   readonly later: boolean;
 };
-
-const RESISTANCES = ['Fire', 'Cold', 'Lightning', 'Chaos'] as const;
 
 /** A floor the build does not reach in the state now is the number it has there. */
 const reachedNow = (hold: readonly Hold[], outputs: Outputs): readonly Hold[] =>
@@ -67,7 +65,7 @@ export class SetState {
     this.#rules = setRules({ base: there, hold: held, later });
     this.#brokenNow = new Set(this.#rules.brokenBy({ ...row, moved: [] }).map(({ what }) => what));
     this.#figures = [
-      ...new Set([...RESISTANCES.map((type) => `${type}Resist`), ...held.map(({ stat }) => stat)]),
+      ...new Set([...ELEMENTS.map((type) => `${type}Resist`), ...held.map(({ stat }) => stat)]),
     ];
   }
 
@@ -81,7 +79,9 @@ export class SetState {
         guessed.set(name, now + value - before);
       }
     }
-    return this.#rules.marginsOf({ moved: movedBetween(this.#now, guessed) });
+    // What has no size is counted in the state as given, and here only once it is measured.
+    const moved = movedBetween(this.#now, guessed);
+    return this.#rules.marginsOf({ moved, losses: [], wearable: null });
   }
 
   /** `row` = the set and the changes of the state together, told against the build as it is given. */
