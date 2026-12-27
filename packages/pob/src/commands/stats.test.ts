@@ -23,9 +23,12 @@ const life = (): number => {
 };
 
 describe('stats', () => {
-  it('without names is the headline on its basis', async () => {
+  it('without names is the headline, its figures first and its basis under them', async () => {
     const text = await ask({});
-    expect(text).toContain('What these numbers stand on:');
+    expect(text).toMatch(/^Warnings:\n(?:- .*\n)+\nDamage:\n- .*: [\d,]+/u);
+    expect(text.indexOf('What these numbers stand on:')).toBeGreaterThan(
+      text.indexOf('Resistances:'),
+    );
     expect(text).toContain('Lightning Arrow, everything the skill does per second: ');
     expect(text).toContain('Resistances:');
   });
@@ -72,7 +75,9 @@ describe('stats by name', () => {
     const text = await ask({ names });
     expect(text.length).toBeLessThanOrEqual(TEXT_LIMIT);
     expect(text).toMatch(/PoB does not compute NoSuchOutput0 here/u);
-    expect(text).toMatch(/rows left out: \d+ of \d+\. To see them: fewer `names` in one call$/u);
+    expect(text).toMatch(
+      /rows left out: \d+ of \d+\. To see them: fewer `names` in one call\n\nWhat these numbers stand on:\n[\s\S]*Enemy: level/u,
+    );
     expect(text).toContain('The closest names were not searched, ask fewer in one call');
     expect(await ask({ names: [...names, 'one more'] })).toMatch(/^bad-arguments: .*names/u);
   });

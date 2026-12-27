@@ -185,16 +185,23 @@ const runeGaps = ({ prepared, came }: Compared): readonly Gap[] =>
         }));
       });
 
-const lineGaps = ({ prepared, came }: Compared): readonly Gap[] =>
-  askedOf(prepared).flatMap(({ thing }) =>
-    (slotItem(came, thing)?.lines ?? [])
+/** Two worn copies of one item have one gap a line, with the slots of both. */
+const lineGaps = ({ prepared, came }: Compared): readonly Gap[] => {
+  const unread = askedOf(prepared).flatMap(({ thing }) => {
+    const { slot = '', lines = [] } = slotItem(came, thing) ?? {};
+    return lines
       .filter(({ understood }) => !understood)
-      .map(({ text }): Gap => ({
-        kind: 'line',
-        what: `"${shown(text)}" of ${titleOf(thing)}`,
-        reason: 'Path of Building does not understand the line, it counts for nothing',
-      })),
-  );
+      .map(({ text }) => ({ what: `"${shown(text)}" of ${titleOf(thing)}`, slot }));
+  });
+  return [...Map.groupBy(unread, ({ what }) => what)].map(([what, same]): Gap => {
+    const slots = [...new Set(same.map(({ slot }) => slot))];
+    return {
+      kind: 'line',
+      what: slots.length === 1 ? what : `${what} in ${slots.join(' and ')}`,
+      reason: 'Path of Building does not understand the line, it counts for nothing',
+    };
+  });
+};
 
 const supportsOf = (prepared: Prepared, skill: string): readonly string[] =>
   prepared.game === 'poe1'
