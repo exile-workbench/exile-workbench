@@ -71,19 +71,37 @@ const timeOf = (answer: PriceDoorAnswer, nowMs: number): number =>
 
 const WHY_NONE = {
   'no-market': { code: 'no-market', text: 'nothing comparable is listed' },
-  insufficient_data: { code: 'too-few-asks', text: 'too few comparable asks for a price' },
   'no-mods': { code: 'nothing-to-search', text: 'no line of it can be searched' },
 } as const;
 
+/** The asks found set no price: the door's own reasons, and the two groups where identical copies stand apart. */
+const asksSetNone = (
+  answer: PriceDoorAnswer,
+): Pick<NotPriced, 'text'> & { readonly code: 'too-few-asks' | 'identical-asks' } => {
+  const why = answer.warnings.join('; ');
+  const identical = 'identical' in answer ? answer.identical : undefined;
+  if (identical === undefined) {
+    return { code: 'too-few-asks', text: `too few comparable asks for a price: ${why}` };
+  }
+  const { asks, unit, similar } = identical;
+  const [low, high] = [numberText(similar.low), numberText(similar.high)];
+  const range = low === high ? low : `${low} to ${high}`;
+  return {
+    code: 'identical-asks',
+    text: `${why}; identical copies ask ${asks.map(numberText).join(', ')} ${unit}, similar items ${range} ${similar.unit}`,
+  };
+};
+
 /** No price is a reason in words, never a worth of nothing. */
-const noPrice = ({ status, spend }: PriceDoorAnswer, { notSearched }: AskedItem): NotPriced => {
+const noPrice = (answer: PriceDoorAnswer, { notSearched }: AskedItem): NotPriced => {
+  const { status, spend } = answer;
   const lines = notSearched?.length === 0 ? '' : `, ${linesText(notSearched)}`;
   if (status === 'ok') {
     const text = `the price door answered with no amount${lines}`;
     const refusal = { ok: false, kind: 'other', text, retryAfterS: null, spend } as const;
     return { kind: 'not-priced', code: 'refused', text, refusal };
   }
-  const { code, text } = WHY_NONE[status];
+  const { code, text } = status === 'insufficient_data' ? asksSetNone(answer) : WHY_NONE[status];
   return { kind: 'not-priced', code, text: `${text}${lines}` };
 };
 

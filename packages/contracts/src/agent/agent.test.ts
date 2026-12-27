@@ -72,6 +72,7 @@ describe('agent doors', () => {
       'unidentified',
       'uniqueCandidates',
       'lowerRolls',
+      'identical',
     ]);
   });
 

@@ -109,6 +109,32 @@ describe('price answers', () => {
     },
   );
 
+  it('a PoE2 answer with identical asks that set no price names both groups in their units, one without them does not', async () => {
+    const info = { reason: 'dear', asks: [4, 5, 10], low: 26, high: 152, unit: 'exalted' } as const;
+    const ran = async (shown: Partial<PriceAnswer['shown']>) => {
+      const value = { ...answerOf('poe2'), shown: { ...SHOWN, ...shown } };
+      const door = harness({ answer: async () => Promise.resolve({ ok: true, value }) });
+      const got = await runAgentPrice(
+        door.deps,
+        { itemText: 'x', purpose: 'p', game: 'poe2' },
+        SIGNAL,
+      );
+      return got.ok ? got.answer : null;
+    };
+
+    const named = await ran({ unit: 'divine', info });
+
+    expect(named).toMatchObject({
+      identical: {
+        asks: [4, 5, 10],
+        unit: 'divine',
+        similar: { low: 26, high: 152, unit: 'exalted' },
+      },
+    });
+    expect(AgentPriceItemAnswerSchema.safeParse(named).success).toBe(true);
+    expect(await ran({})).not.toHaveProperty('identical');
+  });
+
   it('a PoE2 answer keeps game, rates and ratesFrom as the run carried them, a PoE1 answer has none, both without shown', async () => {
     const poe2 = harness({
       answer: async () => Promise.resolve({ ok: true, value: answerOf('poe2') }),

@@ -5,7 +5,15 @@ import type { LineMark } from '../../engine/protocol.ts';
 import { recordedPrice, refusal } from '../market.testkit.ts';
 import { handleText, priceText } from './answer.ts';
 import { priceHandle, priceOne } from './one-item.ts';
-import { headhunter, itemOf, NOW_MS, priceDesk, stored } from './price.testkit.ts';
+import {
+  DEAR_REASON,
+  dearCopies,
+  headhunter,
+  itemOf,
+  NOW_MS,
+  priceDesk,
+  stored,
+} from './price.testkit.ts';
 
 const MINUTE = 60_000;
 const LIFE = '+40 to maximum Life';
@@ -158,6 +166,20 @@ describe('a handle', () => {
   });
 });
 
+describe('identical copies asked for far more than similar items', () => {
+  it("are no lack of asks: the door's own reason stands with the two groups", async () => {
+    const { market, desk, signal } = priceDesk();
+    market.price.next(dearCopies());
+
+    const price = await priceOne({ kind: 'item', item: ring() }, desk, signal);
+
+    expect(price).toMatchObject({ kind: 'not-priced', code: 'identical-asks' });
+    expect(priceText(price, NOW_MS)).toBe(
+      `not priced: ${DEAR_REASON}; identical copies ask 4, 5, 10 divine, similar items 26 to 152 exalted, lines not searched: "${VEILED}" (unrevealed); "${GHOST}" (unmapped-lines)`,
+    );
+  });
+});
+
 describe('an item with no price', () => {
   it.each([
     { game: 'poe2', name: 'noMarket', code: 'no-market', why: 'nothing comparable is listed' },
@@ -181,6 +203,17 @@ describe('an item with no price', () => {
       expect(price).not.toHaveProperty('divine');
     },
   );
+
+  it("too few asks are told with the door's own reasons", async () => {
+    const { market, desk, signal } = priceDesk('poe1');
+    const answer = recordedPrice('poe1', 'floor');
+    market.price.next(answer);
+
+    const price = await priceOne({ kind: 'text', itemText: 'a ring' }, desk, signal);
+
+    expect(answer.warnings.length).toBeGreaterThan(0);
+    expect(priceText(price, NOW_MS)).toContain(`for a price: ${answer.warnings.join('; ')}`);
+  });
 
   it('is never worth nothing: an amount of 0 is no price', async () => {
     const { market, desk, signal } = priceDesk('poe1');
