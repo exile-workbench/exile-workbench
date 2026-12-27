@@ -139,7 +139,7 @@ describe('the conditions of the Squire', () => {
   it('says of the spirits and of Soul Eater that they are not counted until the config sets them', () => {
     const his = { ...geared, read: ['ancestralSpiritHits', 'squireSoulEater'] };
     expect(rowsOf(factsWith(geared, []))).toContain(
-      "Not counted for the Squire: charges his gear shares ('Share Charges with Allies in your Presence'); powers taken from killed rare monsters; conditions of his own: he takes the player's config; Soul Eater of The Master's Reach; Parry of Greentusk; Molten Shower",
+      "Not counted for the Squire: charges his gear shares ('Share Charges with Allies in your Presence'); powers taken from killed rare monsters; conditions of his own: he takes the player's config; Parry of Greentusk; Molten Shower",
     );
     const silent = rowsOf(factsWith(his, [['squireSoulEater', 0]]));
     expect(silent).toContain(

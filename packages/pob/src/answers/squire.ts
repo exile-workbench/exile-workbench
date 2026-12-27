@@ -167,7 +167,6 @@ const NOT_COUNTED: readonly {
   { what: "charges his gear shares ('Share Charges with Allies in your Presence')" },
   { what: 'powers taken from killed rare monsters' },
   { what: "conditions of his own: he takes the player's config" },
-  { what: "Soul Eater of The Master's Reach", unless: SOUL_EATER },
   { what: 'the 2% less damage monsters take for each Soul of his Soul Eater', when: SOUL_EATER },
   { what: 'extra or boosted Tempest Bells of Ancestral Call', when: SPIRIT_HITS },
   { what: 'Parry of Greentusk', unless: PARRIED },
