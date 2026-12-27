@@ -68,6 +68,19 @@ const ROWS: readonly Row[] = [
     path: 'price.amount',
   },
   {
+    // S4 R53: only basis band lets a PoE2 price lie under the low.
+    label: 'an anchored PoE2 price under band.low',
+    patch: {
+      status: 'ok',
+      game: 'poe2',
+      basis: 'anchor',
+      band: { low: 1, high: 2 },
+      price: { amount: 0.5, currency: 'chaos' },
+      divine: 0.1,
+    },
+    path: 'price.amount',
+  },
+  {
     label: 'insufficient_data with a band',
     patch: { status: 'insufficient_data', band: { low: 1, high: 1 } },
     path: 'band',
@@ -148,7 +161,7 @@ describe('status rules', () => {
         };
       }),
     );
-    expect(outcomes).toHaveLength(56);
+    expect(outcomes).toHaveLength(64);
     expect(outcomes.filter((outcome) => outcome.kind !== 'contract' || !outcome.atPath)).toEqual(
       [],
     );

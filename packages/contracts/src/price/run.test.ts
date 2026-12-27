@@ -179,7 +179,9 @@ describe('price run', () => {
     expect(issuePaths({ ...ringRun(), price: { amount: 0.6, currency: 'chaos' } })).toEqual([
       'price.amount',
     ]);
-    expect(issuePaths({ ...ringRun(), price: { amount: 0.5, currency: 'chaos' } })).toEqual([]);
+    const under = { ...ringRun(), price: { amount: 0.5, currency: 'chaos' } };
+    expect(issuePaths({ ...under, basis: 'band' })).toEqual([]);
+    expect(issuePaths({ ...under, basis: 'anchor' })).toEqual(['price.amount']);
     expect(issuePaths(ringRun())).toEqual([]);
     expect(issuePaths({ ...ringRun(), thin: true })).toEqual(['thin']);
     expect(

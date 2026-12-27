@@ -28,24 +28,22 @@ export const provisionalOf = (
   const exalted = ctx.rates.rateOf(CurrencyIdSchema.parse('exalted'));
   const summary = summarise(page, ctx);
   const { band } = summary;
-  const ask = headlineAsk(summary, poe2Policy.headline);
+  const price = headlineAsk(summary, poe2Policy.headline);
   if (
     summary.status !== 'ok' ||
     band === null ||
-    ask === null ||
+    price === null ||
     divine === null ||
     exalted === null
   ) {
     return null;
   }
-  const price = ChaosSchema.parse(ask);
-  const range = { low: ChaosSchema.parse(band.low), high: ChaosSchema.parse(band.high) };
   const rates = { divine: ChaosSchema.parse(divine), exalted: ChaosSchema.parse(exalted) };
   const marketAsks = summary.marketAsks === null ? null : ChaosSchema.parse(summary.marketAsks);
   const shown = showPrice(
     {
       price: { amount: price, currency: 'chaos' },
-      band: range,
+      band,
       info: null,
       rates,
       marketAsks,
@@ -58,6 +56,6 @@ export const provisionalOf = (
   return {
     ...shown,
     info: null,
-    chaos: { price, band: range, rates, ...(marketAsks === null ? {} : { marketAsks }) },
+    chaos: { price, band, rates, ...(marketAsks === null ? {} : { marketAsks }) },
   };
 };

@@ -12,7 +12,7 @@ import type {
   ShownRange,
   ShownUnit,
 } from '@exile-workbench/contracts';
-import { isUnderStep, shownAmount } from '@exile-workbench/contracts/shown-amount';
+import { isUnderStep, shownAmount, shownStep } from '@exile-workbench/contracts/shown-amount';
 
 /** An amount and what stands in brackets after it, largest unit first; `under`: raised to the smallest step. */
 export type Priced = ShownAlt & { readonly under: boolean; readonly others: readonly ShownAlt[] };
@@ -92,8 +92,9 @@ const chaosOf = ({ answer, progress }: Source): ChaosMoney | null => {
 
 /** The band beside the price it belongs to: it waits when its low is over the price by more than one step of its rounding (`shownAmount`). */
 const cardBand = ({ low, high }: ShownRange, { amount, unit }: ShownAlt): CardBand => {
-  const stepTenths = unit === 'divine' || low < 10 ? 1 : 10;
-  return { low, high, unit, waits: Math.round((low - amount) * 10) > stepTenths };
+  // In whole tenths: 3.1 - 3 is a little over 0.1 in floating point.
+  const tenths = (value: number): number => Math.round(value * 10);
+  return { low, high, unit, waits: tenths(low - amount) > tenths(shownStep(unit, low)) };
 };
 
 const convertedOf = ({ price, band, rates, marketAsks, total }: ChaosMoney): CardMoney => {

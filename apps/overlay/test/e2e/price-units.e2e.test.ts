@@ -25,6 +25,7 @@ const priced = (
   const shown = (amount: number): number => shownAmount(unit, amount / RATES[unit]);
   return {
     ...okResponse(),
+    basis: 'band',
     price: { amount: chaos, currency: 'chaos' },
     divine: chaos / RATES.divine,
     rates: RATES,

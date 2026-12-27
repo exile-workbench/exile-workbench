@@ -36,7 +36,15 @@ const answerOf = (
   const run = { price, band, rates: RATES, marketAsks, comparables: 20, ...LEFT_OUT };
   return {
     ...RING,
-    ...{ game, price, band, marketAsks, divine: at / RATES.divine, rates: RATES },
+    ...{
+      game,
+      basis: 'band' as const,
+      price,
+      band,
+      marketAsks,
+      divine: at / RATES.divine,
+      rates: RATES,
+    },
     shown: showPrice(run, game === 'poe1' ? 'chaos' : 'exalted', game),
   };
 };

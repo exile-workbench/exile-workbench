@@ -1,5 +1,6 @@
 // The status meanings and cross-member rules over the members PriceRun and PriceAnswer share, run in a superRefine.
 import type { z } from 'zod';
+import type { Chaos } from '../common/amounts.ts';
 import type { SharedPriceMembers } from './shared.ts';
 
 type Ctx = z.core.$RefinementCtx;
@@ -29,9 +30,12 @@ const needsWarning = (ctx: Ctx, value: SharedPriceMembers): void => {
   }
 };
 
-/** PoE2's price is the ask a thing likely sells at, at or under the band's low; PoE1's is the low itself. */
-const isHeadline = (game: SharedPriceMembers['game'], price: number, low: number): boolean =>
-  game === 'poe2' ? price <= low : price === low;
+/** PoE2's price on basis `band` is the ask a thing likely sells at, at or under the band's low; any other is the low itself. */
+const isHeadline = (
+  { game, basis }: Pick<SharedPriceMembers, 'game' | 'basis'>,
+  price: Chaos,
+  low: Chaos,
+): boolean => (game === 'poe2' && basis === 'band' ? price <= low : price === low);
 
 const checkOk = (ctx: Ctx, value: SharedPriceMembers): void => {
   for (const key of ['price', 'divine', 'basis'] as const) {
@@ -42,11 +46,12 @@ const checkOk = (ctx: Ctx, value: SharedPriceMembers): void => {
   if (value.basis === 'band' || value.basis === 'anchor') {
     if (value.band === null) {
       issue(ctx, ['band'], `basis ${value.basis} holds a band`);
-    } else if (
-      value.price !== null &&
-      !isHeadline(value.game, value.price.amount, value.band.low)
-    ) {
-      issue(ctx, ['price', 'amount'], 'the headline is band.low, on poe2 at most band.low');
+    } else if (value.price !== null && !isHeadline(value, value.price.amount, value.band.low)) {
+      issue(
+        ctx,
+        ['price', 'amount'],
+        'the headline is band.low, on poe2 and basis band at most band.low',
+      );
     }
   }
   if (value.basis === 'exchange') {
