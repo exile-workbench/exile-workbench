@@ -91,7 +91,7 @@ describe('the proposal', () => {
     expect(text).toContain(`Not carried over from ${earlier.build.id}:`);
   });
 
-  it('tells which skill did not go to the weapon set of the others, as nothing refuses it', async () => {
+  it('moves all skills to the set they all had, and tells which did not go, as nothing refuses it', async () => {
     const told = 'not on weapon set 2: Eviscerate (Main Hand weapon is not usable with this skill)';
     const t = playedLines({ told: [told] });
     const on = (weaponSets: readonly number[]) => ({
@@ -109,21 +109,26 @@ describe('the proposal', () => {
     });
     const { xml } = inUse(earlier, 2).build;
     const kept = { id, label: earlier.build.label, atMs: 0, xml };
-    const call = {
-      ...t.call,
-      engines: fakePool(async (request, { signal }) => {
-        const known = { ...request, xml: earlier.build.xml };
-        const reply = await t.call.engines.ask(
-          'poe2',
-          request.op === 'measure' ? { ...request, ...known } : request,
-          { signal },
-        );
-        return reply;
-      }),
-    };
-    const done = await carryOver({ earlier: kept, now: inUse(now, 1) }, t.make, call);
+    // PoB's answer to "every skill on set 2" for the earlier build: nothing moves, or one that he kept elsewhere does.
+    const carriedWhere = async (sets: readonly number[]) =>
+      carryOver({ earlier: kept, now: inUse(now, 1) }, t.make, {
+        ...t.call,
+        engines: fakePool(async (request, { signal }) => {
+          const known = { ...request, xml: earlier.build.xml };
+          const asked = request.op === 'measure' ? { ...request, ...known } : request;
+          const reply = await t.call.engines.ask('poe2', asked, { signal });
+          const isMoved = request.op === 'measure' && request.changes[0]?.kind === 'weapon-sets';
+          return isMoved && reply.ok && 'facts' in reply.value
+            ? { ok: true, value: { ...reply.value, facts: { ...reply.value.facts, ...on(sets) } } }
+            : reply;
+        }),
+      });
+    const done = await carriedWhere([2]);
     expect(done).toMatchObject({ ok: true, value: { told: [told], leftOut: [] } });
     expect(done.ok ? carryRows(done.value) : []).toContain(`- measured with: ${told}`);
+    expect(await carriedWhere([1, 2])).toMatchObject({
+      value: { told: [], changes: [{ change: { kind: 'weapon-sets', skill: '#1.1', sets: [2] } }] },
+    });
   });
 
   it('gives an earlier build that is held no more its id back', async () => {

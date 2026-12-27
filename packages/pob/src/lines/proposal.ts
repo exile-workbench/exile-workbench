@@ -13,7 +13,9 @@ import { stored, type Read } from '../commands/held-build.ts';
 import type { BuildFacts } from '../engine/protocol.ts';
 import { ChangeRefusalSchema } from '../engine/try-notes.ts';
 import { OWN_CHOICES, type CarriedItem, type Carry } from './carry-config.ts';
+import { maybeSetOfAll } from './carry-skills.ts';
 import { carryPlan, CARRY_PARTS, type CarryPart } from './carry.ts';
+import type { CarrySide } from './gem-texts.ts';
 import type { LineStore } from './line-store.ts';
 import type { StateStore } from './state-store.ts';
 
@@ -155,6 +157,27 @@ const readByImport = ({ build, measured: { facts } }: Read): readonly string[] =
       )
     : [];
 
+/** The weapon set every skill of the earlier build stands on that can run there: PoB moves none of them there any more. */
+const setOfAll = async (
+  sides: { readonly earlier: CarrySide; readonly now: CarrySide },
+  build: Pick<Read['build'], 'id' | 'game' | 'xml'>,
+  call: Call,
+): Promise<Result<1 | 2 | null, Refusal>> => {
+  const set = build.game === 'poe2' ? maybeSetOfAll(sides) : null;
+  if (set === null) {
+    return { ok: true, value: null };
+  }
+  const change = { kind: 'weapon-sets', group: 'all', sets: [set] } as const;
+  const moved = await measure(build, [change], call);
+  if (!moved.ok) {
+    return isOfChange(moved.error) ? { ok: true, value: null } : moved;
+  }
+  const setsOf = ({ skillGroups }: BuildFacts): string =>
+    JSON.stringify(skillGroups.map(({ weaponSets }) => weaponSets));
+  const stood = setsOf(moved.value.facts) === setsOf(sides.earlier.facts);
+  return { ok: true, value: stood ? set : null };
+};
+
 /** The newer build with the parts of the earlier one, held beside it. */
 export const carryOver = async (
   { earlier, now, parts = CARRY_PARTS, given = readByImport(now) }: CarryOver,
@@ -166,7 +189,8 @@ export const carryOver = async (
   if (!held.ok) {
     return held;
   }
-  const before = await measure({ id: earlier.id, game, xml: earlier.xml }, [], call);
+  const source = { id: earlier.id, game, xml: earlier.xml };
+  const before = await measure(source, [], call);
   if (!before.ok) {
     return before;
   }
@@ -174,10 +198,16 @@ export const carryOver = async (
   if (!options.ok) {
     return options;
   }
-  const plan = carryPlan({
-    ...{ game, parts, given, options: options.value },
+  const sides = {
     earlier: { facts: before.value.facts, xml: earlier.xml },
     now: { facts: now.measured.facts, xml: now.build.xml },
+  };
+  const all = await setOfAll(sides, source, call);
+  if (!all.ok) {
+    return all;
+  }
+  const plan = carryPlan({
+    ...{ ...sides, game, parts, given, options: options.value, setOfAll: all.value },
   });
   if (plan.changes.length === 0) {
     return { ok: true, value: { ...plan, told: [], earlier, build: null } };

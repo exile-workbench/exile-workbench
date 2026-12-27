@@ -18,6 +18,8 @@ type SkillsAsk = {
   readonly game: Game;
   readonly earlier: CarrySide;
   readonly now: CarrySide;
+  /** The weapon set the earlier build has every skill on that can run there, and which is not in use here. Null = none. */
+  readonly setOfAll: 1 | 2 | null;
 };
 
 type View = PairedGroup & { readonly group: SkillGroup };
@@ -154,23 +156,18 @@ const stayedInUse = ({ earlier, now }: SkillsAsk, pairs: Pairs): readonly string
   ];
 };
 
-/** The skills chosen for one set alone. */
-const isOn = (group: SkillGroup, set: 1 | 2): boolean =>
-  group.enabled && setsText(setsOf(group)) === String(set);
-
 /**
- * The weapon set the earlier build had every skill on that can run there, null when it had not, or when that set is in
- * use here already: a new skill runs on it then without a change.
+ * The set the earlier build may have every skill on that can run there: it is in use there and not here, and a skill
+ * stands on it alone. Whether all do is PoB's to say: a skill on the other set can be one that runs nowhere else.
  */
-const setOfAll = ({ earlier, now }: SkillsAsk, pairs: Pairs): 1 | 2 | null => {
+export const maybeSetOfAll = ({
+  earlier,
+  now,
+}: Pick<SkillsAsk, 'earlier' | 'now'>): 1 | 2 | null => {
   const [was, is] = [setInUse(earlier), setInUse(now)];
-  if (was === null || is === null || was === is) {
-    return null;
-  }
-  const open = pairs.filter(({ mine }) => setsOf(mine)?.length === 2);
-  const isAll =
-    open.some(({ theirs }) => isOn(theirs, was)) && !open.some(({ theirs }) => isOn(theirs, is));
-  return isAll ? was : null;
+  const isOnIt = (group: SkillGroup): boolean =>
+    group.enabled && setsText(setsOf(group)) === String(was);
+  return was !== is && is !== null && earlier.facts.skillGroups.some(isOnIt) ? was : null;
 };
 
 const carryAllSkills = ({ now }: SkillsAsk, set: 1 | 2): Carry => {
@@ -198,10 +195,10 @@ const carryWeaponSets = (ask: SkillsAsk, pairs: Pairs): Carry => {
   if (ask.game === 'poe1') {
     return NOTHING;
   }
-  const all = setOfAll(ask, pairs);
-  return all === null
+  const { setOfAll } = ask;
+  return setOfAll === null
     ? { changes: pairs.flatMap(ofGroup), leftOut: stayedInUse(ask, pairs) }
-    : carryAllSkills(ask, all);
+    : carryAllSkills(ask, setOfAll);
 };
 
 type Choice = Omit<Extract<AskedChange, { readonly kind: 'skill-choices' }>, 'kind'>;
