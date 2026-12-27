@@ -57,6 +57,10 @@ The types a plugin of Exile Workbench is written against (ADR-0013). Types only:
   of a build site the daemon reads (pobb.in, poe.ninja and six more), or `{ ok: false, code, message, retryAfterS? }`. It
   stands in the daemon's one line of that site with everybody else, so it can take up to 60 s, and two links of a plugin
   wait at most: a third gets `site-wait`. It never rejects.
+- Met players: `ctx.agent.player?.((ask) => ...)`, during register, gives `load` with `ladder` the plugin's store of
+  players: `ask` is `{ game, account, name }`, the answer `{ state: 'held', league, code, takenAtMs, changedAtMs }`,
+  `{ state: 'no-code', metAtMs, reason, isAsked }` or `{ state: 'unknown', names }`. It is read from the plugin's own store at
+  once, never awaited. One plugin has it, a second one is refused.
 - Prices of uniques: `ctx.uniquePrices?.(game, names)` answers poe.ninja's prices by name from the pass the
   daemon stored last, `{ state: 'ready', league, downloadedAtMs, prices }`, or `{ state, league }` with why there are none.
   With `bases` over 1 the price is the cheapest of several: write it as "from". With `linesVary` it is one price for copies whose lines differ, and a copy can cost less or far more: write it as "about". Compare `league` with the one your data

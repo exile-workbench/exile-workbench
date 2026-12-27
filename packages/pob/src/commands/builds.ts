@@ -26,7 +26,7 @@ const fromText = (source: BuildSource): string => {
     case 'link':
       return `from a link of ${source.site}`;
     case 'ladder':
-      return `from the ladder archive, as of ${source.asOf}`;
+      return `a ladder player, as of ${source.asOf}`;
   }
 };
 

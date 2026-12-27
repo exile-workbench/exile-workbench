@@ -181,11 +181,15 @@ const routePluginRows = (
 /** What a plugin asks of the peers, at each call: a provider may register later or never. */
 const peerReadsOver = (
   peers: PluginStepParts['peers'],
-): Pick<PluginContextParts, 'leagues' | 'build' | 'characters' | 'buildSite' | 'uniquePrices'> => ({
+): Pick<
+  PluginContextParts,
+  'leagues' | 'build' | 'characters' | 'buildSite' | 'uniquePrices' | 'players'
+> => ({
   leagues: (game) => peers()?.leagueList?.(game) ?? null,
   build: (game) => peers()?.loadedBuild?.(game) ?? null,
   characters: (game) => peers()?.characters?.(game) ?? [],
   buildSite: () => peers()?.agentDoors?.buildSite ?? null,
+  players: () => peers()?.players ?? null,
   uniquePrices: (game, names) =>
     peers()?.uniquePrices?.(game, names) ?? { state: 'off', league: null },
 });

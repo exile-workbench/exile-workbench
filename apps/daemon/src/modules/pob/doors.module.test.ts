@@ -2,8 +2,9 @@
 import { bench } from '@exile-workbench/pob/testing';
 import { afterEach, describe, expect, it } from 'vitest';
 import { z } from 'zod';
-import type { Peers } from '../../define-module.ts';
+import type { Peers, ReadPlayer } from '../../define-module.ts';
 import { createDoors } from './doors.ts';
+import { createPlayers } from './players.ts';
 import { doorsWith, pobRigs } from './pob.testkit.ts';
 
 const rigs = pobRigs();
@@ -69,6 +70,24 @@ describe('a door that refuses', () => {
     const ladder = { game: 'poe2', limit: 1, offset: 0, includePob: true } as const;
     expect(await doors.ladder(ladder, nobodyLeaves())).toEqual({
       ...{ ok: false, code: 'daemon-refused', message: 'no row of that league' },
+    });
+  });
+
+  it('gives a met player, nobody without a store, and the reason of one that broke', async () => {
+    const ask = { game: 'poe2', account: 'A-0001', name: 'B' } as const;
+    const players = createPlayers();
+    const doors = createDoors({ players });
+    expect(await createDoors({}).player(ask, nobodyLeaves())).toEqual({ ok: true, player: null });
+    expect(await doors.player(ask, nobodyLeaves())).toEqual({ ok: true, player: null });
+
+    const unknown = { state: 'unknown', names: [] } as const;
+    const read: ReadPlayer = ({ name }) =>
+      name === 'B' ? { ok: true, value: unknown } : { ok: false, error: 'it broke' };
+    expect(players.add(read)).toBeNull();
+    expect(players.add(read)).toBe('another plugin has the met players');
+    expect(await doors.player(ask, nobodyLeaves())).toEqual({ ok: true, player: unknown });
+    expect(await doors.player({ ...ask, name: 'C' }, nobodyLeaves())).toEqual({
+      ...{ ok: false, code: 'daemon-refused', message: 'it broke' },
     });
   });
 
