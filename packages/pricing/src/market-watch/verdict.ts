@@ -5,7 +5,7 @@ import { lowerRollsText } from '@exile-workbench/contracts/coarse-roll';
 import { ANCHOR_THIN_MAX_ASKS } from '../constants.ts';
 import { policyOf } from '../policy/index.ts';
 
-/** An ask at or under the band's low this long is unsold, never underpriced (`old: ipc/reprice.ts:54`). */
+/** An ask under the run's price this long is unsold, never underpriced (`old: ipc/reprice.ts:54`). */
 const UNSOLD_MIN_HOURS = 48;
 const HOUR_MS = 3_600_000;
 
@@ -14,7 +14,7 @@ export type VerdictAction = 'silent' | 'thin' | 'overpriced' | 'underpriced' | '
 export type Verdict = {
   readonly action: VerdictAction;
   readonly reason: string;
-  /** The band's low in the ask's currency, set only on overpriced and underpriced. */
+  /** What to ask for, the run's price in the ask's currency: set only on overpriced and underpriced. */
   readonly target: { readonly amount: number; readonly currency: string } | null;
 };
 
@@ -23,6 +23,7 @@ export type VerdictRun = Pick<
   PriceRun,
   | 'game'
   | 'status'
+  | 'price'
   | 'band'
   | 'populationSwap'
   | 'droppedMods'
@@ -67,6 +68,8 @@ export type VerdictInput = {
   readonly ask: number | null;
   readonly unit: AskCurrency;
   readonly band: { readonly low: number; readonly high: number } | null;
+  /** The run's headline: at or under the band's low in PoE2, the low itself in PoE1. Null on a run with none. */
+  readonly price: number | null;
   /** The trash bound in the ask's currency; null: this game marks no trash. */
   readonly trashMax: number | null;
   readonly status: PriceRun['status'];
@@ -113,6 +116,11 @@ export const verdictOf = (input: VerdictInput): Verdict => {
   const thinAnchor =
     anchor !== null && anchor.applied && anchor.asks.length <= ANCHOR_THIN_MAX_ASKS;
   const { band } = input;
+  if (band === null && anchor?.applied === true && !thinAnchor) {
+    return silent(
+      `${String(anchor.asks.length)} identical items ask at least twice what similar ones cost — no price to hold yours against`,
+    );
+  }
   if ((input.status === 'insufficient_data' && !thinAnchor) || band === null) {
     return silent(
       band === null
@@ -143,24 +151,25 @@ const thinOf = (asks: readonly number[]): Verdict => {
   };
 };
 
-/** The ask against the band: the target is the band's low (the sell-fast edge). */
+/** The ask against the run's price and the band's high: the target is the price, what the item likely sells at. */
 const againstBand = (
   input: VerdictInput,
   ask: number,
   band: { readonly low: number; readonly high: number },
 ): Verdict => {
-  const target = { amount: band.low, currency: input.unit };
+  const price = input.price ?? band.low;
+  const target = { amount: price, currency: input.unit };
   if (ask > band.high) {
     return { action: 'overpriced', reason: '', target };
   }
-  if (ask >= band.low) {
+  if (ask >= price) {
     return { action: 'ok', reason: '', target: null };
   }
   const unsold = input.unsoldHours;
   if (unsold !== null && unsold >= UNSOLD_MIN_HOURS) {
     return {
       action: 'unsold',
-      reason: `unsold for ${daysAndHours(unsold)} at or under the band's low (${String(Math.round(band.low))}${UNIT_MARK[input.unit]}) — the market did not take it there; no raise advised`,
+      reason: `unsold for ${daysAndHours(unsold)} at or under the ${price < band.low ? 'price' : "band's low"} (${String(Math.round(price))}${UNIT_MARK[input.unit]}) — the market did not take it there; no raise advised`,
       target: null,
     };
   }
@@ -192,6 +201,7 @@ export const repriceVerdict = (v: {
     ask: ask?.amount ?? null,
     unit: currency,
     band: low === null || high === null ? null : { low, high },
+    price: run.price === null ? null : convert(run.price.amount),
     trashMax,
     status: run.status,
     populationSwap: run.populationSwap,
