@@ -13,9 +13,16 @@ import { POB_COMMANDS, type CommandAnswer } from '../src/index.ts';
 import { seenListing, stored } from '../src/market/listings/listings.testkit.ts';
 import { madeSearch } from '../src/market/market.testkit.ts';
 import { watchDoors, type Seen } from './closed-doors.testkit.ts';
-import { fileOf, ofCharacter, xmlOf } from './corpus.testkit.ts';
+import { fileOf, xmlOf } from './corpus.testkit.ts';
 import { socketsOf } from './explain-request.testkit.ts';
-import { pobDir, withFolder, withPobIn, type Answered, type Opened } from './pob.testkit.ts';
+import {
+  pobDir,
+  withFolder,
+  withPobIn,
+  type Answered,
+  type Opened,
+  ofCharacter,
+} from './pob.testkit.ts';
 
 const COMMANDS_MS = loadScaledMs(60_000);
 

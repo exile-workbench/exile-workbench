@@ -7,8 +7,8 @@ import { z } from 'zod';
 import { POB_COMMANDS } from '../src/index.ts';
 import { seenListing, stored } from '../src/market/listings/listings.testkit.ts';
 import { encodeExportCode } from '../src/save/export.ts';
-import { ofCharacter, xmlOf } from './corpus.testkit.ts';
-import { sharedPobs, withFolder, type Opened } from './pob.testkit.ts';
+import { xmlOf } from './corpus.testkit.ts';
+import { sharedPobs, withFolder, type Opened, ofCharacter } from './pob.testkit.ts';
 
 const POB_MS = loadScaledMs(120_000);
 const { withPobIn } = sharedPobs();

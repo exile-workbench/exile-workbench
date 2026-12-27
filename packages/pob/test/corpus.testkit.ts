@@ -233,13 +233,6 @@ export const fileOf = (id: string): string => {
     : xml;
 };
 
-/** The same build as one PoB imported from a character of the game, made up here. */
-export const ofCharacter = (xml: string): string =>
-  xml.replace(
-    /<Import\b(?:\s+lastCharacterHash="[^"]*")?/u,
-    `<Import lastCharacterHash="${'0a'.repeat(20)}"`,
-  );
-
 /** A value as an expected file holds it. */
 export type FileValue = number | string | boolean | null;
 export const ValueSchema: z.ZodType<FileValue> = z.union([
