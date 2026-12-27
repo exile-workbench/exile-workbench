@@ -13,7 +13,7 @@ describe('the commands of the server alone', () => {
     expect(aloneCommands().map(({ name }) => name)).toEqual(
       POB_COMMANDS.map(({ name }) => name).filter((name) => !needSite.includes(name)),
     );
-    expect(aloneCommands()).toHaveLength(17);
+    expect(aloneCommands()).toHaveLength(18);
   });
 
   it('show `load` with the ways that work here, and what to do with a link or a character', () => {

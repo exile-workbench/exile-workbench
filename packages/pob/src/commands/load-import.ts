@@ -2,10 +2,12 @@
 import type { Game, Result } from '@exile-workbench/contracts';
 import type { Refusal } from '../answers/answer.ts';
 import { headlineRows } from '../answers/headline.ts';
+import { hisSkillRows } from '../answers/squire.ts';
 import type { PobBuild } from '../builds/build.ts';
 import { readBuild, readFileText } from '../builds/read-build.ts';
 import { unmetNeeds, unmetRows } from '../compare/unmet-needs.ts';
 import type { Imported } from '../engine/protocol.ts';
+import type { HisSkill } from '../engine/squire-facts.ts';
 import { fromCharacter } from '../import/character.ts';
 import { GAME_NAMES } from '../import/door-words.ts';
 import { gapsOf, importText, type Gap } from '../import/gaps.ts';
@@ -111,11 +113,12 @@ type Bare = Given & {
   readonly read: Read;
   readonly gaps: readonly Gap[];
   readonly states: readonly string[];
+  readonly hisSkill: HisSkill | undefined;
 };
 
 /** What an import says before its numbers. `standing` is the build the numbers are of, null when they are its own. */
 const importRows = (
-  { read, gaps, states, prepared, notes }: Bare,
+  { read, gaps, states, hisSkill, prepared, notes }: Bare,
   standing: Read | null,
 ): readonly string[] => {
   const { build, measured } = standing ?? read;
@@ -127,6 +130,8 @@ const importRows = (
       ...{ gaps, missing: prepared.missing },
       states: standing === null ? states : null,
     }),
+    // The numbers of a standing state are of the skill it names.
+    ...(standing === null ? hisSkillRows(hisSkill) : []),
     `Passive points spent: ${String(passives)}, and ${String(ascendancyPassives)} of the ascendancy`,
   ];
 };
@@ -167,6 +172,7 @@ const importAnswer = (bare: Bare, proposed: Proposed | null): { ok: true; value:
     {
       ...{ build_id: build.id, use_build_id: use, parent_id: null, source_notes: bare.notes },
       unmet_needs: unmetNeeds(build.game, measured),
+      his_skill: bare.hisSkill ?? null,
       ...{ not_in_import: bare.states, missing: bare.prepared.missing, gaps: bare.gaps },
       proposal:
         proposal === null ? null : { build_id: proposal.build?.build.id ?? null, ...proposal.data },
@@ -231,6 +237,7 @@ export const importOf = async (
     ...{ ...given.value, read: read.value },
     gaps: gapsOf(prepared, imported.value),
     states: statesOf(prepared, imported.value),
+    hisSkill: imported.value.hisSkill,
   };
   step(`the bare import is held as ${read.value.build.id}`);
   ready(importAnswer(bare, null).value);

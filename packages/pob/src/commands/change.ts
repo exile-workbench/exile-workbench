@@ -3,7 +3,7 @@ import type { Result } from '@exile-workbench/contracts';
 import { z } from 'zod';
 import type { Refusal } from '../answers/answer.ts';
 import { headlineRows } from '../answers/headline.ts';
-import { valueOf } from '../answers/value.ts';
+import { figureValue } from '../answers/value.ts';
 import { readBuild } from '../builds/read-build.ts';
 import { AnyChangesSchema } from '../changes/change.ts';
 import type { AskedChange } from '../changes/change.ts';
@@ -22,6 +22,7 @@ import { characterLabel, fileNoteRows, heldSaved, readHeld, readOf } from './hel
 import type { Read } from './held-build.ts';
 import type { MakeChange } from '../lines/proposal.ts';
 import { lostAfter } from './lost-since.ts';
+import { unreadOptionsText } from '../config/minion-twins.ts';
 import { headlineFigures, movedFigures, movedText, otherMoved } from './moved.ts';
 import { firstOf } from './words.ts';
 
@@ -251,14 +252,21 @@ const movesOf = (before: Read, after: Read): Moves => {
     ...{ headline, outputs, skill: facts.mainSkill?.name ?? 'No main skill' },
   });
   const [from, to] = [side(before), side(after)];
-  const figures = headlineFigures(from, to, (outputs, name) => valueOf(outputs.get(name)));
+  const figures = headlineFigures(from, to, figureValue);
   return {
     figures: movedFigures(figures),
     others: otherMoved(from.outputs, to.outputs, figures),
   };
 };
 
-const movedRows = ({ figures, others }: Moves): readonly string[] => {
+/** The options of the plan, when it changes nothing else. */
+const onlyOptions = ({ steps }: Plan): readonly string[] => {
+  const changes = steps.flatMap(({ asked, change }) => (change === null ? [] : [asked]));
+  const options = changes.flatMap((each) => (each.kind === 'config' ? [each.option] : []));
+  return options.length === changes.length ? options : [];
+};
+
+const movedRows = ({ figures, others }: Moves, unread: string | null): readonly string[] => {
   if (figures.length > 0) {
     return [
       'What moved, both measured by Path of Building, losses first:',
@@ -269,7 +277,9 @@ const movedRows = ({ figures, others }: Moves): readonly string[] => {
   return others.length > 0
     ? ['None of the main numbers moved', ...otherRows(others)]
     : [
-        'No output of Path of Building moved at all. No reason was looked for: the change may depend on something the build does not use, so do not read this as "worth nothing"',
+        unread === null
+          ? 'No output of Path of Building moved at all. No reason was looked for: the change may depend on something the build does not use, so do not read this as "worth nothing"'
+          : `No output of Path of Building moved at all. ${unread}`,
       ];
 };
 
@@ -333,6 +343,10 @@ const changedAnswer = (before: Read, after: Read, plan: Plan): Done => {
   const moves = movesOf(before, after);
   const warnings = newWarnings(before, after);
   const already = soAlready(plan);
+  const unread = unreadOptionsText(onlyOptions(plan), [
+    after.measured.facts,
+    before.measured.facts,
+  ]);
   const differs = basisChanges(standingOf(before), standingOf(after), askedOptions(plan));
   const { level } = after.measured.facts.identity;
   const estimated = plan.changes.some(
@@ -351,7 +365,7 @@ const changedAnswer = (before: Read, after: Read, plan: Plan): Done => {
       ...warningRows(warnings),
       ...differsRows(differs, plan),
       '',
-      ...movedRows(moves),
+      ...movedRows(moves, unread),
       '',
       `The numbers of ${build.id} now. Those of ${before.build.id} stood on the same but for the changes${differs.length === 0 ? '' : ' and the differences'} above`,
       ...headlineRows({ basis, numbers: headline }),

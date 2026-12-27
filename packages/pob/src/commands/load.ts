@@ -3,11 +3,13 @@ import { GameSchema, type Result } from '@exile-workbench/contracts';
 import { z } from 'zod';
 import type { Refusal } from '../answers/answer.ts';
 import { headlineRows } from '../answers/headline.ts';
+import { hisSkillRows } from '../answers/squire.ts';
 import { plainText, valueOf } from '../answers/value.ts';
 import { readBuild } from '../builds/read-build.ts';
 import { unmetNeeds, unmetRows } from '../compare/unmet-needs.ts';
 import type { BuildFacts, Change, Identity, Measured } from '../engine/protocol.ts';
 import type { OlderRewards } from '../engine/quest-rewards.ts';
+import type { HisSkill } from '../engine/squire-facts.ts';
 import { measure, measureFile } from './ask-engine.ts';
 import { answer, command } from './command.ts';
 import type { Answered, Call, Command } from './command.ts';
@@ -142,6 +144,7 @@ type Done = {
   readonly notes: Input['notes'];
   readonly read: Read;
   readonly stage: string | null;
+  readonly hisSkill: HisSkill | undefined;
   readonly parent: string | null;
   /** Of the build as its text has it, never of the stage. */
   readonly saved: {
@@ -164,6 +167,7 @@ const load = async (
   const stage = args.stage === undefined ? null : resolveStage(sets, args.stage);
   const { input, measured } = loaded.value;
   const { notes } = input;
+  const { hisSkill } = measured;
   const saved = {
     differences: savedDifferences(input.xml, measured),
     hasLosses: lacksSomething(leftOutOf(measured.facts)),
@@ -178,7 +182,7 @@ const load = async (
       ? {
           ok: true,
           value: {
-            ...{ notes, read: read.value, saved },
+            ...{ notes, read: read.value, saved, hisSkill },
             ...{ stage: stage?.value.title ?? null, parent: null },
           },
         }
@@ -188,7 +192,7 @@ const load = async (
   const read = await heldStage(loaded.value, { kind: 'stage', ...ids }, { title, call });
   const parent = loaded.value.input.id;
   return read.ok
-    ? { ok: true, value: { notes, read: read.value, stage: title, parent, saved } }
+    ? { ok: true, value: { notes, read: read.value, stage: title, parent, saved, hisSkill } }
     : read;
 };
 
@@ -237,7 +241,7 @@ const mainSkillRow = ({ mainSkill, lost }: BuildFacts): string => {
     : `Main skill: ${mainSkill.name}, as the build was saved. After an import of a character PoB guesses it: ${others}`;
 };
 
-const loadText = ({ notes, read, stage, parent, saved }: Done): readonly string[] => {
+const loadText = ({ notes, read, stage, parent, saved, hisSkill }: Done): readonly string[] => {
   const { build, measured, basis, headline, file } = read;
   const { facts } = measured;
   return [
@@ -251,6 +255,7 @@ const loadText = ({ notes, read, stage, parent, saved }: Done): readonly string[
         ]),
     ...fileNoteRows(file),
     mainSkillRow(facts),
+    ...hisSkillRows(hisSkill),
     pointsRow(facts.identity),
     ...olderRewardsRows(saved.olderRewards),
     ...leftOutRows(facts),
@@ -283,6 +288,7 @@ const loadAnswer = (done: Done): { readonly ok: true; readonly value: Answered }
         spent: facts.identity.passives,
         ascendancy: facts.identity.ascendancyPassives,
       },
+      his_skill: done.hisSkill ?? null,
       older_quest_rewards: done.saved.olderRewards,
       stages: stagesOf(facts.sets).map(({ title, ids }) => ({
         title,

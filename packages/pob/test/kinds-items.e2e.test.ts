@@ -49,6 +49,24 @@ const flameblastTries = (): Tries => ({
   written: [
     put('Amulet', `${enchanted('Azure Amulet', 'Allocates Gem Enthusiast')}\n+40 to maximum Life`),
   ],
+  // As the game and the trade site copy it.
+  'written as a copy': [
+    put(
+      'Amulet',
+      [
+        ...[
+          'Rarity: Rare',
+          'Trial Piece',
+          'Azure Amulet',
+          '--------',
+          'Item Level: 80',
+          '--------',
+        ],
+        ...['Allocates Gem Enthusiast (enchant)', '--------', '+40 to maximum Life'],
+      ].join('\n'),
+    ),
+  ],
+  'an anoint no tree has': [put('Amulet', enchanted('Azure Amulet', 'Allocates Gem Enthusiasm'))],
   'onto a corrupted one': [put('Amulet', `${AMULET}\nCorrupted`, 'anoint')],
   'off one with two enchants': [
     put('Amulet', enchanted('Azure Amulet', RESISTANCE, 'Allocates Gem Enthusiast')),
@@ -182,6 +200,15 @@ describe('items of PoE2', () => {
     expect(linesOf(worn(reads, 'Amulet'), 'enchant')).toEqual([]);
     expect(partsIn(carried.notes)).toEqual({ left: [], carried: [ENTHUSIAST] });
     expect(apart(carried, got.flameblast('written'))).toEqual([]);
+  });
+
+  it('an anoint in the words of a copied item counts, one of a passive no tree has is named as not read', () => {
+    const copied = got.flameblast('written as a copy');
+    expect(linesOf(worn(copied, 'Amulet'), 'enchant')).toEqual(['Allocates Gem Enthusiast']);
+    expect(copied.notes.notRead).toEqual([]);
+    expect(apart(copied, got.flameblast('written'))).toEqual([]);
+    const unknown = got.flameblast('an anoint no tree has');
+    expect(unknown.notes.notRead.map(({ line }) => line)).toEqual(['Allocates Gem Enthusiasm']);
   });
 
   it('`carry` takes the anoint alone, and puts nothing on a corrupted item', () => {
