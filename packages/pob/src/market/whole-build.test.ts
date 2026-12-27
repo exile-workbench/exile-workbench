@@ -219,9 +219,27 @@ describe('a whole build', () => {
     const raised = lookedOf(result).filter(({ looks }) => looks.raisedFloor !== null);
     expect(raised).toHaveLength(3);
     expect(lookedOf(result).every(({ looks }) => looks.countedOut)).toBe(true);
-    expect(result.spend).toEqual({ searches: 19, fetches: 19 });
-    const later = lookedOf(result).flatMap(({ looks }) => looks.leftOut);
-    expect(later.every(({ why }) => why.kind === 'limit')).toBe(true);
+    // One raise a slot, so each of the three has its search by the lowest price, and a search is left for the later steps.
+    expect(callsOf(world).filter((call) => call.includes('price at 0'))).toHaveLength(3);
+    expect(result.spend).toEqual({ searches: 18, fetches: 18 });
+    expect(lookedOf(result).flatMap(({ looks }) => looks.leftOut)).toEqual([]);
+  });
+
+  it('reads page 2 after all where the raise finds nothing new, inside the limits', async () => {
+    const world = upgradeWorld(items(), worth);
+    world.market.search.standing((ask) => {
+      const { queryId } = thirtyEach(ask);
+      const { offset = 0 } = ask;
+      const isRaised = JSON.stringify(ask.query).includes('"min":0.5');
+      return page(queryId, { total: isRaised ? 10 : 2000, offset, sums: [0.5] });
+    });
+
+    const result = await whole(world);
+
+    const raised = lookedOf(result).filter(({ looks }) => looks.raisedFloor !== null);
+    expect(raised.map(({ looks }) => looks.rows.length)).toEqual([30, 30, 30]);
+    expect(result.spend).toEqual({ searches: 15, fetches: 18 });
+    expect(lookedOf(result).flatMap(({ looks }) => looks.leftOut)).toEqual([]);
   });
 
   it('with every weapon slot in use stays inside 19 searches and 20 fetches', async () => {

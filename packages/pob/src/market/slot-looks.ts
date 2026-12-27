@@ -90,6 +90,13 @@ export type SlotLooks = {
   readonly leftOut: readonly LeftOut[];
 };
 
+/** `pages` = how far the look above the last floor is read, `instead` = of how many pages of look 1: those are read after all when it brings fewer. */
+export type Raising = {
+  readonly times: 1 | 2;
+  readonly pages: number;
+  readonly instead: number;
+};
+
 export type Pages = { readonly bestSum: number; readonly cheapest: number };
 
 /** The searching of a slot by its halves. Each ends at a limit, a refusal or the run's end, and says so in `result`. */
@@ -98,8 +105,8 @@ export type SlotSearch = {
   readonly firstLook: (pages: number) => Promise<void>;
   /** The further pages of look 1, then look 2. */
   readonly deeper: (pages: Pages) => Promise<void>;
-  /** Look 1 again with a higher floor where the site sorted only a part, read down to `pages`. Nothing when it sorted all. */
-  readonly raise: (pages: number) => Promise<void>;
+  /** Look 1 again with a higher floor where the site sorted only a part. Nothing when it sorted all. */
+  readonly raise: (how: Raising) => Promise<void>;
   /** The first repair. */
   readonly repair: (pages: number) => Promise<void>;
   /** PoB's own uniques, at no search. */
