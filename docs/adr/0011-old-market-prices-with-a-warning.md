@@ -6,6 +6,7 @@ Status: accepted.
 
 - A page with at least `MIN_COMPARABLES` kept asks and none listed or repriced within `FRESH_MAX_DAYS`
   is `stale`. Stale keeps the status, the band and the headline (`price` = `band.low`).
+  Amendment of 27.12.2026: in PoE2 the headline is the second cheapest ask, at most `band.low`; stale still changes nothing of it.
 - A stale run adds one warning: `Old market: the newest of <n> comparables was listed or repriced <d>
   days ago (median <m> days). They are still for sale, so this is a ceiling. Cheapest comparable:
   <amount> <currency>. Sale speed: unknown.` Ages are whole days elapsed. The cheapest kept stranger

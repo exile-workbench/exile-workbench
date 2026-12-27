@@ -32,8 +32,9 @@ your sales and stash in the browser, and Path of Building for your AI assistant 
 | :------------------------------------------------------------------------------------------------------------------------------------------------------------------: | :--------------------------------------------------------------------------------------------------------------------------------------------------------: |
 | <img src=".github/media/price-poe1.png" width="400" alt="The price window over a pair of rare boots: 45 Chaos Orbs, a range of 45 to 60, 18 similar items compared"> | <img src=".github/media/price-poe2.png" width="400" alt="The price window over a rare amulet: 45 exalted, a range of 45 to 65, 24 similar items compared"> |
 
-The large number is the low end of the range, and it is what gets copied; "market asks" is a usual ask inside that range. The items,
-prices and rows in all pictures here are made up.
+The large number is what gets copied. In Path of Exile 2 it is the second cheapest ask, what the item likely sells at; where the range
+starts higher, its low end is what to ask "if you can wait". In Path of Exile 1 it is the low end of the range. "market asks" is a usual
+ask inside the range. The items, prices and rows in all pictures here are made up.
 
 |                                                                                                                                 | PoE1 | PoE2 |
 | ------------------------------------------------------------------------------------------------------------------------------- | :--: | :--: |
@@ -43,9 +44,9 @@ prices and rows in all pictures here are made up.
 | **Price from the screen** (<kbd>Alt</kbd> + <kbd>G</kbd>): for names the game does not let you copy; off until you turn it on   | yes  | yes  |
 | **Waystones**: what each modifier takes from the build you loaded, and a stash search for the deadly ones                       |  -   | yes  |
 
-**How a price is made.** The daemon, a background program on your PC, asks the trade site for items like yours. It drops prices
-that are clearly off and your own listings, and shows the low end of what comparable items are asked for. When too few items match
-it loosens the search and says so. With too little to go on it says that instead of guessing. Currency and other stackable goods
+**How a price is made.** The daemon, a background program on your PC, asks the trade site for items like yours. It leaves out your
+own listings and keeps prices that are clearly off out of the range. The price is the second cheapest ask in Path of Exile 2 and the low
+end of the range in Path of Exile 1. When too few items match it loosens the search and says so. With too little to go on it says that instead of guessing. Currency and other stackable goods
 come from poe.ninja.
 
 **Rate limits.** Every request to the trade site goes through one "bank" that reads the site's own limits from its answers and waits
