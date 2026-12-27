@@ -42,7 +42,7 @@ type RunContext = {
 
 type RunAsk = {
   readonly command: string;
-  /** The call's own. `wait_s` and `rows` only say how it is read: two calls that differ in them alone are equal. */
+  /** The call's own. `wait_s`, `rows` and `page` only say how it is read: two calls that differ in them alone are equal. */
   readonly args: Readonly<Record<string, unknown>>;
   readonly limit: {
     readonly ms: number;
@@ -256,7 +256,7 @@ const inKeyOrder = (_: string, value: unknown): unknown =>
     : value;
 
 const keyOf = ({ command, args }: RunAsk): string => {
-  const asked = Object.entries(args).filter(([name]) => name !== 'wait_s' && name !== 'rows');
+  const asked = Object.entries(args).filter(([name]) => !['wait_s', 'rows', 'page'].includes(name));
   return JSON.stringify([command, Object.fromEntries(asked)], inKeyOrder);
 };
 
