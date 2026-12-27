@@ -1,16 +1,17 @@
 // The command `stats`: the headline, asked outputs by PoB's name, and the figures of the game against PoB's.
 import { z } from 'zod';
-import { headlineRows } from '../answers/headline.ts';
+import { figureRows } from '../answers/headline.ts';
 import type { Headline } from '../answers/headline.ts';
 import { HIS_OUTPUT } from '../answers/squire.ts';
 import { numberText, rowText, valueOf, valueText } from '../answers/value.ts';
 import type { AnswerRow, AnswerValue } from '../answers/value.ts';
 import { closest } from '../config/closest.ts';
 import type { Measurement, Outputs } from '../engine/protocol.ts';
-import { answer, buildIdArgument, command } from './command.ts';
+import { buildIdArgument, command } from './command.ts';
 import type { Command } from './command.ts';
 import { fileNoteRows, readHeld } from './held-build.ts';
 import type { Read } from './held-build.ts';
+import { answerOnBasis } from './measured-answer.ts';
 
 const OFFERED = 3;
 
@@ -229,14 +230,14 @@ const MATCH_RULE =
   'Figures of the game against PoB, a match is a difference under one step of the last digit you gave:';
 
 const statsRows = (
-  { basis, headline, file }: Read,
+  { headline, file }: Read,
   asked: readonly AskedOutput[],
   game: readonly Compared[],
 ): readonly string[] => {
   const single = asked.length + game.length > 0;
   return [
     ...fileNoteRows(file),
-    ...headlineRows({ basis, numbers: single ? { ...headline, sections: [] } : headline }),
+    ...figureRows(single ? { ...headline, sections: [] } : headline),
     ...(game.length === 0 ? [] : ['', MATCH_RULE, ...game.map(comparedText)]),
     ...(asked.length === 0 ? [] : ['', 'Asked outputs:', ...asked.map(askedText)]),
   ];
@@ -274,16 +275,16 @@ export const statsCommand: Command = command({
     const asked = [...new Set(names)].map((name) => askedOutput(name, read.value, near));
     const game = Object.entries(values).map((each) => compared(each, read.value, near));
     const single = asked.length + game.length > 0;
-    return answer(
-      statsRows(read.value, asked, game),
-      single ? 'fewer `names` in one call' : 'the output by its name in `names`',
-      {
+    return answerOnBasis(statsRows(read.value, asked, game), {
+      basis,
+      more: single ? 'fewer `names` in one call' : 'the output by its name in `names`',
+      data: {
         build_id: build.id,
         file,
         basis,
         warnings: headline.warnings,
         ...(single ? { asked, game } : { sections: headline.sections }),
       },
-    );
+    });
   },
 });

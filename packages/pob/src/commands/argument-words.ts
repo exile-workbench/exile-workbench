@@ -24,6 +24,29 @@ const isMeant = (branch: Shape, given: unknown): boolean =>
       (isShape(given) && given[name] === property['const']),
   );
 
+/** Other words a caller may write for an argument or for its value. The help lists none of them. */
+export type OtherWords = {
+  /** The other name, then the argument it stands for. */
+  readonly names?: Readonly<Record<string, string>>;
+  /** By the argument: the other value, then the one it stands for. */
+  readonly values?: Readonly<Record<string, Readonly<Record<string, string>>>>;
+};
+
+const wordIn = <Word>(words: Readonly<Record<string, Word>>, word: unknown): Word | undefined =>
+  typeof word === 'string' && Object.hasOwn(words, word) ? words[word] : undefined;
+
+/** The arguments in the words of the schema. One given by both of its names stays as it is, to be refused. */
+export const inOwnWords = (raw: unknown, { names = {}, values = {} }: OtherWords): unknown =>
+  isShape(raw)
+    ? Object.fromEntries(
+        Object.entries(raw).map(([name, value]) => {
+          const own = wordIn(names, name);
+          const said = own === undefined || Object.hasOwn(raw, own) ? name : own;
+          return [said, wordIn(wordIn(values, said) ?? {}, value) ?? value];
+        }),
+      )
+    : raw;
+
 type At = { readonly shape: Shape | undefined; readonly given: unknown };
 
 const stepInto = ({ shape, given }: At, key: PropertyKey): At => {
@@ -72,6 +95,13 @@ const takenBy = (issue: z.core.$ZodIssue): string => {
   return ', which does not fit';
 };
 
+/** The names an object takes, when one inside the arguments has a wrong one. The caller of the outer ones is told by the hint. */
+const namesTaken = ({ shape, given }: At): string => {
+  const meant = branchesOf(shape ?? {}).filter((branch) => isMeant(branch, given));
+  const names = new Set(meant.flatMap((branch) => Object.keys(propertiesOf(branch))));
+  return after(', it takes ', [...names].join(', '));
+};
+
 // The library's own words for a wrong or missing value. A schema that has words of its own says more.
 const ITS_OWN = /^Invalid (?:input|option)\b/u;
 
@@ -79,10 +109,12 @@ const ITS_OWN = /^Invalid (?:input|option)\b/u;
 export const issueWords = (schema: Shape, raw: unknown, issue: z.core.$ZodIssue): string => {
   const { path, message } = issue;
   const name = path.map(String).join('.');
+  const at = path.reduce(stepInto, { shape: schema, given: raw });
   if (!ITS_OWN.test(message)) {
-    return name === '' ? message : `${name}: ${message}`;
+    const taken = issue.code === 'unrecognized_keys' ? namesTaken(at) : '';
+    return name === '' ? message : `${name}: ${message}${taken}`;
   }
-  const { shape, given } = path.reduce(stepInto, { shape: schema, given: raw });
+  const { shape, given } = at;
   const description = shape?.['description'];
   const about = after(': ', typeof description === 'string' ? goingOn(description) : '');
   const what = name === '' ? 'What was given' : `\`${name}\``;
