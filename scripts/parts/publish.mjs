@@ -1,4 +1,4 @@
-// Publishes one part of this tree to its own repository, one way: the committed files of parts/<part>.json with parts/<part>/ laid over them, checked in a temp folder as the part's CI does, then one commit that names its source. Exports publish, refuseSubject, sourcesOf.
+// Publishes one part of this tree to its own repository, one way: the committed files of parts/<part>.json with parts/<part>/ laid over them, checked in a temp folder as the part's CI does, then one commit that names its source. Exports MAKERS, publish, refuseSubject, sourcesOf.
 // Usage: node scripts/parts/publish.mjs <part> --from <commit> --subject <line> (--push | --to <folder or bare repository on this disk>).
 // The subject stands beside every file of the repository: the first one names the part and its version, a later one its change.
 // --push sends it to the address its list names, and only from a commit on main of the public repository, with submodules anyone can fetch. A folder takes the commit at once, marked as a rehearsal when its source is not public. A bare repository gets nothing.
@@ -39,6 +39,14 @@ export const sourcesOf = (part, list) => [
   ...[partFolder(part), `${partFolder(part)}.json`],
   ...[...Object.keys(list.vendorFiles), ...list.submodules],
 ];
+
+/** What shapes the files of every part and is none of them: git archive reads the attributes, the two scripts choose and lay out. @public */
+export const MAKERS = Object.freeze([
+  '.gitmodules',
+  ':(glob)**/.gitattributes',
+  'scripts/parts/assemble.mjs',
+  'scripts/parts/list.mjs',
+]);
 
 /** The subjects of the commits that touched the part since it was published. @param {Source} source @param {PartList} list @param {string | undefined} last */
 const subjectsSince = async ({ root, part, at: commit }, list, last) => {
