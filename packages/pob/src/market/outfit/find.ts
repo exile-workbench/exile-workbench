@@ -187,9 +187,6 @@ class SlotRounds {
   }
 }
 
-/** The slots of a round, and why it ends before the limits of the whole run do. */
-type Those = { readonly slots: readonly SlotRounds[]; readonly whyNot: () => string | null };
-
 /** The searches of every slot, round by round. */
 export class SetMarket {
   readonly #ask: MarketAsk;
@@ -206,9 +203,17 @@ export class SetMarket {
     const [first, whole, cheap] = roundsFor(this.#slots.length);
     await this.#weighAndSearch(first);
     await this.#each(whole.what, async (slot) => slot.search(whole));
-    await this.#raise();
+    // Half of the searches that are left are kept for the rounds after it.
+    const { searches } = this.#ask.opened.asker.spend();
+    await this.#raise((searches + SPEND_LIMITS.outfit.searches) / 2);
     await this.#each(cheap.what, async (slot) => slot.search(cheap));
     await this.#each('the search for uniques', async (slot) => slot.searchUniques());
+    await this.#raise(SPEND_LIMITS.outfit.searches);
+    const slots = this.#slots.filter((slot) => slot.isToRaise).map(({ place }) => place.slot);
+    const why = this.#whyNoMore();
+    if (slots.length > 0 && why !== null) {
+      this.#missed.push({ what: 'the search above a higher floor', slots, why });
+    }
   }
 
   /** One outcome a slot. `ended` = why the run ended before it, for those it did not reach. */
@@ -233,19 +238,12 @@ export class SetMarket {
   }
 
   /** One round over the slots, the biggest gain first. What is left out for want of searches or time is told. */
-  async #each(
-    what: string,
-    run: (slot: SlotRounds) => Promise<void>,
-    { slots: wanted, whyNot }: Those = { slots: this.#slots, whyNot: () => null },
-  ): Promise<void> {
-    const waiting = wanted
-      .filter(({ isOpened }) => isOpened)
-      .map((slot) => ({ slot, gain: slot.gain() }))
-      .toSorted((a, b) => (a.gain === b.gain ? 0 : b.gain - a.gain));
-    for (const [i, { slot }] of waiting.entries()) {
-      const why = this.#whyNoMore() ?? whyNot();
+  async #each(what: string, run: (slot: SlotRounds) => Promise<void>): Promise<void> {
+    const waiting = this.#byGain(this.#slots);
+    for (const [i, slot] of waiting.entries()) {
+      const why = this.#whyNoMore();
       if (why !== null) {
-        const slots = waiting.slice(i).map((each) => each.slot.place.slot);
+        const slots = waiting.slice(i).map(({ place }) => place.slot);
         this.#missed.push({ what, slots, why });
         return;
       }
@@ -253,17 +251,23 @@ export class SetMarket {
     }
   }
 
-  /** Where the site sorted only a part. Half of the searches that are left are kept for the rounds after it. */
-  async #raise(): Promise<void> {
+  /** Where the site sorted only a part. `most` = no slot starts once so many searches were sent; what it leaves comes at the end. */
+  async #raise(most: number): Promise<void> {
     const { asker } = this.#ask.opened;
-    const most = Math.ceil((asker.spend().searches + SPEND_LIMITS.outfit.searches) / 2);
-    await this.#each('the search above a higher floor', async (slot) => slot.raise(), {
-      slots: this.#slots.filter((slot) => slot.isToRaise),
-      whyNot: () =>
-        asker.spend().searches >= most
-          ? 'the searches that are left were kept for cheap items and uniques'
-          : null,
-    });
+    for (const slot of this.#byGain(this.#slots.filter((each) => each.isToRaise))) {
+      if (asker.spend().searches >= most || this.#whyNoMore() !== null) {
+        return;
+      }
+      await slot.raise();
+    }
+  }
+
+  #byGain(slots: readonly SlotRounds[]): readonly SlotRounds[] {
+    return slots
+      .filter(({ isOpened }) => isOpened)
+      .map((slot) => ({ slot, gain: slot.gain() }))
+      .toSorted((a, b) => (a.gain === b.gain ? 0 : b.gain - a.gain))
+      .map(({ slot }) => slot);
   }
 
   #whyNoMore(): string | null {

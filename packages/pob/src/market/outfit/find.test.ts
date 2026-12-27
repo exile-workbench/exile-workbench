@@ -48,7 +48,7 @@ describe('the searches of a set', () => {
   it('go above a higher floor where the site did not count to its end, with half of what is left', async () => {
     const slots = [
       ...['Gloves', 'Boots', 'Helmet', 'Belt', 'Amulet', 'Body Armour'],
-      ...['Ring 1', 'Ring 2', 'Weapon 1'],
+      ...['Ring 1', 'Ring 2'],
     ];
     const world = upgradeWorld(slots.map((slot) => worn(slot)));
     let nth = 0;
@@ -60,17 +60,34 @@ describe('the searches of a set', () => {
 
     await market.run();
 
-    // 18 searches for the two rounds before it, and 18 are left: a slot takes up to 4, and none starts once 9 are spent.
+    // 16 searches for the two rounds before it, and 20 are left: a slot takes up to 4, and none starts once 10 are spent.
     const looks = market
       .outcomes(null)
       .flatMap((slot) => (slot.kind === 'looked' ? [slot.looks] : []));
     expect(looks.filter(({ raisedFloor }) => raisedFloor !== null)).toHaveLength(3);
     expect(looks.every(({ countedOut }) => countedOut)).toBe(true);
-    expect(market.missed()[0]).toMatchObject({
-      what: 'the search above a higher floor',
-      slots: slots.slice(3),
-      why: 'the searches that are left were kept for cheap items and uniques',
+    // The searches for cheap items are raised last, and none is left for that.
+    expect(world.market.calls().search).toBe(36);
+    expect(market.missed().at(-1)).toEqual({
+      ...{ what: 'the search above a higher floor', slots },
+      why: 'all 36 searches one answer may send were sent',
     });
+  });
+
+  it('go above a higher floor at the end for cheap items too, while searches are left', async () => {
+    const world = upgradeWorld([worn('Gloves')]);
+    let nth = 0;
+    world.market.search.standing(() => {
+      nth += 1;
+      return page(`q${String(nth)}`, { total: nth % 2 === 0 ? 600 : 2000, sums: [nth] });
+    });
+    const market = await marketOn(world, ['Gloves']);
+
+    await market.run();
+
+    const [outcome] = market.outcomes(null);
+    expect(outcome?.kind === 'looked' ? outcome.looks.countedOut : null).toBe(false);
+    expect(market.missed()).toEqual([]);
   });
 
   it('end in time to measure sets, and tell which rounds were not sent', async () => {
