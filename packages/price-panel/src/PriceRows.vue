@@ -1,6 +1,7 @@
 <script setup lang="ts">
 // The price's rows: the headline with the smaller units in brackets, a stack's price of one, the
-// copy mark (the slot) and the band. Every amount is a button that emits `copy` with its unit.
+// copy mark (the slot) and the band, whose low is the ask for somebody who can wait where it lies over the
+// price. Every amount is a button that emits `copy` with its unit.
 import type { ShownUnit } from '@exile-workbench/contracts';
 import { cn } from '@exile-workbench/ui/recipes';
 import { computed } from 'vue';
@@ -19,10 +20,15 @@ const emit = defineEmits<{ copy: [amount: number, unit: ShownUnit] }>();
 /** A price in a smaller unit, whole on its line. */
 const BRACKET = `ew-amount whitespace-nowrap text-muted-foreground tabular-nums ${AMOUNT}`;
 
-/** A band of one number says the headline again: it is not drawn. */
+/** Said on the words after the low. */
+const WAITS_TITLE =
+  'the main price is what it likely sells at; ask this one when you are in no hurry';
+
+const isRange = computed(() => props.money.band?.low !== props.money.band?.high);
+/** A band of one number says the headline again, unless it lies over it: it is not drawn. */
 const band = computed(() => {
   const range = props.money.band;
-  return range === null || range.low === range.high ? null : range;
+  return range?.waits === true || isRange.value ? range : null;
 });
 </script>
 
@@ -99,15 +105,19 @@ const band = computed(() => {
       >
         {{ band.low }}
       </button>
-      –
+      <span v-if="band.waits" class="ew-waits text-muted-foreground" :title="WAITS_TITLE">{{
+        ` ${unitName(band.unit)} if you can wait${isRange ? ', up to ' : ''}`
+      }}</span>
+      <template v-else> – </template>
       <button
+        v-if="isRange"
         :class="['ew-amount ew-band-high', AMOUNT]"
         :title="COPY_TITLE"
         @click="emit('copy', band.high, band.unit)"
       >
         {{ band.high }}
       </button>
-      <span v-if="money.converted" class="text-muted-foreground">{{
+      <span v-if="money.converted && !band.waits" class="text-muted-foreground">{{
         ` ${unitName(band.unit)}`
       }}</span>
       <span v-if="stackSize !== null" class="text-muted-foreground"> each</span>

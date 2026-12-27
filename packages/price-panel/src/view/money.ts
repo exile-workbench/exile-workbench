@@ -17,12 +17,15 @@ import { isUnderStep, shownAmount } from '@exile-workbench/contracts/shown-amoun
 /** An amount and what stands in brackets after it, largest unit first; `under`: raised to the smallest step. */
 export type Priced = ShownAlt & { readonly under: boolean; readonly others: readonly ShownAlt[] };
 
+/** `waits`: its low stands over the price, an ask for somebody who can wait. */
+type CardBand = ShownRange & { readonly unit: ShownUnit; readonly waits: boolean };
+
 /** `each` and `band` name their own unit when `converted`: it need not be the headline's. */
 export type CardMoney = {
   readonly headline: Priced;
   /** The price of one of a stack, null for a single item. */
   readonly each: Priced | null;
-  readonly band: (ShownRange & { readonly unit: ShownUnit }) | null;
+  readonly band: CardBand | null;
   /** The market asks in the band's unit, null = as the shown block has them (an answer without their chaos amount). */
   readonly asks: ShownAlt | null;
   readonly converted: boolean;
@@ -87,6 +90,12 @@ const chaosOf = ({ answer, progress }: Source): ChaosMoney | null => {
       };
 };
 
+/** The band beside the price it belongs to: it waits when its low is over the price by more than one step of its rounding (`shownAmount`). */
+const cardBand = ({ low, high }: ShownRange, { amount, unit }: ShownAlt): CardBand => {
+  const stepTenths = unit === 'divine' || low < 10 ? 1 : 10;
+  return { low, high, unit, waits: Math.round((low - amount) * 10) > stepTenths };
+};
+
 const convertedOf = ({ price, band, rates, marketAsks, total }: ChaosMoney): CardMoney => {
   const one = pricedIn(price, rates);
   const per = unitsOf(rates).find(({ unit }) => unit === one.unit)?.rate ?? 1;
@@ -94,14 +103,7 @@ const convertedOf = ({ price, band, rates, marketAsks, total }: ChaosMoney): Car
   return {
     headline: total === undefined ? one : pricedIn(total, rates),
     each: total === undefined ? null : one,
-    band:
-      band === null
-        ? null
-        : {
-            low: inUnit(band.low),
-            high: inUnit(band.high),
-            unit: one.unit,
-          },
+    band: band === null ? null : cardBand({ low: inUnit(band.low), high: inUnit(band.high) }, one),
     asks: marketAsks === undefined ? null : { amount: inUnit(marketAsks), unit: one.unit },
     converted: true,
   };
@@ -119,7 +121,7 @@ const asShown = (
         ? { ...one, others: alt === undefined ? [] : [alt] }
         : { ...one, amount: stack.total, under: false },
     each: stack === undefined ? null : one,
-    band: band === null ? null : { ...band, unit },
+    band: band === null ? null : cardBand(band, one),
     asks: null,
     converted: false,
   };
