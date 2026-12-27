@@ -7,6 +7,7 @@ import { apartOf, mainRows, partsOf, type SlotGain } from './gains.ts';
 import {
   bySquireLines,
   countsOf,
+  countedOutText,
   countText,
   leftText,
   listed,
@@ -48,13 +49,10 @@ const KEPT_OUT = {
   noAccount: 'with no seller',
 } as const satisfies Readonly<Record<keyof KeptOut, string>>;
 
-/** Where trade2 stops to count with weights. Its first 50 are then not the best 50: the same query with a higher least sum had better ones (seen 27.12.2026). */
-const COUNT_END = 2000;
-
-const cappedLines = ({ found }: Pick<ReturnType<typeof countsOf>, 'found'>): readonly string[] =>
-  found === COUNT_END
+const cappedLines = ({ build, slots: [{ looks }] }: OwnSearch): readonly string[] =>
+  looks.countedOut
     ? [
-        `The site counts no further than ${numberText(found)}, and these are not its best 50: better ones can be missing. Ask again with a higher least sum (\`value.min\` of the weights) or more filters until it finds fewer`,
+        `${countedOutText(build.game)}. Ask again with a higher least sum (\`value.min\` of the weights) or more filters until it finds fewer`,
       ]
     : [];
 
@@ -234,7 +232,7 @@ export const ownSearchHead = (
   stands: string,
 ): readonly string[] => [
   firstLine(shownIn(answer, parts)),
-  ...cappedLines(countsOf(answer.slots)),
+  ...cappedLines(answer),
   ...(answer.done ? [] : [stands]),
   ...(answer.ended === null
     ? []
@@ -267,6 +265,7 @@ export const ownSearchData = (answer: OwnSearch, parts: TextParts): object => {
     ...{ query: own.body, changed_in_query: own.changed, league: look?.league ?? null },
     link: look === undefined ? null : lookLinkText(parts.site, build.game, look),
     ...{ counts: countsOf(slots), not_read: look?.keptOut ?? null },
+    counted_to_the_end: !looks.countedOut,
     left_out: looks.leftOut.map(leftText),
     ...{ spend, rates, ruler, control, hold },
     guide: { said: guide.first, rows: guide.rows },

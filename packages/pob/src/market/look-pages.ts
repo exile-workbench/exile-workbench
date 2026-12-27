@@ -1,5 +1,7 @@
 // One look of a slot with the pages it was read to, and those pages as one result.
-import type { KeptOut, LookId, LookResult, MustCount } from './types.ts';
+import { orderRows } from '../measure/order.ts';
+import type { MeasuredListing } from './slot-looks.ts';
+import type { FoundListing, KeptOut, LookId, LookResult, MustCount } from './types.ts';
 import type { LookAsk } from './waits.ts';
 
 export const PAGE_SIZE = 10;
@@ -31,6 +33,23 @@ export const asOne = ({ pages: [first, ...more] }: Pick<Look, 'pages'>): LookRes
 export const hasAll = (look: Look | undefined): boolean =>
   look !== undefined &&
   look.pages.length * PAGE_SIZE >= Math.max(foundBy(look.pages[0]), look.pages[0].idsAvailable);
+
+/** Whether one of `listings` is among the `top` best measured rows. */
+export const isAmongBest = (
+  rows: readonly MeasuredListing[],
+  listings: readonly FoundListing[],
+  top: number,
+): boolean => {
+  const best = new Set(
+    orderRows(rows.map(({ row }) => row))
+      .filter(({ rank }) => rank !== null)
+      .slice(0, top)
+      .map(({ row }) => row),
+  );
+  return rows.some(
+    ({ row, listing }) => best.has(row) && listings.some(({ id }) => id === listing.id),
+  );
+};
 
 /** What the looks under the budget found of rares and of uniques with the must lines. Null = not answered. */
 export const foundUnder = (looks: ReadonlyMap<LookId, Look>): Omit<MustCount, 'any'> => {

@@ -80,11 +80,14 @@ describe('the answer of a search', () => {
   });
 
   it.each([
-    [1999, false],
-    [2000, true],
-    [2001, false],
-  ])('of %i found says whether the site counted them all', async (total, capped) => {
-    const text = ownSearchHead(await answered({}, total), PARTS, '').join('\n');
+    ['weights', 1999, false],
+    ['weights', 2000, true],
+    // Without weights the site counts further.
+    ['no weights', 2000, false],
+  ])('by %s with %i found says whether the site counted them all', async (what, total, capped) => {
+    const stats = what === 'weights' ? [{ type: 'weight', filters: [] }] : [];
+    const body = { query: { type: 'Gold Ring', stats }, sort: {} };
+    const text = ownSearchHead(await answered({ body }, total), PARTS, '').join('\n');
 
     expect(text.includes('The site counts no further than')).toBe(capped);
   });
@@ -102,6 +105,7 @@ describe('the answer of a search', () => {
 
     expect(ownSearchData(answer, PARTS)).toMatchObject({
       ...{ slot: 'Ring 1', query: answer.own.body, league: 'Forbidden Rites' },
+      counted_to_the_end: true,
       counts: { found: 5, fetched: 5, measured: 5, refused: 0 },
       rows: [
         { row: { score: near(0.2) } },
