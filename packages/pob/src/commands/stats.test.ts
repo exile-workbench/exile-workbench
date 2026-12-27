@@ -69,7 +69,6 @@ describe('stats by name', () => {
   });
 
   it('says of the rate that both weapons are in it where each use hits with both', async () => {
-    const { facts } = twoSetsWorld().state;
     const both = {
       ...{ HitsWithBothWeapons: true, TotalDotDPS: 0 },
       ...{ CombinedDPS: 100, AverageDamage: 100, TotalDPS: 216 },
@@ -79,7 +78,7 @@ describe('stats by name', () => {
       {
         ...world(both),
         ...twoSetsWorld({
-          mainSkill: mainSkill('Sunder', { ...facts.mainSkill, showsAverage: true }),
+          mainSkill: mainSkill('Sunder', { showsAverage: true }),
         }),
         moved: () => both,
       },

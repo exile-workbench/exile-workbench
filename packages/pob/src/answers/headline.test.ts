@@ -2,7 +2,15 @@
 // The headline on the corpus builds: damage by skill and kind, the pool that leads, max hits, the names of the tables, four whole texts.
 import { describe, expect, it } from 'vitest';
 import type { BuildFacts, Outputs, PobValue } from '../engine/protocol.ts';
-import { CORPUS, buildOf, corpusState, gem, group, mainSkill } from './answers.testkit.ts';
+import {
+  ADDED_OUTPUTS,
+  CORPUS,
+  buildOf,
+  corpusState,
+  gem,
+  group,
+  mainSkill,
+} from './answers.testkit.ts';
 import type { CorpusState } from './answers.testkit.ts';
 import { basisOf } from './basis.ts';
 import { goldenStates, goldenText } from './golden.testkit.ts';
@@ -400,10 +408,8 @@ describe('the tables', () => {
       headlineOf(game, spied, { ...facts, skillGroups: marked });
       return [...spied.names];
     });
-    // The engine adds this one, and only where both weapons hit in each use.
-    const added = ['', 'Minion.'].map((prefix) => `${prefix}HitsWithBothWeapons`);
     const held = new Set([
-      ...added,
+      ...ADDED_OUTPUTS,
       ...states.flatMap(({ outputs }: { readonly outputs: Outputs }) => [...outputs.keys()]),
     ]);
 
