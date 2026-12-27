@@ -13,7 +13,7 @@ import { POB_COMMANDS, type CommandAnswer } from '../src/index.ts';
 import { seenListing, stored } from '../src/market/listings/listings.testkit.ts';
 import { madeSearch } from '../src/market/market.testkit.ts';
 import { watchDoors, type Seen } from './closed-doors.testkit.ts';
-import { fileOf, xmlOf } from './corpus.testkit.ts';
+import { fileOf, ofCharacter, xmlOf } from './corpus.testkit.ts';
 import { socketsOf } from './explain-request.testkit.ts';
 import { pobDir, withFolder, withPobIn, type Answered, type Opened } from './pob.testkit.ts';
 
@@ -44,7 +44,7 @@ const callAll = async (
     told.push([name, answer]);
     return answer;
   };
-  const id = await pob.made('load', { xml: fileOf(CORPUS[game]) });
+  const id = await pob.made('load', { xml: ofCharacter(fileOf(CORPUS[game])) });
   const item = { kind: 'item', slot: 'Ring 1', text: ring(game) };
   await call('load', { xml: xmlOf(CORPUS[game]) });
   await call('builds', {});
@@ -66,6 +66,8 @@ const callAll = async (
   await call('defence', { build_id: id });
   await call('characters', { game });
   await call('upgrades', { build_id: id, slot: 'Ring 1' });
+  const query = { stats: [{ type: 'and', filters: [{ id: 'explicit.stat_3299347043' }] }] };
+  await call('search', { build_id: id, slot: 'Ring 1', query });
   await call('outfit', { build_id: id, slots: ['Ring 1'], budget: 1 });
   await call('listing', { item_id: await stored(listings, seenListing({}, game)) });
   await call('price', { text: ring(game), game });

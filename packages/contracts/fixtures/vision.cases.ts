@@ -5,7 +5,7 @@ import { VisionAnswerSchema, VisionRequestSchema } from '../src/vision/vision.ts
 import type { MutationRow, PathKey, SchemaCase } from './mutate.ts';
 
 const READ = 'packages/contracts/fixtures/vision/read.json#';
-const PROGRAM = 'packages/contracts/fixtures/vision/program-output.json#/cases/0/stdout';
+const PROGRAM = 'packages/contracts/fixtures/vision/program-output.json#/cases';
 
 type Bad = readonly [fixture: string, path: readonly PathKey[], value: unknown];
 
@@ -59,13 +59,14 @@ export const visionCases: readonly SchemaCase[] = [
     schema: VisionProgramLineSchema,
     parse: (raw) => parseWith(VisionProgramLineSchema, 'VisionProgramLine', raw),
     fixtures: [
-      { file: `${PROGRAM}/0`, label: 'line' },
-      { file: `${PROGRAM}/1`, label: 'done' },
+      { file: `${PROGRAM}/0/stdout/0`, label: 'line' },
+      { file: `${PROGRAM}/1/stdout/0`, label: 'panel line' },
+      { file: `${PROGRAM}/0/stdout/1`, label: 'done' },
     ],
     mutations: [
       bad(['line', ['words'], []]),
       bad(['line', ['x'], -1]),
-      bad(['line', ['panel'], false]),
+      bad(['panel line', ['panel'], false]),
       bad(['done', ['done'], false]),
     ],
   },

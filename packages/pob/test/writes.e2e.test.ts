@@ -7,7 +7,7 @@ import { z } from 'zod';
 import { POB_COMMANDS } from '../src/index.ts';
 import { seenListing, stored } from '../src/market/listings/listings.testkit.ts';
 import { encodeExportCode } from '../src/save/export.ts';
-import { xmlOf } from './corpus.testkit.ts';
+import { ofCharacter, xmlOf } from './corpus.testkit.ts';
 import { sharedPobs, withFolder, type Opened } from './pob.testkit.ts';
 
 const POB_MS = loadScaledMs(120_000);
@@ -35,7 +35,8 @@ describe('every command but save', () => {
         const his = join(root, 'Builds', 'his.xml');
         mkdirSync(join(root, 'Builds'));
         mkdirSync(join(root, 'data'));
-        writeFileSync(his, xmlOf(CORPUS));
+        const old = ofCharacter(xmlOf(CORPUS));
+        writeFileSync(his, old);
         writeFileSync(join(root, 'Builds', 'other.xml'), 'another file of his');
         const before = around(root);
 
@@ -65,6 +66,8 @@ describe('every command but save', () => {
           await run('run', z.object({ run_id: z.string() }).parse(late));
           await run('plan', { ...one, points: 1, wait_s: 50 });
           await run('upgrades', { ...one, slot: 'Ring 1' });
+          const life = { type: 'and', filters: [{ id: 'explicit.stat_3299347043' }] };
+          await run('search', { ...one, slot: 'Ring 1', query: { stats: [life] } });
           await run('outfit', { ...one, slots: ['Ring 1'], budget: 1 });
           await run('price', { ...one, slot: 'Ring 1' });
           const found = await stored(pob.market.deps.listings, seenListing());
@@ -89,14 +92,14 @@ describe('every command but save', () => {
         });
 
         const { [his]: text = '', ...rest } = around(root);
-        const { [his]: old, ...others } = before;
+        const { [his]: was, ...others } = before;
         expect(rest).toEqual(others);
-        expect(text).not.toBe(old);
+        expect(text).not.toBe(was);
         expect(text).toContain('Uber');
         // His old file stands whole among the copies.
         const copies = join(root, 'data', 'pob', 'copies');
         expect(readdirSync(copies).map((name) => readFileSync(join(copies, name), 'utf8'))).toEqual(
-          [xmlOf(CORPUS)],
+          [old],
         );
       });
     },

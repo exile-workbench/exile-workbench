@@ -236,6 +236,10 @@
                     "type": "null"
                   }
                 ]
+              },
+              "noItem": {
+                "type": "boolean",
+                "const": true
               }
             },
             "required": ["text", "box", "count", "level", "item"],

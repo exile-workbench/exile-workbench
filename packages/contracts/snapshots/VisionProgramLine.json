@@ -49,6 +49,10 @@
             "required": ["x", "y", "w", "h", "text"],
             "additionalProperties": false
           }
+        },
+        "panel": {
+          "type": "boolean",
+          "const": true
         }
       },
       "required": ["x", "y", "w", "h", "words"],

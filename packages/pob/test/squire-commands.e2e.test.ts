@@ -41,7 +41,7 @@ describe('load', () => {
         "- Squire's effective hit pool: 122,187",
       ]);
       expect(text).toContain(
-        "Conditions assumed for the Squire by the config: a link of the player is on him (linkedToMinion); the banner is planted (bannerPlanted); the player stands in his Presence, where the 'Allies in your Presence' lines of his gear count for the player, likely, not proven in the game (playerInSquirePresence); different skills used in the past 8 seconds (squireSkillsUsed = 1)",
+        "Conditions assumed for the Squire by the config: a link of the player is on him (linkedToMinion); the banner is planted (bannerPlanted); rage 30 of 30 (multiplierMinionRage); the player stands in his Presence, where the 'Allies in your Presence' lines of his gear count for the player, likely, not proven in the game (playerInSquirePresence); different skills used in the past 8 seconds (squireSkillsUsed = 1)",
       );
       expect(text).toMatch(/^.*Off for the Squire.*\(squireNotDamagedRecently\)$/mu);
       expect(text).toContain(
