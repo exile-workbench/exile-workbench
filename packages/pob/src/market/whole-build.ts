@@ -215,7 +215,8 @@ class BuildSearch {
       .slice(0, DEEPER);
     for (const { found } of biggest) {
       run.step(`searching ${found.place.slot} deeper`);
-      await found.open.search.raise(1);
+      // One raise: a second one would take the search the later steps are left.
+      await found.open.search.raise({ times: 1, pages: 1, instead: 1 });
       await found.open.search.deeper({ bestSum: 2, cheapest: 1 });
     }
   }

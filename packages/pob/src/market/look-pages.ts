@@ -1,4 +1,5 @@
 // One look of a slot with the pages it was read to, and those pages as one result.
+import type { ListingId } from '@exile-workbench/contracts';
 import { orderRows } from '../measure/order.ts';
 import type { MeasuredListing } from './slot-looks.ts';
 import type { FoundListing, KeptOut, LookId, LookResult, MustCount } from './types.ts';
@@ -49,6 +50,19 @@ export const isAmongBest = (
   return rows.some(
     ({ row, listing }) => best.has(row) && listings.some(({ id }) => id === listing.id),
   );
+};
+
+/** After a raise: the other pages of look 1 are open again where the looks above a higher floor brought fewer than `instead` pages of new listings. */
+export const reopenFirst = (looks: Map<LookId, Look>, instead: number): void => {
+  const first = looks.get('best-sum');
+  const idsOf = (look: Look | undefined): readonly ListingId[] =>
+    look?.pages.flatMap(({ listings }) => listings.map(({ id }) => id)) ?? [];
+  const known = new Set(idsOf(first));
+  const above = [looks.get('raised-floor'), looks.get('raised-again')].flatMap(idsOf);
+  const brought = new Set(above.filter((id) => !known.has(id))).size;
+  if (first !== undefined) {
+    looks.set('best-sum', { ...first, over: brought >= instead * PAGE_SIZE });
+  }
 };
 
 /** What the looks under the budget found of rares and of uniques with the must lines. Null = not answered. */

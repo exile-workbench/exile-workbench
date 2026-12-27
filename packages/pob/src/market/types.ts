@@ -321,8 +321,8 @@ export const SPEND_LIMITS: Readonly<
 > = {
   /** `upgrades` for one slot. */
   slot: { searches: 6, fetches: 9 },
-  /** `upgrades` for a whole build: 12 slots, then for three of them a higher floor and the lowest price, and one more. */
-  build: { searches: 19, fetches: 20 },
+  /** `upgrades` for a whole build: 12 slots, then for three of them a higher floor and the lowest price, and one more. Of those three also page 2, and two fetches more. */
+  build: { searches: 19, fetches: 23 },
   /** `outfit`: two or three prices of up to 18 slots. */
   outfit: { searches: 36, fetches: 36 },
   /** `search`: one query and its five pages, with room for what is asked again. */

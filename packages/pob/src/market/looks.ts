@@ -10,6 +10,7 @@ import {
   hasAll,
   isAmongBest,
   PAGE_SIZE,
+  reopenFirst,
   type Look,
 } from './look-pages.ts';
 import {
@@ -40,6 +41,7 @@ import type {
   LookListing,
   MeasuredListing,
   Pages,
+  Raising,
   SlotLooks,
   SlotSearch,
   SlotSearchParts,
@@ -104,8 +106,8 @@ class SlotLooksReader implements SlotSearch {
     }
   }
 
-  async raise(pages: number): Promise<void> {
-    for (const { from, look } of RAISES) {
+  async raise({ times, pages, instead }: Raising): Promise<void> {
+    for (const { from, look } of RAISES.slice(0, times)) {
       const raise = raiseAfter(this.#last, this.#looks.get(from));
       if (raise?.kind !== 'search') {
         if (raise !== null) {
@@ -119,6 +121,7 @@ class SlotLooksReader implements SlotSearch {
           this.#raisedFloor = raise.plan.floor;
         }),
       );
+      reopenFirst(this.#looks, instead);
     }
   }
 
@@ -220,7 +223,6 @@ class SlotLooksReader implements SlotSearch {
   }
 
   result(): SlotLooks {
-    const { asker } = this.#parts;
     const plan = this.#plan;
     return {
       looks: [...this.#looks.values()].map(asOne),
@@ -234,7 +236,7 @@ class SlotLooksReader implements SlotSearch {
       lines: { sent: linesSent(plan), halved: plan.maxLines !== undefined },
       raisedFloor: this.#raisedFloor,
       countedOut: this.#last !== null && isCountedOut(plan.row.game, this.#last.found),
-      spend: asker.spend(),
+      spend: this.#parts.asker.spend(),
       leftOut: [...this.#leftOut],
     };
   }
@@ -415,10 +417,9 @@ class SlotLooksReader implements SlotSearch {
       this.#halt(look, { kind: 'not-measured', refusal: measured.error });
       return;
     }
-    const { rows } = measured.value;
     this.#rows.push(
       ...listings.flatMap((listing, i) => {
-        const row = rows[i];
+        const row = measured.value.rows[i];
         return row === undefined ? [] : [{ look, listing, row }];
       }),
     );
@@ -429,10 +430,7 @@ class SlotLooksReader implements SlotSearch {
   /** Ends a look whose page has no listing among the best `top` rows of all the looks. */
   #judge(look: LookId, { listings }: LookResult): void {
     const held = this.#looks.get(look);
-    if (held === undefined || held.over) {
-      return;
-    }
-    if (!isAmongBest(this.#rows, listings, this.#parts.top)) {
+    if (held?.over === false && !isAmongBest(this.#rows, listings, this.#parts.top)) {
       this.#looks.set(look, { ...held, over: true });
     }
   }
@@ -449,7 +447,7 @@ export const createSlotSearch = (parts: SlotSearchParts): Result<SlotSearch, Pla
 /** All the steps of one slot in the order of their spend. */
 export const searchSlot = async (slot: SlotSearch): Promise<void> => {
   await slot.firstLook(SLOT_PAGES.bestSum);
-  await slot.raise(SLOT_PAGES.bestSum);
+  await slot.raise({ times: 2, pages: SLOT_PAGES.bestSum, instead: SLOT_PAGES.bestSum - 1 });
   await slot.deeper(SLOT_PAGES);
   await slot.repair(SLOT_PAGES.repair);
   await slot.lookUpUniques();

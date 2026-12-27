@@ -168,10 +168,10 @@ describe('a cancel', () => {
   const end = new RunEnd('cancelled');
   const cancelled = { kind: 'cancelled', text: 'cancelled' } as const;
 
-  // The nine calls of a slot that is raised once: a page, 3 pages above the floor, 2 pages, two uniques and the count.
+  // The nine calls of a slot whose raise finds few: a page, the raise, 2 more pages of look 1, 2 pages, two uniques and the count.
   const LOOKS = [
-    ...(['best-sum', 'raised-floor', 'cheapest', 'cheapest'] as const),
-    ...(['unique-1', 'unique-2', 'without-cap'] as const),
+    ...(['best-sum', 'raised-floor', 'best-sum', 'best-sum'] as const),
+    ...(['cheapest', 'cheapest', 'unique-1', 'unique-2', 'without-cap'] as const),
   ] as const;
 
   it.each(LOOKS.map((look, i) => [i + 1, look] as const))(

@@ -160,7 +160,7 @@ class SlotRounds {
   async raise(): Promise<void> {
     this.#ask.opened.run.step(`searching ${this.place.slot} above a higher floor`);
     for (const { search } of this.#opened) {
-      await search.raise(1);
+      await search.raise({ times: 2, pages: 1, instead: 0 });
     }
   }
 
