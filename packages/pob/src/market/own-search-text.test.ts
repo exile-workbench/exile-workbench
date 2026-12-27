@@ -84,7 +84,7 @@ describe('the answer of a search', () => {
     [2000, true],
     [10_000, true],
   ])('of %i found says whether the site counted them all', async (total, capped) => {
-    const text = ownSearchRows(await answered({}, total), PARTS).join('\n');
+    const text = ownSearchHead(await answered({}, total), PARTS, '').join('\n');
 
     expect(text.includes('The site counts no further than')).toBe(capped);
   });
