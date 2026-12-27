@@ -137,19 +137,27 @@ export const seenText = (seenAtMs: number, nowMs: number): string => {
   return `seen ${whenText(seenAtMs, nowMs)}${sold}`;
 };
 
-const asksText = ({ asks, band }: Extract<PriceSource, { readonly asks: number }>): string => {
+/** A price under the band is the second cheapest ask; the band is then what a seller with time asks. */
+const asksText = (
+  { asks, band }: Extract<PriceSource, { readonly asks: number }>,
+  price: Divine,
+): string => {
   const on = `rests on ${String(asks)} asks`;
-  return band === null
-    ? on
-    : `${on} from ${numberText(band.low)} to ${numberText(band.high)} divine`;
+  if (band === null) {
+    return on;
+  }
+  const range = `from ${numberText(band.low)} to ${numberText(band.high)} divine`;
+  return price < band.low
+    ? `${on} as the second cheapest, a seller who can wait asks ${range}`
+    : `${on} ${range}`;
 };
 
-const sourceText = (source: PriceSource): string => {
+const sourceText = (source: PriceSource, price: Divine): string => {
   switch (source.kind) {
     case 'trade':
-      return `source: trade, ${asksText(source)}`;
+      return `source: trade, ${asksText(source, price)}`;
     case 'archive':
-      return `source: archive, a search of before, ${asksText(source)}`;
+      return `source: archive, a search of before, ${asksText(source, price)}`;
     case 'poe.ninja': {
       const count =
         source.listings === null
@@ -222,7 +230,7 @@ export const priceText = (price: ItemPrice, nowMs: number): string => {
     `${numberText(divine)} divine (${numberText(small.amount)} ${small.currency})`,
     certaintyText(certainty),
     ...copiesTexts(copies),
-    sourceText(source),
+    sourceText(source, divine),
     `league ${league}`,
     `priced ${whenText(atMs, nowMs)}`,
     linesText(notSearched),

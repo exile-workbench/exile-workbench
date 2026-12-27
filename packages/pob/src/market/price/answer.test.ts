@@ -64,6 +64,21 @@ describe('a printed price', () => {
   });
 });
 
+describe('a price under its band', () => {
+  it('is said to be the second cheapest ask, the band what a seller who can wait asks', async () => {
+    const { market, desk, signal } = priceDesk();
+    const answer = recordedPrice('poe2', 'ringExalted');
+    const band = { low: ChaosSchema.parse(10.67), high: ChaosSchema.parse(21.34) };
+    market.price.next({ ...answer, band });
+
+    const price = await priceOne({ kind: 'item', item: ring() }, desk, signal);
+
+    expect(priceText(price, NOW_MS)).toContain(
+      '0.05 divine (40 exalted); sure; source: trade, rests on 20 asks as the second cheapest, a seller who can wait asks from 1 to 2 divine; league',
+    );
+  });
+});
+
 describe('a price from the archive', () => {
   it('says so with the time of its run', async () => {
     const { market, desk, signal } = priceDesk();
