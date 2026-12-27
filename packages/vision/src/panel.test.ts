@@ -139,7 +139,7 @@ describe('the rows under the title', () => {
       rowsOf([
         ENLARGED,
         ['Level 20: Remnants of Kalguur', 395, 407, 320, 25],
-        ['Skill Level 20: Grim Pillars', 425, 470, 289, 20],
+        ['eskill level 20: Grim Pillars', 425, 470, 289, 20],
       ]),
     ).toEqual([
       [1, 'Remnants of Kalguur', 20],
@@ -252,7 +252,12 @@ describe('the texts', () => {
 
   it.each([
     ...['Runeshape Combinations', 'Ruæshape Combimüows', 'Zuneshape', 'Ruweshape Combimüou'],
-    ...['Ruweshape C00iwat10W6', 'Ruweshape Combimt10Yß', 'Runeshape Combimttou'],
+    ...[
+      'Ruweshape C00iwat10W6',
+      'Ruweshape Combimt10Yß',
+      'Runeshape Combimttou',
+      'Ruweshape CorOimüows',
+    ],
   ])('%s is the title', (text) => {
     expect(isTitle(text)).toBe(true);
   });

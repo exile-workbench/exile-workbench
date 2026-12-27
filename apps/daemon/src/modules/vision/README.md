@@ -17,7 +17,7 @@ This file holds what the code cannot show.
   touches neither a trade client nor the bank.
 - Under the panel's title one row is a list, and a row whose count nobody could read keeps its name: `count` is null and the price
   is for one. A reward the game names no item of (`Unique Ring`, `5x Random Currency`) is `noItem`, never a `?`. An uncut gem with no
-  level carries `floor`: the game gives one by the area, so its price is that of the cheapest level.
+  level carries `floor`: the game's own table of these rewards names no level either, so its price is that of the cheapest one.
 - A gem of a list with no price there carries `ask`, the item text of `gemTextOf` (game-data). The overlay sends it to `POST /price`
   itself after the list is drawn (`apps/overlay/src/main/gem-prices.ts`) and makes the list anew with
   `listAnswerOf` (contracts), the same function `answer.ts` makes it with.

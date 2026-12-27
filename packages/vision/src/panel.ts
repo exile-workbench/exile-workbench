@@ -14,9 +14,10 @@ export type Place = {
 
 type Px = (measured: number) => number;
 
-/** The title `Runeshape Combinations` as names are compared, whole or cut to its first word. */
-const TITLES = ['runeshapecombinations', 'runeshape'] as const;
-/** The worst reading of the title scored 72, the nearest item name (Rune of Culmination) 68. */
+/** The title `Runeshape Combinations` as names are compared, and its first word: the second one is read worse. */
+const TITLE = 'runeshapecombinations';
+const FIRST_WORD = 'runeshape';
+/** The worst reading of the title scored 72, the nearest item name (Rune of Culmination) 68, the nearest first word of one (Escape) 67. */
 const MIN_TITLE = 70;
 const TITLE_TO_EDGE = 440;
 /** How far a row's right edge may lie from its place: a rune's stroke or a speck read as a letter is that wide. */
@@ -30,7 +31,12 @@ const FULL = 657;
 
 /** The line that is the panel's title, however badly it was read; undefined when the panel is not open. */
 export const titleOf = (lines: readonly ScreenLine[]): ScreenLine | undefined =>
-  lines.find(({ text }) => TITLES.some((title) => ratio(foldName(text), title) >= MIN_TITLE));
+  lines.find(({ text }) => {
+    const [first = ''] = text.split(' ');
+    return (
+      ratio(foldName(text), TITLE) >= MIN_TITLE || ratio(foldName(first), FIRST_WORD) >= MIN_TITLE
+    );
+  });
 
 export const titledPlace = (title: ScreenLine, px: Px): Place => {
   const edge = title.x + px(TITLE_TO_EDGE);

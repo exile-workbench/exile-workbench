@@ -33,9 +33,9 @@ const ROW = /^\W*(?<count>[0-9lIi]{1,2})\s*[xX×]\s*(?<name>\S.{2,})$/u;
 const LOST_COUNT = /^\W*\S{0,2}[xX×]\s+(?=\S)/u;
 /** `Skill` or `Support` as the reader writes it: `Sklll`, and `ESkill` with the rune before it as a letter (25.12.2026). */
 const GEM_HEAD =
-  /^\W*[A-Z]?(?:(?<skill>S[kK][iIl1]{3})|Support)(?:\s*Level\s*(?<level>[0-9lIi]{1,2}))?\W*$/u;
+  /^\W*[A-Z]?(?:(?<skill>Sk[il1]{3})|Support)(?:\s*Level\s*(?<level>[0-9li]{1,2}))?\W*$/iu;
 /** `Skill Level 20: ` with its first word lost beside the last rune (27.12.2026). A support gem has no level. */
-const LEVEL_HEAD = /^\W*Level\s*(?<level>[0-9lIi]{1,2})\s*$/u;
+const LEVEL_HEAD = /^\W*Level\s*(?<level>[0-9li]{1,2})\s*$/iu;
 /** The halves of a cut row are this near, in heights of the text (measured: 0.6 at most). */
 const CUT_HEIGHTS = 1.6;
 const LEVEL = /\(\s*Level\s*(?<level>[0-9li]{1,2})\s*\)?$/iu;
