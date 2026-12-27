@@ -443,7 +443,7 @@ export const headLines = (answer: Upgrades, parts: TextParts): readonly string[]
     `Spent on the trade site: ${countText(searches, 'search', 'searches')} and ${countText(fetches, 'fetch', 'fetches')}`,
     ...(answer.scope === 'slot'
       ? looked.flatMap((slot) => slotHead(slot, answer, parts))
-      : [`Listings of all the slots: ${countsText(counts)}`]),
+      : [`Listings of all the slots: ${countsText(counts)}`, ...countedOutLines(looked)]),
     ...notSearchedLines(answer),
   ];
 };
