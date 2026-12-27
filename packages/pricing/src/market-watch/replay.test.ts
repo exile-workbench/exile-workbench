@@ -14,7 +14,7 @@ import {
 } from '@exile-workbench/contracts';
 import { summarise } from '../band/summarise.ts';
 import { hiddenAsksWarning, lowerRollsWarning } from '../run/warnings.ts';
-import { ratesOf } from '../testing/market.ts';
+import { listingOf, ratesOf } from '../testing/market.ts';
 import { assembleReplay, type ReplayContext } from './replay.ts';
 
 const NOW = Date.UTC(2026, 9, 1, 12, 0, 0);
@@ -107,6 +107,19 @@ describe('replay assembly', () => {
       status: summary.status,
       droppedMine: summary.droppedMine,
     });
+  });
+
+  it("a PoE2 replay is priced at the second cheapest ask, a PoE1 one at the band's low", () => {
+    const listings = Array.from({ length: 10 }, (_, n) =>
+      listingOf({ id: `l${String(n)}`, amount: 10 + n, currency: 'chaos' }),
+    );
+    const pricesOf = (source: PriceRun) => {
+      const page = { searchTotal: 10, queryId: QUERY, listings, fetches: 1, ...UNSWEPT };
+      const run = assembleReplay(source, page, ctxOf(listings, []));
+      return run.ok ? [run.value.price?.amount, run.value.divine, run.value.band?.low] : run.error;
+    };
+    expect(pricesOf(ringOf())).toEqual([11, 11 / 300, 11.8]);
+    expect(pricesOf({ ...ringOf(), game: 'poe1' })).toEqual([11.8, 11.8 / 300, 11.8]);
   });
 
   it('over random source runs every carried field equals the source, rungs is empty, spend is 1 search and n fetches, steps holds one search step and runId differs (property)', () => {

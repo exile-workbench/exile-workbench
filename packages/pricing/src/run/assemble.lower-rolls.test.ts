@@ -14,14 +14,13 @@ const STATS = [
 describe('the lower rolls of a run', () => {
   const looser = copies('looser', { count: 30, divine: 1, rolls: [1, 80, 60, 40] });
 
-  it('a price set by the exact copies names no lower roll, though a later search asked for less', async () => {
+  it('four exact copies far over the market set no price either, so the market shown beside them names the lower roll', async () => {
     const exact = copies('exact', { count: 4, divine: 30, rolls: [2, 80, 60, 40] });
     const { run, searches } = await runOver(STATS, [...exact, ...looser]);
 
     expect(searches.at(-1)?.[0]).toBe(1);
-    expect([run.basis, run.divine]).toEqual(['anchor', 30]);
-    expect(run).not.toHaveProperty('lowerRolls');
-    expect(run.warnings.filter((line) => line.includes('lower rolls'))).toEqual([]);
+    expect([run.status, run.price, run.info?.asks?.length]).toEqual(['insufficient_data', null, 4]);
+    expect(run.lowerRolls).toEqual([{ text: LEVEL, min: 1 }]);
   });
 
   it('too few exact copies set no price, so the market shown beside them still names the lower roll', async () => {

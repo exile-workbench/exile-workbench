@@ -11,6 +11,7 @@ import {
   type Result,
   type Trade2Listing,
 } from '@exile-workbench/contracts';
+import { headlineAsk, type HeadlineRule } from '../band/headline.ts';
 import { isMine, ownListings } from '../band/own-listings.ts';
 import { summarise, type Summary } from '../band/summarise.ts';
 import { policyOf } from '../policy/index.ts';
@@ -99,17 +100,21 @@ const invalid = (detail: string): Result<never, InvalidRun> => ({
   error: { kind: 'invalid-run', detail },
 });
 
-/** The headline of a summary: the band basis, its low the price. */
-const headlineOf = (summary: Summary | null, divineRate: number) => {
-  if (summary === null || summary.status !== 'ok' || summary.band === null) {
+/** The headline of a summary: the band basis, the price by the game's rule. */
+const headlineOf = (
+  summary: Summary | null,
+  { divineRate, rule }: { readonly divineRate: number; readonly rule: HeadlineRule },
+) => {
+  const ask = summary === null ? null : headlineAsk(summary, rule);
+  if (summary?.status !== 'ok' || summary.band === null || ask === null) {
     return { price: null, divine: null, basis: null, band: null };
   }
-  const low = ChaosSchema.parse(summary.band.low);
+  const amount = ChaosSchema.parse(ask);
   return {
-    price: { amount: low, currency: 'chaos' as const },
-    divine: DivineSchema.parse(low / divineRate),
+    price: { amount, currency: 'chaos' as const },
+    divine: DivineSchema.parse(amount / divineRate),
     basis: 'band' as const,
-    band: { low, high: ChaosSchema.parse(summary.band.high) },
+    band: { low: ChaosSchema.parse(summary.band.low), high: ChaosSchema.parse(summary.band.high) },
   };
 };
 
@@ -149,7 +154,8 @@ export const assembleReplay = (
   page: ReplayPageIn,
   ctx: ReplayContext,
 ): Result<PriceRun, InvalidRun> => {
-  const held = ratesOf(ctx.rates, policyOf(source.game).requiredRates);
+  const policy = policyOf(source.game);
+  const held = ratesOf(ctx.rates, policy.requiredRates);
   if (held === null) {
     return invalid('rates: no divine and exalted rate');
   }
@@ -172,7 +178,7 @@ export const assembleReplay = (
     league: source.league,
     form: 'itemText',
     status,
-    ...headlineOf(summary, rates.divine),
+    ...headlineOf(summary, { divineRate: rates.divine, rule: policy.headline }),
     info: null,
     floor: null,
     ...pageOf(summary),

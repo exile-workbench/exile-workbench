@@ -289,12 +289,12 @@ describe('POST /price poe1', () => {
     expect(ignored).toEqual([['the copy ends early']]);
   });
 
-  it("a row of rules version 1 (PoE1's before the learned liquidity, PoE2's before the currency sweep) is no cache hit and the new row carries 2", async () => {
+  it("a row of the rules version before (PoE1's 1 before the learned liquidity, PoE2's 2 with the band's low as the price) is no cache hit and the new row carries the next", async () => {
     const priced = pricedRun();
     if (!priced.ok) {
       throw new Error('the ring run does not parse');
     }
-    const asked = async (game: 'poe1' | 'poe2') => {
+    const asked = async (game: 'poe1' | 'poe2', before: number) => {
       const store = memoryStore({ readFails: false, nowMs: NOW_MS });
       await store.pricing.recordAsk({
         kind: 'run',
@@ -313,10 +313,13 @@ describe('POST /price poe1', () => {
         refusal: null,
         searches: 1,
         fetches: 1,
-        rulesV: 1,
+        rulesV: before,
         ownKey: ownAccountsKey([]),
       });
-      const { paid, runs } = rulesRig(store);
+      const { paid, runs } = rulesRig(store, () => ({
+        ...priced,
+        value: { ...priced.value, game },
+      }));
       const ask = paidAsk(new AbortController().signal);
       const input = { ...inputOf(), game };
       const answers = [await paid({ ...ask, input }), await paid({ ...ask, input })];
@@ -326,14 +329,17 @@ describe('POST /price poe1', () => {
         rows: store.rows.map((row) => [row.kind, row.rulesV]),
       };
     };
-    for (const game of ['poe1', 'poe2'] as const) {
-      expect(await asked(game), game).toEqual({
+    for (const [game, before] of [
+      ['poe1', 1],
+      ['poe2', 2],
+    ] as const) {
+      expect(await asked(game, before), game).toEqual({
         cached: [false, true],
         runs: 1,
         rows: [
-          ['run', 1],
-          ['run', 2],
-          ['replay', 2],
+          ['run', before],
+          ['run', before + 1],
+          ['replay', before + 1],
         ],
       });
     }

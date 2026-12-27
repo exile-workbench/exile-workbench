@@ -45,12 +45,24 @@ type Row = { readonly label: string; readonly patch: Members; readonly path: str
 const ROWS: readonly Row[] = [
   { label: 'status ok with price null', patch: { status: 'ok', price: null }, path: 'price' },
   {
-    label: 'a band case with price.amount off band.low',
+    label: 'a band case with price.amount over band.low',
     patch: {
       status: 'ok',
       basis: 'band',
       band: { low: 1, high: 2 },
       price: { amount: 1.5, currency: 'chaos' },
+      divine: 0.1,
+    },
+    path: 'price.amount',
+  },
+  {
+    label: 'a PoE1 band case with price.amount under band.low, as only PoE2 has it',
+    patch: {
+      status: 'ok',
+      game: 'poe1',
+      basis: 'band',
+      band: { low: 1, high: 2 },
+      price: { amount: 0.5, currency: 'chaos' },
       divine: 0.1,
     },
     path: 'price.amount',
@@ -136,7 +148,7 @@ describe('status rules', () => {
         };
       }),
     );
-    expect(outcomes).toHaveLength(48);
+    expect(outcomes).toHaveLength(56);
     expect(outcomes.filter((outcome) => outcome.kind !== 'contract' || !outcome.atPath)).toEqual(
       [],
     );

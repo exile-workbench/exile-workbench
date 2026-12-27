@@ -174,6 +174,8 @@ export const poe1Policy: LadderPolicy = {
   game: 'poe1',
   unitCurrency: 'chaos',
   requiredRates: ['divine'],
+  headline: 'band-low',
+  anchorSetsPrice: true,
   trashMaxChaos: TRASH_MAX_CHAOS,
   // PoE1 prices as before, its site order was never measured wrong.
   sweepCurrencies: [],

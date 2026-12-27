@@ -174,11 +174,13 @@ describe('price run', () => {
     ]);
   });
 
-  it('the shared status rules apply to a run: ok without a price, a headline off band.low, thin off exchange', () => {
+  it('the shared status rules apply to a run: ok without a price, a headline over band.low, thin off exchange, and a PoE2 headline under or at band.low passes', () => {
     expect(issuePaths({ ...ringRun(), price: null })).toEqual(['price']);
     expect(issuePaths({ ...ringRun(), price: { amount: 0.6, currency: 'chaos' } })).toEqual([
       'price.amount',
     ]);
+    expect(issuePaths({ ...ringRun(), price: { amount: 0.5, currency: 'chaos' } })).toEqual([]);
+    expect(issuePaths(ringRun())).toEqual([]);
     expect(issuePaths({ ...ringRun(), thin: true })).toEqual(['thin']);
     expect(
       issuePaths({

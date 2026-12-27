@@ -127,7 +127,7 @@ const warningsOf = (input: PricingInput, walked: Walked): readonly string[] =>
   }).warnings;
 
 describe('exact', () => {
-  it('a first search of 3 stranger asks runs one stat-less second search, applies the anchor over the 3 asks, adds the waystone priced on its tier warning and never sends a third, a no-market first search still runs the second, and an ok first search or no stat row stops at 1 search', () => {
+  it("a first search of 3 stranger asks runs one stat-less second search, names the 3 asks beside the tier's market, adds the waystone priced on its tier warning and never sends a third, a no-market first search still runs the second, and an ok first search or no stat row stops at 1 search", () => {
     const input = exactInput([FIRE], { on: true });
     const tier = asks('tier', [10, 11, 12, 13, 14, 15]);
 
@@ -144,15 +144,17 @@ describe('exact', () => {
       applied: true,
     });
     expect(thin.done).toMatchObject({
-      status: 'ok',
-      basis: 'anchor',
-      band: { low: 100, high: 100 },
-      price: 100,
+      status: 'insufficient_data',
+      basis: null,
+      band: null,
+      price: null,
+      info: { low: 11, asks: [{ chaos: 100 }, { chaos: 110 }, { chaos: 120 }] },
       queryBody: searchOf(input, []).text,
       modVector: [],
     });
     expect(warningsOf(input, thin)).toStrictEqual([
       'waystone priced by its tier: other players list 3 with these properties, not enough for a price',
+      'other players list 3 with every modifier of yours, but ask at least twice what similar items cost',
     ]);
 
     const empty = walk(input, market([[], tier]));

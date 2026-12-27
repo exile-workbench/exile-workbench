@@ -1,4 +1,4 @@
-// @layer unit. provisionalOf prices one fetched page by the run's own rule, the band's low as the headline, or null.
+// @layer unit. provisionalOf prices one fetched page by the run's own rule, the second cheapest ask as the headline, or null.
 import { ChaosSchema } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';
 import { summarise } from '../band/summarise.ts';
@@ -27,7 +27,7 @@ const page = (
   );
 
 describe('provisionalOf', () => {
-  it("ten priced stranger asks answer showPrice over the band's low and band with their chaos amounts and rates, and insufficient, bandless and own-only pages answer null", () => {
+  it('ten priced stranger asks answer showPrice over the second cheapest ask and the band with their chaos amounts and rates, and insufficient, bandless and own-only pages answer null', () => {
     const ten = page(10);
     const summary = summarise(ten, CTX);
     expect(summary.status).toBe('ok');
@@ -37,7 +37,7 @@ describe('provisionalOf', () => {
     }
     const expected = showPrice(
       {
-        price: { amount: ChaosSchema.parse(band.low), currency: 'chaos' },
+        price: { amount: ChaosSchema.parse(31 * 3), currency: 'chaos' },
         band: { low: ChaosSchema.parse(band.low), high: ChaosSchema.parse(band.high) },
         info: null,
         rates: { divine: ChaosSchema.parse(400), exalted: ChaosSchema.parse(3) },
@@ -53,7 +53,7 @@ describe('provisionalOf', () => {
       ...expected,
       info: null,
       chaos: {
-        price: band.low,
+        price: 31 * 3,
         band,
         rates: { divine: 400, exalted: 3 },
         marketAsks: summary.marketAsks,

@@ -402,7 +402,10 @@ describe('full-ladder replay', () => {
           })),
       ).toStrictEqual(old.steps.map((step) => tapeRow(step)));
       expect(run.spend.searches).toBe(old.searchesUsed);
-      expect(run.status).toBe(old.status);
+      // This departs from the old pricer: over 3 and more identical asks it answered their price, ours names them.
+      expect(run.status).toBe(
+        old.strictAnchor?.applied === true ? 'insufficient_data' : old.status,
+      );
       // The old result kept a withheld band in `band`; ours moves it to `info`. A thin anchor's info holds
       // the relaxed band and the identical asks: the old anchored band is the band over them.
       const withheld = run.info === null ? null : { low: run.info.low, high: run.info.high };
