@@ -1,4 +1,4 @@
-// Publishes one part of this tree to its own repository, one way: the committed files of parts/<part>.json with parts/<part>/ laid over them, checked in a temp folder as the part's CI does, then one commit that names its source. Exports publish.
+// Publishes one part of this tree to its own repository, one way: the committed files of parts/<part>.json with parts/<part>/ laid over them, checked in a temp folder as the part's CI does, then one commit that names its source. Exports publish, refuseSubject.
 // Usage: node scripts/parts/publish.mjs <part> --from <commit> --subject <line> (--push | --to <folder or bare repository on this disk>).
 // The subject stands beside every file of the repository: the first one names the part and its version, a later one its change.
 // --push sends it to the address its list names, and only from a commit on main of the public repository, with submodules anyone can fetch. A folder takes the commit at once, marked as a rehearsal when its source is not public. A bare repository gets nothing.
@@ -25,6 +25,13 @@ import { BRANCH, deliver, messageFor, takeHistory, targetOf } from './target.mjs
 
 /** GitHub cuts a longer one. */
 const MAX_SUBJECT = 72;
+
+/** @param {string} subject @public */
+export const refuseSubject = (subject) => {
+  if (subject.trim() === '' || /[\r\n]/u.test(subject) || subject.length > MAX_SUBJECT) {
+    throw new Error(`--subject is one line of 1 to ${String(MAX_SUBJECT)} characters`);
+  }
+};
 
 /** The subjects of the commits that touched the part since it was published. @param {Source} source @param {PartList} list @param {string | undefined} last */
 const subjectsSince = async ({ root, part, at: commit }, list, last) => {
@@ -108,9 +115,7 @@ const refuseUnsendable = async (source, list, { work, rehearsal }) => {
 export const publish = async (job, ports) => {
   const { root, part, from, to, subject } = job;
   const { say } = ports;
-  if (subject.trim() === '' || /[\r\n]/u.test(subject) || subject.length > MAX_SUBJECT) {
-    throw new Error(`--subject is one line of 1 to ${String(MAX_SUBJECT)} characters`);
-  }
+  refuseSubject(subject);
   const commit = (await git(root, ['rev-parse', '--verify', `${from}^{commit}`])).trim();
   const source = { root, part, at: commit };
   const list = await readPart(source);
