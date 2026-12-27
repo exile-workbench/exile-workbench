@@ -1,4 +1,4 @@
-// The repository a part is published to: what it holds, whether every commit of it is this tool's, and how a new one gets there. Exports BRANCH, targetOf, takeHistory, messageFor, deliver.
+// The repository a part is published to: what it holds, whether every commit of it is this tool's, and how a new one gets there. Exports BRANCH, SOURCE, TREE, targetOf, takeHistory, messageFor, deliver.
 import { existsSync, mkdirSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { git, run } from '../gate.mjs';
@@ -10,8 +10,10 @@ const URL_LIKE = /^(?:[a-z][a-z+]+:\/\/|[\w.-]+@[\w.-]+:)/iu;
 const MAX_SUBJECTS = 100;
 const FIELD = '\u001F';
 const PART = 'Published-Part';
-const SOURCE = 'Source-Commit';
-const TREE = 'Published-Tree';
+/** The trailer that names the commit of this tree. @public */
+export const SOURCE = 'Source-Commit';
+/** The trailer that names the files as they were published: a commit amended by hand has others. @public */
+export const TREE = 'Published-Tree';
 const REHEARSAL = 'Rehearsal: ';
 
 /** `folder` takes the commit at once, `remote` (a bare repository or an address) only with --push. @typedef {{ readonly kind: 'folder' | 'remote', readonly at: string }} Target */
