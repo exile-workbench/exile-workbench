@@ -25,7 +25,6 @@ const props = defineProps<{
 
 ensurePanelStyle(globalThis.document);
 
-const SOURCE = 'from screen';
 const PLATE = 'absolute flex items-center gap-2 overflow-hidden whitespace-nowrap rounded-md px-2';
 const PLAIN = 'bg-card text-card-foreground';
 // The dearest row stands out by fill, weight and a soft shadow.
@@ -96,13 +95,11 @@ const quiet = ({ mark }: ScreenLabel): string => (mark === null ? 'text-muted-fo
     <div class="ew-screen pointer-events-none fixed inset-0 z-[1000]">
       <template v-if="list !== null">
         <div
+          v-if="list.summary.text !== null"
           :class="cn(PLATE, PLAIN, inward(list.summary.style), 'ew-screen-summary')"
           :style="list.summary.style"
         >
-          <span class="ew-screen-source shrink-0">{{ SOURCE }}</span>
-          <span v-if="list.summary.text !== null" class="truncate text-muted-foreground">{{
-            list.summary.text
-          }}</span>
+          <span class="ew-screen-text truncate">{{ list.summary.text }}</span>
         </div>
         <div
           v-for="({ label, style }, i) in list.labels"
@@ -147,7 +144,6 @@ const quiet = ({ mark }: ScreenLabel): string => (mark === null ? 'text-muted-fo
         "
         :style="box.style"
       >
-        <span class="ew-screen-source text-ew-fs-1 text-muted-foreground">{{ SOURCE }}</span>
         <span class="ew-screen-main font-semibold">{{ box.main }}</span>
         <span v-for="line in box.rest" :key="line" class="text-muted-foreground">{{ line }}</span>
       </div>

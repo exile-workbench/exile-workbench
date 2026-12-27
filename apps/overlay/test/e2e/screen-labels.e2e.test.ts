@@ -71,8 +71,13 @@ const answeredGems = (answer: VisionAnswer): VisionAnswer => {
   return listAnswerOf({ ...answer, rows });
 };
 
+/** A list with a row the panel shows and nobody read. */
+const withMissing = (answer: VisionAnswer): VisionAnswer =>
+  answer.kind === 'list' ? listAnswerOf({ ...answer, isWhole: false, missing: 1 }) : answer;
+
 const LISTS = {
   filled: () => recorded().filled,
+  missing: () => withMissing(recorded().filled),
   gaps: () => recorded().gaps,
   gems: () => recorded().gems,
   panel: () => recorded().panel,
@@ -130,7 +135,7 @@ const LAYOUT = `(() => {
   return {
     scale: devicePixelRatio, width: innerWidth, height: innerHeight,
     plates: plates.map((p) => {
-      const main = p.querySelector('.ew-screen-main, .ew-screen-source');
+      const main = p.querySelector('.ew-screen-main, .ew-screen-text');
       const r = rect(p); const m = main.getBoundingClientRect();
       const name = p.querySelector('.ew-screen-name');
       // A note that stays in the plate while the name beside it is cut.
@@ -195,6 +200,7 @@ const SIZES = [
   { name: 'gems-priced', width: 2560, height: 1440, scale: 1, right: 715, list: 'answeredGems' },
   // Every kind of row the panel holds, one with its count lost.
   { name: 'panel-rows', width: 2560, height: 1440, scale: 1, right: 715, list: 'panel' },
+  { name: 'row-missing', width: 2560, height: 1440, scale: 1, right: 715, list: 'missing' },
   { name: 'wide-125', width: 2560, height: 1440, scale: 1.25, right: 1500, list: 'gaps' },
   { name: 'hd-100', width: 1920, height: 1080, scale: 1, right: 1100, list: 'filled' },
   { name: 'hd-150', width: 1920, height: 1080, scale: 1.5, right: 1100, list: 'gaps' },
@@ -235,7 +241,10 @@ describe.concurrent('screen price labels, every window hidden', () => {
           bottom: (box.y + box.h) / layout.scale,
         }));
         const { plates } = layout;
-        expect(plates).toHaveLength(rows.length + 1);
+        // A list read whole has labels alone: the line over them only says what is left out.
+        const isSilent =
+          view.answer.missing === undefined && rows.every(({ item }) => (item?.price ?? null) !== null);
+        expect(plates).toHaveLength(rows.length + (isSilent ? 0 : 1));
         expect(plates.filter((p) => texts.some((text) => meets(p, text)))).toEqual([]);
         expect(
           plates.filter((p) => plates.some((other) => other !== p && meets(p, other))),
@@ -306,7 +315,7 @@ describe.concurrent('screen price labels, every window hidden', () => {
       process.stderr.write(
         `e2e evidence screen-press ${game}: reads ${JSON.stringify(reads)}, plates ${JSON.stringify(plates)}, keys ${JSON.stringify(pressed.keysRefused)}, clipboard reads ${String(pressed.clipboardReads)}\n`,
       );
-      expect(plates.map((p) => p.text)).toEqual([`from screen | ${text} | ${COPY_LINE}`]);
+      expect(plates.map((p) => p.text)).toEqual([`${text} | ${COPY_LINE}`]);
       expect(reads).toHaveLength(1);
       expect(pressed.keysRefused).toEqual(before.keysRefused);
       expect(pressed.clipboardReads).toBe(0);
@@ -335,7 +344,7 @@ describe.concurrent('screen price labels, every window hidden', () => {
       expectDrawn(await overlay.capture(`screen-labels-not-sure-${game}`));
 
       expect(box.plates.map((p) => p.text)).toEqual([
-        `from screen | ${unknown} | “ORB OF NOWHERE” | ${COPY_LINE}`,
+        `${unknown} | “ORB OF NOWHERE” | ${COPY_LINE}`,
       ]);
       expect(box.hit).toBe(0);
 
