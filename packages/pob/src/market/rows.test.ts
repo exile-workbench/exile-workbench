@@ -359,13 +359,17 @@ describe('the head', () => {
       page('q3', { total: 600 }),
     );
     const sorted = textOf(await ringOf(world));
-    const clipped = textOf(await ringOf(ringWorld(() => ({ gain: 0.01 }), { total: 2000 })));
+    const clippedOne = await ringOf(ringWorld(() => ({ gain: 0.01 }), { total: 2000 }));
+    const clipped = textOf(clippedOne);
 
     expect(sorted).toContain('with a sum of 0.68 at the least: 600 found');
     expect(sorted).not.toContain('better ones can be missing');
     expect(clipped).toContain(
       'The site counts no further than 2,000, and what it showed is not the best of all it has: better ones can be missing. `search` takes',
     );
+    expect(upgradesData(clippedOne, PARTS)).toMatchObject({
+      slots: [{ counted_to_the_end: false }],
+    });
   });
 
   it('never calls the budget in the way of a search above a raised floor', async () => {

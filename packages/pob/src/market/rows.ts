@@ -435,6 +435,7 @@ export const upgradesData = (answer: Upgrades, parts: TextParts): object => {
         ? {
             ...{ slot: slot.slot, counts: countsOf([slot]), limits: slot.plan.limits },
             ...{ needs: slot.plan.needs, loosened: slot.looks.loosened },
+            counted_to_the_end: !slot.looks.countedOut,
             uniques: slot.looks.uniques?.counts ?? null,
             no_numbers: partsOf(slot).noNumbers.map(({ row }) => row),
           }

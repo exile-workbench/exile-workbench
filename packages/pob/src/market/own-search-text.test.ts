@@ -105,6 +105,7 @@ describe('the answer of a search', () => {
 
     expect(ownSearchData(answer, PARTS)).toMatchObject({
       ...{ slot: 'Ring 1', query: answer.own.body, league: 'Forbidden Rites' },
+      counted_to_the_end: true,
       counts: { found: 5, fetched: 5, measured: 5, refused: 0 },
       rows: [
         { row: { score: near(0.2) } },

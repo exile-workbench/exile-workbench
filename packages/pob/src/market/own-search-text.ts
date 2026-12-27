@@ -265,6 +265,7 @@ export const ownSearchData = (answer: OwnSearch, parts: TextParts): object => {
     ...{ query: own.body, changed_in_query: own.changed, league: look?.league ?? null },
     link: look === undefined ? null : lookLinkText(parts.site, build.game, look),
     ...{ counts: countsOf(slots), not_read: look?.keptOut ?? null },
+    counted_to_the_end: !looks.countedOut,
     left_out: looks.leftOut.map(leftText),
     ...{ spend, rates, ruler, control, hold },
     guide: { said: guide.first, rows: guide.rows },

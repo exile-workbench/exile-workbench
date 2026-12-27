@@ -1,9 +1,8 @@
 // What a slot is searched for once more: a higher floor when the site sorted only a part, a looser query when it found too few.
 import type { Game } from '@exile-workbench/contracts';
 import { z } from 'zod';
-import type { Look } from './look-pages.ts';
 import { withFloor, withoutCap, withoutNeeds } from './plan/query.ts';
-import type { FoundListing, LookId, SearchEnd, SlotPlan } from './types.ts';
+import type { FoundListing, LookId, LookResult, SearchEnd, SlotPlan } from './types.ts';
 
 /**
  * Where the site stops to count a search with weights. From there on it sorted a part of what it has, so the best can be missing.
@@ -77,20 +76,20 @@ export const RAISES: readonly {
   { from: 'raised-floor', look: 'raised-again' },
 ] as const;
 
+/** The pages of a look that was sent. */
+type Sent = { readonly pages: readonly [LookResult, ...LookResult[]] };
+
 /** A plan with what the site found by it. */
 export type Counted = { readonly plan: SlotPlan; readonly found: number };
 
 /** The higher floor for a look that was sent, `last` being its plan and count. */
-export const raiseAfter = (
-  last: Counted | null,
-  look: Pick<Look, 'pages'> | undefined,
-): Raise | null =>
+export const raiseAfter = (last: Counted | null, look: Sent | undefined): Raise | null =>
   last === null || look === undefined
     ? null
     : raiseOf(last.plan, last.found, look.pages[0].listings);
 
 /** Whether the look above a higher floor is read in place of the look's other pages: those are of the part the site sorted. */
-export const isToRaise = (look: LookId, last: Counted | null, sent: Pick<Look, 'pages'>): boolean =>
+export const isToRaise = (look: LookId, last: Counted | null, sent: Sent): boolean =>
   RAISES.some(({ from }) => from === look) && raiseAfter(last, sent)?.kind === 'search';
 
 /** The same query without what the slot must keep. Null when there are enough, or nothing to take off. */
