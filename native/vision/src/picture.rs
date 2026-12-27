@@ -6,6 +6,12 @@ pub const PIXEL: usize = 4;
 /// an engineering guess until a bad picture is seen.
 const MIN_SPREAD: usize = 24;
 
+/// A pixel's luminance, 0 to 255.
+pub(crate) fn luma([blue, green, red, _]: &[u8; PIXEL]) -> usize {
+    let [red, green, blue] = [red, green, blue].map(|part| usize::from(*part));
+    (red * 299 + green * 587 + blue * 114) / 1000
+}
+
 /// A BGRA picture, rows top to bottom, its size and bytes agreeing.
 #[derive(Clone, PartialEq, Eq)]
 pub struct Picture {
@@ -58,10 +64,8 @@ impl Picture {
     /// Too flat to read. A picture of one colour has a spread of 0, so the percentiles cover it.
     pub fn is_flat(&self) -> bool {
         let mut counts = [0usize; 256];
-        for [blue, green, red, _] in self.bgra.as_chunks::<PIXEL>().0 {
-            let [red, green, blue] = [red, green, blue].map(|part| usize::from(*part));
-            let luma = (red * 299 + green * 587 + blue * 114) / 1000;
-            if let Some(count) = counts.get_mut(luma) {
+        for pixel in self.bgra.as_chunks::<PIXEL>().0 {
+            if let Some(count) = counts.get_mut(luma(pixel)) {
                 *count += 1;
             }
         }

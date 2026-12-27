@@ -4,11 +4,11 @@ use crate::picture::{PIXEL, Picture};
 use crate::reader::{Area, TextLine, Word};
 
 /// The window height the place was measured in. The game scales its panels with the height.
-const MEASURED_HEIGHT: f64 = 1440.0;
+pub(crate) const MEASURED_HEIGHT: f64 = 1440.0;
 /// The place in such a window: the panel stands at the left edge.
-const TOP: f64 = 140.0;
+pub(crate) const TOP: f64 = 140.0;
 const WIDTH: f64 = 780.0;
-const HEIGHT: f64 = 860.0;
+pub(crate) const HEIGHT: f64 = 860.0;
 /// The window height whose text the recogniser reads whole: 1.5 times the measured one (27.12.2026).
 const READ_HEIGHT: f64 = 2160.0;
 /// A window of 720 lines. A lower one is no text any more, and its cut stays small.

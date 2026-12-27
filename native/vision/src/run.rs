@@ -6,6 +6,7 @@ use crate::panel::Panel;
 use crate::picture::Picture;
 use crate::png;
 use crate::reader::{Reader, TextLine};
+use crate::rows;
 use crate::window::{Screen, photograph};
 use std::ffi::OsString;
 use std::io::{self, BufRead, Read, Write};
@@ -160,7 +161,12 @@ fn read<S, R: Reader + Sync, V, O: Write>(
                 write_line(&mut ports.stdout, &Line::Panel(line))?;
             }
             let (w, h) = (picture.width(), picture.height());
-            write_line(&mut ports.stdout, &Line::Done { w, h })?;
+            let rows = if game == Some(Game::Poe2) {
+                rows::bands(picture)
+            } else {
+                Vec::new()
+            };
+            write_line(&mut ports.stdout, &Line::Done { w, h, rows: &rows })?;
             Ok(0)
         }
         Err(failure) => print_error(&mut ports.stdout, &failure),

@@ -82,9 +82,9 @@ const decider = async (exe: string) => {
       return read.ok ? 'no game data' : read.reason;
     }
     const lines = screenLines(read.lines);
-    const panel = panelLines(read.panel);
+    const panel = panelLines(read.panel, read.height);
     const index = createNameIndex(data.value.itemNames?.() ?? []);
-    const decision = decideScreen(game, { lines, panel, cursor, height }, index);
+    const decision = decideScreen(game, { lines, panel, bands: read.bands, cursor, height }, index);
     switch (decision.kind) {
       case 'item':
         return [decision.entry.names[0]?.name, decision.base];

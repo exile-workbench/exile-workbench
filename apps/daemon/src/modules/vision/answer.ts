@@ -92,8 +92,12 @@ const rowOf = ({ line, count, level, match, noItem }: ListRow, priceOf: PriceOf)
   return rowWith(row, waitingOf(named, match.entry.names, level));
 };
 
-const listOf = (game: Game, { rows, isWhole }: ListDecision, priceOf: PriceOf): VisionAnswer =>
-  listAnswerOf({ game, isWhole, rows: rows.map((row) => rowOf(row, priceOf)) });
+const listOf = (
+  game: Game,
+  { rows, isWhole, missing }: ListDecision,
+  priceOf: PriceOf,
+): VisionAnswer =>
+  listAnswerOf({ game, isWhole, missing, rows: rows.map((row) => rowOf(row, priceOf)) });
 
 const itemOf = (game: Game, decision: ItemDecision, priceOf: PriceOf): VisionAnswer => ({
   kind: 'item',
@@ -105,9 +109,10 @@ const itemOf = (game: Game, decision: ItemDecision, priceOf: PriceOf): VisionAns
 /** A row nobody could name: `?`, which a reward that is no single item is not. */
 const isUnread = ({ item, noItem }: VisionRow): boolean => item === null && noItem !== true;
 
-/** What the switch of the unsure pictures keeps: a "not sure", and a list with a row that was read and not named. */
+/** What the switch of the unsure pictures keeps: a "not sure", a list with a row that was read and not named, and one with a row nobody read. */
 export const isUnsure = (answer: VisionAnswer): boolean =>
-  answer.kind === 'not-sure' || (answer.kind === 'list' && answer.rows.some(isUnread));
+  answer.kind === 'not-sure' ||
+  (answer.kind === 'list' && (answer.missing !== undefined || answer.rows.some(isUnread)));
 
 export const answerOf = (game: Game, decision: Decision, price: PriceByName): VisionAnswer => {
   const priceOf: PriceOf = (asked) => price(game, asked);
@@ -134,6 +139,7 @@ export const loggedOf = (answer: VisionAnswer): Readonly<Record<string, unknown>
         rows: answer.rows.length,
         unpriced: answer.unpriced,
         unread: answer.rows.filter(isUnread).length,
+        missing: answer.missing ?? 0,
         noItem: answer.rows.filter(({ noItem }) => noItem === true).length,
         names: answer.rows.flatMap(({ item }) =>
           item === null ? [] : [{ name: item.name, score: item.score }],

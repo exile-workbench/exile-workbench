@@ -3,4 +3,5 @@ export { decideScreen } from './decide.ts';
 export type { ItemDecision, ListDecision, ListRow } from './decision.ts';
 export { createNameIndex } from './name-index.ts';
 export type { NameEntry, NameIndex } from './name-index.ts';
-export { panelLines, screenLines } from './screen-lines.ts';
+export { panelLines } from './panel.ts';
+export { screenLines } from './screen-lines.ts';

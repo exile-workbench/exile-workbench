@@ -49,6 +49,7 @@ export const visionCases: readonly SchemaCase[] = [
       bad(['list', ['rows', 0, 'item', 'floor'], false]),
       bad(['list', ['rows', 0, 'noItem'], false]),
       bad(['list', ['isWhole'], null]),
+      bad(['list', ['missing'], 0]),
       bad(['list', ['best', 'mark'], 'cheapest']),
       bad(['notSure', ['reason'], 'tired']),
       bad(['notSure', ['text'], '']),

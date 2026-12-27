@@ -12,6 +12,9 @@ This file holds what the code cannot show.
 - Of a PoE2 window the program reads the place of the Runeshape Combinations panel once more, enlarged, beside the whole picture
   (`native/vision/src/panel.rs`); those lines carry `panel`. They stand in for the whole picture's only for the list, and only when
   they hold the panel's title: a card may stand half in their place.
+- The program also tells where that panel's rows stand, by their parchment and not by their text (`native/vision/src/rows.rs`, `rows`
+  of its `done` line). A row's parchment with no line read on it, or a gap between two rows with room for one, is a row nobody read:
+  the answer counts it in `missing`, the list is not whole, and the overlay says `1 row not read`.
 - `packages/vision` decides (a list, an item or "not sure"), with no price and no I/O.
 - `prices.ts` prices an accepted name from the held poe.ninja passes: `peers.ninja` (PoE2), `peers.ninjaPoe1` (PoE1). It
   touches neither a trade client nor the bank.
@@ -36,7 +39,7 @@ The overlay's Alt+G still answers then: its press shows the route's reason (`app
 - A new switch value applies after a restart: the program file is checked once, at register.
 - With `vision.keepUnsure` on the program gets `--keep-unsure <data dir>` and a piped stdin. It waits after
   `done` or `bad-picture`; the decision is made then, once, and `keep` is said for a "not sure" and for a list with a
-  row that was read and not named (`isUnsure`), `drop` for any other. The picture never reaches the daemon. With the switch off the child has no stdin and no flag.
+  row that was read and not named or with a `missing` one (`isUnsure`), `drop` for any other. The picture never reaches the daemon. With the switch off the child has no stdin and no flag.
 - A picture that could not be written, or whose program hung after the verdict, is the log line `vision.keep-failed`; the
   answer stands.
 - `kept-pictures.ts` drops the pictures past 14 days at each start, with the switches off too.

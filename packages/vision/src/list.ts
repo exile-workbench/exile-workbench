@@ -1,20 +1,20 @@
 // The list finder: the rows `<count>x <name>`, `Skill: <name>` and `Support: <name>` of PoE2's reward panel, known by the panel's title over them or else by their common right edge; a row whose name is not certain stays in the list as `?`: decideList. The cursor is not used.
-import { MAX_VISION_ROWS } from '@exile-workbench/contracts/vision';
+import { MAX_VISION_ROWS, type VisionBand } from '@exile-workbench/contracts/vision';
 import type { GemKind } from '@exile-workbench/game-data';
 import { notSure, type ListDecision, type ListRow, type NotSure } from './decision.ts';
 import { isAccepted, type NameIndex, type NameMatch } from './name-index.ts';
 import {
+  isFull,
   isIn,
   isUncounted,
-  isWholeUnder,
+  missingUnder,
   namesNoItem,
   titledPlace,
   titleOf,
   type Place,
 } from './panel.ts';
-import { centreY, rightOf, type ScreenLine } from './screen-lines.ts';
+import { centreY, pxOf, rightOf, type ScreenLine } from './screen-lines.ts';
 
-const MEASURED_HEIGHT = 1440;
 /** How far apart the rows' right edges may lie at 1440 lines (measured: 3 at most). */
 const EDGE = 6;
 const MIN_ROWS = 2;
@@ -199,15 +199,22 @@ const isWhole = (rows: readonly ListRow[]): boolean => {
 const inOrder = (rows: readonly ListRow[]): readonly ListRow[] =>
   rows.toSorted((a, b) => a.line.y - b.line.y).slice(0, MAX_VISION_ROWS);
 
-type ListScreen = { readonly lines: readonly ScreenLine[]; readonly height: number };
+type ListScreen = {
+  readonly lines: readonly ScreenLine[];
+  readonly bands: readonly VisionBand[];
+  readonly height: number;
+};
 
 /** The rows under the panel's title, one is enough; null with no title or no row under it that says what it gives: another text may read like the title. */
-const titledList = ({ lines, height }: ListScreen, index: NameIndex): ListDecision | null => {
+const titledList = (
+  { lines, bands, height }: ListScreen,
+  index: NameIndex,
+): ListDecision | null => {
   const title = titleOf(lines);
   if (title === undefined) {
     return null;
   }
-  const px = (measured: number): number => (measured * height) / MEASURED_HEIGHT;
+  const px = pxOf(height);
   const place = titledPlace(title, px);
   const rows = inOrder(
     withWholeGems(lines)
@@ -216,7 +223,16 @@ const titledList = ({ lines, height }: ListScreen, index: NameIndex): ListDecisi
   );
   const boxes = rows.map(({ line }) => line);
   const isBorneOut = rows.some(({ match, noItem }) => match !== null || noItem);
-  return !isBorneOut ? null : { kind: 'list', rows, isWhole: isWholeUnder(title, boxes, px) };
+  if (!isBorneOut) {
+    return null;
+  }
+  const missing = missingUnder(title, boxes, { bands, px });
+  return {
+    kind: 'list',
+    rows,
+    isWhole: missing === 0 && !isFull(title, boxes.at(-1), px),
+    missing,
+  };
 };
 
 export const decideList = (screen: ListScreen, index: NameIndex): ListDecision | NotSure => {
@@ -224,7 +240,7 @@ export const decideList = (screen: ListScreen, index: NameIndex): ListDecision |
   if (titled !== null) {
     return titled;
   }
-  const edge = (EDGE * screen.height) / MEASURED_HEIGHT;
+  const edge = pxOf(screen.height)(EDGE);
   const read = withWholeGems(screen.lines).map((line) => rowOf(line, index) ?? line);
   const known = read.filter((row) => 'match' in row).filter((row) => row.match !== null);
   const aligned = alignedRows(known, edge);
@@ -238,5 +254,6 @@ export const decideList = (screen: ListScreen, index: NameIndex): ListDecision |
       .filter((row) => isIn(panel, 'match' in row ? row.line : row))
       .map((row) => ('match' in row ? withNoItem(row) : namelessRow(row))),
   );
-  return { kind: 'list', rows, isWhole: isWhole(rows) };
+  // With no title nothing says that the parchment is this list's: a gap only takes the `whole` away.
+  return { kind: 'list', rows, isWhole: isWhole(rows), missing: 0 };
 };

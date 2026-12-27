@@ -2,8 +2,8 @@
 import { describe, expect, it } from 'vitest';
 import { decideScreen } from './decide.ts';
 import { createNameIndex } from './name-index.ts';
-import { namesNoItem, titleOf } from './panel.ts';
-import { panelLines, type ScreenLine } from './screen-lines.ts';
+import { namesNoItem, panelLines, titleOf } from './panel.ts';
+import type { ScreenLine } from './screen-lines.ts';
 import { gemRecord, record } from './vision.testkit.ts';
 
 /** A line as the reader gave it: text, x, y, w, h. */
@@ -42,7 +42,7 @@ const decide = (
 ) =>
   decideScreen(
     'poe2',
-    { lines: linesOf(lines), panel: linesOf(panel), cursor: { x: 0, y: 0 }, height },
+    { lines: linesOf(lines), panel: linesOf(panel), bands: [], cursor: { x: 0, y: 0 }, height },
     index(),
   );
 
@@ -250,7 +250,7 @@ describe('the enlarged lines', () => {
       ['WARD RUNE', 620, 260, 120, 22],
       ['STACK SIZE: 1/20', 590, 310, 180, 22],
     ];
-    const screen = { cursor: { x: 680, y: 290 }, height: 1440 };
+    const screen = { bands: [], cursor: { x: 680, y: 290 }, height: 1440 };
 
     expect(decideScreen('poe2', { ...screen, lines: linesOf(card), panel: [] }, index()).kind).toBe(
       'item',
@@ -270,7 +270,13 @@ describe('the enlarged lines', () => {
         ['WARD RUNE', 1020, 260, 120, 22],
         ['STACK SIZE: 1/20', 990, 310, 180, 22],
       ];
-      const screen = { lines: linesOf(card), panel: [], cursor: { x: 1080, y: 290 }, height: 1440 };
+      const screen = {
+        lines: linesOf(card),
+        panel: [],
+        bands: [],
+        cursor: { x: 1080, y: 290 },
+        height: 1440,
+      };
 
       expect(decideScreen('poe2', screen, index()).kind).toBe('item');
     },
@@ -281,7 +287,7 @@ describe('the enlarged lines', () => {
     const words = [word('Unique', 579, 78), word('Bow', 668, 47), word(',', 724, 4)];
     const speck = { x: 100, y: 471, w: 4, h: 4, words: [{ ...word('•', 100, 4), h: 4 }] };
 
-    expect(panelLines([{ x: 579, y: 471, w: 149, h: 24, words }, speck])).toEqual([
+    expect(panelLines([{ x: 579, y: 471, w: 149, h: 24, words }, speck], 1440)).toEqual([
       { text: 'Unique Bow', x: 579, y: 471, w: 136, h: 24 },
       { text: '•', x: 100, y: 471, w: 4, h: 4 },
     ]);

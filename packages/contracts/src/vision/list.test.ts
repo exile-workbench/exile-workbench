@@ -36,11 +36,25 @@ describe('a list as its rows are priced', () => {
     ['a row was not read', { rows: [row(priced(5)), row(null)] }],
     ['a count was not read', { rows: [row(priced(5)), row(priced(1), null)] }],
     ['the panel may be scrolled', { rows: [row(priced(5)), row(priced(1))], isWhole: false }],
+    ['a row of the panel is missing', { rows: [row(priced(5)), row(priced(1))], missing: 1 }],
   ])('%s: the mark is only of the rows read', (_what, read) => {
     expect(listAnswerOf({ game: 'poe2', isWhole: true, ...read }).best).toEqual({
       row: 0,
       mark: 'best of the rows read',
     });
+  });
+
+  it('the missing rows stay told when the list is made again, and no list is whole with one', () => {
+    const answer = listAnswerOf({
+      game: 'poe2',
+      rows: [row(priced(5))],
+      isWhole: true,
+      missing: 2,
+    });
+
+    expect(answer).toMatchObject({ isWhole: false, missing: 2 });
+    expect(listAnswerOf(answer)).toEqual(answer);
+    expect(list([row(priced(5))])).not.toHaveProperty('missing');
   });
 
   it('a row whose count was not read carries the price of one', () => {

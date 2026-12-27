@@ -17,7 +17,7 @@ const decide = (
   cursor: Screen['cursor'] = { x: X, y: 320 },
   height = 1440,
 ) => {
-  const screen = { lines, panel: [], cursor, height };
+  const screen = { lines, panel: [], bands: [], cursor, height };
   const decision = decideScreen('poe1', screen, createNameIndex(INDEX.names));
   return decision.kind === 'item'
     ? [decision.entry.names[0]?.name, decision.base]
