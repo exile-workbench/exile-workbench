@@ -47,6 +47,8 @@ export type ListDecision = {
   readonly rows: readonly ListRow[];
   /** False when a place between the rows was not read, or the panel is full and may be scrolled. */
   readonly isWhole: boolean;
+  /** How many rows the panel shows that nobody read: they are not in `rows`. */
+  readonly missing: number;
 };
 
 export const notSure = (reason: RuleReason, read: string | null = null): NotSure => ({

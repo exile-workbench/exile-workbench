@@ -98,13 +98,14 @@ export const rowLabels = ({ rows, best }: ListAnswer, unit: ScreenUnit): readonl
     mark: best?.row === i ? best.mark : null,
   }));
 
-/** How many rows still wait for the trade site, how many have no price and how many name no single item, null when every row has a price. */
-export const summaryOf = ({ rows, unpriced }: ListAnswer): string | null => {
+/** How many rows of the panel nobody read (they have no label), how many still wait for the trade site, how many have no price and how many name no single item, null when every row was read and has a price. */
+export const summaryOf = ({ rows, unpriced, missing = 0 }: ListAnswer): string | null => {
   const waiting = rows.filter(({ item }) => item?.ask !== undefined).length;
   const noItem = rows.filter((row) => row.noItem === true).length;
   const without = unpriced - waiting - noItem;
   const all = countText(rows.length, 'row');
   const parts = [
+    ...(missing === 0 ? [] : [`${countText(missing, 'row')} not read`]),
     ...(waiting === 0 ? [] : [`asking the trade site for ${countText(waiting, 'row')}`]),
     ...(without === 0 ? [] : [`${String(without)} of ${all} without a price`]),
     ...(noItem === 0 ? [] : [`${countText(noItem, 'row')} with no single item`]),

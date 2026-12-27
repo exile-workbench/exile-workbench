@@ -6,6 +6,7 @@ use crate::panel::Panel;
 use crate::picture::Picture;
 use crate::png;
 use crate::reader::{Reader, TextLine};
+use crate::rows;
 use crate::window::{Screen, photograph};
 use std::ffi::OsString;
 use std::io::{self, BufRead, Read, Write};
@@ -160,7 +161,12 @@ fn read<S, R: Reader + Sync, V, O: Write>(
                 write_line(&mut ports.stdout, &Line::Panel(line))?;
             }
             let (w, h) = (picture.width(), picture.height());
-            write_line(&mut ports.stdout, &Line::Done { w, h })?;
+            let rows = if game == Some(Game::Poe2) {
+                rows::bands(picture)
+            } else {
+                Vec::new()
+            };
+            write_line(&mut ports.stdout, &Line::Done { w, h, rows: &rows })?;
             Ok(0)
         }
         Err(failure) => print_error(&mut ports.stdout, &failure),
@@ -352,6 +358,28 @@ mod tests {
             let ran = ran(SHARP, FakeReader::Word, "", &[&image[..], &of].concat())?;
             assert_eq!(ran.kinds().contains(&"panel"), panel, "{game:?}");
         }
+        Ok(())
+    }
+
+    #[test]
+    fn only_the_done_line_of_a_poe2_window_tells_the_rows_of_the_panel() -> TestResult {
+        let data = tempfile::tempdir()?;
+        let file = data.path().join("a.png");
+        let bytes = (0..720)
+            .flat_map(|y| vec![if (102..128).contains(&y) { 160 } else { 100 }; 432 * 4])
+            .collect();
+        let picture = Picture::new(432, 720, bytes).ok_or("a picture")?;
+        std::fs::write(&file, png::encode(&picture)?)?;
+        let image = ["--image", file.to_str().ok_or("a UTF-8 temp folder")?];
+        let done = |game| -> Result<Option<Value>, Box<dyn Error>> {
+            let argv = [&image[..], &["--game", game]].concat();
+            Ok(ran(SHARP, FakeReader::Word, "", &argv)?.lines.pop())
+        };
+        let size = json!({ "done": true, "w": 432, "h": 720 });
+        let mut with_rows = size.clone();
+        with_rows["rows"] = json!([{ "y": 102, "h": 26 }]);
+        assert_eq!(done("poe1")?, Some(size));
+        assert_eq!(done("poe2")?, Some(with_rows));
         Ok(())
     }
 

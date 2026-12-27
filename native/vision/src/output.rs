@@ -1,5 +1,6 @@
 //! The stdout lines and the exit codes.
 use crate::reader::{Area, TextLine};
+use crate::rows::Band;
 use serde_json::{Value, json};
 use std::io::{self, Write};
 
@@ -121,6 +122,8 @@ pub enum Line<'a> {
         w: u32,
         /// The picture's height.
         h: u32,
+        /// The rows of the reward panel, read or not.
+        rows: &'a [Band],
     },
     /// `--check`: the recogniser is there.
     Ready,
@@ -151,7 +154,11 @@ impl Line<'_> {
                 members.insert("panel".into(), true.into());
                 Value::Object(members)
             }
-            Self::Done { w, h } => json!({ "done": true, "w": w, "h": h }),
+            Self::Done { w, h, rows: [] } => json!({ "done": true, "w": w, "h": h }),
+            Self::Done { w, h, rows } => {
+                let rows = rows.iter().map(|Band { y, h }| json!({ "y": y, "h": h }));
+                json!({ "done": true, "w": w, "h": h, "rows": rows.collect::<Vec<_>>() })
+            }
             Self::Ready => json!({ "ready": true }),
             Self::Kept => json!({ "kept": true }),
             Self::Error(failure) => {
@@ -214,8 +221,21 @@ mod tests {
         assert_eq!(printed(&Line::Text(&line))?, contract_line("list", 0)?);
         assert_eq!(printed(&Line::Panel(&line))?, contract_line("panel", 0)?);
         assert_eq!(
-            printed(&Line::Done { w: 2560, h: 1440 })?,
+            printed(&Line::Done {
+                w: 2560,
+                h: 1440,
+                rows: &[]
+            })?,
             contract_line("list", 1)?
+        );
+        let rows = &[Band { y: 204, h: 95 }, Band { y: 311, h: 52 }];
+        assert_eq!(
+            printed(&Line::Done {
+                w: 2560,
+                h: 1440,
+                rows
+            })?,
+            contract_line("panel", 1)?
         );
         assert_eq!(printed(&Line::Ready)?, contract_line("ready", 0)?);
         assert_eq!(printed(&Line::Kept)?, contract_line("kept", 1)?);

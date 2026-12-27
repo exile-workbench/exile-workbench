@@ -153,6 +153,19 @@ describe('the words of a label', () => {
     );
   });
 
+  it('a row of the panel nobody read has no label, so the summary says it first', () => {
+    const priced = row('1x Mind Rune', item('Mind Rune'));
+
+    expect(summaryOf(listOf([priced], { isWhole: false, missing: 1 }))).toBe('1 row not read');
+    expect(
+      summaryOf(
+        listOf([priced, row('1x Rune of Nowhere', null)], {
+          ...{ isWhole: false, missing: 2, unpriced: 1 },
+        }),
+      ),
+    ).toBe('2 rows not read, 1 of 2 rows without a price');
+  });
+
   it('a gem asked for at any level shows the least it costs, and nothing beside it (R26)', () => {
     const [label] = rowLabels(
       listOf([row('Skill: Rain of Blades', item('Rain of Blades', { floor: true }))]),

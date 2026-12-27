@@ -29,6 +29,8 @@ pub mod png;
 #[deny(unsafe_code)]
 pub mod reader;
 #[deny(unsafe_code)]
+pub mod rows;
+#[deny(unsafe_code)]
 pub mod run;
 #[deny(unsafe_code)]
 pub mod window;

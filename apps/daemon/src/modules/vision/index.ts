@@ -21,7 +21,7 @@ import { createPriceByName, type PriceByName } from './prices.ts';
 import { createReader, type Reader } from './reader.ts';
 import { registerVisionRoute } from './route.ts';
 
-/** The installer ships the program always, `enabled` turns it on. `keepUnsure`: the program may keep the picture of a "not sure" and of a list with a row nobody could name. */
+/** The installer ships the program always, `enabled` turns it on. `keepUnsure`: the program may keep the picture of a "not sure" and of a list with a row nobody could read or name. */
 const VisionSettingsSchema = z.strictObject({
   enabled: z.boolean().default(false),
   keepUnsure: z.boolean().default(false),
@@ -82,7 +82,8 @@ const readScreen = async (
       }
       const screen = {
         lines: screenLines(read.lines),
-        panel: panelLines(read.panel),
+        panel: panelLines(read.panel, read.height),
+        bands: read.bands,
         cursor,
         height: read.height,
       };

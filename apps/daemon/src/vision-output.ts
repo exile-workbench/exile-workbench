@@ -2,6 +2,7 @@
 import { parseJson } from '@exile-workbench/contracts';
 import {
   VisionProgramLineSchema,
+  type VisionBand,
   type VisionNotSureReason,
   type VisionOcrLine,
   type VisionProgramLine,
@@ -20,6 +21,8 @@ export type ScreenRead =
       readonly lines: readonly VisionOcrLine[];
       /** The reward panel's place read once more, enlarged; its lines stand in `lines` too, as the whole picture gave them. */
       readonly panel: readonly VisionOcrLine[];
+      /** The rows of that panel by their parchment, read or not. */
+      readonly bands: readonly VisionBand[];
       readonly height: number;
     }
   | ReadRefusal;
@@ -57,6 +60,8 @@ const readOf = (lines: readonly VisionProgramLine[], code: number): ScreenRead =
         ok: true,
         lines: read.filter(({ panel }) => panel !== true),
         panel: read.filter(({ panel }) => panel === true),
+        // Absent = the program saw no row: another game, or no open panel.
+        bands: last.rows ?? [],
         height: last.h,
       }
     : failed(`the output has no single end, exit code ${String(code)}`);

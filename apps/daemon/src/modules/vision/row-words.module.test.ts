@@ -2,7 +2,7 @@
 import { readFixture } from '@exile-workbench/config/testing';
 import { parseJsonText } from '@exile-workbench/contracts';
 import { afterEach, describe, expect, it } from 'vitest';
-import { answered, printedPanel, rowsOf } from './answers.testkit.ts';
+import { answered, printedPanel, reading, rowsOf } from './answers.testkit.ts';
 import { printedList, visionRigs } from './vision.testkit.ts';
 
 /** The drawn list of the overlay's pictures, and the same with a name of no item and one poe.ninja has no line of. */
@@ -129,7 +129,25 @@ describe('the words of a row', () => {
         { text: '5x Random Currency', item: null, noItem: true },
       ],
     });
-    expect(rig.logged.join('')).toContain('"unpriced":2,"unread":0,"noItem":2');
+    expect(rig.logged.join('')).toContain('"unpriced":2,"unread":0,"missing":0,"noItem":2');
+  });
+
+  it('a row of the panel nobody read is told, logged and has its picture kept, and no row is the best of all', async () => {
+    const rig = await start({ settings: { enabled: true, keepUnsure: true } });
+    const { answer, program } = await reading(rig);
+    const rows = [204, 267, 330].map((y) => ({ y, h: 52 }));
+    program?.speak([
+      ...printedPanel(['1x Rune of Reach', '3x Rune of Vitality']).slice(0, -1),
+      JSON.stringify({ done: true, w: 2560, h: 1440, rows }),
+    ]);
+    program?.print([]);
+
+    expect(await answer).toMatchObject({
+      ...{ isWhole: false, missing: 1, unpriced: 0 },
+      best: { row: 1, mark: 'best of the rows read' },
+    });
+    expect(program?.heard).toEqual(['keep\n']);
+    expect(rig.logged.join('')).toContain('"unread":0,"missing":1');
   });
 
   it("answers the drawn lists as the overlay's pictures draw them", async () => {

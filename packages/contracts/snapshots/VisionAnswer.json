@@ -249,6 +249,11 @@
         "isWhole": {
           "type": "boolean"
         },
+        "missing": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
         "best": {
           "anyOf": [
             {
