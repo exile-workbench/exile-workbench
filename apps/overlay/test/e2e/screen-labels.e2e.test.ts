@@ -243,7 +243,8 @@ describe.concurrent('screen price labels, every window hidden', () => {
         const { plates } = layout;
         // A list read whole has labels alone: the line over them only says what is left out.
         const isSilent =
-          view.answer.missing === undefined && rows.every(({ item }) => (item?.price ?? null) !== null);
+          view.answer.missing === undefined &&
+          rows.every(({ item }) => (item?.price ?? null) !== null);
         expect(plates).toHaveLength(rows.length + (isSilent ? 0 : 1));
         expect(plates.filter((p) => texts.some((text) => meets(p, text)))).toEqual([]);
         expect(
