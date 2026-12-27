@@ -5,7 +5,7 @@ import type { Refusal } from '../answers/answer.ts';
 import { headlineRows } from '../answers/headline.ts';
 import { valueOf } from '../answers/value.ts';
 import { readBuild } from '../builds/read-build.ts';
-import { ChangesSchema } from '../changes/change.ts';
+import { AnyChangesSchema } from '../changes/change.ts';
 import type { AskedChange } from '../changes/change.ts';
 import type { BuildFacts, Change } from '../engine/protocol.ts';
 import { configOptions, measure } from './ask-engine.ts';
@@ -159,15 +159,18 @@ const notHeld = ({ steps }: Plan, facts: BuildFacts): string | null => {
 
 const LABEL_LENGTH = 200;
 
-/** The old label and what was done. One made of the character's facts is made anew: they may not hold any more. */
+/**
+ * What was done, then the old label, which loses its end where the whole is too long. The character stands before both,
+ * made anew: its facts may not hold any more.
+ */
 const labelOf = ({ build, measured }: Read, { steps }: Plan, facts: BuildFacts): string => {
   const own = characterLabel(measured.facts);
-  const label = build.label.startsWith(own)
-    ? `${characterLabel(facts)}${build.label.slice(own.length)}`
-    : build.label;
+  const isOwn = build.label.startsWith(own);
+  const before = isOwn ? build.label.slice(own.length).replace(/^, /u, '') : build.label;
   const whole = [
-    label,
+    ...(isOwn ? [characterLabel(facts)] : []),
     ...steps.flatMap(({ to, change }) => (change === null ? [] : [to.label])),
+    ...(before === '' ? [] : [before]),
   ].join(', ');
   return whole.length <= LABEL_LENGTH ? whole : `${whole.slice(0, LABEL_LENGTH - 4)} ...`;
 };
@@ -286,11 +289,15 @@ const made = ({ steps }: Plan): readonly string[] =>
 
 type Done = { readonly ok: true; readonly value: Answered };
 
+/** The id of the build that holds the state, in one form whether it is a new one or not: callers read it off the first line. */
+const goOnWith = (id: string): string => `Give ${id} as \`build_id\` to go on with it`;
+
 const unchangedAnswer = (read: Read, plan: Plan): Done => {
   const { build, basis, headline, file } = read;
+  const why = plan.steps.length === 0 ? 'no change was asked' : 'it holds every change of the list';
   return answer(
     [
-      `Already so: build ${build.id} "${build.label}" holds every change of the list, no new build was made`,
+      `Already so: build ${build.id} "${build.label}", ${why}, no new build was made. ${goOnWith(build.id)}`,
       ...soAlready(plan).map((label) => `- ${label}`),
       ...fileNoteRows(file),
       '',
@@ -333,7 +340,7 @@ const changedAnswer = (before: Read, after: Read, plan: Plan): Done => {
   );
   return answer(
     [
-      `New build ${build.id} "${build.label}", made of ${before.build.id}, which stays as it was. Give ${build.id} as \`build_id\` to go on with the changed one`,
+      `New build ${build.id} "${build.label}", made of ${before.build.id}, which stays as it was. ${goOnWith(build.id)}`,
       ...made(plan).map((words) => `- made: ${words}`),
       ...already.map((label) => `- already so: ${label}`),
       ...plan.told.map((words) => `- measured with: ${words}`),
@@ -396,11 +403,11 @@ const changeHeld = async (
 export const changeCommand: Command = command({
   name: 'change',
   purpose:
-    'Changes a held build and holds the result as a new build: use it to keep what `try` measured, as an item, an anoint, a passive or a gem, to set config options, pick the main skill, switch a flask or a charm, or go to another stage of a guide. It makes the whole list or nothing, and returns the new id, what moved with both ends, losses first, and the main numbers after. The old build and every file of the user stay as they are. It does not judge what breaks: `try` the same `changes` first.',
+    'Changes a held build and holds the result as a new build: use it to keep what `try` measured, as an item, an anoint, a passive or a gem, to set config options, pick the main skill, switch a flask or a charm, or go to another stage of a guide. It makes the whole list or nothing, and its first line gives the id to go on with, the old one when the build holds the whole list already: "Give <id> as `build_id`". It returns what moved with both ends, losses first, and the main numbers after. The old build and every file of the user stay as they are. It does not judge what breaks: `try` the same `changes` first.',
   args: z.strictObject({
     build_id: buildIdArgument(),
-    changes: ChangesSchema.describe(
-      'The changes in their order, each with a `kind`, as `try` takes them. Put stage and sets first, they bring their own config, skills and flasks. For example [{"kind": "config", "option": "enemyIsBoss", "value": "Uber"}]',
+    changes: AnyChangesSchema.describe(
+      'The changes in their order, each with a `kind`, as `try` takes them. An empty list answers the build as it is. Put stage and sets first, they bring their own config, skills and flasks. For example [{"kind": "config", "option": "enemyIsBoss", "value": "Uber"}]',
     ),
   }),
   run: async ({ build_id: id, changes }, call) => {

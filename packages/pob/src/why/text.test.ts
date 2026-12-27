@@ -298,7 +298,7 @@ describe('a long answer', () => {
     const [first, second] = pages.map((page) => (page.ok ? page.value : []));
     expect(first?.slice(-foot.length - 1, -1)).toEqual(foot);
     expect(second).not.toContain(foot[1]);
-    const own = /^(?:Page |\d+ more rows follow: |What these numbers stand on: `page` 1 )/u;
+    const own = /^(?:Page |\d+ more rows? follows?: |What these numbers stand on: `page` 1 )/u;
     for (const page of pages) {
       expect(page.ok && page.value.join('\n').length <= 12_000).toBe(true);
       expect(page.ok && page.value[1]).toBe(head[0]);

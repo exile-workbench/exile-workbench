@@ -93,9 +93,11 @@ const placeRows = (
       ? `none of the ${String(of)} rows fits here`
       : `rows ${String(before + 1)} to ${String(before + shown)} of ${String(of)}`;
   const isLast = page === pages;
+  const left = of - before - shown;
+  const follow = left === 1 ? '1 more row follows' : `${String(left)} more rows follow`;
   return {
     opening: `Page ${String(page)} of ${String(pages)}, ${which}: ${isLast ? 'it is the last one' : next}`,
-    last: isLast ? [] : [`${String(of - before - shown)} more rows follow: ${next}`],
+    last: isLast ? [] : [`${follow}: ${next}`],
   };
 };
 

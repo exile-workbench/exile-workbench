@@ -18,7 +18,8 @@ import type { Guide } from '../measure/guide.ts';
 import type { MeasureOnRecord } from '../measure/on-record.ts';
 import type { Runs } from '../runs/runs.ts';
 import type { BuildSaves, ExportDeps } from '../save/types.ts';
-import { issueWords } from './argument-words.ts';
+import { inOwnWords, issueWords } from './argument-words.ts';
+import type { OtherWords } from './argument-words.ts';
 import type { EndedRun } from './ended-run.ts';
 import type { History } from './history.ts';
 
@@ -94,6 +95,7 @@ type CommandFields<Args extends z.ZodType> = {
   /** The command's prompt: when to use it, what it returns, its limits. */
   readonly purpose: string;
   readonly args: Args;
+  readonly otherWords?: OtherWords;
   readonly run: (args: z.infer<Args>, call: Call) => Promise<Result<Answered, Refusal>>;
 };
 
@@ -133,16 +135,19 @@ export const command = <Args extends z.ZodType>({
   name,
   purpose,
   args,
+  otherWords = {},
   run,
 }: CommandFields<Args>): Command => {
   const schema = { ...z.toJSONSchema(args, { io: 'input' }) };
   return {
     listed: { name, purpose, args: schema },
-    misfit: (raw) => {
+    misfit: (given) => {
+      const raw = inOwnWords(given, otherWords);
       const parsed = args.safeParse(raw);
       return parsed.success ? null : misfitOf({ name, schema }, raw, parsed.error);
     },
-    run: async (raw, call) => {
+    run: async (given, call) => {
+      const raw = inOwnWords(given, otherWords);
       const parsed = args.safeParse(raw);
       if (!parsed.success) {
         const hidden = call.hiddenArguments?.[name];

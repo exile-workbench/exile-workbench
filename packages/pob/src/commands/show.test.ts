@@ -213,7 +213,7 @@ describe('show', () => {
       false,
     ]);
     expect(pages[0]?.split('\n').at(-1)).toMatch(
-      /^\d+ more rows follow: the same `show` call with `page` 2 shows the next ones$/u,
+      /^\d+ more rows? follows?: the same `show` call with `page` 2 shows the next ones$/u,
     );
     expect(slots).toEqual(items.slice(0, slots.length).map(({ slot }) => slot));
     expect(slots.length).toBeGreaterThan(200);

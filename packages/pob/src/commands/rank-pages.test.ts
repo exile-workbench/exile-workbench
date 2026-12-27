@@ -8,7 +8,7 @@ import { hanging, take, world } from './rank.testkit.ts';
 
 describe('a rank longer than one answer', () => {
   const NEXT =
-    /^\d+ more rows follow: `run` with `run_id` (?<id>\w+), `rows` (?<rows>\d+) and `page` (?<page>\d+) /mu;
+    /^\d+ more rows? follows?: `run` with `run_id` (?<id>\w+), `rows` (?<rows>\d+) and `page` (?<page>\d+) /mu;
   const candidatesOf = (count: number) =>
     Array.from({ length: count }, (_, at) => ({
       name: `candidate ${String(at)} ${'x'.repeat(60)}`,

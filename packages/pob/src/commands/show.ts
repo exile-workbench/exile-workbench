@@ -305,6 +305,7 @@ export const showCommand: Command = command({
       ),
     page: pageArgument(),
   }),
+  otherWords: { values: { part: { tree: 'passives' } } },
   run: async ({ build_id: id, part, page }, call) => {
     const read = await readHeld(id, call);
     if (!read.ok) {

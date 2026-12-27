@@ -62,7 +62,7 @@ describe('a list in pages', () => {
       'Page 2 of 3, rows 3 to 4 of 5: `run` with `run_id` r1 and `page` 3 shows the next ones',
       'row 3 ',
       'row 4 ',
-      '1 more rows follow: `run` with `run_id` r1 and `page` 3 shows the next ones',
+      '1 more row follows: `run` with `run_id` r1 and `page` 3 shows the next ones',
     ]);
     expect(shown(rowsOf(5, 6), 3, over)).toEqual([
       'Page 3 of 3, rows 5 to 5 of 5: it is the last one',
