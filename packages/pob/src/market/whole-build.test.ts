@@ -203,7 +203,28 @@ describe('a whole build', () => {
     expect(new Set(listed.map(([, searches]) => searches))).toEqual(new Set([15]));
   });
 
-  it('with every weapon slot in use stays inside 16 searches and 20 fetches', async () => {
+  it('raises the floor of the three with the biggest gain where the site did not count to its end', async () => {
+    const swaps = ['Weapon 2', 'Weapon 1 Swap', 'Weapon 2 Swap'].map((slot) =>
+      worn(slot, { type: 'Sceptre', base: 'Rattling Sceptre' }),
+    );
+    const world = upgradeWorld([...items(), ...swaps], worth);
+    let nth = 0;
+    world.market.search.standing((ask) => {
+      nth += 1;
+      return page(`${thirtyEach(ask).queryId}n${String(nth)}`, { total: 2000, sums: [nth] });
+    });
+
+    const result = await whole(world);
+
+    const raised = lookedOf(result).filter(({ looks }) => looks.raisedFloor !== null);
+    expect(raised).toHaveLength(3);
+    expect(lookedOf(result).every(({ looks }) => looks.countedOut)).toBe(true);
+    expect(result.spend).toEqual({ searches: 19, fetches: 19 });
+    const later = lookedOf(result).flatMap(({ looks }) => looks.leftOut);
+    expect(later.every(({ why }) => why.kind === 'limit')).toBe(true);
+  });
+
+  it('with every weapon slot in use stays inside 19 searches and 20 fetches', async () => {
     const swaps = ['Weapon 2', 'Weapon 1 Swap', 'Weapon 2 Swap'].map((slot) =>
       worn(slot, { type: 'Sceptre', base: 'Rattling Sceptre' }),
     );

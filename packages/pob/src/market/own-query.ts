@@ -61,6 +61,10 @@ const issueText = ({ issues }: z.ZodError): string =>
 const isWeight = ({ type, disabled }: Group): boolean =>
   (type === 'weight' || type === 'weight2') && disabled !== true;
 
+/** Whether the query has a group of weights that counts. */
+export const isWeighted = ({ body }: Pick<OwnQuery, 'body'>): boolean =>
+  z.array(GroupSchema).safeParse(body.query['stats']).data?.some(isWeight) ?? false;
+
 /** The site sorts by a group of its place: `statgroup.0` is the first, and that is where the weights go. */
 const weightsFirst = (stats: readonly Group[]): readonly Group[] | null => {
   const weights = stats.find(isWeight);

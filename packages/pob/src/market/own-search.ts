@@ -4,11 +4,12 @@ import type { Refusal } from '../answers/answer.ts';
 import type { Row } from '../measure/row.ts';
 import { endText } from './end-text.ts';
 import { foundCandidate } from './found-candidate.ts';
-import { asOne, PAGE_SIZE } from './look-pages.ts';
+import { asOne, foundBy, PAGE_SIZE } from './look-pages.ts';
 import { holdsRefusal } from './outfit/places.ts';
 import type { Hold } from './outfit/rules.ts';
-import type { OwnQuery } from './own-query.ts';
+import { isWeighted, type OwnQuery } from './own-query.ts';
 import { rowFor, wornIn } from './plan/slot-plan.ts';
+import { isCountedOut } from './repairs.ts';
 import type { CutShort, LeftOut, MeasuredListing, SlotLooks } from './slot-looks.ts';
 import { SPEND_LIMITS, type FoundListing, type LookResult } from './types.ts';
 import { openRun, withShown, type Opened } from './upgrade-run.ts';
@@ -36,6 +37,7 @@ type Run = Omit<UpgradeRun, 'report'> & { readonly report: (soFar: OwnSearch) =>
 type ReaderParts = Pick<Opened, 'asker' | 'parts' | 'ask'> & {
   readonly slot: string;
   readonly look: LookAsk;
+  readonly isWeighted: boolean;
   readonly signal: AbortSignal;
   readonly report: (soFar: SlotLooks) => void;
 };
@@ -70,7 +72,11 @@ class OwnLookReader {
       looks: first === undefined ? [] : [asOne({ pages: [first, ...more] })],
       rows: [...this.#rows],
       ...{ notComparable: [], aboveCap: 0, uniques: null, loosened: [], mustCount: null },
-      ...{ untried: [], lines: { sent: 0, halved: false }, raisedFloor: false },
+      ...{ untried: [], lines: { sent: 0, halved: false }, raisedFloor: null },
+      countedOut:
+        first !== undefined &&
+        this.#parts.isWeighted &&
+        isCountedOut(this.#parts.ask.build.game, foundBy(first)),
       spend: this.#parts.asker.spend(),
       leftOut: [...this.#leftOut],
     };
@@ -218,6 +224,7 @@ export const createOwnSearch =
     const reader = new OwnLookReader({
       ...{ asker, parts, slot, ask: opened.value.ask, signal: run.signal },
       look: { ...plan.caller, look: 'own', query: own.body },
+      isWeighted: isWeighted(own),
       report: (looks) => {
         run.report(answerOf(looks, { done: false }));
       },

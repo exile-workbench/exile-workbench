@@ -2,6 +2,7 @@
 import { DivineSchema } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';
 import { madeSearch } from '../market.testkit.ts';
+import { page } from '../slot.testkit.ts';
 import { openedOn, upgradeWorld, worn, type UpgradeWorld } from '../upgrades.testkit.ts';
 import { SetMarket } from './find.ts';
 
@@ -42,6 +43,34 @@ describe('the searches of a set', () => {
     expect(looks?.rows.map(({ listing }) => listing.id)).toEqual(['good']);
     expect(looks?.notComparable.map(({ listing }) => listing.id)).toEqual(['dear']);
     expect(market.missed()).toEqual([]);
+  });
+
+  it('go above a higher floor where the site did not count to its end, with half of what is left', async () => {
+    const slots = [
+      ...['Gloves', 'Boots', 'Helmet', 'Belt', 'Amulet', 'Body Armour'],
+      ...['Ring 1', 'Ring 2', 'Weapon 1'],
+    ];
+    const world = upgradeWorld(slots.map((slot) => worn(slot)));
+    let nth = 0;
+    world.market.search.standing(() => {
+      nth += 1;
+      return page(`q${String(nth)}`, { total: 2000, sums: [nth] });
+    });
+    const market = await marketOn(world, slots);
+
+    await market.run();
+
+    // 18 searches for the two rounds before it, and 18 are left: a slot takes up to 4, and none starts once 9 are spent.
+    const looks = market
+      .outcomes(null)
+      .flatMap((slot) => (slot.kind === 'looked' ? [slot.looks] : []));
+    expect(looks.filter(({ raisedFloor }) => raisedFloor !== null)).toHaveLength(3);
+    expect(looks.every(({ countedOut }) => countedOut)).toBe(true);
+    expect(market.missed()[0]).toMatchObject({
+      what: 'the search above a higher floor',
+      slots: slots.slice(3),
+      why: 'the searches that are left were kept for cheap items and uniques',
+    });
   });
 
   it('end in time to measure sets, and tell which rounds were not sent', async () => {

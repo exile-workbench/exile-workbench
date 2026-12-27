@@ -9,6 +9,7 @@ import type { MeasuredRow, RowNumber } from '../../measure/row.ts';
 import { lookedSlots, partsOf } from '../gains.ts';
 import {
   countText,
+  countedOutLines,
   cutText,
   headLines,
   lookText,
@@ -255,6 +256,7 @@ const cutLines = ({ found, missed }: Outfit): readonly string[] => {
     ([why, all]) => `Left out for ${[...new Set(all.map(({ slot }) => slot))].join(', ')}: ${why}`,
   );
   return [
+    ...countedOutLines(searchedSlots(found)),
     ...same,
     ...missed.map(({ what, slots, why }) => `Left out for ${slots.join(', ')}: ${what}, ${why}`),
   ];

@@ -1,10 +1,17 @@
 // The looks of one slot: the searches in the order of their spend, each page measured while the next one is fetched, and what cut them short.
 import type { ListingId, Result } from '@exile-workbench/contracts';
-import { isReasonOf } from '../measure/measure.ts';
-import { orderRows } from '../measure/order.ts';
 import { heldToCap } from './cap.ts';
+import { endText } from './end-text.ts';
 import { foundCandidate } from './found-candidate.ts';
-import { asOne, foundBy, foundUnder, hasAll, PAGE_SIZE, type Look } from './look-pages.ts';
+import {
+  asOne,
+  foundBy,
+  foundUnder,
+  hasAll,
+  isAmongBest,
+  PAGE_SIZE,
+  type Look,
+} from './look-pages.ts';
 import {
   linesSent,
   mustAnyQueryOf,
@@ -15,12 +22,17 @@ import {
 } from './plan/query.ts';
 import {
   firstRepairOf,
+  isCountedOut,
   isMustCounted,
   isTooComplex,
+  isToRaise,
+  raiseAfter,
+  RAISES,
   secondRepairOf,
   tooFew,
   untriedOf,
   wantsLogin,
+  type Counted,
 } from './repairs.ts';
 import type {
   CutShort,
@@ -45,7 +57,7 @@ import type {
 import { mustUniqueLookAsk, uniqueLookAsk, type BestUniques } from './uniques.ts';
 import type { LookAsk } from './waits.ts';
 
-/** 3 + 2 + 2 + 1 + 1 fetches at the most. */
+/** 1 + 1 + 3 + 2 + 1 + 1 fetches at the most: a look that is raised gives one page. */
 const SLOT_PAGES = { bestSum: 3, cheapest: 2, repair: 2, unique: 1 } as const;
 
 class SlotLooksReader implements SlotSearch {
@@ -64,7 +76,8 @@ class SlotLooksReader implements SlotSearch {
   #aboveCap = 0;
   #uniques: BestUniques | null = null;
   /** The plan of the last repair, or the slot's own, with what the site found by it. */
-  #last: { readonly plan: SlotPlan; readonly found: number } | null = null;
+  #last: Counted | null = null;
+  #raisedFloor: number | null = null;
   /** The run ended, or the engine gives no numbers: nothing more is sent. */
   #halted = false;
 
@@ -91,30 +104,39 @@ class SlotLooksReader implements SlotSearch {
     }
   }
 
-  async repair(pages: number): Promise<void> {
-    const page = this.#looks.get('best-sum')?.pages[0].listings ?? [];
-    const repair =
-      this.#last === null ? null : firstRepairOf(this.#last.plan, this.#last.found, page);
-    // No rare has the line, whatever the slot must keep.
-    const idle =
-      this.#parts.onlyUniques && repair?.kind === 'search' && repair.look !== 'raised-floor';
-    if (repair === null || this.#last === null || idle) {
-      return;
-    }
-    if (repair.kind === 'no-sum') {
-      this.#leave('raised-floor', 1, repair);
-      return;
-    }
-    const withIt = this.#last.found;
-    const { look, plan } = repair;
-    await this.#step(look, async () => {
-      await this.#search(this.#ask(look, plan), pages, () => {
-        const withoutIt = this.#count(look, plan);
-        if (look === 'without-needs') {
-          this.#loosened.push({ filter: 'needs', aboveRaisedFloor: false, withIt, withoutIt });
+  async raise(pages: number): Promise<void> {
+    for (const { from, look } of RAISES) {
+      const raise = raiseAfter(this.#last, this.#looks.get(from));
+      if (raise?.kind !== 'search') {
+        if (raise !== null) {
+          this.#leave(look, 1, raise);
         }
-      });
-    });
+        return;
+      }
+      await this.#step(look, async () =>
+        this.#search(this.#ask(look, raise.plan), pages, () => {
+          this.#count(look, raise.plan);
+          this.#raisedFloor = raise.plan.floor;
+        }),
+      );
+    }
+  }
+
+  async repair(pages: number): Promise<void> {
+    const before = this.#last;
+    // Above a raised floor few are left by our own doing.
+    const plan = this.#raisedFloor === null ? firstRepairOf(before) : null;
+    // No rare has the line, whatever the slot must keep.
+    if (before === null || plan === null || this.#parts.onlyUniques) {
+      return;
+    }
+    const look = 'without-needs';
+    await this.#step(look, async () =>
+      this.#search(this.#ask(look, plan), pages, () => {
+        const counts = { withIt: before.found, withoutIt: this.#count(look, plan) };
+        this.#loosened.push({ filter: 'needs', aboveRaisedFloor: false, ...counts });
+      }),
+    );
   }
 
   async measureUniques(): Promise<void> {
@@ -159,7 +181,7 @@ class SlotLooksReader implements SlotSearch {
       return;
     }
     await this.#countOnly(this.#ask('without-cap', plan), (withoutIt) => {
-      const aboveRaisedFloor = this.#looks.has('raised-floor');
+      const aboveRaisedFloor = this.#raisedFloor !== null;
       this.#loosened.push({ filter: 'cap', aboveRaisedFloor, withIt: before.found, withoutIt });
     });
   }
@@ -210,7 +232,8 @@ class SlotLooksReader implements SlotSearch {
       mustCount: this.#mustCount,
       untried: this.#last !== null && tooFew(this.#last.found) ? untriedOf(plan) : [],
       lines: { sent: linesSent(plan), halved: plan.maxLines !== undefined },
-      raisedFloor: this.#looks.has('raised-floor'),
+      raisedFloor: this.#raisedFloor,
+      countedOut: this.#last !== null && isCountedOut(plan.row.game, this.#last.found),
       spend: asker.spend(),
       leftOut: [...this.#leftOut],
     };
@@ -230,11 +253,10 @@ class SlotLooksReader implements SlotSearch {
       signal.throwIfAborted();
       await run();
     } catch (error) {
-      if (!signal.aborted || !isReasonOf(signal, error)) {
+      const text = endText(signal, error);
+      if (text === null) {
         throw error;
       }
-      const reason: unknown = signal.reason;
-      const text = reason instanceof Error ? reason.message : 'cancelled';
       this.#halt(look, { kind: 'cancelled', text });
     }
     report(this.result());
@@ -295,6 +317,10 @@ class SlotLooksReader implements SlotSearch {
       this.#count(look, this.#plan);
     }
     onAnswer?.();
+    const sent = this.#looks.get(look);
+    if (sent !== undefined && isToRaise(look, this.#last, sent)) {
+      this.#looks.set(look, { ...sent, over: true });
+    }
     await this.#readOn(look, answer, pages);
   }
 
@@ -406,16 +432,7 @@ class SlotLooksReader implements SlotSearch {
     if (held === undefined || held.over) {
       return;
     }
-    const best = new Set(
-      orderRows(this.#rows.map(({ row }) => row))
-        .filter(({ rank }) => rank !== null)
-        .slice(0, this.#parts.top)
-        .map(({ row }) => row),
-    );
-    const onTop = this.#rows.some(
-      ({ row, listing }) => best.has(row) && listings.some(({ id }) => id === listing.id),
-    );
-    if (!onTop) {
+    if (!isAmongBest(this.#rows, listings, this.#parts.top)) {
       this.#looks.set(look, { ...held, over: true });
     }
   }
@@ -432,6 +449,7 @@ export const createSlotSearch = (parts: SlotSearchParts): Result<SlotSearch, Pla
 /** All the steps of one slot in the order of their spend. */
 export const searchSlot = async (slot: SlotSearch): Promise<void> => {
   await slot.firstLook(SLOT_PAGES.bestSum);
+  await slot.raise(SLOT_PAGES.bestSum);
   await slot.deeper(SLOT_PAGES);
   await slot.repair(SLOT_PAGES.repair);
   await slot.lookUpUniques();

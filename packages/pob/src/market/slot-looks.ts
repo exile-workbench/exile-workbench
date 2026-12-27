@@ -82,8 +82,10 @@ export type SlotLooks = {
   readonly untried: readonly Untried[];
   /** How many weighted lines the queries held, and whether the site refused more of them as too complex. */
   readonly lines: { readonly sent: number; readonly halved: boolean };
-  /** Look 1 was sent again with a higher floor, because the site had sorted only a part. */
-  readonly raisedFloor: boolean;
+  /** The floor look 1 was sent again with, because the site had sorted only a part. Null = it was not. */
+  readonly raisedFloor: number | null;
+  /** The last search by weight was one the site did not count to its end: better ones can be missing. */
+  readonly countedOut: boolean;
   readonly spend: Spend;
   readonly leftOut: readonly LeftOut[];
 };
@@ -96,6 +98,8 @@ export type SlotSearch = {
   readonly firstLook: (pages: number) => Promise<void>;
   /** The further pages of look 1, then look 2. */
   readonly deeper: (pages: Pages) => Promise<void>;
+  /** Look 1 again with a higher floor where the site sorted only a part, read down to `pages`. Nothing when it sorted all. */
+  readonly raise: (pages: number) => Promise<void>;
   /** The first repair. */
   readonly repair: (pages: number) => Promise<void>;
   /** PoB's own uniques, at no search. */
