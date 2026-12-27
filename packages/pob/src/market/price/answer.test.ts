@@ -183,7 +183,12 @@ describe('identical copies asked for far more than similar items', () => {
 describe('an item with no price', () => {
   it.each([
     { game: 'poe2', name: 'noMarket', code: 'no-market', why: 'nothing comparable is listed' },
-    { game: 'poe1', name: 'floor', code: 'too-few-asks', why: 'no price from the asks found' },
+    {
+      game: 'poe1',
+      name: 'floor',
+      code: 'too-few-asks',
+      why: 'no price from the asks found: mod unknown',
+    },
     {
       game: 'poe1',
       name: 'noMods',
@@ -191,7 +196,7 @@ describe('an item with no price', () => {
       why: 'no line of it can be searched',
     },
   ] as const)(
-    'by the answer $name has the reason and no number',
+    "by the answer $name has the door's own reason and no number",
     async ({ game, name, code, why }) => {
       const { market, desk, signal } = priceDesk(game);
       market.price.next(recordedPrice(game, name));
@@ -203,19 +208,6 @@ describe('an item with no price', () => {
       expect(price).not.toHaveProperty('divine');
     },
   );
-
-  it("too few asks are told with the door's own reasons", async () => {
-    const { market, desk, signal } = priceDesk('poe1');
-    const answer = recordedPrice('poe1', 'floor');
-    market.price.next(answer);
-
-    const price = await priceOne({ kind: 'text', itemText: 'a ring' }, desk, signal);
-
-    expect(answer.warnings.length).toBeGreaterThan(0);
-    expect(priceText(price, NOW_MS)).toContain(
-      `no price from the asks found: ${answer.warnings.join('; ')}`,
-    );
-  });
 
   it('is never worth nothing: an amount of 0 is no price', async () => {
     const { market, desk, signal } = priceDesk('poe1');
