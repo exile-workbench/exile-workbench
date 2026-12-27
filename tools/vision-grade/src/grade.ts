@@ -64,6 +64,7 @@ const screenOf = (lines: Lines, cursor: readonly [number, number]) => ({
   lines: lines.map(([x, y, w, h, text]) => ({ x, y, w, h, text })),
   // The recorded lines are those of whole pictures.
   panel: [],
+  bands: [],
   cursor: { x: cursor[0], y: cursor[1] },
   height: HEIGHT,
 });
