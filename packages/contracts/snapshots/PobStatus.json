@@ -126,7 +126,12 @@
           },
           "state": {
             "type": "string",
-            "enum": ["running", "finished", "cancelled"]
+            "enum": ["queued", "running", "finished", "cancelled"]
+          },
+          "behind": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
           },
           "done": {
             "type": "integer",

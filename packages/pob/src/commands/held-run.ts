@@ -108,9 +108,19 @@ const countText = ({ rows, left }: HeldRun, noun: string): string =>
     ? `${String(rows.length)} ${noun} done, how many are left is not known yet`
     : `${String(rows.length)} of ${String(rows.length + left)} ${noun} done, ${String(left)} left`;
 
+/** Null = the run has had its turn. */
+export const queuedText = ({ runId, behind }: HeldRun): string | null =>
+  behind === undefined
+    ? null
+    : `WAITS FOR ITS TURN behind ${String(behind)} runs, nothing of it is done yet. It starts by itself: \`run\` with \`run_id\` ${runId} waits for it and answers it, with \`cancel\` true it ends it`;
+
 /** Null = the work came to its own end. Else how far it is and how the rest is had. `noun` is what a row is called. */
 export const progressText = (run: HeldRun, noun: string): string | null => {
   const { runId, endedBy, result, steps } = run;
+  const waits = queuedText(run);
+  if (waits !== null) {
+    return waits;
+  }
   const done = steps.length === 0 ? '' : ` Done so far: ${steps.join('; ')}.`;
   if (endedBy !== null) {
     return `${END_TEXT[endedBy]}: ${countText(run, noun)}, and those are not measured.${done}`;
@@ -122,7 +132,7 @@ export const progressText = (run: HeldRun, noun: string): string | null => {
 
 /** The answer of a run that has nothing to show yet, or never will. */
 export const emptyAnswer = (run: HeldRun, noun: string): Result<Answered, Refusal> => {
-  const { runId, command, state, endedBy, left } = run;
+  const { runId, command, state, behind, endedBy, left } = run;
   if (endedBy === 'off') {
     return refuse('off', `\`${command}\` measured nothing: the program is stopping.`);
   }
@@ -130,15 +140,19 @@ export const emptyAnswer = (run: HeldRun, noun: string): Result<Answered, Refusa
   if (text === null) {
     throw new Error(`the run of ${command} ended with nothing to say`);
   }
-  const said =
-    endedBy === null
+  const working =
+    behind === undefined
       ? 'The build itself is being read and measured first'
-      : 'Nothing was measured by then';
+      : 'Its time limit starts with its work';
+  const said = endedBy === null ? working : 'Nothing was measured by then';
   return {
     ok: true,
     value: {
       text: `${text}\n${said}`,
-      data: { run_id: runId, command, state, done: run.rows.length, left, steps: run.steps },
+      data: {
+        ...{ run_id: runId, command, state, ...(behind === undefined ? {} : { behind }) },
+        ...{ done: run.rows.length, left, steps: run.steps },
+      },
     },
   };
 };

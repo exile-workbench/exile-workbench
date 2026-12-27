@@ -202,9 +202,10 @@ describe('PobStatusSchema', () => {
     for (const setBy of ['processors', 'memory', 'game', 'setting']) {
       expect([setBy, at({ cap: { engines: 1, setBy } })]).toEqual([setBy, []]);
     }
-    for (const state of ['running', 'finished', 'cancelled']) {
+    for (const state of ['queued', 'running', 'finished', 'cancelled']) {
       const run = { runId: 'r1', command: 'rank', state, done: 0, steps: 0, left: null };
       expect([state, at({ runs: [run] })]).toEqual([state, []]);
+      expect([state, at({ runs: [{ ...run, behind: 4 }] })]).toEqual([state, []]);
     }
   });
 });

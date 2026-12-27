@@ -27,6 +27,9 @@ commands, their schemas and texts are `packages/pob`'s. This file holds what the
   in the data folder and Path of Building does not list them; read at the start), and `pob.maxEngines` (`"auto"` or 1 to 16), which is read again at every look at the cap.
 - A held run (`rank`, `check-config`, `compare`, `defence`, `load` of a character or a link, the measuring of `why`) is in memory alone: its caller may go, `run` reads it by its id, the daemon's stop ends it.
   Its log line `pob.held-run` counts rows, engines, time and the rows that were measured in the last 24 hours.
+  Four long ones work at once and four quick ones (`load`, `why`, `price` of one item) beside them; the next wait in order as `queued`, up to
+  64 a kind, and their time limit starts with their work. An equal call that names a `page` reads the finished run and measures nothing.
+- A single request waits for an engine in order too, up to 500 of a game or 160 MB: only past that is it refused as `busy`.
 - The host's `runner.ts` runs one command for both faces. Its log line `pob.run` holds the command, the outcome and the time, never an
   argument. A command that throws is `pob.run-failed` with its cause, and the caller reads what to do.
 - What `upgrades`, `outfit`, `listing` and `price` stand on: the port below, the found listings in `pob\listings` of the data

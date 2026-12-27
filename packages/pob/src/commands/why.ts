@@ -105,7 +105,7 @@ const withWorth = async (
   const { head } = ready;
   const done = await answerOfRun(
     {
-      ...{ command: 'why', args: runArgs(asked), limit: LIMIT },
+      ...{ command: 'why', kind: 'quick', args: runArgs(asked), limit: LIMIT },
       work: worthWork(build, ready, call),
     },
     {

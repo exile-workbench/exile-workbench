@@ -213,7 +213,7 @@ export const answerHeldLoad = async (
 ): Promise<Result<Answered, Refusal>> => {
   const { runs, signal } = call;
   const started = runs.start({
-    ...{ command: 'load', args, limit: LIMIT },
+    ...{ command: 'load', kind: 'quick', args, limit: LIMIT },
     work: async ({ runId, signal: ofRun, step, report: ready }) =>
       load(args, { ...call, signal: ofRun, runId }, { step, ready }),
   });

@@ -376,17 +376,28 @@ describe('a rank that outlives its call', () => {
     expect(await t.text('run', { run_id: 'r0123456789ab' })).toMatch(/^unknown-run: .*\nhint: /u);
   });
 
-  it('four runs stand at once and a fifth is refused with their ids', async () => {
+  it('four runs stand at once, and a fifth waits, says so, is read and ended', async () => {
     const t = hanging(0);
     const id = await t.load();
     const started = await Promise.all(
-      ['Blood Rush', 'Heavy Buffer', 'Twin Star', 'Constricting Command', 'Other'].map(
-        async (name) => t.text('rank', { build_id: id, candidates: [take(name)], wait_s: 0 }),
+      ['one', 'two', 'three', 'four', 'five'].map(async (reason) =>
+        t.text('rank', { build_id: id, candidates, skip_guide: reason, wait_s: 0 }),
       ),
     );
 
     expect(started.slice(0, 4).every((text) => text.startsWith('NOT FINISHED'))).toBe(true);
-    expect(started[4]).toMatch(/^busy: .*r1.*r2.*r3.*r4/su);
+    const waits =
+      /^WAITS FOR ITS TURN behind 4 runs, .*`run_id` r5 .*\nIts time limit starts with its work$/u;
+    expect(started[4]).toMatch(waits);
+    const read = await t.run('run', { run_id: 'r5', wait_s: 0 });
+    expect(read).toMatchObject({
+      ok: true,
+      text: started[4],
+      data: { run_id: 'r5', state: 'queued', behind: 4, done: 0, left: null },
+    });
+    expect(await t.text('run', { run_id: 'r5', wait_s: 0, cancel: true })).toMatch(
+      /^CANCELLED: 0 rows done, .*\nNothing was measured by then$/u,
+    );
   });
 
   it('the stop of the daemon ends it, and its caller hears so', async () => {

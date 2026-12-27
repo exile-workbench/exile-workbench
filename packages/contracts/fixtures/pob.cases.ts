@@ -128,6 +128,8 @@ export const pobCases: readonly SchemaCase[] = [
       bad(['status', ['runs', 0, 'left'], 0.5]),
       bad(['status', ['runs', 0, 'left'], -1]),
       bad(['status', ['runs', 0, 'state'], 'lost']),
+      bad(['status', ['runs', 3, 'behind'], -1]),
+      bad(['status', ['runs', 3, 'behind'], null]),
       without('status', ['runs', 0, 'state']),
       without('status', ['runs', 0, 'steps']),
       bad(['status', ['runs', 1, 'label'], 'mine']),

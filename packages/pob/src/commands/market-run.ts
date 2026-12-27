@@ -5,12 +5,12 @@ import type { MarketRefusal } from '../market/port.ts';
 import { wantsLogin } from '../market/repairs.ts';
 import { waitText, type MarketWait } from '../market/waits.ts';
 import type { HeldRun, Runs } from '../runs/runs.ts';
-import { emptyAnswer, isOwn } from './held-run.ts';
+import { emptyAnswer, isOwn, queuedText } from './held-run.ts';
 
 type Ask = Parameters<Runs['start']>[0];
 export type Context = Parameters<Ask['work']>[0];
 
-/** From the start, the waits for the bank and the weighing included. */
+/** From the start of the work, the waits for the bank and the weighing included. */
 export const MARKET_LIMIT: Ask['limit'] = { ms: 900_000, from: 'start' } as const;
 
 type MarketHead<Ready> = {
@@ -48,12 +48,13 @@ export const marketHead = <Ready>({ head }: HeldRun): MarketHead<Ready> =>
     ? { ready: null, wait: null }
     : z.custom<MarketHead<Ready>>(isOwn, 'a head').parse(head);
 
-/** Where a run stands that still works, and how the rest is had. */
-export const standsText = (
-  { runId, steps }: HeldRun,
-  wait: MarketWait | null,
-  nowMonoMs: number,
-): string => {
+/** Where a run stands that waits or still works, and how the rest is had. */
+export const standsText = (run: HeldRun, wait: MarketWait | null, nowMonoMs: number): string => {
+  const { runId, steps } = run;
+  const waits = queuedText(run);
+  if (waits !== null) {
+    return waits;
+  }
   const step = steps.at(-1) ?? 'the start';
   const at = wait === null ? step : `${step}, ${waitText(wait, nowMonoMs)}`;
   return `NOT FINISHED. It stands at: ${at}. The work goes on: \`run\` with \`run_id\` ${runId} answers the rest, with \`cancel\` true it ends it`;
@@ -61,7 +62,7 @@ export const standsText = (
 
 /** The answer of a run that has nothing to show yet, or never will. */
 export const nothingReady = (run: HeldRun, stands: string): ReturnType<typeof emptyAnswer> =>
-  run.endedBy !== null
+  run.endedBy !== null || run.behind !== undefined
     ? emptyAnswer(run, 'rows')
     : {
         ok: true,

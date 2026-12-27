@@ -228,7 +228,7 @@ describe('a slow measurement', () => {
 });
 
 describe('no measurement', () => {
-  it('is one single request and no run, and four live runs leave the worth out with the reason', async () => {
+  it('is one single request and no run, and a fifth run answers the formula and waits with the worth', async () => {
     const t = bench({
       world: lifeWorld(),
       before: async ({ op }) => (op === 'try' ? new Promise<null>(() => undefined) : null),
@@ -248,10 +248,27 @@ describe('no measurement', () => {
     for (const output of ['Life', 'ManaRegenRecovery', 'damage', 'TotalEHP']) {
       await t.text('why', { build_id: id, output, wait_s: 0 });
     }
-    const fifth = await t.text('why', { ...asked, measure_top: 5 });
+    const fifth = await t.text('why', { ...asked, measure_top: 5, wait_s: 0 });
     expect(fifth).toContain(PROVEN);
-    expect(fifth).toMatch(/- Not measured: `why` was not started, 4 runs are at work/u);
-    expect(t.pob.state().runs).toHaveLength(4);
+    expect(fifth).toMatch(/- WAITS FOR ITS TURN behind 4 runs/u);
+    expect(t.pob.state().runs).toHaveLength(5);
+  });
+
+  it('a full line of runs leaves the worth out with the reason', async () => {
+    const t = bench({ world: lifeWorld() });
+    const id = await t.load();
+    t.market.market.price.hold();
+    await Promise.all(
+      Array.from({ length: 68 }, async (_, i) =>
+        t.run('price', { text: `item ${String(i)}`, game: 'poe2', wait_s: 0 }),
+      ),
+    );
+
+    const text = await t.text('why', { build_id: id, output: 'Life' });
+    expect(text).toContain(PROVEN);
+    expect(text).toMatch(/- Not measured: `why` was not started: 4 runs are at work/u);
+    expect(t.pob.state().runs).toHaveLength(68);
+    await t.pob.stop();
   });
 });
 
