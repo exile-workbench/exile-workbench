@@ -6,6 +6,7 @@ import type { GameData } from '@exile-workbench/game-data';
 import {
   createNameIndex,
   decideScreen,
+  panelLines,
   screenLines,
   type NameIndex,
 } from '@exile-workbench/vision';
@@ -14,13 +15,13 @@ import { createFsAdapter, readDataFile, type FsAdapter } from '../../adapters/fs
 import { defineModule, type BaseContext, type ModuleDefinition } from '../../define-module.ts';
 import { jobLogOf } from '../../job-log.ts';
 import { findProgram, type ReadFile } from '../../vision-program.ts';
-import { answerOf, loggedOf, notSureOf } from './answer.ts';
+import { answerOf, isUnsure, loggedOf, notSureOf } from './answer.ts';
 import { dropOldPictures } from './kept-pictures.ts';
 import { createPriceByName, type PriceByName } from './prices.ts';
 import { createReader, type Reader } from './reader.ts';
 import { registerVisionRoute } from './route.ts';
 
-/** The installer ships the program always, `enabled` turns it on. `keepUnsure`: the program may keep the picture of a "not sure". */
+/** The installer ships the program always, `enabled` turns it on. `keepUnsure`: the program may keep the picture of a "not sure" and of a list with a row nobody could name. */
 const VisionSettingsSchema = z.strictObject({
   enabled: z.boolean().default(false),
   keepUnsure: z.boolean().default(false),
@@ -79,13 +80,15 @@ const readScreen = async (
       if (!read.ok) {
         return { answer: notSureOf(game, read.reason), detail: read.detail };
       }
-      const screen = { lines: screenLines(read.lines), cursor, height: read.height };
+      const screen = {
+        lines: screenLines(read.lines),
+        panel: panelLines(read.panel),
+        cursor,
+        height: read.height,
+      };
       return { answer: answerOf(game, decideScreen(game, screen, index.value), price) };
     },
-    keep:
-      keepIn === null
-        ? null
-        : { dataDir: keepIn, isWanted: ({ answer }) => answer.kind === 'not-sure' },
+    keep: keepIn === null ? null : { dataDir: keepIn, isWanted: ({ answer }) => isUnsure(answer) },
   });
 };
 

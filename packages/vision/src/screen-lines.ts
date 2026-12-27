@@ -1,4 +1,4 @@
-// The read lines as the finders take them: one text and one box per line, the two cards the engine joins into one line taken apart: screenLines, and a line's centre and right edge.
+// The read lines as the finders take them: one text and one box per line, the two cards the engine joins into one line taken apart: screenLines, panelLines, and a line's centre and right edge.
 import type { VisionBox, VisionOcrLine, VisionWord } from '@exile-workbench/contracts/vision';
 
 /** One line of text where it stands, in client pixels. */
@@ -41,6 +41,16 @@ const split = ({ words }: VisionOcrLine): readonly ScreenLine[] => {
   return groups.map(lineOf);
 };
 
+/** The line without the specks of the paper read behind its last word: `Unique Bow ,`. */
+const withoutSpecks = (line: VisionOcrLine): VisionOcrLine => {
+  const last = line.words.findLastIndex(({ text }) => /[\p{L}\p{N}]/u.test(text));
+  return last === -1 ? line : { ...line, words: line.words.slice(0, last + 1) };
+};
+
 /** The program's lines, each cut where two cards stand side by side. */
 export const screenLines = (lines: readonly VisionOcrLine[]): readonly ScreenLine[] =>
   lines.flatMap(split);
+
+/** The lines of the enlarged panel: a row is known by where its text ends. */
+export const panelLines = (lines: readonly VisionOcrLine[]): readonly ScreenLine[] =>
+  screenLines(lines.map(withoutSpecks));

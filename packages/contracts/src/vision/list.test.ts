@@ -14,7 +14,7 @@ const priced = (chaos: number): VisionNamed => ({
 const waiting = (): VisionNamed => ({ ...priced(0), price: null, ask: 'Rarity: Gem' });
 const failed = (): VisionNamed => ({ ...priced(0), price: null, why: 'the search failed' });
 
-const row = (item: VisionNamed | null, count = 1): VisionRow => {
+const row = (item: VisionNamed | null, count: number | null = 1): VisionRow => {
   const bare = { text: 'x', box: { x: 0, y: 0, w: 9, h: 9 }, count, level: null, item: null };
   return item === null ? bare : rowWith(bare, item);
 };
@@ -34,11 +34,25 @@ describe('a list as its rows are priced', () => {
   it.each([
     ['a row still waits: a dearer one may come', { rows: [row(priced(5)), row(waiting())] }],
     ['a row was not read', { rows: [row(priced(5)), row(null)] }],
+    ['a count was not read', { rows: [row(priced(5)), row(priced(1), null)] }],
     ['the panel may be scrolled', { rows: [row(priced(5)), row(priced(1))], isWhole: false }],
   ])('%s: the mark is only of the rows read', (_what, read) => {
     expect(listAnswerOf({ game: 'poe2', isWhole: true, ...read }).best).toEqual({
       row: 0,
       mark: 'best of the rows read',
+    });
+  });
+
+  it('a row whose count was not read carries the price of one', () => {
+    expect(row(priced(5), null).item?.price).toEqual({ chaos: 5, divine: 0.025 });
+  });
+
+  it('a reward that is no single item was read: the mark is the best, the row has no price', () => {
+    const noItem: VisionRow = { ...row(null), count: null, noItem: true };
+
+    expect(list([row(priced(5)), noItem])).toMatchObject({
+      best: { row: 0, mark: 'best' },
+      unpriced: 1,
     });
   });
 

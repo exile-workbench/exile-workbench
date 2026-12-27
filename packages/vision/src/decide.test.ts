@@ -18,7 +18,7 @@ const LIST = [
 const decide = (game: 'poe1' | 'poe2', lines: Parameters<typeof decideScreen>[1]['lines']) =>
   decideScreen(
     game,
-    { lines, cursor: { x: 700, y: 300 }, height: 1440 },
+    { lines, panel: [], cursor: { x: 700, y: 300 }, height: 1440 },
     createNameIndex(poe1Names()),
   );
 
@@ -40,7 +40,8 @@ describe('decideScreen', () => {
         return index.best(text);
       },
     };
-    const screen = { lines: [...CARD, ...LIST], cursor: { x: 700, y: 300 }, height: 1440 };
+    const lines = [...CARD, ...LIST];
+    const screen = { lines, panel: [], cursor: { x: 700, y: 300 }, height: 1440 };
 
     expect(decideScreen('poe2', screen, counted).kind).toBe('list');
     expect(asked).toEqual(['Chaos Orb', 'Ancient Orb']);

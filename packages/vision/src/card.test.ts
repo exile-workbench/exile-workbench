@@ -17,7 +17,8 @@ const decide = (
   cursor: Screen['cursor'] = { x: X, y: 320 },
   height = 1440,
 ) => {
-  const decision = decideScreen('poe1', { lines, cursor, height }, createNameIndex(INDEX.names));
+  const screen = { lines, panel: [], cursor, height };
+  const decision = decideScreen('poe1', screen, createNameIndex(INDEX.names));
   return decision.kind === 'item'
     ? [decision.entry.names[0]?.name, decision.base]
     : reasonOf(decision);

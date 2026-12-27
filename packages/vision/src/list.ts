@@ -1,8 +1,17 @@
-// The list finder: the rows `<count>x <name>`, `Skill: <name>` and `Support: <name>` of PoE2's reward panel, known by their common right edge; a row whose name or count is not certain stays in the list as `?`: decideList. The cursor is not used.
+// The list finder: the rows `<count>x <name>`, `Skill: <name>` and `Support: <name>` of PoE2's reward panel, known by the panel's title over them or else by their common right edge; a row whose name is not certain stays in the list as `?`: decideList. The cursor is not used.
 import { MAX_VISION_ROWS } from '@exile-workbench/contracts/vision';
 import type { GemKind } from '@exile-workbench/game-data';
 import { notSure, type ListDecision, type ListRow, type NotSure } from './decision.ts';
 import { isAccepted, type NameIndex, type NameMatch } from './name-index.ts';
+import {
+  isIn,
+  isUncounted,
+  isWholeUnder,
+  namesNoItem,
+  titledPlace,
+  titleOf,
+  type Place,
+} from './panel.ts';
 import { centreY, rightOf, type ScreenLine } from './screen-lines.ts';
 
 const MEASURED_HEIGHT = 1440;
@@ -20,9 +29,13 @@ const PITCH_IN_HEIGHTS = 3.5;
 const FULL_PANEL = 10;
 
 const ROW = /^\W*(?<count>[0-9lIi]{1,2})\s*[xX×]\s*(?<name>\S.{2,})$/u;
+/** A count nobody can tell, `nx` or `?x`, before a name. */
+const LOST_COUNT = /^\W*\S{0,2}[xX×]\s+(?=\S)/u;
 /** `Skill` or `Support` as the reader writes it: `Sklll`, and `ESkill` with the rune before it as a letter (25.12.2026). */
 const GEM_HEAD =
-  /^\W*[A-Z]?(?:(?<skill>S[kK][iIl1]{3})|Support)(?:\s*Level\s*(?<level>[0-9lIi]{1,2}))?\W*$/u;
+  /^\W*[A-Z]?(?:(?<skill>Sk[il1]{3})|Support)(?:\s*Level\s*(?<level>[0-9li]{1,2}))?\W*$/iu;
+/** `Skill Level 20: ` with its first word lost beside the last rune (27.12.2026). A support gem has no level. */
+const LEVEL_HEAD = /^\W*Level\s*(?<level>[0-9li]{1,2})\s*$/iu;
 /** The halves of a cut row are this near, in heights of the text (measured: 0.6 at most). */
 const CUT_HEIGHTS = 1.6;
 const LEVEL = /\(\s*Level\s*(?<level>[0-9li]{1,2})\s*\)?$/iu;
@@ -46,11 +59,12 @@ type GemText = { readonly kind: GemKind; readonly level: number | null; readonly
 /** What a line says of a gem, null when it starts as no gem's row; `name` is empty where the reader cut the row behind its head. */
 const gemTextIn = (text: string): GemText | null => {
   const [head = '', ...rest] = text.split(':');
-  const groups = GEM_HEAD.exec(head)?.groups;
+  const bare = rest.length === 0 ? undefined : LEVEL_HEAD.exec(head)?.groups;
+  const groups = GEM_HEAD.exec(head)?.groups ?? bare;
   return groups === undefined
     ? null
     : {
-        kind: groups['skill'] === undefined ? 'support' : 'skill',
+        kind: groups['skill'] === undefined && bare === undefined ? 'support' : 'skill',
         level: groups['level'] === undefined ? null : digitsOf(groups['level']),
         name: rest.join(':').trim(),
       };
@@ -105,6 +119,7 @@ const gemRowOf = (line: ScreenLine, index: NameIndex): ListRow | null => {
   return {
     ...{ line, count: 1, level: gem.level },
     match: match !== null && isAccepted(match) ? match : null,
+    noItem: false,
   };
 };
 
@@ -118,9 +133,32 @@ const rowOf = (line: ScreenLine, index: NameIndex): ListRow | null => {
   const read = digitsOf(count);
   // Nothing is offered zero times: the count was misread, and a price times a guessed count is a guessed price.
   return read === 0
-    ? { line, count: null, level, match: null }
-    : { line, count: read, level, match: matchOf(name, level, index) };
+    ? { line, count: null, level, match: null, noItem: false }
+    : { line, count: read, level, match: matchOf(name, level, index), noItem: false };
 };
+
+/** A row of the panel that names nothing: `?`, or a reward that is no single item. */
+const namelessRow = (line: ScreenLine): ListRow => ({
+  ...{ line, count: null, level: null, match: null },
+  noItem: namesNoItem(line.text),
+});
+
+/** A row under the title: with no count to read it is still its name, of an unknown count. */
+const titledRow = (line: ScreenLine, index: NameIndex): ListRow => {
+  const row = rowOf(line, index);
+  if (row !== null && row.count !== null) {
+    return row;
+  }
+  const name = line.text.trim();
+  const level = levelOf(name);
+  const match = matchOf(name, level, index) ?? matchOf(name.replace(LOST_COUNT, ''), level, index);
+  const count = match !== null && isUncounted(match.entry.names) ? 1 : null;
+  return { line, count, level, match, noItem: false };
+};
+
+/** `5x Random Currency` has a row's form, `Unique Ring` has none: neither is a row nobody could name. */
+const withNoItem = (row: ListRow): ListRow =>
+  row.match === null && namesNoItem(row.line.text) ? namelessRow(row.line) : row;
 
 /** The largest group of rows whose right edges lie within `edge`, empty with no two of them. */
 const alignedRows = (rows: readonly ListRow[], edge: number): readonly ListRow[] => {
@@ -134,15 +172,8 @@ const alignedRows = (rows: readonly ListRow[], edge: number): readonly ListRow[]
   return largest.length >= MIN_ROWS ? largest : [];
 };
 
-type Panel = {
-  readonly left: number;
-  readonly right: number;
-  readonly top: number;
-  readonly bottom: number;
-};
-
 /** Where the panel's rows stand: their right edge, and from the first to the last row with a little room past both. */
-const panelOf = (rows: readonly ListRow[], edge: number): Panel => {
+const panelOf = (rows: readonly ListRow[], edge: number): Place => {
   const rights = rows.map(({ line }) => rightOf(line));
   const ys = rows.map(({ line }) => centreY(line));
   const top = Math.min(...ys);
@@ -156,12 +187,6 @@ const panelOf = (rows: readonly ListRow[], edge: number): Panel => {
   };
 };
 
-const isIn = (panel: Panel, line: ScreenLine): boolean =>
-  rightOf(line) >= panel.left &&
-  rightOf(line) <= panel.right &&
-  centreY(line) >= panel.top &&
-  centreY(line) <= panel.bottom;
-
 const isWhole = (rows: readonly ListRow[]): boolean => {
   const ys = rows.map(({ line }) => centreY(line)).toSorted((a, b) => a - b);
   const gaps = ys.slice(1).map((y, i) => y - (ys[i] ?? y));
@@ -170,10 +195,33 @@ const isWhole = (rows: readonly ListRow[]): boolean => {
   return Math.max(...gaps) <= PITCHES_APART * pitch && Math.round(span / pitch) + 1 < FULL_PANEL;
 };
 
-export const decideList = (
-  screen: { readonly lines: readonly ScreenLine[]; readonly height: number },
-  index: NameIndex,
-): ListDecision | NotSure => {
+const inOrder = (rows: readonly ListRow[]): readonly ListRow[] =>
+  rows.toSorted((a, b) => a.line.y - b.line.y).slice(0, MAX_VISION_ROWS);
+
+type ListScreen = { readonly lines: readonly ScreenLine[]; readonly height: number };
+
+/** The rows under the panel's title, one is enough; null with no title or nothing under it. */
+const titledList = ({ lines, height }: ListScreen, index: NameIndex): ListDecision | null => {
+  const title = titleOf(lines);
+  if (title === undefined) {
+    return null;
+  }
+  const px = (measured: number): number => (measured * height) / MEASURED_HEIGHT;
+  const place = titledPlace(title, px);
+  const rows = inOrder(
+    withWholeGems(lines)
+      .filter((line) => isIn(place, line))
+      .map((line) => withNoItem(titledRow(line, index))),
+  );
+  const boxes = rows.map(({ line }) => line);
+  return rows.length === 0 ? null : { kind: 'list', rows, isWhole: isWholeUnder(title, boxes, px) };
+};
+
+export const decideList = (screen: ListScreen, index: NameIndex): ListDecision | NotSure => {
+  const titled = titledList(screen, index);
+  if (titled !== null) {
+    return titled;
+  }
   const edge = (EDGE * screen.height) / MEASURED_HEIGHT;
   const read = withWholeGems(screen.lines).map((line) => rowOf(line, index) ?? line);
   const known = read.filter((row) => 'match' in row).filter((row) => row.match !== null);
@@ -183,12 +231,10 @@ export const decideList = (
   }
   const panel = panelOf(aligned, edge);
   // A line of the panel that has no row's form is a row nobody could read: it stays, as `?`.
-  const rows = read
-    .map((row): ListRow =>
-      'match' in row ? row : { line: row, count: null, level: null, match: null },
-    )
-    .filter(({ line }) => isIn(panel, line))
-    .toSorted((a, b) => a.line.y - b.line.y)
-    .slice(0, MAX_VISION_ROWS);
+  const rows = inOrder(
+    read
+      .filter((row) => isIn(panel, 'match' in row ? row.line : row))
+      .map((row) => ('match' in row ? withNoItem(row) : namelessRow(row))),
+  );
   return { kind: 'list', rows, isWhole: isWhole(rows) };
 };

@@ -43,7 +43,8 @@ test. The rejected alternative is the koffi preload in a Node child.
 Only `native/**`. A new Rust component needs its own ADR line here or a new ADR.
 
 - `ew-vision.exe`, the crate `native/vision`: one picture of the game window, read by
-  Windows' own text recognition, its lines as JSON on stdout. Why Rust: Node has no binding to that recogniser, and
+  Windows' own text recognition, its lines as JSON on stdout, of a PoE2 window
+  the place of the reward panel once more, enlarged. Why Rust: Node has no binding to that recogniser, and
   a native add-on would put WinRT into the daemon's process. The boundary is again a CLI, its contract the
   fixture `packages/contracts/fixtures/vision/program-output.json`. It is
   built, stamped and gated with the backup program. `unsafe` stays in its `platform.rs`; the WinRT calls are the

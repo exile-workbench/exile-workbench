@@ -1,8 +1,8 @@
-// @layer module. What a row of the list says beside its price: a few words a label has room for, never the price window's sentences, and the two drawn lists of the overlay's pictures held equal to the module's own answers.
+// @layer module. What a row of the list says beside its price: a few words a label has room for, never the price window's sentences, and the drawn lists of the overlay's pictures held equal to the module's own answers.
 import { readFixture } from '@exile-workbench/config/testing';
 import { parseJsonText } from '@exile-workbench/contracts';
 import { afterEach, describe, expect, it } from 'vitest';
-import { answered, rowsOf } from './answers.testkit.ts';
+import { answered, printedPanel, rowsOf } from './answers.testkit.ts';
 import { printedList, visionRigs } from './vision.testkit.ts';
 
 /** The drawn list of the overlay's pictures, and the same with a name of no item and one poe.ninja has no line of. */
@@ -30,6 +30,15 @@ const DRAWN_GEMS: readonly string[] = [
   'Skill: Hollow Shell',
   'Skill: Explosive Transmutation',
   'Skill: Animus Splinters',
+] as const;
+/** Every kind of row the panel holds, one with its count lost. */
+const DRAWN_PANEL: readonly string[] = [
+  'nx Rune of Reach',
+  'Uncut Spirit Gem',
+  'Unique Ring',
+  '5x Random Currency',
+  '1x Rune of Nowhere',
+  '3x Rune of Vitality',
 ] as const;
 const DRAWN_GAPS = DRAWN.with(2, '1x Rune of Nowhere').with(6, '1x Ward Rune');
 
@@ -104,6 +113,25 @@ describe('the words of a row', () => {
     expect(rig.spent.trade).toBe(0);
   });
 
+  it('a row of the panel with no count to read is priced for one, a gem with no level from its cheapest, and a reward of no single item keeps its text', async () => {
+    const rig = await start();
+    const rows = ['nx Rune of Reach', 'Uncut Spirit Gem', 'Unique Ring', '5x Random Currency'];
+    const answer = await answered(rig, printedPanel(rows));
+
+    expect(answer).toMatchObject({
+      isWhole: true,
+      best: { row: 0, mark: 'best of the rows read' },
+      unpriced: 2,
+      rows: [
+        { count: null, item: { name: 'Rune of Reach', price: { chaos: 4 } } },
+        { count: 1, item: { name: 'Uncut Spirit Gem', price: { chaos: 0.8 }, floor: true } },
+        { text: 'Unique Ring', item: null, noItem: true },
+        { text: '5x Random Currency', item: null, noItem: true },
+      ],
+    });
+    expect(rig.logged.join('')).toContain('"unpriced":2,"unread":0,"noItem":2');
+  });
+
   it("answers the drawn lists as the overlay's pictures draw them", async () => {
     const rig = await start();
     const recorded = parseJsonText(readFixture('packages/contracts/fixtures/vision-priced.json'));
@@ -112,6 +140,7 @@ describe('the words of a row', () => {
       filled: await answered(rig, printedList(DRAWN)),
       gaps: await answered(rig, printedList(DRAWN_GAPS)),
       gems: await answered(rig, printedList(DRAWN_GEMS)),
+      panel: await answered(rig, printedPanel(DRAWN_PANEL)),
     }).toEqual(recorded.ok ? recorded.value : recorded);
   });
 });

@@ -1,7 +1,7 @@
-// One read of the vision module's rig from the press to its answer, and a list's rows in short: reading, answered, rowsOf. Test code only.
+// One read of the vision module's rig from the press to its answer, the lines of the open reward panel, and a list's rows in short: reading, answered, printedPanel, rowsOf. Test code only.
 import type { VisionAnswer } from '@exile-workbench/contracts/vision';
 import { expect, vi } from 'vitest';
-import type { VisionRig } from './vision.testkit.ts';
+import { DONE, printed, type VisionRig } from './vision.testkit.ts';
 
 /** Starts one read and waits until its program runs. */
 export const reading = async (rig: VisionRig, request: Parameters<VisionRig['ask']>[0] = {}) => {
@@ -22,6 +22,15 @@ export const answered = async (
   program?.print(lines);
   return answer;
 };
+
+/** The open reward panel as the enlarged read gives it: the title, and the rows under it at their places. */
+export const printedPanel = (rows: readonly string[]): readonly string[] => [
+  ...[
+    printed('Ruweshape Combimt10Yß', 401, 172),
+    ...rows.map((text, i) => printed(text, 715 - text.length * 6, 229 + i * 63)),
+  ].map((line) => line.replace(/\}$/u, ',"panel":true}')),
+  DONE,
+];
 
 /** A list's rows as count, name and the worth or the reason of none. */
 export const rowsOf = (answer: VisionAnswer) => {

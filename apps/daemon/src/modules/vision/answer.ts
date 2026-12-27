@@ -1,4 +1,4 @@
-// The answer of one read: the decision with its prices, a reason in plain words, the text a gem is asked for at the trade site by, and the few facts the log may hold: answerOf, notSureOf, loggedOf.
+// The answer of one read: the decision with its prices, a reason in plain words, the text a gem is asked for at the trade site by, and the few facts the log may hold: answerOf, notSureOf, isUnsure, loggedOf.
 import type { Game } from '@exile-workbench/contracts';
 import {
   listAnswerOf,
@@ -56,13 +56,18 @@ export const notSureOf = (
   read: more.read ?? null,
 });
 
-const namedOf = (
-  found: { readonly entry: NameEntry; readonly score: number; readonly base: string | null },
-  priceOf: (asked: Parameters<PriceByName>[1]) => ReturnType<PriceByName>,
-): VisionNamed => ({
+type PriceOf = (asked: Parameters<PriceByName>[1]) => ReturnType<PriceByName>;
+type Found = {
+  readonly entry: NameEntry;
+  readonly score: number;
+  readonly base: string | null;
+  readonly level: number | null;
+};
+
+const namedOf = (found: Found, priceOf: PriceOf): VisionNamed => ({
   name: found.entry.names[0]?.name ?? found.entry.key,
   score: found.score,
-  ...priceOf({ names: found.entry.names, base: found.base }),
+  ...priceOf({ names: found.entry.names, base: found.base, level: found.level }),
 });
 
 /** A gem poe.ninja has no price of waits for the trade site's; any other name keeps its reason. */
@@ -77,31 +82,35 @@ const waitingOf = (item: VisionNamed, names: NameEntry['names'], level: number |
   return { ...item, why: null, ask: gemTextOf({ name: only.name, kind, level }), ...floor };
 };
 
-const rowOf = (
-  { line, count, level, match }: ListRow,
-  priceOf: Parameters<typeof namedOf>[1],
-): VisionRow => {
+const rowOf = ({ line, count, level, match, noItem }: ListRow, priceOf: PriceOf): VisionRow => {
   const { text, x, y, w, h } = line;
   const row = { text, box: { x, y, w, h }, count, level, item: null } as const;
-  return match === null
-    ? row
-    : rowWith(row, waitingOf(namedOf({ ...match, base: null }, priceOf), match.entry.names, level));
+  if (match === null) {
+    return noItem ? { ...row, noItem } : row;
+  }
+  const named = namedOf({ ...match, base: null, level }, priceOf);
+  return rowWith(row, waitingOf(named, match.entry.names, level));
 };
 
-const listOf = (
-  game: Game,
-  { rows, isWhole }: ListDecision,
-  priceOf: Parameters<typeof namedOf>[1],
-): VisionAnswer => listAnswerOf({ game, isWhole, rows: rows.map((row) => rowOf(row, priceOf)) });
+const listOf = (game: Game, { rows, isWhole }: ListDecision, priceOf: PriceOf): VisionAnswer =>
+  listAnswerOf({ game, isWhole, rows: rows.map((row) => rowOf(row, priceOf)) });
 
-const itemOf = (
-  game: Game,
-  decision: ItemDecision,
-  priceOf: Parameters<typeof namedOf>[1],
-): VisionAnswer => ({ kind: 'item', game, read: decision.read, ...namedOf(decision, priceOf) });
+const itemOf = (game: Game, decision: ItemDecision, priceOf: PriceOf): VisionAnswer => ({
+  kind: 'item',
+  game,
+  read: decision.read,
+  ...namedOf({ ...decision, level: null }, priceOf),
+});
+
+/** A row nobody could name: `?`, which a reward that is no single item is not. */
+const isUnread = ({ item, noItem }: VisionRow): boolean => item === null && noItem !== true;
+
+/** What the switch of the unsure pictures keeps: a "not sure", and a list with a row that was read and not named. */
+export const isUnsure = (answer: VisionAnswer): boolean =>
+  answer.kind === 'not-sure' || (answer.kind === 'list' && answer.rows.some(isUnread));
 
 export const answerOf = (game: Game, decision: Decision, price: PriceByName): VisionAnswer => {
-  const priceOf: Parameters<typeof namedOf>[1] = (asked) => price(game, asked);
+  const priceOf: PriceOf = (asked) => price(game, asked);
   switch (decision.kind) {
     case 'item':
       return itemOf(game, decision, priceOf);
@@ -124,6 +133,8 @@ export const loggedOf = (answer: VisionAnswer): Readonly<Record<string, unknown>
         game,
         rows: answer.rows.length,
         unpriced: answer.unpriced,
+        unread: answer.rows.filter(isUnread).length,
+        noItem: answer.rows.filter(({ noItem }) => noItem === true).length,
         names: answer.rows.flatMap(({ item }) =>
           item === null ? [] : [{ name: item.name, score: item.score }],
         ),

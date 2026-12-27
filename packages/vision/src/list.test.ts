@@ -46,7 +46,7 @@ const decide = (
 ) =>
   decideScreen(
     'poe2',
-    { lines, cursor: o.cursor ?? { x: 0, y: 0 }, height: o.height ?? 1440 },
+    { lines, panel: [], cursor: o.cursor ?? { x: 0, y: 0 }, height: o.height ?? 1440 },
     createNameIndex([
       ...poe2Names(),
       ...LEVELLED.map((name) => record(name)),
@@ -148,7 +148,8 @@ describe('the reward list', () => {
   it('refuses the one level the data holds for a row of another level, near as the names are', () => {
     const index = createNameIndex([...poe2Names(), record('Thaumaturgic Flux (Level 18)')]);
     const lines = panel(['1x Thaumaturgic Flux (Level 19)', ...ROWS.slice(0, 2)]);
-    const decision = decideScreen('poe2', { lines, cursor: { x: 0, y: 0 }, height: 1440 }, index);
+    const screen = { lines, panel: [], cursor: { x: 0, y: 0 }, height: 1440 };
+    const decision = decideScreen('poe2', screen, index);
 
     expect(decision).toMatchObject({ kind: 'list', rows: [{ level: 19, match: null }, {}, {}] });
   });

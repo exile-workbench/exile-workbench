@@ -182,6 +182,7 @@ const gems = (): readonly ItemName[] => [
 const itemNames = (): readonly ItemName[] => [
   ...gems(),
   gem(LINEAGE, 'support'),
+  item('Uncut Spirit Gem'),
   item('Chaos Orb', 'chaos'),
   item('Divine Orb', 'divine'),
   item('Orb of Alchemy', 'alch'),
@@ -223,6 +224,8 @@ const exchangeLines = () => ({
   'Rune of the Blossom': runeLine(0.175, { spike: { raw: 0.7, dearest: 0.175 } }),
   'Lesser Ward Rune': runeLine(0.00002),
   'Rune of Foundations': runeLine(0.02),
+  'Uncut Spirit Gem (Level 6)': runeLine(0.01),
+  'Uncut Spirit Gem (Level 7)': runeLine(0.004),
 });
 
 const uniqueLine = (base: string) => ({

@@ -36,9 +36,9 @@ const amountText = (price: VisionPrice, size: number, unit: ScreenUnit): string 
 
 /** One label: what stands out, then what it is about. */
 type NamedLabel = {
-  readonly kind: 'priced' | 'waiting' | 'no-price' | 'unread';
+  readonly kind: 'priced' | 'waiting' | 'no-price' | 'no-item' | 'unread';
   readonly main: string;
-  /** The count and the price of one, null for a single one. */
+  /** The count and the price of one, or that nobody could read the count; null for a single one. */
   readonly each: string | null;
   /** The name as matched, or the text of a row nobody could name. */
   readonly name: string;
@@ -73,20 +73,41 @@ const unreadLabel = ({ text }: VisionRow): NamedLabel => ({
   notes: ['no price known'],
 });
 
+/** A reward the game itself names no item of: nothing was misread. */
+const noItemLabel = ({ text }: VisionRow): NamedLabel => ({
+  kind: 'no-item',
+  main: 'no single item',
+  each: null,
+  name: text,
+  notes: [],
+});
+
+const rowLabel = (row: VisionRow, unit: ScreenUnit): NamedLabel => {
+  if (row.item === null) {
+    return row.noItem === true ? noItemLabel(row) : unreadLabel(row);
+  }
+  const label = namedLabel(row.item, unit);
+  return row.count === null && label.kind === 'priced'
+    ? { ...label, each: 'for one, count not read' }
+    : label;
+};
+
 export const rowLabels = ({ rows, best }: ListAnswer, unit: ScreenUnit): readonly ScreenLabel[] =>
   rows.map((row, i) => ({
-    ...(row.item === null ? unreadLabel(row) : namedLabel(row.item, unit)),
+    ...rowLabel(row, unit),
     mark: best?.row === i ? best.mark : null,
   }));
 
-/** How many rows still wait for the trade site and how many have no price, null when every row has one. */
+/** How many rows still wait for the trade site, how many have no price and how many name no single item, null when every row has a price. */
 export const summaryOf = ({ rows, unpriced }: ListAnswer): string | null => {
   const waiting = rows.filter(({ item }) => item?.ask !== undefined).length;
-  const without = unpriced - waiting;
+  const noItem = rows.filter((row) => row.noItem === true).length;
+  const without = unpriced - waiting - noItem;
   const all = countText(rows.length, 'row');
   const parts = [
     ...(waiting === 0 ? [] : [`asking the trade site for ${countText(waiting, 'row')}`]),
     ...(without === 0 ? [] : [`${String(without)} of ${all} without a price`]),
+    ...(noItem === 0 ? [] : [`${countText(noItem, 'row')} with no single item`]),
   ];
   return parts.length === 0 ? null : parts.join(', ');
 };

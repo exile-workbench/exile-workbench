@@ -47,6 +47,7 @@ export const visionCases: readonly SchemaCase[] = [
       bad(['list', ['rows', 0, 'count'], 1.5]),
       bad(['list', ['rows', 0, 'item', 'ask'], '']),
       bad(['list', ['rows', 0, 'item', 'floor'], false]),
+      bad(['list', ['rows', 0, 'noItem'], false]),
       bad(['list', ['isWhole'], null]),
       bad(['list', ['best', 'mark'], 'cheapest']),
       bad(['notSure', ['reason'], 'tired']),
@@ -64,6 +65,7 @@ export const visionCases: readonly SchemaCase[] = [
     mutations: [
       bad(['line', ['words'], []]),
       bad(['line', ['x'], -1]),
+      bad(['line', ['panel'], false]),
       bad(['done', ['done'], false]),
     ],
   },

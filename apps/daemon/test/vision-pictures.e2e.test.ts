@@ -5,7 +5,7 @@ import { loadScaledMs, readFixture, spawnTracked } from '@exile-workbench/config
 import { GameSchema, parseJson } from '@exile-workbench/contracts';
 import { ensureEe2CoreBundle } from '@exile-workbench/game-data/build';
 import { ensureAptCoreBundle } from '@exile-workbench/game-data/build-apt';
-import { createNameIndex, decideScreen, screenLines } from '@exile-workbench/vision';
+import { createNameIndex, decideScreen, panelLines, screenLines } from '@exile-workbench/vision';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { z } from 'zod';
 import { ensureBackupExe } from '../../../scripts/cargo-legs.mjs';
@@ -82,8 +82,9 @@ const decider = async (exe: string) => {
       return read.ok ? 'no game data' : read.reason;
     }
     const lines = screenLines(read.lines);
+    const panel = panelLines(read.panel);
     const index = createNameIndex(data.value.itemNames?.() ?? []);
-    const decision = decideScreen(game, { lines, cursor, height }, index);
+    const decision = decideScreen(game, { lines, panel, cursor, height }, index);
     switch (decision.kind) {
       case 'item':
         return [decision.entry.names[0]?.name, decision.base];
@@ -95,7 +96,7 @@ const decider = async (exe: string) => {
   };
 };
 
-/** A panel of the game: the one row that names no item, then nine gems. */
+/** A panel of the game: the one row that is no single item, then nine gems. */
 const GEM_ROWS = [
   [null, undefined],
   [1, 'Rain of Blades'],
