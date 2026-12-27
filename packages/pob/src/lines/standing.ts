@@ -23,7 +23,8 @@ const oneByOne = (side: CarrySide): readonly string[] => {
 };
 
 export const heldRows = (side: CarrySide): readonly string[] => {
-  const { mainSkill, config, flasks } = side.facts;
+  const { mainSkill, config, flasks, squire } = side.facts;
+  const his = squire?.skill ?? null;
   const set = mainSkill?.weaponSet ?? null;
   const options = [...config.input]
     .filter(([name]) => !config.defaults.includes(name))
@@ -33,6 +34,7 @@ export const heldRows = (side: CarrySide): readonly string[] => {
   const where = set === null ? '' : `, on weapon set ${String(set)}`;
   return [
     `Main skill: ${mainSkill?.name ?? 'none'}${where}`,
+    ...(his === null ? [] : [`The Squire's skill: ${his}`]),
     `Config: ${namesText(options)}`,
     `Custom modifiers: ${namesText(mods)}`,
     `Flasks and charms on: ${namesText(on)}`,

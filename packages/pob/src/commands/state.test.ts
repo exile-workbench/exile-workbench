@@ -2,10 +2,13 @@
 import { PobRunAnswerSchema } from '@exile-workbench/contracts/pob';
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';
+import { gem, group } from '../answers/answers.testkit.ts';
 import { fakeDoors } from '../doors/doors.testkit.ts';
+import { HIS_FACTS } from '../engine/squire-facts.testkit.ts';
 import { callWith, playedLines, type Lines } from '../lines/lines.testkit.ts';
 import { twoGroups } from './commands.testkit.ts';
 import { filesOf } from './disk.testkit.ts';
+import type { EngineRequest } from '../engine/protocol.ts';
 import { CHARACTER, importing, ofCharacter } from './importing.testkit.ts';
 import { createPob, type Pob } from './run.ts';
 import { stateCommand } from './state.ts';
@@ -127,15 +130,120 @@ describe('the standing state of a character', () => {
   });
 });
 
+describe('the skill of the Squire', () => {
+  const others = [{ skill: 'Tempest Bell', damage: 0 }];
+  const chosen = { skill: 'Whirling Assault', damage: 900, others };
+  const summons = {
+    squire: { ...HIS_FACTS, skill: 'Whirling Assault' },
+    skillGroups: [group([gem('Summon Squire')])],
+  };
+  const BELL = { kind: 'skill-choices', skill: 'Summon Squire', minion_skill: 'Tempest Bell' };
+
+  it('goes over with the state, and the load tells of its own choice only where the state names none', async () => {
+    const t = importing(fakeDoors(), summons, chosen);
+    t.answer();
+    const { bare, text } = await loadedBy(t.pob);
+    const own = "The Squire's skill: this load does not say";
+    expect(text).toContain(own);
+    const right = await changedBy(t.pob, bare, [BOSS, BELL]);
+    const set = await answered(t.pob, 'state', { build_id: bare, state_build_id: right });
+    expect(set.text).toContain("The Squire's skill: Tempest Bell");
+    t.becomes(ofCharacter('level 71'));
+
+    const load = await loadedBy(t.pob);
+    expect(load.text).toContain(
+      `- The Squire's skill: now Whirling Assault, then Tempest Bell, from ${right}`,
+    );
+    expect(load.text).not.toContain(own);
+
+    t.becomes(ofCharacter('level 72'));
+    t.breaks(
+      (request) =>
+        request.op === 'measure' && request.changes.some(({ kind }) => kind === 'skill-choices'),
+      'refused-by-pob',
+    );
+    const without = await loadedBy(t.pob);
+    expect(without.use).not.toBeNull();
+    expect(without.text).toContain("- The Squire's skill: it did not go over as Tempest Bell.");
+    expect(without.text).toContain(own);
+    expect(without.text).toContain(`The numbers in this row are of ${without.bare}`);
+  });
+});
+
+describe('a load that is read before the build with the standing state is made', () => {
+  const isChange = (request: EngineRequest): boolean =>
+    request.op === 'measure' && request.changes.length > 0;
+  /** A load whose second build is still being made when its wait is over. */
+  const early = async (t: Bench) => {
+    t.becomes(ofCharacter('level 71'));
+    const { reached, go } = t.holds(isChange);
+    const first = answered(t.pob, 'load', { ...CHARACTER, wait_s: 10 });
+    await reached;
+    await t.advance(10_000);
+    return { ...(await first), go };
+  };
+
+  it('names no build to use yet, and `run` answers it', async () => {
+    const t = rigged();
+    const { bare } = await loadedBy(t.pob);
+    const right = await changedBy(t.pob, bare, [BOSS]);
+    await answered(t.pob, 'state', { build_id: bare, state_build_id: right });
+
+    const { text, data, go } = await early(t);
+    const [progress = '', loaded = ''] = text.split('\n');
+    const runId = /`run_id` (r\d+) answers the rest/u.exec(progress)?.[1] ?? '';
+    expect(progress).toMatch(/^NOT FINISHED: /u);
+    expect(loaded).toMatch(
+      /^Loaded build b[0-9a-f]{12} "[^"]*", the character as it came\. Do not use it yet: /u,
+    );
+    expect(loaded).toContain('the build with its standing state is not made yet');
+    expect(loaded).toContain('`run` with the `run_id` above answers that build');
+    expect(text).not.toContain('as `build_id` to the other commands');
+    expect(data).toMatchObject({ ready: { use_build_id: null, is_standing_state_pending: true } });
+
+    go();
+    const done = await answered(t.pob, 'run', { run_id: runId });
+    expect(done.text).toMatch(/^Loaded build .* Use b[0-9a-f]{12} and not /u);
+    expect(done.data).toMatchObject({ is_standing_state_pending: false });
+  });
+
+  it('gives the build itself where no standing state is set', async () => {
+    const t = rigged();
+    const { bare } = await loadedBy(t.pob);
+    await changedBy(t.pob, bare, [BOSS]);
+    const { text, data } = await early(t);
+    expect(text).toMatch(/\. Give b[0-9a-f]{12} as `build_id` to the other commands\n/u);
+    expect(data).toMatchObject({ ready: { is_standing_state_pending: false } });
+  });
+});
+
 const run = async (t: Lines, args: unknown): Promise<string> => {
   const answer = PobRunAnswerSchema.parse(await stateCommand.run(args, callWith(t)));
   return answer.ok ? answer.text : `${answer.code}: ${answer.message}\n${answer.hint ?? ''}`;
 };
 
 describe('state', () => {
+  it('refuses a build that names no character, for no load gives it a state', async () => {
+    const t = playedLines();
+    const { id } = (await t.add('guide', 'code')).build;
+    for (const args of [{ build_id: id }, { build_id: id, state_build_id: id }]) {
+      const text = await run(t, args);
+      expect(text).toMatch(/^bad-arguments: /u);
+      expect(text).toContain(`Build ${id} is of no character of the game`);
+    }
+    expect(await t.states.get((await t.lines.lineOf(id)) ?? '')).toEqual({ kind: 'none' });
+    // His saved file is one of his: PoB wrote into it who he is.
+    const saved = (await t.add('saved', 'file', { character: 'a'.repeat(40) })).build.id;
+    expect(await run(t, { build_id: saved, state_build_id: saved })).toContain(
+      `The standing state of the character of ${saved} is now that of`,
+    );
+  });
+
   it('refuses what gives no state of this character', async () => {
     const t = playedLines();
-    const his = (await t.add('his', 'import', { source: { kind: 'import' } })).build.id;
+    const his = (
+      await t.add('his', 'import', { source: { kind: 'import' }, character: 'a'.repeat(40) })
+    ).build.id;
     const other = (await t.add('other', 'code')).build.id;
     const poe1 = (await t.add('old', 'code', { game: 'poe1' })).build.id;
     const asked = async (state: string, more: object = {}) =>

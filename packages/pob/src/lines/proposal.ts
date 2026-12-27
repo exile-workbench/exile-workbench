@@ -46,6 +46,8 @@ export type EarlierBuild = {
 type CarriedOver = Carry & {
   /** Which skills went to the weapon set of all, and which cannot run there: nothing refuses those. */
   readonly told: readonly string[];
+  /** The second build measures the Squire with the skill the earlier one had. */
+  readonly hasHisSkill: boolean;
   readonly earlier: EarlierBuild;
   /** Null when nothing went over: no second build was made then. */
   readonly build: Read | null;
@@ -210,7 +212,7 @@ export const carryOver = async (
     ...{ ...sides, game, parts, given, options: options.value, setOfAll: all.value },
   });
   if (plan.changes.length === 0) {
-    return { ok: true, value: { ...plan, told: [], earlier, build: null } };
+    return { ok: true, value: { ...plan, told: [], hasHisSkill: false, earlier, build: null } };
   }
   const fits = await fitting([], plan.changes, async (items) =>
     make(
@@ -225,17 +227,16 @@ export const carryOver = async (
   const { changes, made } = fits.value;
   const leftOut = [...plan.leftOut, ...fits.value.leftOut];
   if (made === null) {
-    return { ok: true, value: { changes: [], told: [], leftOut, earlier, build: null } };
+    const none = { changes: [], told: [], hasHisSkill: false, build: null } as const;
+    return { ok: true, value: { ...none, leftOut, earlier } };
   }
   const build = await made.hold();
   const notes = mainSkillNote(changes, made.facts);
   const told = toldOfSets(changes, made);
-  return build.ok
-    ? {
-        ok: true,
-        value: { changes, told, leftOut: [...notes, ...leftOut], earlier, build: build.value },
-      }
-    : build;
+  const his = before.value.facts.squire?.skill ?? null;
+  const hasHisSkill = his !== null && his === made.facts.squire?.skill;
+  const over = { changes, told, hasHisSkill, leftOut: [...notes, ...leftOut], earlier };
+  return build.ok ? { ok: true, value: { ...over, build: build.value } } : build;
 };
 
 export const earlierText = ({ id, label, atMs }: EarlierBuild, nowMs: number): string =>
@@ -306,6 +307,8 @@ type Proposal = {
   readonly build: Read | null;
   /** The state is the standing one of the character, so a second build is the one to use. */
   readonly isStanding: boolean;
+  /** The second build measures the Squire with the skill of the state. */
+  readonly hasHisSkill: boolean;
   readonly rows: readonly string[];
   /** The headlines, after the rows. */
   readonly numbers: readonly string[];
@@ -348,7 +351,7 @@ export const propose = async (
     return found;
   }
   const { isStanding, state: earlier } = found.value;
-  const none = { build: null, isStanding, numbers: [] } as const;
+  const none = { build: null, isStanding, hasHisSkill: false, numbers: [] } as const;
   if (earlier.kind !== 'held') {
     const first =
       earlier.kind === 'none'
@@ -380,5 +383,6 @@ export const propose = async (
   const first = (isStanding ? standingRow : proposedRow)(ask.now, second, from);
   const numbers = (isStanding ? standingHeadline : bothHeadlines)(ask.now, second);
   const rows = [first, ...carryRows(value)];
-  return { ok: true, value: { build: second, isStanding, rows, numbers, data } };
+  const { hasHisSkill } = value;
+  return { ok: true, value: { build: second, isStanding, hasHisSkill, rows, numbers, data } };
 };

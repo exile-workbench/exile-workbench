@@ -21,6 +21,7 @@ import {
   poe2Character,
   support,
 } from './import.testkit.ts';
+import { hisGear, summonSquire } from './squire.testkit.ts';
 import { versionsOf } from './pob.testkit.ts';
 
 const ENGINE_MS = loadScaledMs(90_000);
@@ -200,6 +201,44 @@ describe('every skill on one weapon set', () => {
     ENGINE_MS,
   );
 });
+
+describe('the skill of the Squire', () => {
+  // The seam is his list of skills, which PoB makes and holds the chosen one in by its place.
+  it(
+    'goes over with a gem in him switched off before it, which moves it to another place',
+    async () => {
+      await onEngine('pob2', async (ask) => {
+        const { join, proposed } = linesOn(ask);
+        // The chosen one in the middle: a place past the end is read as the last.
+        const inHim = ['Tempest Bell', 'Ice Strike', 'Whirling Assault'].map((name) => gem(name));
+        const skills = [{ ...summonSquire(), socketedItems: inHim }];
+        const his = { ...poe2Character(await corpusPassives(ask)), level: 96, skills };
+        const { made } = await gapsIn(ask, 'poe2', { ...his, squire: hisGear() });
+        const bell = {
+          gem: 'Metadata/Items/Gems/SkillGemTempestBell',
+          place: 2,
+          on: 'off',
+        } as const;
+        const ofSquire = { kind: 'skill-choices', group: 1, skill: 1 } as const;
+        const state: readonly Change[] = [
+          { ...ofSquire, gem: bell },
+          { ...ofSquire, minionSkill: 'Ice Strike' },
+        ];
+        await join(await playedOn(ask, made, state), 'file');
+        const now = await join(made.xml, 'import');
+        expect(now.measured.facts.squire?.skill).toBe('Whirling Assault');
+
+        const proposal = await proposed(now);
+        expect(proposal.rows.at(-1)).toMatch(/^Nothing of the parts asked of .* stayed behind$/u);
+        const { facts } = secondOf(proposal).measured;
+        expect(facts.squire?.skill).toBe('Ice Strike');
+        expect(proposal.hasHisSkill).toBe(true);
+      });
+    },
+    ENGINE_MS,
+  );
+});
+
 describe('a PoE1 character again', () => {
   it(
     'keeps bandit and pantheon, with no earlier state they are named',

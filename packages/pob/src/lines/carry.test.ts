@@ -2,6 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import { corpusState, gem, group, mainSkill } from '../answers/answers.testkit.ts';
 import { equippedItem, itemWithLines } from '../engine/equipped-item.testkit.ts';
+import { HIS_FACTS } from '../engine/squire-facts.testkit.ts';
 import type { BuildFacts, ConfigOption, Gem, SkillGroup } from '../engine/protocol.ts';
 import { maybeSetOfAll } from './carry-skills.ts';
 import { carryPlan, CARRY_PARTS, type CarryPart } from './carry.ts';
@@ -80,6 +81,11 @@ const at = (position: number, gems: readonly Gem[], over: Partial<SkillGroup> = 
 /** The text of a build with this weapon set in use. */
 const inUse = (weaponSet: number): string =>
   `<PathOfBuilding2><Items weaponSet="${String(weaponSet)}"/></PathOfBuilding2>`;
+/** The text of a build with one group a gem, by the attributes of each. */
+const textOf = (...gems: readonly string[]): string =>
+  `<PathOfBuilding><Skills activeSkillSet="1"><SkillSet id="1">${gems
+    .map((attributes) => `<Skill><Gem ${attributes}/></Skill>`)
+    .join('')}</SkillSet></Skills></PathOfBuilding>`;
 const off = (name: string): Gem => ({ ...gem(name), enabled: false });
 
 const config = (input: Config, more: Partial<BuildFacts['config']> = {}): Partial<BuildFacts> => ({
@@ -351,11 +357,46 @@ describe('the carry of skills', () => {
     ]);
   });
 
+  it('takes the skill of the Squire over, after the gems in him are switched, for PoB knows it by its place', () => {
+    const summons = (...more: readonly Gem[]) => ({
+      skillGroups: [at(1, [gem('Summon Squire'), ...more], { skills: ['Summon Squire'] })],
+    });
+    const his = (skill: string | null) => ({ squire: { ...HIS_FACTS, skill } });
+    const bell = { ...summons(gem('Tempest Bell')), ...his('Tempest Bell') };
+    const bothOn = summons(gem('Tempest Bell'), gem('Sunder'));
+    const earlier = { ...summons(gem('Tempest Bell'), off('Sunder')), ...his('Tempest Bell') };
+    const plan = planOf({ earlier, now: { ...bothOn, ...his('Whirling Assault') } });
+    expect(plan).toMatchObject({
+      changes: [
+        { change: { kind: 'skill-choices', skill: '#1.1', gem: 'Sunder', on: false } },
+        {
+          change: { kind: 'skill-choices', skill: '#1.1', minionSkill: 'Tempest Bell' },
+          ...{ name: "The Squire's skill", now: 'Whirling Assault', then: 'Tempest Bell' },
+        },
+      ],
+      leftOut: [],
+    });
+    for (const skill of ['Tempest Bell', null]) {
+      expect(planOf({ earlier: { ...bell, ...his(skill) }, now: bell }).changes).toEqual([]);
+    }
+  });
+
+  it('names the skill of another minion, which PoB has no name for', () => {
+    const text = (place: string): string => textOf(`nameSpec="Raise Spectre"${place}`);
+    const [first, second] = [' skillMinionSkill="1"', ' skillMinionSkill="2"'];
+    const left = (was: string, is: string, main = mainSkill('Arc')) => {
+      const side = { skillGroups: [at(1, [gem('Raise Spectre')])], mainSkill: main };
+      return planOf({ earlier: side, now: side, texts: [text(was), text(is)] }).leftOut;
+    };
+    const row =
+      'The skill the minion of Raise Spectre uses: another one was chosen, and Path of Building names that of the Squire alone: pick it with `change`, kind `skill-choices`, `minion_skill`';
+    expect(left(second, '')).toEqual([row]);
+    expect(left(second, '', mainSkill('Raise Spectre'))).toEqual([row]);
+    const same = [left(second, second), left(first, ''), left('', second)];
+    expect(same).toEqual([[], [], []]);
+  });
+
   it('reads stages and a second effect from the texts, and names a part it has no name of', () => {
-    const textOf = (...gems: readonly string[]): string =>
-      `<PathOfBuilding><Skills activeSkillSet="1"><SkillSet id="1">${gems
-        .map((attributes) => `<Skill><Gem ${attributes}/></Skill>`)
-        .join('')}</SkillSet></Skills></PathOfBuilding>`;
     const vaal = (...skills: readonly string[]): SkillGroup => ({
       ...at(1, [gem('Vaal Grace')]),
       ...{ skills, effects: skills },

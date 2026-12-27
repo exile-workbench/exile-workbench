@@ -173,7 +173,7 @@ const NOT_COUNTED: readonly {
   { what: 'Molten Shower' },
 ] as const;
 
-const SUMMON = 'Summon Squire';
+export const SUMMON = 'Summon Squire';
 
 /** The change that measures him with another of his skills, as a caller writes it. */
 const skillChange = (skill: string): string =>
