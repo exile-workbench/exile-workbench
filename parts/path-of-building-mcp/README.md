@@ -91,7 +91,7 @@ All are optional and go after the path of the server.
 
 ## What needs Exile Workbench
 
-[Exile Workbench](https://github.com/exile-workbench/exile-workbench) is the toolkit this server comes from. It has the same tools and five more, because
+[Exile Workbench](https://github.com/exile-workbench/exile-workbench) is the toolkit this server comes from. It has the same tools and six more, because
 it can ask the trade site and the game's site:
 
 - prices of an item or a whole build, a search for upgrades within a budget, a trade query of your own measured, and the best set

@@ -48,6 +48,16 @@ const KEPT_OUT = {
   noAccount: 'with no seller',
 } as const satisfies Readonly<Record<keyof KeptOut, string>>;
 
+/** Where trade2 stops to count: at 2,000 with weights, and the same query sent again had others among its first 50 (seen 27.12.2026); else at 10,000. */
+const COUNT_ENDS: readonly number[] = [2000, 10_000] as const;
+
+const cappedLines = (found: number): readonly string[] =>
+  COUNT_ENDS.includes(found)
+    ? [
+        `The site counts no further than ${numberText(found)}, so a better one can be missing here, and the same query sent again can find others. A narrower query (a higher least sum, a floor, a lower price) shows more of what there is`,
+      ]
+    : [];
+
 const KINDS = ['gone', 'noPrice', 'noAccount'] as const;
 
 const keptOutText = (keptOut: KeptOut): string => {
@@ -83,6 +93,7 @@ const searchedLines = (answer: OwnSearch, parts: TextParts): readonly string[] =
   return [
     `Searched: ${listed(look?.league)}, by the query you gave${after('. Changed in it: ', own.changed.join('; '))}`,
     `Listings: found ${numberText(found)}, read ${String(fetched)} in the order of the search, measured ${String(measured)}, without numbers ${String(refused)}${look === undefined ? '' : keptOutText(look.keptOut)}`,
+    ...cappedLines(found),
     ...looks.leftOut.map((left) => `Left out: ${leftText(left)}`),
     ...linkLines(answer, parts),
     rulerText(ruler),

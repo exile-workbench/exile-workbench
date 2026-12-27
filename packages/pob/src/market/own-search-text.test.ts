@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { queryOfJson, type OwnQuery } from './own-query.ts';
 import { createOwnSearch } from './own-search.ts';
 import { ownSearchData, ownSearchHead, ownSearchRows } from './own-search-text.ts';
-import { page, type Worth } from './slot.testkit.ts';
+import { idsOf, page, type Worth } from './slot.testkit.ts';
 import { upgradeWorld, worn } from './upgrades.testkit.ts';
 
 const PARTS = { site: 'https://trade.example', nowMs: 1_792_308_600_000 } as const;
@@ -33,12 +33,14 @@ const worths = (): Readonly<Record<string, Worth>> => ({
 
 const near = (value: number): unknown => expect.closeTo(value, 6);
 
-const answered = async (more: Partial<OwnQuery> = {}) => {
+const answered = async (more: Partial<OwnQuery> = {}, total = 5) => {
   const world = upgradeWorld([worn('Ring 1')], (text) => ({
     gain: 0,
     ...Object.entries(worths()).find(([id]) => text.includes(id))?.[1],
   }));
-  world.market.search.standing(() => page('ring', { total: 5 }));
+  world.market.search.standing(({ offset = 0 }) =>
+    page('ring', { total, offset, ids: offset === 0 ? idsOf('ring', 0, 5) : [] }),
+  );
   const own = queryOfJson({ type: 'Gold Ring' });
   if (!own.ok) {
     throw new Error(own.error.message);
@@ -75,6 +77,16 @@ describe('the answer of a search', () => {
     expect(text).toContain('BREAKS a skill is gone');
     expect(text).toContain('Cannot be worn now: level 99 needed, 88 there');
     expect(text).toContain(`PoB counts this without: ${UNREAD}`);
+  });
+
+  it.each([
+    [1999, false],
+    [2000, true],
+    [10_000, true],
+  ])('of %i found says whether the site counted them all', async (total, capped) => {
+    const text = ownSearchRows(await answered({}, total), PARTS).join('\n');
+
+    expect(text.includes('The site counts no further than')).toBe(capped);
   });
 
   it('says that a link names another league than the one that was searched', async () => {
