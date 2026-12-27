@@ -17,7 +17,7 @@
     "eslint-disable:no-restricted-exports": 1,
     "eslint-disable:no-restricted-globals": 11,
     "eslint-disable:no-restricted-imports": 232,
-    "eslint-disable:no-restricted-properties": 41,
+    "eslint-disable:no-restricted-properties": 40,
     "eslint-disable:no-restricted-syntax": 25,
     "eslint-disable:no-undef": 1,
     "eslint-disable:sonarjs/hashing": 1,

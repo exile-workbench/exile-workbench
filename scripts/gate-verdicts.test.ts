@@ -14,6 +14,7 @@ import {
   staticRun,
   testsListed,
   tscLeg,
+  typecheck,
   verdictLine,
   WHOLE_TREE,
   type Leg,
@@ -159,6 +160,24 @@ describe("a tool's exit", () => {
         `${config} includes .vue files but does not extend packages/config/tsconfig/vue.json`,
       ],
     });
+  });
+
+  it.each([
+    { what: 'errors found', over: { code: 2, stdout: 'a.ts(1,1): error TS2322: x' }, is: 'FAIL' },
+    { what: 'no "error TS" line', over: { code: 1, stderr: 'heap' }, is: 'DID-NOT-RUN' },
+    {
+      what: 'killed after its first errors',
+      over: { code: null, signal: 'SIGKILL', stdout: 'a.ts(1,1): error TS2322: x' },
+      is: 'DID-NOT-RUN',
+    },
+    { what: 'out of time', over: { code: 0, error: 'timed out' }, is: 'DID-NOT-RUN' },
+  ])('a type check of a project, $what, is $is beside a clean one', async ({ over, is }) => {
+    const ends = new Map([['bad', ranWith(over)]]);
+    const l = await typecheck('tsc', ['good', 'bad'], async (c) =>
+      Promise.resolve(ends.get(c) ?? ranWith({})),
+    );
+
+    expect(l.status).toBe(is);
   });
 
   it('a listing that failed throws, one that ended names its files', () => {

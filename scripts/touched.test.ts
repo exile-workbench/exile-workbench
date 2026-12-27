@@ -288,9 +288,10 @@ describe('pnpm t', () => {
     },
   );
 
-  // Only tsc's own listing shows which project holds a file: the root one passes over a type error in a package's test.
+  // Only tsc's own listing shows which project holds a file: the root one passes over a type error in a package's test. The Vue
+  // dependent has no vue-tsc here: that its leg says so shows that plain tsc did not take it.
   it(
-    'the types of a changed file are checked in the project that holds it, and one that no project holds did not run',
+    'the types of a changed file are checked in the project that holds it, those of a dependent in its own, and what no project holds did not run',
     { timeout: loadScaledMs(60_000) },
     async () => {
       const own = 'apps/p/src/p.test.ts';
@@ -302,17 +303,33 @@ describe('pnpm t', () => {
         'apps/p/src/p.ts': 'export const p = 1;\n',
         [own]: "export const wrong: number = 'text';\n",
         'loose/x.ts': 'export const x = 1;\n',
+        'packages/config/tsconfig/vue.json':
+          '{ "compilerOptions": { "strict": true, "types": [] } }\n',
+        'tools/ui/tsconfig.json':
+          '{ "extends": "../../packages/config/tsconfig/vue.json", "include": ["*.ts"] }\n',
+        'tools/ui/u.ts': 'export const u = 1;\n',
+        'tools/use/tsconfig.json':
+          '{ "compilerOptions": { "strict": true, "types": [] }, "include": ["*.ts"] }\n',
+        'tools/use/use.ts': "export const used: number = 'broken caller';\n",
       });
       try {
-        const legs = await changedTypes(root, change([own, 'loose/x.ts']));
+        const legs = await changedTypes(root, change([own, 'loose/x.ts']), {
+          configs: ['tools/ui/tsconfig.json', 'tools/use/tsconfig.json'],
+          untyped: ['tools/bare'],
+        });
 
         expect(legs.map((l) => `${l.leg} ${l.status}`)).toEqual([
           'tsc FAIL',
-          'vue-tsc SKIP',
+          'vue-tsc DID-NOT-RUN',
           'types DID-NOT-RUN',
         ]);
         expect(legs[0]?.detail.join('\n')).toContain(`${own}(1,14): error TS2322`);
-        expect(legs[2]?.detail[0]).toContain('loose/x.ts is in no tsconfig.json');
+        expect(legs[0]?.detail.join('\n')).toContain('tools/use/use.ts(1,14): error TS2322');
+        expect(legs[1]?.detail.join('\n')).toContain('tools/ui/tsconfig.json');
+        expect(legs[2]?.detail).toEqual([
+          expect.stringContaining('loose/x.ts is in no tsconfig.json'),
+          'tools/bare depends on the change and has no tsconfig.json. Fix: add one',
+        ]);
       } finally {
         dropRepo(root);
       }

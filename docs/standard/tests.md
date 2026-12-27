@@ -21,7 +21,7 @@ Review-only test rules (TS-TEST-13..17) are in `review.md`.
 - **Factories** call the production derivation (the real fingerprint, the real price summary). A test
   never hand-sets a value production computes.
 - **How often tests run.** While you write or fix, run `pnpm t`: the changed tests, those beside the
-  changed files, those that import them and the light ones that judge the whole tree, with ESLint, Prettier and `tsc` on the changed files,
+  changed files, those that import them and the light ones that judge the whole tree, with ESLint and Prettier on the changed files, the type check on their packages and every package that depends on one,
   knip and dependency-cruiser on the whole tree. A test that starts a real program
   (an e2e file, PoB, Electron, a browser) is only named; one case of it: `pnpm t --real <file> -t "<case>"`. `pnpm gate`, `pnpm gate --static` and
   `scripts/landing-check.mjs` run once per branch, before the merge, by whoever merges it: by hand they refuse

@@ -18,7 +18,8 @@ import {
   type Run,
 } from '../packages/config/testing/gate-fixture.ts';
 import { loadScaledMs } from '../packages/config/testing/index.ts';
-import { findTsconfigs, routeTsconfigs, vueTscLeg, workspaces } from './gate.mjs';
+import { findTsconfigs, routeTsconfigs, vueTscLeg } from './gate.mjs';
+import { workspaces } from './workspaces.mjs';
 
 describe('gate', () => {
   // Only the whole gate shows that its legs run side by side over one tree to a PASS, first thing the calibration, and leave its records.
