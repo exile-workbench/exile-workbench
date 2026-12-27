@@ -30,6 +30,14 @@ local function resistanceOf(name, both, cfg, enemy, env)
 	return math.max(math.min(resist, most), data.misc.ResistFloor)
 end
 
+-- What PoB counts here in ways of its own: the resistance of another type, or a chance to turn it round. The multiplier it tells holds that.
+local function isOwnWay(mods, cfg, damageType)
+	if damageType == "Chaos" then
+		return mods:Flag(cfg, "ChaosDamageUsesLowestResistance") or mods:Flag(cfg, "ChaosDamageUsesHighestResistance")
+	end
+	return mods:Flag(cfg, "ElementalDamageUsesLowestResistance") or mods:Sum("CHANCE", cfg, "HitsInvertEleResChance") > 0
+end
+
 -- PoB keeps neither the resistance nor what his penetration leaves of it as an output (the same file, `calcHitResist`).
 local function addResistance(to, damageType, actor, env)
 	local skill = actor.mainSkill
@@ -39,16 +47,22 @@ local function addResistance(to, damageType, actor, env)
 	local resist = resistanceOf(name, isElement and "ElementalResist" or nil, cfg, actor.enemy.modDB, env)
 	local through = mods:Sum("BASE", cfg, damageType .. "Penetration", isElement and "ElementalPenetration" or nil)
 	local least = isElement and mods:Sum("BASE", cfg, damageType .. "PenetrationMinimum", "ElementalPenetrationMinimum") or 0
+	local isIgnored = mods:Flag(cfg, "Ignore" .. name .. "ance", isElement and "IgnoreElementalResistances" or nil)
+		or actor.enemy.modDB:Flag(nil, "SelfIgnore" .. name .. "ance")
 	local left = resist
 	if isElement and mods:Flag(cfg, "CannotElePenIgnore") then
 		left = resist
+	elseif isIgnored then
+		left = 0
 	elseif isElement and resist >= 0 and env.modDB:Flag(cfg, "IgnoreNonNegativeEleRes") then
 		left = 0
 	elseif resist > least then
 		left = math.max(resist - through, least)
 	end
 	to[PREFIX .. "Enemy" .. name] = resist
-	to[PREFIX .. "Enemy" .. name .. "AfterPenetration"] = left
+	if not isOwnWay(mods, cfg, damageType) then
+		to[PREFIX .. "Enemy" .. name .. "AfterPenetration"] = left
+	end
 end
 
 --- Each by `Squire.<name>`, those of one hand by `Squire.MainHand.<name>`, and by the short name too while he hits with that hand alone. Nil without his gear.

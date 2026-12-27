@@ -263,6 +263,18 @@ function squire.chosenInText(xml)
 	return told, xml:sub(1, at - 1) .. named .. xml:sub(at + #tag)
 end
 
+--- Adds to the outputs of an actor that both weapons hit in each use of a skill PoB shows as an average: its `AverageDamage` is the mean of the two then
+--- (`Modules/CalcOffence.lua`, "Hits with both weapons"). answers/value.ts reads it. No key for any other skill.
+function squire.addBothWeapons(actor, prefix, to)
+	local skill = actor and actor.mainSkill
+	local statSet = skill and skill.activeEffect.statSet
+	local flags = statSet and statSet.skillFlags or skill and skill.skillFlags
+	if flags and flags.bothWeaponAttack and skill.skillData.doubleHitsWhenDualWielding and skill.skillData.showAverage then
+		to[prefix .. "HitsWithBothWeapons"] = true
+	end
+	return to
+end
+
 --- Puts his outputs into `to` as `Squire.<name>`. The player's gear on him is no number of his: his `Minion.` ones go then, and the sum that counts him.
 function squire.addOutputs(to)
 	local gem, group = summoner()
@@ -273,6 +285,7 @@ function squire.addOutputs(to)
 	for _, name in ipairs(actor and OUTPUTS or { }) do
 		to["Squire." .. name] = actor.output[name]
 	end
+	squire.addBothWeapons(actor, "Squire.", to)
 	if not actor and group.includeInFullDPS then
 		to.FullDPS, to.FullDotDPS = nil, nil
 	end

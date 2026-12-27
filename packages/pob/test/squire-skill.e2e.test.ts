@@ -3,7 +3,15 @@ import { loadScaledMs } from '@exile-workbench/config/testing';
 import { describe, expect, it } from 'vitest';
 import { corpusPassives, gapsIn, gem, poe2Character } from './import.testkit.ts';
 import { measuredOf, outputDifferences, sharedEngine, type Ask } from './corpus.testkit.ts';
-import { bellFirstXml, hisGear, HIS, squireXml, summonSquire } from './squire.testkit.ts';
+import { put } from './kinds-items.testkit.ts';
+import {
+  bellFirstXml,
+  ignoresFireXml,
+  hisGear,
+  normalItem,
+  summonSquire,
+  sunderXml,
+} from './squire.testkit.ts';
 
 const ENGINE_MS = loadScaledMs(60_000);
 const onEngine = sharedEngine();
@@ -65,19 +73,40 @@ it(
   'gives every number of his by name, the resistance the enemy is left with included',
   async () => {
     const numbers = await onEngine('pob2', async (ask) => {
-      const his = (await measured(ask, squireXml())).hisOutputs;
+      const his = (await measured(ask, ignoresFireXml())).hisOutputs;
       return (name: string): number => Number(his?.get(`Squire.${name}`));
     });
-    for (const type of ['Fire', 'Cold', 'Lightning']) {
-      const left = numbers(`Enemy${type}ResistAfterPenetration`);
-      expect(left, type).toBeLessThanOrEqual(numbers(`Enemy${type}Resist`));
-      expect(numbers(`MainHand.${type}EffMult`), type).toBeGreaterThan(0);
-    }
-    expect(numbers('CombinedDPS')).toBeCloseTo(HIS['Squire.CombinedDPS'], 4);
+    expect(numbers('EnemyFireResist')).toBe(numbers('EnemyColdResist'));
+    expect(numbers('EnemyFireResistAfterPenetration')).toBe(0);
+    expect(numbers('EnemyColdResistAfterPenetration')).toBe(numbers('EnemyColdResist'));
     const withoutResistance = (type: string): number =>
       numbers(`MainHand.${type}EffMult`) /
       (1 - numbers(`Enemy${type}ResistAfterPenetration`) / 100);
     expect(withoutResistance('Fire')).toBeCloseTo(withoutResistance('Cold'), 6);
+  },
+  ENGINE_MS,
+);
+
+// PoB alone knows which skill hits with both weapons, and keeps the mean of the two as the damage of one use.
+it(
+  'says that both weapons hit in each use of a skill that does so with two maces, and not with one',
+  async () => {
+    const [two, one] = await onEngine('pob2', async (ask) => {
+      const mace = normalItem('Wooden Club');
+      const first = [put('Squire Weapon 1', mace)];
+      const both = [...first, put('Squire Weapon 2', mace)];
+      const xml = sunderXml();
+      return [
+        measuredOf(await ask({ op: 'measure', xml, changes: both })).outputs,
+        measuredOf(await ask({ op: 'measure', xml, changes: first })).outputs,
+      ] as const;
+    });
+    expect(two.get('Squire.HitsWithBothWeapons')).toBe(true);
+    expect(two.get('Squire.TotalDPS')).toBeCloseTo(
+      2 * Number(two.get('Squire.AverageDamage')) * Number(two.get('Squire.Speed')),
+      4,
+    );
+    expect(one.has('Squire.HitsWithBothWeapons')).toBe(false);
   },
   ENGINE_MS,
 );

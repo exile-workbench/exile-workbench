@@ -55,6 +55,15 @@ describe('damage', () => {
     ]);
   });
 
+  it('of one use holds both weapons where each use hits with both', () => {
+    const facts = { mainSkill: mainSkill('Flameblast', { showsAverage: true }) };
+    const outputs = { HitsWithBothWeapons: true, TotalDotDPS: 0 };
+    expect(section(change(corpusState('p2-flameblast'), { facts, outputs }), 'Damage:')).toEqual([
+      'Flameblast, damage of one use: 4,242,962, not per second, both weapons hit',
+      NONE_MARKED,
+    ]);
+  });
+
   it('of no skill is not measured, and defence is still answered', () => {
     const state = change(corpusState('p1-vortex'), { facts: { mainSkill: null, skillGroups: [] } });
 
@@ -391,9 +400,12 @@ describe('the tables', () => {
       headlineOf(game, spied, { ...facts, skillGroups: marked });
       return [...spied.names];
     });
-    const held = new Set(
-      states.flatMap(({ outputs }: { readonly outputs: Outputs }) => [...outputs.keys()]),
-    );
+    // The engine adds this one, and only where both weapons hit in each use.
+    const added = ['', 'Minion.'].map((prefix) => `${prefix}HitsWithBothWeapons`);
+    const held = new Set([
+      ...added,
+      ...states.flatMap(({ outputs }: { readonly outputs: Outputs }) => [...outputs.keys()]),
+    ]);
 
     expect(new Set(read).size).toBeGreaterThan(50);
     expect([...new Set(read)].filter((name) => !held.has(name))).toEqual([]);

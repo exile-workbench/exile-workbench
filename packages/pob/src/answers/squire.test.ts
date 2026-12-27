@@ -145,7 +145,9 @@ describe('the conditions of the Squire', () => {
     expect(silent).toContain(
       'Off for the Squire, what hangs on them gives nothing: a link of the player is on him (linkedToMinion); ancestral spirits of Ancestral Call that hit the main target: not counted (ancestralSpiritHits); stacks of his Soul Eater: not counted (squireSoulEater)',
     );
-    expect(silent.join('\n')).not.toContain("The Master's Reach");
+    expect(silent).toContain(
+      "Not counted for the Squire: charges his gear shares ('Share Charges with Allies in your Presence'); powers taken from killed rare monsters; conditions of his own: he takes the player's config; the 2% less damage monsters take for each Soul of his Soul Eater; extra or boosted Tempest Bells of Ancestral Call; Parry of Greentusk; Molten Shower",
+    );
     const input = [
       ['ancestralSpiritHits', 2],
       ['squireSoulEater', 20],

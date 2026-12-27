@@ -3,7 +3,7 @@ import { z } from 'zod';
 import { headlineRows } from '../answers/headline.ts';
 import type { Headline } from '../answers/headline.ts';
 import { HIS_OUTPUT } from '../answers/squire.ts';
-import { numberText, rowText, valueOf, valueText } from '../answers/value.ts';
+import { isMeanOfBoth, numberText, rowText, valueOf, valueText } from '../answers/value.ts';
 import type { AnswerRow, AnswerValue } from '../answers/value.ts';
 import { closest } from '../config/closest.ts';
 import type { Measurement, Outputs } from '../engine/protocol.ts';
@@ -23,6 +23,13 @@ const KIND_WORDS: Readonly<Record<string, string>> = {
   AverageDamage: 'damage of one use, hits alone',
 } as const;
 
+// The same two where both weapons hit in each use.
+const BOTH_WORDS: Readonly<Record<string, string>> = {
+  TotalDPS:
+    'hit damage per second, the damage of one use with both weapons times the uses per second',
+  AverageDamage: 'hits of one weapon alone, the mean of the two: one use deals both',
+} as const;
+
 /** What a row is read from: a build at one state. */
 type Shown = { readonly headline: Headline; readonly measured: Measurement };
 
@@ -33,15 +40,18 @@ const damageLabel = (name: string, { measured }: Shown): string | null => {
   if (!DAMAGE.test(bare)) {
     return null;
   }
+  const isMean = isMeanOfBoth(measured.outputs, name);
   if (isHis(name)) {
-    return `of the Squire's ${measured.facts.squire?.skill ?? 'damage'}`;
+    const his = `of the Squire's ${measured.facts.squire?.skill ?? 'damage'}`;
+    const kind = BOTH_WORDS[name.slice(HIS_OUTPUT.length)];
+    return isMean && kind !== undefined ? `${his}, ${kind}` : his;
   }
   if (mainSkill === null) {
     return 'no main skill is set in this build, PoB measures a bare attack of its own';
   }
   const by =
     bare === name ? mainSkill.name : `${mainSkill.name} by one ${mainSkill.minion ?? 'minion'}`;
-  const kind = KIND_WORDS[bare];
+  const kind = (isMean ? BOTH_WORDS[bare] : undefined) ?? KIND_WORDS[bare];
   const hidden = bare === 'TotalDPS' && mainSkill.showsAverage;
   return [
     kind === undefined ? `of ${by}` : `${by}, ${kind}`,

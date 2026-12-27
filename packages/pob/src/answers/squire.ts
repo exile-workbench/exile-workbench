@@ -158,12 +158,18 @@ export const squireBasis = (facts: BuildFacts): { readonly squire?: SquireBasis 
   };
 };
 
-/** `unless` = the option that counts it in a build that reads the option: his conditions tell of it then. */
-const NOT_COUNTED: readonly { readonly what: string; readonly unless?: string }[] = [
+/** `unless` = the option that counts it in a build that reads the option: his conditions tell of it then. `when` = the option such a build reads, which counts only the rest of it. */
+const NOT_COUNTED: readonly {
+  readonly what: string;
+  readonly unless?: string;
+  readonly when?: string;
+}[] = [
   { what: "charges his gear shares ('Share Charges with Allies in your Presence')" },
   { what: 'powers taken from killed rare monsters' },
   { what: "conditions of his own: he takes the player's config" },
   { what: "Soul Eater of The Master's Reach", unless: SOUL_EATER },
+  { what: 'the 2% less damage monsters take for each Soul of his Soul Eater', when: SOUL_EATER },
+  { what: 'extra or boosted Tempest Bells of Ancestral Call', when: SPIRIT_HITS },
   { what: 'Parry of Greentusk', unless: PARRIED },
   { what: 'Molten Shower' },
 ] as const;
@@ -192,7 +198,11 @@ const ESTIMATES: Readonly<Record<string, string>> = {
 } as const;
 
 const notCounted = (conditions: readonly SquireCondition[]): string =>
-  NOT_COUNTED.filter(({ unless }) => !conditions.some(({ option }) => option === unless))
+  NOT_COUNTED.filter(
+    ({ unless, when }) =>
+      !conditions.some(({ option }) => option === unless) &&
+      (when === undefined || conditions.some(({ option }) => option === when)),
+  )
     .map(({ what }) => what)
     .join('; ');
 

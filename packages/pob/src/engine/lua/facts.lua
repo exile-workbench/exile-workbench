@@ -31,8 +31,10 @@ end
 
 --- Every plain value of the main pass by its name. A minion's numbers sit in a table of their own, a Squire's come from a pass of his own.
 function facts.outputs()
-	local output = build.calcsTab.mainOutput
-	return squire.addOutputs(copyPlain(output.Minion or { }, "Minion.", copyPlain(output, "", { })))
+	local output, env = build.calcsTab.mainOutput, build.calcsTab.mainEnv
+	local all = copyPlain(output.Minion or { }, "Minion.", copyPlain(output, "", { }))
+	squire.addBothWeapons(env.player, "", all)
+	return squire.addOutputs(squire.addBothWeapons(env.minion, "Minion.", all))
 end
 
 local function identity()

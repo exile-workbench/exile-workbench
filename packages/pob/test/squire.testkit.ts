@@ -21,6 +21,10 @@ const swapped = (text: string, ...pairs: readonly (readonly [string, string])[])
     return now.replaceAll(from, to);
   }, text);
 
+/** The first gem in the text by the name, or an error by `swapped` where there is none. */
+const gemTag = (xml: string, name: string): string =>
+  new RegExp(`<Gem [^>]*nameSpec="${name}"[^>]*/>`, 'u').exec(xml)?.[0] ?? name;
+
 /** The same character with his Tornado as the main skill. */
 export const otherMainXml = (): string =>
   swapped(squireXml(), ['mainSocketGroup="2"', 'mainSocketGroup="4"']);
@@ -35,7 +39,7 @@ export const hisGroupOffXml = (): string =>
 /** Two different skills in him, and the config says how many he used, or nothing of it. */
 export const twoSkillsXml = (used: number | null): string => {
   const xml = squireXml();
-  const [first = ''] = /<Gem [^>]*nameSpec="Whirling Assault"[^>]*\/>/u.exec(xml) ?? [];
+  const first = gemTag(xml, 'Whirling Assault');
   const second = swapped(
     first,
     ['Whirling Assault', 'Ice Strike'],
@@ -49,10 +53,29 @@ export const twoSkillsXml = (used: number | null): string => {
   );
 };
 
+/** Sunder in the place of his Whirling Assault. */
+export const sunderXml = (): string => {
+  const xml = squireXml();
+  const whirling = gemTag(xml, 'Whirling Assault');
+  return swapped(xml, [
+    whirling,
+    swapped(whirling, ['Whirling Assault', 'Sunder'], ['WhirlingAssault', 'Sunder']),
+  ]);
+};
+
+/** Fire Penetration II in him beside his Whirling Assault: his hits ignore the fire resistance. */
+export const ignoresFireXml = (): string => {
+  const xml = squireXml();
+  const whirling = gemTag(xml, 'Whirling Assault');
+  const penetration =
+    '<Gem level="1" quality="0" enabled="true" count="1" enableGlobal1="true" enableGlobal2="true" nameSpec="Fire Penetration II" gemId="Metadata/Items/Gems/SkillGemFirePenetrationSupportTwo" skillId="SupportFirePenetrationPlayerTwo"/>';
+  return swapped(xml, [whirling, `${whirling}${penetration}`]);
+};
+
 /** A Tempest Bell before his Whirling Assault, for which PoB counts no damage. PoB itself always writes which one is the main skill, a site may not. */
 export const bellFirstXml = (says: 'the first as main' | 'no main skill'): string => {
   const xml = squireXml();
-  const [first = ''] = /<Gem [^>]*nameSpec="Whirling Assault"[^>]*\/>/u.exec(xml) ?? [];
+  const first = gemTag(xml, 'Whirling Assault');
   const bell = swapped(
     first,
     ['Whirling Assault', 'Tempest Bell'],

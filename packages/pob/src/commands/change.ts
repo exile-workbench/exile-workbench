@@ -3,7 +3,7 @@ import type { Result } from '@exile-workbench/contracts';
 import { z } from 'zod';
 import type { Refusal } from '../answers/answer.ts';
 import { headlineRows } from '../answers/headline.ts';
-import { valueOf } from '../answers/value.ts';
+import { figureValue } from '../answers/value.ts';
 import { readBuild } from '../builds/read-build.ts';
 import { ChangesSchema } from '../changes/change.ts';
 import type { AskedChange } from '../changes/change.ts';
@@ -249,7 +249,7 @@ const movesOf = (before: Read, after: Read): Moves => {
     ...{ headline, outputs, skill: facts.mainSkill?.name ?? 'No main skill' },
   });
   const [from, to] = [side(before), side(after)];
-  const figures = headlineFigures(from, to, (outputs, name) => valueOf(outputs.get(name)));
+  const figures = headlineFigures(from, to, figureValue);
   return {
     figures: movedFigures(figures),
     others: otherMoved(from.outputs, to.outputs, figures),

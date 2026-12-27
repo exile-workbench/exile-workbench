@@ -60,7 +60,37 @@ describe('stats by name', () => {
     expect(text).toContain(
       '- Squire.MainHand.FireHitAverage: 681\n- Squire.MainHand.FireEffMult: 0.69\n- Squire.EnemyFireResist: 31\n- Squire.EnemyFireResistAfterPenetration: 11',
     );
-    expect(await ask({ names })).toContain('PoB does not compute Squire.DamageByType here');
+  });
+
+  it('does not know the damage of a Squire the build has not', async () => {
+    expect(await ask({ names: ['Squire.DamageByType'] })).toContain(
+      'PoB does not compute Squire.DamageByType here',
+    );
+  });
+
+  it('says of the rate that both weapons are in it where each use hits with both', async () => {
+    const { facts } = twoSetsWorld().state;
+    const both = {
+      ...{ HitsWithBothWeapons: true, TotalDotDPS: 0 },
+      ...{ CombinedDPS: 100, AverageDamage: 100, TotalDPS: 216 },
+    };
+    const text = await ask(
+      { names: ['CombinedDPS', 'AverageDamage', 'TotalDPS'] },
+      {
+        ...world(both),
+        ...twoSetsWorld({
+          mainSkill: mainSkill('Sunder', { ...facts.mainSkill, showsAverage: true }),
+        }),
+        moved: () => both,
+      },
+    );
+    expect(text).toContain(
+      [
+        '- CombinedDPS, Sunder, damage of one use: 200, not per second, both weapons hit',
+        '- AverageDamage, Sunder, hits of one weapon alone, the mean of the two: one use deals both: 100',
+        '- TotalDPS, Sunder, hit damage per second, the damage of one use with both weapons times the uses per second, PoB itself shows this skill as damage of one use and hides this figure: 216',
+      ].join('\n'),
+    );
   });
 
   it('prints the five kinds of a value in words', async () => {
