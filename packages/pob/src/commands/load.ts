@@ -17,7 +17,7 @@ import { waitArgument } from './held-run.ts';
 import {
   answerHeldLoad,
   argumentsRefusal,
-  importFormOf,
+  contentOf,
   isHeldLoad,
   readInput,
 } from './load-forms.ts';
@@ -60,7 +60,7 @@ const loadedOf = async (
   if (!came.ok) {
     return came;
   }
-  step('the site gave the build');
+  step(args.link === undefined ? 'the build is read' : 'the site gave the build');
   const measured = await measureFile(came.value, call);
   if (!measured.ok) {
     return measured;
@@ -295,9 +295,12 @@ const loadAnswer = (done: Done): { readonly ok: true; readonly value: Answered }
 };
 
 const loaded: Loading = async (args, call, told) => {
-  const form = importFormOf(args);
-  if (form !== null) {
-    return loadImport(form, call, told);
+  const form = await contentOf(args, call);
+  if (!form.ok) {
+    return form;
+  }
+  if (form.value !== null) {
+    return loadImport(form.value, call, told);
   }
   const done = await load(args, call, told.step);
   return done.ok ? loadAnswer(done.value) : done;
@@ -321,7 +324,7 @@ const answered = async (
 export const loadCommand: Command = command({
   name: 'load',
   purpose:
-    "Reads a Path of Exile 1 or 2 build and holds it: start here, every other command takes the id this one answers. It comes from a file, an export code, its XML, a link of a build site, the ladder archive, or one of the user's characters: GGG gives no config and no main skill, so such a load also proposes a second build with those of the earlier state. It returns what the build is, what the load left out, its stages, the warnings of Path of Building and the main numbers with what they stand on. It writes no build file, and the numbers count the config as it was saved: `check-config` tests that.",
+    "Reads a Path of Exile 1 or 2 build and holds it: start here, every other command takes the id this one answers. It comes from a file, an export code, its XML, a link of a build site, a ladder player, or one of the user's characters: GGG gives no config and no main skill, so such a load also proposes a second build with those of the earlier state. It returns what the build is, what the load left out, its stages, the warnings of Path of Building and the main numbers with what they stand on. It writes no build file, and the numbers count the config as it was saved: `check-config` tests that.",
   args: z.strictObject({
     file: z
       .string()
@@ -330,7 +333,7 @@ export const loadCommand: Command = command({
       .meta({ format: 'path' })
       .optional()
       .describe(
-        'The path of a build file on this PC: .xml as Path of Building saves it, .txt with an export code, or .json with a character of GGG. Absolute, on a drive letter, at most 10 MB',
+        'The path of a build file on this PC: .xml as Path of Building saves it, .txt with an export code, .json with a character of GGG, or .html, a page of a build on mobalytics.gg as a browser saved it. Absolute, on a drive letter, at most 10 MB',
       ),
     code: z.string().min(1).optional().describe('An export code of Path of Building, not a link'),
     xml: z.string().min(1).optional().describe('The XML text of a build'),
@@ -340,7 +343,7 @@ export const loadCommand: Command = command({
       .max(500)
       .optional()
       .describe(
-        'The address of one build on a build site as the browser shows it, for example https://pobb.in/abc. A site that is not known is answered with those that are',
+        'The address of one build on a build site as the browser shows it, for example https://pobb.in/abc. A site that is not known is answered with those that are. mobalytics.gg lets no program in: its page is saved in a browser and goes as `file`',
       ),
     character: z
       .string()
@@ -370,7 +373,7 @@ export const loadCommand: Command = command({
       .max(260)
       .optional()
       .describe(
-        'A character of the ladder archive as `<account>/<name>`, with `game`. The archive ended with the old harvest, nothing adds to it',
+        'A ladder player as one text `<account>/<name>`, for example `Account-1234/Character`, with `game`: his newest build in the store of met players, where a plugin keeps one, or in the ladder archive, which ended with the old harvest',
       ),
     game: GameSchema.optional().describe(
       'The game of `character` and `ladder`, and of a JSON that names no realm. It is never guessed',

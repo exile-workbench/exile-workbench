@@ -192,6 +192,38 @@ describe('load', () => {
     expect(text.length).toBeLessThanOrEqual(TEXT_LIMIT);
   });
 
+  it('takes the code out of a saved page and out of its state, with a stage and no game', async () => {
+    const pobCode = deflateSync(xmlOf('poe2')).toString('base64');
+    const found = { data: { data: { name: 'Spark', pobCode } } };
+    const state = JSON.stringify({ userGeneratedDocumentBySlug: found });
+    const t = bench({ world: twoSetsWorld(stagedFacts()) });
+    const page = 'C:\\Builds\\page.html';
+    const alone = 'C:\\Builds\\state.json';
+    t.disk.files.set(page, {
+      text: `<script>window.__PRELOADED_STATE__=${state};</script>`,
+      modifiedAtMs: 1,
+    });
+    t.disk.files.set(alone, { text: state, modifiedAtMs: 1 });
+
+    for (const file of [page, alone]) {
+      const text = await t.text('load', { file, stage: 'Late' });
+      expect(text).toContain('It stands on the stage "Late"');
+      expect(text).toContain('The export code of the page "Spark" of mobalytics.gg');
+      expect(await t.text('load', { file, game: 'poe2' })).toMatch(
+        /^bad-arguments: This form takes no `game`/u,
+      );
+    }
+  });
+
+  it('refuses a stage with the .json of a character', async () => {
+    const t = bench();
+    const file = 'C:\\Builds\\his.json';
+    t.disk.files.set(file, { text: '{"character":{}}', modifiedAtMs: 1 });
+    expect(await t.text('load', { file, stage: 'Late' })).toMatch(
+      /^bad-arguments: A character has no stages/u,
+    );
+  });
+
   it('leaves a held build its name and its file when its own text comes back', async () => {
     const t = bench({ world: twoSetsWorld() });
     t.disk.files.set(FILE, { text: xmlOf('poe2'), modifiedAtMs: 1 });

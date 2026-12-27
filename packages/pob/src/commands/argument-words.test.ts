@@ -38,6 +38,12 @@ describe('arguments that do not fit', () => {
     expect(told('stats', 'all')).toBe('What was given is "all", it takes an object');
   });
 
+  it('say the form of a value beside an argument that takes one value alone', () => {
+    expect(told('load', { ladder: { account: 'A', name: 'B' }, game: 'poe2' })).toContain(
+      'it takes a text: a ladder player as one text `<account>/<name>`',
+    );
+  });
+
   it('keep the words a schema has of its own', () => {
     expect(rank({})).toContain('the name of a `list` is missing or wrong');
   });
