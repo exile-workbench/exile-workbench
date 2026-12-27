@@ -2,6 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import { corpusState, mainSkill } from '../answers/answers.testkit.ts';
 import type { BuildFacts } from '../engine/protocol.ts';
+import { HIS_FACTS, NO_GEAR_FACTS } from '../engine/squire-facts.testkit.ts';
 import { heldRows } from './standing.ts';
 
 const factsOf = (mainOn: 1 | 2): BuildFacts => ({
@@ -39,6 +40,13 @@ describe('the rows of a state', () => {
       'Custom modifiers: 10% more Damage',
       'Flasks and charms on: Stone',
     ]);
+  });
+
+  it('name the skill the Squire is measured with, where he has one', () => {
+    const of = (squire: BuildFacts['squire'] & object): readonly string[] =>
+      heldRows({ facts: { ...factsOf(1), squire }, xml: '<PathOfBuilding2/>' });
+    expect(of(HIS_FACTS)[1]).toBe("The Squire's skill: Sunder");
+    expect(of(NO_GEAR_FACTS)[1]).toMatch(/^Config: /u);
   });
 
   it('say when the main skill was put on the set that is not in use', () => {

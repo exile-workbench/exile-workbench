@@ -21,6 +21,7 @@ import { importCharacter, measure } from './ask-engine.ts';
 import { makeChange } from './change.ts';
 import { answer } from './command.ts';
 import type { Answered, Call } from './command.ts';
+import { lineFor } from './guide.ts';
 import { characterLabel, heldWith, readOf, stored } from './held-build.ts';
 import type { Read } from './held-build.ts';
 import { passivesRefusal } from './left-out.ts';
@@ -114,14 +115,28 @@ type Bare = Given & {
   readonly gaps: readonly Gap[];
   readonly states: readonly string[];
   readonly hisSkill: HisSkill | undefined;
+  /** A standing state is set for the character, so another build than this one is the one to use. */
+  readonly isStateSet: boolean;
 };
 
-/** What an import says before its numbers. `standing` is the build the numbers are of, null when they are its own. */
-const importRows = (
-  { read, gaps, states, hisSkill, prepared, notes }: Bare,
-  standing: Read | null,
-): readonly string[] => {
-  const { build, measured } = standing ?? read;
+type Proposed = Awaited<ReturnType<typeof propose>>;
+type Standing = { readonly build: Read; readonly hasHisSkill: boolean };
+
+// Under a standing state that names no skill of his the one the load chose stands, with the damage it has in the bare build.
+const hisRows = ({ hisSkill, read }: Bare, standing: Standing | null): readonly string[] => {
+  const rows = hisSkillRows(hisSkill);
+  if (standing === null) {
+    return rows;
+  }
+  return standing.hasHisSkill
+    ? []
+    : rows.map((row) => `${row}. The numbers in this row are of ${read.build.id}`);
+};
+
+/** What an import says before its numbers. `standing` has the build the numbers are of, null when they are its own. */
+const importRows = (bare: Bare, standing: Standing | null): readonly string[] => {
+  const { read, gaps, states, prepared, notes } = bare;
+  const { build, measured } = standing?.build ?? read;
   const { passives, ascendancyPassives } = read.measured.facts.identity;
   return [
     ...unmetRows(unmetNeeds(build.game, measured)),
@@ -130,26 +145,34 @@ const importRows = (
       ...{ gaps, missing: prepared.missing },
       states: standing === null ? states : null,
     }),
-    // The numbers of a standing state are of the skill it names.
-    ...(standing === null ? hisSkillRows(hisSkill) : []),
+    ...hisRows(bare, standing),
     `Passive points spent: ${String(passives)}, and ${String(ascendancyPassives)} of the ascendancy`,
   ];
 };
 
-type Proposed = Awaited<ReturnType<typeof propose>>;
+const isWaiting = ({ isStateSet }: Bare, proposed: Proposed | null): boolean =>
+  proposed === null && isStateSet;
 
+const notMadeYet = ({ id }: Read['build']): string =>
+  `Do not use it yet: the build with its standing state is not made yet, and that is the one to use. \`run\` with the \`run_id\` above answers that build once it is made, and where the run was ended the same \`load\` does. ${id} has nothing of the state, and so the numbers here`;
+
+/** `proposed` is null while it is not known yet. */
 const answerRows = (bare: Bare, proposed: Proposed | null): readonly string[] => {
   const { build, basis, headline } = bare.read;
   const loaded = `Loaded build ${build.id} "${build.label}", the character as it came.`;
   const proposal = proposed?.ok === true ? proposed.value : null;
   if (proposal?.isStanding === true && proposal.build !== null) {
-    const { rows, numbers } = proposal;
+    const { rows, numbers, hasHisSkill } = proposal;
+    const standing = { build: proposal.build, hasHisSkill };
     const [use, ...carried] = rows;
-    return [`${loaded} ${use ?? ''}`, ...carried, ...importRows(bare, proposal.build), ...numbers];
+    return [`${loaded} ${use ?? ''}`, ...carried, ...importRows(bare, standing), ...numbers];
   }
   const refused = proposed?.ok === false ? proposed.error.message : null;
+  const use = isWaiting(bare, proposed)
+    ? notMadeYet(build)
+    : `Give ${build.id} as \`build_id\` to the other commands`;
   return [
-    `${loaded} Give ${build.id} as \`build_id\` to the other commands`,
+    `${loaded} ${use}`,
     ...(refused === null
       ? []
       : [`WARNING: no build with the standing or the earlier state was made. ${refused}`]),
@@ -166,11 +189,15 @@ const importAnswer = (bare: Bare, proposed: Proposed | null): { ok: true; value:
   const proposal = proposed?.ok === true ? proposed.value : null;
   const refusal = proposed?.ok === false ? proposed.error : null;
   const use = proposal?.isStanding === true ? (proposal.build?.build.id ?? null) : null;
+  const waits = isWaiting(bare, proposed);
   return answer(
     answerRows(bare, proposed),
-    `\`stats\` with \`build_id\` ${use ?? build.id}, its \`names\` take single numbers`,
+    waits
+      ? '`run` with the `run_id` above'
+      : `\`stats\` with \`build_id\` ${use ?? build.id}, its \`names\` take single numbers`,
     {
       ...{ build_id: build.id, use_build_id: use, parent_id: null, source_notes: bare.notes },
+      is_standing_state_pending: waits,
       unmet_needs: unmetNeeds(build.game, measured),
       his_skill: bare.hisSkill ?? null,
       ...{ not_in_import: bare.states, missing: bare.prepared.missing, gaps: bare.gaps },
@@ -183,18 +210,21 @@ const importAnswer = (bare: Bare, proposed: Proposed | null): { ok: true; value:
 };
 
 /** The proposal stands on the line the import just joined. One that cannot be read takes nothing from the import. */
-const proposalFor = async (now: Read, form: ImportForm, call: Call): Promise<Proposed> => {
+const proposalFor = async (
+  { now, line }: { readonly now: Read; readonly line: string },
+  form: ImportForm,
+  call: Call,
+): Promise<Proposed> => {
   const parts = form.kind === 'character' ? form.parts : undefined;
-  const line = await stored(async () => call.history.lineFor(now.build));
-  const joined = line.ok ? line.value : line;
   const { lines, states, clock } = call;
-  return joined.ok
-    ? propose(
-        { now, parts, line: joined.value },
-        { lines, states, make: makeChange, nowMs: clock.nowMs },
-        call,
-      )
-    : joined;
+  const deps = { lines, states, make: makeChange, nowMs: clock.nowMs };
+  return propose({ now, parts, line }, deps, call);
+};
+
+/** A file of it that cannot be read is told of by the proposal. */
+const isStateSetFor = async (line: string, { states }: Call): Promise<boolean> => {
+  const found = await stored(async () => states.get(line));
+  return found.ok && found.value.kind === 'held';
 };
 
 // Only one of his own characters is told of, with the main skill of the proposal once that is held.
@@ -233,15 +263,19 @@ export const importOf = async (
   }
   const tell = tellLoaded(form, prepared, call);
   tell(read.value);
+  const line = await lineFor(read.value.build, call);
   const bare: Bare = {
     ...{ ...given.value, read: read.value },
     gaps: gapsOf(prepared, imported.value),
     states: statesOf(prepared, imported.value),
     hisSkill: imported.value.hisSkill,
+    isStateSet: line.ok && (await isStateSetFor(line.value, call)),
   };
   step(`the bare import is held as ${read.value.build.id}`);
   ready(importAnswer(bare, null).value);
-  const proposed = await proposalFor(read.value, form, call);
+  const proposed = line.ok
+    ? await proposalFor({ now: read.value, line: line.value }, form, call)
+    : line;
   call.signal.throwIfAborted();
   if (proposed.ok && proposed.value.build !== null) {
     tell(proposed.value.build);

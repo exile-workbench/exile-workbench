@@ -10,6 +10,7 @@ import { bench, xmlOf } from '../commands/commands.testkit.ts';
 import { readNow, type Read } from '../commands/held-build.ts';
 import { createHistory } from '../commands/history.ts';
 import { inCommonOf } from '../commands/in-common.ts';
+import { ofCharacter } from '../commands/importing.testkit.ts';
 import { fakePool } from '../commands/pool.testkit.ts';
 import type { BuildFacts, ConfigOption } from '../engine/protocol.ts';
 import { createChains } from '../files/chains.ts';
@@ -43,6 +44,8 @@ type Added = {
   readonly facts?: Partial<BuildFacts>;
   readonly game?: Game;
   readonly source?: PobBuild['source'];
+  /** The hash of the character's name PoB wrote into its text. Absent = the text names no character. */
+  readonly character?: string;
   /** The build it was asked for. */
   readonly from?: string;
 };
@@ -161,8 +164,8 @@ export const playedLines = ({ options = [], ...played }: Played = {}): Lines => 
   const call = callWith({ call: callOver(deps, answerTo), lines, states });
   const hold = holdIn(call);
   const add: Lines['add'] = async (tag, how, more = {}) => {
-    const { facts = {}, game = 'poe2', source = { kind: 'xml' }, from } = more;
-    const xml = xmlOf(game, tag);
+    const { facts = {}, game = 'poe2', source = { kind: 'xml' }, character, from } = more;
+    const xml = character === undefined ? xmlOf(game, tag) : ofCharacter(tag, character);
     texts.set(xml, { game, facts: { ...STATES[game].facts, ...facts } });
     const read = await hold(xml, source, `the ${tag}`);
     const joining = { ...read.build, file: null };

@@ -4,6 +4,7 @@ import { z } from 'zod';
 import type { Refusal } from '../answers/answer.ts';
 import { plainText } from '../answers/value.ts';
 import type { PobBuild } from '../builds/build.ts';
+import { characterLineOf } from '../lines/line-id.ts';
 import { standingText } from '../lines/proposal.ts';
 import { heldRows } from '../lines/standing.ts';
 import { measure } from './ask-engine.ts';
@@ -22,7 +23,7 @@ type Source = Pick<PobBuild, 'id' | 'label' | 'xml'>;
 
 const MORE = '`show` with the id of the build it was taken from';
 const USE =
-  'Each `load` of this character makes a second build with it, whatever is tried meanwhile, and says to use that one';
+  'Each `load` that imports this character, by `character` or `character_json`, makes a second build with it, whatever is tried meanwhile, and says to use that one';
 
 const dataOf = (id: string, state: Source | null) => ({
   build_id: id,
@@ -169,6 +170,13 @@ const stateOf = async (
   const line = await lineFor(build, call);
   if (!line.ok) {
     return line;
+  }
+  if (characterLineOf(build) !== line.value) {
+    return refuse(
+      'bad-arguments',
+      `Build ${id} is of no character of the game, its text names none: a standing state is given to the later imports of a character, and no \`load\` would give this one to anything. Nothing was changed.`,
+      'take the id a `load` with `character` answered. `carry` puts the state of one build into another once',
+    );
   }
   if (clear) {
     const cleared = await stored(async () => call.states.clear(line.value));

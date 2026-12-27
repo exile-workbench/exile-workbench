@@ -132,11 +132,11 @@ const apply = (facts: BuildFacts, change: Change): BuildFacts => {
     case 'rune':
     case 'passive':
     case 'gem':
+    case 'skill-choices':
       return applyNew(facts, change);
     case 'tree':
     case 'quest-rewards':
     case 'weapon-sets':
-    case 'skill-choices':
     case 'skill-group':
     case 'custom-mods':
       throw new Error(`the bench plays no change of the kind ${change.kind}`);
@@ -175,7 +175,10 @@ const measuredOf = (
   const applied = changes.reduce(apply, start);
   const facts = { ...applied, ...byItself(applied) };
   const tag = / tag="([^"]*)"/u.exec(xml)?.[1] ?? '';
-  const after = more.length === 0 ? xml : xmlOf(state.game, tag, changes);
+  // As in PoB: the name of the character stays in the text.
+  const character = /<Import [^>]*>/u.exec(xml)?.[0] ?? '';
+  const saves = xmlOf(state.game, tag, changes).replace(/(?=<\/[^>]*>$)/u, character);
+  const after = more.length === 0 ? xml : saves;
   saved.set(after, changes);
   return {
     xml: after,
