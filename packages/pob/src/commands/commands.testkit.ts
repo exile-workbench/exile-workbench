@@ -293,7 +293,7 @@ export type Bench = {
   readonly load: (tag?: string) => Promise<string>;
 };
 
-type BenchFields = {
+export type BenchFields = {
   readonly world?: World;
   /** Stands before the engine: null = the engine plays on. */
   readonly before?: (request: EngineRequest, signal: AbortSignal) => Promise<Reply | null>;

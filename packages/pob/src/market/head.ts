@@ -22,6 +22,7 @@ import type {
   SlotPlan,
 } from './types.ts';
 import type {
+  FoundSlot,
   LookedSlot,
   PlanNotes,
   SlotOutcome,
@@ -47,6 +48,7 @@ const LOOKS = {
   'unique-2': 'the search for the second best unique',
   corrupted: 'the search for the corrupted copies',
   'without-cap': 'the count without the budget',
+  own: 'the search as asked',
 } as const satisfies Readonly<Record<LookId, string>>;
 
 export const lookText = (look: LookId): string => LOOKS[look];
@@ -69,7 +71,7 @@ export const cutText = (why: CutShort): string => {
   }
 };
 
-const leftText = ({ look, page, why }: LeftOut): string => {
+export const leftText = ({ look, page, why }: LeftOut): string => {
   const from = page === 1 ? '' : ` from page ${String(page)} on`;
   return `${lookText(look)}${from}: ${cutText(why)}`;
 };
@@ -109,7 +111,7 @@ const limitsText = ({ needs, limits, floor }: SlotPlan): string =>
   ].join('; ');
 
 /** What the site counts for the looks of a slot. They overlap, so the biggest one. */
-const foundIn = ({ looks }: LookedSlot): number =>
+const foundIn = ({ looks }: Pick<FoundSlot, 'looks'>): number =>
   Math.max(0, ...looks.looks.map(({ total, idsAvailable }) => total ?? idsAvailable));
 
 /** A must line that no item of the slot can have. Null when there is none, when the site found an item, or before it answered every search this rests on. */
@@ -128,7 +130,7 @@ export const mustOnNothing = (slot: LookedSlot): string | null => {
 
 type Counts = Readonly<Record<'found' | 'fetched' | 'measured' | 'aboveCap' | 'refused', number>>;
 
-const countsIn = (slot: LookedSlot): Counts => {
+const countsIn = (slot: Pick<FoundSlot, 'looks'>): Counts => {
   const { looks } = slot;
   const { noNumbers } = partsOf(slot);
   return {
@@ -140,7 +142,7 @@ const countsIn = (slot: LookedSlot): Counts => {
   };
 };
 
-export const countsOf = (slots: readonly LookedSlot[]): Counts => {
+export const countsOf = (slots: readonly Pick<FoundSlot, 'looks'>[]): Counts => {
   const all = slots.map(countsIn);
   const of = (name: keyof Counts): number => all.reduce((sum, counts) => sum + counts[name], 0);
   return {
@@ -337,8 +339,8 @@ const divineText = (rates: Rates): string => {
   return chaos === undefined ? 'not known in chaos' : `${numberText(chaos)} chaos`;
 };
 
-const ratesText = (
-  { rates, ratesRefused }: Upgrades,
+export const ratesText = (
+  { rates, ratesRefused }: Pick<Upgrades, 'rates' | 'ratesRefused'>,
   { nowMs }: Pick<TextParts, 'nowMs'>,
 ): string => {
   if (rates === null) {
@@ -363,7 +365,7 @@ const budgetText = ({ cap, must }: Upgrades): string => {
   return `${budget}${after('; every item has ', lines)}${asked}`;
 };
 
-const listed = (league: string | undefined): string =>
+export const listed = (league: string | undefined): string =>
   `listings with an instant buyout only${after(', league ', league ?? '')}`;
 
 export const countText = (count: number, one: string, many: string): string =>
@@ -375,7 +377,7 @@ const BY_SQUIRE = {
   'his-damage': 'his damage is the damage of this build',
 } as const satisfies Readonly<Record<SquireReason, string>>;
 
-const bySquireLines = ({ bySquire }: Upgrades): readonly string[] =>
+export const bySquireLines = ({ bySquire }: Pick<Upgrades, 'bySquire'>): readonly string[] =>
   bySquire === null
     ? []
     : [

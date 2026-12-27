@@ -34,6 +34,7 @@ describe('the command list', () => {
       'rank',
       'plan',
       'upgrades',
+      'search',
       'outfit',
       'listing',
       'price',
@@ -218,7 +219,7 @@ describe('run', () => {
     const t = bench();
     const id = await t.load();
     expect(await t.text('lode', {})).toBe(
-      'unknown-command: There is no command "lode".\nhint: the commands: load, builds, stats, why, show, check-config, try, rank, plan, upgrades, outfit, listing, price, run, change, compare, defence, carry, guide, state, characters, save, export',
+      'unknown-command: There is no command "lode".\nhint: the commands: load, builds, stats, why, show, check-config, try, rank, plan, upgrades, search, outfit, listing, price, run, change, compare, defence, carry, guide, state, characters, save, export',
     );
     expect(await t.text('stats', { build_id: id, name: ['Life'] })).toMatch(
       /^bad-arguments: .*"name"[\s\S]*`stats` takes: build_id, names, game_values$/u,

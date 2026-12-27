@@ -9,6 +9,7 @@ import { PROGRAM } from './flags.ts';
 const NEED_A_SITE: readonly string[] = [
   'characters',
   'upgrades',
+  'search',
   'outfit',
   'listing',
   'price',

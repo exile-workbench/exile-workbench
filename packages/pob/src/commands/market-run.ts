@@ -3,12 +3,30 @@ import { z } from 'zod';
 import type { Refusal } from '../answers/answer.ts';
 import type { MarketRefusal } from '../market/port.ts';
 import { wantsLogin } from '../market/repairs.ts';
+import type { Hold } from '../market/outfit/rules.ts';
 import { waitText, type MarketWait } from '../market/waits.ts';
 import type { HeldRun, Runs } from '../runs/runs.ts';
 import { emptyAnswer, isOwn, queuedText } from './held-run.ts';
 
 type Ask = Parameters<Runs['start']>[0];
 export type Context = Parameters<Ask['work']>[0];
+
+const MAX_HOLDS = 20;
+
+/** The floors of the caller by the names of outputs. */
+export const HoldsSchema: z.ZodType<readonly Hold[]> = z
+  .array(
+    z.strictObject({
+      stat: z
+        .string()
+        .min(1)
+        .max(200)
+        .describe("An output by Path of Building's name, as `stats` prints it"),
+      least: z.number().describe('The least it may be with the new items on'),
+    }),
+  )
+  .min(1)
+  .max(MAX_HOLDS);
 
 /** From the start of the work, the waits for the bank and the weighing included. */
 export const MARKET_LIMIT: Ask['limit'] = { ms: 900_000, from: 'start' } as const;

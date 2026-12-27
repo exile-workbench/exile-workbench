@@ -16,7 +16,8 @@ import {
   type TextParts,
 } from '../head.ts';
 import { askedText } from '../price/answer.ts';
-import { detailLines, handleText, indented, listedText, titled, titleOf } from '../rows.ts';
+import { detailLines, indented, listedText, titled, titleOf } from '../rows.ts';
+import { handleText } from '../shown.ts';
 import { buildLines, unprovenLines } from '../unproven.ts';
 import type { LeftOut } from '../slot-looks.ts';
 import type { LookedSlot } from '../upgrade-types.ts';
