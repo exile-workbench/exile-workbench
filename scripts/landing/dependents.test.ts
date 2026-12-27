@@ -2,8 +2,9 @@
 import { describe, expect, it } from 'vitest';
 import { dependentsOf } from './dependents.mjs';
 import { readGraph } from './read-graph.mjs';
+import type { Workspace } from '../workspaces.mjs';
 
-const packages = () => [
+const packages = (): readonly Workspace[] => [
   { dir: 'apps/daemon', name: '@x/daemon', uses: ['@x/vision'] },
   { dir: 'apps/daemon/hub', name: '@x/hub', uses: ['@x/ui'] },
   { dir: 'packages/ui', name: '@x/ui', uses: [] },
@@ -86,12 +87,32 @@ describe('whose types a change can break', () => {
     });
   });
 
-  it('a dependent without a tsconfig.json is handed over by name', () => {
-    const configs = projects().filter((c) => !c.startsWith('tools/grade/'));
+  it('the packages that depend on one reached by a path import are checked too, those on one whose test alone reaches it are not', () => {
+    const through = (importer: string) => {
+      const text = "import { c } from '../../../tools/corpus/src/c.ts';\n";
+      const graph = readGraph({ texts: new Map([[importer, text]]), packages: new Map() });
+      const mcp = { dir: 'apps/mcp', name: '@x/mcp', uses: ['@x/pob'] };
+      return dependentsOf({ ...planted(), all: [...packages(), mcp], graph }, [
+        'tools/corpus/src/c.ts',
+      ]).line;
+    };
 
-    expect(
-      dependentsOf({ ...planted(), configs }, ['packages/vision/src/decide.ts']).untyped,
-    ).toEqual(['tools/grade']);
+    expect(through('packages/pob/src/kit.ts')).toBe(
+      'touched: types of 2 dependents checked: packages/pob, apps/mcp',
+    );
+    expect(through('packages/pob/src/kit.test.ts')).toBe(
+      'touched: types of 1 dependents checked: packages/pob',
+    );
+  });
+
+  it.each([
+    { what: 'a dependent', also: [] },
+    { what: 'a dependent that is in the change itself', also: ['tools/grade/package.json'] },
+  ])('$what without a tsconfig.json is handed over by name', ({ also }) => {
+    const configs = projects().filter((c) => !c.startsWith('tools/grade/'));
+    const touched = ['packages/vision/src/decide.ts', ...also];
+
+    expect(dependentsOf({ ...planted(), configs }, touched).untyped).toEqual(['tools/grade']);
   });
 });
 
@@ -113,8 +134,10 @@ describe('a change that is checked in every project, with the reason', () => {
   });
 
   it('a graph with no package in it is no "nobody depends on it"', () => {
-    expect(
-      dependentsOf({ ...planted(), all: [] }, ['packages/vision/src/decide.ts']).configs,
-    ).toEqual(projects());
+    expect(dependentsOf({ ...planted(), all: [] }, ['packages/vision/src/decide.ts'])).toEqual({
+      configs: projects(),
+      untyped: [],
+      line: 'touched: types of all 8 tsconfig.json files checked: packages/vision/src/decide.ts is in no package',
+    });
   });
 });

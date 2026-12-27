@@ -36,7 +36,8 @@ A change is tested by what it touches, fast, chosen by a tool and never by whoev
   green for nothing: a changed code file without a test near it is named, and no change at all is "did not run" (exit 2).
 - The types of a change are checked in every package that depends on the changed one, through others too, by the manifests
   (`scripts/workspaces.mjs`) and the imports by path. Its line names them. A test and prose reach nobody; a file of the root or of
-  `packages/config` that everyone reads reaches every project. An `import type` by path between packages no manifest links is not seen.
+  `packages/config` that everyone reads reaches every project. Not seen: an `import type` by path between packages no manifest
+  links, and a file a script reaches by path only through an `import type` inside that file's package.
 - The two whole checks refuse without `--before-install`, so that nobody runs them out of habit. A check that passed over a clean tree is
   kept by its commit and not run again without `--again`.
 - The landing check reads the import graph and not vitest's recorded one: a fresh checkout has no record. What a test reads without

@@ -1160,7 +1160,7 @@ export const changedTypes = async (root, sel, dependents) => {
       (f) => `${f} is in no tsconfig.json: nothing checks its types. Fix: add it to an include`,
     ),
     ...dependents.untyped.map(
-      (dir) => `${dir} depends on the change and has no tsconfig.json. Fix: add one`,
+      (dir) => `${dir} is in the change or depends on it and has no tsconfig.json. Fix: add one`,
     ),
   ];
   return why.length === 0 ? legs : [...legs, withDetail(leg('types', DNR, 0), why)];

@@ -7,7 +7,7 @@ import { PLANTED } from './repo.mjs';
 
 /** @typedef {import('../workspaces.mjs').Workspace} Workspace */
 /** `all`: every package. `configs`: every tsconfig.json. @typedef {{ readonly all: readonly Workspace[], readonly configs: readonly string[], readonly graph: import('./read-graph.mjs').ReadGraph }} Tree */
-/** `untyped`: the dependents no tsconfig.json belongs to. @typedef {{ readonly configs: readonly string[], readonly untyped: readonly string[], readonly line: string }} Dependents */
+/** `untyped`: the changed packages and dependents no tsconfig.json belongs to. @typedef {{ readonly configs: readonly string[], readonly untyped: readonly string[], readonly line: string }} Dependents */
 
 const MEMBER = /^(?:apps|packages|tools)\//u;
 
@@ -40,7 +40,11 @@ export const dependentsOf = ({ all, configs, graph }, touched) => {
   }
   const reached = [...reach(graph, seen, (_next, _file, isRead) => !isRead).keys()];
   const users = new Set([
-    ...affectedWorkspaces(all, { full: false, touched: seen }),
+    // What uses the package of an importer is reached through it; a test hands nothing on.
+    ...affectedWorkspaces(all, {
+      full: false,
+      touched: [...seen, ...reached.filter((f) => !isTest(f))],
+    }),
     ...reached.flatMap((f) => ownerOf(all, f) ?? []),
   ]);
   const changed = new Set(seen.map((f) => ownerOf(all, f)));
@@ -52,7 +56,7 @@ export const dependentsOf = ({ all, configs, graph }, touched) => {
     configs: owners
       .filter(({ owner }) => (owner === undefined ? seen.length > 0 : users.has(owner)))
       .map(({ config }) => config),
-    untyped: others.filter((w) => !owners.some(({ owner }) => owner === w)).map((w) => w.dir),
+    untyped: [...users].filter((w) => !owners.some(({ owner }) => owner === w)).map((w) => w.dir),
     line: `touched: types of ${String(others.length)} dependents checked: ${names}`,
   };
 };

@@ -26,6 +26,7 @@ describe('the packages that depend on a changed one', () => {
     { how: 'another name', fields: { dependencies: { kit: 'workspace:@x/a@*' } } },
     { how: 'a workspace path', fields: { dependencies: { kit: 'workspace:../a' } } },
     { how: 'a link', fields: { dependencies: { kit: 'link:../../packages/a' } } },
+    { how: 'a link with a slash at its end', fields: { dependencies: { kit: 'link:../a/' } } },
     { how: 'a plain version', fields: { dependencies: { '@x/a': '^1.0.0' } } },
   ])('are found by $how', ({ fields }) => {
     const pair = { 'packages/a': { name: '@x/a' }, 'packages/b': { name: '@x/b', ...fields } };
@@ -41,6 +42,21 @@ describe('a graph that cannot be read', () => {
     { what: 'no name', text: '{}', says: 'tools/t/package.json has no name' },
   ])('a package.json with $what throws', ({ text, says }) => {
     expect(() => linked(new Map([['tools/t', text]]))).toThrow(says);
+  });
+
+  it.each([
+    { what: 'the name', spec: { '@x/old': 'workspace:*' } },
+    { what: 'the name behind another one', spec: { '@x/a': 'workspace:@x/old@*' } },
+    { what: 'the folder', spec: { '@x/a': 'workspace:../../packages/old' } },
+  ])('a workspace dependency on $what of no package throws', ({ spec }) => {
+    const manifests = {
+      'packages/a': { name: '@x/a' },
+      'tools/t': { name: '@x/t', devDependencies: spec },
+    };
+
+    expect(() => graph(manifests)).toThrow(
+      `tools/t/package.json depends on ${Object.keys(spec).join('')} (${Object.values(spec).join('')}), which is no workspace package`,
+    );
   });
 
   it('the members are the ones pnpm-workspace.yaml names, a nested one too, and a form not known throws', () => {

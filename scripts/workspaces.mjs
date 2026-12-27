@@ -1,5 +1,5 @@
 // The workspace packages and who depends on whom, by their package.json files (ADR-0008). What cannot be read throws: an empty
-// graph would pass for "nobody depends on it". Exports memberGlobs, linked, workspaces, affectedWorkspaces.
+// graph would pass for "nobody depends on it". Exports DEP_KEYS, memberGlobs, linked, workspaces, affectedWorkspaces.
 import { join, posix } from 'node:path';
 import { parseJsonText } from '../packages/contracts/src/json.ts';
 import { REAL_DISK } from './cargo-legs.mjs';
@@ -9,7 +9,8 @@ import { asRecord } from './landing/repo.mjs';
 /** `uses`: the names of the workspace packages it depends on. @typedef {{ dir: string, name: string, uses: string[] }} Workspace */
 
 const MEMBERS = 'pnpm-workspace.yaml';
-const DEPENDENCIES = Object.freeze([
+/** The fields of a package.json that name a dependency. */
+export const DEP_KEYS = Object.freeze([
   'dependencies',
   'devDependencies',
   'peerDependencies',
@@ -37,11 +38,17 @@ export const memberGlobs = (yaml) => {
   return globs;
 };
 
-/** What a dependency may point at: its own name, the one of `workspace:<name>@*`, the folder of a path. @param {string} dir @param {string} key @param {string} spec */
-const targetsOf = (dir, key, spec) => {
-  const [, at = ''] = /^(?:workspace|link|file|portal):(.*)$/u.exec(spec) ?? [];
+/**
+ * `target`: the name a dependency points at, its own or the one of `workspace:<name>@*`, or the folder of a path. `isOurs`: pnpm finds
+ * it in the workspace alone.
+ * @param {string} dir @param {string} key @param {string} spec
+ */
+const dependencyOf = (dir, key, spec) => {
+  const [, protocol, at = ''] = /^(workspace|link|file|portal):(.*)$/u.exec(spec) ?? [];
   const alias = /^(@?[^@]+)@/u.exec(at)?.[1];
-  return [key, ...(alias === undefined ? [] : [alias]), posix.join(dir, at)];
+  const isPath = at.startsWith('.') || (protocol !== undefined && protocol !== 'workspace');
+  const target = isPath ? posix.join(dir, at).replace(/\/$/u, '') : (alias ?? key);
+  return { key, spec, target, isOurs: protocol === 'workspace' };
 };
 
 /** @param {string} dir @param {string} text */
@@ -54,22 +61,27 @@ const manifestOf = (dir, text) => {
   if (typeof pkg['name'] !== 'string') {
     throw new TypeError(`${dir}/package.json has no name: who depends on it is unknown`);
   }
-  const targets = DEPENDENCIES.flatMap((kind) =>
-    Object.entries(asRecord(pkg[kind])).flatMap(([key, spec]) => targetsOf(dir, key, String(spec))),
+  const needs = DEP_KEYS.flatMap((kind) =>
+    Object.entries(asRecord(pkg[kind])).map(([key, spec]) => dependencyOf(dir, key, String(spec))),
   );
-  return { dir, name: pkg['name'], targets };
+  return { dir, name: pkg['name'], needs };
 };
 
 /** @param {ReadonlyMap<string, string>} manifests the text of each package.json by its package's folder @returns {Workspace[]} */
 export const linked = (manifests) => {
   const read = [...manifests].map(([dir, text]) => manifestOf(dir, text));
-  return read.map(({ dir, name, targets }) => ({
-    dir,
-    name,
-    uses: read
-      .filter((w) => w.dir !== dir && (targets.includes(w.name) || targets.includes(w.dir)))
-      .map((w) => w.name),
-  }));
+  const known = new Set(read.flatMap((w) => [w.name, w.dir]));
+  return read.map(({ dir, name, needs }) => {
+    const lost = needs.find((n) => n.isOurs && !known.has(n.target));
+    if (lost !== undefined) {
+      throw new Error(
+        `${dir}/package.json depends on ${lost.key} (${lost.spec}), which is no workspace package`,
+      );
+    }
+    const targets = new Set(needs.map((n) => n.target));
+    const uses = read.filter((w) => w.dir !== dir && (targets.has(w.name) || targets.has(w.dir)));
+    return { dir, name, uses: uses.map((w) => w.name) };
+  });
 };
 
 /** Every member of pnpm-workspace.yaml that holds a package.json. A tree without that file has the three usual folders. @param {string} root @returns {Workspace[]} */

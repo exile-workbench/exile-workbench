@@ -97,6 +97,16 @@ describe('gate', () => {
     }
   });
 
+  // Only a disk shows a file that is there and cannot be read: a folder of its name is one.
+  it('a pnpm-workspace.yaml that is there and not readable throws, never the usual folders in its place', () => {
+    const root = writeRepo({ 'pnpm-workspace.yaml/x': '' });
+    try {
+      expect(() => workspaces(root)).toThrow('pnpm-workspace.yaml is not readable');
+    } finally {
+      dropRepo(root);
+    }
+  });
+
   it('the walk skips vendor/, .build/, native/, private/ at the root, packages/game-data/generated/ and WXT .wxt/ and .output/, and finds every other tsconfig', () => {
     const root = writeRepo({
       'apps/browser-ext/.wxt/tsconfig.json': '{}\n',
