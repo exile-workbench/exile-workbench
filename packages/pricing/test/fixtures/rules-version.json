@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "digest": "997c4b4b784aec8a657b1acdbb8e2bce9cd3af8a46cf2fb07c696f780b1cdfca",
   "files": [
     "test/fixtures/old-pricer/full-ladder.json",

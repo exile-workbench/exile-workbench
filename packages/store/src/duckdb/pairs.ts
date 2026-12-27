@@ -2,7 +2,7 @@
 import { PRICE_RUN_VERSION, type Game } from '@exile-workbench/contracts';
 import type { GradingDb } from './open.ts';
 
-/** A graded check: its band low and rates in chaos. */
+/** A graded check: the price it answered (`PRICE_UNDER_LOW_FROM`) and its rates in chaos. */
 export type CheckRow = {
   readonly id: number;
   readonly ts: number;
@@ -53,9 +53,14 @@ export type WindowCounts = {
   readonly exported: number;
 };
 
+/** From this rules version the price shown can lie under `band.low`, before it the two are one number. */
+export const PRICE_UNDER_LOW_FROM = 3;
+/** The price the user was shown, null where a run has no band (poe.ninja's exchange is not graded). */
+const PRICE_SHOWN = `CASE WHEN rules_v >= ${String(PRICE_UNDER_LOW_FROM)} AND band_low IS NOT NULL THEN price_chaos ELSE band_low END`;
+
 // The population a new-arm grade reads. Its one `?` binds PRICE_RUN_VERSION (GRADED_PARAMS).
 const GRADED_BASE = `kind IN ('run', 'reprice') AND answer_v = ? AND status = 'ok'
-  AND band_low > 0 AND rate_divine > 0`;
+  AND band_low > 0 AND ${PRICE_SHOWN} > 0 AND rate_divine > 0`;
 // A PoE1 run needs the divine rate only, so the exalted term alone is dropped.
 const GRADED: Readonly<Record<Game, string>> = {
   poe1: GRADED_BASE,
@@ -64,7 +69,7 @@ const GRADED: Readonly<Record<Game, string>> = {
 const GRADED_PARAMS = [PRICE_RUN_VERSION] as const;
 
 const CHECK_COLUMNS = `id, ts, kind, item_hash AS "itemHash", item_text AS "itemText", category,
-  rules_v AS "rulesV", band_low AS low, rate_divine AS "rateDivine", rate_exalted AS "rateExalted",
+  rules_v AS "rulesV", ${PRICE_SHOWN} AS low, rate_divine AS "rateDivine", rate_exalted AS "rateExalted",
   mod_vector AS "modVector"`;
 
 export const gradedChecks = async (
@@ -168,7 +173,7 @@ export const ledgerCandidates = async (
   }));
 };
 
-/** An earlier check's band.low of the note's item hash and the rates it was shown under. */
+/** A price an earlier check of the note's item hash showed, its headline or its `band.low`, and the rates it was shown under. */
 type EarlierBand = {
   readonly ts: number;
   readonly low: number;
@@ -180,7 +185,7 @@ export type NoteCandidate = CheckRow & { readonly earlier: readonly EarlierBand[
 
 /**
  * Per item hash the latest graded run (by ts, then id) whose item text holds a Note line, with every
- * band.low of its hash shown before it (any kind or status), for the echo test.
+ * headline and band.low of its hash shown before it (any kind or status), for the echo test.
  */
 export const noteCandidates = async (
   db: GradingDb,
@@ -194,11 +199,13 @@ export const noteCandidates = async (
     GRADED_PARAMS,
   );
   const bands = await db.all<EarlierBand & { readonly noteId: number }>(
-    `SELECT n.id AS "noteId", e.ts, e.band_low AS low, e.rate_divine AS "rateDivine",
-       e.rate_exalted AS "rateExalted"
-     FROM s_price_checks e JOIN s_price_checks n ON n.item_hash = e.item_hash AND e.ts < n.ts
-     WHERE e.band_low > 0 AND n.id IN (SELECT unnest(?::BIGINT[]))
-     ORDER BY n.id, e.ts, e.id`,
+    `WITH shown AS (
+       SELECT id, ts, item_hash, unnest(list_distinct([band_low, ${PRICE_SHOWN}])) AS low, rate_divine, rate_exalted
+       FROM s_price_checks WHERE band_low > 0)
+     SELECT n.id AS "noteId", e.ts, e.low, e.rate_divine AS "rateDivine", e.rate_exalted AS "rateExalted"
+     FROM shown e JOIN s_price_checks n ON n.item_hash = e.item_hash AND e.ts < n.ts
+     WHERE e.low > 0 AND n.id IN (SELECT unnest(?::BIGINT[]))
+     ORDER BY n.id, e.ts, e.id, e.low`,
     [JSON.stringify(notes.map((n) => n.id))],
   );
   return notes.map((note) => ({

@@ -55,10 +55,12 @@ const bankRefusal = (retryAfterMs: number): CallError => ({
 });
 
 describe('currency sweep', () => {
-  it('a page of chaos asks over a market with hidden 1 exalted asks prices at 1 exalted, its tape and spend holding the sweep and its identity the original search (the amulet case)', async () => {
+  it('a page of chaos asks over a market with hidden 1 exalted asks has its band from 1 exalted, its tape and spend holding the sweep and its identity the original search (the amulet case)', async () => {
     const out = await priced(siteMarket(amulets));
     const run = runOf(out);
-    expect(run.price?.amount).toBeCloseTo(EXALTED, 10);
+    expect(run.band?.low).toBeCloseTo(EXALTED, 10);
+    // Two asks of 1 alchemy lie under the band: the second is the price.
+    expect(run.price?.amount).toBe(0.02);
     expect(askedOf(out.commands)).toEqual([null, 'exalted']);
     expect(run.steps.map((step) => [step.kind, step.total, step.currency ?? null])).toEqual([
       ['rung0', 124, null],
@@ -188,7 +190,7 @@ describe('currency sweep', () => {
       return rungs.n < 5 ? [] : amulets();
     });
     const out = await priced(market, { input: inputOf(stats) });
-    expect(runOf(out).price?.amount).toBeCloseTo(EXALTED, 10);
+    expect(runOf(out).band?.low).toBeCloseTo(EXALTED, 10);
     expect(askedOf(out.commands)).toEqual([null, null, null, null, null, 'exalted']);
     expect(out.calls.at(-1)).toEqual({ searchN: 6, budget: 6 });
   });
@@ -264,9 +266,9 @@ describe('a failed sweep', () => {
   it.each([
     ['a trade error', tradeError(400), { searches: 2, fetches: 1 }],
     ['a bank refusal too long to wait', bankRefusal(3_600_000), { searches: 1, fetches: 1 }],
-  ])('%s leaves the page priced as it was and adds one warning', async (_name, error, spend) => {
+  ])("%s leaves the page's band as it was and adds one warning", async (_name, error, spend) => {
     const run = runOf(await priced(failingSweep(siteMarket(amulets), () => error)));
-    expect(run.price?.amount).toBeCloseTo(0.86, 10);
+    expect(run.band?.low).toBeCloseTo(0.86, 10);
     expect(run.warnings.filter((line) => line.includes('hidden'))).toEqual([
       hiddenAsksWarning(['exalted']),
     ]);
@@ -278,7 +280,7 @@ describe('a failed sweep', () => {
     const out = await priced(
       failingSweep(siteMarket(amulets), (n) => (n === 1 ? bankRefusal(30_000) : null)),
     );
-    expect(runOf(out).price?.amount).toBeCloseTo(EXALTED, 10);
+    expect(runOf(out).band?.low).toBeCloseTo(EXALTED, 10);
     expect(runOf(out).spend).toEqual({ searches: 2, fetches: 2 });
   });
 

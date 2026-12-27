@@ -57,7 +57,7 @@ export type ColdStartDeps = {
   readonly ownAccounts: () => readonly string[];
   readonly nowMs: () => number;
   readonly runId: () => string;
-  /** Since when the ask has sat at or under the low (under-low.ts), null for no streak. */
+  /** Since when the ask has sat at or under the run's price (under-low.ts), null for no streak. */
   readonly underLowSinceMs: number | null;
   /** How often the listing has waited for a complete poe.ninja pass; absent = never (PoE1 waits for none). */
   readonly passMisses?: number;

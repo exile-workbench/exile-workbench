@@ -37,7 +37,7 @@ export type PassDeps = {
   readonly nowMs: () => number;
   /** 32 lower-case hex characters. */
   readonly runId: () => string;
-  /** Since when the ask has sat at or under the low (under-low.ts), null for no streak. */
+  /** Since when the ask has sat at or under the run's price (under-low.ts), null for no streak. */
   readonly underLowSinceMs: number | null;
   readonly rates: () => RateTable | null;
   /** Read per call. */

@@ -1,6 +1,7 @@
 // LadderPolicy: the game facts the one walk reads, never a branch on the game. Pattern: Strategy
 // (`old: service-dotnet/src/Ladder/Suggest/ILadderPolicy.cs`, `Poe1LadderPolicy.cs:13-55`).
 import type { Game, Result, Trade2SearchBody } from '@exile-workbench/contracts';
+import type { HeadlineRule } from '../band/headline.ts';
 import type { NotPorted } from '../query/item-filters.ts';
 import type { PricingInput, RunContext, StatFilter } from '../types.ts';
 
@@ -18,6 +19,10 @@ export type LadderPolicy = {
   readonly unitCurrency: 'exalted' | 'chaos';
   /** A missing or non-positive one refuses `no-rates` before the first search. */
   readonly requiredRates: readonly RateId[];
+  /** What the price of a page is. */
+  readonly headline: HeadlineRule;
+  /** An applied strict anchor over more than `ANCHOR_THIN_MAX_ASKS` asks sets the price; false: it only names its asks. */
+  readonly anchorSetsPrice: boolean;
   /** A band low at or under this many chaos marks the item trash; null: this game marks none. */
   readonly trashMaxChaos: number | null;
   /** The main currencies a page is checked for hidden cheaper asks in; empty: this game is never swept. */

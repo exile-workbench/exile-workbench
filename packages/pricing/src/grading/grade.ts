@@ -8,7 +8,7 @@ export type Pooled = {
   readonly rule?: string;
 };
 
-/** One graded pair: a check's band low against a truth, both in chaos. */
+/** One graded pair: a check's price against a truth, both in chaos. */
 export type Pair = Pooled & {
   readonly source: string;
   readonly checkId: number;

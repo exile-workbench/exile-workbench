@@ -48,6 +48,7 @@ const c = (chaos: number) => ChaosSchema.parse(chaos);
 const run = (over: Partial<VerdictRun>): VerdictRun => ({
   game: 'poe2',
   status: 'ok',
+  price: { amount: c(21), currency: 'chaos' },
   band: { low: c(21), high: c(35) },
   populationSwap: null,
   droppedMods: [],
@@ -64,7 +65,7 @@ describe('reprice verdict', () => {
       const got = verdictOf({
         ask: c.input.askChaos,
         unit: 'chaos',
-        band: c.input.band,
+        band: c.input.band === null ? null : { price: c.input.band.low, ...c.input.band },
         trashMax: trashMaxChaos,
         status: c.input.status,
         populationSwap: c.input.populationSwap,
@@ -130,8 +131,8 @@ describe('reprice verdict', () => {
       })),
     );
     // With no band there is no estimate to speak of: the old reason stands.
-    expect(verdictsOf({ lowerRolls, status: 'no-market', band: null })).toEqual(
-      verdictsOf({ status: 'no-market', band: null }),
+    expect(verdictsOf({ lowerRolls, status: 'no-market', price: null, band: null })).toEqual(
+      verdictsOf({ status: 'no-market', price: null, band: null }),
     );
   });
 
@@ -169,6 +170,7 @@ describe('reprice verdict', () => {
     const exalted = 0.014019182761792143;
     const live = run({
       rates: { divine: c(10.67), exalted: c(exalted) },
+      price: { amount: c(13.75 * exalted), currency: 'chaos' },
       band: { low: c(13.75 * exalted), high: c(27.5 * exalted) },
     });
     const got = repriceVerdict({
@@ -181,11 +183,59 @@ describe('reprice verdict', () => {
     expect(got.target?.amount).toBeCloseTo(13.75, 9);
   });
 
+  it("a price under the band's low is the target of an ask over the band and under the price, and an ask from the price up to the band's high is ok", () => {
+    // 1 exalted = 7 chaos: the price is 2 exalted, the band 3 to 5.
+    const verdictAt = (amount: number, sinceMs: number | null = null) =>
+      repriceVerdict({
+        run: run({ price: { amount: c(14), currency: 'chaos' } }),
+        ask: { amount, currency: 'exalted' },
+        underLowSinceMs: sinceMs,
+        nowMs: NOW,
+      });
+    const target = { amount: 2, currency: 'exalted' };
+    expect(verdictAt(6)).toEqual({ action: 'overpriced', reason: '', target });
+    expect([verdictAt(2.5).action, verdictAt(2).action]).toEqual(['ok', 'ok']);
+    expect(verdictAt(1)).toEqual({ action: 'underpriced', reason: '', target });
+    expect(verdictAt(1, NOW - 49 * HOUR).reason).toBe(
+      'unsold for 2d 1h at or under the price (2ex) — the market did not take it there; no raise advised',
+    );
+  });
+
+  it('eight identical asks that set no price are named as such, never as too few comparables', () => {
+    const anchored = run({
+      status: 'insufficient_data',
+      price: null,
+      band: null,
+      strictAnchor: {
+        rung: 0,
+        total: 8,
+        asks: Array.from({ length: 8 }, () => c(97)),
+        ownAsks: [],
+        applied: true,
+        relaxedLow: c(1),
+        separatedBy: [],
+      },
+    });
+    const got = repriceVerdict({
+      run: anchored,
+      ask: { amount: 1, currency: 'exalted' },
+      underLowSinceMs: null,
+      nowMs: NOW,
+    });
+    expect(got).toEqual({
+      action: 'silent',
+      reason:
+        '8 identical items ask at least twice what similar ones cost — no price to hold yours against',
+      target: null,
+    });
+  });
+
   it('a PoE1 band low of 1.5 chaos is still trash: the market clears it at a chaos', () => {
     const poe1 = repriceVerdict({
       run: run({
         game: 'poe1',
         rates: { divine: c(200) },
+        price: { amount: c(1.5), currency: 'chaos' },
         band: { low: c(1.5), high: c(3) },
       }),
       ask: { amount: 1, currency: 'chaos' },

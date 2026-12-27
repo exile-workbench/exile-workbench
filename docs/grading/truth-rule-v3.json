@@ -1,0 +1,14 @@
+{
+  "id": "truth-rule-v3",
+  "game": "poe2",
+  "bar": 20,
+  "worst": 40,
+  "harvestMaxAgeMs": 172800000,
+  "sources": ["vanish", "ledger", "note", "old-note", "harvest"],
+  "text": "The sources, the population, the conversion, the arms, the gaps and the shuffles are truth-rule-v2's. New is the number a check is judged by: the price it showed as the main one. A check of rules version 3 and later is judged by the amount of its answer's price, which can lie under its band low; one of an older version by its band low, which was its price. Both have a band low above 0, and the number judged is above 0. In the vanish truth that number stands where our band low stood: the asks at or under it against the dearer ones, and a page with all its decided asks on one side of it counts and is no pair. From rules version 3 the asks of a check's page are every priced ask of a stranger, those the outlier filter rejected included, because the price is picked among all of them; for an older version they are the kept ones, as in v2. A note is our own answer copied back when its ask, through an earlier check's rates, equals that check's price or its band low, since both are shown. Pairs of two truth rules are never pooled, and the arms of two rules versions never are.",
+  "repeats": {
+    "minGapMs": 7200000,
+    "maxGapMs": 604800000,
+    "shuffle": { "runs": 1000, "seed": 1, "maxShare": 0.05 }
+  }
+}

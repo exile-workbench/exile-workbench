@@ -205,6 +205,20 @@ const optionalMembers = (
   ...(answer.lowerRolls === undefined ? {} : { lowerRolls: answer.lowerRolls }),
 });
 
+/** The two groups of an anchor that sets no price, as the card shows them. */
+const identicalOf = ({ shown }: PriceAnswer): Pick<AgentPriceItemAnswer, 'identical'> => {
+  const { info, unit } = shown;
+  return info?.asks === undefined
+    ? {}
+    : {
+        identical: {
+          asks: info.asks,
+          unit,
+          similar: { low: info.low, high: info.high, unit: info.unit ?? unit },
+        },
+      };
+};
+
 /** The run's answer without `shown` and the panel's members; PoE1 without `game`, `rates` and `ratesFrom`. */
 const toAgentPriceAnswer = (
   answer: PriceAnswer,
@@ -236,6 +250,7 @@ const toAgentPriceAnswer = (
         rates: answer.rates,
         ratesFrom: answer.ratesFrom,
         form: form === 'itemText' ? 'itemText' : 'json',
+        ...identicalOf(answer),
       }
     : poe1;
 };

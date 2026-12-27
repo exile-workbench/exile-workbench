@@ -19,18 +19,32 @@ const priceOf = (n: number) => ({ amount: chaos(n), currency: 'chaos' }) as cons
 const RATES = { divine: chaos(40), exalted: chaos(1 / 30) } as const;
 const LEFT_OUT = { info: null, outliersRemoved: 0, droppedMine: 0 } as const;
 
-/** An answer of `low` to `high` chaos with the market asking `asks`, as the daemon answers an ask in the game's own unit. */
+/** An answer of `low` to `high` chaos, priced at `at` (the low when absent), with the market asking `asks`, as the daemon answers an ask in the game's own unit. */
 const answerOf = (
-  { low, high, asks }: { readonly low: number; readonly high: number; readonly asks: number },
+  over: {
+    readonly low: number;
+    readonly high: number;
+    readonly asks: number;
+    readonly at?: number;
+  },
   game: Game = 'poe2',
 ) => {
-  const price = priceOf(low);
+  const { low, high, asks, at = low } = over;
+  const price = priceOf(at);
   const band = { low: chaos(low), high: chaos(high) };
   const marketAsks = chaos(asks);
   const run = { price, band, rates: RATES, marketAsks, comparables: 20, ...LEFT_OUT };
   return {
     ...RING,
-    ...{ game, price, band, marketAsks, divine: low / RATES.divine, rates: RATES },
+    ...{
+      game,
+      basis: 'band' as const,
+      price,
+      band,
+      marketAsks,
+      divine: at / RATES.divine,
+      rates: RATES,
+    },
     shown: showPrice(run, game === 'poe1' ? 'chaos' : 'exalted', game),
   };
 };
@@ -87,6 +101,57 @@ describe('a price in the unit it reaches', () => {
     expect(writes).toEqual(['1.5 divine', '60 chaos', '1800 exalted', '2.5 divine']);
   });
 
+  it("the band's low stands beside a price under it as the ask for somebody who can wait, copied as drawn, and auto-copy writes the price", async () => {
+    const writes = clipboardWrites();
+    const answer = answerOf({ at: 1.5, low: 3, high: 4.5, asks: 4 });
+    const card = drawn(answer);
+
+    expect(card.get('.ew-shown').text()).toBe('1.5 chaos (45 exalted)');
+    expect(card.get('.ew-band').text()).toBe('3 chaos if you can wait, up to 4.5');
+    await card.get('.ew-band-low').trigger('click');
+    await vi.advanceTimersByTimeAsync(0);
+    expect(writes).toEqual(['3 chaos']);
+
+    const auto = { suggestAutoCopy: true, askedAgain: false } as const;
+    expect(maybeAutoCopy(replyOf(answer), auto, vi.fn<(text: string) => void>())).toBe(
+      '45 exalted',
+    );
+  });
+
+  it.each([
+    { name: 'the price is the low, as in every older answer', at: 3, low: 3, says: '3 – 39 chaos' },
+    { name: 'one step of a tenth apart', at: 3, low: 3.1, says: '3.1 – 39 chaos' },
+    {
+      name: 'two steps of a tenth apart',
+      at: 3,
+      low: 3.2,
+      says: '3.2 chaos if you can wait, up to 39',
+    },
+    { name: 'one whole step apart from 10 up', at: 20, low: 21, says: '21 – 39 chaos' },
+    { name: 'two whole steps apart', at: 20, low: 22, says: '22 chaos if you can wait, up to 39' },
+    {
+      name: 'a band of one number over the price',
+      at: 4,
+      low: 39,
+      says: '39 chaos if you can wait',
+    },
+    { name: 'a tenth of a divine apart', at: 60, low: 64, high: 100, says: '1.6 – 2.5 divine' },
+    {
+      name: 'far apart in divine',
+      at: 60,
+      low: 80,
+      high: 100,
+      says: '2 divine if you can wait, up to 2.5',
+    },
+  ])(
+    'the low is an ask to wait for from more than one step of rounding over the price: $name',
+    ({ at, low, high = 39, says }) => {
+      const card = drawn(answerOf({ at, low, high, asks: high }));
+      expect(card.get('.ew-band').text()).toBe(says);
+      expect(card.findAll('.ew-band button')).toHaveLength(low === high ? 1 : 2);
+    },
+  );
+
   it('the market asks stand in the unit of the headline and the band, and an answer without their chaos amount keeps its own', () => {
     const answer = chaosAnswer();
     const { marketAsks, ...older } = answer;
@@ -117,7 +182,7 @@ describe('a price in the unit it reaches', () => {
   });
 
   it('the first guess stands in the unit of the answer that follows it, its market asks too', () => {
-    const answer = chaosAnswer();
+    const answer = answerOf({ at: 1.5, low: 3, high: 4.5, asks: 4.5 });
     const { shown, rates, price, band, marketAsks } = answer;
     const guess = draw({
       view: 'running',
@@ -127,7 +192,7 @@ describe('a price in the unit it reaches', () => {
       }),
     });
 
-    expect(guess.get('.ew-shown').text()).toBe('3 chaos (90 exalted)');
+    expect(guess.get('.ew-shown').text()).toBe('1.5 chaos (45 exalted)');
     for (const row of ['.ew-shown', '.ew-band', '.ew-strip-asks']) {
       expect(guess.get(row).text()).toBe(drawn(answer).get(row).text());
     }

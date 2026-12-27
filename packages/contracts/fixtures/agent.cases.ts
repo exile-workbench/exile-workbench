@@ -319,6 +319,7 @@ export const agentCases: readonly SchemaCase[] = [
       set('ringChaos', ['ageMinutes'], 5),
       set('ringExalted', ['thin'], true),
       set('ringDivine', ['band', 'low'], 12),
+      set('ringExalted', ['identical'], 'x'),
     ],
   },
   partialCase({

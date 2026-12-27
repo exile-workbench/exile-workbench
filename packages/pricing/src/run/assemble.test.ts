@@ -178,8 +178,9 @@ describe('assembleRun', () => {
   it("copies finish's headline and the run's tape: rung is the answering search's tape position, the drop order preview every key the prior", () => {
     const run = assembled(INPUT);
     expect(run.status).toBe('ok');
-    expect(run.price).toStrictEqual({ amount: 11.8, currency: 'chaos' });
-    expect(run.divine).toBe(0.11800000000000001);
+    expect(run.price).toStrictEqual({ amount: 11, currency: 'chaos' });
+    expect(run.divine).toBe(0.11);
+    expect(run.band?.low).toBe(11.8);
     expect(run.queryId).toBe(FINAL_ID);
     expect(run.rung).toBe(1);
     expect(run.rates).toStrictEqual({ divine: 100, exalted: 0.5 });
@@ -366,7 +367,7 @@ const runOf = (
 };
 
 describe('assembleRun properties', () => {
-  it("any assembled run parses as S1's PriceRun, price and info are never both non-null, price is non-null iff status is ok and equals band.low on basis band or anchor", () => {
+  it("any assembled run parses as S1's PriceRun, price and info are never both non-null, price is non-null iff status is ok, on basis band alone, at most band.low and one of the page's asks or band.low", () => {
     const seen = new Set<string>();
     let floors = 0;
     fc.assert(
@@ -382,15 +383,17 @@ describe('assembleRun properties', () => {
         expect(run.price !== null).toBe(run.status === 'ok');
         expect(['ok', 'insufficient_data', 'no-market']).toContain(run.status);
         expect(run.price?.amount ?? null).toBe(done.price);
-        const onBand = run.basis === 'band' || run.basis === 'anchor';
-        expect(onBand && run.price !== null ? run.price.amount === run.band?.low : true).toBe(true);
+        expect(run.basis).toBe(run.price === null ? null : 'band');
+        const low = run.band?.low ?? null;
+        const offers = [low, ...[...run.listings, ...run.outliers].map((ask) => ask.chaos)];
+        expect(offers).toContain(run.price?.amount ?? null);
+        expect(run.price?.amount ?? 0).toBeLessThanOrEqual(low ?? 0);
       }),
       { seed: PROPERTY_SEED, numRuns: 400 },
     );
-    // The generator reaches every status, an anchored price, a withheld band and a floor.
+    // The generator reaches every status, a withheld band and a floor.
     const kinds = [...seen].join(' ');
     expect(kinds).toContain('ok/band/');
-    expect(kinds).toContain('ok/anchor/');
     expect(kinds).toContain('insufficient_data/none/true/true');
     expect(kinds).toContain('insufficient_data/none/false/true');
     expect(kinds).toContain('insufficient_data/none/false/false');

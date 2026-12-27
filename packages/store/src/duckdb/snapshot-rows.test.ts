@@ -15,6 +15,7 @@ const clocks = {
 } as const;
 
 const ANSWER = JSON.stringify({
+  price: { amount: 33, currency: 'chaos' },
   band: { low: 40, high: 60 },
   rates: { divine: 150, exalted: 1.5 },
   modVector: [{ id: 'explicit.a', text: '+# to Life', min: 30 }],
@@ -100,6 +101,7 @@ describe('loadSnapshotRows', () => {
           rate_divine: 150,
           rate_exalted: 1.5,
           mod_vector: '[{"id":"explicit.a","text":"+# to Life","min":30}]',
+          price_chaos: 33,
         },
       ]);
       expect(await db.all('SELECT * FROM s_merchant_sales')).toEqual([

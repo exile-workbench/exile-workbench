@@ -101,7 +101,7 @@ describe('gradeStep under rule v2', () => {
     const made = out.sources.filter((s) => s.source === 'vanish');
     expect(made).toEqual([
       expect.objectContaining({
-        arm: 'rules-v2',
+        arm: 'rules-v3',
         pages: [],
         counts: {
           noSearch: 1,

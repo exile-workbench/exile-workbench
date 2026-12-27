@@ -59,6 +59,11 @@ describe('the trade price of a gem in the list', () => {
 
   it.each([
     ['no listing', reply(UNPRICED), 'none for sale'],
+    [
+      'asks that set no price',
+      reply({ ...UNPRICED, status: 'insufficient_data' }),
+      'no price from the asks found',
+    ],
     ['a busy trade site', refusal('budget'), 'the trade site is busy'],
     ['a lost sign-in', refusal('session-refused'), 'no access to the trade site'],
     ['a delisted league or none set', refusal('no-league'), 'no league to price in'],

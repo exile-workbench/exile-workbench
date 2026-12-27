@@ -12,7 +12,6 @@ import { fmtDateTime } from '../common/time-text.ts';
 import {
   amountKey,
   askCell,
-  bandCell,
   changeCell,
   listedCell,
   SORT_KEYS,
@@ -25,6 +24,7 @@ import {
   groupOf,
   inGroup,
   marketRows,
+  priceCell,
   roundAsk,
   shownGroup,
   sortRows,
@@ -61,7 +61,7 @@ const raw = (seed: RowSeed): unknown => ({
     seed.ask === null
       ? null
       : { amount: 9, currency: 'exalted', priceType: '~price', ...(seed.ask ?? {}) },
-  band: { low: 3, high: 5, currency: 'exalted' },
+  band: { price: 3, low: 3, high: 5, currency: 'exalted' },
   status: 'ok',
   checkTs: NOW - 60_000,
   comparablesN: seed.comparablesN ?? 7,
@@ -297,23 +297,27 @@ describe('my market view', () => {
     }
   });
 
-  it('the band cell reads low–high or one amount with its pricing tip, the listed cell its age, and the ask cell its amount or the dash', () => {
+  it('the price cell reads the price over the band, or one amount, with its pricing tip, the listed cell its age, and the ask cell its amount or the dash', () => {
     const base = one({ id: 'b1' });
-    expect(bandCell(base, NOW)).toMatchObject({
-      text: '3–5 ex',
+    expect(priceCell(base, NOW)).toMatchObject({
+      text: '3 ex',
+      band: '3–5',
       tip: `checked ${fmtDateTime(NOW - 60_000)}`,
     });
     const never = { ...base, row: { ...base.row, priced: 'never' as const, band: null } };
-    expect(bandCell(never, NOW)).toMatchObject({ text: '—', tip: 'not priced yet' });
-    const equal = { ...base, row: { ...base.row, band: { low: 4, high: 4, currency: 'chaos' } } };
-    expect(bandCell(equal, NOW).text).toBe('4 c');
+    expect(priceCell(never, NOW)).toMatchObject({ text: '—', tip: 'not priced yet' });
+    const equal = {
+      ...base,
+      row: { ...base.row, band: { price: 4, low: 4, high: 4, currency: 'chaos' } },
+    };
+    expect(priceCell(equal, NOW)).toMatchObject({ text: '4 c', band: null });
     const deferred = { ...base, row: { ...base.row, deferredUntil: NOW + 60_000 } };
-    expect(bandCell(deferred, NOW).tip).toBe(
+    expect(priceCell(deferred, NOW).tip).toBe(
       `checked ${fmtDateTime(NOW - 60_000)}\nnext try after ${fmtDateTime(NOW + 60_000)}`,
     );
     const refused = { ...base, row: { ...base.row, status: 'insufficient_data' as const } };
-    expect(bandCell(refused, NOW).tip).toBe(
-      `too few comparables\nchecked ${fmtDateTime(NOW - 60_000)}`,
+    expect(priceCell(refused, NOW).tip).toBe(
+      `no price from the asks found\nchecked ${fmtDateTime(NOW - 60_000)}`,
     );
     expect(listedCell(base, NOW)).toMatchObject({
       text: '1 h ago',
@@ -339,17 +343,41 @@ describe('my market view', () => {
     expect(changeCell(at(10.25)).text).toBe('−0.25 div');
   });
 
-  it('the band cell rounds low and high as the target does, never a raw float (live Hub rows, 19.12.2026)', () => {
-    const base = one({ id: 'b2' });
-    const banded = (low: number, high: number) =>
-      bandCell({ ...base, row: { ...base.row, band: { low, high, currency: 'exalted' } } }, NOW)
-        .text;
-    expect([
-      banded(13.749999999999998, 27.499999999999996),
-      banded(13.876811594202898, 88.81159420289856),
-      banded(13.883394065590837, 27.766788131181674),
-      banded(4.04, 9.96),
-      banded(9.96, 10.04),
-    ]).toEqual(['14–27 ex', '14–89 ex', '14–28 ex', '4–10 ex', '10 ex']);
+  it.each([
+    {
+      price: 13.749999999999998,
+      low: 13.749999999999998,
+      high: 27.499999999999996,
+      says: ['14 ex', '14–27'],
+    },
+    { price: 4.04, low: 4.04, high: 9.96, says: ['4 ex', '4–10'] },
+    { price: 9.96, low: 9.96, high: 10.04, says: ['10 ex', null] },
+    { price: 2, low: 10, high: 20, says: ['2 ex', '10–20'] },
+    { price: 2, low: 22, high: 22, says: ['2 ex', '22'] },
+  ])(
+    'the price $price and its band of $low to $high are rounded as the target is, never a raw float (live Hub rows, 19.12.2026)',
+    ({ price, low, high, says }) => {
+      const base = one({ id: 'b2' });
+      const band = { price, low, high, currency: 'exalted' };
+      const got = priceCell({ ...base, row: { ...base.row, band } }, NOW);
+      expect([got.text, got.band]).toEqual(says);
+    },
+  );
+
+  it("a band over the price is told as the ask for somebody who can wait, and Priced takes an ask from the price to the band's high", () => {
+    const base = one({ id: 'b3' });
+    const tipOf = (low: number, high: number) =>
+      priceCell(
+        { ...base, row: { ...base.row, band: { price: 2, low, high, currency: 'exalted' } } },
+        NOW,
+      ).tip?.split('\n')[0];
+    expect([tipOf(10, 20), tipOf(10, 10), tipOf(2, 20)]).toEqual([
+      '10 ex if you can wait, up to 20',
+      '10 ex if you can wait',
+      `checked ${fmtDateTime(NOW - 60_000)}`,
+    ]);
+    expect(GROUPS.find(({ key }) => key === 'priced')?.tip).toBe(
+      "the ask is from the price up to the band's high",
+    );
   });
 });

@@ -8,7 +8,7 @@ type Band = { readonly low: number; readonly high: number };
 export type RelaxedBand = Pick<Summary, 'status' | 'stale' | 'band'>;
 
 /**
- * Whether the anchor sets the price (`src/Ladder/Suggest/SuggestLadder.Tail.cs:262-267`), over the anchor page's priced stranger
+ * Whether the anchor applies: PoE1's then sets the price, PoE2's only names its asks (`src/Ladder/Suggest/SuggestLadder.Tail.cs:262-267`), over the anchor page's priced stranger
  * asks in chaos, any order, own asks left out by the caller. The request text check is the caller's:
  * the anchor is taken only when the final request text differs from the anchor's.
  */

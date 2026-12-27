@@ -198,7 +198,7 @@ describe('grading worker poe1 rules', () => {
       expect(await run('poe1', h.rules)).toBe(2);
       expect(lastLine(h.stderr)).toMatchObject({
         code: 'grading.rule-invalid',
-        detail: 'truth-rule-v2.json: a poe2 rule, the run grades poe1',
+        detail: 'truth-rule-v3.json: a poe2 rule, the run grades poe1',
       });
       expect(await run('poe2', join(h.rules, 'poe1'))).toBe(2);
       expect(lastLine(h.stderr).detail).toBe(

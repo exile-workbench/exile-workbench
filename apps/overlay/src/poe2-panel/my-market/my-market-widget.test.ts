@@ -91,7 +91,7 @@ afterEach(() => {
 });
 
 describe('my market widget', () => {
-  it("shows every listing under the Hub's groups in its order, with its name, ask, band, verdict and next cut", async () => {
+  it("shows every listing under the Hub's groups in its order, with its name, ask, price over the band, verdict and next cut", async () => {
     const { wrapper } = await setup();
 
     expect(wrapper.findAll('.ew-mm-group').map((g) => g.text())).toEqual([
@@ -110,13 +110,15 @@ describe('my market widget', () => {
       [
         'Honour Solace of the Everlasting DawnRunemastered Expert Fortress Tower Shield',
         '1,250 ex',
-        '640–900 ex',
+        '640 ex640–900',
         'overpriced',
         'due1,125 ex',
       ],
-      ['Grim BiteUltimate Leather', '9 ex', '3–5 ex', 'overpriced', 'in 18 h8.1 ex'],
-      ['Rune LoopSapphire Ring', '2 ex', '6–8.4 ex', 'underpriced', ''],
+      ['Grim BiteUltimate Leather', '9 ex', '3 ex3–5', 'overpriced', 'in 18 h8.1 ex'],
+      ['Rune LoopSapphire Ring', '2 ex', '6 ex6–8.4', 'underpriced', ''],
     ]);
+    const dusk = rows.find(([item = '']) => item.includes('Dusk Knuckle'));
+    expect(dusk?.slice(1, 4)).toEqual(['40 ex', '22 ex35–55', 'ok']);
   });
 
   it('a listing with no run yet says so and shows no made-up band', async () => {

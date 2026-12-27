@@ -16,6 +16,8 @@ type Seed = {
   readonly ask: number;
   readonly unit?: 'exalted' | 'divine';
   readonly band?: readonly [number, number];
+  /** The band's low when absent, as an older answer has it. */
+  readonly price?: number;
   readonly action: 'silent' | 'thin' | 'overpriced' | 'underpriced' | 'unsold' | 'ok';
   readonly reason?: string;
   readonly hours: number;
@@ -61,6 +63,7 @@ const SHOP = [
     sub: 'Stitched Gloves',
     ask: 40,
     band: [35, 55],
+    price: 22,
     action: 'ok',
     hours: 26,
   },
@@ -127,14 +130,14 @@ const rowOf = (seed: Seed, at: number): MyMarketAnswer['rows'][number] => {
         listingId: idOf(at),
         firstSeenMs: NOW - seed.hours * HOUR,
         ask: { amount: seed.ask, currency, priceType: '~price' },
-        band: seed.band === undefined ? null : { low, high, currency },
+        band: seed.band === undefined ? null : { price: seed.price ?? low, low, high, currency },
         status: isPriced ? 'ok' : null,
         checkTs: isPriced ? NOW - HOUR : null,
         comparablesN: isPriced ? 14 : null,
         verdict: {
           action: seed.action,
           reason: seed.reason ?? '',
-          target: seed.band === undefined ? null : { amount: low, currency },
+          target: seed.band === undefined ? null : { amount: seed.price ?? low, currency },
         },
         nextCut: {
           listedHours: seed.hours,

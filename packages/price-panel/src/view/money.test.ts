@@ -105,7 +105,7 @@ describe('moneyOf', () => {
       ...{ amount: 1.5, unit: 'chaos', under: false },
       others: [{ amount: 45, unit: 'exalted' }],
     });
-    expect(money?.band).toEqual({ low: 1.5, high: 3, unit: 'chaos' });
+    expect(money?.band).toEqual({ low: 1.5, high: 3, unit: 'chaos', waits: false });
     expect(money?.each).toBeNull();
   });
 
@@ -139,7 +139,7 @@ describe('moneyOf', () => {
     const asShown = {
       headline: { amount: 45, unit: 'exalted', under: false, others: [SHOWN.alt] },
       each: null,
-      band: { low: 45, high: 90, unit: 'exalted' },
+      band: { low: 45, high: 90, unit: 'exalted', waits: false },
       asks: null,
       converted: false,
     };

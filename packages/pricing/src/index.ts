@@ -24,7 +24,7 @@ export type { ReplayDeps, ReplayPage } from './market-watch/replay-send.ts';
 export { pickSource } from './market-watch/source.ts';
 export type { SourcePick, SourceRow } from './market-watch/source.ts';
 export { canonicalModVector, vanishedOf } from './market-watch/vanish.ts';
-export { inAskCurrency, repriceVerdict } from './market-watch/verdict.ts';
+export { pricedBandIn, repriceVerdict } from './market-watch/verdict.ts';
 export type { VerdictAction } from './market-watch/verdict.ts';
 export { assembleRun } from './run/assemble.ts';
 export { candidatesRun } from './run/candidates.ts';

@@ -34,7 +34,7 @@ const WHY: Partial<Record<PriceRefusalReason, string>> = {
 
 const NO_PRICE: Record<PriceAnswer['status'], string> = {
   'no-market': 'none for sale',
-  insufficient_data: 'too few for sale',
+  insufficient_data: 'no price from the asks found',
   ok: 'no price known',
 } as const;
 

@@ -15,9 +15,11 @@ import type {
 } from '@exile-workbench/contracts';
 import { ChaosSchema, REASON_JOIN } from '@exile-workbench/contracts';
 import { anchorApplies, anchorBelowQuorum, applyAnchor } from '../band/anchor.ts';
+import { headlineAsk } from '../band/headline.ts';
 import { isMine } from '../band/own-listings.ts';
 import { summarise, type Summary, type SummaryContext } from '../band/summarise.ts';
 import { chaosValueOf } from '../ninja/chaos-value.ts';
+import type { LadderPolicy } from '../policy/types.ts';
 import { modVectorOf, type HeldRung } from './anchor-take.ts';
 import type { RunState } from './state.ts';
 import type { Finished } from './tail.ts';
@@ -37,7 +39,7 @@ type RunIdentity = {
 /** The numbers `assembleRun` copies. `summary` is the headline page's: the anchor page's strangers on a floor. */
 export type Finish = RunIdentity & {
   readonly status: PriceStatus;
-  /** Chaos, `band.low` iff `ok`. */
+  /** Chaos, non-null iff `ok`: the policy's `headline`, at most `band.low`. */
   readonly price: number | null;
   readonly basis: PriceBasis | null;
   readonly band: Band | null;
@@ -83,6 +85,10 @@ const chaosBand = (band: { readonly low: number; readonly high: number }): Band 
 /** The reason, pluralised as the old door wrote it (`AgentPricer.cs:626-628`). */
 const thinReason = (n: number): string =>
   `too few identical items: other players list ${String(n)} with every modifier of yours`;
+
+/** Enough identical asks, all far over the similar items (`STRICT_ANCHOR_RATIO`): what is asked, not what sells. */
+const dearReason = (n: number): string =>
+  `other players list ${String(n)} with every modifier of yours, but ask at least twice what similar items cost`;
 
 /** No market is a run with nothing priced and its warnings. */
 const noMarket = (finished: Extract<Finished, { kind: 'no-market' }>, state: RunState): Finish => ({
@@ -180,9 +186,9 @@ const identityOf = (
 type Headline = Pick<Finish, 'status' | 'price' | 'basis' | 'band' | 'info'>;
 
 /**
- * As `AgentPricer.cs:618-687`: a thin applied anchor sets no price and builds no range from its
- * identical asks: `info` names them beside the similar items' market (the relaxed band), with its reason.
- * `price` is `band.low` iff the status is `ok`.
+ * As `AgentPricer.cs:618-687`: an applied anchor that is thin, or of a game where none sets the price, builds no
+ * range from its identical asks: `info` names them beside the similar items' market (the relaxed band), with its reason.
+ * `price` is the policy's headline iff the status is `ok`, an anchor's cheapest ask where it sets the price.
  */
 const headlineOf = (over: {
   /** The band before the wire rule: anchored, or the floor's headline page's. */
@@ -192,23 +198,26 @@ const headlineOf = (over: {
   readonly relaxed: { readonly low: number; readonly high: number } | null;
   /** The applied anchor's stranger asks, cheapest first, null when no anchor applied. */
   readonly identical: readonly InfoAsk[] | null;
+  readonly policy: Pick<LadderPolicy, 'headline' | 'anchorSetsPrice'>;
 }): Headline => {
-  const { held, summary, relaxed, identical } = over;
-  const thin = identical !== null && anchorBelowQuorum(identical.length) ? identical : null;
+  const { held, summary, relaxed, identical, policy } = over;
+  const isThin = identical !== null && anchorBelowQuorum(identical.length);
+  const named = isThin || !policy.anchorSetsPrice ? identical : null;
   // A stale page withholds nothing, its old market line rides in the page's warnings.
-  const reasons = thin === null ? [] : [thinReason(thin.length)];
-  const status = thin === null ? summary.status : 'insufficient_data';
+  const reasons = named === null ? [] : [(isThin ? thinReason : dearReason)(named.length)];
+  const status = named === null ? summary.status : 'insufficient_data';
   const band = reasons.length > 0 || held === null ? null : chaosBand(held);
   if (band === null) {
     const info =
-      thin !== null && relaxed !== null
-        ? { ...chaosBand(relaxed), reason: reasons.join(REASON_JOIN), asks: thin }
+      named !== null && relaxed !== null
+        ? { ...chaosBand(relaxed), reason: reasons.join(REASON_JOIN), asks: named }
         : null;
     return { status, price: null, basis: null, band: null, info };
   }
+  const ask = identical === null ? headlineAsk(summary, policy.headline) : band.low;
   return {
     status,
-    price: status === 'ok' ? band.low : null,
+    price: status === 'ok' ? ask : null,
     basis: identical === null ? 'band' : 'anchor',
     band,
     info: null,
@@ -256,6 +265,7 @@ export const finish = (
     identical: applied
       ? strangers.toSorted((a, b) => a.chaos - b.chaos).map((stranger) => stranger.ask)
       : null,
+    policy: state.policy,
   });
   return {
     ...identityOf(state, rung, floorAnchor),

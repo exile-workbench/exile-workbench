@@ -21,7 +21,7 @@ export type GradedCheck = {
   readonly modVector: string | null;
 };
 
-/** An earlier check's band.low of the same item hash and the rates it was shown under. */
+/** A price an earlier check of the same item hash showed (its headline or its band.low) and the rates it was shown under. */
 type EarlierBand = {
   readonly ts: number;
   readonly low: number;
@@ -29,7 +29,7 @@ type EarlierBand = {
   readonly rateExalted: number | null;
 };
 
-/** A note candidate: the graded check and the band.low of every earlier check of its item hash. */
+/** A note candidate: the graded check and the prices every earlier check of its item hash showed. */
 type NoteIn = GradedCheck & { readonly earlier: readonly EarlierBand[] };
 
 export type VanishIn = {
@@ -95,7 +95,7 @@ export const itemName = (text: string): string => {
 // Float noise of amount times rate, never a price difference.
 const ECHO_EPSILON = 1e-9;
 
-/** The ask through an earlier check's own rates equals that check's band.low, so the note is our answer copied back. PoE1 asks the divine rate only. */
+/** The ask through an earlier check's own rates equals a price that check showed, so the note is our answer copied back. PoE1 asks the divine rate only. */
 const echoes = (ask: NoteAsk, check: NoteIn, game: Game): boolean =>
   check.earlier.some((band) => {
     const rated = band.rateExalted !== null || game === 'poe1';

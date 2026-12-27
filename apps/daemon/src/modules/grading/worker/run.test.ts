@@ -210,7 +210,7 @@ describe('runGrading', () => {
   it('a rules folder whose newest rule differs from its lock exits 2 with grading.rule-unlocked and writes no report', async () => {
     await withData(async (h) => {
       seedState(h.dataDir, {});
-      const file = join(h.rules, 'truth-rule-v2.json');
+      const file = join(h.rules, 'truth-rule-v3.json');
       writeFileSync(file, readFileSync(file, 'utf8').replace('"bar": 20', '"bar": 21'));
       expect(await runGrading(h.deps())).toBe(2);
       expect(codes(h.stderr)).toContain('grading.rule-unlocked');

@@ -88,21 +88,24 @@ describe('rules lock', () => {
     });
   });
 
-  it('truth-rule-v2 parses with the gaps of 2 hours and 7 days, 1000 shuffles and v1 values for the rest', () => {
-    const text = readFileSync(join(RULES, 'truth-rule-v2.json'), 'utf8');
-    const v2 = parseJson(text, TruthRuleSchema, 'TruthRule');
-    expect(v2.ok && v2.value).toMatchObject({
-      id: 'truth-rule-v2',
-      game: 'poe2',
-      bar: 20,
-      sources: ['vanish', 'ledger', 'note', 'old-note', 'harvest'],
-      repeats: {
-        minGapMs: 7_200_000,
-        maxGapMs: 604_800_000,
-        shuffle: { runs: 1000, seed: 1, maxShare: 0.05 },
-      },
-    });
-  });
+  it.each(['truth-rule-v2', 'truth-rule-v3'])(
+    '%s parses with the gaps of 2 hours and 7 days, 1000 shuffles and v1 values for the rest',
+    (id) => {
+      const text = readFileSync(join(RULES, `${id}.json`), 'utf8');
+      const rule = parseJson(text, TruthRuleSchema, 'TruthRule');
+      expect(rule.ok && rule.value).toMatchObject({
+        id,
+        game: 'poe2',
+        bar: 20,
+        sources: ['vanish', 'ledger', 'note', 'old-note', 'harvest'],
+        repeats: {
+          minGapMs: 7_200_000,
+          maxGapMs: 604_800_000,
+          shuffle: { runs: 1000, seed: 1, maxShare: 0.05 },
+        },
+      });
+    },
+  );
 });
 
 describe('PoE1 rules lock', () => {

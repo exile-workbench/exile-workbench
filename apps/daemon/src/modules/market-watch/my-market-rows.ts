@@ -1,4 +1,4 @@
-// The My market rows: one row per listed own listing, its newest run's band in the ask's own
+// The My market rows: one row per listed own listing, its newest run's price and band in the ask's own
 // currency, the reprice verdict and the next cut. Pure: the route reads the ports and hands the rows in.
 import {
   parseJson,
@@ -7,7 +7,7 @@ import {
   type MyMarketRow,
   type PriceRun,
 } from '@exile-workbench/contracts';
-import { inAskCurrency, nextCut, repriceVerdict } from '@exile-workbench/pricing';
+import { nextCut, pricedBandIn, repriceVerdict } from '@exile-workbench/pricing';
 import type { CheckRow, OwnListing, QueueView, RunLink, Sold } from '@exile-workbench/store';
 import { isStaleRefusal, refusedText } from './refused.ts';
 import type { MarketWatchSettings } from './settings.ts';
@@ -35,12 +35,8 @@ const refusedVerdict = (row: CheckRow | undefined): MyMarketRow['verdict'] | nul
     : { action: 'silent', reason: refusedText(row.refusal), target: null };
 
 const bandOf = (run: PriceRun | null, currency: string): MyMarketRow['band'] => {
-  if (run === null || run.band === null) {
-    return null;
-  }
-  const low = inAskCurrency(run.band.low, currency, run.rates);
-  const high = inAskCurrency(run.band.high, currency, run.rates);
-  return low === null || high === null ? null : { low, high, currency };
+  const band = run === null ? null : pricedBandIn(run, currency);
+  return band === null ? null : { ...band, currency };
 };
 
 const pricedOf = (kind: 'cold-start' | 'replay' | undefined): MyMarketRow['priced'] =>

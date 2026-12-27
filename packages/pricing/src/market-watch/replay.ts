@@ -11,6 +11,7 @@ import {
   type Result,
   type Trade2Listing,
 } from '@exile-workbench/contracts';
+import { headlineAsk, type HeadlineRule } from '../band/headline.ts';
 import { isMine, ownListings } from '../band/own-listings.ts';
 import { summarise, type Summary } from '../band/summarise.ts';
 import { policyOf } from '../policy/index.ts';
@@ -46,7 +47,7 @@ const onlineOf = (listing: Trade2Listing): boolean =>
 /** `assemble.ts` listingRow. */
 const listingRow = (ask: Summary['kept'][number]): PriceListing => ({
   id: ask.listing.id,
-  chaos: ChaosSchema.parse(ask.chaos),
+  chaos: ask.chaos,
   amount: ask.amount,
   currency: ask.currency,
   indexed: ask.listing.listing.indexed ?? null,
@@ -99,17 +100,20 @@ const invalid = (detail: string): Result<never, InvalidRun> => ({
   error: { kind: 'invalid-run', detail },
 });
 
-/** The headline of a summary: the band basis, its low the price. */
-const headlineOf = (summary: Summary | null, divineRate: number) => {
-  if (summary === null || summary.status !== 'ok' || summary.band === null) {
+/** The headline of a summary: the band basis, the price by the game's rule. */
+const headlineOf = (
+  summary: Summary | null,
+  { divineRate, rule }: { readonly divineRate: number; readonly rule: HeadlineRule },
+) => {
+  const amount = summary === null ? null : headlineAsk(summary, rule);
+  if (summary?.status !== 'ok' || summary.band === null || amount === null) {
     return { price: null, divine: null, basis: null, band: null };
   }
-  const low = ChaosSchema.parse(summary.band.low);
   return {
-    price: { amount: low, currency: 'chaos' as const },
-    divine: DivineSchema.parse(low / divineRate),
+    price: { amount, currency: 'chaos' as const },
+    divine: DivineSchema.parse(amount / divineRate),
     basis: 'band' as const,
-    band: { low, high: ChaosSchema.parse(summary.band.high) },
+    band: summary.band,
   };
 };
 
@@ -149,7 +153,8 @@ export const assembleReplay = (
   page: ReplayPageIn,
   ctx: ReplayContext,
 ): Result<PriceRun, InvalidRun> => {
-  const held = ratesOf(ctx.rates, policyOf(source.game).requiredRates);
+  const policy = policyOf(source.game);
+  const held = ratesOf(ctx.rates, policy.requiredRates);
   if (held === null) {
     return invalid('rates: no divine and exalted rate');
   }
@@ -172,7 +177,7 @@ export const assembleReplay = (
     league: source.league,
     form: 'itemText',
     status,
-    ...headlineOf(summary, rates.divine),
+    ...headlineOf(summary, { divineRate: rates.divine, rule: policy.headline }),
     info: null,
     floor: null,
     ...pageOf(summary),

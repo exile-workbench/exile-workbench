@@ -1,11 +1,12 @@
 // @layer unit. The finish. An applied anchor over 1 or 2 stranger asks withholds its band as
-// info, over 3 it is the headline; a floor-mode walk answers the floor, never a price, as a check of the anchor.
+// info, over more too in PoE2 but not in PoE1; a floor-mode walk answers the floor, never a price, as a check of the anchor.
 import { QueryIdSchema, type Trade2Listing } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';
 import { inputOf, listingOf, ratesOf, searchOf } from '../testing/market.ts';
 import type { StatFilter } from '../types.ts';
 import { modVectorOf, type HeldRung } from './anchor-take.ts';
 import { summarise } from '../band/summarise.ts';
+import { poe1Policy } from '../policy/poe1.ts';
 import { finish } from './finish.ts';
 import { newRunState, type RunState } from './state.ts';
 
@@ -88,7 +89,7 @@ const anchoredState = (anchorPage: readonly Trade2Listing[]): RunState => {
 };
 
 describe('finish', () => {
-  it('an applied anchor over 1 or 2 stranger asks (own asks beside them not counted) is insufficient_data with price and band null, info the relaxed band with the identical asks cheapest first and the reason too few identical asks (D-173), and over 3 it is ok with basis anchor', () => {
+  it('an applied anchor over 1 or 2 stranger asks (own asks beside them not counted) is insufficient_data with price and band null, info the relaxed band with the identical asks cheapest first and the reason too few identical asks (D-173)', () => {
     const own = ask('o1', 50, 'Me#1');
     const cases = [
       {
@@ -127,15 +128,45 @@ describe('finish', () => {
         asks: strangers.map((chaos) => ({ chaos, amount: chaos, currency: 'chaos' })),
       });
     }
+  });
 
-    const state = anchoredState([own, ask('a0', 100), ask('a1', 120), ask('a2', 140)]);
-    const done = finish({ kind: 'priced', rung: finalRung([FIRE]), page: FINAL_PAGE }, state, CTX);
-    expect(done.status).toBe('ok');
-    expect(done.basis).toBe('anchor');
-    expect(done.price).toBe(100);
-    expect(done.band).toStrictEqual({ low: 100, high: 100 });
-    expect(done.info).toBeNull();
-    expect(done.strictAnchor?.separatedBy).toStrictEqual([COLD.text]);
+  it.each([3, 8])(
+    'an applied anchor over %i identical asks sets no price in PoE2, names them beside the similar items, and sets it in PoE1',
+    (count) => {
+      const chaos = Array.from({ length: count }, (_, n) => 100 + 20 * n);
+      const page = [ask('o1', 50, 'Me#1'), ...chaos.map((each, n) => ask(`a${String(n)}`, each))];
+      const finished = { kind: 'priced', rung: finalRung([FIRE]), page: FINAL_PAGE } as const;
+      const done = finish(finished, anchoredState(page), CTX);
+      expect([done.status, done.basis, done.price, done.band]).toStrictEqual([
+        'insufficient_data',
+        null,
+        null,
+        null,
+      ]);
+      expect(done.info).toStrictEqual({
+        ...RELAXED,
+        reason: `other players list ${String(count)} with every modifier of yours, but ask at least twice what similar items cost`,
+        asks: chaos.map((each) => ({ chaos: each, amount: each, currency: 'chaos' })),
+      });
+      expect(done.strictAnchor?.separatedBy).toStrictEqual([COLD.text]);
+
+      const poe1 = finish(finished, { ...anchoredState(page), policy: poe1Policy }, CTX);
+      expect([poe1.status, poe1.basis, poe1.price, poe1.band]).toStrictEqual([
+        'ok',
+        'anchor',
+        100,
+        { low: 100, high: 100 },
+      ]);
+    },
+  );
+
+  it("PoE1's price stays the band's low where PoE2's is the second cheapest ask", () => {
+    const finished = { kind: 'priced', rung: finalRung([FIRE, COLD]), page: FINAL_PAGE } as const;
+    const state = newRunState(INPUT, { tierTable: null });
+    expect([
+      finish(finished, state, CTX).price,
+      finish(finished, { ...state, policy: poe1Policy }, CTX).price,
+    ]).toStrictEqual([11, 11.8]);
   });
 
   it("a floor-mode walk ending on a priced page carries floor with the dropped identity labels, price null and the anchor snapshot's body and mod vector", () => {
@@ -177,13 +208,13 @@ describe('finish', () => {
     );
     expect(done.status).toBe('ok');
     expect(done.basis).toBe('band');
-    expect(done.price).toBe(11.8);
+    expect(done.price).toBe(11);
     expect(done.band).toStrictEqual({ low: 11.8, high: RELAXED.high });
     expect(done.strictAnchor).toBeNull();
     expect(done.queryId).toBe(FINAL_ID);
   });
 
-  it('a stale final page with no anchor past it keeps the status ok, the band and price band.low, with the old market warning and no info', () => {
+  it('a stale final page with no anchor past it keeps the status ok, the band and the price, with the old market warning and no info', () => {
     const state = newRunState(INPUT, { tierTable: null });
     const done = finish(
       { kind: 'priced', rung: finalRung([FIRE, COLD]), page: STALE_PAGE },
@@ -194,7 +225,7 @@ describe('finish', () => {
     expect(done.status).toBe('ok');
     expect(done.basis).toBe('band');
     expect(done.band).toStrictEqual({ low: 11.8, high: RELAXED.high });
-    expect(done.price).toBe(done.band?.low);
+    expect(done.price).toBe(11);
     expect(done.info).toBeNull();
     expect(done.summary?.warnings).toStrictEqual([STALE_LINE]);
   });

@@ -22,7 +22,7 @@ One grading child job per game, `grading-poe2` and, while the PoE1 state file is
   game exits 2 `grading.rule-invalid`. PoE1's rule is pre-registered in
   `docs/prereg/2026-11-30-s30-poe1-truth-rule.md`; with no PoE1 lock shipped `grading-poe1` is
   disabled.
-- PoE2 grades under `truth-rule-v2.json`: its vanish source reads the archive's `trade2-search` stream, pairs each graded
+- PoE2 grades under `truth-rule-v3.json`, v2 with the price shown as the number judged: its vanish source reads the archive's `trade2-search` stream, pairs each graded
   check's page with the next search of the same body, and takes no row of `market_vanishes`. A grade whose score does not
   beat its shuffled labels prints both scores and `decided: false`.
 - PoE1's vanish truth reads `market_vanishes` and `scan_vanishes`, a listing once across both. Until

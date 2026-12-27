@@ -259,6 +259,44 @@
         "required": ["text", "min"],
         "additionalProperties": false
       }
+    },
+    "identical": {
+      "type": "object",
+      "properties": {
+        "asks": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0
+          }
+        },
+        "unit": {
+          "type": "string",
+          "enum": ["exalted", "chaos", "divine"]
+        },
+        "similar": {
+          "type": "object",
+          "properties": {
+            "low": {
+              "type": "number",
+              "minimum": 0
+            },
+            "high": {
+              "type": "number",
+              "minimum": 0
+            },
+            "unit": {
+              "type": "string",
+              "enum": ["exalted", "chaos", "divine"]
+            }
+          },
+          "required": ["low", "high", "unit"],
+          "additionalProperties": false
+        }
+      },
+      "required": ["asks", "unit", "similar"],
+      "additionalProperties": false
     }
   },
   "additionalProperties": false

@@ -50,7 +50,7 @@ const chaosOf = (
 
 type Suspect = { readonly currency: SweepCurrency; readonly chaos: number };
 
-/** The price the page would answer: the band's low, else the dearest kept ask, else every ask undercuts it. */
+/** The page's level, the band's low (PoE2's price can lie under it, and the band has to be right too), else the dearest kept ask, else every ask undercuts it. */
 const priceOf = (listings: readonly Trade2Listing[], ctx: SummaryContext): number => {
   const { band, kept } = summarise(listings, ctx);
   if (band !== null) {

@@ -4,13 +4,13 @@ import { fmtClock } from '@exile-workbench/contracts/time-text';
 import { noLeagueText } from '@exile-workbench/contracts/header-league';
 import {
   askCell,
-  bandCell,
   cutCell,
   DEFAULT_SORT,
   emptyMarketText,
   groupOf,
   GROUPS,
   marketRows,
+  priceCell,
   sortRows,
   verdictCell,
   type Ink,
@@ -78,7 +78,7 @@ const groups = computed(() => {
               label: r.label,
               sub: r.sub,
               ask: askCell(r).text,
-              band: bandCell(r, answer.nowMs),
+              price: priceCell(r, answer.nowMs),
               verdict: verdictCell(r),
               cut: cutCell(r),
             })),
@@ -160,7 +160,7 @@ const CLOSE = buttonVariants({ variant: 'ghost', size: 'icon' });
           <div :class="[GRID, 'py-1 pr-[22px] text-ew-2']" role="row">
             <span role="columnheader">Item</span>
             <span role="columnheader" class="text-right">Ask</span>
-            <span role="columnheader" class="text-right">Band</span>
+            <span role="columnheader" class="text-right">Price, band</span>
             <span role="columnheader" class="pl-2">Verdict</span>
             <span role="columnheader" class="text-right">Next cut</span>
           </div>
@@ -190,8 +190,11 @@ const CLOSE = buttonVariants({ variant: 'ghost', size: 'icon' });
                 <span
                   role="cell"
                   class="text-right whitespace-nowrap"
-                  :title="r.band.tip ?? undefined"
-                  >{{ r.band.text }}</span
+                  :title="r.price.tip ?? undefined"
+                  ><span class="block">{{ r.price.text }}</span
+                  ><span v-if="r.price.band !== null" class="block text-ew-2">{{
+                    r.price.band
+                  }}</span></span
                 >
                 <span role="cell" class="pl-2" :title="r.verdict.tip">
                   <span

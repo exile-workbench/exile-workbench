@@ -29,6 +29,7 @@ export const myMarketAnswerCase: SchemaCase = {
   mutations: [
     setRow('answer', ['ok'], false),
     setRow('answer', ['league'], '..'),
+    deleteRow('answer', ['rows', 0, 'band', 'price']),
     deleteRow('answer', ['rows', 0, 'verdict']),
     deleteRow('answer', ['rows', 0, 'nextCut', 'due']),
     setRow('answer', ['rows', 0, 'verdict', 'action'], 'raise'),

@@ -1,5 +1,10 @@
 // One fetched page as a band, a mode, a freshness verdict and tau*.
-import type { CurrencyId, Trade2Listing } from '@exile-workbench/contracts';
+import {
+  ChaosSchema,
+  type Chaos,
+  type CurrencyId,
+  type Trade2Listing,
+} from '@exile-workbench/contracts';
 import {
   BAND_HIGH_Q,
   BAND_LOW_Q,
@@ -20,7 +25,7 @@ type PricedAsk = {
   readonly listing: Trade2Listing;
   readonly amount: number;
   readonly currency: CurrencyId;
-  readonly chaos: number;
+  readonly chaos: Chaos;
 };
 
 export type SummaryContext = {
@@ -32,7 +37,7 @@ export type SummaryContext = {
 export type Summary = {
   /** A stale page keeps its status, band and headline (ADR-0011): it only adds the old market warning. */
   readonly status: 'ok' | 'insufficient_data';
-  readonly band: { readonly low: number; readonly high: number } | null;
+  readonly band: { readonly low: Chaos; readonly high: Chaos } | null;
   readonly mode: Mode | null;
   readonly median: number;
   readonly priceFixing: boolean;
@@ -97,7 +102,7 @@ const convert = (
         listing,
         amount: price.amount,
         currency: price.currency,
-        chaos,
+        chaos: ChaosSchema.parse(chaos),
       });
     } else if (!counted.has(listing.id)) {
       counted.add(listing.id);
@@ -123,7 +128,10 @@ export const summarise = (asks: readonly Trade2Listing[], ctx: SummaryContext): 
   const stale = !insufficient && freshCount === 0;
   const band = insufficient
     ? null
-    : { low: quantile(sorted, BAND_LOW_Q), high: quantile(sorted, BAND_HIGH_Q) };
+    : {
+        low: ChaosSchema.parse(quantile(sorted, BAND_LOW_Q)),
+        high: ChaosSchema.parse(quantile(sorted, BAND_HIGH_Q)),
+      };
   const ages = ascending(
     kept
       .map((ask) => ageInDays(ask.listing.listing.indexed, ctx.nowMs))
