@@ -284,6 +284,16 @@ describe('the basis', () => {
   });
 });
 
+it('explains the hits of one weapon where each use hits with both, and says so', async () => {
+  const skill = mainSkill('Sunder', { showsAverage: true });
+  const both = { HitsWithBothWeapons: true, TotalDotDPS: 0, CombinedDPS: 100 };
+  const t = bench({ world: { ...twoSetsWorld({ mainSkill: skill }), moved: () => both } });
+  const asked = { build_id: await t.load(), output: 'damage', measure_top: 0 };
+  expect(await t.text('why', asked)).toMatch(
+    /^Sunder, damage of one use by one weapon, the mean of the two: one use deals both: 100/u,
+  );
+});
+
 describe('a second end', () => {
   it('by changes tells what went, the terms that moved and the row of the whole build', async () => {
     const t = bench({ world: lifeWorld() });
