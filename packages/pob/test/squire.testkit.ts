@@ -49,6 +49,19 @@ export const twoSkillsXml = (used: number | null): string => {
   );
 };
 
+/** A Tempest Bell before his Whirling Assault, for which PoB counts no damage. PoB itself always writes which one is the main skill, a site may not. */
+export const bellFirstXml = (says: 'the first as main' | 'no main skill'): string => {
+  const xml = squireXml();
+  const [first = ''] = /<Gem [^>]*nameSpec="Whirling Assault"[^>]*\/>/u.exec(xml) ?? [];
+  const bell = swapped(
+    first,
+    ['Whirling Assault', 'Tempest Bell'],
+    ['WhirlingAssault', 'TempestBell'],
+  );
+  const both = swapped(xml, [first, `${bell}${first}`]);
+  return says === 'the first as main' ? both : swapped(both, [' skillMinionSkill="1"', '']);
+};
+
 /** The character at level 60: his passive grants the gem at level 14 then, which gives the Squire 84 of each attribute and not 120. */
 export const weakXml = (): string =>
   swapped(squireXml(), ['className="Duelist" level="96"', 'className="Duelist" level="60"']);

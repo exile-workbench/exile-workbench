@@ -34,7 +34,7 @@ type Attempt = { readonly at: PobValue | null } & (
 );
 
 const attemptsOf = (
-  { subject, state, value, forecastAt }: Assumption,
+  { subject, state, value, forecastAt, most }: Assumption,
   options: ReadonlyMap<string, ConfigOption>,
 ): readonly Attempt[] => {
   const isMissing = state === 'under-credited';
@@ -47,6 +47,9 @@ const attemptsOf = (
     return forecastAt.map((at) => ({ at, change: { kind: 'config', option: name, value: at } }));
   }
   const option = options.get(name);
+  if (isMissing && most !== undefined) {
+    return [{ at: most, change: { kind: 'config', option: name, value: most } }];
+  }
   if (isMissing) {
     return option?.type === 'check'
       ? [{ at: true, change: { kind: 'config', option: name, value: true } }]

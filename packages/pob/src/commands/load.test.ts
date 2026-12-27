@@ -170,6 +170,15 @@ describe('load', () => {
     expect(text).not.toContain('as the build was saved');
   });
 
+  it('says which skill of the Squire it took for a file that names none', async () => {
+    const others = [{ skill: 'Tempest Bell', damage: 0 }];
+    const his = { hisSkill: { skill: 'Whirling Assault', damage: 900, others } };
+    const text = await bench({ world: { ...twoSetsWorld(passives({})), his } }).text('load', {
+      xml: xmlOf('poe2'),
+    });
+    expect(text).toContain('is measured, Whirling Assault (900). The others: Tempest Bell (0)');
+  });
+
   it('refuses a build whose main skill is a gem PoB does not know', async () => {
     const lost = {
       gems: ['Bogus Skill'],

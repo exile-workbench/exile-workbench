@@ -42,6 +42,27 @@ describe('stats by name', () => {
     expect(text).toContain('Main skill: Lightning Arrow');
   });
 
+  it('finds every number of the Squire, looks for a wrong name among his, and has one name for his damage by type', async () => {
+    const his = {
+      hisOutputs: new Map([
+        ['Squire.FireEffMult', 0.69],
+        ['Squire.MainHand.FireHitAverage', 681],
+        ['Squire.MainHand.FireEffMult', 0.69],
+        ['Squire.EnemyFireResist', 31],
+        ['Squire.EnemyFireResistAfterPenetration', 11],
+      ]),
+    };
+    const names = ['Squire.FireEffMult', 'Squire.FireEfMult', 'Squire.DamageByType'];
+    const text = await ask({ names }, { ...world(), his });
+    expect(text).toContain(
+      '- Squire.FireEffMult: 0.69\n- PoB does not compute Squire.FireEfMult here. The closest names: Squire.FireEffMult',
+    );
+    expect(text).toContain(
+      '- Squire.MainHand.FireHitAverage: 681\n- Squire.MainHand.FireEffMult: 0.69\n- Squire.EnemyFireResist: 31\n- Squire.EnemyFireResistAfterPenetration: 11',
+    );
+    expect(await ask({ names })).toContain('PoB does not compute Squire.DamageByType here');
+  });
+
   it('prints the five kinds of a value in words', async () => {
     const odd = world({ A: Infinity, B: -Infinity, C: Number.NaN, D: false, E: 0 });
     const text = await ask({ names: ['A', 'B', 'C', 'D', 'E'] }, odd);

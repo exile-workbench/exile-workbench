@@ -332,7 +332,22 @@ end
 
 local LINE_MARKS = { "crafted", "fractured", "desecrated", "mutated" }
 
---- The lines of an item that stand in its variant, in PoB's order: `{ modLine, section, text }`.
+-- PoB reads "Allocates" with any name behind it as a modifier, and allocates nothing where its tree has no such passive.
+local function allocatesNothing(modLine)
+	local spec = build.spec
+	for _, mod in ipairs(modLine.modList or { }) do
+		local name = mod.name == "GrantedPassive" and mod.value
+		if type(name) == "string" then
+			if isPoe2 then
+				return spec:ResolveGrantedPassiveNodes(name)[1] == nil
+			end
+			return not (spec.tree.notableMap[name] or spec.tree.ascendancyMap[name] or build.latestTree.ascendancyMap[name])
+		end
+	end
+	return false
+end
+
+--- The lines of an item that stand in its variant, in PoB's order: `{ modLine, section, text, isRead }`. One that is not read counts for nothing.
 function facts.modLines(item)
 	local lines = { }
 	for _, section in ipairs(SECTIONS) do
@@ -340,7 +355,8 @@ function facts.modLines(item)
 			if item:CheckModLineVariant(modLine) then
 				-- PoB's own form is nil for a line that rolled a 0.
 				local text = plain(itemLib.formatModLine(modLine) or modLine.line)
-				lines[#lines + 1] = { modLine = modLine, section = section[1], text = text }
+				local isRead = modLine.extra == nil and not allocatesNothing(modLine)
+				lines[#lines + 1] = { modLine = modLine, section = section[1], text = text, isRead = isRead }
 			end
 		end
 	end
@@ -353,7 +369,7 @@ local function itemLines(item)
 		lines[i] = {
 			text = held.text,
 			section = held.section,
-			understood = held.modLine.extra == nil,
+			understood = held.isRead,
 			marks = flagged(held.modLine, LINE_MARKS),
 		}
 	end

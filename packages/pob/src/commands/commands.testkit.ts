@@ -70,6 +70,8 @@ export type World = {
   /** Outputs that read another value under these facts. */
   readonly moved: (facts: BuildFacts) => Readonly<Record<string, PobValue>>;
   readonly options?: readonly ConfigOption[];
+  /** What a measurement with no change tells of the Squire beside the outputs. */
+  readonly his?: Pick<Measured, 'hisOutputs' | 'hisSkill'>;
   /** What PoB makes of the facts by itself once the changes are in, as another level after another tree. */
   readonly after?: (facts: BuildFacts) => Partial<BuildFacts>;
   /** What a `try` of these changes says beside its facts. */
@@ -162,6 +164,7 @@ const measuredOf = (
     saved,
     after: byItself = () => ({}),
     reread = {},
+    his = {},
   }: World & { readonly saved: Saved },
   xml: string,
   more: readonly Change[],
@@ -179,6 +182,7 @@ const measuredOf = (
     outputs: new Map([...state.outputs, ...Object.entries(moved(facts))]),
     facts,
     writesRefused: 0,
+    ...(more.length === 0 ? his : {}),
   };
 };
 

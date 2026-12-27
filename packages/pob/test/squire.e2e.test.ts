@@ -58,6 +58,8 @@ describe('a build with a Squire', () => {
           int: { total: 210, from: { gem: 120, socketed: 75, gear: 15, rest: 0 } },
         },
         unmet: [],
+        // The config of the build counts all the Rage that Rage III in him gives.
+        ...{ stronger: null, rage: { now: 30, most: 30 } },
         // He is the main skill here, so his pass is the main one.
         read: facts.config.read,
       });

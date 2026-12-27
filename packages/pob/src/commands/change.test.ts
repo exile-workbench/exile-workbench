@@ -161,6 +161,16 @@ describe('change', () => {
     );
   });
 
+  it('of an option nothing in the build reads says so where nothing moves', async () => {
+    const { config } = twoSetsWorld().state.facts;
+    const t = await started(twoSetsWorld({ config: { ...config, read: [] } }));
+    const text = await change(t, shocked);
+    expect(text).toContain(
+      'No output of Path of Building moved at all. Nothing in this build reads the config option conditionEnemyShocked',
+    );
+    expect(text).not.toContain('No reason was looked for');
+  });
+
   it('that moves nothing at all says that no reason was looked for', async () => {
     const t = await started(twoSetsWorld());
     expect(await change(t, shocked)).toContain('No output of Path of Building moved at all');

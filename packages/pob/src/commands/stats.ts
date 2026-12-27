@@ -33,7 +33,7 @@ const damageLabel = (name: string, { measured }: Shown): string | null => {
   if (!DAMAGE.test(bare)) {
     return null;
   }
-  if (name.startsWith(HIS_OUTPUT)) {
+  if (isHis(name)) {
     return `of the Squire's ${measured.facts.squire?.skill ?? 'damage'}`;
   }
   if (mainSkill === null) {
@@ -52,12 +52,17 @@ const damageLabel = (name: string, { measured }: Shown): string | null => {
 /** The closest names of this build, null once the searches of one call are spent. */
 type Near = (name: string) => readonly string[] | null;
 
+const isHis = (name: string): boolean => name.startsWith(HIS_OUTPUT);
+
+// His names and the others apart: together one search goes through three times as many.
 const nearIn = (outputs: Outputs): Near => {
   const names = [...outputs.keys()];
+  const [his, others] = [names.filter(isHis), names.filter((name) => !isHis(name))];
   let searched = 0;
   return (name) => {
     searched += 1;
-    return searched > SEARCHED ? null : closest(name, names, OFFERED);
+    const known = isHis(name) && his.length > 0 ? his : others;
+    return searched > SEARCHED ? null : closest(name, known, OFFERED);
   };
 };
 
@@ -242,6 +247,30 @@ const statsRows = (
   ];
 };
 
+/** One name for the Squire's damage by type: what a hit deals, what the enemy makes of it, and the resistances that stand behind that. */
+const HIS_DAMAGE = `${HIS_OUTPUT}DamageByType`;
+const TYPES = ['Physical', 'Fire', 'Cold', 'Lightning', 'Chaos'] as const;
+
+const hisDamageNames = (outputs: Outputs): readonly string[] =>
+  TYPES.flatMap((type) => [
+    `MainHand.${type}HitAverage`,
+    `OffHand.${type}HitAverage`,
+    `MainHand.${type}EffMult`,
+    `OffHand.${type}EffMult`,
+    `Enemy${type}Resist`,
+    `Enemy${type}ResistAfterPenetration`,
+  ])
+    .map((name) => `${HIS_OUTPUT}${name}`)
+    .filter((name) => outputs.has(name));
+
+/** The names as asked, each view as the names it stands for. One that finds none stays, so it is answered as unknown. */
+const expanded = (names: readonly string[], outputs: Outputs): readonly string[] => {
+  const his = hisDamageNames(outputs);
+  return [
+    ...new Set(names.flatMap((name) => (name === HIS_DAMAGE && his.length > 0 ? his : [name]))),
+  ];
+};
+
 const outputName = (): z.ZodString => z.string().min(1).max(100);
 
 export const statsCommand: Command = command({
@@ -255,7 +284,7 @@ export const statsCommand: Command = command({
       .max(200)
       .optional()
       .describe(
-        'Outputs by the exact name Path of Building gives them, for example TotalEHP or Minion.CombinedDPS. A wrong one is answered with the closest three',
+        'Outputs by the exact name Path of Building gives them, for example TotalEHP or Minion.CombinedDPS. Every number of a Squire is there as `Squire.<name>`, for example Squire.FireEffMult or Squire.EnemyColdResist, and Squire.DamageByType stands for his damage by type with the enemy resistances. A wrong one is answered with the closest three',
       ),
     game_values: z
       .record(outputName(), z.number())
@@ -270,9 +299,11 @@ export const statsCommand: Command = command({
       return read;
     }
     const { build, measured, basis, headline, file } = read.value;
-    const near = nearIn(measured.outputs);
-    const asked = [...new Set(names)].map((name) => askedOutput(name, read.value, near));
-    const game = Object.entries(values).map((each) => compared(each, read.value, near));
+    const outputs = new Map([...(measured.hisOutputs ?? []), ...measured.outputs]);
+    const near = nearIn(outputs);
+    const all = { ...read.value, measured: { ...measured, outputs } };
+    const asked = expanded(names, outputs).map((name) => askedOutput(name, all, near));
+    const game = Object.entries(values).map((each) => compared(each, all, near));
     const single = asked.length + game.length > 0;
     return answer(
       statsRows(read.value, asked, game),

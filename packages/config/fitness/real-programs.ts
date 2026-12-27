@@ -96,6 +96,7 @@ export const REAL_PROGRAMS = [
       'packages/pob/test/refused.e2e.test.ts',
       'packages/pob/test/save.e2e.test.ts',
       'packages/pob/test/squire-commands.e2e.test.ts',
+      'packages/pob/test/squire-skill.e2e.test.ts',
       'packages/pob/test/squire.e2e.test.ts',
       'packages/pob/test/trigger.e2e.test.ts',
       'packages/pob/test/try-poe1.e2e.test.ts',
