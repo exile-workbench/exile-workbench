@@ -19,15 +19,11 @@ describe('a command of the market', () => {
     );
   });
 
-  // `search` says it on its last page.
-  it.each(COMMANDS.filter(([name]) => name !== 'search'))(
-    '%s says what its numbers stand on',
-    async (name, args) => {
-      const t = marketCommands();
+  it.each(COMMANDS)('%s says what its numbers stand on', async (name, args) => {
+    const t = marketCommands();
 
-      expect(await t.text(name, { build_id: await t.load(), ...args })).toContain(
-        '\nWhat these numbers stand on:\n',
-      );
-    },
-  );
+    expect(await t.text(name, { build_id: await t.load(), ...args })).toContain(
+      '\nWhat these numbers stand on:\n',
+    );
+  });
 });

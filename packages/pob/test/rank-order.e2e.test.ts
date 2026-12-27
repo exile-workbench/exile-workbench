@@ -100,9 +100,10 @@ const tablesOn = async (
         const { rows } = RankedSchema.parse(data);
         // A row an engine failed on would stand in the table of every order with the same words.
         expect(rows.filter(({ row }) => row.status === 'not-measured')).toEqual([]);
-        // A long text ends with how many rows it left out: their places stand here.
+        // A long text is its first page: the places of the others stand here. Each run has an id of its own.
         const places = rows.map(({ rank, row }) => `${String(rank)} ${row.name}`);
-        tables.push({ order, text: [text, ...places].join('\n') });
+        const shown = text.replaceAll(/`run_id` \w+/gu, '`run_id`');
+        tables.push({ order, text: [shown, ...places].join('\n') });
       }
       return { engines: pob.state().alive[game], tables };
     },

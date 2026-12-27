@@ -141,7 +141,7 @@ export const marketRunText =
       name: run.command,
       again: `\`run\` with \`run_id\` ${run.runId} and`,
       head: words.head(answer, parts, stands),
-      rest: basisRows(basis),
+      foot: ['', ...basisRows(basis)],
     });
     return shown.ok ? answerOf(shown.value, '`page`', facts) : shown;
   };

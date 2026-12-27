@@ -75,14 +75,15 @@ describe('search', () => {
 
   it('shows every measured listing once over its pages, and searches no more for them', async () => {
     const { t, said } = await opened();
+    t.market.market.search.standing(({ offset = 0 }) => page('ring', { offset, total: 60 }));
     const pages = await pagesOf(t, await said());
     const handles = pages.flatMap(handlesIn);
 
     expect(pages.length).toBeGreaterThan(1);
-    expect(handles).toHaveLength(30);
-    expect(new Set(handles).size).toBe(30);
-    expect(pages.join('\n')).toContain('What these numbers stand on:');
-    expect(t.market.market.calls().search).toBe(3);
+    expect(handles).toHaveLength(50);
+    expect(new Set(handles).size).toBe(50);
+    expect(pages[0]).toContain('\n\nWhat these numbers stand on:\n');
+    expect(t.market.market.calls().search).toBe(5);
   });
 
   it('says how many listings were not read, and why', async () => {
@@ -98,7 +99,7 @@ describe('search', () => {
     const { said } = await opened();
     const text = await said({ hold: [{ stat: 'CombinedDPS', least: 1200 }] });
 
-    expect(text.split('\n')[0]).toContain('the best measured listing is');
+    expect(text).toMatch(/^Ring 1: the best measured listing is /mu);
     expect(text).toContain('Apart, under a floor of `hold`:');
     expect(text).toContain(
       'Under a floor of `hold`: CombinedDPS is 1,000, it has to be at least 1,200',

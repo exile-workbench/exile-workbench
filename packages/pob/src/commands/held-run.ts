@@ -1,4 +1,5 @@
 // A command whose work may outlive its call: it starts a run or joins an equal one, waits, and answers the run as it stands. `run` answers the same one later, by the same words.
+import { isDeepStrictEqual } from 'node:util';
 import type { Result } from '@exile-workbench/contracts';
 import { z } from 'zod';
 import type { Refusal } from '../answers/answer.ts';
@@ -70,6 +71,54 @@ const logged =
     }
   };
 
+/** What a call asks for, without how it is read. */
+const askedIn = (args: Ask['args']): object =>
+  Object.fromEntries(
+    Object.entries(args).filter(([name]) => !['wait_s', 'rows', 'page'].includes(name)),
+  );
+
+/**
+ * The newest run of an equal call that goes on or has an answer, null when none is held. A later page is read off it:
+ * measured again it would cost the whole work, and its rows could stand in another order.
+ */
+export const heldRunOf = async (
+  { command, args }: Pick<Ask, 'command' | 'args'>,
+  { runs, signal }: Pick<Call, 'runs' | 'signal'>,
+): Promise<HeldRun | null> => {
+  const asked = askedIn(args);
+  const held = runs.live().filter((each) => each.command === command && each.state !== 'cancelled');
+  for (const { runId } of held.toReversed()) {
+    const run = await runs.read(runId, { waitMs: 0, signal });
+    const isAnswer = run.ok && (run.value.state === 'running' || run.value.head !== null);
+    if (isAnswer && isDeepStrictEqual(askedIn(run.value.args), asked)) {
+      return run.value;
+    }
+  }
+  return null;
+};
+
+/** The run the call is answered from. A call with `page` never starts one that could be read instead. */
+const runIdFor = async (
+  ask: Ask,
+  reading: Reading,
+  call: Call,
+): Promise<Result<string, Refusal>> => {
+  const { page } = reading;
+  const held = page === undefined ? null : await heldRunOf(ask, call);
+  if (held !== null) {
+    return { ok: true, value: held.runId };
+  }
+  if (page !== undefined && page > 1) {
+    return refuse(
+      'bad-arguments',
+      `No run of this \`${ask.command}\` call is held, so there is no page ${String(page)} of it. Nothing was measured.`,
+      'the same call without `page` measures it, and its answer names the `run_id` whose pages `run` shows',
+    );
+  }
+  const started = call.runs.start({ ...ask, work: logged(ask, reading, call) });
+  return started.ok ? { ok: true, value: started.value.runId } : started;
+};
+
 export const answerOfRun = async (
   ask: Ask,
   reading: Reading,
@@ -77,11 +126,11 @@ export const answerOfRun = async (
 ): Promise<Result<Answered, Refusal>> => {
   const { waitS, rows, page, text } = reading;
   const { runs, signal } = call;
-  const started = runs.start({ ...ask, work: logged(ask, reading, call) });
-  if (!started.ok) {
-    return started;
+  const runId = await runIdFor(ask, reading, call);
+  if (!runId.ok) {
+    return runId;
   }
-  const run = await runs.read(started.value.runId, { waitMs: waitS * 1000, signal });
+  const run = await runs.read(runId.value, { waitMs: waitS * 1000, signal });
   return run.ok ? text(run.value, { rows, page }) : run;
 };
 
