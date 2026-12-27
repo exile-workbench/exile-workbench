@@ -4,7 +4,13 @@ use crate::picture::{PIXEL, Picture};
 use crate::reader::{Area, TextLine, Word};
 
 /// The window height the place was measured in. The game scales its panels with the height.
-pub(crate) const MEASURED_HEIGHT: f64 = 1440.0;
+const MEASURED_HEIGHT: f64 = 1440.0;
+/// A length measured there, in the pixels of a window of `height` lines.
+pub(crate) fn scaled(height: u32) -> impl Fn(f64) -> usize {
+    let scale = f64::from(height) / MEASURED_HEIGHT;
+    // A place in a picture: far below 2^53 and never negative.
+    move |length| (length * scale).round() as usize
+}
 /// The place in such a window: the panel stands at the left edge.
 pub(crate) const TOP: f64 = 140.0;
 const WIDTH: f64 = 780.0;
@@ -62,8 +68,7 @@ struct Place {
 
 impl Place {
     fn of(width: u32, height: u32) -> Option<Self> {
-        let scale = f64::from(height) / MEASURED_HEIGHT;
-        let side = |value: f64| (value * scale).round() as usize;
+        let side = scaled(height);
         Some(Self {
             top: side(TOP),
             width: side(WIDTH).min(usize::try_from(width).ok()?),

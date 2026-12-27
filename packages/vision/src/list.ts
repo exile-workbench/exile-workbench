@@ -6,11 +6,13 @@ import { isAccepted, type NameIndex, type NameMatch } from './name-index.ts';
 import {
   isFull,
   isIn,
+  isOn,
   isUncounted,
   missingUnder,
   namesNoItem,
   titledPlace,
   titleOf,
+  unreadBands,
   type Place,
 } from './panel.ts';
 import { centreY, pxOf, rightOf, type ScreenLine } from './screen-lines.ts';
@@ -39,6 +41,11 @@ const LEVEL_HEAD = /^\W*Level\s*(?<level>[0-9li]{1,2})\s*$/iu;
 /** The halves of a cut row are this near, in heights of the text (measured: 0.6 at most). */
 const CUT_HEIGHTS = 1.6;
 const LEVEL = /\(\s*Level\s*(?<level>[0-9li]{1,2})\s*\)?$/iu;
+
+/** A 1 read as two strokes (`Ilx Protective Alloy`, 27.12.2026), or an 11: nobody can tell. */
+const TWO_STROKES = /^[lIi]{2}$/u;
+/** Something of a name was read: a rune read as letters has two at most. */
+const SOME_NAME = /\p{L}{3}/u;
 
 /** The reader writes `l` and `I` for `1`. */
 const digitsOf = (text: string): number => Number(text.replace(/[lIi]/g, '1'));
@@ -132,7 +139,7 @@ const rowOf = (line: ScreenLine, index: NameIndex): ListRow | null => {
   const level = levelOf(name);
   const read = digitsOf(count);
   // Nothing is offered zero times: the count was misread, and a price times a guessed count is a guessed price.
-  return read === 0
+  return read === 0 || TWO_STROKES.test(count)
     ? { line, count: null, level, match: null, noItem: false }
     : { line, count: read, level, match: matchOf(name, level, index), noItem: false };
 };
@@ -199,6 +206,30 @@ const isWhole = (rows: readonly ListRow[]): boolean => {
 const inOrder = (rows: readonly ListRow[]): readonly ListRow[] =>
   rows.toSorted((a, b) => a.line.y - b.line.y).slice(0, MAX_VISION_ROWS);
 
+/**
+ * The rows whose text was read and does not end at the rows' edge: one per parchment with no other row on it, `?`,
+ * because a name cut or run together with something else (`Orbf`) may be another one's.
+ */
+const unplacedRows = (
+  { lines, bands }: ListScreen,
+  placed: readonly ListRow[],
+  place: Place,
+): readonly ListRow[] =>
+  unreadBands(
+    place,
+    placed.map(({ line }) => line),
+    bands,
+  ).flatMap((band) => {
+    const [line] = lines
+      .filter((read) => isOn(band, read) && read.x < place.left && SOME_NAME.test(read.text))
+      .toSorted((a, b) => rightOf(b) - rightOf(a));
+    if (line === undefined) {
+      return [];
+    }
+    // The labels stand behind the widest row: what runs past the edge would move them all.
+    return [namelessRow({ ...line, w: Math.min(rightOf(line), place.right) - line.x })];
+  });
+
 type ListScreen = {
   readonly lines: readonly ScreenLine[];
   readonly bands: readonly VisionBand[];
@@ -206,26 +237,23 @@ type ListScreen = {
 };
 
 /** The rows under the panel's title, one is enough; null with no title or no row under it that says what it gives: another text may read like the title. */
-const titledList = (
-  { lines, bands, height }: ListScreen,
-  index: NameIndex,
-): ListDecision | null => {
+const titledList = (screen: ListScreen, index: NameIndex): ListDecision | null => {
+  const { lines, bands, height } = screen;
   const title = titleOf(lines);
   if (title === undefined) {
     return null;
   }
   const px = pxOf(height);
   const place = titledPlace(title, px);
-  const rows = inOrder(
-    withWholeGems(lines)
-      .filter((line) => isIn(place, line))
-      .map((line) => withNoItem(titledRow(line, index))),
-  );
-  const boxes = rows.map(({ line }) => line);
-  const isBorneOut = rows.some(({ match, noItem }) => match !== null || noItem);
+  const placed = withWholeGems(lines)
+    .filter((line) => isIn(place, line))
+    .map((line) => withNoItem(titledRow(line, index)));
+  const isBorneOut = placed.some(({ match, noItem }) => match !== null || noItem);
   if (!isBorneOut) {
     return null;
   }
+  const rows = inOrder([...placed, ...unplacedRows(screen, placed, place)]);
+  const boxes = rows.map(({ line }) => line);
   const missing = missingUnder(title, boxes, { bands, px });
   return {
     kind: 'list',

@@ -1,4 +1,4 @@
-// PoE2's Runeshape Combinations panel by what it writes itself: its title, where its rows stand under it, how many of them nobody read, and the rows whose text names no single item: panelLines, titleOf, titledPlace, missingUnder, isFull, namesNoItem, isUncounted. Lengths are measured at 1440 lines of height (27.12.2026).
+// PoE2's Runeshape Combinations panel by what it writes itself: its title, where its rows stand under it, how many of them nobody read, and the rows whose text names no single item: panelLines, titleOf, titledPlace, unreadBands, isOn, missingUnder, isFull, namesNoItem, isUncounted. Lengths are measured at 1440 lines of height (27.12.2026).
 import type { VisionBand, VisionBox, VisionOcrLine } from '@exile-workbench/contracts/vision';
 import { foldName, type NameEntry } from './name-index.ts';
 import { centreY, pxOf, rightOf, screenLines, type ScreenLine } from './screen-lines.ts';
@@ -80,19 +80,24 @@ export const isIn = (place: Place, line: VisionBox): boolean =>
   centreY(line) >= place.top &&
   centreY(line) <= place.bottom;
 
-/** The rows' parchment in `place` with no line read on it. */
-const unreadBands = (
+export const isOn = ({ y, h }: VisionBand, line: VisionBox): boolean =>
+  centreY(line) >= y && centreY(line) <= y + h;
+
+/** The rows' parchment in `place` with none of `rows` on it. */
+export const unreadBands = (
   { top, bottom }: Pick<Place, 'top' | 'bottom'>,
   rows: readonly VisionBox[],
   bands: readonly VisionBand[],
-): number =>
-  bands.filter(({ y, h }) => {
-    const middle = y + h / 2;
-    const isRead = rows.some((row) => centreY(row) >= y && centreY(row) <= y + h);
-    return middle >= top && middle <= bottom && !isRead;
-  }).length;
+): readonly VisionBand[] =>
+  bands.filter((band) => {
+    const middle = band.y + band.h / 2;
+    return middle >= top && middle <= bottom && !rows.some((row) => isOn(band, row));
+  });
 
-/** How many rows from the title down nobody read, `rows` top down: by their parchment, at least one in each gap. */
+/**
+ * How many rows from the title down nobody read, `rows` top down: by their parchment, at least one in each gap. With a
+ * row read where no parchment is seen the parchment is not told right in this picture, and the gaps alone count.
+ */
 export const missingUnder = (
   title: ScreenLine,
   rows: readonly VisionBox[],
@@ -100,7 +105,8 @@ export const missingUnder = (
 ): number => {
   const ys = [title, ...rows].map(centreY);
   const gaps = ys.slice(1).filter((y, i) => y - (ys[i] ?? y) > px(MOST_APART)).length;
-  return Math.max(gaps, unreadBands(titledPlace(title, px), rows, bands));
+  const isSeen = rows.every((row) => bands.some((band) => isOn(band, row)));
+  return Math.max(gaps, isSeen ? unreadBands(titledPlace(title, px), rows, bands).length : 0);
 };
 
 export const isFull = (title: ScreenLine, last: VisionBox | undefined, px: Px): boolean =>

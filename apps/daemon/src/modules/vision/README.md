@@ -13,8 +13,9 @@ This file holds what the code cannot show.
   (`native/vision/src/panel.rs`); those lines carry `panel`. They stand in for the whole picture's only for the list, and only when
   they hold the panel's title: a card may stand half in their place.
 - The program also tells where that panel's rows stand, by their parchment and not by their text (`native/vision/src/rows.rs`, `rows`
-  of its `done` line). A row's parchment with no line read on it, or a gap between two rows with room for one, is a row nobody read:
-  the answer counts it in `missing`, the list is not whole, and the overlay says `1 row not read`.
+  of its `done` line); how bright parchment is it takes from the panel's own ground beside the title. A text on a parchment that does
+  not end at the rows' edge is a `?` with that text. A parchment with no name read on it, or a gap between two rows with room for
+  one, is a row nobody read: the answer counts it in `missing`, the list is not whole, and the overlay says `1 row not read`.
 - `packages/vision` decides (a list, an item or "not sure"), with no price and no I/O.
 - `prices.ts` prices an accepted name from the held poe.ninja passes: `peers.ninja` (PoE2), `peers.ninjaPoe1` (PoE1). It
   touches neither a trade client nor the bank.

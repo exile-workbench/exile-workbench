@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { decideScreen } from './decide.ts';
 import { createNameIndex } from './name-index.ts';
 import { panelLines } from './panel.ts';
+import { rightOf } from './screen-lines.ts';
 import { record } from './vision.testkit.ts';
 
 type Word = readonly [text: string, x: number, w: number];
@@ -68,7 +69,10 @@ const decide = (rows: readonly Read[], bands: readonly VisionBand[], scale = 1) 
       bands: bands.map(({ y, h }) => ({ y: y * scale, h: h * scale })),
     },
     createNameIndex(
-      ['Greater Regal Orb', 'Greater Chaos Orb', 'Greater Exalted Orb'].map((name) => record(name)),
+      [
+        ...['Greater Regal Orb', 'Greater Chaos Orb', 'Greater Exalted Orb', 'Chaos Orb'],
+        ...["Blacksmith's Whetstone", 'Protective Alloy'],
+      ].map((name) => record(name)),
     ),
   );
   if (decision.kind !== 'list') {
@@ -81,6 +85,9 @@ const namesOf = ({ rows }: ReturnType<typeof decide>) =>
 /** Rows of one line as tall as the game draws them, at these places 63 apart. */
 const oneLineRows = (places: readonly number[]): readonly Read[] =>
   places.map((at) => [[['lx Greater Regal Orb', 487, 227]], 218 + at * 63, 21]);
+
+const oneLineBands = (count: number): readonly VisionBand[] =>
+  Array.from({ length: count }, (_, at) => ({ y: 203 + at * 63, h: 52 }));
 
 describe('the rows of the panel', () => {
   it.each([1, 0.5, 1.5])(
@@ -100,6 +107,66 @@ describe('the rows of the panel', () => {
     },
   );
 
+  it('are all three with one letter read far behind the middle one', () => {
+    const rows: readonly Read[] = [
+      [[["6x Blacksmith's Whetstone", 411, 304]], 218, 20],
+      [
+        [
+          ['lx Protective Alloy', 509, 205],
+          ['i', 752, 7],
+        ],
+        279,
+        29,
+      ],
+      [[['lx Chaos Orb', 570, 144]], 344, 20],
+    ];
+    const decision = decide(rows, oneLineBands(3));
+
+    expect(namesOf(decision)).toEqual([
+      "6x Blacksmith's Whetstone",
+      '1x Protective Alloy',
+      '1x Chaos Orb',
+    ]);
+    expect(decision).toMatchObject({ isWhole: true, missing: 0 });
+  });
+
+  const withSecond = (text: string, x: number, w: number) =>
+    decide(ROWS.with(1, [[[text, x, w]], 376, 21]), BANDS);
+
+  it('with a text cut short of the edge are `?` with that text, never a guessed name', () => {
+    const decision = withSecond('3x Greater Chaos', 476, 190);
+
+    expect(namesOf(decision)).toHaveLength(6);
+    expect(decision.rows[1]).toMatchObject({
+      ...{ count: null, match: null },
+      line: { text: '3x Greater Chaos', x: 476, w: 190 },
+    });
+    expect(decision.missing).toBe(0);
+  });
+
+  it('with a stroke read as one more letter of the last word are `?` with that text, and move no label', () => {
+    const decision = withSecond('3x Greater Chaos Orbf', 476, 285);
+
+    expect(decision.rows[1]).toMatchObject({
+      match: null,
+      line: { text: '3x Greater Chaos Orbf' },
+    });
+    expect(rightOf(decision.rows[1]?.line ?? { x: 0, y: 0, w: 0, h: 0 })).toBe(729);
+    expect(decision.missing).toBe(0);
+  });
+
+  it('with nothing but a rune read as a letter are missing', () => {
+    const rune: Read = [[["'to*'", 134, 37]], 376, 21];
+
+    expect(decide(ROWS.with(1, rune), BANDS)).toMatchObject({ isWhole: false, missing: 1 });
+  });
+
+  it('with a count of two strokes are of an unknown count: `Il` was a 1 (27.12.2026)', () => {
+    const rows: readonly Read[] = [[[['Ilx Protective Alloy', 507, 207]], 282, 26]];
+
+    expect(namesOf(decide(rows, []))).toEqual(['nullx Protective Alloy']);
+  });
+
   it.each([0, 1, 2, 3, 4, 5])('say that one is missing when row %d was not read', (lost) => {
     const decision = decide(ROWS.toSpliced(lost, 1), BANDS);
 
@@ -117,9 +184,16 @@ describe('the rows of the panel', () => {
   });
 
   it('two side by side that were not read are two by their parchment', () => {
-    const bands = [0, 1, 2, 3].map((at) => ({ y: 203 + at * 63, h: 52 }));
+    expect(decide(oneLineRows([0, 3]), oneLineBands(4))).toMatchObject({
+      isWhole: false,
+      missing: 2,
+    });
+  });
 
-    expect(decide(oneLineRows([0, 3]), bands)).toMatchObject({ isWhole: false, missing: 2 });
+  it('are told by their gaps alone where a row was read off any parchment', () => {
+    const wrong = [...BANDS.slice(1), { y: 720, h: 52 }];
+
+    expect(decide(ROWS, wrong)).toMatchObject({ isWhole: true, missing: 0 });
   });
 
   it('bright places over the first row and under the panel are none of it', () => {

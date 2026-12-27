@@ -1,16 +1,23 @@
 //! Where the rows of PoE2's Runeshape Combinations panel stand, by their parchment and not by their text: a row the
 //! recogniser did not read is still counted.
-use crate::panel::{HEIGHT, MEASURED_HEIGHT, TOP};
+use crate::panel::{HEIGHT, TOP, scaled};
 use crate::picture::{PIXEL, Picture, luma};
 
 /// The strip of bare parchment between a row's text and its right end, in a window of 1440 lines.
 const LEFT: f64 = 714.0;
 const RIGHT: f64 = 722.0;
-/// Rows are brighter than this, the panel's ground beside and below them is darker (27.12.2026, 41 pictures).
-const PARCHMENT: usize = 138;
-/// A dark stroke across the parchment is lower than this, the ground between two rows is 9 lines or more.
+/// The panel's own ground in that strip, beside the title: the same picture whatever the list holds.
+const GROUND: f64 = 40.0;
+/// Under the title: the first row starts at 198 at the least.
+const FIRST: f64 = 196.0;
+/// Parchment is so many hundredths brighter than that ground, the ground beside and below the rows is not. At 109 no row
+/// too many and none too few in 42 pictures, each at 7 heights, brightness 0.85 to 1.2 and gamma 0.8 to 1.2 (27.12.2026).
+const PARCHMENT: usize = 109;
+/// A dark stroke across the parchment is lower than this.
 const STROKE: f64 = 6.0;
-/// A whole row: 41 to 55 lines of parchment, up to 97 with two lines of text. A row cut by the panel's edge is lower.
+/// Two halves of one row, parted by the seam between its two lines, are 97 together; two rows are 111 at least.
+const TOGETHER: f64 = 98.0;
+/// A whole row is 41 lines of parchment at the least. A row cut by the panel's edge is lower.
 const LOWEST: f64 = 36.0;
 const TALLEST: f64 = 125.0;
 
@@ -23,60 +30,93 @@ pub struct Band {
     pub h: usize,
 }
 
-/// The rows of the panel's place in a window's `picture`, top down; none when the panel is not open there.
+/// The rows of the panel's place in a window's `picture`, top down; of no meaning where the panel is not open.
 pub fn bands(picture: &Picture) -> Vec<Band> {
-    let scale = f64::from(picture.height()) / MEASURED_HEIGHT;
-    // Places of a picture: far below 2^53 and never negative.
-    let side = |value: f64| (value * scale).round() as usize;
+    let side = scaled(picture.height());
+    let strip = strip_of(picture);
+    let ground: Vec<usize> = strip.iter().take(side(GROUND)).copied().collect();
+    let Some(ground) = middle(ground) else {
+        return Vec::new();
+    };
+    let bright = strip
+        .iter()
+        .zip(side(TOP)..)
+        .filter(|(luma, y)| *y >= side(FIRST) && **luma * 100 > ground * PARCHMENT)
+        .map(|(_, y)| Band { y, h: 1 });
+    let whole = joined(bright, |last, next| {
+        next.y - (last.y + last.h) < side(STROKE)
+    });
+    let mut rows = joined(whole, |last, next| {
+        next.y + next.h - last.y <= side(TOGETHER)
+    });
+    rows.retain(|band| (side(LOWEST)..=side(TALLEST)).contains(&band.h));
+    rows
+}
+
+/// The middle luminance of the strip in each line of the panel's place; empty in a window with no room for it.
+fn strip_of(picture: &Picture) -> Vec<usize> {
+    let side = scaled(picture.height());
     let Some(row) = usize::try_from(picture.width())
         .ok()
         .and_then(|width| width.checked_mul(PIXEL))
     else {
         return Vec::new();
     };
-    let strip = side(LEFT) * PIXEL..side(RIGHT) * PIXEL;
-    let bright = picture
+    picture
         .bgra()
         .chunks_exact(row)
-        .enumerate()
         .skip(side(TOP))
         .take(side(HEIGHT))
-        .filter(|(_, line)| {
-            line.get(strip.clone())
-                .and_then(middle)
-                .is_some_and(|middle| middle > PARCHMENT)
-        })
-        .map(|(y, _)| y);
-    let mut bands: Vec<Band> = Vec::new();
-    for y in bright {
-        match bands.last_mut() {
-            Some(band) if y - (band.y + band.h) < side(STROKE) => band.h = y + 1 - band.y,
-            _ => bands.push(Band { y, h: 1 }),
-        }
-    }
-    bands.retain(|band| (side(LOWEST)..=side(TALLEST)).contains(&band.h));
-    bands
+        .map_while(|line| line.get(side(LEFT) * PIXEL..side(RIGHT) * PIXEL))
+        .map_while(|line| middle(line.as_chunks::<PIXEL>().0.iter().map(luma).collect()))
+        .collect()
 }
 
-/// The middle luminance of some pixels: a speck in the strip does not move it.
-fn middle(pixels: &[u8]) -> Option<usize> {
-    let mut lumas: Vec<usize> = pixels.as_chunks::<PIXEL>().0.iter().map(luma).collect();
-    lumas.sort_unstable();
-    lumas.get(lumas.len() / 2).copied()
+/// The bands with each run of neighbours that `are_one` made into one.
+fn joined(
+    bands: impl IntoIterator<Item = Band>,
+    are_one: impl Fn(Band, Band) -> bool,
+) -> Vec<Band> {
+    let mut whole: Vec<Band> = Vec::new();
+    for next in bands {
+        match whole.last_mut() {
+            Some(last) if are_one(*last, next) => last.h = next.y + next.h - last.y,
+            _ => whole.push(next),
+        }
+    }
+    whole
+}
+
+/// The value in the middle: a speck in the strip does not move it.
+fn middle(mut values: Vec<usize>) -> Option<usize> {
+    values.sort_unstable();
+    values.get(values.len() / 2).copied()
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
 
-    /// A window of `height` lines whose panel ground is 130 and its rows, given at 1440 lines, 160.
-    fn found(height: u32, rows: &[(u32, u32)]) -> Option<Vec<(usize, usize)>> {
+    const GREY: u8 = 100;
+    /// The place beside the strip: brighter than any parchment, and none of it.
+    const BESIDE: u8 = 250;
+
+    /// The bands of a window of `height` lines whose ground is `GREY`; `spots` are the top, the height and the grey of
+    /// lighter or darker places in the strip, all at 1440 lines, a later one over an earlier.
+    fn found(height: u32, spots: &[(u32, u32, u8)]) -> Option<Vec<(usize, usize)>> {
         let width = height * 6 / 10;
         let bytes = (0..height)
             .flat_map(|y| {
                 let at = y * 1440 / height;
-                let is_row = rows.iter().any(|(top, h)| (*top..top + h).contains(&at));
-                std::iter::repeat_n(if is_row { 160 } else { 130 }, width as usize * PIXEL)
+                let in_strip = spots
+                    .iter()
+                    .rev()
+                    .find(|(top, h, _)| (*top..top + h).contains(&at))
+                    .map_or(GREY, |(_, _, grey)| *grey);
+                (0..width).flat_map(move |x| {
+                    let is_strip = (714..722).contains(&(x * 1440 / height));
+                    [if is_strip { in_strip } else { BESIDE }; PIXEL]
+                })
             })
             .collect();
         let picture = Picture::new(width, height, bytes)?;
@@ -90,7 +130,12 @@ mod tests {
 
     #[test]
     fn rows_of_one_and_of_two_lines_are_found_at_any_window_height() {
-        let rows = [(204, 96), (312, 96), (528, 52), (592, 52)];
+        let rows = [
+            (204, 96, 120),
+            (312, 96, 120),
+            (528, 52, 120),
+            (592, 52, 120),
+        ];
         assert_eq!(
             found(1440, &rows),
             Some(vec![(204, 96), (312, 96), (528, 52), (592, 52)])
@@ -102,16 +147,68 @@ mod tests {
     }
 
     #[test]
-    fn a_dark_stroke_across_a_row_does_not_part_it() {
-        assert_eq!(found(1440, &[(204, 20), (229, 27)]), Some(vec![(204, 52)]));
+    fn parchment_is_told_by_the_panels_own_ground_not_by_its_brightness() {
+        let row = |grey| found(1440, &[(204, 52, grey)]);
+        assert_eq!(row(GREY + 10), Some(vec![(204, 52)]));
+        assert_eq!(row(GREY + 9), Some(Vec::new()));
+        // The same row where the ground beside the title is brighter too.
+        assert_eq!(
+            found(1440, &[(140, 40, 130), (204, 52, 130)]),
+            Some(Vec::new())
+        );
     }
 
     #[test]
-    fn a_cut_row_a_bright_wall_and_a_place_outside_the_panel_are_no_rows() {
+    fn a_seam_between_the_two_lines_of_a_row_does_not_part_it() {
+        for seam in 6..=9 {
+            assert_eq!(
+                found(1440, &[(204, 96, 120), (249, seam, 90), (312, 52, 120)]),
+                Some(vec![(204, 96), (312, 52)]),
+                "a seam of {seam}"
+            );
+        }
+        // Two rows of one line stand as near and are two.
         assert_eq!(
-            found(1440, &[(60, 52), (204, 20), (300, 300), (1100, 52)]),
+            found(1440, &[(204, 52, 120), (265, 52, 120)]),
+            Some(vec![(204, 52), (265, 52)])
+        );
+    }
+
+    #[test]
+    fn a_cut_row_a_bright_wall_the_title_and_a_place_under_the_panel_are_no_rows() {
+        assert_eq!(
+            found(
+                1440,
+                &[
+                    (150, 20, 120),
+                    (185, 10, 120),
+                    (204, 20, 120),
+                    (330, 300, 120),
+                    (1010, 52, 120)
+                ]
+            ),
             Some(Vec::new())
         );
+        // A bright place beside the title is no part of the row under it.
+        assert_eq!(
+            found(1440, &[(185, 10, 120), (204, 52, 120)]),
+            Some(vec![(204, 52)])
+        );
+    }
+
+    #[test]
+    fn a_dark_speck_in_the_strip_hides_no_row() -> Result<(), String> {
+        let (width, height) = (864usize, 1440usize);
+        let bytes = (0..width * height)
+            .flat_map(|at| {
+                let (x, y) = (at % width, at / width);
+                let is_row = (204..256).contains(&y) && x != 717;
+                [if is_row { 120 } else { GREY }; PIXEL]
+            })
+            .collect();
+        let picture = Picture::new(864, 1440, bytes).ok_or("a picture")?;
+        assert_eq!(bands(&picture), [Band { y: 204, h: 52 }]);
+        Ok(())
     }
 
     #[test]

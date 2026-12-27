@@ -8,10 +8,8 @@ import {
   type NameIndex,
   type NameMatch,
 } from './name-index.ts';
-import { centreX, centreY, type ScreenLine } from './screen-lines.ts';
+import { centreX, centreY, pxOf, type ScreenLine } from './screen-lines.ts';
 import { partialRatio, ratio } from './similarity.ts';
-
-const MEASURED_HEIGHT = 1440;
 
 const HEADERS = ['curiodisplay', 'forbiddenreliquary'] as const;
 const MIN_HEADER = 75;
@@ -264,7 +262,7 @@ const nameOf = (card: Card, screen: Screen, rule: Rule): ItemDecision | NotSure 
 };
 
 export const decideCard = (screen: Screen, index: NameIndex): ItemDecision | NotSure => {
-  const rule: Rule = { index, px: (measured) => (measured * screen.height) / MEASURED_HEIGHT };
+  const rule: Rule = { index, px: pxOf(screen.height) };
   const [card, ...more] = underCursor(cardsOf(screen, rule), screen.cursor);
   if (card === undefined) {
     return notSure('no-card');
