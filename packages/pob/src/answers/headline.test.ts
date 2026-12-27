@@ -1,15 +1,15 @@
 // @layer unit
 // The headline on the corpus builds: damage by skill and kind, the pool that leads, max hits, the names of the tables, four whole texts.
 import { describe, expect, it } from 'vitest';
-import type { BuildFacts, Outputs, PobValue } from '../engine/protocol.ts';
+import type { BuildFacts, PobValue } from '../engine/protocol.ts';
 import {
-  ADDED_OUTPUTS,
   CORPUS,
   buildOf,
   corpusState,
   gem,
   group,
   mainSkill,
+  namesHeld,
 } from './answers.testkit.ts';
 import type { CorpusState } from './answers.testkit.ts';
 import { basisOf } from './basis.ts';
@@ -408,10 +408,7 @@ describe('the tables', () => {
       headlineOf(game, spied, { ...facts, skillGroups: marked });
       return [...spied.names];
     });
-    const held = new Set([
-      ...ADDED_OUTPUTS,
-      ...states.flatMap(({ outputs }: { readonly outputs: Outputs }) => [...outputs.keys()]),
-    ]);
+    const held = namesHeld(states);
 
     expect(new Set(read).size).toBeGreaterThan(50);
     expect([...new Set(read)].filter((name) => !held.has(name))).toEqual([]);
