@@ -151,7 +151,8 @@ const titledRow = (line: ScreenLine, index: NameIndex): ListRow => {
   }
   const name = line.text.trim();
   const level = levelOf(name);
-  const match = matchOf(name, level, index) ?? matchOf(name.replace(LOST_COUNT, ''), level, index);
+  // The count first: with it before a gem's name the level is lost. `Fox Idol` has none and is found as it stands.
+  const match = matchOf(name.replace(LOST_COUNT, ''), level, index) ?? matchOf(name, level, index);
   const count = match !== null && isUncounted(match.entry.names) ? 1 : null;
   return { line, count, level, match, noItem: false };
 };
@@ -200,7 +201,7 @@ const inOrder = (rows: readonly ListRow[]): readonly ListRow[] =>
 
 type ListScreen = { readonly lines: readonly ScreenLine[]; readonly height: number };
 
-/** The rows under the panel's title, one is enough; null with no title or nothing under it. */
+/** The rows under the panel's title, one is enough; null with no title or no row under it that says what it gives: another text may read like the title. */
 const titledList = ({ lines, height }: ListScreen, index: NameIndex): ListDecision | null => {
   const title = titleOf(lines);
   if (title === undefined) {
@@ -214,7 +215,8 @@ const titledList = ({ lines, height }: ListScreen, index: NameIndex): ListDecisi
       .map((line) => withNoItem(titledRow(line, index))),
   );
   const boxes = rows.map(({ line }) => line);
-  return rows.length === 0 ? null : { kind: 'list', rows, isWhole: isWholeUnder(title, boxes, px) };
+  const isBorneOut = rows.some(({ match, noItem }) => match !== null || noItem);
+  return !isBorneOut ? null : { kind: 'list', rows, isWhole: isWholeUnder(title, boxes, px) };
 };
 
 export const decideList = (screen: ListScreen, index: NameIndex): ListDecision | NotSure => {
