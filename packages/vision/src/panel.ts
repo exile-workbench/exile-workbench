@@ -17,8 +17,12 @@ type Px = (measured: number) => number;
 /** The title `Runeshape Combinations` as names are compared, and its first word: the second one is read worse. */
 const TITLE = 'runeshapecombinations';
 const FIRST_WORD = 'runeshape';
-/** The worst reading of the title scored 72, the nearest item name (Rune of Culmination) 68, the nearest first word of one (Escape) 67. */
-const MIN_TITLE = 70;
+/**
+ * Measured over the game's own texts (27.12.2026): the nearest other text, `Recombination`, scores 76.5. Of the first
+ * word the worst reading scores 75, `Runes` 71.4; `Reshape` (87.5) no limit tells from it, so the rows must bear a title out.
+ */
+const MIN_TITLE = 78;
+const MIN_FIRST_WORD = 73;
 const TITLE_TO_EDGE = 440;
 /** How far a row's right edge may lie from its place: a rune's stroke or a speck read as a letter is that wide. */
 const EDGE = 14;
@@ -32,9 +36,11 @@ const FULL = 657;
 /** The line that is the panel's title, however badly it was read; undefined when the panel is not open. */
 export const titleOf = (lines: readonly ScreenLine[]): ScreenLine | undefined =>
   lines.find(({ text }) => {
-    const [first = ''] = text.split(' ');
+    // A speck of the paper may be a word of its own before the title.
+    const first = text.split(' ').find((word) => /\p{L}/u.test(word)) ?? '';
     return (
-      ratio(foldName(text), TITLE) >= MIN_TITLE || ratio(foldName(first), FIRST_WORD) >= MIN_TITLE
+      ratio(foldName(text), TITLE) >= MIN_TITLE ||
+      ratio(foldName(first), FIRST_WORD) >= MIN_FIRST_WORD
     );
   });
 

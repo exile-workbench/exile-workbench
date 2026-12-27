@@ -117,7 +117,8 @@ fn panel_lines(reader: &impl Reader, picture: &Picture) -> Result<Vec<TextLine>,
     })
 }
 
-/// Both reads side by side: the smaller one ends within the time of the whole picture's.
+/// Both reads side by side: the smaller one ends within the time of the whole picture's. It only adds to the whole
+/// picture's lines, so its failure leaves them as they are.
 fn read_lines(
     reader: &(impl Reader + Sync),
     picture: &Picture,
@@ -127,14 +128,11 @@ fn read_lines(
         let panel =
             (game == Some(Game::Poe2)).then(|| scope.spawn(|| panel_lines(reader, picture)));
         let whole = reader.read(picture)?;
-        let panel = panel.map_or(Ok(Vec::new()), |panel| {
-            panel.join().unwrap_or_else(|_| {
-                Err(Failure::new(
-                    ErrorCode::ReaderFailed,
-                    "the read of the panel panicked",
-                ))
-            })
-        })?;
+        // The default is no line: with none of the panel's the rule reads the list from the whole picture's.
+        let panel = match panel.map(|panel| panel.join()) {
+            Some(Ok(Ok(lines))) => lines,
+            Some(Ok(Err(_)) | Err(_)) | None => Vec::new(),
+        };
         Ok(Lines { whole, panel })
     })
 }
@@ -246,19 +244,22 @@ mod tests {
         Word,
         Absent,
         Broken,
+        /// The picture of the window alone: the enlarged panel fails.
+        WholeOnly,
     }
 
     impl Reader for FakeReader {
         fn ready(&self) -> Result<(), Failure> {
             match self {
-                Self::Word | Self::Broken => Ok(()),
+                Self::Word | Self::Broken | Self::WholeOnly => Ok(()),
                 Self::Absent => Err(Failure::new(ErrorCode::NoEnglishOcr, "absent")),
             }
         }
 
-        fn read(&self, _picture: &Picture) -> Result<Vec<TextLine>, Failure> {
+        fn read(&self, picture: &Picture) -> Result<Vec<TextLine>, Failure> {
             self.ready()?;
-            if matches!(self, Self::Broken) {
+            let is_window = picture.width() == 2;
+            if matches!(self, Self::Broken) || (matches!(self, Self::WholeOnly) && !is_window) {
                 return Err(Failure::new(ErrorCode::ReaderFailed, "broken"));
             }
             let area = Area {
@@ -351,6 +352,13 @@ mod tests {
             let ran = ran(SHARP, FakeReader::Word, "", &[&image[..], &of].concat())?;
             assert_eq!(ran.kinds().contains(&"panel"), panel, "{game:?}");
         }
+        Ok(())
+    }
+
+    #[test]
+    fn a_failed_read_of_the_panel_leaves_the_lines_of_the_whole_picture() -> TestResult {
+        let ran = ran(SHARP, FakeReader::WholeOnly, "", &GAME)?;
+        assert_eq!((ran.kinds(), ran.exit), (vec!["words", "done"], 0));
         Ok(())
     }
 

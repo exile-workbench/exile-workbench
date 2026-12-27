@@ -16,8 +16,14 @@ const NAMES = [
   ...['Ire of Aldur', 'Orb of Annulment', "Hedgewitch Assandra's Rune of Wisdom"],
   ...["Gemcutter's Prism", "Glassblower's Bauble", "Lesser Jeweller's Orb", 'Orb of Chance'],
   ...['Orb of Transmutation', 'Orb of Augmentation', "Medved's Saga", 'Greater Regal Orb'],
-  ...['Uncut Skill Gem', 'Uncut Spirit Gem', 'Uncut Spirit Gem (Level 19)', 'Verisium'],
-  ...['Rune of Culmination', 'Ward Rune', 'Pious Quarterstaff'],
+  ...[
+    'Uncut Skill Gem',
+    'Uncut Spirit Gem',
+    'Uncut Spirit Gem (Level 18)',
+    'Uncut Spirit Gem (Level 19)',
+    'Verisium',
+  ],
+  ...['Rune of Culmination', 'Ward Rune', 'Pious Quarterstaff', 'Fox Idol'],
 ] as const;
 const index = () =>
   createNameIndex([
@@ -147,9 +153,29 @@ describe('the rows under the title', () => {
     ]);
   });
 
-  it('a row whose name is not in the data stays `?`: no name is guessed under the title', () => {
-    expect(rowsOf([TITLE, ['IX Rune of Nowhere', 490, 218, 225, 20]])).toEqual([[1, '?']]);
-    expect(rowsOf([TITLE, ['Rune of Nowhere', 520, 218, 195, 20]])).toEqual([[null, '?']]);
+  it('a row whose name is not in the data stays `?` beside a known one: no name is guessed under the title', () => {
+    expect(
+      rowsOf([
+        TITLE,
+        ['IX Rune of Nowhere', 490, 218, 225, 20],
+        ['Rune of Nowhere', 520, 281, 195, 20],
+        ['IX Ire of Aldur', 558, 344, 157, 20],
+      ]),
+    ).toEqual([
+      [1, '?'],
+      [null, '?'],
+      [1, 'Ire of Aldur'],
+    ]);
+  });
+
+  it('a gem with its level keeps that level when its count was lost', () => {
+    expect(rowsOf([TITLE, ['nx Uncut Spirit Gem (Level 19)', 381, 218, 333, 26]])).toEqual([
+      [null, 'Uncut Spirit Gem (Level 19)', 19],
+    ]);
+  });
+
+  it('a name that starts as a lost count does is still that name', () => {
+    expect(rowsOf([TITLE, ['Fox Idol', 620, 218, 95, 20]])).toEqual([[null, 'Fox Idol']]);
   });
 
   it('only a text that ends at the rows’ edge below the title is a row', () => {
@@ -234,6 +260,22 @@ describe('the enlarged lines', () => {
     );
   });
 
+  it.each(['Runes', 'Reshape', 'Runeshape'])(
+    'a stray `%s` over a line that ends at the rows’ edge takes no card away',
+    (stray) => {
+      const card: readonly Read[] = [
+        [stray, 275, 162, 96, 28],
+        ['Nothing known', 555, 281, 160, 20],
+        ['CURIO DISPLAY', 1000, 200, 160, 22],
+        ['WARD RUNE', 1020, 260, 120, 22],
+        ['STACK SIZE: 1/20', 990, 310, 180, 22],
+      ];
+      const screen = { lines: linesOf(card), panel: [], cursor: { x: 1080, y: 290 }, height: 1440 };
+
+      expect(decideScreen('poe2', screen, index()).kind).toBe('item');
+    },
+  );
+
   it('end at their last word: a speck of the paper behind it moves no edge', () => {
     const word = (text: string, x: number, w: number) => ({ text, x, y: 471, w, h: 24 });
     const words = [word('Unique', 579, 78), word('Bow', 668, 47), word(',', 724, 4)];
@@ -257,17 +299,25 @@ describe('the texts', () => {
       'Ruweshape Combimt10Yß',
       'Runeshape Combimttou',
       'Ruweshape CorOimüows',
+      ', Ruæshape Coubimüows',
+      '• 1 Zuneshape',
+      'Runesue icrJimücwc',
     ],
   ])('%s is the title', (text) => {
     expect(isTitle(text)).toBe(true);
   });
 
-  it.each(['Rune of Culmination', 'Open Runeshape Tome', 'Grand Expedition', 'Unique Spear', ''])(
-    '%s is not the title',
-    (text) => {
-      expect(isTitle(text)).toBe(false);
-    },
-  );
+  it.each([
+    'Rune of Culmination',
+    'Open Runeshape Tome',
+    'Grand Expedition',
+    'Runes',
+    'Recombination',
+    ', .',
+    '',
+  ])('%s is not the title', (text) => {
+    expect(isTitle(text)).toBe(false);
+  });
 
   it.each([
     ...['Unique Two Hand Mace', 'Rare Unique Item', 'Very Rare Unique item', 'Verisium Pile'],
