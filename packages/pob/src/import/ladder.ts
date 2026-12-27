@@ -126,7 +126,9 @@ export const fromLadder = async (
     signal,
   );
   const row = answer.ok ? newest(answer.rows) : undefined;
-  if (held !== null && (row === undefined || held.takenAtMs >= Date.parse(row.asOf))) {
+  // A row without a code gives nothing, however new it is.
+  const archivedAtMs = typeof row?.pob === 'string' ? Date.parse(row.asOf) : -Infinity;
+  if (held !== null && held.takenAtMs >= archivedAtMs) {
     return { ok: true, value: { game, ...heldBuild(held) } };
   }
   if (!answer.ok) {

@@ -55,6 +55,14 @@ describe('a player of the store of met players', () => {
     });
   });
 
+  it('is loaded where the newer row of the archive has no code', async () => {
+    const old = { ...HELD, takenAtMs: Date.UTC(2026, 6, 1) };
+    const rows = one().rows.map((row) => ({ ...row, pob: null }));
+    expect(await ask(old, [{ ...one(), rows }])).toMatchObject({
+      value: { text: { text: 'eNpSTORE' } },
+    });
+  });
+
   it('seen in a later state without a code says so', async () => {
     expect(await ask({ ...HELD, changedAtMs: Date.UTC(2026, 11, 27, 9) })).toMatchObject({
       value: {
