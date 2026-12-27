@@ -131,12 +131,7 @@ const workOf =
   (build: PobBuild, asked: Asked, caller: Call): Work =>
   async (context) => {
     const call: Call = { ...caller, signal: context.signal, runId: context.runId };
-    const release = call.items.pin(itemIdsOf(changesIn(asked), call.items));
-    try {
-      return await ranked({ build, asked, call }, context);
-    } finally {
-      release();
-    }
+    return ranked({ build, asked, call }, context);
   };
 
 export const rankCommand: Command = command({
@@ -176,10 +171,12 @@ export const rankCommand: Command = command({
     if (!build.ok) {
       return build;
     }
+    const asked: Asked = { what, by, skip: args.skip_guide };
     return answerOfRun(
       {
         ...{ command: 'rank', args, limit: { ms: LIMIT_MS, from: 'first-row' } },
-        work: workOf(build.value, { what, by, skip: args.skip_guide }, call),
+        pin: () => call.items.pin(itemIdsOf(changesIn(asked), call.items)),
+        work: workOf(build.value, asked, call),
       },
       {
         ...{ waitS, rows, page, text: rankText(call.items.idOf) },
