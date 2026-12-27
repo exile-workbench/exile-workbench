@@ -62,7 +62,8 @@ describe('six long runs at once', () => {
     const works = [2, 3, 4, 5].map((n) => nth(n));
     await Promise.all(works.map(begin));
     await runs.read('r1', { ...now(), cancel: true });
-    await flush();
+    // A new call looks for free places too.
+    await begin(nth(6));
     expect(started(works)).toEqual([1, 1, 1, 0]);
 
     slow.resolve('late');
