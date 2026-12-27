@@ -68,6 +68,8 @@ type CheckIn = {
   readonly vector?: string;
 };
 
+const lowOf = ({ low }: CheckIn): number | null => (low === undefined ? 40 : low);
+
 const check = (c: CheckIn): readonly DbCell[] => [
   c.id,
   c.ts ?? c.id,
@@ -79,11 +81,11 @@ const check = (c: CheckIn): readonly DbCell[] => [
   c.status === undefined ? 'ok' : c.status,
   c.answerV === undefined ? 1 : c.answerV,
   c.rulesV ?? 3,
-  c.low === undefined ? 40 : c.low,
+  lowOf(c),
   c.divine === undefined ? 150 : c.divine,
   1.5,
   c.vector ?? '[]',
-  c.price === undefined ? (c.low === undefined ? 40 : c.low) : c.price,
+  c.price === undefined ? lowOf(c) : c.price,
 ];
 
 describe('graded answer version', () => {

@@ -104,10 +104,10 @@ describe('a price in the unit it reaches', () => {
     await vi.advanceTimersByTimeAsync(0);
     expect(writes).toEqual(['3 chaos']);
 
-    maybeAutoCopy(replyOf(answer), { suggestAutoCopy: true, askedAgain: false }, (text) => {
-      writes.push(text);
-    });
-    expect(writes.at(-1)).toBe('45 exalted');
+    const auto = { suggestAutoCopy: true, askedAgain: false } as const;
+    expect(maybeAutoCopy(replyOf(answer), auto, vi.fn<(text: string) => void>())).toBe(
+      '45 exalted',
+    );
   });
 
   it.each([
