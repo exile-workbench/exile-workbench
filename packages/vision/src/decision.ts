@@ -32,12 +32,14 @@ export type ItemDecision = {
   readonly base: string | null;
 };
 
-/** One row in reading order; `match` null = `?`: its name or its count is not certain. */
+/** One row in reading order; `match` null = `?`: its name is not certain. With a name `count` null = nobody could read it. */
 export type ListRow = {
   readonly line: ScreenLine;
   readonly count: number | null;
   readonly level: number | null;
   readonly match: NameMatch | null;
+  /** The game's own text names no single item: `Unique Ring`, `5x Random Currency`. */
+  readonly noItem: boolean;
 };
 
 export type ListDecision = {

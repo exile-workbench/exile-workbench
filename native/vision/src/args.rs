@@ -1,5 +1,6 @@
-//! The command line: `--game poe1|poe2` or `--image <abs png>`, each
-//! with an optional `--keep-unsure <abs data dir>`, or `--check` alone.
+//! The command line: `--game poe1|poe2` for the game's window, `--image <abs png>` for a picture,
+//! with `--game` a picture of that game's whole window, each with an optional
+//! `--keep-unsure <abs data dir>`, or `--check` alone.
 use crate::output::{ErrorCode, Failure};
 use std::ffi::OsString;
 use std::path::PathBuf;
@@ -33,8 +34,18 @@ impl Game {
 pub enum Source {
     /// The window of the game.
     Window(Game),
-    /// A PNG file, absolute.
-    Image(PathBuf),
+    /// A PNG file, absolute, and the game whose whole window it shows, when it does.
+    Image(PathBuf, Option<Game>),
+}
+
+impl Source {
+    /// The game whose whole window the picture shows.
+    pub fn game(&self) -> Option<Game> {
+        match self {
+            Self::Window(game) => Some(*game),
+            Self::Image(_, game) => *game,
+        }
+    }
 }
 
 /// What the run does.
@@ -53,6 +64,14 @@ pub enum Command {
 
 fn bad(detail: impl Into<String>) -> Failure {
     Failure::new(ErrorCode::BadArgs, detail)
+}
+
+fn game_of(name: &OsString) -> Result<Game, Failure> {
+    match name.to_str() {
+        Some("poe1") => Ok(Game::Poe1),
+        Some("poe2") => Ok(Game::Poe2),
+        _ => Err(bad("--game is poe1 or poe2")),
+    }
 }
 
 fn absolute(flag: &str, value: OsString) -> Result<PathBuf, Failure> {
@@ -89,15 +108,12 @@ pub fn parse(argv: impl IntoIterator<Item = OsString>) -> Result<Command, Failur
             return Err(bad(format!("{flag} given twice")));
         }
     }
+    let game = game.as_ref().map(game_of).transpose()?;
     let source = match (game, image, check) {
         (None, None, true) if keep_unsure.is_none() => return Ok(Command::Check),
-        (Some(game), None, false) => Source::Window(match game.to_str() {
-            Some("poe1") => Game::Poe1,
-            Some("poe2") => Game::Poe2,
-            _ => return Err(bad("--game is poe1 or poe2")),
-        }),
-        (None, Some(image), false) => Source::Image(absolute(IMAGE, image)?),
-        _ => return Err(bad("exactly one of --game, --image and --check")),
+        (Some(game), None, false) => Source::Window(game),
+        (game, Some(image), false) => Source::Image(absolute(IMAGE, image)?, game),
+        _ => return Err(bad("--game, --image or both, or --check alone")),
     };
     let keep_unsure = keep_unsure
         .map(|dir| absolute(KEEP_UNSURE, dir))
@@ -137,7 +153,14 @@ mod tests {
         );
         assert_eq!(
             parsed(&["--image", r"D:\a.png"]),
-            read(Source::Image(PathBuf::from(r"D:\a.png")), None)
+            read(Source::Image(PathBuf::from(r"D:\a.png"), None), None)
+        );
+        assert_eq!(
+            parsed(&["--game", "poe2", "--image", r"D:\a.png"]),
+            read(
+                Source::Image(PathBuf::from(r"D:\a.png"), Some(Game::Poe2)),
+                None
+            )
         );
     }
 
@@ -148,7 +171,7 @@ mod tests {
             &["--game"],
             &["--game", "poe3"],
             &["--game", "poe1", "--game", "poe1"],
-            &["--game", "poe1", "--image", r"D:\a.png"],
+            &["--game", "poe3", "--image", r"D:\a.png"],
             &["--image", "a.png"],
             &["--keep-unsure", r"D:\ew"],
             &["--game", "poe1", "--keep-unsure", "ew"],

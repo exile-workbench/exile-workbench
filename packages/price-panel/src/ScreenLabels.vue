@@ -79,7 +79,7 @@ const box = computed(() => {
 const inward = (style: Readonly<Record<string, string>>): string =>
   'right' in style ? 'flex-row-reverse' : '';
 const mainClass = ({ kind, mark }: ScreenLabel): string => {
-  if (kind === 'waiting') {
+  if (kind === 'waiting' || kind === 'no-item') {
     return 'shrink-0 text-muted-foreground';
   }
   if (kind !== 'priced') {

@@ -273,7 +273,12 @@ describe('POST /vision/read', () => {
   it.each([
     ['a "not sure"', [printed('SOMETHING ELSE', 500, 500), DONE], 'keep\n'],
     ['a flat picture', ['{"error":"bad-picture","detail":"flat"}'], 'keep\n'],
-    ['a list', printedList(TEN_ROWS), 'drop\n'],
+    ['a list with a row nobody could name', printedList(TEN_ROWS), 'keep\n'],
+    [
+      'a list whose rows are named or name no single item',
+      printedList(['5x Random Currency', ...TEN_ROWS.slice(0, 7)]),
+      'drop\n',
+    ],
   ] as const)(
     'with the keeping on says its verdict on %s once, while the program waits (AC14)',
     async (_what, lines, verdict) => {
@@ -286,7 +291,7 @@ describe('POST /vision/read', () => {
       expect(program?.heard).toEqual([verdict]);
       program?.print(verdict === 'keep\n' ? ['{"kept":true}'] : []);
 
-      expect((await answer).kind).toBe(verdict === 'keep\n' ? 'not-sure' : 'list');
+      expect((await answer).kind).toBe(lines.length > 2 ? 'list' : 'not-sure');
       expect(program?.heard).toEqual([verdict]);
     },
   );

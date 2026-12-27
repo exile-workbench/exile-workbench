@@ -19,9 +19,11 @@ type Asked = {
   readonly names: readonly ItemName[];
   /** The unique's base the screen showed, null when it showed none. */
   readonly base: string | null;
+  /** The level the screen showed, null when it showed none. */
+  readonly level: number | null;
 };
 
-type Priced = Pick<VisionNamed, 'price' | 'why' | 'warnings'>;
+type Priced = Pick<VisionNamed, 'price' | 'why' | 'warnings' | 'floor'>;
 export type PriceByName = (game: Game, asked: Asked) => Priced;
 
 type PriceDeps = {
@@ -73,7 +75,7 @@ const poe2Notes = (name: string, part: Part, view: NinjaView): readonly string[]
   ];
 };
 
-const recordOf = (item: ItemName) => ({
+const recordOf = (item: Pick<ItemName, 'refName' | 'tradeTag'>) => ({
   refName: item.refName,
   tradeTag: item.tradeTag,
   // The count of a row is no stack of a copy: its total is the answer's own.
@@ -109,6 +111,27 @@ const withExalted = (priced: Priced, view: NinjaView): Priced => {
     : { ...priced, price: { ...priced.price, exalted: priced.price.chaos / exaltedChaos } };
 };
 
+/** The levels poe.ninja prices of a name the screen showed with none (`Uncut Spirit Gem`), the cheapest; null when it has none of them. */
+const cheapestLevelOf = (name: string, view: NinjaView): string | null => {
+  const lines = view.kind === 'ready' ? Object.entries(view.table.lines) : [];
+  const levels = lines.filter(([line]) => line.startsWith(`${name} (Level `));
+  return levels.toSorted(([, a], [, b]) => a.chaos - b.chaos)[0]?.[0] ?? null;
+};
+
+/** The price of the name itself, else with no level read the least over its levels. */
+const orCheapestLevel = (
+  { item, level }: Pick<Asked, 'level'> & { readonly item: ItemName },
+  view: NinjaView,
+  priced: (item: Parameters<typeof recordOf>[0]) => Priced,
+): Priced => {
+  const own = priced(item);
+  const cheapest =
+    own.price === null && level === null ? cheapestLevelOf(item.refName, view) : null;
+  return cheapest === null
+    ? own
+    : { ...priced({ refName: cheapest, tradeTag: null }), floor: true };
+};
+
 const poe2Price = (
   deps: PriceDeps,
   league: LeagueId,
@@ -122,10 +145,13 @@ const poe2Price = (
   if (asked.item.kind === 'unique' && view.kind === 'ready') {
     return withExalted(poe2Unique(asked.item, asked.base, view), view);
   }
-  const part = ninja.priceExchange(recordOf(asked.item), view);
-  return part.ok
-    ? withExalted(fromPart(part.value, poe2Notes(asked.item.refName, part.value, view)), view)
-    : unpriced(refusalWords(part.error, view));
+  const priced = (item: Parameters<typeof recordOf>[0]): Priced => {
+    const part = ninja.priceExchange(recordOf(item), view);
+    return part.ok
+      ? withExalted(fromPart(part.value, poe2Notes(item.refName, part.value, view)), view)
+      : unpriced(refusalWords(part.error, view));
+  };
+  return orCheapestLevel(asked, view, priced);
 };
 
 const poe1Price = (deps: PriceDeps, league: LeagueId, item: ItemName): Priced => {

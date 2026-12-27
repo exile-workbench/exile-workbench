@@ -4,6 +4,11 @@ import { decideCard, type Screen } from './card.ts';
 import type { ItemDecision, ListDecision, NotSure } from './decision.ts';
 import { decideList } from './list.ts';
 import type { NameIndex } from './name-index.ts';
+import { titleOf } from './panel.ts';
+import type { ScreenLine } from './screen-lines.ts';
+
+/** `panel`: the place of PoE2's reward panel, read once more enlarged; empty when it was not. */
+type ReadScreen = Screen & { readonly panel: readonly ScreenLine[] };
 
 type Decision = ItemDecision | ListDecision | NotSure;
 
@@ -11,8 +16,17 @@ type Decision = ItemDecision | ListDecision | NotSure;
 const refusalOf = (first: NotSure, second: NotSure): NotSure =>
   first.reason === 'no-list' && second.reason !== 'no-card' ? second : first;
 
-export const decideScreen = (game: Game, screen: Screen, index: NameIndex): Decision => {
-  const finders = { card: () => decideCard(screen, index), list: () => decideList(screen, index) };
+/** The enlarged lines are the better ones of an open panel and nothing else: a card may stand half in their place. */
+const listScreenOf = ({ lines, panel, height }: ReadScreen) => ({
+  lines: titleOf(panel) === undefined ? lines : panel,
+  height,
+});
+
+export const decideScreen = (game: Game, screen: ReadScreen, index: NameIndex): Decision => {
+  const finders = {
+    card: () => decideCard(screen, index),
+    list: () => decideList(listScreenOf(screen), index),
+  };
   const [own, other] =
     game === 'poe2'
       ? ([finders.list, finders.card] as const)

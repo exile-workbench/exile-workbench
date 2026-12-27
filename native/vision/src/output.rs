@@ -113,6 +113,8 @@ fn area_members(area: Area) -> serde_json::Map<String, Value> {
 pub enum Line<'a> {
     /// One line of the reader.
     Text(&'a TextLine),
+    /// One line of the panel's place, read enlarged.
+    Panel(&'a TextLine),
     /// The read ended over a picture of `w` x `h`.
     Done {
         /// The picture's width.
@@ -128,17 +130,25 @@ pub enum Line<'a> {
     Error(&'a Failure),
 }
 
+/// The members of a read line: its box and its words.
+fn line_members(line: &TextLine) -> serde_json::Map<String, Value> {
+    let mut members = area_members(line.area());
+    let words = line.words().iter().map(|word| {
+        let mut members = area_members(word.area);
+        members.insert("text".into(), word.text.as_str().into());
+        Value::Object(members)
+    });
+    members.insert("words".into(), words.collect());
+    members
+}
+
 impl Line<'_> {
     fn json(&self) -> Value {
         match self {
-            Self::Text(line) => {
-                let mut members = area_members(line.area());
-                let words = line.words().iter().map(|word| {
-                    let mut members = area_members(word.area);
-                    members.insert("text".into(), word.text.as_str().into());
-                    Value::Object(members)
-                });
-                members.insert("words".into(), words.collect());
+            Self::Text(line) => Value::Object(line_members(line)),
+            Self::Panel(line) => {
+                let mut members = line_members(line);
+                members.insert("panel".into(), true.into());
                 Value::Object(members)
             }
             Self::Done { w, h } => json!({ "done": true, "w": w, "h": h }),
@@ -202,6 +212,7 @@ mod tests {
         .ok_or("a line with words")?;
         let flat = Failure::new(ErrorCode::BadPicture, "the picture is too flat to read");
         assert_eq!(printed(&Line::Text(&line))?, contract_line("list", 0)?);
+        assert_eq!(printed(&Line::Panel(&line))?, contract_line("panel", 0)?);
         assert_eq!(
             printed(&Line::Done { w: 2560, h: 1440 })?,
             contract_line("list", 1)?

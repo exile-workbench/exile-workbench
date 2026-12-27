@@ -15,7 +15,13 @@ export type ReadRefusal = {
 };
 
 export type ScreenRead =
-  | { readonly ok: true; readonly lines: readonly VisionOcrLine[]; readonly height: number }
+  | {
+      readonly ok: true;
+      readonly lines: readonly VisionOcrLine[];
+      /** The reward panel's place read once more, enlarged; its lines stand in `lines` too, as the whole picture gave them. */
+      readonly panel: readonly VisionOcrLine[];
+      readonly height: number;
+    }
   | ReadRefusal;
 
 /** The program's refusals a player can act on; every other code is a program that did not work. */
@@ -47,7 +53,12 @@ const readOf = (lines: readonly VisionProgramLine[], code: number): ScreenRead =
   }
   const read = lines.slice(0, -1).filter((line) => 'words' in line);
   return last !== undefined && 'done' in last && code === 0 && read.length === lines.length - 1
-    ? { ok: true, lines: read, height: last.h }
+    ? {
+        ok: true,
+        lines: read.filter(({ panel }) => panel !== true),
+        panel: read.filter(({ panel }) => panel === true),
+        height: last.h,
+      }
     : failed(`the output has no single end, exit code ${String(code)}`);
 };
 

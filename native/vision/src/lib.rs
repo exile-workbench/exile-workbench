@@ -19,6 +19,8 @@ pub mod ocr;
 #[deny(unsafe_code)]
 pub mod output;
 #[deny(unsafe_code)]
+pub mod panel;
+#[deny(unsafe_code)]
 pub mod picture;
 // Not denied here: the raw Win32 calls (ADR-0012). ew-backup's tests/source_rules.rs checks this list.
 pub mod platform;

@@ -15,12 +15,13 @@ const item = (name: string, more: object = {}) => ({
   warnings: [],
   ...more,
 });
-const row = (text: string, named: object | null) => ({
+const row = (text: string, named: object | null, more: object = {}) => ({
   text,
   box: { x: 100, y: 100, w: 200, h: 22 },
   count: 1,
   level: null,
   item: named,
+  ...more,
 });
 
 const answerOf = (value: object): VisionAnswer => {
@@ -120,6 +121,36 @@ describe('the words of a label', () => {
     ]);
     expect(summaryOf(answer)).toBe('2 of 3 rows without a price');
     expect(summaryOf(listOf([row('1x Mind Rune', item('Mind Rune'))]))).toBeNull();
+  });
+
+  it('a row whose count nobody could read shows the price of one and says so, one with no price only that', () => {
+    const lost = { count: null } as const;
+    const rows = [
+      row('nx Mind Rune', item('Mind Rune'), lost),
+      row('nx Ward Rune', item('Ward Rune', { price: null, why: 'no price known' }), lost),
+    ];
+
+    expect(rowLabels(listOf(rows), 'exalted')).toMatchObject([
+      { kind: 'priced', main: '8 exalted', each: 'for one, count not read', name: 'Mind Rune' },
+      { kind: 'no-price', main: 'no price known', each: null },
+    ]);
+  });
+
+  it('a reward that is no single item says so with its text, and the summary counts it apart from the rows with no price', () => {
+    const noItem = (text: string) => row(text, null, { count: null, noItem: true });
+    const answer = listOf(
+      [noItem('Unique Ring'), noItem('5x Random Currency'), row('1x Rune of Nowhere', null)],
+      { unpriced: 3 },
+    );
+
+    expect(rowLabels(answer, 'chaos')[0]).toEqual({
+      ...{ kind: 'no-item', main: 'no single item', each: null, name: 'Unique Ring' },
+      ...{ notes: [], mark: null },
+    });
+    expect(summaryOf(answer)).toBe('1 of 3 rows without a price, 2 rows with no single item');
+    expect(summaryOf(listOf([noItem('Unique Ring')], { unpriced: 1 }))).toBe(
+      '1 row with no single item',
+    );
   });
 
   it('a gem asked for at any level shows the least it costs, and nothing beside it (R26)', () => {

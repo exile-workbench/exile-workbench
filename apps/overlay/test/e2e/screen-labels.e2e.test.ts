@@ -40,6 +40,7 @@ const recorded = () =>
       filled: VisionAnswerSchema,
       gaps: VisionAnswerSchema,
       gems: VisionAnswerSchema,
+      panel: VisionAnswerSchema,
     }),
     'vision-priced.json',
   );
@@ -74,6 +75,7 @@ const LISTS = {
   filled: () => recorded().filled,
   gaps: () => recorded().gaps,
   gems: () => recorded().gems,
+  panel: () => recorded().panel,
   answeredGems: () => answeredGems(recorded().gems),
 } as const;
 
@@ -191,6 +193,8 @@ const SIZES = [
   // The user's panel, its gems asked for, then answered.
   { name: 'gems-asked', width: 2560, height: 1440, scale: 1, right: 715, list: 'gems' },
   { name: 'gems-priced', width: 2560, height: 1440, scale: 1, right: 715, list: 'answeredGems' },
+  // Every kind of row the panel holds, one with its count lost.
+  { name: 'panel-rows', width: 2560, height: 1440, scale: 1, right: 715, list: 'panel' },
   { name: 'wide-125', width: 2560, height: 1440, scale: 1.25, right: 1500, list: 'gaps' },
   { name: 'hd-100', width: 1920, height: 1080, scale: 1, right: 1100, list: 'filled' },
   { name: 'hd-150', width: 1920, height: 1080, scale: 1.5, right: 1100, list: 'gaps' },

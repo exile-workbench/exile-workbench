@@ -1,10 +1,11 @@
 //! One run of the program over its ports.
-use crate::args::{self, Command, Source};
+use crate::args::{self, Command, Game, Source};
 use crate::keep;
 use crate::output::{ErrorCode, Failure, Line, write_line};
+use crate::panel::Panel;
 use crate::picture::Picture;
 use crate::png;
-use crate::reader::Reader;
+use crate::reader::{Reader, TextLine};
 use crate::window::{Screen, photograph};
 use std::ffi::OsString;
 use std::io::{self, BufRead, Read, Write};
@@ -32,7 +33,7 @@ pub struct Ports<S, R, V, O> {
 }
 
 /// Runs the command line `argv` and answers the exit code.
-pub fn run<S: Screen, R: Reader, V: BufRead, O: Write>(
+pub fn run<S: Screen, R: Reader + Sync, V: BufRead, O: Write>(
     mut ports: Ports<S, R, V, O>,
     argv: impl IntoIterator<Item = OsString>,
     now: SystemTime,
@@ -40,7 +41,7 @@ pub fn run<S: Screen, R: Reader, V: BufRead, O: Write>(
     answer(&mut ports, argv, now).unwrap_or(STDOUT_GONE)
 }
 
-fn answer<S: Screen, R: Reader, V: BufRead, O: Write>(
+fn answer<S: Screen, R: Reader + Sync, V: BufRead, O: Write>(
     ports: &mut Ports<S, R, V, O>,
     argv: impl IntoIterator<Item = OsString>,
     now: SystemTime,
@@ -65,7 +66,7 @@ fn answer<S: Screen, R: Reader, V: BufRead, O: Write>(
         Ok(picture) => picture,
         Err(failure) => return print_error(&mut ports.stdout, &failure),
     };
-    let exit = read(ports, &picture)?;
+    let exit = read(ports, &picture, source.game())?;
     match keep_unsure {
         // `done` and `bad-picture` wait for the verdict, a reader that failed has nothing to judge.
         Some(data_dir) if exit != ErrorCode::ReaderFailed.exit() => {
@@ -90,7 +91,7 @@ fn print_error(out: &mut impl Write, failure: &Failure) -> io::Result<u8> {
 fn take(screen: &impl Screen, source: &Source) -> Result<Picture, Failure> {
     match source {
         Source::Window(game) => photograph(screen, *game),
-        Source::Image(path) => {
+        Source::Image(path, _) => {
             let bytes = std::fs::read(path).map_err(|error| {
                 // The kind only: the message of some errors names the path.
                 Failure::new(
@@ -104,10 +105,45 @@ fn take(screen: &impl Screen, source: &Source) -> Result<Picture, Failure> {
     }
 }
 
+/// What was read: the whole picture, then the panel's place of a PoE2 window once more, enlarged.
+struct Lines {
+    whole: Vec<TextLine>,
+    panel: Vec<TextLine>,
+}
+
+fn panel_lines(reader: &impl Reader, picture: &Picture) -> Result<Vec<TextLine>, Failure> {
+    Panel::cut(picture).map_or(Ok(Vec::new()), |panel| {
+        Ok(panel.in_window(&reader.read(&panel.picture)?))
+    })
+}
+
+/// Both reads side by side: the smaller one ends within the time of the whole picture's.
+fn read_lines(
+    reader: &(impl Reader + Sync),
+    picture: &Picture,
+    game: Option<Game>,
+) -> Result<Lines, Failure> {
+    std::thread::scope(|scope| {
+        let panel =
+            (game == Some(Game::Poe2)).then(|| scope.spawn(|| panel_lines(reader, picture)));
+        let whole = reader.read(picture)?;
+        let panel = panel.map_or(Ok(Vec::new()), |panel| {
+            panel.join().unwrap_or_else(|_| {
+                Err(Failure::new(
+                    ErrorCode::ReaderFailed,
+                    "the read of the panel panicked",
+                ))
+            })
+        })?;
+        Ok(Lines { whole, panel })
+    })
+}
+
 /// Judges the picture, then reads it: its lines and `done`, or one `error`.
-fn read<S, R: Reader, V, O: Write>(
+fn read<S, R: Reader + Sync, V, O: Write>(
     ports: &mut Ports<S, R, V, O>,
     picture: &Picture,
+    game: Option<Game>,
 ) -> io::Result<u8> {
     let lines = if picture.is_flat() {
         Err(Failure::new(
@@ -115,12 +151,15 @@ fn read<S, R: Reader, V, O: Write>(
             "the picture is too flat to read",
         ))
     } else {
-        ports.reader.read(picture)
+        read_lines(&ports.reader, picture, game)
     };
     match lines {
         Ok(lines) => {
-            for line in &lines {
+            for line in &lines.whole {
                 write_line(&mut ports.stdout, &Line::Text(line))?;
+            }
+            for line in &lines.panel {
+                write_line(&mut ports.stdout, &Line::Panel(line))?;
             }
             let (w, h) = (picture.width(), picture.height());
             write_line(&mut ports.stdout, &Line::Done { w, h })?;
@@ -251,7 +290,7 @@ mod tests {
             self.lines
                 .iter()
                 .filter_map(|line| {
-                    ["words", "done", "ready", "kept", "error"]
+                    ["panel", "words", "done", "ready", "kept", "error"]
                         .into_iter()
                         .find(|kind| line.get(kind).is_some())
                 })
@@ -291,12 +330,27 @@ mod tests {
     #[test]
     fn a_read_prints_its_lines_then_done_with_the_size_and_exits_0() -> TestResult {
         let ran = ran(SHARP, FakeReader::Word, "keep\n", &GAME)?;
-        assert_eq!(ran.kinds(), ["words", "done"]);
+        assert_eq!(ran.kinds(), ["words", "panel", "done"]);
         assert_eq!(
             ran.lines.last(),
             Some(&json!({ "done": true, "w": 2, "h": 1 }))
         );
         assert_eq!((ran.exit, ran.stdin_left), (0, 5));
+        Ok(())
+    }
+
+    #[test]
+    fn the_panel_is_read_once_more_only_where_the_picture_is_a_poe2_window() -> TestResult {
+        let data = tempfile::tempdir()?;
+        let file = data.path().join("a.png");
+        let picture = Picture::new(2, 1, vec![0, 0, 0, 0, 255, 255, 255, 0]).ok_or("a picture")?;
+        std::fs::write(&file, png::encode(&picture)?)?;
+        let image = ["--image", file.to_str().ok_or("a UTF-8 temp folder")?];
+        for (game, panel) in [(None, false), (Some("poe1"), false), (Some("poe2"), true)] {
+            let of = game.map_or(Vec::new(), |game| vec!["--game", game]);
+            let ran = ran(SHARP, FakeReader::Word, "", &[&image[..], &of].concat())?;
+            assert_eq!(ran.kinds().contains(&"panel"), panel, "{game:?}");
+        }
         Ok(())
     }
 
@@ -343,11 +397,11 @@ mod tests {
     #[test]
     fn only_the_verdict_keep_writes_the_picture() -> TestResult {
         let (ran, files) = kept(SHARP, FakeReader::Word, "keep\n")?;
-        assert_eq!(ran.kinds(), ["words", "done", "kept"]);
+        assert_eq!(ran.kinds(), ["words", "panel", "done", "kept"]);
         assert_eq!((ran.exit, files), (0, 1));
         for verdict in ["", "drop\n", "KEEP\n", "keep it\n", "\nkeep\n"] {
             let (ran, files) = kept(SHARP, FakeReader::Word, verdict)?;
-            assert_eq!(ran.kinds(), ["words", "done"], "{verdict:?}");
+            assert_eq!(ran.kinds(), ["words", "panel", "done"], "{verdict:?}");
             assert_eq!((ran.exit, files), (0, 0), "{verdict:?}");
         }
         Ok(())
@@ -372,7 +426,7 @@ mod tests {
         let dir = data.path().to_str().ok_or("a UTF-8 temp folder")?;
         let argv = ["--game", "poe2", "--keep-unsure", dir];
         let ran = ran(SHARP, FakeReader::Word, "keep\n", &argv)?;
-        assert_eq!(ran.kinds(), ["words", "done", "error"]);
+        assert_eq!(ran.kinds(), ["words", "panel", "done", "error"]);
         let error = ran.lines.last().ok_or("three lines")?;
         assert_eq!(error["error"], "keep-failed");
         assert!(!error["detail"].to_string().contains("vision"));
