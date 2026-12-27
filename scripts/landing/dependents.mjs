@@ -45,6 +45,7 @@ export const dependentsOf = ({ all, configs, graph }, touched) => {
   ]);
   const changed = new Set(seen.map((f) => ownerOf(all, f)));
   const others = all.filter((w) => users.has(w) && !changed.has(w));
+  const names = others.length === 0 ? 'none' : others.map((w) => w.dir).join(', ');
   const owners = configs.map((config) => ({ config, owner: ownerOf(all, config) }));
   return {
     // The root's own program, the scripts and the test kit, is in no package: it goes with every change somebody may import.
@@ -52,6 +53,6 @@ export const dependentsOf = ({ all, configs, graph }, touched) => {
       .filter(({ owner }) => (owner === undefined ? seen.length > 0 : users.has(owner)))
       .map(({ config }) => config),
     untyped: others.filter((w) => !owners.some(({ owner }) => owner === w)).map((w) => w.dir),
-    line: `touched: types of ${String(others.length)} dependents checked: ${others.map((w) => w.dir).join(', ') || 'none'}`,
+    line: `touched: types of ${String(others.length)} dependents checked: ${names}`,
   };
 };

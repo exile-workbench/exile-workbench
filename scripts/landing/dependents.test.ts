@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { dependentsOf } from './dependents.mjs';
 import { readGraph } from './read-graph.mjs';
 
-const all = [
+const packages = () => [
   { dir: 'apps/daemon', name: '@x/daemon', uses: ['@x/vision'] },
   { dir: 'apps/daemon/hub', name: '@x/hub', uses: ['@x/ui'] },
   { dir: 'packages/ui', name: '@x/ui', uses: [] },
@@ -12,7 +12,7 @@ const all = [
   { dir: 'tools/corpus', name: '@x/corpus', uses: [] },
   { dir: 'tools/grade', name: '@x/grade', uses: ['@x/vision'] },
 ];
-const configs = [
+const projects = (): readonly string[] => [
   'apps/daemon/hub/tsconfig.json',
   'apps/daemon/tsconfig.json',
   'packages/pob/tsconfig.json',
@@ -22,12 +22,18 @@ const configs = [
   'tools/grade/tsconfig.json',
   'tsconfig.json',
 ];
-const texts = new Map([
-  ['packages/pob/test/kit.testkit.ts', "import { c } from '../../../tools/corpus/src/c.ts';\n"],
-  ['apps/daemon/build.ts', "import { step } from '../../scripts/step.mjs';\n"],
-]);
-const tree = { all, configs, graph: readGraph({ texts, packages: new Map() }) };
-const of = (...touched: readonly string[]) => dependentsOf(tree, touched);
+const planted = () => {
+  const texts = new Map([
+    ['packages/pob/test/kit.testkit.ts', "import { c } from '../../../tools/corpus/src/c.ts';\n"],
+    ['apps/daemon/build.ts', "import { step } from '../../scripts/step.mjs';\n"],
+  ]);
+  return {
+    all: packages(),
+    configs: projects(),
+    graph: readGraph({ texts, packages: new Map() }),
+  };
+};
+const of = (...touched: readonly string[]) => dependentsOf(planted(), touched);
 
 describe('whose types a change can break', () => {
   it('the packages that depend on the changed one, each named, with its own projects and the root one', () => {
@@ -81,9 +87,11 @@ describe('whose types a change can break', () => {
   });
 
   it('a dependent without a tsconfig.json is handed over by name', () => {
-    const bare = { ...tree, configs: configs.filter((c) => !c.startsWith('tools/grade/')) };
+    const configs = projects().filter((c) => !c.startsWith('tools/grade/'));
 
-    expect(dependentsOf(bare, ['packages/vision/src/decide.ts']).untyped).toEqual(['tools/grade']);
+    expect(
+      dependentsOf({ ...planted(), configs }, ['packages/vision/src/decide.ts']).untyped,
+    ).toEqual(['tools/grade']);
   });
 });
 
@@ -98,15 +106,15 @@ describe('a change that is checked in every project, with the reason', () => {
     { file: 'packages/gone/src/x.ts', why: 'packages/gone/src/x.ts is in no package' },
   ])('$file', ({ file, why }) => {
     expect(of(file)).toEqual({
-      configs,
+      configs: projects(),
       untyped: [],
       line: `touched: types of all 8 tsconfig.json files checked: ${why}`,
     });
   });
 
   it('a graph with no package in it is no "nobody depends on it"', () => {
-    expect(dependentsOf({ ...tree, all: [] }, ['packages/vision/src/decide.ts']).configs).toEqual(
-      configs,
-    );
+    expect(
+      dependentsOf({ ...planted(), all: [] }, ['packages/vision/src/decide.ts']).configs,
+    ).toEqual(projects());
   });
 });
