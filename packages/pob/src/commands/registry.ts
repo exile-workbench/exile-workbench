@@ -17,6 +17,7 @@ import { outfitCommand } from './outfit.ts';
 import { planCommand } from './plan.ts';
 import { priceCommand } from './price.ts';
 import { showCommand } from './show.ts';
+import { stateCommand } from './state.ts';
 import { rankCommand } from './rank.ts';
 import { runCommand } from './read-run.ts';
 import { saveCommand } from './save.ts';
@@ -45,6 +46,7 @@ export const COMMANDS: readonly Command[] = [
   defenceCommand,
   carryCommand,
   guideCommand,
+  stateCommand,
   charactersCommand,
   saveCommand,
   exportCommand,
@@ -71,6 +73,7 @@ export const POB_COMMANDS: readonly PobCommand[] = [
   defenceCommand.listed,
   carryCommand.listed,
   guideCommand.listed,
+  stateCommand.listed,
   charactersCommand.listed,
   saveCommand.listed,
   exportCommand.listed,

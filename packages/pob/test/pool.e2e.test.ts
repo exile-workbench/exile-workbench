@@ -70,6 +70,7 @@ const callAll = async (
   await call('listing', { item_id: await stored(listings, seenListing({}, game)) });
   await call('price', { text: ring(game), game });
   await call('guide', { build_id: id, guide_build_id: other });
+  await call('state', { build_id: id, state_build_id: other });
   await call('save', { build_id: id, name: 'kept' });
   await call('export', { build_id: id });
   await call('why', { build_id: id, output: 'Life' });

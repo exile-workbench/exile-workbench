@@ -73,6 +73,7 @@ describe('every command but save', () => {
           await run('defence', one);
           await run('carry', { ...one, from_build_id: other });
           await run('guide', { ...one, guide_build_id: other });
+          await run('state', { ...one, state_build_id: other });
           await run('characters', { game: 'poe2' });
           // Its code is too long for an answer, so `export` writes a file too.
           const long = await made('load', { xml: xmlOf('p1-perforate') });

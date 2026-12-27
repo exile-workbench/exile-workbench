@@ -4,7 +4,8 @@ import { gem, group, mainSkill } from '../answers/answers.testkit.ts';
 import { equippedItem } from '../engine/equipped-item.testkit.ts';
 import type { BuildFacts, ConfigOption } from '../engine/protocol.ts';
 import { playedLines, type Lines } from './lines.testkit.ts';
-import { propose } from './proposal.ts';
+import { fakePool } from '../commands/pool.testkit.ts';
+import { carryOver, carryRows, propose } from './proposal.ts';
 
 const option = (name: string): ConfigOption => ({
   ...{ name, label: name, section: 'Combat', type: 'check', choices: [] },
@@ -29,7 +30,9 @@ const state = (word: 'on' | 'off', name: 'Spark' | 'Arc'): Partial<BuildFacts> =
 const ask = async (t: Lines, now: Awaited<ReturnType<Lines['add']>>) => {
   const line = (await t.lines.lineOf(now.build.id)) ?? '';
   const done = await propose({ line, now }, { ...t, nowMs: t.nowMs }, t.call);
-  return done.ok ? { ...done.value, text: done.value.rows.join('\n') } : done.error;
+  return done.ok
+    ? { ...done.value, text: [...done.value.rows, ...done.value.numbers].join('\n') }
+    : done.error;
 };
 
 const twoBuilds = async (t: Lines) => {
@@ -88,6 +91,41 @@ describe('the proposal', () => {
     expect(text).toContain(`Not carried over from ${earlier.build.id}:`);
   });
 
+  it('tells which skill did not go to the weapon set of the others, as nothing refuses it', async () => {
+    const told = 'not on weapon set 2: Eviscerate (Main Hand weapon is not usable with this skill)';
+    const t = playedLines({ told: [told] });
+    const on = (weaponSets: readonly number[]) => ({
+      skillGroups: [{ ...group([gem('Spark')]), weaponSets }],
+    });
+    const earlier = await t.add('saved', 'file', { facts: on([2]) });
+    const { id } = earlier.build;
+    const now = await t.add('fresh', 'import', { facts: on([1, 2]), from: id });
+    const inUse = (read: typeof now, set: number) => ({
+      ...read,
+      build: {
+        ...read.build,
+        xml: read.build.xml.replace('<Played', `<Items weaponSet="${String(set)}"/><Played`),
+      },
+    });
+    const { xml } = inUse(earlier, 2).build;
+    const kept = { id, label: earlier.build.label, atMs: 0, xml };
+    const call = {
+      ...t.call,
+      engines: fakePool(async (request, { signal }) => {
+        const known = { ...request, xml: earlier.build.xml };
+        const reply = await t.call.engines.ask(
+          'poe2',
+          request.op === 'measure' ? { ...request, ...known } : request,
+          { signal },
+        );
+        return reply;
+      }),
+    };
+    const done = await carryOver({ earlier: kept, now: inUse(now, 1) }, t.make, call);
+    expect(done).toMatchObject({ ok: true, value: { told: [told], leftOut: [] } });
+    expect(done.ok ? carryRows(done.value) : []).toContain(`- measured with: ${told}`);
+  });
+
   it('gives an earlier build that is held no more its id back', async () => {
     const t = playedLines({ options });
     const { earlier, now } = await twoBuilds(t);
@@ -115,7 +153,7 @@ describe('the proposal', () => {
       build: null,
       rows: [
         `No earlier state: no file, change or carry stands in the line of ${alone.build.id}, so nothing is proposed`,
-        'Set with `change` what an import lacks: the main skill, the flasks, the enemy and the conditions of the config. Bandit, major and minor pantheon are not known unless the JSON named them',
+        'Set with `change` what an import lacks: the main skill, the flasks, the enemy and the conditions of the config. Bandit, major and minor pantheon are not known unless the JSON named them. Then name that build with `state`: each later `load` of this character gives it to a second build',
       ],
     });
     const { now } = await twoBuilds(t);

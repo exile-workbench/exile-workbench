@@ -1,7 +1,7 @@
 // What was chosen for the skills of an earlier build goes over to a newer one of the line: the main skill, weapon sets, part, stages, minion, second effect, what is switched off. A group is found by its active skill, never by its place.
 import type { Game } from '@exile-workbench/contracts';
 import { parseBuildXml } from '../builds/build-id.ts';
-import { allSkillsTo } from '../changes/build-words.ts';
+import { ALL_SKILLS, allSkillsTo } from '../changes/build-words.ts';
 import type { AskedChange } from '../changes/change.ts';
 import { skillId } from '../commands/skills.ts';
 import { listOf } from '../commands/words.ts';
@@ -128,7 +128,7 @@ const setsText = (sets: SkillWeaponSets | null): string =>
   sets === null ? 'none' : sets.map(String).join(' and ');
 
 /** The weapon set in use, which the facts do not name. PoB reads an absent one as the first (`loadWeaponSet` in vendor/pob2/src/Classes/ItemsTab.lua). */
-const setInUse = ({ xml }: CarrySide): 1 | 2 | null => {
+export const setInUse = ({ xml }: Pick<CarrySide, 'xml'>): 1 | 2 | null => {
   const root = parseBuildXml(xml);
   const items = root.ok ? childNamed(root.value, 'Items') : undefined;
   if (items === undefined) {
@@ -154,6 +154,36 @@ const stayedInUse = ({ earlier, now }: SkillsAsk, pairs: Pairs): readonly string
   ];
 };
 
+/** The skills chosen for one set alone. */
+const isOn = (group: SkillGroup, set: 1 | 2): boolean =>
+  group.enabled && setsText(setsOf(group)) === String(set);
+
+/**
+ * The weapon set the earlier build had every skill on that can run there, null when it had not, or when that set is in
+ * use here already: a new skill runs on it then without a change.
+ */
+const setOfAll = ({ earlier, now }: SkillsAsk, pairs: Pairs): 1 | 2 | null => {
+  const [was, is] = [setInUse(earlier), setInUse(now)];
+  if (was === null || is === null || was === is) {
+    return null;
+  }
+  const open = pairs.filter(({ mine }) => setsOf(mine)?.length === 2);
+  const isAll =
+    open.some(({ theirs }) => isOn(theirs, was)) && !open.some(({ theirs }) => isOn(theirs, is));
+  return isAll ? was : null;
+};
+
+const carryAllSkills = ({ now }: SkillsAsk, set: 1 | 2): Carry => {
+  const item: CarriedItem = {
+    change: { kind: 'weapon-sets', skill: ALL_SKILLS, sets: [set] },
+    name: 'Weapon set of every skill that can run there',
+    now: `set ${String(setInUse(now))} in use`,
+    then: `set ${String(set)}`,
+    mark: null,
+  };
+  return { changes: [item], leftOut: [] };
+};
+
 const carryWeaponSets = (ask: SkillsAsk, pairs: Pairs): Carry => {
   const ofGroup = ({ mine, theirs }: Pair): readonly CarriedItem[] => {
     const [before, after] = [setsOf(theirs), setsOf(mine)];
@@ -165,9 +195,13 @@ const carryWeaponSets = (ask: SkillsAsk, pairs: Pairs): Carry => {
     const ends = { now: setsText(after), then: setsText(before) };
     return [{ change, name: `Weapon sets of ${name}`, ...ends, mark: null }];
   };
-  return ask.game === 'poe1'
-    ? NOTHING
-    : { changes: pairs.flatMap(ofGroup), leftOut: stayedInUse(ask, pairs) };
+  if (ask.game === 'poe1') {
+    return NOTHING;
+  }
+  const all = setOfAll(ask, pairs);
+  return all === null
+    ? { changes: pairs.flatMap(ofGroup), leftOut: stayedInUse(ask, pairs) }
+    : carryAllSkills(ask, all);
 };
 
 type Choice = Omit<Extract<AskedChange, { readonly kind: 'skill-choices' }>, 'kind'>;

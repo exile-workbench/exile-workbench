@@ -74,6 +74,7 @@ Then give the assistant a build: the path of a Path of Building `.xml` file, or 
 | `pob_change`       | Keep a change as a new build                                                             |
 | `pob_carry`        | Take config, main skill and flasks over from an earlier build                            |
 | `pob_guide`        | Remember the guide a character follows                                                   |
+| `pob_state`        | Remember how a character is played: each later import of it gets that state              |
 | `pob_run`          | Read the rest of a long measurement                                                      |
 | `pob_save`         | Write a build to a file that Path of Building opens                                      |
 | `pob_export`       | Give its export code                                                                     |

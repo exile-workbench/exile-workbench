@@ -280,6 +280,53 @@ describe('the carry of skills', () => {
     expect(left(2, [1, 2], ['main-skill'])).toEqual([]);
   });
 
+  it('puts every skill on the set all of them had, a new one too, in one change', () => {
+    const text = (weaponSet: number): string =>
+      `<PathOfBuilding2><Items weaponSet="${String(weaponSet)}"/></PathOfBuilding2>`;
+    const [spark, orb] = [[gem('Spark')], [gem('Orb')]] as const;
+    const earlier = (orbOn: readonly number[]) => ({
+      skillGroups: [
+        at(1, spark, { weaponSets: [2] }),
+        at(2, orb, { weaponSets: orbOn }),
+        // It cannot run on set 2: neither can it now.
+        at(3, [gem('Eviscerate')], { weaponSets: [1] }),
+      ],
+    });
+    const now = {
+      skillGroups: [
+        at(1, [gem('Arc')], { weaponSets: [1, 2] }),
+        at(2, orb, { weaponSets: [1, 2] }),
+        at(3, spark, { weaponSets: [1, 2] }),
+        at(4, [gem('Eviscerate')], { weaponSets: [1] }),
+      ],
+    };
+    const plan = (orbOn: readonly number[], used: readonly [number, number]) =>
+      planOf({
+        ...{ earlier: earlier(orbOn), now, parts: ['weapon-sets'] },
+        texts: [text(used[0]), text(used[1])],
+      });
+    // An aura that reserves on both sets runs on the one in use.
+    for (const orbOn of [[2], [1, 2]]) {
+      expect(plan(orbOn, [2, 1])).toEqual({
+        changes: [
+          {
+            change: { kind: 'weapon-sets', skill: 'all', sets: [2] },
+            ...{ name: 'Weapon set of every skill that can run there', mark: null },
+            ...{ now: 'set 1 in use', then: 'set 2' },
+          },
+        ],
+        leftOut: [],
+      });
+    }
+    const one = { kind: 'weapon-sets', skill: '#3.1', sets: [2] } as const;
+    // He kept one on set 1, or the set in use is the same: each goes by itself.
+    expect(plan([1], [2, 1]).changes.map(({ change }) => change)).toEqual([
+      { kind: 'weapon-sets', skill: '#2.1', sets: [1] },
+      one,
+    ]);
+    expect(plan([1, 2], [1, 1]).changes.map(({ change }) => change)).toEqual([one]);
+  });
+
   it('switches gems and groups that were off, and knows them though PoB lists no skill of them', () => {
     const earlier = {
       skillGroups: [

@@ -50,6 +50,8 @@ type Played = {
   /** PoB refuses a list that holds a change of this kind. */
   readonly refuses?: string;
   readonly after?: Partial<BuildFacts>;
+  /** What the engine tells of the changes it made. */
+  readonly told?: readonly string[];
 };
 
 type Files = Parameters<typeof createBuildStore>[0];
@@ -119,7 +121,7 @@ type Maker = Omit<Played, 'options'> & {
 };
 
 const makerOf =
-  ({ refuses, after = {}, texts, hold, tried }: Maker): MakeChange =>
+  ({ refuses, after = {}, told = [], texts, hold, tried }: Maker): MakeChange =>
   async ({ build, measured: { facts: before } }, changes) => {
     await Promise.resolve();
     tried.push(changes.map(({ kind }) => kind));
@@ -131,7 +133,10 @@ const makerOf =
     texts.set(xml, { game: build.game, facts });
     const source = { kind: 'change', parent: build.id, changes: [] } as const;
     const held = async (): Promise<Read> => hold(xml, source, `${build.label}, carried`);
-    return { ok: true, value: { facts, hold: async () => ({ ok: true, value: await held() }) } };
+    return {
+      ok: true,
+      value: { facts, told, hold: async () => ({ ok: true, value: await held() }) },
+    };
   };
 
 export const playedLines = ({ options = [], ...played }: Played = {}): Lines => {

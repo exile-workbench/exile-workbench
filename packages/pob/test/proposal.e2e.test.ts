@@ -160,6 +160,44 @@ describe('one support changed', () => {
   );
 });
 
+describe('every skill on one weapon set', () => {
+  // The seam is what PoB moves for `all`: no fake knows where a skill can run.
+  it(
+    'is carried whole: a new skill of the character goes there too, and the config with it',
+    async () => {
+      await onEngine('pob2', async (ask) => {
+        const { join, proposed } = linesOn(ask);
+        const his = await character(ask, 'Pierce I');
+        const before = await gapsIn(ask, 'poe2', his);
+        const state: readonly Change[] = [
+          { kind: 'config', option: 'enemyIsBoss', value: 'Uber' },
+          { kind: 'weapon-sets', group: 'all', sets: [2] },
+        ];
+        await join(await playedOn(ask, before.made, state), 'file');
+        const skills = [...his.skills, gem('Flameblast')];
+        const after = await gapsIn(ask, 'poe2', { ...his, skills });
+        const setsOf = ({ measured: { facts } }: Read) =>
+          facts.skillGroups
+            .filter(({ skills: [name = ''] }) => ['Incinerate', 'Flameblast'].includes(name))
+            .map(({ weaponSets }) => weaponSets);
+        const now = await join(after.made.xml, 'import');
+        expect(setsOf(now)).toEqual([
+          [1, 2],
+          [1, 2],
+        ]);
+
+        const proposal = await proposed(now);
+        const second = secondOf(proposal);
+        expect(setsOf(second)).toEqual([[2], [2]]);
+        expect(second.measured.facts.config.input.get('enemyIsBoss')).toBe('Uber');
+        expect(proposal.rows.join('\n')).toMatch(
+          /- measured with: on weapon set 2 now: .*Flameblast/u,
+        );
+      });
+    },
+    ENGINE_MS,
+  );
+});
 describe('a PoE1 character again', () => {
   it(
     'keeps bandit and pantheon, with no earlier state they are named',
