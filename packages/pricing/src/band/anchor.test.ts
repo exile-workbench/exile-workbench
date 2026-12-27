@@ -1,12 +1,18 @@
 // @layer unit. The strict anchor decision, its band and its quorum.
+import { ChaosSchema } from '@exile-workbench/contracts';
 import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { anchorApplies, anchorBelowQuorum, applyAnchor, type RelaxedBand } from './anchor.ts';
 
+const chaosBand = (low: number, high: number) => ({
+  low: ChaosSchema.parse(low),
+  high: ChaosSchema.parse(high),
+});
+
 const okBand = (low: number, high: number): RelaxedBand => ({
   status: 'ok',
   stale: false,
-  band: { low, high },
+  band: chaosBand(low, high),
 });
 
 /** The cheapest ask at `factor` times the low, multiplied in the test. */
@@ -23,10 +29,10 @@ describe('anchorApplies', () => {
   it('needs an ok or stale page with a band and at least one stranger ask', () => {
     expect(anchorApplies([], okBand(1, 3))).toBe(false);
     expect(
-      anchorApplies([5], { status: 'insufficient_data', stale: false, band: { low: 1, high: 3 } }),
+      anchorApplies([5], { status: 'insufficient_data', stale: false, band: chaosBand(1, 3) }),
     ).toBe(false);
     expect(
-      anchorApplies([5], { status: 'insufficient_data', stale: true, band: { low: 1, high: 3 } }),
+      anchorApplies([5], { status: 'insufficient_data', stale: true, band: chaosBand(1, 3) }),
     ).toBe(true);
     expect(anchorApplies([5], { status: 'ok', stale: false, band: null })).toBe(false);
   });
@@ -60,7 +66,7 @@ describe('strict anchor', () => {
         fc.array(positive, { minLength: 1, maxLength: 20 }),
         ({ low, spread, stale }, asks) => {
           const relaxed: RelaxedBand = stale
-            ? { status: 'insufficient_data', stale: true, band: { low, high: low + spread } }
+            ? { status: 'insufficient_data', stale: true, band: chaosBand(low, low + spread) }
             : okBand(low, low + spread);
           const cheapest = Math.min(...asks);
           const applied = anchorApplies(asks, relaxed);

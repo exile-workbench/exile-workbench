@@ -163,6 +163,15 @@ export type PriceCell = Cell & { readonly band: string | null };
 const spanOf = (low: number, high: number): string =>
   low === high ? numberText(low, 1) : `${numberText(low, 1)}–${numberText(high, 1)}`;
 
+/** The band over the price, in the panel's words. */
+const waitText = (
+  { low, high }: { readonly low: number; readonly high: number },
+  currency: string | null,
+): string => {
+  const upTo = low === high ? '' : `, up to ${numberText(high, 1)}`;
+  return `${askText(low, currency)} if you can wait${upTo}`;
+};
+
 /** The price and the band rounded as the target is; the tip says what the band's low is over the price, then the pricing state. */
 export const priceCell = (r: MarketRow, nowMs: number): PriceCell => {
   const { band, priced, status, checkTs, deferredUntil } = r.row;
@@ -176,9 +185,7 @@ export const priceCell = (r: MarketRow, nowMs: number): PriceCell => {
     return { ...cell(text, { tip: 'not priced yet' }), band: null };
   }
   const lines = [
-    low > price
-      ? `${askText(low, band?.currency ?? null)} if you can wait${low === high ? '' : `, up to ${numberText(high, 1)}`}`
-      : null,
+    low > price ? waitText({ low, high }, band?.currency ?? null) : null,
     status === null ? null : CHECK_TEXT[status],
     checkTs === null ? null : `checked ${fmtDateTime(checkTs)}`,
     deferredUntil !== null && deferredUntil > nowMs

@@ -183,7 +183,7 @@ describe('identical copies asked for far more than similar items', () => {
 describe('an item with no price', () => {
   it.each([
     { game: 'poe2', name: 'noMarket', code: 'no-market', why: 'nothing comparable is listed' },
-    { game: 'poe1', name: 'floor', code: 'too-few-asks', why: 'too few comparable asks' },
+    { game: 'poe1', name: 'floor', code: 'too-few-asks', why: 'no price from the asks found' },
     {
       game: 'poe1',
       name: 'noMods',
@@ -212,7 +212,9 @@ describe('an item with no price', () => {
     const price = await priceOne({ kind: 'text', itemText: 'a ring' }, desk, signal);
 
     expect(answer.warnings.length).toBeGreaterThan(0);
-    expect(priceText(price, NOW_MS)).toContain(`for a price: ${answer.warnings.join('; ')}`);
+    expect(priceText(price, NOW_MS)).toContain(
+      `no price from the asks found: ${answer.warnings.join('; ')}`,
+    );
   });
 
   it('is never worth nothing: an amount of 0 is no price', async () => {

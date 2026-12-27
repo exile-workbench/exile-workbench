@@ -81,7 +81,7 @@ const asksSetNone = (
   const why = answer.warnings.join('; ');
   const identical = 'identical' in answer ? answer.identical : undefined;
   if (identical === undefined) {
-    return { code: 'too-few-asks', text: `too few comparable asks for a price: ${why}` };
+    return { code: 'too-few-asks', text: `no price from the asks found: ${why}` };
   }
   const { asks, unit, similar } = identical;
   const [low, high] = [numberText(similar.low), numberText(similar.high)];

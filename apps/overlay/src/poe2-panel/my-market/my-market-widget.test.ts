@@ -117,7 +117,7 @@ describe('my market widget', () => {
       ['Grim BiteUltimate Leather', '9 ex', '3 ex3–5', 'overpriced', 'in 18 h8.1 ex'],
       ['Rune LoopSapphire Ring', '2 ex', '6 ex6–8.4', 'underpriced', ''],
     ]);
-    const dusk = rows.find(([item]) => item?.includes('Dusk Knuckle'));
+    const dusk = rows.find(([item = '']) => item.includes('Dusk Knuckle'));
     expect(dusk?.slice(1, 4)).toEqual(['40 ex', '22 ex35–55', 'ok']);
   });
 

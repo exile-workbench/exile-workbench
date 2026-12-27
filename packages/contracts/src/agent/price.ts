@@ -129,7 +129,7 @@ export const AgentPriceStatusSchema: z.ZodType<AgentPriceStatus> =
  * (the JSON item form), `status` widened to `no-mods`.
  */
 /** Two groups that set no price, each in its own unit; the asks cheapest first. */
-export type IdenticalAsks = {
+type IdenticalAsks = {
   readonly asks: readonly number[];
   readonly unit: ShownUnit;
   readonly similar: ShownRange & { readonly unit: ShownUnit };
