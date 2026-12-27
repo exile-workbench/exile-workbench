@@ -14,10 +14,10 @@ import CopyButton from '../shared/CopyButton.vue';
 import StateChip from '../shared/StateChip.vue';
 import {
   askCell,
-  bandCell,
   changeCell,
   cutCell,
   listedCell,
+  priceCell,
   targetCell,
   verdictCell,
   type Ink,
@@ -40,7 +40,7 @@ const WIDE_ONLY = 'max-xl:hidden';
 const COLUMNS = [
   { key: 'item', label: 'Item', align: 'left', look: '' },
   { key: 'ask', label: 'Ask', align: 'right', look: '' },
-  { key: 'band', label: 'Band', align: 'right', look: '' },
+  { key: 'price', label: 'Price, band', align: 'right', look: '' },
   { key: 'change', label: 'Change', align: 'right', look: '' },
   { key: 'verdict', label: 'Verdict', align: 'left', look: 'pl-2' },
   { key: 'listed', label: 'Listed', align: 'right', look: WIDE_ONLY },
@@ -107,12 +107,17 @@ const inkClass = (ink: Ink): string => (ink === null ? '' : INK[ink]);
               <span role="cell" class="text-right whitespace-nowrap">{{ askCell(r).text }}</span>
               <Tooltip>
                 <TooltipTrigger as-child>
-                  <span role="cell" tabindex="0" class="text-right whitespace-nowrap">{{
-                    bandCell(r, props.nowMs).text
-                  }}</span>
+                  <span role="cell" tabindex="0" class="text-right leading-tight whitespace-nowrap"
+                    ><span class="block">{{ priceCell(r, props.nowMs).text }}</span
+                    ><span
+                      v-if="priceCell(r, props.nowMs).band !== null"
+                      class="block text-ew-fs-1 text-ew-2"
+                      >{{ priceCell(r, props.nowMs).band }}</span
+                    ></span
+                  >
                 </TooltipTrigger>
                 <TooltipContent class="whitespace-pre-line">{{
-                  bandCell(r, props.nowMs).tip
+                  priceCell(r, props.nowMs).tip
                 }}</TooltipContent>
               </Tooltip>
               <span

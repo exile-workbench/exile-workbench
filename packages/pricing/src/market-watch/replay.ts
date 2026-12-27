@@ -47,7 +47,7 @@ const onlineOf = (listing: Trade2Listing): boolean =>
 /** `assemble.ts` listingRow. */
 const listingRow = (ask: Summary['kept'][number]): PriceListing => ({
   id: ask.listing.id,
-  chaos: ChaosSchema.parse(ask.chaos),
+  chaos: ask.chaos,
   amount: ask.amount,
   currency: ask.currency,
   indexed: ask.listing.listing.indexed ?? null,
@@ -105,16 +105,15 @@ const headlineOf = (
   summary: Summary | null,
   { divineRate, rule }: { readonly divineRate: number; readonly rule: HeadlineRule },
 ) => {
-  const ask = summary === null ? null : headlineAsk(summary, rule);
-  if (summary?.status !== 'ok' || summary.band === null || ask === null) {
+  const amount = summary === null ? null : headlineAsk(summary, rule);
+  if (summary?.status !== 'ok' || summary.band === null || amount === null) {
     return { price: null, divine: null, basis: null, band: null };
   }
-  const amount = ChaosSchema.parse(ask);
   return {
     price: { amount, currency: 'chaos' as const },
     divine: DivineSchema.parse(amount / divineRate),
     basis: 'band' as const,
-    band: { low: ChaosSchema.parse(summary.band.low), high: ChaosSchema.parse(summary.band.high) },
+    band: summary.band,
   };
 };
 

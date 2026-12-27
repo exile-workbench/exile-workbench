@@ -80,13 +80,14 @@ describe('my market rows', () => {
     expect(rows.map((r) => r.listingId)).toEqual([A]);
     expect(warned).toEqual([{ listingId: B, checkId: 2 }]);
     const [first] = rows;
-    const band = run.band;
+    const { band, price } = run;
     const { exalted } = run.rates;
-    if (first === undefined || band === null || exalted === undefined) {
+    if (first === undefined || band === null || price === null || exalted === undefined) {
       throw new Error('no row, no band or no exalted rate');
     }
     expect(first).toMatchObject({
       band: {
+        price: price.amount / exalted,
         low: band.low / exalted,
         high: band.high / exalted,
         currency: 'exalted',

@@ -44,7 +44,7 @@ const UNIT_MARK: Readonly<Record<AskCurrency, string>> = {
 const isAskCurrency = (c: string): c is AskCurrency => ASK_CURRENCIES.includes(c);
 
 /** Chaos into the ask's currency through the run's rates (`show-price.ts`), null for a currency it cannot read. */
-export const inAskCurrency = (
+const inAskCurrency = (
   chaos: number,
   currency: string,
   rates: PriceRun['rates'],
@@ -56,6 +56,22 @@ export const inAskCurrency = (
   return rate !== undefined && rate > 0 ? chaos / rate : null;
 };
 
+/** The run's price and band in the ask's currency, null when the run has none or the currency cannot be read. */
+export const pricedBandIn = (
+  { price, band, rates }: Pick<PriceRun, 'price' | 'band' | 'rates'>,
+  currency: string,
+): PricedBand | null => {
+  if (price === null || band === null) {
+    return null;
+  }
+  const [at, low, high] = [price.amount, band.low, band.high].map((chaos) =>
+    inAskCurrency(chaos, currency, rates),
+  );
+  return typeof at !== 'number' || typeof low !== 'number' || typeof high !== 'number'
+    ? null
+    : { price: at, low, high };
+};
+
 /** `5d 20h` from whole hours (`old: ipc/reprice.ts`, daysAndHours). */
 const daysAndHours = (hours: number): string => {
   const whole = Math.floor(hours);
@@ -63,13 +79,14 @@ const daysAndHours = (hours: number): string => {
   return d === 0 ? `${String(whole)}h` : `${String(d)}d ${String(whole % 24)}h`;
 };
 
+type PricedBand = { readonly price: number; readonly low: number; readonly high: number };
+
 /** The old verdict's input, every amount in one unit (the ask's currency). */
 export type VerdictInput = {
   readonly ask: number | null;
   readonly unit: AskCurrency;
-  readonly band: { readonly low: number; readonly high: number } | null;
-  /** The run's headline: at or under the band's low in PoE2, the low itself in PoE1. Null on a run with none. */
-  readonly price: number | null;
+  /** The run's band with its headline, which no band is without: at or under the low in PoE2, the low itself in PoE1. */
+  readonly band: PricedBand | null;
   /** The trash bound in the ask's currency; null: this game marks no trash. */
   readonly trashMax: number | null;
   readonly status: PriceRun['status'];
@@ -155,11 +172,10 @@ const thinOf = (asks: readonly number[]): Verdict => {
 const againstBand = (
   input: VerdictInput,
   ask: number,
-  band: { readonly low: number; readonly high: number },
+  { price, low, high }: PricedBand,
 ): Verdict => {
-  const price = input.price ?? band.low;
   const target = { amount: price, currency: input.unit };
-  if (ask > band.high) {
+  if (ask > high) {
     return { action: 'overpriced', reason: '', target };
   }
   if (ask >= price) {
@@ -169,7 +185,7 @@ const againstBand = (
   if (unsold !== null && unsold >= UNSOLD_MIN_HOURS) {
     return {
       action: 'unsold',
-      reason: `unsold for ${daysAndHours(unsold)} at or under the ${price < band.low ? 'price' : "band's low"} (${String(Math.round(price))}${UNIT_MARK[input.unit]}) — the market did not take it there; no raise advised`,
+      reason: `unsold for ${daysAndHours(unsold)} at or under the ${price < low ? 'price' : "band's low"} (${String(Math.round(price))}${UNIT_MARK[input.unit]}) — the market did not take it there; no raise advised`,
       target: null,
     };
   }
@@ -195,13 +211,10 @@ export const repriceVerdict = (v: {
   // The game's own trash bound (the policy): PoE1's 2 chaos is ~140 exalted in PoE2, where a chaos is no small coin.
   const ceiling = policyOf(run.game).trashMaxChaos;
   const trashMax = ceiling === null ? null : convert(ceiling);
-  const low = run.band === null ? null : convert(run.band.low);
-  const high = run.band === null ? null : convert(run.band.high);
   return verdictOf({
     ask: ask?.amount ?? null,
     unit: currency,
-    band: low === null || high === null ? null : { low, high },
-    price: run.price === null ? null : convert(run.price.amount),
+    band: pricedBandIn(run, currency),
     trashMax,
     status: run.status,
     populationSwap: run.populationSwap,

@@ -65,8 +65,7 @@ describe('reprice verdict', () => {
       const got = verdictOf({
         ask: c.input.askChaos,
         unit: 'chaos',
-        band: c.input.band,
-        price: c.input.band?.low ?? null,
+        band: c.input.band === null ? null : { price: c.input.band.low, ...c.input.band },
         trashMax: trashMaxChaos,
         status: c.input.status,
         populationSwap: c.input.populationSwap,
