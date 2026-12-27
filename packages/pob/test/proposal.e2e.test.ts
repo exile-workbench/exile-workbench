@@ -209,7 +209,8 @@ describe('the skill of the Squire', () => {
     async () => {
       await onEngine('pob2', async (ask) => {
         const { join, proposed } = linesOn(ask);
-        const inHim = ['Tempest Bell', 'Whirling Assault', 'Ice Strike'].map((name) => gem(name));
+        // The chosen one in the middle: a place past the end is read as the last.
+        const inHim = ['Tempest Bell', 'Ice Strike', 'Whirling Assault'].map((name) => gem(name));
         const skills = [{ ...summonSquire(), socketedItems: inHim }];
         const his = { ...poe2Character(await corpusPassives(ask)), level: 96, skills };
         const { made } = await gapsIn(ask, 'poe2', { ...his, squire: hisGear() });
