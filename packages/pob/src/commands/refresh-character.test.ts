@@ -170,11 +170,11 @@ describe('the import the daemon makes by itself', () => {
     expect(await listed(t)).toEqual(held);
   });
 
-  it.each(['earlier', 'state'])(
+  it.each(['earlier', 'get'] as const)(
     'holds nothing while the file that may hold his choice cannot be read (%s)',
     async (part) => {
       const { t, held } = await chosenThenLevelled();
-      Object.assign(t.deps.lines, {
+      Object.assign(part === 'get' ? t.deps.states : t.deps.lines, {
         [part]: async () =>
           Promise.resolve({ kind: 'unreadable', file: 'l.json', reason: 'EBUSY' }),
       });

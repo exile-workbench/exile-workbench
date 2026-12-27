@@ -61,7 +61,11 @@ const linesOn = (ask: Ask) => {
   const proposed = async (now: Read) => {
     const line = (await t.lines.lineOf(now.build.id)) ?? '';
     return valueOf(
-      await propose({ line, now }, { lines: t.lines, make: makeChange, nowMs: t.nowMs }, call),
+      await propose(
+        { line, now },
+        { lines: t.lines, states: t.states, make: makeChange, nowMs: t.nowMs },
+        call,
+      ),
     );
   };
   return { call, join, proposed };
@@ -174,11 +178,11 @@ describe('every skill on one weapon set', () => {
           { kind: 'weapon-sets', group: 'all', sets: [2] },
         ];
         await join(await playedOn(ask, before.made, state), 'file');
-        const skills = [...his.skills, gem('Flameblast')];
+        const skills = [...his.skills, gem('Spark')];
         const after = await gapsIn(ask, 'poe2', { ...his, skills });
         const setsOf = ({ measured: { facts } }: Read) =>
           facts.skillGroups
-            .filter(({ skills: [name = ''] }) => ['Incinerate', 'Flameblast'].includes(name))
+            .filter(({ skills: [name = ''] }) => ['Incinerate', 'Spark'].includes(name))
             .map(({ weaponSets }) => weaponSets);
         const now = await join(after.made.xml, 'import');
         expect(setsOf(now)).toEqual([
@@ -190,9 +194,7 @@ describe('every skill on one weapon set', () => {
         const second = secondOf(proposal);
         expect(setsOf(second)).toEqual([[2], [2]]);
         expect(second.measured.facts.config.input.get('enemyIsBoss')).toBe('Uber');
-        expect(proposal.rows.join('\n')).toMatch(
-          /- measured with: on weapon set 2 now: .*Flameblast/u,
-        );
+        expect(proposal.rows.join('\n')).toMatch(/- measured with: on weapon set 2 now: .*Spark/u);
       });
     },
     ENGINE_MS,

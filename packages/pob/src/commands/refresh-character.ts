@@ -92,8 +92,8 @@ const ownCall = (call: Call, idle: RefreshAsk['idle'], builds: BuildStore): Call
     ...call.lines,
     join: async (build) => Promise.resolve({ ok: true, value: lineOf(build) }),
     earlier: async (line) => readable(await call.lines.earlier(line)),
-    state: async (line) => readable(await call.lines.state(line)),
   },
+  states: { ...call.states, get: async (line) => readable(await call.states.get(line)) },
 });
 
 const olderOf = async (

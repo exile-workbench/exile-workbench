@@ -1,4 +1,4 @@
-// The lines of builds on disk (Repository): one JSON file per line with the builds that joined it and the texts of its earlier state, its standing state and its guide, written by a temp file and a rename, at most 200 kept.
+// The lines of builds on disk (Repository): one JSON file per line with the builds that joined it and the texts of its earlier state and its guide, written by a temp file and a rename, at most 200 kept.
 import { win32 } from 'node:path';
 import { GameSchema, type Result } from '@exile-workbench/contracts';
 import { z } from 'zod';
@@ -20,7 +20,7 @@ export type LineBuild = Pick<PobBuild, 'id' | 'game' | 'label' | 'xml'> & {
 };
 
 /** A build a line holds itself, so it outlives the held one. */
-type KeptBuild = {
+export type KeptBuild = {
   readonly id: string;
   readonly label: string;
   readonly atMs: number;
@@ -39,7 +39,7 @@ export type OfLine<T> =
   | { readonly kind: 'none' }
   | ({ readonly kind: 'broken' | 'unreadable' } & BadFile);
 
-type TooManyLines = { readonly code: 'too-many'; readonly message: string };
+export type TooManyLines = { readonly code: 'too-many'; readonly message: string };
 
 export type LineStore = {
   /** A build joins the line of `from`, the build it was asked for, or the line its own text and file say. Answers the line's id. */
@@ -60,14 +60,6 @@ export type LineStore = {
     guide: Omit<LineGuide, 'atMs'>,
   ) => Promise<Result<true, TooManyLines>>;
   readonly clearGuide: (line: string) => Promise<void>;
-  /** The state every import of the line gets, until it is cleared. `atMs` = when it was set. */
-  readonly state: (line: string) => Promise<OfLine<KeptBuild>>;
-  /** Also writes a new file over a broken one. */
-  readonly setState: (
-    line: string,
-    state: Omit<KeptBuild, 'atMs'>,
-  ) => Promise<Result<true, TooManyLines>>;
-  readonly clearState: (line: string) => Promise<void>;
   readonly counts: () => Promise<{ readonly files: number; readonly bytes: number }>;
   readonly broken: () => Promise<readonly BadFile[]>;
 };
@@ -87,13 +79,11 @@ type Line = {
   readonly builds: readonly Joined[];
   readonly earlier: EarlierState | null;
   readonly guide: LineGuide | null;
-  readonly state: KeptBuild | null;
 };
 
 /** A line without its texts: what is kept in memory. */
 type Known = Pick<Line, 'id' | 'game' | 'used' | 'builds'> & {
-  /** What was set for the line, in words: such a line is never dropped. */
-  readonly keeps: string | null;
+  readonly guideLabel: string | null;
   /** Null when the line has no file: a code, a link or a ladder build nothing was done with yet. */
   readonly bytes: number | null;
 };
@@ -116,19 +106,16 @@ const LineSchema: z.ZodType<Line> = z.strictObject({
   ),
   earlier: z.strictObject({ ...kept, how }).nullable(),
   guide: z.strictObject({ ...kept, stage: z.string().nullable() }).nullable(),
-  // A line without one is written as it was before there were any, so an older version reads it.
-  state: z.strictObject(kept).nullable().default(null),
 });
 
 const JSON_END = '.json';
 const TEMP_END = '.json.tmp';
 const fileOf = (line: string): string => `${line}${JSON_END}`;
-/** These get a file only with a guide, a standing state or a second build. */
+/** These get a file only with a guide or a second build. */
 const LOOSE: readonly JoinedBy[] = ['code', 'link', 'ladder'] as const;
 
-const isLoose = ({ builds, guide, state }: Line): boolean =>
+const isLoose = ({ builds, guide }: Line): boolean =>
   guide === null &&
-  state === null &&
   builds.every((one) => LOOSE.includes(one.how)) &&
   new Set(builds.map(({ id }) => id)).size < 2;
 
@@ -158,14 +145,6 @@ const withNamed = (line: Line, { id, xml }: LineBuild, used: number): Line => {
   const isTaken = now !== null && earlierOf(line.builds)?.order !== now.order;
   const taken = isTaken ? { id, label: now.label, atMs: now.atMs, how: now.how, xml } : null;
   return { ...line, used, builds, earlier: taken ?? line.earlier };
-};
-
-const keepsOf = ({ guide, state }: Line): string | null => {
-  const kept = [
-    ...(guide === null ? [] : [`the guide "${guide.label}"`]),
-    ...(state === null ? [] : [`the standing state of "${state.label}"`]),
-  ];
-  return kept.length === 0 ? null : kept.join(' and ');
 };
 
 const oldestFirst = (a: Known, b: Known): number => a.used - b.used;
@@ -223,52 +202,36 @@ class FolderLineStore implements LineStore {
   readonly guide: LineStore['guide'] = async (line) =>
     this.#inTurn(async () => this.#partOf(line, ({ guide }) => guide));
 
-  readonly state: LineStore['state'] = async (line) =>
-    this.#inTurn(async () => this.#partOf(line, ({ state }) => state));
-
-  readonly setGuide: LineStore['setGuide'] = async (line, { id, label, stage, xml }) =>
-    this.#setKept(line, (atMs) => ({ guide: { id, label, stage, xml, atMs } }));
-
-  readonly setState: LineStore['setState'] = async (line, { id, label, xml }) =>
-    this.#setKept(line, (atMs) => ({ state: { id, label, xml, atMs } }));
-
-  readonly clearGuide: LineStore['clearGuide'] = async (line) => this.#clearKept(line, 'guide');
-
-  readonly clearState: LineStore['clearState'] = async (line) => this.#clearKept(line, 'state');
-
-  async #setKept(
-    line: string,
-    keptAt: (atMs: number) => Partial<Pick<Line, 'guide' | 'state'>>,
-  ): Promise<Result<true, TooManyLines>> {
-    return this.#inTurn(async () => {
+  readonly setGuide: LineStore['setGuide'] = async (line, guide) =>
+    this.#inTurn(async () => {
       const known = this.#known.get(line);
       if (known === undefined) {
         throw new Error(`there is no line ${line}`);
       }
+      const { id, label, stage, xml } = guide;
       const atMs = this.#deps.clock.nowMs();
       const now = await this.#lineOrNew(line, known.game);
       const isBroken = this.#broken.delete(fileOf(line));
       try {
-        return await this.#put({ ...now, used: this.#next(), ...keptAt(atMs) });
+        return await this.#put({
+          ...now,
+          used: this.#next(),
+          guide: { id, label, stage, xml, atMs },
+        });
       } finally {
         if (isBroken) {
           await this.#read(line);
         }
       }
     });
-  }
 
-  async #clearKept(line: string, what: 'guide' | 'state'): Promise<void> {
-    return this.#inTurn(async () => {
+  readonly clearGuide: LineStore['clearGuide'] = async (line) =>
+    this.#inTurn(async () => {
       const read = await this.#read(line);
-      if (read.kind === 'unreadable') {
-        throw new Error(`the file of the line ${line} cannot be read: ${read.reason}`);
-      }
-      if (read.kind === 'value' && read.value[what] !== null) {
-        await this.#write({ ...read.value, [what]: null });
+      if (read.kind === 'value' && read.value.guide !== null) {
+        await this.#write({ ...read.value, guide: null });
       }
     });
-  }
 
   readonly counts: LineStore['counts'] = async () =>
     this.#inTurn(async () => {
@@ -357,13 +320,12 @@ class FolderLineStore implements LineStore {
     return read;
   }
 
-  #keep(line: Line, bytes: number | null): void {
-    const { id, game, used, builds } = line;
+  #keep({ id, game, used, builds, guide }: Line, bytes: number | null): void {
     const last = this.#known.get(id)?.used ?? 0;
     this.#order = Math.max(this.#order, used, ...builds.map(({ order }) => order));
     this.#known.set(id, {
       ...{ id, game, builds, bytes, used: Math.max(used, last) },
-      keeps: keepsOf(line),
+      guideLabel: guide?.label ?? null,
     });
   }
 
@@ -378,7 +340,7 @@ class FolderLineStore implements LineStore {
       throw new Error(`the file of the line ${id} cannot be read: ${read.reason}`);
     }
     const { builds, used } = this.#known.get(id) ?? { builds: [], used: 0 };
-    return { id, game, used, builds, earlier: null, guide: null, state: null };
+    return { id, game, used, builds, earlier: null, guide: null };
   }
 
   async #partOf<T>(line: string, part: (line: Line) => T | null): Promise<OfLine<T>> {
@@ -402,7 +364,7 @@ class FolderLineStore implements LineStore {
     }
     const stored = [...this.#known.values()].filter(({ bytes }) => bytes !== null);
     const over = stored.some(({ id }) => id === line.id) ? [] : stored.toSorted(oldestFirst);
-    const unused = over.filter(({ keeps }) => keeps === null);
+    const unused = over.filter(({ guideLabel }) => guideLabel === null);
     const [oldest] = over;
     if (oldest !== undefined && over.length >= MAX_LINES && unused.length === 0) {
       return { ok: false, error: tooMany(oldest) };
@@ -418,9 +380,7 @@ class FolderLineStore implements LineStore {
 
   async #write(line: Line): Promise<void> {
     const { files, dir } = this.#deps;
-    const { state, ...rest } = line;
-    const text = JSON.stringify(state === null ? rest : line);
-    const bytes = new TextEncoder().encode(text);
+    const bytes = new TextEncoder().encode(JSON.stringify(line));
     const temp = win32.join(dir, `${line.id}${TEMP_END}`);
     await files.writeBytes(temp, bytes);
     await files.replaceFile(temp, win32.join(dir, fileOf(line.id)));
@@ -446,9 +406,9 @@ class FolderLineStore implements LineStore {
   }
 }
 
-const tooMany = ({ id, keeps, builds }: Known): TooManyLines => ({
+const tooMany = ({ id, guideLabel, builds }: Known): TooManyLines => ({
   code: 'too-many',
-  message: `There are ${String(MAX_LINES)} lines of builds and each has a guide or a standing state. The longest unused is ${id} (${builds.at(-1)?.label ?? 'no build'}) with ${keeps ?? 'neither'}: clear one first, \`guide\` or \`state\` with \`clear\`.`,
+  message: `There are ${String(MAX_LINES)} lines of builds and each has a guide. The longest unused is ${id} (${builds.at(-1)?.label ?? 'no build'}) with the guide "${guideLabel ?? ''}": clear a guide first.`,
 });
 
 export const createLineStore = (deps: LineStoreDeps): LineStore => new FolderLineStore(deps);

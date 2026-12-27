@@ -148,11 +148,11 @@ describe('state', () => {
     expect(await asked(poe1)).toContain('no state goes from one game to the other');
     expect(await asked('b000000000000')).toContain('unknown-build');
     expect(await asked(other, { clear: true })).toContain('`clear` stands alone');
-    const state: Lines['lines']['state'] = async () =>
-      Promise.resolve({ kind: 'broken', file: 'l1.json', reason: 'no line' });
-    expect(await run({ ...t, lines: { ...t.lines, state } }, { build_id: his })).toMatch(
+    const get: Lines['states']['get'] = async () =>
+      Promise.resolve({ kind: 'broken', file: 'l1.state', reason: 'no state' });
+    expect(await run({ ...t, states: { ...t.states, get } }, { build_id: his })).toMatch(
       /^file-unreadable: [\s\S]*`state` with `state_build_id` writes a new file/u,
     );
-    expect(await t.lines.state((await t.lines.lineOf(his)) ?? '')).toEqual({ kind: 'none' });
+    expect(await t.states.get((await t.lines.lineOf(his)) ?? '')).toEqual({ kind: 'none' });
   });
 });

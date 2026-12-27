@@ -127,29 +127,6 @@ describe('a line', () => {
     expect(await after.named(build('in no line'))).toBeNull();
   });
 
-  it('holds a standing state beside both, whatever joins later, over a restart, until it is cleared', async () => {
-    const disk = new MemoryDisk();
-    const store = storeOver(disk);
-    const line = await lineOf(store, his('saved'), 'file');
-    const before = disk.text(`${DIR}\\${line}.json`) ?? '';
-    // A version that knows no standing state reads the file of a line that has none.
-    expect(before).not.toContain('"state"');
-    await store.setGuide(line, guideOf('guide'));
-    const { id, label, xml } = his('saved');
-    expect(await store.setState(line, { id, label, xml })).toEqual({ ok: true, value: true });
-    await lineOf(store, his('later'), 'change', 'b-saved');
-    const after = storeOver(disk);
-    expect(await after.state(line)).toEqual({
-      kind: 'held',
-      value: { id, label, xml, atMs: 1000 },
-    });
-    expect(await earlierId(after, line)).toBe('b-later');
-    expect(await after.guide(line)).toMatchObject({ value: { id: 'b-guide' } });
-    await after.clearState(line);
-    expect(await storeOver(disk).state(line)).toEqual({ kind: 'none' });
-    expect(await after.guide(line)).toMatchObject({ value: { id: 'b-guide' } });
-  });
-
   it('keeps its earlier state when an item is tried on a bare import, and on a what-if of one', async () => {
     const store = storeOver(new MemoryDisk());
     const line = await lineOf(store, his('chosen'), 'file');
@@ -251,7 +228,6 @@ describe('a broken line file', () => {
     for (const work of [
       async () => store.join(his('again'), 'file'),
       async () => store.setGuide(line, guideOf('guide')),
-      async () => store.clearState(line),
     ]) {
       disk.start([{ call: 0, ...busy }]);
       await expect(work()).rejects.toThrow(`the file of the line ${line} cannot be read: EBUSY`);
@@ -323,7 +299,7 @@ describe('the 201st line', () => {
     full = Object.fromEntries(disk.paths().map((path) => [path, disk.text(path) ?? '']));
   });
 
-  it('removes the longest unused without a guide or a standing state, else is refused', async () => {
+  it('removes the longest unused without a guide, else is refused', async () => {
     const disk = new MemoryDisk(full);
     const store = storeOver(disk);
     expect(MAX_LINES).toBe(200);
@@ -333,17 +309,11 @@ describe('the 201st line', () => {
     await lineOf(store, build('new', { file: name(201) }), 'file');
     expect(disk.paths()).toHaveLength(200);
     expect(await store.lineOf('b-3')).toBeNull();
-    const state = guideOf('state');
-    expect(
-      await store.setState((await store.lineOf('b-4')) ?? '', {
-        ...{ id: state.id, label: state.label, xml: state.xml },
-      }),
-    ).toMatchObject({ ok: true });
     for (const kept of ['b-1', 'b-2', 'b-4', 'b-new']) {
       expect(await store.lineOf(kept), kept).not.toBeNull();
     }
 
-    for (const count of [2, 'new', ...Array.from({ length: 196 }, (_, index) => index + 5)]) {
+    for (const count of [2, 'new', ...Array.from({ length: 197 }, (_, index) => index + 4)]) {
       const line = (await store.lineOf(`b-${String(count)}`)) ?? '';
       expect(await store.setGuide(line, guideOf('guide'))).toMatchObject({ ok: true });
     }

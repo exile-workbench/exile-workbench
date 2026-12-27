@@ -1,4 +1,4 @@
-// The command `state`: sets, shows or clears the standing state of a character. Its line keeps the text the state was taken from, so it stays through new imports and what-ifs and after the held build was removed.
+// The command `state`: sets, shows or clears the standing state of a character. A file of its line keeps the text the state was taken from, so it stays through new imports and what-ifs and after the held build was removed.
 import type { Result } from '@exile-workbench/contracts';
 import { z } from 'zod';
 import type { Refusal } from '../answers/answer.ts';
@@ -46,7 +46,7 @@ const shown = async (
   line: string,
   call: Call,
 ): Promise<Result<Answered, Refusal>> => {
-  const found = await stored(async () => call.lines.state(line));
+  const found = await stored(async () => call.states.get(line));
   if (!found.ok) {
     return found;
   }
@@ -136,7 +136,7 @@ const setState = async (
   if (!rows.ok) {
     return rows;
   }
-  const set = await stored(async () => call.lines.setState(line, source.value));
+  const set = await stored(async () => call.states.set(line, source.value));
   if (!set.ok) {
     return set;
   }
@@ -171,7 +171,7 @@ const stateOf = async (
     return line;
   }
   if (clear) {
-    const cleared = await stored(async () => call.lines.clearState(line.value));
+    const cleared = await stored(async () => call.states.clear(line.value));
     return cleared.ok
       ? answer([`The character of ${id} has no standing state now`], MORE, dataOf(id, null))
       : cleared;

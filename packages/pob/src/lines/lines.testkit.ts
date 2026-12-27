@@ -17,6 +17,7 @@ import { MemoryDisk } from '../save/disk.testkit.ts';
 import type { JoinedBy } from './earlier.ts';
 import { createLineStore, type LineStore } from './line-store.ts';
 import type { MakeChange } from './proposal.ts';
+import { createStateStore, type StateStore } from './state-store.ts';
 
 type Game = PobBuild['game'];
 const STATES = { poe1: corpusState('p1-vortex'), poe2: corpusState('p2-flameblast') } as const;
@@ -28,6 +29,7 @@ export type Lines = {
   readonly nowMs: () => number;
   readonly advance: (ms: number) => void;
   readonly lines: LineStore;
+  readonly states: StateStore;
   readonly call: Call;
   /** The texts the engine measured, in order. */
   readonly measured: readonly string[];
@@ -58,8 +60,12 @@ type Files = Parameters<typeof createBuildStore>[0];
 type AnswerTo = Parameters<typeof fakePool>[0];
 
 /** The call of a bench over other lines than its own. */
-export const callWith = ({ call, lines }: Pick<Lines, 'call' | 'lines'>): Call => ({
-  ...{ ...call, lines },
+export const callWith = ({
+  call,
+  lines,
+  states,
+}: Pick<Lines, 'call' | 'lines' | 'states'>): Call => ({
+  ...{ ...call, lines, states },
   history: createHistory({ files: { realPath: (path) => path }, lines, log: call.log }),
 });
 
@@ -147,15 +153,12 @@ export const playedLines = ({ options = [], ...played }: Played = {}): Lines => 
     files: { ...disk.files, writeBytes: disk.files.writeFlushed },
     clock: { nowMs },
   };
-  const lines = createLineStore({
-    ...deps,
-    dir: 'C:\\data\\pob\\lines',
-    inTurn: createChains().inTurn,
-  });
+  const ofLines = { ...deps, dir: 'C:\\data\\pob\\lines', inTurn: createChains().inTurn };
+  const [lines, states] = [createLineStore(ofLines), createStateStore(ofLines)];
   const texts = new Map<string, Told>();
   const tried: (readonly string[])[] = [];
   const { answerTo, measured } = engineOf(texts, options);
-  const call = callWith({ call: callOver(deps, answerTo), lines });
+  const call = callWith({ call: callOver(deps, answerTo), lines, states });
   const hold = holdIn(call);
   const add: Lines['add'] = async (tag, how, more = {}) => {
     const { facts = {}, game = 'poe2', source = { kind: 'xml' }, from } = more;
@@ -173,5 +176,5 @@ export const playedLines = ({ options = [], ...played }: Played = {}): Lines => 
     clock.ms += ms;
   };
   const make = makerOf({ ...played, texts, hold, tried });
-  return { disk, nowMs, advance, lines, call, measured, tried, make, add };
+  return { disk, nowMs, advance, lines, states, call, measured, tried, make, add };
 };

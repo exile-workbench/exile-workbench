@@ -15,6 +15,7 @@ import { ChangeRefusalSchema } from '../engine/try-notes.ts';
 import { OWN_CHOICES, type CarriedItem, type Carry } from './carry-config.ts';
 import { carryPlan, CARRY_PARTS, type CarryPart } from './carry.ts';
 import type { LineStore } from './line-store.ts';
+import type { StateStore } from './state-store.ts';
 
 /** A changed build that is measured and read back, and not held yet. */
 type MadeChange = {
@@ -57,7 +58,7 @@ type CarryOver = {
 };
 
 export type CarryDeps = {
-  readonly lines: Pick<LineStore, 'earlier' | 'join' | 'lineOf' | 'state'>;
+  readonly lines: Pick<LineStore, 'earlier' | 'join' | 'lineOf'>;
   readonly make: MakeChange;
   readonly nowMs: () => number;
 };
@@ -285,9 +286,11 @@ type Proposal = {
 const toSet = ({ game }: Read['build']): string =>
   `Set with \`change\` what an import lacks: the main skill, the flasks${game === 'poe2' ? ' and charms, the weapon set of each skill' : ''}, the enemy and the conditions of the config${game === 'poe1' ? '. Bandit, major and minor pantheon are not known unless the JSON named them' : ''}. Then name that build with \`state\`: each later \`load\` of this character gives it to a second build`;
 
+type ProposeDeps = CarryDeps & { readonly states: Pick<StateStore, 'get'> };
+
 /** The state a load takes: the standing one, whatever joined the line since, else the earlier one. */
-const stateFor = async (line: string, lines: CarryDeps['lines']) => {
-  const standing = await lines.state(line);
+const stateFor = async (line: string, { lines, states }: ProposeDeps) => {
+  const standing = await states.get(line);
   return standing.kind === 'none'
     ? { isStanding: false, state: await lines.earlier(line) }
     : { isStanding: true, state: standing };
@@ -305,11 +308,12 @@ const standingRow = (now: Read, { build }: Read, from: string): string =>
  */
 export const propose = async (
   { line, ...ask }: ProposalAsk,
-  { lines, make, nowMs }: CarryDeps,
+  deps: ProposeDeps,
   call: Call,
 ): Promise<Result<Proposal, Refusal>> => {
+  const { lines, make, nowMs } = deps;
   const { build } = ask.now;
-  const found = await stored(async () => stateFor(line, lines));
+  const found = await stored(async () => stateFor(line, deps));
   if (!found.ok) {
     return found;
   }

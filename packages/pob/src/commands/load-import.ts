@@ -181,11 +181,11 @@ const proposalFor = async (now: Read, form: ImportForm, call: Call): Promise<Pro
   const parts = form.kind === 'character' ? form.parts : undefined;
   const line = await stored(async () => call.history.lineFor(now.build));
   const joined = line.ok ? line.value : line;
-  const { lines, clock } = call;
+  const { lines, states, clock } = call;
   return joined.ok
     ? propose(
         { now, parts, line: joined.value },
-        { lines, make: makeChange, nowMs: clock.nowMs },
+        { lines, states, make: makeChange, nowMs: clock.nowMs },
         call,
       )
     : joined;

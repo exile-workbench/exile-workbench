@@ -12,6 +12,7 @@ import type { Pool } from '../engine/pool.ts';
 import type { ConfigOption } from '../engine/protocol.ts';
 import type { ItemStore } from '../items/items.ts';
 import type { LineStore } from '../lines/line-store.ts';
+import type { StateStore } from '../lines/state-store.ts';
 import type { MarketDeps } from '../market/deps.ts';
 import type { createWeights } from '../market/plan/weights.ts';
 import type { Guide } from '../measure/guide.ts';
@@ -27,6 +28,8 @@ export type PobDeps = {
   readonly builds: BuildStore;
   readonly items: ItemStore;
   readonly lines: LineStore;
+  /** The standing state of each character, by its line. */
+  readonly states: StateStore;
   readonly history: History;
   readonly saves: BuildSaves;
   readonly exports: ExportDeps;
