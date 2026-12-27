@@ -17,6 +17,7 @@ Follow "Build from source" in [`README.md`](README.md). The tests need three of 
 | `node scripts/gate.mjs --static --before-install` | types, lint, format, dead code, import rules and duplicates, over the whole tree |
 
 `pnpm t` compares with `main`, so work on a branch; with nothing changed it answers DID NOT RUN and names the two commands below it.
+It type-checks the packages that depend on a changed one too and names them.
 It names the tests that start a real program (a browser, Electron, Path of Building) and leaves them out. Run one case of them with `pnpm t --real <file> -t "<case>"`.
 
 The last command runs its tools side by side and wants about 14 GB of free memory. On a smaller PC run them one by one, as

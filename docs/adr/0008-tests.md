@@ -28,12 +28,16 @@ A change is tested by what it touches, fast, chosen by a tool and never by whoev
 
 | Command | When | What |
 |---|---|---|
-| `pnpm t` (`scripts/touched.mjs`) | while you work | the changed tests, those beside a changed file and those that import one, the light tests that judge the whole tree, ESLint, Prettier, `tsc`, knip and dependency-cruiser |
+| `pnpm t` (`scripts/touched.mjs`) | while you work | the changed tests, those beside a changed file and those that import one, the light tests that judge the whole tree, ESLint, Prettier, `tsc` and `vue-tsc` over the changed packages and their dependents, knip and dependency-cruiser |
 | `node scripts/landing-check.mjs --base <main's tip> --before-install` | once, before a merge | the static checks over the whole tree and every test the change can reach |
 | `pnpm gate --before-install` | once, before a deploy | the static checks, the affected tests, the native legs and the budgets |
 
 - `pnpm t` never starts a real program: such a test is named, and `pnpm t --real <file> -t "<case>"` runs one case of it. It is never
   green for nothing: a changed code file without a test near it is named, and no change at all is "did not run" (exit 2).
+- The types of a change are checked in every package that depends on the changed one, through others too, by the manifests
+  (`scripts/workspaces.mjs`) and the imports by path. Its line names them. A test and prose reach nobody; a file of the root or of
+  `packages/config` that everyone reads reaches every project. Not seen: an `import type` by path between packages no manifest
+  links, and a file a script reaches by path only through an `import type` inside that file's package.
 - The two whole checks refuse without `--before-install`, so that nobody runs them out of habit. A check that passed over a clean tree is
   kept by its commit and not run again without `--again`.
 - The landing check reads the import graph and not vitest's recorded one: a fresh checkout has no record. What a test reads without

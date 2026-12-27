@@ -1,5 +1,6 @@
 // pnpm t: the check while you work (ADR-0008). The changed tests, those beside the changed files and those that
-// import them, and the light ones that judge the whole tree; ESLint, Prettier and tsc over the changed files, knip and dependency-cruiser over all. A test that starts a real program is named and left.
+// import them, and the light ones that judge the whole tree; ESLint and Prettier over the changed files, tsc and vue-tsc over their
+// projects and those of every package that depends on a changed one, knip and dependency-cruiser over all. A test that starts a real program is named and left.
 // Usage: pnpm t [--base <ref>], against the branch's start by default, uncommitted files with it.
 // pnpm t --real <test file> -t "<case>" runs one case of a left one. Its decisions are functions of data, exported for their tests. Exit 0 pass, 1 fail or a new code file without a test, 2 did not run.
 import { join, posix, resolve } from 'node:path';
@@ -14,6 +15,7 @@ import {
   CODE,
   endedByThrow,
   exitCodeOf,
+  findTsconfigs,
   gameProbe,
   git,
   nowMs,
@@ -28,6 +30,7 @@ import {
   vitestRunArgs,
 } from './gate.mjs';
 import { runFiles } from './landing-check.mjs';
+import { dependentsOf } from './landing/dependents.mjs';
 import {
   isReal,
   nearTests,
@@ -40,6 +43,7 @@ import { isTest } from './landing/read-graph.mjs';
 import { loadRepo, PLANTED } from './landing/repo.mjs';
 import { groupLines } from './landing/select.mjs';
 import { CROWD, giveWay } from './lib/processors.mjs';
+import { workspaces } from './workspaces.mjs';
 
 /** @typedef {import('./gate.mjs').Leg} Leg */
 /** @typedef {import('./landing/repo.mjs').LoadedRepo} LoadedRepo */
@@ -215,7 +219,9 @@ const touched = async (root, ref) => {
   const probe = gameProbe(root);
   const [sel, repo] = await Promise.all([select(root, base), loadRepo(root, git)]);
   const { files, none, lines } = planOf(repo, sel, base);
-  lines.forEach(print);
+  const tree = { all: workspaces(root), configs: findTsconfigs(root, ''), graph: repo.graph };
+  const dependents = dependentsOf(tree, sel.touched);
+  [...lines, dependents.line].forEach(print);
   const tests = async () => {
     if (files.length === 0) {
       return none;
@@ -225,7 +231,10 @@ const touched = async (root, ref) => {
   };
   const checks = async () => {
     const bare = bareFiles(repo, sel);
-    const [legs, old] = await Promise.all([changedChecks(root, sel), heldBy(root, base, bare)]);
+    const [legs, old] = await Promise.all([
+      changedChecks(root, sel, dependents),
+      heldBy(root, base, bare),
+    ]);
     return [...legs, ...untested(bare, sel, old)];
   };
   const legs = await Promise.all([timed('tests', tests), timed('the checks', checks)]);

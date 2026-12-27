@@ -34,18 +34,19 @@ import {
   refusedGames,
 } from '../packages/config/testing/game-processes.ts';
 import { beforeInstall } from './landing/before-install.mjs';
-import { isCorePatch, patchReaders } from './landing/readers.mjs';
+import { patchReaders } from './landing/readers.mjs';
 import { asRecord, loadRepo, PLANTED } from './landing/repo.mjs';
 import { atMost } from './lib/at-most.mjs';
 import { lintParts, lintRunOf } from './lint-parts.mjs';
 import { isOwnLegTest, OWN_LEG_PROJECTS } from './own-leg-tests.mjs';
 import { STORE_LEGS } from './store-legs.mjs';
+import { affectedWorkspaces, workspaces } from './workspaces.mjs';
 
 /** @typedef {{ code: number | null, signal: string | null, error: string | undefined, stdout: string, stderr: string }} Run */
 /** @typedef {'PASS' | 'WARN' | 'FAIL' | 'SKIP' | 'DID-NOT-RUN'} Status */
 /** @typedef {{ leg: string, status: Status, ms: number, detail: string[] }} Leg */
 /** @typedef {{ recordPath: string, base: string | undefined, touched: string[], changed: string[], trigger: string | undefined, full: boolean }} Selection */
-/** @typedef {{ dir: string, name: string, uses: string[] }} Workspace */
+/** @typedef {import('./workspaces.mjs').Workspace} Workspace */
 /** `watch`: asked every `watchEveryMs` while the process runs, a reason ends it. @typedef {string | { cwd: string, env?: Record<string, string | undefined> | undefined, limitMs?: number, watch?: () => Promise<string | undefined>, watchEveryMs?: number }} Where */
 /** @typedef {{ ms: number | undefined, line: string }} Calibration */
 /** @typedef {import('../packages/config/testing/game-processes.ts').GameProbe} GameProbe */
@@ -236,50 +237,6 @@ export const git = async (root, args) => {
   return r.stdout;
 };
 
-/** @param {string} root @param {string} dir @returns {Workspace} */
-const readWorkspace = (root, dir) => {
-  // eslint-disable-next-line no-restricted-properties -- a workspace package.json, only its name and dependency keys are read
-  const pkg = asRecord(JSON.parse(readFileSync(join(root, dir, 'package.json'), 'utf8')));
-  const deps = { ...asRecord(pkg['dependencies']), ...asRecord(pkg['devDependencies']) };
-  const uses = Object.keys(deps).filter((d) => String(deps[d]).startsWith('workspace:'));
-  return { dir, name: String(pkg['name']), uses };
-};
-
-/** apps/*, packages/* and tools/* holding a package.json. @param {string} root @returns {Workspace[]} */
-export const workspaces = (root) =>
-  ['apps', 'packages', 'tools'].flatMap((group) =>
-    existsSync(join(root, group))
-      ? readdirSync(join(root, group))
-          .map((name) => `${group}/${name}`)
-          .filter((dir) => existsSync(join(root, dir, 'package.json')))
-          .map((dir) => readWorkspace(root, dir))
-      : [],
-  );
-
-// What a patch in a daemon core changes: no file of theirs is touched, the core they build and run is.
-const CORE_WORKSPACES = Object.freeze(['apps/daemon', 'packages/game-data']);
-
-/**
- * Layer 1 (ADR-0008): the changed workspaces plus every dependent, transitively.
- * @param {readonly Workspace[]} all @param {Selection} sel
- */
-export const affectedWorkspaces = (all, sel) => {
-  if (sel.full) {
-    return [...all];
-  }
-  const patched = sel.touched.some((f) => isCorePatch(f)) ? CORE_WORKSPACES : [];
-  const hit = new Set(
-    all
-      .filter((w) => patched.includes(w.dir) || sel.touched.some((f) => f.startsWith(`${w.dir}/`)))
-      .map((w) => w.name),
-  );
-  for (let size = -1; size !== hit.size;) {
-    size = hit.size;
-    all.filter((w) => w.uses.some((u) => hit.has(u))).forEach((w) => hit.add(w.name));
-  }
-  return all.filter((w) => hit.has(w.name));
-};
-
 // Exact folder names, never substrings. Root-only: vendor/ holds the submodules, .build/ the overlay build's patched copies.
 // .output/ and .wxt/: WXT's build output and generated types, the extension build leg rewrites them while tsc runs.
 const SKIP_DIRS = Object.freeze([
@@ -365,7 +322,8 @@ const typecheckConfigs = (root, sel, affected) => {
   const rootConfig = existsSync(join(root, 'tsconfig.json')) ? ['tsconfig.json'] : [];
   return sel.full
     ? findTsconfigs(root, '')
-    : [...rootConfig, ...affected.flatMap((w) => findTsconfigs(root, w.dir))];
+    : // The Hub's package lies inside the daemon's folder.
+      [...new Set([...rootConfig, ...affected.flatMap((w) => findTsconfigs(root, w.dir))])];
 };
 
 // Only an explicit `extends` of this repo's vue base goes to vue-tsc (default-deny), every other config stays on tsc.
@@ -428,13 +386,17 @@ const CHECKERS_AT_ONCE = 3;
  * Runs one checker per config. Exit 0 = clean, an `error TS` line = found errors, anything else = did not run.
  * @param {string} name @param {readonly string[]} configs @param {(config: string) => Promise<Run>} check @returns {Promise<Leg>}
  */
-const typecheck = async (name, configs, check) => {
+export const typecheck = async (name, configs, check) => {
   const start = nowMs();
   const runs = await atMost(CHECKERS_AT_ONCE, configs, check);
   const ms = nowMs() - start;
-  const bad = runs.flatMap((r, i) => (r.code === 0 ? [] : [{ r, c: configs[i] ?? '' }]));
+  const bad = runs.flatMap((r, i) => {
+    const status = classifyExit(r, [1, 2]);
+    return status === 'PASS' ? [] : [{ r, status, c: configs[i] ?? '' }];
+  });
   // tsc and vue-tsc answer 1 or 2 when they found errors: no "error TS" line means they never checked.
-  const crashed = bad.find(({ r }) => r.error !== undefined || !/error TS\d+/u.test(r.stdout));
+  // A killed one may have printed some of them: it checked a part.
+  const crashed = bad.find(({ r, status }) => status === DNR || !/error TS\d+/u.test(r.stdout));
   if (crashed !== undefined) {
     return withDetail(
       didNotRun(name, ms, `${name} -p ${crashed.c} exit ${String(crashed.r.code)}`),
@@ -1163,8 +1125,12 @@ const programsOf = async (root, files) => {
 // A plain script or a planted tree may be in no program: the gate checks no types of theirs either.
 const UNTYPED = /\.c?js$/u;
 
-/** The type check over the programs that hold the changed files; one that is in none did not run. @param {string} root @param {Selection} sel @returns {Promise<readonly Leg[]>} */
-export const changedTypes = async (root, sel) => {
+/**
+ * The type check over the programs that hold the changed files and those of their dependents (landing/dependents.mjs). A file in no
+ * program and a dependent without one did not run.
+ * @param {string} root @param {Selection} sel @param {Pick<import('./landing/dependents.mjs').Dependents, 'configs' | 'untyped'>} dependents @returns {Promise<readonly Leg[]>}
+ */
+export const changedTypes = async (root, sel, dependents) => {
   const code = sel.touched.filter((f) => CODE.test(f) && !f.startsWith(PLANTED));
   const programs = await programsOf(
     root,
@@ -1181,6 +1147,7 @@ export const changedTypes = async (root, sel) => {
       ...programs.flatMap(({ config }) => config ?? []),
       ...gone.flatMap((f) => configsAbove(all, f).slice(0, 1)),
       ...sel.changed.filter((f) => all.includes(f)),
+      ...dependents.configs,
     ]),
   ];
   const routed = routeTsconfigs(root, configs);
@@ -1188,17 +1155,22 @@ export const changedTypes = async (root, sel) => {
     tscLeg(root, sel, { all: configs, configs: routed.tsc, vueOnTsc: routed.vueOnTsc }),
     vueTscLeg(root, routed.vue),
   ]);
-  const why = loose.map(
-    (f) => `${f} is in no tsconfig.json: nothing checks its types. Fix: add it to an include`,
-  );
+  const why = [
+    ...loose.map(
+      (f) => `${f} is in no tsconfig.json: nothing checks its types. Fix: add it to an include`,
+    ),
+    ...dependents.untyped.map(
+      (dir) => `${dir} is in the change or depends on it and has no tsconfig.json. Fix: add one`,
+    ),
+  ];
   return why.length === 0 ? legs : [...legs, withDetail(leg('types', DNR, 0), why)];
 };
 
-/** `pnpm t`: ESLint, Prettier and the type check for the changed files alone. @param {string} root @param {Selection} given */
-export const changedChecks = async (root, given) => {
+/** `pnpm t`: ESLint and Prettier for the changed files alone, the type check for their dependents too. @param {string} root @param {Selection} given @param {Parameters<typeof changedTypes>[2]} dependents */
+export const changedChecks = async (root, given, dependents) => {
   const sel = { ...given, full: false };
   const [types, ...legs] = await Promise.all([
-    changedTypes(root, sel),
+    changedTypes(root, sel, dependents),
     eslintLeg(root, sel),
     prettierLeg(root, sel),
     // Over the whole tree: a change breaks these in a file it did not touch.

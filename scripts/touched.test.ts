@@ -197,9 +197,9 @@ describe('a command line that runs no check', () => {
 describe('pnpm t', () => {
   const start = async (root: string, ...args: readonly string[]): Promise<Run> =>
     runChild(process.execPath, [TOUCHED, '--root', root, ...args], root);
-  /** A repo of the planted files, with `changes` on top. */
-  const changedRepo = async (changes: Files): Promise<string> => {
-    const files = { ...cleanRepo(), '.gitignore': 'node_modules/\n', ...planted() };
+  /** A repo of the planted files and `more`, with `changes` on top. */
+  const changedRepo = async (changes: Files, more: Files = {}): Promise<string> => {
+    const files = { ...cleanRepo(), '.gitignore': 'node_modules/\n', ...planted(), ...more };
     const root = writeRepo(files);
     await plantHistory(root, [{ files }]);
     await git(root, ['reset', '-q']);
@@ -212,13 +212,25 @@ describe('pnpm t', () => {
   // Only the whole command shows that git's change, vitest, ESLint, Prettier and tsc meet in one verdict; and what `-t` makes of a name
   // with brackets: the other case of that file is red.
   it(
-    'a changed source runs its test with the checks, its old neighbour without a test is a warning, and --real runs one case',
+    'a changed source runs its test with the checks and the types of the package that depends on it, its old neighbour without a test is a warning, and --real runs one case',
     { timeout: loadScaledMs(60_000) },
     async () => {
-      const root = await changedRepo({
-        [B]: 'export const b = Number(1);\n',
-        [ALONE]: 'export const alone = 2;\n',
-      });
+      const typed =
+        '{ "extends": "../../tsconfig.json", "include": ["src"], "exclude": ["**/*.test.ts"] }\n';
+      const root = await changedRepo(
+        {
+          [B]: 'export const b = Number(1);\n',
+          [ALONE]: 'export const alone = 2;\n',
+        },
+        {
+          'apps/daemon/package.json': '{ "name": "@fixture/daemon", "private": true }\n',
+          'apps/daemon/tsconfig.json': typed,
+          'tools/use/package.json':
+            '{ "name": "@fixture/use", "private": true, "dependencies": { "@fixture/daemon": "workspace:*" } }\n',
+          'tools/use/tsconfig.json': typed,
+          'tools/use/src/use.ts': 'export const use = 1;\n',
+        },
+      );
       try {
         const [whole, one] = await Promise.all([
           start(root),
@@ -240,6 +252,9 @@ describe('pnpm t', () => {
           expect.stringMatching(/^PASS/u),
           expect.stringMatching(/^PASS/u),
         ]);
+        expect(whole.out).toContain('touched: types of 1 dependents checked: tools/use\n');
+        // The root's project, the daemon's and the dependent's.
+        expect(whole.out).toMatch(/^PASS tsc \d+\n {4}3 tsconfig files$/mu);
         expect(whole.out).toMatch(/^WARN untested/mu);
         expect(whole.out).not.toMatch(/duplication/u);
         expect(whole.out).toMatch(/touched: tests \d+\.\d s/u);
@@ -288,9 +303,10 @@ describe('pnpm t', () => {
     },
   );
 
-  // Only tsc's own listing shows which project holds a file: the root one passes over a type error in a package's test.
+  // Only tsc's own listing shows which project holds a file: the root one passes over a type error in a package's test. The Vue
+  // dependent has no vue-tsc here: that its leg says so shows that plain tsc did not take it.
   it(
-    'the types of a changed file are checked in the project that holds it, and one that no project holds did not run',
+    'the types of a changed file are checked in the project that holds it, those of a dependent in its own, and what no project holds did not run',
     { timeout: loadScaledMs(60_000) },
     async () => {
       const own = 'apps/p/src/p.test.ts';
@@ -302,17 +318,33 @@ describe('pnpm t', () => {
         'apps/p/src/p.ts': 'export const p = 1;\n',
         [own]: "export const wrong: number = 'text';\n",
         'loose/x.ts': 'export const x = 1;\n',
+        'packages/config/tsconfig/vue.json':
+          '{ "compilerOptions": { "strict": true, "types": [] } }\n',
+        'tools/ui/tsconfig.json':
+          '{ "extends": "../../packages/config/tsconfig/vue.json", "include": ["*.ts"] }\n',
+        'tools/ui/u.ts': 'export const u = 1;\n',
+        'tools/use/tsconfig.json':
+          '{ "compilerOptions": { "strict": true, "types": [] }, "include": ["*.ts"] }\n',
+        'tools/use/use.ts': "export const used: number = 'broken caller';\n",
       });
       try {
-        const legs = await changedTypes(root, change([own, 'loose/x.ts']));
+        const legs = await changedTypes(root, change([own, 'loose/x.ts']), {
+          configs: ['tools/ui/tsconfig.json', 'tools/use/tsconfig.json'],
+          untyped: ['tools/bare'],
+        });
 
         expect(legs.map((l) => `${l.leg} ${l.status}`)).toEqual([
           'tsc FAIL',
-          'vue-tsc SKIP',
+          'vue-tsc DID-NOT-RUN',
           'types DID-NOT-RUN',
         ]);
         expect(legs[0]?.detail.join('\n')).toContain(`${own}(1,14): error TS2322`);
-        expect(legs[2]?.detail[0]).toContain('loose/x.ts is in no tsconfig.json');
+        expect(legs[0]?.detail.join('\n')).toContain('tools/use/use.ts(1,14): error TS2322');
+        expect(legs[1]?.detail.join('\n')).toContain('tools/ui/tsconfig.json');
+        expect(legs[2]?.detail).toEqual([
+          expect.stringContaining('loose/x.ts is in no tsconfig.json'),
+          'tools/bare is in the change or depends on it and has no tsconfig.json. Fix: add one',
+        ]);
       } finally {
         dropRepo(root);
       }

@@ -3,7 +3,6 @@ import { fileURLToPath, URL } from 'node:url';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { refuseWhileGameRuns } from '../packages/config/testing/game-processes.ts';
 import {
-  affectedWorkspaces,
   budgetLeg,
   exitCodeOf,
   finishRun,
@@ -13,6 +12,7 @@ import {
   vitestEnv,
   vitestRunArgs,
 } from './gate.mjs';
+import { affectedWorkspaces } from './workspaces.mjs';
 
 type Leg = Awaited<ReturnType<typeof budgetLeg>>;
 type Workspace = Parameters<typeof budgetLeg>[1][number];

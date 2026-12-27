@@ -18,7 +18,8 @@ import {
   type Run,
 } from '../packages/config/testing/gate-fixture.ts';
 import { loadScaledMs } from '../packages/config/testing/index.ts';
-import { findTsconfigs, routeTsconfigs, vueTscLeg, workspaces } from './gate.mjs';
+import { findTsconfigs, routeTsconfigs, vueTscLeg } from './gate.mjs';
+import { workspaces } from './workspaces.mjs';
 
 describe('gate', () => {
   // Only the whole gate shows that its legs run side by side over one tree to a PASS, first thing the calibration, and leave its records.
@@ -91,6 +92,16 @@ describe('gate', () => {
       expect(() => routeTsconfigs(root, ['apps/ui/tsconfig.json'])).toThrow(
         'apps/ui/tsconfig.json is not readable',
       );
+    } finally {
+      dropRepo(root);
+    }
+  });
+
+  // Only a disk shows a file that is there and cannot be read: a folder of its name is one.
+  it('a pnpm-workspace.yaml that is there and not readable throws, never the usual folders in its place', () => {
+    const root = writeRepo({ 'pnpm-workspace.yaml/x': '' });
+    try {
+      expect(() => workspaces(root)).toThrow('pnpm-workspace.yaml is not readable');
     } finally {
       dropRepo(root);
     }

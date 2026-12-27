@@ -4,6 +4,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, posix } from 'node:path';
 import ts from 'typescript';
+import { DEP_KEYS } from '../../../scripts/workspaces.mjs';
 
 export type PackageJson = {
   readonly path: string;
@@ -20,12 +21,6 @@ export type Workspace = {
   readonly overrides: Readonly<Record<string, string>>;
 };
 
-const DEP_KEYS = [
-  'dependencies',
-  'devDependencies',
-  'peerDependencies',
-  'optionalDependencies',
-] as const;
 const EXACT = /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/u;
 const EXACT_ALIAS = /^npm:\S+@\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/u;
 
