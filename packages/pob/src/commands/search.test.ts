@@ -56,6 +56,16 @@ describe('search', () => {
     });
   });
 
+  it('asks the site anew for page 1, as without a page, and never for a later one', async () => {
+    const { t, said } = await opened();
+    await said();
+    const once = t.market.market.search.asked().length;
+    await said({ page: 1 });
+    expect(t.market.market.search.asked()).toHaveLength(2 * once);
+    await said({ page: 2 });
+    expect(t.market.market.search.asked()).toHaveLength(2 * once);
+  });
+
   it('names the best listing first, with its handle, and the link of the query', async () => {
     const { t, said } = await opened();
     const text = await said();

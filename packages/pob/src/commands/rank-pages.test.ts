@@ -63,11 +63,13 @@ describe('a rank longer than one answer', () => {
     await t.text('rank', asked);
     const third = await t.text('rank', { ...asked, page: 3, wait_s: 1 });
     expect(third).toMatch(/^Page 3 of 3, rows 5 to 5 of 5: it is the last one\n/u);
-    expect(await t.text('rank', { ...asked, page: 1 })).toMatch(/^Page 1 of 3, /u);
     expect(await t.text('rank', { ...asked, page: 4 })).toMatch(
       /^bad-arguments: .*no page 4 here/u,
     );
     expect(t.pob.state().runs).toHaveLength(1);
+    // Page 1 is the call without a page: it measures anew.
+    expect(await t.text('rank', { ...asked, page: 1 })).toMatch(/^Page 1 of 3, /u);
+    expect(t.pob.state().runs).toHaveLength(2);
   });
 
   it('joins the equal call that still runs, whatever page it reads', async () => {

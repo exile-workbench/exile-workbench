@@ -96,18 +96,18 @@ export const heldRunOf = async (
   return null;
 };
 
-/** The run the call is answered from. A call with `page` never starts one that could be read instead. */
+/** The run the call is answered from. A page past the first is read off a held one, the first is the call itself. */
 const runIdFor = async (
   ask: Ask,
   reading: Reading,
   call: Call,
 ): Promise<Result<string, Refusal>> => {
-  const { page } = reading;
-  const held = page === undefined ? null : await heldRunOf(ask, call);
-  if (held !== null) {
-    return { ok: true, value: held.runId };
-  }
-  if (page !== undefined && page > 1) {
+  const { page = 1 } = reading;
+  if (page > 1) {
+    const held = await heldRunOf(ask, call);
+    if (held !== null) {
+      return { ok: true, value: held.runId };
+    }
     return refuse(
       'bad-arguments',
       `No run of this \`${ask.command}\` call is held, so there is no page ${String(page)} of it. Nothing was measured.`,
