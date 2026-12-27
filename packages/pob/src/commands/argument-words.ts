@@ -13,14 +13,18 @@ const branchesOf = (shape: Shape): readonly Shape[] => {
   return Array.isArray(members) ? members.filter(isShape).flatMap(branchesOf) : [shape];
 };
 
+const requiredOf = ({ required }: Shape): readonly unknown[] =>
+  Array.isArray(required) ? required : [];
+
 const propertiesOf = ({ properties }: Shape): Shape => (isShape(properties) ? properties : {});
 
-/** False for a member whose `kind` or `list` is not the one the caller wrote. */
+/** False for a member whose `kind` or `list` is not the one the caller wrote. One that may be left out tells no member. */
 const isMeant = (branch: Shape, given: unknown): boolean =>
   Object.entries(propertiesOf(branch)).every(
     ([name, property]) =>
       !isShape(property) ||
       property['const'] === undefined ||
+      !requiredOf(branch).includes(name) ||
       (isShape(given) && given[name] === property['const']),
   );
 

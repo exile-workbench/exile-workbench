@@ -2,7 +2,7 @@
 import { flush } from '@exile-workbench/config/testing';
 import { PobStatusSchema } from '@exile-workbench/contracts/pob';
 import { describe, expect, it } from 'vitest';
-import { caller, LIMIT_MS, now, played, rig, type Played } from './runs.testkit.ts';
+import { caller, LIMIT_MS, now, played, rig } from './runs.testkit.ts';
 
 const WAIT_MS = 45_000;
 const MIB = 1024 * 1024;

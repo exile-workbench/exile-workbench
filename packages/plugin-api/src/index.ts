@@ -8,7 +8,12 @@ import type {
   Game,
   JsonObject,
 } from '@exile-workbench/contracts';
-import type { GameCharacter, LoadedBuild } from '@exile-workbench/contracts/pob';
+import type {
+  GameCharacter,
+  LoadedBuild,
+  MetPlayer,
+  PlayerAsk,
+} from '@exile-workbench/contracts/pob';
 import type { Archive, Meta, PluginStore } from '@exile-workbench/store';
 import type { Grant, LocalModuleHost, LocalModuleParts, WindowSpec } from '@exile-workbench/trade';
 import type { JobSpec, JobStateApi, M2Job } from '@exile-workbench/workers';
@@ -180,8 +185,18 @@ export type PluginCommand<I> = {
   ) => Promise<{ readonly text: string; readonly data: unknown }>;
 };
 
+/** @public A player of the ladder as `load` asks for him: the account in any of its spellings. */
+export type PluginPlayerAsk = PlayerAsk;
+
+/** @public What the plugin's store has of him: a build's code with its date, that he was met without one, or nobody. */
+export type PluginPlayer = MetPlayer;
+
 /** @public Registered during register only. */
-export type PluginAgent = { readonly command: <I>(command: PluginCommand<I>) => void };
+export type PluginAgent = {
+  readonly command: <I>(command: PluginCommand<I>) => void;
+  /** The plugin's store of met players for `load` with `ladder`. One plugin has it. A throw is logged and answered as a store that was not read. Optional in API 1. */
+  readonly player?: (read: (ask: PluginPlayerAsk) => PluginPlayer) => void;
+};
 
 /**
  * API 1: what a plugin's register gets. Every member refuses with `plugin context closed` once the register

@@ -20,7 +20,13 @@ import type {
   WorkerStatus,
 } from '@exile-workbench/contracts';
 import type { GameData } from '@exile-workbench/game-data';
-import type { GameCharacter, LoadedBuild, LoadedCharacter } from '@exile-workbench/contracts/pob';
+import type {
+  GameCharacter,
+  LoadedBuild,
+  LoadedCharacter,
+  MetPlayer,
+  PlayerAsk,
+} from '@exile-workbench/contracts/pob';
 import type {
   PluginLeagues,
   PluginUniquePrice,
@@ -180,6 +186,9 @@ type AgentDoorCall<Run extends (deps: never, request: never, signal: AbortSignal
   signal: AbortSignal,
 ) => ReturnType<Run>;
 
+/** What a store has of a player, null for one that is absent or switched off, or why it could not be read. */
+export type ReadPlayer = (ask: PlayerAsk) => Result<MetPlayer | null, string>;
+
 /** The narrow functions one module offers another; the composition root adapts them (modules.md). */
 export type Peers = {
   /** The pob module's command list, plugins add theirs at start. Provided by the pob module. */
@@ -285,6 +294,12 @@ export type Peers = {
   readonly loadedCharacters?: (game: Game) => readonly LoadedCharacter[];
   /** The pob module asks `characters` for the PoE2 character he plays. Absent = it is off. */
   readonly followsPlayed?: true;
+  /** The store of met players a plugin keeps, asked by `load`. Provided by the pob module. */
+  readonly players?: {
+    /** The rule it refuses with, or null once added. */
+    readonly add: (read: ReadPlayer) => string | null;
+    readonly read: ReadPlayer;
+  };
   /** The loaded characters and those the client log showed. Absent = no characters module. */
   readonly characters?: (game: Game) => readonly GameCharacter[];
   /**

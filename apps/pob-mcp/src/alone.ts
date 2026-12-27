@@ -60,6 +60,7 @@ export const NO_DOORS: DoorsPort = {
   characters: noCharacter,
   buildSite: async () => Promise.resolve(off('so it follows no link', COPY_CODE)),
   ladder: async () => Promise.resolve(off('so it has no ladder', COPY_CODE)),
+  player: async () => Promise.resolve({ ok: true, player: null }),
 } as const;
 
 const noMarket = async () =>

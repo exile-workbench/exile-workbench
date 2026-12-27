@@ -14,7 +14,8 @@ commands, their schemas and texts are `packages/pob`'s. This file holds what the
   `saves` (what the module wrote last, a record a file), `copies` (the user's replaced files, never cleaned; of the login renewal's PoB2 Settings.xml copies the newest 3 stay), `saved` and `exports`.
 - `machine.ts` is what the pool reads of the PC: processors, free memory, whether the game runs. The presence record tells
   nobody of a change, so it is looked at every 5 s.
-- `doors.ts` is the way to GGG's characters, the build sites and the ladder archive: the peer `agentDoors`, read at each call. With
+- `doors.ts` is the way to GGG's characters, the build sites and the ladder archive: the peer `agentDoors`, read at each call. A ladder
+  player is also looked for in the store of met players (`players.ts`), which a plugin adds with `ctx.agent.player`. With
   the agent module off those forms answer `off`, all else works.
 - `loaded-build.ts` keeps the class, the main skill, the level and the league of the last `load` with `character` per game in the
   store's meta, `loaded_build:<game>`, with no name. The peer `loadedBuild` answers it to plugins, also while this module is off.

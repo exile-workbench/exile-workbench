@@ -34,6 +34,7 @@ import { buildSiteOf, type LinkDoor } from './plugin-context-build-site.ts';
 import { gameReadsOf } from './plugin-context-build.ts';
 import { guardOf, type At, type Guard } from './plugin-context-guard.ts';
 import { jobsOf } from './plugin-context-jobs.ts';
+import { addPlayerRead, type Players } from './plugin-context-player.ts';
 
 /** What a plugin reaches of the bank. */
 export type PluginBank = Pick<CheckedBank, 'acquire' | 'observe' | 'accessRestored'>;
@@ -65,6 +66,8 @@ export type PluginContextParts = {
   readonly characters: (game: Game) => readonly PluginCharacter[];
   /** The agent module's link door, null with no such module. */
   readonly buildSite: () => LinkDoor | null;
+  /** The pob module's place for a store of met players, null with no such module. */
+  readonly players: () => Players | null;
   /** The ninja module's stored prices of uniques, `off` with no such module. */
   readonly uniquePrices: (game: Game, names: readonly string[]) => PluginUniquePrices;
 };
@@ -296,9 +299,9 @@ const addedCommand = <I>(
 };
 
 // `<plugin>_<name>` added to the pob module's list inside the register window; a name the contract refuses, a clash or a late call fails the plugin.
-const agentOf = (parts: PluginContextParts, guard: Guard): PluginBaseContext['agent'] => {
+const agentOf = (parts: PluginContextParts, guard: Guard, at: At): PluginBaseContext['agent'] => {
   const refuse = (rule: string): never => {
-    const error = new Error(`agent command: ${rule}`);
+    const error = new Error(`agent ${rule}`);
     parts.status.fail(error);
     throw error;
   };
@@ -323,7 +326,13 @@ const agentOf = (parts: PluginContextParts, guard: Guard): PluginBaseContext['ag
     command: guard.live(<I>(declared: PluginCommand<I>) => {
       const rule = ruleOf(declared);
       if (rule !== null) {
-        refuse(rule);
+        refuse(`command: ${rule}`);
+      }
+    }),
+    player: guard.live((read) => {
+      const rule = addPlayerRead(parts, { guard, at }, read);
+      if (rule !== null) {
+        refuse(`player: ${rule}`);
       }
     }),
   };
@@ -404,7 +413,7 @@ export const issuePluginContext = (given: PluginContextParts): IssuedContext => 
     jobs,
     bus: busOf(parts, guard, at),
     trade: tradeOf(parts, guard),
-    agent: agentOf(parts, guard),
+    agent: agentOf(parts, guard, at),
     ...storesOf(parts, guard, wrote),
     host: parts.host,
     leagues: guard.live(parts.leagues),

@@ -147,6 +147,7 @@ const OPTIONAL_PEER_SET = {
   agentPrice: true,
   pricing: true,
   agentCommands: true,
+  players: true,
 } as const satisfies Record<OptionalPeer, true>;
 
 const isOptionalPeer = (key: string): key is OptionalPeer => Object.hasOwn(OPTIONAL_PEER_SET, key);

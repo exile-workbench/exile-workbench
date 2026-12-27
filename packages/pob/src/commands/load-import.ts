@@ -3,7 +3,7 @@ import type { Game, Result } from '@exile-workbench/contracts';
 import type { Refusal } from '../answers/answer.ts';
 import { headlineRows } from '../answers/headline.ts';
 import type { PobBuild } from '../builds/build.ts';
-import { readBuild, readJsonFileText } from '../builds/read-build.ts';
+import { readBuild, readFileText } from '../builds/read-build.ts';
 import { unmetNeeds, unmetRows } from '../compare/unmet-needs.ts';
 import type { Imported } from '../engine/protocol.ts';
 import { fromCharacter } from '../import/character.ts';
@@ -66,11 +66,11 @@ const givenOf = async (
       ? { ok: true, value: { prepared: prepared.value, notes: found.value.notes } }
       : prepared;
   }
-  const text =
+  const read =
     form.kind === 'json'
-      ? ({ ok: true, value: form.text } as const)
-      : await readJsonFileText(form.path, files);
-  const prepared = text.ok ? prepareCharacter(text.value, form.game ?? null) : text;
+      ? ({ ok: true, value: { text: form.text } } as const)
+      : await readFileText(form.path, files);
+  const prepared = read.ok ? prepareCharacter(read.value.text, form.game ?? null) : read;
   return prepared.ok ? { ok: true, value: { prepared: prepared.value, notes: [] } } : prepared;
 };
 

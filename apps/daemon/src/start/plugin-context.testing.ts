@@ -96,7 +96,14 @@ const storesOf = (
 type Given = Partial<
   Pick<
     PluginContextParts,
-    'families' | 'bank' | 'leagues' | 'build' | 'characters' | 'buildSite' | 'uniquePrices'
+    | 'families'
+    | 'bank'
+    | 'leagues'
+    | 'build'
+    | 'characters'
+    | 'buildSite'
+    | 'uniquePrices'
+    | 'players'
   >
 > & {
   /** What every define answers. Absent = it throws `recorded`. */
@@ -121,6 +128,7 @@ export const world = (given: Given = {}) => {
     ...{ build: given.build ?? (() => null), characters: given.characters ?? (() => []) },
     buildSite: given.buildSite ?? (() => null),
     uniquePrices: given.uniquePrices ?? (() => ({ state: 'off', league: null })),
+    players: given.players ?? (() => null),
     commands: () => commands,
     name: 'acme',
     app,

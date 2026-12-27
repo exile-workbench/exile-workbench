@@ -23,6 +23,7 @@ import { createLoadedCharacters } from './loaded-characters.ts';
 import { createMachine } from './machine.ts';
 import { marketPortOf } from './market-port.ts';
 import { createMcpFace } from './mcp.ts';
+import { createPlayers } from './players.ts';
 import { registerPobRoutes } from './routes.ts';
 import { PobSettingsSchema, type PobSettings } from './settings.ts';
 import {
@@ -225,7 +226,7 @@ export const pobDefinition = (seam: PobSeam = {}): ModuleDefinition<PobSettings>
     const asks = waystoneAsks(opened, ctx, stopping.signal);
     await registerPobRoutes(ctx.routes, { commands, status, run, mcp, ...asks });
     const provides = {
-      agentCommands: registry,
+      ...{ agentCommands: registry, players: createPlayers() },
       loadedBuild: builds.of,
       loadedCharacters: characters.of,
     };

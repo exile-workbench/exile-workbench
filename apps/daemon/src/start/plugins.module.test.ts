@@ -260,7 +260,7 @@ describe('the plugin step', () => {
           build: () => null,
           characters: () => [],
           uniquePrices: () => ({ state: 'off', league: null }),
-          buildSite: () => null,
+          ...{ buildSite: () => null, players: () => null },
           clock: {
             nowMs: () => 0,
             monoMs: hand.clock.monoMs,
