@@ -416,15 +416,16 @@ const rowsUnder = (title: string, rows: readonly string[]): readonly string[] =>
 
 type ImportText = {
   readonly gaps: readonly Gap[];
-  /** `statesOf` of the same import. */
-  readonly states: readonly string[];
+  /** `statesOf` of the same import. Null = the numbers below are of a build that has a state of its own. */
+  readonly states: readonly string[] | null;
   readonly missing: Prepared['missing'];
 };
 
 /** The text of an import before its headline, one fact a line. */
 export const importText = ({ gaps, states, missing }: ImportText): readonly string[] => [
-  GUESSED,
-  ...rowsUnder('Not in this import, GGG does not say it:', states),
+  ...(states === null
+    ? []
+    : [GUESSED, ...rowsUnder('Not in this import, GGG does not say it:', states)]),
   ...rowsUnder('Not in the JSON, taken as empty:', missing),
   ...(gaps.length === 0
     ? [

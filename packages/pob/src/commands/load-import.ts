@@ -1,4 +1,4 @@
-// A character made into a held build by PoB's own import: the bare import first, then the proposal with the earlier state of its line. The numbers are those of the text that is held.
+// A character made into a held build by PoB's own import: the bare import first, then the proposal with the standing or the earlier state of its line. The numbers are those of the text that is held.
 import type { Game, Result } from '@exile-workbench/contracts';
 import type { Refusal } from '../answers/answer.ts';
 import { headlineRows } from '../answers/headline.ts';
@@ -28,7 +28,7 @@ export type ImportForm = { readonly game: Game | undefined } & (
       readonly kind: 'character';
       readonly name: string;
       readonly fresh: boolean;
-      /** What the proposal takes of the earlier state. Absent = all of it. */
+      /** What the proposal takes of that state. Absent = all of it. */
       readonly parts?: readonly CarryPart[];
     }
   | { readonly kind: 'json'; readonly text: string }
@@ -113,39 +113,59 @@ type Bare = Given & {
   readonly states: readonly string[];
 };
 
-const bareRows = ({ read, gaps, states, prepared, notes }: Bare): readonly string[] => {
-  const { build, measured } = read;
-  const { passives, ascendancyPassives } = measured.facts.identity;
+/** What an import says before its numbers. `standing` is the build the numbers are of, null when they are its own. */
+const importRows = (
+  { read, gaps, states, prepared, notes }: Bare,
+  standing: Read | null,
+): readonly string[] => {
+  const { build, measured } = standing ?? read;
+  const { passives, ascendancyPassives } = read.measured.facts.identity;
   return [
-    `Loaded build ${build.id} "${build.label}", the character as it came. Give ${build.id} as \`build_id\` to the other commands`,
     ...unmetRows(unmetNeeds(build.game, measured)),
     ...notes,
-    ...importText({ gaps, states, missing: prepared.missing }),
+    ...importText({
+      ...{ gaps, missing: prepared.missing },
+      states: standing === null ? states : null,
+    }),
     `Passive points spent: ${String(passives)}, and ${String(ascendancyPassives)} of the ascendancy`,
   ];
 };
 
 type Proposed = Awaited<ReturnType<typeof propose>>;
 
+const answerRows = (bare: Bare, proposed: Proposed | null): readonly string[] => {
+  const { build, basis, headline } = bare.read;
+  const loaded = `Loaded build ${build.id} "${build.label}", the character as it came.`;
+  const proposal = proposed?.ok === true ? proposed.value : null;
+  if (proposal?.isStanding === true && proposal.build !== null) {
+    const { rows, numbers } = proposal;
+    const [use, ...carried] = rows;
+    return [`${loaded} ${use ?? ''}`, ...carried, ...importRows(bare, proposal.build), ...numbers];
+  }
+  const refused = proposed?.ok === false ? proposed.error.message : null;
+  return [
+    `${loaded} Give ${build.id} as \`build_id\` to the other commands`,
+    ...(refused === null
+      ? []
+      : [`WARNING: no build with the standing or the earlier state was made. ${refused}`]),
+    ...importRows(bare, null),
+    // A proposal prints both headlines, this one first.
+    ...(proposal?.build ? [] : ['', ...headlineRows({ basis, numbers: headline })]),
+    ...(proposal === null ? [] : ['', ...proposal.rows, ...proposal.numbers]),
+  ];
+};
+
 /** `proposed` is null while it is not known yet. */
 const importAnswer = (bare: Bare, proposed: Proposed | null): { ok: true; value: Answered } => {
   const { build, measured, basis, headline } = bare.read;
-  const own = ['', ...headlineRows({ basis, numbers: headline })];
   const proposal = proposed?.ok === true ? proposed.value : null;
   const refusal = proposed?.ok === false ? proposed.error : null;
+  const use = proposal?.isStanding === true ? (proposal.build?.build.id ?? null) : null;
   return answer(
-    [
-      ...bareRows(bare),
-      // A proposal prints both headlines, this one first.
-      ...(proposal?.build ? [] : own),
-      ...(proposal === null ? [] : ['', ...proposal.rows]),
-      ...(refusal === null
-        ? []
-        : ['', `WARNING: no build with the earlier state was made. ${refusal.message}`]),
-    ],
-    `\`stats\` with \`build_id\` ${build.id}, its \`names\` take single numbers`,
+    answerRows(bare, proposed),
+    `\`stats\` with \`build_id\` ${use ?? build.id}, its \`names\` take single numbers`,
     {
-      ...{ build_id: build.id, parent_id: null, source_notes: bare.notes },
+      ...{ build_id: build.id, use_build_id: use, parent_id: null, source_notes: bare.notes },
       unmet_needs: unmetNeeds(build.game, measured),
       ...{ not_in_import: bare.states, missing: bare.prepared.missing, gaps: bare.gaps },
       proposal:
@@ -161,11 +181,11 @@ const proposalFor = async (now: Read, form: ImportForm, call: Call): Promise<Pro
   const parts = form.kind === 'character' ? form.parts : undefined;
   const line = await stored(async () => call.history.lineFor(now.build));
   const joined = line.ok ? line.value : line;
-  const { lines, clock } = call;
+  const { lines, states, clock } = call;
   return joined.ok
     ? propose(
         { now, parts, line: joined.value },
-        { lines, make: makeChange, nowMs: clock.nowMs },
+        { lines, states, make: makeChange, nowMs: clock.nowMs },
         call,
       )
     : joined;
@@ -183,7 +203,7 @@ const tellLoaded = (form: ImportForm, prepared: Prepared, call: Call): ((read: R
   };
 };
 
-/** The character held, and what came of its earlier state: a refusal there leaves the bare import held. */
+/** The character held, and what came of its standing or earlier state: a refusal there leaves the bare import held. */
 export const importOf = async (
   form: ImportForm,
   call: Call,

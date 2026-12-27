@@ -321,7 +321,7 @@ const answered = async (
 export const loadCommand: Command = command({
   name: 'load',
   purpose:
-    "Reads a Path of Exile 1 or 2 build and holds it: start here, every other command takes the id this one answers. It comes from a file, an export code, its XML, a link of a build site, the ladder archive, or one of the user's characters: GGG gives no config and no main skill, so such a load also proposes a second build with those of the earlier state. It returns what the build is, what the load left out, its stages, the warnings of Path of Building and the main numbers with what they stand on. It writes no build file, and the numbers count the config as it was saved: `check-config` tests that.",
+    "Reads a Path of Exile 1 or 2 build and holds it: start here, every other command takes the id this one answers. It comes from a file, an export code, its XML, a link of a build site, the ladder archive, or one of the user's characters: GGG gives no config and no main skill, so such a load also makes a second build with the standing state that `state` set, else proposes one with the earlier state. It returns what the build is, what the load left out, its stages, the warnings of Path of Building and the main numbers with what they stand on. It writes no build file, and the numbers count the config as it was saved: `check-config` tests that.",
   args: z.strictObject({
     file: z
       .string()

@@ -10,7 +10,7 @@ commands, their schemas and texts are `packages/pob`'s. This file holds what the
 - Its `open.ts` builds the pool of engines, the stores of the data folder (`createStores`) and the `Pob`. Before the first command it
   ends the replaces a stop left open: the log line is `pob.saves-finished`, or `pob.saves-not-read` when the disk failed. The engine child is
   `pob-engine.mjs` beside `daemon.mjs`, its Lua files stand in `lua/`, the builds every engine proves itself on in
-  `lua/reference/`. In `pob` of the data folder stand `builds`, `items`, `lines` (which builds are one character's),
+  `lua/reference/`. In `pob` of the data folder stand `builds`, `items`, `lines` (which builds are one character's, and in a file of its own the standing state `state` set, which nothing drops by itself),
   `saves` (what the module wrote last, a record a file), `copies` (the user's replaced files, never cleaned; of the login renewal's PoB2 Settings.xml copies the newest 3 stay), `saved` and `exports`.
 - `machine.ts` is what the pool reads of the PC: processors, free memory, whether the game runs. The presence record tells
   nobody of a change, so it is looked at every 5 s.

@@ -206,7 +206,7 @@ const planned = async (before: Read, plan: Plan, call: Call): ReturnType<MakeCha
     const held = await heldSaved(saved, measured.value, call);
     return held.ok ? readOf(held.value, measured.value, call) : held;
   };
-  return { ok: true, value: { facts: measured.value.facts, hold } };
+  return { ok: true, value: { facts: measured.value.facts, told: plan.told, hold } };
 };
 
 /** For `carry` and the proposal of an import: they join the line in their own way. */

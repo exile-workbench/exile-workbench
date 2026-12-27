@@ -8,7 +8,7 @@ import type { GemStateWords } from './words.ts';
 const MAX_GROUP_GEMS = 30;
 
 /** In place of a skill's name: every skill that can run on the asked weapon sets. */
-const ALL_SKILLS = 'all';
+export const ALL_SKILLS = 'all';
 export const isAllSkills = (skill: string): boolean => skill.trim().toLowerCase() === ALL_SKILLS;
 
 /** The change that brings every skill to one weapon set, as a caller writes it. No change names a third set. */
