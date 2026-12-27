@@ -61,6 +61,9 @@ type CheckIn = {
   readonly status?: string | null;
   readonly answerV?: number | null;
   readonly low?: number | null;
+  readonly rulesV?: number;
+  /** The headline, the band's low when absent. */
+  readonly price?: number | null;
   readonly divine?: number | null;
   readonly vector?: string;
 };
@@ -75,18 +78,19 @@ const check = (c: CheckIn): readonly DbCell[] => [
   'Rings',
   c.status === undefined ? 'ok' : c.status,
   c.answerV === undefined ? 1 : c.answerV,
-  3,
+  c.rulesV ?? 3,
   c.low === undefined ? 40 : c.low,
   c.divine === undefined ? 150 : c.divine,
   1.5,
   c.vector ?? '[]',
+  c.price === undefined ? (c.low === undefined ? 40 : c.low) : c.price,
 ];
 
 describe('graded answer version', () => {
   it('M2 review C-W3: the graded answer_v is PRICE_RUN_VERSION, which is 1', () => {
     expect(
       PRICE_RUN_VERSION,
-      'PRICE_RUN_VERSION moved: R13 reads band.low, rates and modVector from answer by JSON path, re-check those paths for the new answer shape before grading it',
+      'PRICE_RUN_VERSION moved: R13 reads price, band.low, rates and modVector from answer by JSON path, re-check those paths for the new answer shape before grading it',
     ).toBe(1);
   });
 });
@@ -104,6 +108,8 @@ describe('gradedChecks', () => {
         check({ id: 7, status: null, low: null }),
         check({ id: 8, answerV: 0 }),
         check({ id: 9, answerV: null }),
+        check({ id: 10, price: 0 }),
+        check({ id: 11, low: null, price: 5 }),
       ]);
       expect((await gradedChecks(db)).map((c) => c.id)).toEqual([1, 2]);
       expect((await gradedChecks(db))[0]).toEqual({
@@ -120,7 +126,7 @@ describe('gradedChecks', () => {
         modVector: '[]',
       });
       expect(await windowCounts(db)).toEqual({
-        byStatus: { ok: 6, insufficient_data: 1, refused: 1 },
+        byStatus: { ok: 8, insufficient_data: 1, refused: 1 },
         exported: 1,
       });
     });
@@ -197,6 +203,31 @@ describe('noteCandidates', () => {
         check({ id: 7, hash: 'c', ts: 10, text: note }),
       ]);
       expect((await noteCandidates(db)).map((c) => c.id)).toEqual([3, 7]);
+    });
+  });
+
+  it('from rules version 3 the graded number is the price shown, before it the band low, whatever the row holds', async () => {
+    await withTables(async (db) => {
+      await put(db, 'price_checks', [
+        check({ id: 1, rulesV: 2, low: 40, price: 7 }),
+        check({ id: 2, rulesV: 3, low: 40, price: 7 }),
+      ]);
+      expect((await gradedChecks(db)).map((c) => [c.rulesV, c.low])).toEqual([
+        [2, 40],
+        [3, 7],
+      ]);
+    });
+  });
+
+  it('a note is held against both numbers an earlier check showed: its price and the ask for somebody who can wait', async () => {
+    await withTables(async (db) => {
+      const note = 'Rarity: Rare\r\nDoom Loop\r\n--------\r\nNote: ~b/o 3 divine';
+      await put(db, 'price_checks', [
+        check({ id: 1, hash: 'a', ts: 10, low: 360, price: 90 }),
+        check({ id: 2, hash: 'a', ts: 20, text: note }),
+      ]);
+      const [candidate] = await noteCandidates(db);
+      expect(candidate?.earlier.map(({ low }) => low)).toEqual([90, 360]);
     });
   });
 

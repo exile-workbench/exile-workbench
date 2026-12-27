@@ -1,6 +1,6 @@
 # Grading truth rules
 
-The grading child (`apps/daemon/src/modules/grading/`) grades the PoE2 suggester's band low under the
+The grading child (`apps/daemon/src/modules/grading/`) grades the price the PoE2 suggester shows under the
 newest rule file named in `rules.lock.json`. A report names that file and its sha256.
 
 **A rule file is never edited: a change is `truth-rule-v<n+1>.json` with its own lock line.** The
@@ -8,6 +8,14 @@ lock maps each file name to the lower-hex sha256 of its bytes, and
 `apps/daemon/src/modules/grading/rules-lock.test.ts` fails on a changed byte, a rule file with no
 lock line or a lock line for a missing file. The run refuses a hash mismatch with exit 2
 `grading.rule-unlocked`.
+
+## What v3 grades (PoE2)
+
+Everything is v2's but the number a check is judged by:
+
+- From rules version 3 it is the price shown as the main one (the answer's `price`), before it the band low, which was the price then.
+- From that version the page of the vanish truth holds the asks the outlier filter rejected too: the price is picked among them.
+- A note at an earlier check's price or at its band low is our answer copied back: both are shown.
 
 ## What v2 grades (PoE2)
 

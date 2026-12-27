@@ -24,7 +24,8 @@ const CHECKS_SELECT = `SELECT id, ts, kind, origin, item_hash, item_text, catego
       json_extract(answer, '$.band.low') AS band_low,
       json_extract(answer, '$.rates.divine') AS rate_divine,
       json_extract(answer, '$.rates.exalted') AS rate_exalted,
-      json(json_extract(answer, '$.modVector')) AS mod_vector`;
+      json(json_extract(answer, '$.modVector')) AS mod_vector,
+      json_extract(answer, '$.price.amount') AS price_chaos`;
 const CHECKS_FROM = 'FROM price_checks WHERE league = ? ORDER BY id';
 
 export const SNAPSHOT_READS: readonly SnapshotRead[] = [
@@ -59,6 +60,7 @@ export const SNAPSHOT_READS: readonly SnapshotRead[] = [
       col('rate_divine', 'DOUBLE'),
       col('rate_exalted', 'DOUBLE'),
       col('mod_vector', 'VARCHAR'),
+      col('price_chaos', 'DOUBLE'),
     ],
     select: `${CHECKS_SELECT} ${CHECKS_FROM}`,
   },

@@ -21,8 +21,8 @@ const jsonOf = (text: string): unknown => {
 
 const lockSha = (): string => {
   const lock = jsonOf(readFileSync(join(RULES, 'rules.lock.json'), 'utf8'));
-  return typeof lock === 'object' && lock !== null && 'truth-rule-v2.json' in lock
-    ? String(lock['truth-rule-v2.json'])
+  return typeof lock === 'object' && lock !== null && 'truth-rule-v3.json' in lock
+    ? String(lock['truth-rule-v3.json'])
     : '';
 };
 
@@ -63,7 +63,7 @@ describe('writeReport', () => {
       const report = GradeReportSchema.parse(
         jsonOf(readFileSync(join(dataDir, 'grading', 'poe2', names[0] ?? ''), 'utf8')),
       );
-      expect(report.rule).toEqual({ file: 'truth-rule-v2.json', sha256: lockSha() });
+      expect(report.rule).toEqual({ file: 'truth-rule-v3.json', sha256: lockSha() });
       expect(report.sampleSize).toBe(
         report.arms.flatMap((a) => a.sources).reduce((n, s) => n + s.pairs, 0),
       );

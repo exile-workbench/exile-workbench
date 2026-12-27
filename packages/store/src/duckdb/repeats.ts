@@ -1,15 +1,19 @@
 // Rule v2's vanish candidates: each graded PoE2 check, the archived search that answered it and the first later search of the same body.
 import type { ReadConnection } from '../read-conn.ts';
 import type { DbCell, GradingDb } from './open.ts';
-import { gradedChecks, type CheckRow } from './pairs.ts';
+import { gradedChecks, PRICE_UNDER_LOW_FROM, type CheckRow } from './pairs.ts';
 import { loadTable, type SnapshotRead } from './snapshot-rows.ts';
 
-/** The page a check priced: the query its answer names and the strangers' asks as JSON `[id, chaos][]`. */
+/**
+ * The page a check priced: the query its answer names and the strangers' asks as JSON `[id, chaos][]`, from the rules
+ * version on that picks the price among them the asks its filter rejected too.
+ */
 export const CHECK_PAGES: SnapshotRead = {
   table: 'price_checks',
   reads: {
     id: 'Generated<number | null>',
     answer: 'string | null',
+    rules_v: 'number | null',
     league: 'string | null',
   },
   columns: [
@@ -20,7 +24,9 @@ export const CHECK_PAGES: SnapshotRead = {
   ],
   select: `SELECT id, answer ->> '$.queryId' AS query_id, answer ->> '$.queryBody' AS query_body,
       (SELECT json_group_array(json_array(l.value ->> '$.id', l.value ->> '$.chaos'))
-       FROM json_each(answer, '$.listings') l) AS asks
+       FROM (SELECT value FROM json_each(answer, '$.listings')
+             UNION ALL SELECT value FROM json_each(answer, '$.outliers')
+             WHERE rules_v >= ${String(PRICE_UNDER_LOW_FROM)}) l) AS asks
     FROM price_checks WHERE league = ? AND answer IS NOT NULL ORDER BY id`,
 } as const;
 
