@@ -31,7 +31,11 @@ export const rowsArgument = (): z.ZodDefault<z.ZodInt> =>
     .describe('How many rows the answer shows, the best first');
 
 /** How one reader wants a run shown. */
-export type Show = { readonly rows: number };
+export type Show = {
+  readonly rows: number;
+  /** Which so many rows, from 1. Absent = the first ones. */
+  readonly page?: number | undefined;
+};
 
 /** A command's own words for its run, at any moment of it. */
 export type RunText = (run: HeldRun, show: Show) => Result<Answered, Refusal>;
@@ -71,14 +75,14 @@ export const answerOfRun = async (
   reading: Reading,
   call: Call,
 ): Promise<Result<Answered, Refusal>> => {
-  const { waitS, rows, text } = reading;
+  const { waitS, rows, page, text } = reading;
   const { runs, signal } = call;
   const started = runs.start({ ...ask, work: logged(ask, reading, call) });
   if (!started.ok) {
     return started;
   }
   const run = await runs.read(started.value.runId, { waitMs: waitS * 1000, signal });
-  return run.ok ? text(run.value, { rows }) : run;
+  return run.ok ? text(run.value, { rows, page }) : run;
 };
 
 /** For `z.custom`: what a command put into its own run comes back as the same object, only its type was lost on the way. */

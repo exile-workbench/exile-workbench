@@ -33,11 +33,14 @@ export const pageOf = (
   page: number | undefined,
   {
     name,
+    again = `the same \`${name}\` call with`,
     head = [],
     rest = [],
     foot = [],
   }: {
     readonly name: string;
+    /** The call that takes `page` for the next rows. Absent = the same call of the command. */
+    readonly again?: string;
     readonly head?: readonly string[];
     readonly rest?: readonly string[];
     readonly foot?: readonly string[];
@@ -61,7 +64,7 @@ export const pageOf = (
   const next =
     asked === pages.length
       ? 'it is the last one'
-      : `the same \`${name}\` call with \`page\` ${String(asked + 1)} shows the next ones`;
+      : `${again} \`page\` ${String(asked + 1)} shows the next ones`;
   const where = `Page ${String(asked)} of ${String(pages.length)}, lines ${String(before + 1)} to ${String(before + shown.length)} of ${String(rows.length + rest.length)}: ${next}`;
   return { ok: true, value: [...head, ...(pages.length === 1 ? [] : [where]), ...shown, ...foot] };
 };

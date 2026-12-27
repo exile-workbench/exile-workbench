@@ -233,7 +233,9 @@ export type LookId =
   /** The corrupted copies of a unique that is priced by name. */
   | 'corrupted'
   /** The second repair, for its count. */
-  | 'without-cap';
+  | 'without-cap'
+  /** The caller's own query. */
+  | 'own';
 
 /** A search for uniques: it has no weighted sum. */
 export type UniqueLook = Extract<LookId, 'must-unique' | 'unique-1' | 'unique-2' | 'corrupted'>;
@@ -313,7 +315,7 @@ export type SpendLimit = { readonly searches: number; readonly fetches: number |
 export const HELD_RETRY = 1;
 
 export const SPEND_LIMITS: Readonly<
-  Record<'slot' | 'build' | 'outfit', Spend> & Record<'item' | 'price', SpendLimit>
+  Record<'slot' | 'build' | 'outfit' | 'own', Spend> & Record<'item' | 'price', SpendLimit>
 > = {
   /** `upgrades` for one slot. */
   slot: { searches: 6, fetches: 9 },
@@ -321,6 +323,8 @@ export const SPEND_LIMITS: Readonly<
   build: { searches: 16, fetches: 20 },
   /** `outfit`: two or three prices of up to 18 slots. */
   outfit: { searches: 36, fetches: 36 },
+  /** `search`: one query and its five pages, with room for what is asked again. */
+  own: { searches: 2, fetches: 10 },
   /** `price`, one item: the 5 the walk counts and `HELD_RETRY`. */
   item: { searches: 5 + HELD_RETRY, fetches: null },
   /** `price`, the whole command. */

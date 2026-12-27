@@ -21,7 +21,7 @@ const addKept = (a: KeptOut, b: KeptOut): KeptOut => ({
   gone: a.gone + b.gone,
 });
 
-export const asOne = ({ pages: [first, ...more] }: Look): LookResult => ({
+export const asOne = ({ pages: [first, ...more] }: Pick<Look, 'pages'>): LookResult => ({
   ...first,
   listings: [first, ...more].flatMap(({ listings }) => listings),
   keptOut: more.reduce((sum, { keptOut }) => addKept(sum, keptOut), first.keptOut),

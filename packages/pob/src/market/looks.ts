@@ -1,8 +1,9 @@
 // The looks of one slot: the searches in the order of their spend, each page measured while the next one is fetched, and what cut them short.
 import type { ListingId, Result } from '@exile-workbench/contracts';
-import { isReasonOf, type Candidate } from '../measure/measure.ts';
+import { isReasonOf } from '../measure/measure.ts';
 import { orderRows } from '../measure/order.ts';
 import { heldToCap } from './cap.ts';
+import { foundCandidate } from './found-candidate.ts';
 import { asOne, foundBy, foundUnder, hasAll, PAGE_SIZE, type Look } from './look-pages.ts';
 import {
   linesSent,
@@ -215,7 +216,7 @@ class SlotLooksReader implements SlotSearch {
     };
   }
 
-  #ask(look: Exclude<LookId, UniqueLook>, plan: SlotPlan): LookAsk {
+  #ask(look: Exclude<LookId, UniqueLook | 'own'>, plan: SlotPlan): LookAsk {
     return { ...this.#parts.caller, look, query: queryOf(plan, look) };
   }
 
@@ -378,8 +379,11 @@ class SlotLooksReader implements SlotSearch {
     if (listings.length === 0) {
       return;
     }
-    const { measure, signal } = this.#parts;
-    const candidates = await Promise.all(listings.map(async (each) => this.#candidate(each)));
+    const { measure, read, plan, signal } = this.#parts;
+    const { slot } = plan.row;
+    const candidates = await Promise.all(
+      listings.map(async (each) => foundCandidate(each, slot, async () => read(each, signal))),
+    );
     const measured = await measure(candidates, signal);
     if (!measured.ok) {
       this.#halt(look, { kind: 'not-measured', refusal: measured.error });
@@ -394,25 +398,6 @@ class SlotLooksReader implements SlotSearch {
     );
     // Not only once the next page is here: the bank can keep that one for a minute.
     this.#parts.report(this.result());
-  }
-
-  async #candidate(listing: FoundListing): Promise<Candidate> {
-    const { plan, read, signal } = this.#parts;
-    const { slot } = plan.row;
-    const name: string = listing.id;
-    const item = await read(listing, signal);
-    if ('refused' in item) {
-      return { name, refused: item.refused };
-    }
-    return item.fits
-      ? { name, changes: [{ kind: 'item', slot, text: item.text, carry: [] }], marks: [] }
-      : {
-          name,
-          refused: {
-            code: 'does-not-fit',
-            message: `Path of Building does not let this item into ${slot}`,
-          },
-        };
   }
 
   /** Ends a look whose page has no listing among the best `top` rows of all the looks. */

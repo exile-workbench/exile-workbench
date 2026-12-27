@@ -304,6 +304,7 @@ describe('the types of the market', () => {
       ['slot', 6, 9],
       ['build', 16, 20],
       ['outfit', 36, 36],
+      ['own', 2, 10],
       ['item', 6, null],
       ['price', 60, null],
     ]);

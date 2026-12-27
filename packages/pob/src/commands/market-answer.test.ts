@@ -5,6 +5,7 @@ import { marketCommands } from './upgrades.testkit.ts';
 
 const COMMANDS = [
   ['upgrades', { slot: 'Ring 1' }],
+  ['search', { slot: 'Ring 1', query: { type: 'Gold Ring' } }],
   ['outfit', { slots: ['Ring 1'], budget: 3 }],
 ] as const;
 
@@ -18,11 +19,15 @@ describe('a command of the market', () => {
     );
   });
 
-  it.each(COMMANDS)('%s says what its numbers stand on', async (name, args) => {
-    const t = marketCommands();
+  // `search` says it on its last page.
+  it.each(COMMANDS.filter(([name]) => name !== 'search'))(
+    '%s says what its numbers stand on',
+    async (name, args) => {
+      const t = marketCommands();
 
-    expect(await t.text(name, { build_id: await t.load(), ...args })).toContain(
-      '\nWhat these numbers stand on:\n',
-    );
-  });
+      expect(await t.text(name, { build_id: await t.load(), ...args })).toContain(
+        '\nWhat these numbers stand on:\n',
+      );
+    },
+  );
 });

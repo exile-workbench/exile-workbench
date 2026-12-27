@@ -20,6 +20,7 @@ import { showCommand } from './show.ts';
 import { rankCommand } from './rank.ts';
 import { runCommand } from './read-run.ts';
 import { saveCommand } from './save.ts';
+import { searchCommand } from './search.ts';
 import { statsCommand } from './stats.ts';
 import { tryCommand } from './try.ts';
 import { upgradesCommand } from './upgrades.ts';
@@ -36,6 +37,7 @@ export const COMMANDS: readonly Command[] = [
   rankCommand,
   planCommand,
   upgradesCommand,
+  searchCommand,
   outfitCommand,
   listingCommand,
   priceCommand,
@@ -62,6 +64,7 @@ export const POB_COMMANDS: readonly PobCommand[] = [
   rankCommand.listed,
   planCommand.listed,
   upgradesCommand.listed,
+  searchCommand.listed,
   outfitCommand.listed,
   listingCommand.listed,
   priceCommand.listed,

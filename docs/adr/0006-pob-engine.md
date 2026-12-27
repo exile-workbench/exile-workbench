@@ -31,7 +31,7 @@ Status: accepted.
 - **One host, two programs.** Opening Path of Building, running a command and showing the commands as tools stand in
   `packages/pob/src/host`; the daemon module and `apps/pob-mcp` each bring a clock, a log, the doors and the transport.
 - **No port, no token, no request to a site.** The client owns the process: a closed pipe ends it. The commands that ask a site
-  (`characters`, `upgrades`, `outfit`, `listing`, `price`) are not listed, and `load` takes no link and no character's name.
+  (`characters`, `upgrades`, `search`, `outfit`, `listing`, `price`) are not listed, and `load` takes no link and no character's name.
 - **A folder a process.** The stores have one writer, and every client starts a server of its own. Each server holds a
   numbered folder by a file Windows shares with nobody, so a killed server leaves no lock behind.
 - **Rejected: one shared server on a port.** It would need a start, a stop and a token, which is the daemon.

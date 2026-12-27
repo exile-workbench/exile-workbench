@@ -9,9 +9,11 @@ import { rowsArgument, waitArgument } from './held-run.ts';
 import type { RunText } from './held-run.ts';
 import { loadRunText } from './load-forms.ts';
 import { outfitRunText } from './outfit.ts';
+import { pageArgument } from './pages.ts';
 import { planRunText } from './plan.ts';
 import { priceRunText } from './price.ts';
 import { rankText } from './rank-text.ts';
+import { searchRunText } from './search.ts';
 import { upgradesRunText } from './upgrades.ts';
 import { whyRunText } from './why-text.ts';
 
@@ -21,6 +23,7 @@ const textsOf = (call: Call): ReadonlyMap<string, RunText> =>
     ['rank', rankText(call.items.idOf)],
     ['plan', planRunText],
     ['upgrades', upgradesRunText(call)],
+    ['search', searchRunText(call)],
     ['outfit', outfitRunText(call)],
     ['price', priceRunText(call)],
     ['check-config', checkConfigText],
@@ -37,13 +40,14 @@ export const runCommand: Command = command({
   args: z.strictObject({
     run_id: z.string().min(1).max(64).describe('The id of the run as the earlier answer names it'),
     rows: rowsArgument(),
+    page: pageArgument(),
     wait_s: waitArgument(),
     cancel: z
       .boolean()
       .optional()
       .describe('true = the run ends now, what it has not measured stays unmeasured'),
   }),
-  run: async ({ run_id: id, rows, wait_s: waitS, cancel }, call) => {
+  run: async ({ run_id: id, rows, page, wait_s: waitS, cancel }, call) => {
     const found = await call.runs.read(id, {
       waitMs: waitS * 1000,
       signal: call.signal,
@@ -56,6 +60,6 @@ export const runCommand: Command = command({
     if (text === undefined) {
       throw new Error(`no words for a run of ${found.value.command}`);
     }
-    return text(found.value, { rows });
+    return text(found.value, { rows, page });
   },
 });
