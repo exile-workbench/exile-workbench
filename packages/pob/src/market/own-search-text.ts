@@ -48,11 +48,11 @@ const KEPT_OUT = {
   noAccount: 'with no seller',
 } as const satisfies Readonly<Record<keyof KeptOut, string>>;
 
-/** Where trade2 stops to count: at 2,000 with weights, and its first 50 are then not the best 50: the same query with a higher least sum had better ones (seen 27.12.2026); else at 10,000. */
-const COUNT_ENDS: readonly number[] = [2000, 10_000] as const;
+/** Where trade2 stops to count with weights. Its first 50 are then not the best 50: the same query with a higher least sum had better ones (seen 27.12.2026). */
+const COUNT_END = 2000;
 
 const cappedLines = ({ found }: Pick<ReturnType<typeof countsOf>, 'found'>): readonly string[] =>
-  COUNT_ENDS.includes(found)
+  found === COUNT_END
     ? [
         `The site counts no further than ${numberText(found)}, and these are not its best 50: better ones can be missing. Ask again with a higher least sum (\`value.min\` of the weights) or more filters until it finds fewer`,
       ]

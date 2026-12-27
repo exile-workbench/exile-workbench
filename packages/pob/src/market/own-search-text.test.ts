@@ -82,7 +82,7 @@ describe('the answer of a search', () => {
   it.each([
     [1999, false],
     [2000, true],
-    [10_000, true],
+    [2001, false],
   ])('of %i found says whether the site counted them all', async (total, capped) => {
     const text = ownSearchHead(await answered({}, total), PARTS, '').join('\n');
 
