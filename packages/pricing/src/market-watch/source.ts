@@ -19,6 +19,7 @@ export type SourceRow = {
   readonly itemHash: string;
   readonly rung0Hash: string | null;
   readonly category: string | null;
+  readonly rulesV: number | null;
 };
 
 export type SourcePick =
@@ -49,6 +50,19 @@ const mayHideLowerRoll = (row: SourceRow, { modVector, lowerRolls }: PriceRun): 
   lowerRolls === undefined &&
   modVector.some(({ min }) => min !== null && isCoarseRoll({ roll: min + 1, dp: false }));
 
+/**
+ * From this rules version a PoE2 rare jewel is priced by its best subset. An older run's query came of the old ladder, and
+ * a replay would keep asking that and store it as the new rule's.
+ */
+const BEST_SUBSET_RULES_V = 4;
+
+/** The item text is the game's copy or the trade site's JSON. */
+const isBeforeBestSubset = (row: SourceRow, { game }: PriceRun): boolean =>
+  game === 'poe2' &&
+  row.category === 'Jewel' &&
+  (row.rulesV ?? 0) < BEST_SUBSET_RULES_V &&
+  /\bRarity(?:: |":\s*")Rare\b/iu.test(row.itemText);
+
 const runOf = (row: SourceRow): PriceRun | null => {
   if (
     !SOURCE_KINDS.includes(row.kind) ||
@@ -71,7 +85,7 @@ const runOf = (row: SourceRow): PriceRun | null => {
   if (run.floor !== null || run.strictAnchor?.applied === true) {
     return null;
   }
-  return mayHideLowerRoll(row, run) ? null : run;
+  return mayHideLowerRoll(row, run) || isBeforeBestSubset(row, run) ? null : run;
 };
 
 /** `rows` are the listing's linked rows, newest first. */

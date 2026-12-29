@@ -54,6 +54,7 @@ const row = (
   itemHash: 'hash',
   rung0Hash: 'rung0',
   category: 'ring',
+  rulesV: 3,
   ...over,
 });
 
@@ -103,6 +104,27 @@ describe('market-watch source', () => {
     expect(pickSource([row(8, okRun(), after)]).kind).toBe('replay');
     expect(pickSource([row(7, okRun())]).kind).toBe('replay');
   });
+
+  it.each([
+    ['a copied text', 'Item Class: Jewels\r\nRarity: Rare\r\nDoom Cut\r\nSapphire'],
+    ['a listing', '{"rarity":"Rare","typeLine":"Sapphire"}'],
+  ])(
+    'a PoE2 rare jewel priced before rules version 4 is no source, a later one is: %s',
+    (_name, itemText) => {
+      const jewel = { itemText, category: 'Jewel' };
+      const poe1 = { ...okRun(), game: 'poe1' as const };
+
+      expect(pickSource([row(7, okRun(), jewel)])).toEqual({ kind: 'cold-start' });
+      expect(pickSource([row(7, okRun(), { ...jewel, rulesV: null })])).toEqual({
+        kind: 'cold-start',
+      });
+      expect(pickSource([row(8, okRun(), { ...jewel, rulesV: 4 })]).kind).toBe('replay');
+      expect(pickSource([row(7, poe1, jewel)]).kind).toBe('replay');
+      expect(pickSource([row(7, okRun(), { ...jewel, category: 'Ring' })]).kind).toBe('replay');
+      const magic = { ...jewel, itemText: itemText.replace('Rare', 'Magic') };
+      expect(pickSource([row(7, okRun(), magic)]).kind).toBe('replay');
+    },
+  );
 
   it('a run from before 26.12.2026 that may have asked one step under a small whole roll and does not say so is no source', () => {
     // A stored line prints `#` for its roll, so only the min tells: a 2 was asked as 1.
