@@ -98,6 +98,25 @@ describe('plugin transports', () => {
     expect(loaded.ready[0]?.transports.map((t) => t.userAgent)).toEqual(['Local/1']);
   });
 
+  it("a transport's own ready is kept and asked each time, a throw reads as not ready, and one without it has none", async () => {
+    const rig = await rigOf(temp, planted('lines'));
+    const state = { ready: false };
+    const send = async (): Promise<never> => Promise.reject(new Error());
+    const throws = (): never => {
+      throw new Error(CAUGHT);
+    };
+    const transports = [
+      { identity: A1, ready: () => state.ready, send },
+      { identity: A2, ready: throws, send },
+      { identity: { ...A2, id: 'a-3' }, send },
+    ];
+    const loaded = await rig.load({ lines: answering('lines', { ...partsOf([]), transports }) });
+    const read = () => loaded.ready[0]?.transports.map((t) => t.ready?.());
+    expect(read()).toEqual([false, false, undefined]);
+    state.ready = true;
+    expect(read()).toEqual([true, false, undefined]);
+  });
+
   it('a checked identity stays as checked, whatever its module changes later', async () => {
     const identity = { ...A1 };
     const rig = await rigOf(temp, planted('mutable'));

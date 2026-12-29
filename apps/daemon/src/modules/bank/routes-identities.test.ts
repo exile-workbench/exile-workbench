@@ -116,7 +116,10 @@ describe('GET /bank/identities', () => {
       [
         {
           module: 'fixture-module',
-          transports: [transport('a-1', 'proxied', 'x#1'), transport('a-2', 'proxied', 'y#2')],
+          transports: [
+            { ...transport('a-1', 'proxied', 'x#1'), ready: () => true },
+            { ...transport('a-2', 'proxied', 'y#2'), ready: () => false },
+          ],
         },
       ],
       [{ name: 'fixture-module', state: 'ready', error: null, identities: 2 }],
@@ -143,6 +146,8 @@ describe('GET /bank/identities', () => {
       ['own', 'a-1', 'a-2'].map((id) => r.bank.statusOf(id)),
     );
     expect(answer.identities[1]?.bank).not.toEqual(answer.identities[2]?.bank);
+    // Only the one that says it cannot send now is marked.
+    expect(answer.identities.map((i) => i.ready)).toEqual([undefined, undefined, false]);
     for (const hidden of [COOKIE, CONTACT, EXIT_ADDRESS, 'home#1', 'x#1', 'y#2']) {
       expect(body).not.toContain(hidden);
     }

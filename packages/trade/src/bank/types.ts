@@ -86,6 +86,8 @@ export type TradeTransport = {
   readonly identity: TransportIdentity;
   /** The User-Agent it sends, for the archive record. Absent = it names none. */
   readonly userAgent?: string;
+  /** Whether it can send now, for the status readers alone: no request is held back by it. Absent = always. */
+  readonly ready?: () => boolean;
   /** An abort of `signal` names why in its `reason` (`SEND_ABORT`). */
   send: (
     req: TransportRequest,

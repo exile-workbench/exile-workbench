@@ -50,6 +50,17 @@ const PartsSchema = z.strictObject(
 
 const ruleOf = (error: z.ZodError): string => error.issues[0]?.message ?? 'parts';
 
+// The plugin's own code: a throw reads as not ready, never as a failed status read.
+const isReady = (transport: TradeTransport): boolean => {
+  let ready = false;
+  try {
+    ready = transport.ready?.() !== false;
+  } catch {
+    // Its row in the status says it cannot send now.
+  }
+  return ready;
+};
+
 // The identity is read once and frozen: what the bank and the client see is what was checked.
 const checkedTransport = (transport: TradeTransport): Step<TradeTransport> => {
   const identity = IdentitySchema.safeParse(transport.identity);
@@ -60,6 +71,7 @@ const checkedTransport = (transport: TradeTransport): Step<TradeTransport> => {
         value: {
           identity: Object.freeze(identity.data),
           ...(typeof userAgent === 'string' ? { userAgent } : {}),
+          ...(transport.ready === undefined ? {} : { ready: () => isReady(transport) }),
           send: async (req, signal) => transport.send(req, signal),
         },
       }

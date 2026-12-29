@@ -1,4 +1,4 @@
-// The renderer's way to the daemon: main's own `/ew/price` -> daemon `POST /price`, `/ew/status` -> `GET /status`, `/ew/my-market*` -> the stored listings (`ew-my-market-routes.ts`), `/ew/waystone` -> `POST /pob/waystone`, `/ew/waystone/dangers` -> its `GET`, `/ew/plugins/*` -> a plugin's routes (`ew-plugin-routes.ts`), through the daemon client, which alone holds the token.
+// The renderer's way to the daemon: main's own `/ew/price` -> daemon `POST /price`, `/ew/status` -> `GET /status`, `/ew/bank/identities` -> its `GET`, `/ew/my-market*` -> the stored listings (`ew-my-market-routes.ts`), `/ew/waystone` -> `POST /pob/waystone`, `/ew/waystone/dangers` -> its `GET`, `/ew/plugins/*` -> a plugin's routes (`ew-plugin-routes.ts`), through the daemon client, which alone holds the token.
 import {
   AskIdSchema,
   LeagueChoiceSchema,
@@ -52,7 +52,10 @@ const isListener = (value: unknown): value is AnyListener => typeof value === 'f
 // `plugin` is optional too: a client without the plugin hop answers the plugin routes 503.
 type EwClient = Pick<DaemonClient, 'price' | 'status'> &
   Partial<
-    Pick<DaemonClient, 'league' | 'myMarket' | 'readScreen' | 'waystone' | 'waystoneDangers'>
+    Pick<
+      DaemonClient,
+      'bankIdentities' | 'league' | 'myMarket' | 'readScreen' | 'waystone' | 'waystoneDangers'
+    >
   > & {
     readonly plugin?: PluginHop;
   };
@@ -120,6 +123,15 @@ const routeOf = (path: string): Route | null => {
       };
     case '/ew/status':
       return { method: 'GET', call: async (_body, client) => client.status() };
+    case '/ew/bank/identities':
+      return {
+        method: 'GET',
+        call: async (_body, client) =>
+          client.bankIdentities?.() ?? {
+            kind: 'unreachable',
+            cause: 'the daemon client has no bank identities route',
+          },
+      };
     case '/ew/league':
       return { method: 'POST', call: async (body, client) => leagueHop(body, client) };
     case '/ew/waystone':
@@ -377,10 +389,10 @@ const goneOf = (res: EwResponse): AbortSignal => {
 const isEw = (req: EwRequest): boolean => req.url?.startsWith(PREFIX) ?? false;
 
 /**
- * Read again and again while shown: the Rate limiting popup's status (ee2/0009) and a build's dangers while they are
+ * Read again and again while shown: the Rate limiting popup's status and lines (ee2/0009) and a build's dangers while they are
  * measured (ee2/0016). An answered read is no log line, a refused or failed one still is.
  */
-const REPEATED = ['/ew/status', '/ew/waystone/dangers'] as const;
+const REPEATED = ['/ew/status', '/ew/bank/identities', '/ew/waystone/dangers'] as const;
 
 const quietWhenOk = (req: EwRequest, status: number): boolean =>
   status === 200 && req.method === 'GET' && REPEATED.some((path) => path === pathOf(req));

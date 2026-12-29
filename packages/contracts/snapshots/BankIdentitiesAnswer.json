@@ -402,6 +402,10 @@
               "guard"
             ],
             "additionalProperties": false
+          },
+          "ready": {
+            "type": "boolean",
+            "const": false
           }
         },
         "required": ["id", "exit", "module", "verdict", "bank"],

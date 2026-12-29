@@ -119,7 +119,7 @@ type Identity = BankIdentitiesAnswer['identities'][number];
 type IdentityReads = {
   /** The bank's identities, the default one first. */
   readonly identities: readonly TransportIdentity[];
-  readonly trade: Pick<TradeContext, 'local'>;
+  readonly trade: Pick<TradeContext, 'local' | 'transports'>;
   readonly statusOf: Bank['statusOf'];
 };
 
@@ -132,9 +132,11 @@ export const identitiesAnswer = ({
   modules: trade.local?.rows() ?? [],
   identities: identities.flatMap(({ id, exit }): readonly Identity[] => {
     const bank = statusOf(id);
+    const module = trade.local?.moduleOf(id) ?? null;
+    const ready = trade.transports.find((t) => t.identity.id === id)?.ready?.() ?? true;
     return bank === null
       ? []
-      : [{ id, exit, module: trade.local?.moduleOf(id) ?? null, verdict: null, bank }];
+      : [{ id, exit, module, verdict: null, bank, ...(ready ? {} : { ready }) }];
   }),
 });
 

@@ -34,6 +34,7 @@ const STATUS = '{"protocol":1,"ready":true,"paused":null}';
 const PRICE_BODY = '{"game":"poe2","itemText":"Rarity: Rare","unit":"exalted"}';
 const PRICE_ROUTE = 'POST /price';
 const STATUS_ROUTE = 'GET /status';
+const IDENTITIES = '{"modules":[],"identities":[]}';
 
 type Rig = {
   readonly fake: FakeDaemon;
@@ -55,7 +56,11 @@ const startRig = async (rigs: Rig[]): Promise<Rig> => {
     return { status: 200, body: PRICE_ANSWER };
   };
   const status: FakeHandler = () => ({ status: 200, body: STATUS });
-  const fake = await startFakeDaemon({ [PRICE_ROUTE]: price, [STATUS_ROUTE]: status });
+  const fake = await startFakeDaemon({
+    [PRICE_ROUTE]: price,
+    [STATUS_ROUTE]: status,
+    ['GET /bank/identities']: () => ({ status: 200, body: IDENTITIES }),
+  });
   const dataDir = mkdtempSync(join(tmpdir(), 'ew-routes-'));
   writeFileSync(join(dataDir, 'daemon-token'), fake.token);
   const logs = join(dataDir, 'logs');
@@ -101,6 +106,8 @@ describe('ew routes', () => {
     const rig = await startRig(rigs);
     const config = await rig.server.ask({ method: 'GET', url: '/config' });
     const status = await rig.server.ask({ method: 'GET', url: '/ew/status' });
+    const lines = await rig.server.ask({ method: 'GET', url: '/ew/bank/identities' });
+    expect([lines.status, lines.body]).toEqual([200, IDENTITIES]);
     const prices: Sent[] = [];
     for (let i = 0; i < 10; i += 1) {
       prices.push(
@@ -122,13 +129,14 @@ describe('ew routes', () => {
     );
     // The token reached the daemon (the fake answers 401 without it) and the body passed unchanged.
     expect(rig.priceBodies).toEqual(Array.from({ length: 10 }, () => PRICE_BODY));
-    for (const sent of [config, status, ...prices]) {
+    for (const sent of [config, status, lines, ...prices]) {
       expect(JSON.stringify(sent)).not.toContain(rig.fake.token);
     }
     const log = readFileSync(join(rig.logs, DAY_FILE), 'utf8');
     expect(log.match(/ew: POST \/ew\/price -> 200/gu)).toHaveLength(10);
-    // The Rate limiting popup reads /ew/status once a second: an answered read logs nothing.
+    // The Rate limiting popup reads both once a second: an answered read logs nothing.
     expect(log).not.toContain('ew: GET /ew/status');
+    expect(log).not.toContain('ew: GET /ew/bank/identities');
     expect(log).not.toContain(rig.fake.token);
     // APT's own listener never sees /ew/ (its static handler would open the path as a file).
     expect(rig.server.saw).toEqual(['/config']);

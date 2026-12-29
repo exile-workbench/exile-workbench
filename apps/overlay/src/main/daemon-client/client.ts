@@ -47,6 +47,8 @@ export type DaemonClient = {
   readonly price: (body: string, from?: PriceFrom) => Promise<DaemonAnswer>;
   /** `GET /status`, the open route: no token sent. */
   readonly status: () => Promise<DaemonAnswer>;
+  /** `GET /bank/identities`: the bank's status of every line a request may leave by. */
+  readonly bankIdentities: () => Promise<DaemonAnswer>;
   /** `<method> /trade2/<rest>`, `rest` carrying its query; method, query and body unchanged. */
   readonly trade2: (
     method: 'GET' | 'POST',
@@ -341,6 +343,14 @@ const waystoneCalls = (
   waystoneDangers: async () => send(wire, tokens, get('/pob/waystone/dangers')),
 });
 
+const statusCalls = (
+  wire: Wire,
+  tokens: TokenCache,
+): Pick<DaemonClient, 'status' | 'bankIdentities'> => ({
+  status: async () => send(wire, tokens, { ...get('/status'), auth: 'open' }),
+  bankIdentities: async () => send(wire, tokens, get('/bank/identities')),
+});
+
 /** The client of the daemon at `127.0.0.1:<port>` whose token file `<dataDir>\daemon-token` is read through `readText`. */
 export const createDaemonClient = (
   options: {
@@ -365,7 +375,7 @@ export const createDaemonClient = (
           ...(ask === null ? {} : { 'x-ew-ask': ask }),
         },
       }),
-    status: async () => send(wire, tokens, { ...get('/status'), auth: 'open' }),
+    ...statusCalls(wire, tokens),
     trade2: async (method, rest, body) =>
       send(wire, tokens, tradeHop(method, `/trade2/${rest}`, body)),
     trade: async (method, rest, body) =>
