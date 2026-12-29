@@ -211,6 +211,11 @@ describe('the limits over several lines', () => {
     expect(await readBankLimits(main(200))).toMatchObject({ limited: false });
     expect(paths).toEqual(['/ew/status', '/ew/bank/identities']);
     expect(await readBankLimits(main(502))).toEqual(bankLimitsOf(status(home)));
+    const rejecting: DoorFetch = async (path, init) =>
+      path === '/ew/status'
+        ? main(200)(path, init)
+        : Promise.reject(new TypeError('Failed to fetch'));
+    expect(await readBankLimits(rejecting)).toEqual(bankLimitsOf(status(home)));
   });
 });
 

@@ -162,8 +162,8 @@ const refusalText = (httpStatus: number, text: string): string => {
 };
 
 /**
- * The bank's lines, read only when the status counts an identity beside home; none when that read fails: home's own
- * numbers stand until the next one.
+ * The bank's lines, read only when the status counts an identity beside home; none when main refuses that read. A failed
+ * read rejects: the caller shows home's own numbers until the next one.
  */
 const readLines = async (fetchImpl: DoorFetch, status: Status): Promise<Lines> => {
   if ((status.plugins?.identities ?? 0) === 0) {
@@ -183,9 +183,14 @@ export const readBankLimits = async (fetchImpl: DoorFetch): Promise<BankLimitsVi
       return unavailable(refusalText(res.status, text));
     }
     const status = parseJson(text, StatusSchema, 'Status');
-    return status.ok
-      ? bankLimitsOf(status.value, await readLines(fetchImpl, status.value))
-      : unavailable('the daemon status did not parse');
+    if (!status.ok) {
+      return unavailable('the daemon status did not parse');
+    }
+    try {
+      return bankLimitsOf(status.value, await readLines(fetchImpl, status.value));
+    } catch {
+      return bankLimitsOf(status.value);
+    }
   } catch (e) {
     return unavailable(`no answer from the overlay: ${e instanceof Error ? e.message : String(e)}`);
   }
