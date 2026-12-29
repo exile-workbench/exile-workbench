@@ -3,8 +3,8 @@
 import { createHash } from 'node:crypto';
 import type { Game } from '@exile-workbench/contracts';
 
-/** PoE2's, the manifest's: bump with any change to summarise, band or walk semantics. 2: the currency sweep. 3: the price is the second cheapest ask, identical asks set none. */
-export const PRICING_RULES_VERSION = 3;
+/** PoE2's, the manifest's: bump with any change to summarise, band or walk semantics. 2: the currency sweep. 3: the price is the second cheapest ask, identical asks set none. 4: a rare jewel is priced by its best subset. */
+export const PRICING_RULES_VERSION = 4;
 
 /** PoE1's 2 is the learned liquidity and its oracle, so no older PoE1 row is a hit or one arm with a newer. */
 const RULES_VERSIONS: Readonly<Record<Game, number>> = {

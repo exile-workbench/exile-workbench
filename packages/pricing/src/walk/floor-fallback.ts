@@ -13,7 +13,7 @@ import { floorLabelOf } from './floor-mode.ts';
 import {
   floorSearch,
   heldOf,
-  markFloorStep,
+  markStep,
   type FloorContext,
   type FloorOutcome,
   type FloorRung,
@@ -60,7 +60,7 @@ const takeFallback = (state: RunState, head: StatFilter, rung: FloorRung): void 
     state.relaxedIdentity.splice(relaxedAt, 1);
   }
   state.floorPresenceOnly = true;
-  markFloorStep(state, rung);
+  markStep(state, rung, 'floor');
 };
 
 /**

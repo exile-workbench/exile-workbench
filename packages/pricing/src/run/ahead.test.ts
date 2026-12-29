@@ -259,6 +259,23 @@ describe('ask ahead', () => {
     expect(ran).toMatchObject({ ok: false, error: { kind: 'stopping' } });
   });
 
+  it("a rare jewel's next subset is asked beside each subset's page, and nothing beside the page of the whole jewel", async () => {
+    const input = inputOf(rolledStats('explicit.stat_', 4, 20));
+    const jewel = { ...input, item: { ...input.item, category: 'Jewel', itemClass: 'Jewels' } };
+    const thin = marketOf(totals(2, 9, 9, 9, 9));
+    const ran = await runPricing(jewel, ctxOf('ahead'), thin.deps);
+    expect(ran).toMatchObject({ ok: true, value: { status: 'ok', spend: { searches: 5 } } });
+    expect(thin.log.slice(0, 5)).toEqual(['search', 'search', 'fetch', 'search', 'page']);
+    expect(thin.texts).toHaveLength(5);
+
+    // 5 matches the page of which prices nothing: the subsets follow, still with no guess beside that page.
+    for (const isOwn of [false, true]) {
+      const whole = marketOf(totals(5, 9, 9, 9, 9), { isOwn: () => isOwn });
+      await runPricing(jewel, ctxOf('ahead'), whole.deps);
+      expect(whole.log.slice(0, 3)).toEqual(['search', 'fetch', 'page']);
+    }
+  });
+
   it("the count oracle's page and the final page are followed by no guess", async () => {
     // Rung 0 at 12 with own asks and too few strangers is no quorum; the oracle asks, then the drop.
     const oracle = marketOf(totals(7, 113, 40));

@@ -2,6 +2,7 @@
 // with every identity roll back at its softened value; the floor is the subset with the highest measured
 // band_low, as the item carries everything each subset carries. One search stays reserved for the final fetch. The winner is
 // checked for asks the site's currency order hides: a low that falls under another subset's loses to it.
+// `sweepSubsets` is the same search over any candidates and any worth (best-subset.ts).
 import {
   ChaosSchema,
   type Chaos,
@@ -110,20 +111,46 @@ export function* floorSearch(
   };
 }
 
-/** Marks the rung's tape row as the floor. */
-export const markFloorStep = (state: RunState, rung: Pick<HeldRung, 'stepIndex'>): void => {
+/** The verdict on the rung's tape row. */
+export const markStep = (
+  state: RunState,
+  rung: Pick<HeldRung, 'stepIndex'>,
+  verdict: SubsetRule['verdict'],
+): void => {
   const row = state.steps[rung.stepIndex];
   if (row !== undefined) {
-    row.verdict = 'floor';
+    row.verdict = verdict;
   }
 };
 
-type Candidate = {
+export type Candidate = {
   readonly stat: StatFilter;
   readonly active: readonly StatFilter[];
   readonly rung: FloorRung;
   readonly page: readonly Trade2Listing[];
 };
+
+/** What one use of the subsets searches, compares and writes on the tape. */
+type SubsetRule = {
+  /** The stats left out, one per search, in this order. */
+  readonly candidates: readonly StatFilter[];
+  readonly kind: 'floor-subset' | 'subset';
+  /** The winner's verdict on the tape. */
+  readonly verdict: 'floor' | 'dearest';
+  /** What a subset's page is worth: the highest wins. */
+  readonly worthOf: (summary: Summary) => Chaos | null;
+  /** The winner is weighed again over its topped-up page, not only when a currency sweep added to it. */
+  readonly weighsTopUp: boolean;
+};
+
+/** `unpriced`: the active set before the subsets is back. */
+type SubsetsOutcome =
+  | Extract<FloorOutcome, { kind: 'floor' | 'error' }>
+  | {
+      readonly kind: 'unpriced';
+      readonly subsets: readonly Candidate[];
+      readonly fetchFailures: number;
+    };
 
 const lowOf = ({ band }: Summary): Chaos | null =>
   band === null ? null : ChaosSchema.parse(band.low);
@@ -173,8 +200,9 @@ function* topUp(
 function* sweptWinner(
   state: RunState,
   subsets: readonly Candidate[],
-  ctx: FloorContext,
+  over: { readonly ctx: SummaryContext; readonly rule: SubsetRule },
 ): Generator<Command, { readonly winner: Candidate | null; readonly failures: number }, Answer> {
+  const { ctx, rule } = over;
   const checked = new Map<number, Candidate>();
   let failures = 0;
   for (;;) {
@@ -196,21 +224,21 @@ function* sweptWinner(
     const swept = yield* sweepRung(state, held, ctx);
     checked.set(best, { ...candidate, page: swept });
     const row = state.floorSubsets[best];
-    if (row !== undefined && swept.some((listing) => !page.includes(listing))) {
+    const weighed = rule.weighsTopUp ? candidate.page : page;
+    if (row !== undefined && swept.some((listing) => !weighed.includes(listing))) {
       const summary = summarise(swept, ctx);
       const { comparables } = summary;
-      state.floorSubsets[best] = { ...row, comparables, low: lowOf(summary) };
+      state.floorSubsets[best] = { ...row, comparables, low: rule.worthOf(summary) };
     }
   }
 }
 
-/** The winner's active set, run state and page. */
-const takeWinner = (
+/** The candidate's active set and its left-out stat in the run state. */
+export const takeCandidate = (
   state: RunState,
   activeBefore: readonly StatFilter[],
   winner: Candidate,
-): HeldRung => {
-  const won = heldOf(winner.rung);
+): void => {
   const kept = activeBefore.filter((old) => old !== winner.stat);
   for (const [index, stat] of winner.active.entries()) {
     const before = kept[index];
@@ -223,10 +251,62 @@ const takeWinner = (
   state.droppedIdentity.push(floorLabelOf(winner.stat));
   // The winning query carries the rolls again: nothing in it is presence-only.
   state.relaxedIdentity.splice(0);
-  markFloorStep(state, won);
-  state.pages.set(won.queryId, [...winner.page]);
-  return won;
 };
+
+/** Searches the active set without each candidate in turn while the budget has room, and takes the subset worth most. */
+export function* sweepSubsets(
+  state: RunState,
+  input: PricingInput,
+  over: { readonly ctx: SummaryContext; readonly rule: SubsetRule },
+): Generator<Command, SubsetsOutcome, Answer> {
+  const { ctx, rule } = over;
+  const activeBefore = [...state.active];
+  const swept: Candidate[] = [];
+  let fetchFailures = 0;
+  for (const stat of rule.candidates) {
+    state.active = activeBefore
+      .filter((other) => other !== stat)
+      .map((other) => withIdentityRoll(state, other));
+    const label = floorLabelOf(stat);
+    const bought = yield* floorSearch(state, input, {
+      kind: rule.kind,
+      dropped: [label],
+      softened: null,
+      factor: null,
+    });
+    if (bought === 'over-budget') {
+      break;
+    }
+    if ('error' in bought) {
+      state.active = activeBefore;
+      return { kind: 'error', error: bought.error, fetchFailures };
+    }
+    const page = yield* subsetPage(state, bought);
+    if (page === null) {
+      fetchFailures += 1;
+    }
+    const summary = summarise(page ?? [], ctx);
+    state.floorSubsets.push({
+      dropped: label,
+      total: bought.total,
+      comparables: summary.comparables,
+      low: page === null ? null : rule.worthOf(summary),
+      ...(page === null ? { failed: true } : {}),
+    });
+    swept.push({ stat, active: state.active, rung: bought, page: page ?? [] });
+  }
+  const { winner, failures } = yield* sweptWinner(state, swept, over);
+  fetchFailures += failures;
+  if (winner === null) {
+    state.active = activeBefore;
+    return { kind: 'unpriced', subsets: swept, fetchFailures };
+  }
+  takeCandidate(state, activeBefore, winner);
+  const won = heldOf(winner.rung);
+  markStep(state, won, rule.verdict);
+  state.pages.set(won.queryId, [...winner.page]);
+  return { kind: 'floor', rung: won, fetchFailures };
+}
 
 /**
  * Runs once, in floor mode, with no identity roll left to relax, at least 2 candidates (the active set in
@@ -248,46 +328,17 @@ export function* floorSweep(
   ) {
     return { kind: 'not-entered' };
   }
-  const activeBefore = [...state.active];
-  const swept: Candidate[] = [];
-  let fetchFailures = 0;
-  for (const stat of candidates.slice(0, room - 1)) {
-    state.active = activeBefore
-      .filter((other) => other !== stat)
-      .map((other) => withIdentityRoll(state, other));
-    const label = floorLabelOf(stat);
-    const bought = yield* floorSearch(state, input, {
+  const swept = yield* sweepSubsets(state, input, {
+    ctx,
+    rule: {
+      candidates: candidates.slice(0, room - 1),
       kind: 'floor-subset',
-      dropped: [label],
-      softened: null,
-      factor: null,
-    });
-    if (bought === 'over-budget') {
-      break;
-    }
-    if ('error' in bought) {
-      state.active = activeBefore;
-      return { kind: 'error', error: bought.error, fetchFailures };
-    }
-    const page = yield* subsetPage(state, bought);
-    if (page === null) {
-      fetchFailures += 1;
-    }
-    const summary = summarise(page ?? [], ctx);
-    state.floorSubsets.push({
-      dropped: label,
-      total: bought.total,
-      comparables: summary.comparables,
-      low: page === null ? null : lowOf(summary),
-      ...(page === null ? { failed: true } : {}),
-    });
-    swept.push({ stat, active: state.active, rung: bought, page: page ?? [] });
-  }
-  const { winner, failures } = yield* sweptWinner(state, swept, ctx);
-  fetchFailures += failures;
-  if (winner === null) {
-    state.active = activeBefore;
-    return { kind: 'unpriced', rung: ctx.held, fetchFailures };
-  }
-  return { kind: 'floor', rung: takeWinner(state, activeBefore, winner), fetchFailures };
+      verdict: 'floor',
+      worthOf: lowOf,
+      weighsTopUp: false,
+    },
+  });
+  return swept.kind === 'unpriced'
+    ? { kind: 'unpriced', rung: ctx.held, fetchFailures: swept.fetchFailures }
+    : swept;
 }

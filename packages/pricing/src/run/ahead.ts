@@ -24,7 +24,7 @@ type AheadRun = {
   readonly input: PricingInput;
   readonly ctx: RunContext & { readonly runId: string };
   readonly deps: Pick<PricingDeps, 'search' | 'delay' | 'gateMs' | 'signal'>;
-  readonly state: Pick<RunState, 'steps'>;
+  readonly state: Pick<RunState, 'steps' | 'policy' | 'active'>;
 };
 
 type Ahead = {
@@ -155,12 +155,20 @@ export const aheadOf = (run: AheadRun): Ahead => {
     held.guess = null;
   };
   // The count oracle's page names the next drop: over the checks recorded by 23.12.2026 a guess there held once in four.
+  // The first page of an item priced by its best subset mostly ends the run; after a subset's page the next search is certain.
+  const isUnguessable = (): boolean => {
+    const kind = run.state.steps.at(-1)?.kind;
+    return (
+      kind === 'oracle' ||
+      (kind === 'rung0' && run.state.policy.pricesBySubset(run.input.item, run.state.active))
+    );
+  };
   const mayGuess = (command: Command): command is Fetch =>
     command.kind === 'fetch' &&
     command.sweep !== true &&
     held.guess === null &&
     held.missed === null &&
-    run.state.steps.at(-1)?.kind !== 'oracle';
+    !isUnguessable();
   return {
     sent: (command) => {
       // The walk went on with another command than the search guessed: it leaves the bank's queue at once.

@@ -4,9 +4,10 @@ import { describe, expect, it } from 'vitest';
 import { buildQuery } from '../query/build-query.ts';
 import { depthOf } from '../rank/depth.ts';
 import { isIdentity } from '../rank/is-identity.ts';
-import { inputOf } from '../testing/market.ts';
+import { inputOf, rolledStats } from '../testing/market.ts';
 import { poe2StatSet, REPLAYED_CASES } from '../testing/poe2-statset.ts';
 import type { Poe2TierTable } from '../types.ts';
+import { poe1Policy } from './poe1.ts';
 import { poe2Policy } from './poe2.ts';
 
 const tableOf = (): Poe2TierTable => ({
@@ -23,7 +24,39 @@ const tableOf = (): Poe2TierTable => ({
   baseTags: new Map([['Ruby Ring', ['ring']]]),
 });
 
+const RING = inputOf([]).item;
+const JEWEL = { ...RING, category: 'Jewel', itemClass: 'Jewels' } as const;
+const linesOf = (count: number) => rolledStats('explicit.stat_', count, 3);
+
 describe('PoE2 policy', () => {
+  it.each([
+    { name: 'a rare jewel of 3 lines', item: JEWEL, stats: linesOf(3), expected: true },
+    {
+      name: 'a rare jewel of 4 lines and one no search sends',
+      item: JEWEL,
+      stats: [...linesOf(4), ...linesOf(1).map((stat) => ({ ...stat, hidden: true }))],
+      expected: true,
+    },
+    { name: 'a rare jewel of 2 lines', item: JEWEL, stats: linesOf(2), expected: false },
+    { name: 'a rare jewel of 5 lines', item: JEWEL, stats: linesOf(5), expected: false },
+    {
+      name: 'a magic jewel',
+      item: { ...JEWEL, rarity: 'Magic' },
+      stats: linesOf(3),
+      expected: false,
+    },
+    {
+      name: 'a jewel with an identity line',
+      item: JEWEL,
+      stats: [...linesOf(3), ...rolledStats('fractured.stat_', 1, 3)],
+      expected: false,
+    },
+    { name: 'a rare ring', item: RING, stats: linesOf(4), expected: false },
+  ])('prices by its best subset or not: $name', ({ item, stats, expected }) => {
+    expect(poe2Policy.pricesBySubset(item, stats)).toBe(expected);
+    expect(poe1Policy.pricesBySubset(item, stats)).toBe(false);
+  });
+
   it('prices in exalted, needs the divine and exalted rates, reads pseudo, the oracle and weights, and carries no amulet stat', () => {
     expect(poe2Policy.game).toBe('poe2');
     expect(poe2Policy.unitCurrency).toBe('exalted');

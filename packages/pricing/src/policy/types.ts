@@ -52,6 +52,11 @@ export type LadderPolicy = {
     activeStats: readonly StatFilter[],
     ports: Pick<RunContext, 'poe1Request'>,
   ) => BuiltQuery;
+  /** The item's worth sits in a few of its lines: a thin first search is followed by one without each line, never by looser ones. */
+  readonly pricesBySubset: (
+    item: PricingInput['item'],
+    activeStats: readonly StatFilter[],
+  ) => boolean;
   /** Never an ordinary drop: relaxed by roll first, dropping it is a labelled floor. */
   readonly isIdentity: (stat: StatFilter) => boolean;
 };

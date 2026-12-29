@@ -190,5 +190,6 @@ export const poe1Policy: LadderPolicy = {
     poe1Request === undefined
       ? { ok: false, error: { kind: 'not-ported', error: 'PoE1 request builder missing' } }
       : poe1Request(input, activeStats),
+  pricesBySubset: () => false,
   isIdentity: isPoe1Identity,
 } as const;
