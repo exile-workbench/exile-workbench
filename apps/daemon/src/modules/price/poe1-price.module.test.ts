@@ -289,7 +289,7 @@ describe('POST /price poe1', () => {
     expect(ignored).toEqual([['the copy ends early']]);
   });
 
-  it("a row of the rules version before (PoE1's 1 before the learned liquidity, PoE2's 2 with the band's low as the price) is no cache hit and the new row carries the next", async () => {
+  it("a row of the rules version before (PoE1's 1 before the learned liquidity, PoE2's 3 before a rare jewel's best subset) is no cache hit and the new row carries the next", async () => {
     const priced = pricedRun();
     if (!priced.ok) {
       throw new Error('the ring run does not parse');
@@ -331,7 +331,7 @@ describe('POST /price poe1', () => {
     };
     for (const [game, before] of [
       ['poe1', 1],
-      ['poe2', 2],
+      ['poe2', 3],
     ] as const) {
       expect(await asked(game, before), game).toEqual({
         cached: [false, true],
