@@ -29,7 +29,7 @@ const tierWindows = (name: string, nowMs: number): readonly LimitWindow[] => {
 };
 
 describe('capacity', () => {
-  it('the trade2 search tier with no foreign burn and state 0 gives click 3, 7, 14, 59, 599 and agent and background 1, 7, 14, 59, 539', () => {
+  it('the trade2 search tier with no foreign burn and state 0 gives click 3, 7, 14, 59, 599, agent 1, 7, 14, 59, 299 and background 1, 7, 14, 59, 539', () => {
     const windows = tierWindows('search', 0);
 
     expect(windows.map((w) => [w.rule, w.max])).toEqual([
@@ -43,7 +43,7 @@ describe('capacity', () => {
       3, 7, 14, 59, 599,
     ]);
     expect(capacityFor(windows, { priority: 'agent', foreignBurns: [], nowMs: 0 })).toEqual([
-      1, 7, 14, 59, 539,
+      1, 7, 14, 59, 299,
     ]);
     expect(capacityFor(windows, { priority: 'background', foreignBurns: [], nowMs: 0 })).toEqual([
       1, 7, 14, 59, 539,
@@ -78,7 +78,7 @@ describe('capacity', () => {
     ]);
   });
 
-  it('the same tier with 24 per hour foreign spend and one burn of 3 in the last 600000 ms gives click 2, 6, 11, 56, 527 and background 1, 6, 11, 56, 467', () => {
+  it('the same tier with 24 per hour foreign spend and one burn of 3 in the last 600000 ms gives click 2, 6, 11, 56, 527, agent 1, 6, 11, 56, 227 and background 1, 6, 11, 56, 467', () => {
     const now = 4000000;
     const windows = tierWindows('search', now);
     const foreignBurns: readonly ForeignBurn[] = [
@@ -88,6 +88,9 @@ describe('capacity', () => {
 
     expect(capacityFor(windows, { priority: 'click', foreignBurns, nowMs: now })).toEqual([
       2, 6, 11, 56, 527,
+    ]);
+    expect(capacityFor(windows, { priority: 'agent', foreignBurns, nowMs: now })).toEqual([
+      1, 6, 11, 56, 227,
     ]);
     expect(capacityFor(windows, { priority: 'background', foreignBurns, nowMs: now })).toEqual([
       1, 6, 11, 56, 467,

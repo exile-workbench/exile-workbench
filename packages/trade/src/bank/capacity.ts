@@ -1,6 +1,7 @@
 // Window capacity per priority, a port of `Limiter.EffectiveMax` (`Limiter.cs:330-432`) with the burst floor of ADR-0004 as amended.
 import type { Priority } from '@exile-workbench/contracts';
 import {
+  AGENT_RESERVE_LONG_FRACTION,
   FOREIGN_BURST_WINDOW_MS,
   FOREIGN_RESERVE_CAP_FRACTION,
   FOREIGN_WINDOW_MS,
@@ -80,7 +81,9 @@ export const capacityFor = (
       m -= RESERVE_BURST_SLOTS;
     }
     if (reserved && i === bounds.longest) {
-      m -= Math.ceil(RESERVE_LONG_FRACTION * w.max);
+      const fraction =
+        input.priority === 'agent' ? AGENT_RESERVE_LONG_FRACTION : RESERVE_LONG_FRACTION;
+      m -= Math.ceil(fraction * w.max);
     }
     return w.max > 0 ? Math.max(m, 1) : 0;
   });

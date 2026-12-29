@@ -40,8 +40,11 @@ export const BACKGROUND_SEARCHES_RESERVED = 1;
 /** Agent and background reserve on the shortest window. `Limits.cs:184`. */
 export const RESERVE_BURST_SLOTS = 2;
 
-/** Agent and background reserve on the longest window, a fraction of max. `Limits.cs:186`. */
+/** Background reserve on the longest window, a fraction of max. `Limits.cs:186`. */
 export const RESERVE_LONG_FRACTION = 0.1;
+
+/** Agent reserve on the longest window, a fraction of max. Ours, 29.12.2026: an assistant's script spent the 3 h window and the player's own price check was refused. */
+export const AGENT_RESERVE_LONG_FRACTION = 0.5;
 
 /** Headroom on every window but the shortest. `Limits.cs:244`, the 28.9 h soak of 21.08.2026. */
 export const SUSTAINED_HEADROOM = 1;

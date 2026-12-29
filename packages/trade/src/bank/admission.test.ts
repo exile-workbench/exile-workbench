@@ -1,10 +1,11 @@
-// @layer unit. Admission: a max 0 window, the background wait and gate, the click wait bound with the queue ahead.
+// @layer unit. Admission: a max 0 window, the background wait and gate, the click wait bound with the queue ahead, the half of the longest window an agent leaves.
 import type { BankRequest } from './types.ts';
 import { describe, expect, it } from 'vitest';
 import { admit, type AdmissionState } from './admission.ts';
 import { createBackgroundCeiling } from './background-ceiling.ts';
 import { capacityFor } from './capacity.ts';
 import { estimateWait } from './estimate.ts';
+import { createFamilyLimiter, type FamilyLimiter } from './family-limiter.ts';
 import { refusalText } from './refusal.ts';
 import { createWindow, type LimitWindow, type WindowSpec } from './window.ts';
 
@@ -32,6 +33,22 @@ const busyFor = (waitMs: number): LimitWindow =>
 
 // The cold seed holding one grant settled at t=0: its slot frees at 5500.
 const fullSeed = (): LimitWindow => createWindow(COLD_SEED, [5500]);
+
+// One search every 6 s, under the site's 60 per 300 s, until admission refuses one.
+const searchUntilRefused = (
+  limiter: FamilyLimiter,
+  priority: BankRequest['priority'],
+  fromMs: number,
+) => {
+  for (let granted = 0; ; granted += 1) {
+    const nowMs = fromMs + granted * 6000;
+    const verdict = admit(request(priority), stateOf(limiter.windows), nowMs);
+    if (verdict.kind === 'refused') {
+      return { granted, nowMs, verdict };
+    }
+    limiter.settle(limiter.hold(), nowMs);
+  }
+};
 
 describe('admission', () => {
   it('a max 0 window has capacity 0 and estimate 21600000 and refuses a background request background-wait, and the lone cold seed gives background capacity 1', () => {
@@ -105,6 +122,28 @@ describe('admission', () => {
     expect(admit(request('agent'), state, 2000)).toEqual({ kind: 'admitted', deadline: 32000 });
     expect(admit(request('background'), { ...state, gateUntilMs: 0 }, 2000)).toMatchObject({
       reason: 'background-ceiling',
+    });
+  });
+
+  it('an agent that searches without a pause is refused wait-bound at 299 of 600 per 3 h until its first search frees, and the clicks after it still get 300', () => {
+    const limiter = createFamilyLimiter({
+      family: 'search',
+      windows: [
+        createWindow({ rule: 'Ip', max: 60, periodMs: 300000, timeoutMs: 1800000 }),
+        createWindow({ rule: 'Ip', max: 600, periodMs: 10800000, timeoutMs: 3600000 }),
+      ],
+    });
+
+    const agent = searchUntilRefused(limiter, 'agent', 0);
+    const clicks = searchUntilRefused(limiter, 'click', agent.nowMs);
+
+    expect(clicks.granted).toBe(300);
+    expect(agent.granted).toBe(299);
+    // Its first search went at 0 and frees after the period and the pad.
+    expect(agent.verdict).toEqual({
+      kind: 'refused',
+      reason: 'wait-bound',
+      retryAfterMs: 10800500 - 299 * 6000,
     });
   });
 

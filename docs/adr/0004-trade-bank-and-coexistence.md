@@ -27,7 +27,8 @@ the other's spend.
     on every grant and on every gate, versioned. A restart never spends a cold budget into a live
     restriction.
   - **Priorities are capacity, then order.** A click gets the full window minus headroom. Agent
-    and background give up 2 burst slots and 10 % of the longest window. A seen burst always holds
+    and background give up 2 burst slots. On the longest window background gives up 10 % and agent half:
+    a script searches for hours, and the user's own price checks must still find room. A seen burst always holds
     back at least 1 slot on the shortest window, which may exceed the 30 % reserve cap on a 3-slot
     window (click 2, agent and background 1). Clicks are served first.
     Agent and background share one FIFO.
