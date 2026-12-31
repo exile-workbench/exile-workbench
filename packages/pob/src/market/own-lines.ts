@@ -1,5 +1,6 @@
 // The lines of a caller's own query: words become the trade site's id of the line, or are refused with the nearest lines, and an id becomes words.
 import type { Result } from '@exile-workbench/contracts';
+import { z } from 'zod';
 import type { Refusal } from '../answers/answer.ts';
 import { firstOf } from '../commands/words.ts';
 import { closest } from '../config/closest.ts';
@@ -16,13 +17,16 @@ const RANGE = /(\d)?\([\d.-]+\)/gu;
 /** The site's own note on a line, for example (Local) or (Jewel): the game prints none. */
 const NOTE = / \([^()]*\)$/u;
 
-/** Words as they are compared: one line, no case, a range as one number. */
+/** Words as they are compared: one line, no case, a range as its least number. */
 const plainOf = (words: string): string =>
   words
     .trim()
     .replaceAll(/\s+/gu, ' ')
     .toLowerCase()
-    .replaceAll(RANGE, (_, digit: string | undefined) => digit ?? '#');
+    .replaceAll(RANGE, (range, digit: string | undefined) => {
+      const least = Number.parseFloat(range.slice(1));
+      return digit ?? (Number.isNaN(least) ? '#' : String(least));
+    });
 
 const shapeOf = (plain: string): string => plain.replaceAll(NUMBER, '#');
 const signedOf = (plain: string): string => plain.replaceAll(/#|\d+(?:\.\d+)?/gu, '#');
@@ -81,6 +85,8 @@ export type AskedLine = {
   readonly line: string;
   /** Absent = explicit where the site has the line so. */
   readonly type?: string | undefined;
+  /** The limits beside the words, as the site takes them. */
+  readonly value?: unknown;
 };
 
 export const refused = (
@@ -91,6 +97,43 @@ export const refused = (
   ok: false,
   error: { code, message: `${message}. Nothing was searched.`, hint },
 });
+
+const LimitSchema = z.coerce.number().optional().catch(undefined);
+const LimitsSchema = z.object({ min: LimitSchema, max: LimitSchema }).catch({});
+
+/** The site is asked by `value` alone: a roll or a minus that stands only in the words would be left out without a word. */
+const rollRefusal = (
+  { line, value }: AskedLine,
+  { asked, known }: { readonly asked: string; readonly known: string },
+): ReturnType<typeof refused> | null => {
+  const given = numbersOf(asked);
+  const rolls = numbersOf(known).flatMap((own, i) => {
+    const roll = given[i] ?? '';
+    const size = Number(roll.replace(/^-/u, ''));
+    // A minus of the line itself belongs to it: `-5` is a roll of 5 there.
+    const isBelow = own.startsWith('-') !== roll.startsWith('-');
+    return /^-?#$/u.test(own) ? [{ isBelow, roll: isBelow ? -size : size }] : [];
+  });
+  const { min, max } = LimitsSchema.parse(value);
+  const limits = [min, max].filter((limit) => limit !== undefined);
+  const isBelow = rolls.some((each) => each.isBelow);
+  const written = rolls.map(({ roll }) => roll).filter((roll) => !Number.isNaN(roll));
+  const isNumberLeft = limits.length === 0 && written.length > 0;
+  const isMinusLeft = isBelow && !limits.some((limit) => limit < 0);
+  if (!isNumberLeft && !isMinusLeft) {
+    return null;
+  }
+  const what = isNumberLeft ? written.join(' and ') : 'the minus';
+  // The site counts a line of several rolls by their average.
+  const average = written.reduce((sum, roll) => sum + roll, 0) / written.length;
+  const least = written.length === 0 ? -1 : average;
+  const limit = isBelow ? `{"max": ${String(least)}}` : `{"min": ${String(least)}}`;
+  return refused(
+    'bad-arguments',
+    `Nothing would ask for ${what} in the words "${line}": the site takes a limit from \`value\` alone`,
+    `beside \`line\` write "value": ${limit}, or # in the words for any roll`,
+  );
+};
 
 const pairsOf = (text: string): ReadonlySet<string> =>
   new Set(Array.from({ length: text.length }, (_, i) => text.slice(i, i + 2)));
@@ -128,7 +171,8 @@ export const createLineFinder = (
   lines: SiteLines,
 ): ((asked: AskedLine) => Result<string, Refusal>) => {
   let index: ReturnType<typeof indexOf> | null = null;
-  return ({ line, type }) => {
+  return (asked) => {
+    const { line, type } = asked;
     index ??= indexOf(lines);
     const plain = plainOf(line);
     const fits = (index.get(shapeOf(plain)) ?? []).filter(
@@ -150,13 +194,16 @@ export const createLineFinder = (
         `the nearest lines: ${nearestText(line, lines)}`,
       );
     }
-    return others.length === 0
-      ? { ok: true, value: first.id }
-      : refused(
-          'line-not-mapped',
-          `The words "${line}" fit ${String(byId.size)} lines of the trade site`,
-          `ask by the \`id\` of the one that is meant, or for any of them in a group of the type count with \`value.min\` 1: ${firstOf([...byId.values()].map(quoted), NAMED, '; ')}`,
-        );
+    if (others.length > 0) {
+      return refused(
+        'line-not-mapped',
+        `The words "${line}" fit ${String(byId.size)} lines of the trade site`,
+        `ask by the \`id\` of the one that is meant, or for any of them in a group of the type count with \`value.min\` 1: ${firstOf([...byId.values()].map(quoted), NAMED, '; ')}`,
+      );
+    }
+    return (
+      rollRefusal(asked, { asked: plain, known: first.plain }) ?? { ok: true, value: first.id }
+    );
   };
 };
 

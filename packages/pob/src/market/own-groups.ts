@@ -129,7 +129,11 @@ const filtersReady = (
       ready.push(filter);
       continue;
     }
-    const id = find({ line, type: typeof type === 'string' ? type : undefined });
+    const id = find({
+      line,
+      type: typeof type === 'string' ? type : undefined,
+      value: rest['value'],
+    });
     if (!id.ok) {
       return id;
     }

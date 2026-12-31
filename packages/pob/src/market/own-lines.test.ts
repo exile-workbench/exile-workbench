@@ -21,8 +21,8 @@ const LINES = [
 ] as const;
 const listed = (): SiteLines => new Map<string, readonly string[]>(LINES);
 
-const found = (line: string, type?: string): string => {
-  const asked: AskedLine = { line, type };
+const found = (line: string, type?: string, value: unknown = { min: 1 }): string => {
+  const asked: AskedLine = { line, type, value };
   const id = createLineFinder(listed())(asked);
   return id.ok ? id.value : `${id.error.message} | ${id.error.hint ?? ''}`;
 };
@@ -81,6 +81,33 @@ describe('the words of a line', () => {
     expect(found('7 to Accuracy Rating per 10 Strength')).toContain(
       'the nearest lines: "# to Accuracy Rating per 25 Strength" (explicit)',
     );
+  });
+
+  it.each([
+    ['+30% increased Armour (Local)', undefined, '30 in', '{"min": 30}'],
+    ['+30% increased Armour (Local)', { weight: 2 }, '30 in', '{"min": 30}'],
+    ['(10-16)% increased Armour (Local)', undefined, '10 in', '{"min": 10}'],
+    ['Adds 3 to 6 Fire Damage', undefined, '3 and 6 in', '{"min": 4.5}'],
+    ['-30% increased Armour (Local)', undefined, '-30 in', '{"max": -30}'],
+    ['-30% increased Armour (Local)', { min: 30 }, 'the minus in', '{"max": -30}'],
+    ['-#% increased Armour (Local)', undefined, 'the minus in', '{"max": -1}'],
+  ])(
+    'with a roll that `value` does not hold are refused: %s, %j',
+    (...[line, value, what, write]) => {
+      const said = found(line, undefined, value ?? {});
+
+      expect(said).toContain(`Nothing would ask for ${what} the words "${line}"`);
+      expect(said).toContain(`write "value": ${write}`);
+    },
+  );
+
+  it.each([
+    ['#% increased Armour (Local)', {}],
+    ['# to Accuracy Rating per 25 Strength', {}],
+    ['30% increased Armour (Local)', { max: 40 }],
+    ['-30% increased Armour (Local)', { min: -40, max: -20 }],
+  ])('with nothing left out are taken: %s, %j', (line, value) => {
+    expect(found(line, undefined, value)).toMatch(/^explicit\.stat_\d+$/u);
   });
 
   it('of a type the line has not name the types it has', () => {

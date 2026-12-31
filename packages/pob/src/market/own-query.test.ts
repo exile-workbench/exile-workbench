@@ -187,7 +187,7 @@ describe('the groups of a query', () => {
   });
 
   it('are sent with the id of a line that was given in words', () => {
-    const read = ofJson({ stats: [{ type: 'and', filters: [{ line: '+30 to spirit' }] }] });
+    const read = ofJson({ stats: [{ type: 'and', filters: [{ line: '# to spirit' }] }] });
 
     expect(read).toMatchObject({
       value: {
