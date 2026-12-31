@@ -122,7 +122,7 @@ const filtersReady = (
       return refused(
         'bad-arguments',
         `A filter of ${name} needs exactly one of \`id\` and \`line\`: ${JSON.stringify(filter).slice(0, LONGEST)}`,
-        '`line`: the words of the line, for example {"line": "#% increased Attack Speed", "value": {"min": 10}}; `id`: the trade site\'s own id of it',
+        '`line`: the words of the line, for example {"line": "# to maximum Life", "value": {"min": 10}}; `id`: the trade site\'s own id of it',
       );
     }
     if (line === undefined) {

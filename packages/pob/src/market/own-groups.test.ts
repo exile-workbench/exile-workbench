@@ -1,7 +1,9 @@
 // @layer unit. The groups of a caller's own query: which are refused before a search, what their filters become, and how they read in words.
+import { parseJsonText } from '@exile-workbench/contracts';
 import { describe, expect, it } from 'vitest';
-import type { SiteLines } from './deps.ts';
-import { askedOf, askedWords, groupsReady, type Group } from './own-groups.ts';
+import { createSiteStats, type SiteLines } from './deps.ts';
+import { askedOf, askedWords, GroupSchema, groupsReady, type Group } from './own-groups.ts';
+import { POB, readVendor } from './plan/site.testkit.ts';
 
 const SPIRIT = { id: 'explicit.stat_1' } as const;
 const OFF = { ...SPIRIT, disabled: true } as const;
@@ -48,6 +50,24 @@ describe('a group that cannot mean what was asked', () => {
     ['names a line twice', { type: 'and', filters: [{ ...SPIRIT, line: 'x' }] }, 'exactly one of'],
   ])('is one that %s', (_, group, words) => {
     expect(refusalOf(ready([group]))).toContain(words);
+  });
+
+  it.each(['poe1', 'poe2'] as const)('is told how to name a line that %s has once', (game) => {
+    const lines = createSiteStats((of) => readVendor(`${POB[of]}/src/Data/TradeSiteStats.lua`))(
+      game,
+    );
+    const read = ready([{ type: 'and', filters: [{}] }]);
+    const hint = read.ok ? '' : (read.error.hint ?? '');
+    const example = parseJsonText(/for example (\{.*\}); /u.exec(hint)?.[1] ?? '');
+
+    expect(example).toMatchObject({ ok: true, value: { value: { min: 10 } } });
+    const filters = GroupSchema.parse({
+      type: 'and',
+      filters: [example.ok ? example.value : null],
+    });
+    expect(groupsReady([filters], { lines, from: 'query' })).toMatchObject({
+      value: [{ filters: [{ id: 'explicit.stat_3299347043', value: { min: 10 } }] }],
+    });
   });
 
   it('is none that is off or counts to all it holds', () => {
