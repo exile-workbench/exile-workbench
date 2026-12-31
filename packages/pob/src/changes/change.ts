@@ -271,10 +271,6 @@ const ConfigAsked = z
   })
   .describe('Sets one config option');
 
-/** A state of the config alone: a set of items is measured in it. */
-export const ConfigChangesSchema: z.ZodType<
-  readonly Extract<AskedChange, { readonly kind: 'config' }>[]
-> = z.array(ConfigAsked).min(1).max(MAX_CHANGES);
 
 const MainSkillAsked = z
   .strictObject({ kind: z.literal('main-skill'), skill: skill() })
