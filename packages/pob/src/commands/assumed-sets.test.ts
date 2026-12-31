@@ -79,15 +79,18 @@ describe('the builds since the import', () => {
     ...{ loadedAtMs: 0, fileStamp: null, measured: null },
     ...over,
   });
-  const ask = async (asked: PobBuild, ...held: readonly PobBuild[]) => {
+  type Made = Parameters<typeof assumedSetsOf>[1]['made'];
+  const askWith = async (made: Made, asked: PobBuild, ...held: readonly PobBuild[]) => {
     const get = async (id: string) => Promise.resolve(held.find((each) => each.id === id) ?? null);
-    const found = await assumedSetsOf(asked, { get });
+    const found = await assumedSetsOf(asked, { get, made });
     if (!found.ok) {
       throw new Error(found.error.message);
     }
     const sets = found.value;
     return sets && { assumed: assumedAt(sets, 2), isWhole: sets.isWhole };
   };
+  const ask = async (asked: PobBuild, ...held: readonly PobBuild[]) =>
+    askWith(async () => Promise.reject(new Error('no group moved')), asked, ...held);
   const changed = build('b2', {
     source: { kind: 'change', parent: 'b1', changes: [onSecond(1)] },
     xml: xmlOf(['Mark', '2'], ['Smite', '1']),
@@ -100,6 +103,41 @@ describe('the builds since the import', () => {
     const code = build('b1', { source: { kind: 'code' } });
     expect(await ask(code)).toBeNull();
     expect(await ask(changed, code)).toBeNull();
+  });
+
+  const EMPTIED = { kind: 'empty', slot: 'Helmet' } as const;
+  const unhelmed = (position: number, ...skills: readonly Skill[]): PobBuild =>
+    build('b2', {
+      source: { kind: 'change', parent: 'b1', changes: [EMPTIED, onSecond(position)] },
+      xml: xmlOf(...skills),
+      pointsAtLeast: { tree: 1 },
+    });
+  const helmed = build('b1', { xml: xmlOf(['Link', '12'], ['Mark', '12'], ['Banner', '12']) });
+
+  // The position in a change is the one at its moment: the group of the helmet is gone by then.
+  it.each([
+    ['the one it set is not assumed', unhelmed(1, ['Mark', '2'], ['Banner', '12']), [2]],
+    ['the one before it stays assumed', unhelmed(2, ['Mark', '12'], ['Banner', '2']), [1]],
+  ])(
+    'name a group by its place once the changes before it are made: %s',
+    async (_, now, assumed) => {
+      const asked: unknown[] = [];
+      const made: Made = async ({ id }, changes) => {
+        asked.push([id, changes]);
+        return Promise.resolve(textOf(['Mark', '12'], ['Banner', '12']));
+      };
+
+      expect(await askWith(made, now, helmed)).toEqual({ assumed, isWhole: true });
+      expect(asked).toEqual([['b1', [EMPTIED]]]);
+    },
+  );
+
+  it('claim no choice where the place at that moment cannot be read', async () => {
+    const now = unhelmed(1, ['Mark', '2'], ['Banner', '12']);
+
+    const notMade = await askWith(async () => Promise.resolve(null), now, helmed);
+    expect(notMade).toEqual({ assumed: [1, 2], isWhole: false });
+    expect(await ask(now)).toEqual({ assumed: [1, 2], isWhole: false });
   });
 
   it('that are held no more are told as not known', async () => {

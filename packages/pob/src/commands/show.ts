@@ -3,7 +3,7 @@ import { z } from 'zod';
 import { basisRows } from '../answers/basis.ts';
 import { lostItemText } from '../answers/headline.ts';
 import { plainText, valueOf, valueText } from '../answers/value.ts';
-import type { LostSince } from '../builds/build.ts';
+import type { LostSince, PobBuild } from '../builds/build.ts';
 import type { ItemUse } from '../engine/item-parts.ts';
 import type {
   BuildFacts,
@@ -18,11 +18,11 @@ import type {
   SkillGroup,
   SpareItem,
 } from '../engine/protocol.ts';
-import { configOptions } from './ask-engine.ts';
+import { configOptions, measure } from './ask-engine.ts';
 import { assumedSetsOf } from './assumed-sets.ts';
 import type { AssumedSets } from './assumed-sets.ts';
 import { answer, buildIdArgument, command } from './command.ts';
-import type { Command } from './command.ts';
+import type { Call, Command } from './command.ts';
 import { fileNoteRows, readHeld } from './held-build.ts';
 import type { Read } from './held-build.ts';
 import { lostIn } from './lost-since.ts';
@@ -157,6 +157,15 @@ const groupRow = (
   ].join('\n');
 };
 
+const assumedOf = async (build: PobBuild, call: Call): ReturnType<typeof assumedSetsOf> =>
+  assumedSetsOf(build, {
+    get: call.builds.get,
+    made: async (before, changes) => {
+      const measured = await measure(before, changes, call);
+      return measured.ok ? measured.value : null;
+    },
+  });
+
 const assumedRows = (
   groups: readonly SkillGroup[],
   assumed: AssumedSets | null,
@@ -166,7 +175,7 @@ const assumedRows = (
   }
   const since = assumed.isWhole
     ? 'no change set it since'
-    : 'whether an earlier change set it is not known, a build before this one is held no more';
+    : 'whether an earlier change set it is not known, a build before this one cannot be read now';
   return [
     `A weapon set with "(assumed)" is not the character's own choice: the game does not tell it, Path of Building took each set the weapons allow, and ${since}. A \`weapon-sets\` change sets it`,
   ];
@@ -353,7 +362,7 @@ export const showCommand: Command = command({
     if (options !== null && !options.ok) {
       return options;
     }
-    const assumed = part === 'skills' ? await assumedSetsOf(build, call.builds) : null;
+    const assumed = part === 'skills' ? await assumedOf(build, call) : null;
     if (assumed !== null && !assumed.ok) {
       return assumed;
     }

@@ -10,7 +10,7 @@ import { attribute, childrenNamed } from '../same/elements.ts';
 import { stored } from './held-build.ts';
 
 type Text = Pick<PobBuild, 'xml'>;
-/** A change on the way from the import to the build. `before` is null when that build is held no more. */
+/** Changes on the way from the import to the build, their positions those in `before`. That is null when it cannot be read. */
 type Step = {
   readonly before: Text | null;
   readonly after: Text;
@@ -83,19 +83,53 @@ export const assumedSets = (build: Text, steps: readonly Step[]): AssumedSets =>
   };
 };
 
-/** Null for a build of no character: who saved it chose its sets. */
-export const assumedSetsOf = async (
+/** The changes that move no group of skills to another place. */
+const STILL = ['config', 'flask', 'main-skill', 'weapon-sets', 'skill-choices'] as const;
+
+type Made = {
+  readonly get: BuildStore['get'];
+  /** A build after these changes, null when the engine gives none. */
+  readonly made: (build: PobBuild, changes: readonly Change[]) => Promise<Text | null>;
+};
+
+/** A position in a change is the one at its moment (protocol.ts): where a change before it can move groups, the step is cut there. */
+const cut = async (
+  { before, after, changes }: Step & { readonly before: PobBuild | null },
+  made: Made['made'],
+): Promise<readonly Step[]> => {
+  // How many changes were made when the groups moved last.
+  const movedBy = changes.map(
+    (_, at) =>
+      changes.slice(0, at).findLastIndex(({ kind }) => !STILL.some((still) => still === kind)) + 1,
+  );
+  const isMoved = (change: Change, at: number): boolean =>
+    change.kind === 'weapon-sets' && change.group !== 'all' && (movedBy[at] ?? 0) > 0;
+  const first = { before, after, changes: changes.filter((change, at) => !isMoved(change, at)) };
+  const later = Map.groupBy(
+    changes.flatMap((change, at) =>
+      isMoved(change, at) ? [{ change, count: movedBy[at] ?? 0 }] : [],
+    ),
+    ({ count }) => count,
+  );
+  const rest = [...later].map(async ([count, same]): Promise<Step> => {
+    const then = before === null ? null : await made(before, changes.slice(0, count));
+    return { before: then, after, changes: then === null ? [] : same.map(({ change }) => change) };
+  });
+  return [first, ...(await Promise.all(rest))];
+};
+
+const sinceImport = async (
   build: PobBuild,
-  builds: Pick<BuildStore, 'get'>,
-): Promise<Result<AssumedSets | null, Refusal>> =>
+  get: BuildStore['get'],
+): Promise<Result<readonly (Step & { readonly before: PobBuild | null })[] | null, Refusal>> =>
   stored(async () => {
-    const steps: Step[] = [];
+    const steps: (Step & { readonly before: PobBuild | null })[] = [];
     const seen = new Set([build.id]);
     let at = build;
     while (at.source.kind === 'change') {
       const { parent, changes } = at.source;
       // A chain can close on itself, as `originOf` (held-build.ts) says.
-      const before = seen.has(parent) ? null : await builds.get(parent);
+      const before = seen.has(parent) ? null : await get(parent);
       steps.push({ before, after: at, changes });
       if (before === null) {
         break;
@@ -107,5 +141,18 @@ export const assumedSetsOf = async (
     const isCharacter =
       at.source.kind === 'import' ||
       (at.source.kind === 'change' && build.pointsAtLeast !== undefined);
-    return isCharacter ? assumedSets(build, steps) : null;
+    return isCharacter ? steps : null;
   });
+
+/** Null for a build of no character: who saved it chose its sets. */
+export const assumedSetsOf = async (
+  build: PobBuild,
+  { get, made }: Made,
+): Promise<Result<AssumedSets | null, Refusal>> => {
+  const steps = await sinceImport(build, get);
+  if (!steps.ok || steps.value === null) {
+    return steps.ok ? { ok: true, value: null } : steps;
+  }
+  const all = await Promise.all(steps.value.map(async (step) => cut(step, made)));
+  return { ok: true, value: assumedSets(build, all.flat()) };
+};
