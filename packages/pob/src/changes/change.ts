@@ -271,7 +271,6 @@ const ConfigAsked = z
   })
   .describe('Sets one config option');
 
-
 const MainSkillAsked = z
   .strictObject({ kind: z.literal('main-skill'), skill: skill() })
   .describe('Makes another active skill the main one, whose damage is measured');
