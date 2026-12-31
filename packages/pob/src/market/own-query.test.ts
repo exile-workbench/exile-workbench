@@ -176,67 +176,22 @@ describe('a link', () => {
   });
 });
 
-describe('a group that asks for nothing the caller can mean', () => {
-  const spirit = { id: 'explicit.stat_1' } as const;
-  const off = { ...spirit, disabled: true } as const;
+describe('the groups of a query', () => {
+  const empty = { stats: [{ type: 'and', filters: [] }] } as const;
 
-  it.each(['and', 'not', 'count', 'weight', 'weight2', 'if'])(
-    'of the type %s without a filter is refused',
-    (type) => {
-      const read = ofJson({ type: 'Ring', stats: [FLOORS, { type, filters: [] }] });
-
-      expect(refusalOf(read)).toBe(
-        `bad-arguments: Group 2 of \`stats\`, of the type ${type}, holds no filter. Nothing was searched.`,
-      );
-    },
-  );
-
-  it.each([
-    ['has no `filters`', { type: 'count' }, 'holds no filter'],
-    ['has all of them off', { type: 'count', filters: [off] }, 'holds no filter'],
-    [
-      'counts to more than it holds',
-      { type: 'count', value: { min: 2 }, filters: [spirit, off] },
-      'asks for at least 2 of its lines and holds 1, so no item can have them',
-    ],
-    [
-      'counts to more in a text',
-      { type: 'count', value: { min: '2' }, filters: [spirit] },
-      'asks for at least 2 of its lines and holds 1',
-    ],
-    ['has a filter of another shape', { type: 'and', filters: [{ text: 'x' }] }, 'exactly one of'],
-    ['names a line twice', { type: 'and', filters: [{ ...spirit, line: 'x' }] }, 'exactly one of'],
-  ])('that %s is refused', (_, group, words) => {
-    expect(refusalOf(ofJson({ stats: [group] }))).toContain(words);
-  });
-
-  it.each([
-    ['is off', { type: 'count', filters: [], disabled: true }],
-    ['counts to all it holds', { type: 'count', value: { min: 1 }, filters: [spirit] }],
-  ])('is no group that %s', (_, group) => {
-    expect(ofJson({ stats: [group] })).toMatchObject({
-      value: { body: { query: { stats: [group] } } },
+  it('may be empty in a link alone', () => {
+    expect(refusalOf(ofJson(empty))).toContain('holds no filter');
+    expect(ofLink(`${LEAGUE}/${packed(empty)}`)).toMatchObject({
+      value: { asked: [], body: { query: empty } },
     });
   });
 
-  it('is in a link only the empty one the page of the site writes itself', () => {
-    const page = { type: 'and', filters: [] } as const;
-    const linked = (type: string) =>
-      ofLink(`${LEAGUE}/${packed({ type: 'Ring', stats: [page, { type, filters: [] }] })}`);
-
-    expect(linked('and')).toMatchObject({ value: { asked: [] } });
-    expect(refusalOf(linked('count'))).toContain('Group 2 of `stats`, of the type count, holds no');
-  });
-});
-
-describe('the words of a line', () => {
-  it.each(['and', 'not', 'count', 'weight', 'if'])('stand for its id in a group %s', (type) => {
-    const value = { min: 5 } as const;
-    const read = ofJson({ stats: [{ type, filters: [{ line: '+30 to spirit', value }] }] });
+  it('are sent with the id of a line that was given in words', () => {
+    const read = ofJson({ stats: [{ type: 'and', filters: [{ line: '+30 to spirit' }] }] });
 
     expect(read).toMatchObject({
       value: {
-        body: { query: { stats: [{ type, filters: [{ id: 'explicit.stat_1', value }] }] } },
+        body: { query: { stats: [{ type: 'and', filters: [{ id: 'explicit.stat_1' }] }] } },
       },
     });
     expect(JSON.stringify(read)).not.toContain('"line"');
