@@ -31,11 +31,11 @@ describe('outfit', () => {
     const text = async (option: string) =>
       t.text('outfit', {
         ...{ build_id: id, ...ARGS },
-        also_in: [[{ kind: 'config', option, value: true }]],
+        also_in: [[{ kind: 'config', option, value: true }], [{ kind: 'empty', slot: 'Amulet' }]],
       });
 
     expect(await text('conditionEnemyShocked')).toContain(
-      'Every set answered was measured in these states too: conditionEnemyShocked = true',
+      'Every set answered was measured in these states too: conditionEnemyShocked = true; Amulet empty',
     );
     expect(await t.text('outfit', { build_id: id, ...ARGS, also_in: [] })).toMatch(
       /^The best set /u,
