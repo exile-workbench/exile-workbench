@@ -33,6 +33,19 @@ const groupsOf = ({ skillGroups }: BuildFacts): Groups =>
 const idsOf = ({ passives }: BuildFacts): ReadonlySet<number> =>
   new Set(passives.allocated.map(({ id }) => id));
 
+/** The place among the skills of its group that a change goes by, null when it goes by none. */
+const skillPlaceOf = (change: Change): number | null => {
+  if (change.kind === 'main-skill') {
+    return change.skill;
+  }
+  if (change.kind !== 'skill-choices') {
+    return null;
+  }
+  const { part, stages, minion, minionSkill, secondEffect, skill } = change;
+  const isChosen = [part, stages, minion, minionSkill, secondEffect].some((c) => c !== undefined);
+  return isChosen ? skill : null;
+};
+
 const whyMisplaced = (
   change: Change,
   { groups, groupsThere }: Readonly<Record<'groups' | 'groupsThere', Groups>>,
@@ -44,7 +57,12 @@ const whyMisplaced = (
   if ((given && markOf(given)) !== (there && markOf(there))) {
     return 'the skill group it changes is not at its place in this state';
   }
-  return null;
+  const at = skillPlaceOf(change);
+  if (at === null || given?.skills[at - 1] === there?.skills[at - 1]) {
+    return null;
+  }
+  const [asked = 'no skill', found = 'no skill'] = [given?.skills[at - 1], there?.skills[at - 1]];
+  return `it goes by ${asked}, and in this state ${found} stands at the place of that skill`;
 };
 
 /**

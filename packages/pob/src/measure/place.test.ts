@@ -61,6 +61,25 @@ describe('a change in another state', () => {
     );
     expect(whyIn(withPassives(1), withPassives(1, 2))(change.passive)).toBeNull();
   });
+
+  it('is refused where another skill of its group has the number it goes by', () => {
+    const skills = ['Enduring Legacy', 'Defiance Banner', 'War Banner'];
+    const legacy = (...names: readonly string[]): BuildFacts =>
+      withGroups({ ...group([gem('Enduring Legacy')]), skills: names });
+    // Defiance Banner is switched off there, so the skills behind it move up.
+    const there = legacy('Enduring Legacy', 'War Banner');
+    const main = (skill: number): readonly Change[] => [{ kind: 'main-skill', group: 1, skill }];
+    const choice = (over: object): readonly Change[] => [
+      { kind: 'skill-choices', group: 1, skill: 2, ...over },
+    ];
+
+    expect(whyIn(legacy(...skills), there)(main(2))).toBe(
+      'it goes by Defiance Banner, and in this state War Banner stands at the place of that skill',
+    );
+    expect(whyIn(legacy(...skills), there)(main(1))).toBeNull();
+    expect(whyIn(legacy(...skills), there)(choice({ stages: 3 }))).toMatch(/^it goes by Defiance/u);
+    expect(whyIn(legacy(...skills), there)(choice({ on: 'off' }))).toBeNull();
+  });
 });
 
 describe('a gem behind one the state takes out', () => {
