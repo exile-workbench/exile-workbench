@@ -15,6 +15,7 @@ import {
   type PlanBase,
   type PlannedSlot,
 } from './plan/slot-plan.ts';
+import type { SlotInState } from './plan/needs.ts';
 import type { MarketCaller } from './port.ts';
 import type { SlotLooks, SlotSearch } from './slot-looks.ts';
 import { noGearRefusal, squireBy } from './squire-by.ts';
@@ -176,30 +177,45 @@ type SlotAsked = {
   readonly caller: MarketCaller;
 };
 
-/** The build with a blank item in the slot, or why it was not measured. */
+type Blanked = { readonly blank: Outputs; readonly states: readonly SlotInState[] };
+
+/** The build with a blank item in the slot, as it is given and in each other state, or why it was not measured. */
 const blankOutputs = async (
-  { ask: { build, by }, run: { signal }, parts, plan: { base } }: Opened,
+  { ask: { build, by, alsoIn = [] }, run: { signal }, parts, plan: { base } }: Opened,
   { row: { slot }, worn }: SlotAsked,
-): Promise<Result<Outputs, Refusal>> => {
+): Promise<Result<Blanked, Refusal>> => {
   const blank = blankOf(worn);
   if (blank === null) {
-    return { ok: true, value: base.outputs };
+    return { ok: true, value: { blank: base.outputs, states: [] } };
   }
   const measured = await parts.measure({
-    ...{ build, candidates: [blank], signal },
+    candidates: [
+      blank,
+      ...alsoIn.flatMap(({ name, changes }) => [
+        { name, changes, marks: [] },
+        { ...blank, changes: [...changes, ...blank.changes] },
+      ]),
+    ],
+    ...{ build, signal },
     ...(by === undefined ? {} : { by }),
   });
   if (!measured.ok) {
     return measured;
   }
   signal.throwIfAborted();
-  const [row] = measured.value.rows;
-  if (row === undefined || row.reason !== null) {
-    const why = row?.reason.message ?? 'no row came back';
+  const { rows } = measured.value;
+  const outputs = rows.flatMap((row) => (row.reason === null ? [outputsAfter(base, row)] : []));
+  const [first, ...others] = outputs;
+  if (first === undefined || outputs.length <= 2 * alsoIn.length) {
+    const why = rows.find(({ reason }) => reason !== null)?.reason?.message ?? 'no row came back';
     const message = `${slot} was not searched: a blank item in it was not measured, ${why}.`;
     return { ok: false, error: { code: 'not-applied', message } };
   }
-  return { ok: true, value: outputsAfter(base, row) };
+  const states = alsoIn.flatMap((_, i) => {
+    const [state, without] = others.slice(2 * i, 2 * i + 2);
+    return state === undefined || without === undefined ? [] : [{ outputs: state, blank: without }];
+  });
+  return { ok: true, value: { blank: first, states } };
 };
 
 type SearchOf = {
@@ -257,7 +273,7 @@ export const weighSlot = async (
   }
   run.step(`weighing the lines of ${slot}`);
   const planned = await planSlot(
-    { row, worn, blank: blank.value },
+    { row, worn, ...blank.value },
     { ...shared, caller },
     { parts, signal: run.signal },
   );

@@ -25,6 +25,10 @@ export const stateNotes = ({
       ];
 };
 
+/** Behind what the slot must keep. */
+export const needsNote = ({ states }: InStates): string =>
+  states.length === 0 ? '' : ', in every state the most of what the worn item gives';
+
 /** The title over the rows that gain and do not hold. */
 export const notHeldTitle = ({ states }: InStates): string =>
   states.length === 0

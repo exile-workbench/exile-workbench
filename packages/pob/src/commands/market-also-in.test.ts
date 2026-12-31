@@ -30,6 +30,26 @@ const asked = async (command: string, args: object, second = 300) => {
   return { t, text, lead: text.split('\n').find((line) => line.startsWith('Ring 1: ')) ?? text };
 };
 
+describe('upgrades in other states', () => {
+  it('asks the site for what the slot must keep in each of them', async () => {
+    const t = marketCommands({
+      moved: ({ items, config }) =>
+        config.input.get('conditionEnemyShocked') === true &&
+        !items.some(({ name }) => name.startsWith('Old'))
+          ? { ColdResistTotal: 55, MissingColdResist: 20 }
+          : { ColdResistTotal: 75, MissingColdResist: 0 },
+    });
+    const id = await t.load();
+    const told = async (more: object) =>
+      t.text('upgrades', { build_id: id, slot: 'Ring 1', ...more });
+
+    expect(await told({})).not.toContain('cold resistance');
+    expect(await told({ also_in: SHOCKED })).toContain(
+      'the slot must keep 20% cold resistance, in every state the most of what the worn item gives',
+    );
+  });
+});
+
 describe.each(COMMANDS)('%s in other states', (command, args) => {
   it('sets back a listing that breaks in one of them, and names the state', async () => {
     const [plain, { text, lead }] = await Promise.all([
