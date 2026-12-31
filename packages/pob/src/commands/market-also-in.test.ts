@@ -70,6 +70,27 @@ describe('upgrades in other states', () => {
   });
 });
 
+/** The first ring found gains most and has no numbers where the enemy is shocked, the second gains less and breaks there. */
+const lateBench = async (args: object) => {
+  const t = marketCommands({
+    moved: ({ items, config }) => {
+      const wears = (end: string): boolean => items.some(({ name }) => name.endsWith(end));
+      const isShocked = config.input.get('conditionEnemyShocked') === true;
+      return {
+        CombinedDPS: 1000 + (wears('x0') ? 500 : 0) + (wears('x1') ? 300 : 0),
+        ...(wears('x1') && isShocked ? { ColdResist: -60, MissingColdResist: 65 } : {}),
+      };
+    },
+    told: (changes) =>
+      changes.some((each) => each.kind === 'config') &&
+      changes.some((each) => each.kind === 'item' && /x0$/mu.test(each.text))
+        ? { refused: { code: 'does-not-fit', message: 'PoB says no' } }
+        : {},
+  });
+  const asked = { build_id: await t.load(), slot: 'Ring 1', also_in: SHOCKED, ...args };
+  return { t, args: asked };
+};
+
 describe.each(COMMANDS)('%s in other states', (command, args) => {
   it('sets back a listing that breaks in one of them, and names the state', async () => {
     const [plain, { text, lead }] = await Promise.all([
@@ -97,6 +118,16 @@ describe.each(COMMANDS)('%s in other states', (command, args) => {
     expect(lead).toMatch(
       /^Ring 1: no measured listing that gains holds both as the build is given and in every other state asked for\. The highest by the score is .*\+50%.*in the state "conditionEnemyShocked = true" it BREAKS Cold/u,
     );
+  });
+
+  it('names the highest by the score where a listing without numbers in a state gains more than one that breaks there', async () => {
+    const { t, args: asked } = await lateBench(args);
+    const text = await t.text(command, asked);
+
+    expect(text).toMatch(
+      /^Ring 1: no measured listing that gains holds .* The highest by the score is .*\+50%/mu,
+    );
+    expect(text.indexOf('score +50%')).toBeLessThan(text.indexOf('score +30%'));
   });
 
   it('searches nothing for a state that cannot be made', async () => {

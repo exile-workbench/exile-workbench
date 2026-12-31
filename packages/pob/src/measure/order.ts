@@ -76,16 +76,17 @@ export const changeText = (figure: RowNumber): string => {
 const byName = (a: Row, b: Row): number =>
   a.name === b.name ? ordinal(JSON.stringify(a), JSON.stringify(b)) : ordinal(a.name, b.name);
 
-type Placed = Pick<RankedRow, 'row' | 'part' | 'figure'>;
+/** `by` = its score, also of a row that has no rank because another state gave it no numbers. */
+type Placed = Pick<RankedRow, 'row' | 'part' | 'figure'> & { readonly by: RowNumber | null };
 
 const byPartAndSize = (a: Placed, b: Placed): number => {
   if (a.part !== b.part) {
     return PARTS.indexOf(a.part) - PARTS.indexOf(b.part);
   }
-  if (a.figure === null || b.figure === null) {
-    return Number(a.figure === null) - Number(b.figure === null);
+  if (a.by === null || b.by === null) {
+    return Number(a.by === null) - Number(b.by === null);
   }
-  const [left, right] = [figureSize(a.figure), figureSize(b.figure)];
+  const [left, right] = [figureSize(a.by), figureSize(b.by)];
   return left === right ? 0 : right - left;
 };
 
@@ -94,9 +95,7 @@ const sameNumber = (a: Placed, b: Placed): boolean => {
   if (a.part !== b.part) {
     return false;
   }
-  return a.figure === null || b.figure === null
-    ? a.figure === b.figure
-    : changeText(a.figure) === changeText(b.figure);
+  return a.by === null || b.by === null ? a.by === b.by : changeText(a.by) === changeText(b.by);
 };
 
 /**
@@ -111,7 +110,7 @@ export const orderRows = (
     .map((row): Placed => {
       const part = partOf(row);
       const score = per === 'point' ? perPoint(row) : row.score;
-      return { row, part, figure: hasRank(part) ? score : null };
+      return { row, part, by: score, figure: hasRank(part) ? score : null };
     })
     .toSorted(byPartAndSize);
   const groups: Placed[][] = [];
@@ -129,9 +128,9 @@ export const orderRows = (
     before += group.length;
     return group
       .toSorted((a, b) => byName(a.row, b.row))
-      .map((each) => {
-        const ranked = each.figure !== null;
-        return { ...each, rank: ranked ? rank : null, equal: ranked && group.length > 1 };
+      .map(({ row, part, figure }) => {
+        const ranked = figure !== null;
+        return { row, part, figure, rank: ranked ? rank : null, equal: ranked && group.length > 1 };
       });
   });
 };

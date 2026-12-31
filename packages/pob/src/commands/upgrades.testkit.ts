@@ -18,20 +18,25 @@ const better = ({ items }: BuildFacts): Readonly<Record<string, number>> => ({
   CombinedDPS: items.some(({ name }) => name.endsWith('x0')) ? 1500 : 1000,
 });
 
-const ringWorld = (moved: World['moved']): World => ({
+const ringWorld = ({ moved, told }: Pick<World, 'moved' | 'told'>): World => ({
   ...twoSetsWorld({
     items: [worn('Ring 1', { text: 'Rarity: RARE\nOld Ring\nGold Ring', lines: [LIFE] })],
   }),
   moved,
+  ...(told === undefined ? {} : { told }),
   named: () => ({ rows: [], note: null }),
 });
 
 /** `moved` = what the items are worth, in place of that. */
 export const marketCommands = ({
   moved = better,
+  told,
   ...more
-}: Pick<BenchFields, 'before'> & Partial<Pick<World, 'moved'>> = {}): Bench => {
-  const t = bench({ world: ringWorld(moved), ...more });
+}: Pick<BenchFields, 'before'> & Partial<Pick<World, 'moved' | 'told'>> = {}): Bench => {
+  const t = bench({
+    world: ringWorld({ moved, ...(told === undefined ? {} : { told }) }),
+    ...more,
+  });
   const { search, itemFilters } = t.market.market;
   search.standing(thirtyEach);
   itemFilters.standing(() => ({ ok: true, stats: [], unmapped: [] }));

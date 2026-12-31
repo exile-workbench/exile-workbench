@@ -30,6 +30,9 @@ const scoreOf = ({ score }: Pick<Row, 'score'>): number | null => {
   return score === 'infinite' ? Infinity : -Infinity;
 };
 
+const bySize = <Found extends Pick<Gain, 'score'>>(gains: readonly Found[]): readonly Found[] =>
+  gains.toSorted((a, b) => (a.score === b.score ? 0 : b.score - a.score));
+
 export const partsOf = ({ looks }: Pick<FoundSlot, 'looks'>): SlotParts => {
   const foundAs = new Map(looks.rows.map((found) => [found.row, found]));
   const ordered = orderRows(looks.rows.map(({ row }) => row)).flatMap(({ row }) => {
@@ -45,7 +48,8 @@ export const partsOf = ({ looks }: Pick<FoundSlot, 'looks'>): SlotParts => {
   const gaining = wearable.filter(({ score }) => score > 0);
   return {
     clean: gaining.filter(({ row }) => holdsEverywhere(row)),
-    breaking: gaining.filter(({ row }) => !holdsEverywhere(row)),
+    // One that breaks in a state and one with no numbers in it stand in one list, by the score.
+    breaking: bySize(gaining.filter(({ row }) => !holdsEverywhere(row))),
     noGain: wearable.filter(({ score }) => score <= 0),
     notWearable: ranked.filter(({ row }) => row.wearable?.ok === false),
     // A measured row with no score has a stat of `by` that cannot be compared: it has no rank either.
@@ -81,9 +85,6 @@ type BuildLists = {
   /** Gains under 1 % that the second list leaves out. */
   readonly small: number;
 };
-
-const bySize = (gains: readonly SlotGain[]): readonly SlotGain[] =>
-  gains.toSorted((a, b) => (a.score === b.score ? 0 : b.score - a.score));
 
 const byPrice = (gains: readonly SlotGain[]): BuildLists['byDivine'] =>
   gains
