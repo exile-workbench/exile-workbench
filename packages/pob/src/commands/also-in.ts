@@ -1,4 +1,4 @@
-// The argument `also_in` of `try`, `rank` and `outfit`: other states of the build a change or a set has to hold in, and how they are made whole.
+// The argument `also_in` of `try`, `rank`, `outfit`, `search` and `upgrades`: other states of the build a change, a set or a found listing has to hold in, and how they are made whole.
 import type { Result } from '@exile-workbench/contracts';
 import { z } from 'zod';
 import type { Refusal } from '../answers/answer.ts';
