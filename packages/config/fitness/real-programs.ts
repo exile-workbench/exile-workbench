@@ -66,6 +66,7 @@ export const REAL_PROGRAMS = [
       'packages/pob/test/explain-request.e2e.test.ts',
       'packages/pob/test/export.e2e.test.ts',
       'packages/pob/test/facts-s43.e2e.test.ts',
+      'packages/pob/test/granted-skills.e2e.test.ts',
       'packages/pob/test/hits-with.e2e.test.ts',
       'packages/pob/test/import-poe1.e2e.test.ts',
       'packages/pob/test/import-poe2.e2e.test.ts',

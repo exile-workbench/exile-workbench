@@ -112,6 +112,20 @@ export const playersSetXml = (named: 'in use' | 'first'): string =>
         ['skillMinionItemSet="2"', 'skillMinionItemSet="1"'],
       );
 
+/** His Holyflame Link, which the helmet grants, on weapon set 2 alone and with one gem in it switched off. */
+export const linkOnSecondSetXml = (): string => {
+  const xml = squireXml();
+  const [group = 'no group of the helmet'] =
+    /<Skill [^>]*slot="Helmet"[^>]*>[\s\S]*?<\/Skill>/u.exec(xml) ?? [];
+  const at = group.lastIndexOf('enabled="true"');
+  return swapped(xml, [
+    group,
+    `${group.slice(0, at)}enabled="false"${group.slice(at + 'enabled="true"'.length)}`
+      .replace('set1="true"', 'set1="false"')
+      .replace('set3="true"', 'set3="false"'),
+  ]);
+};
+
 /** What PoB itself counts on this pin, read off its own pass. */
 export const HIS = {
   'Squire.TotalDPS': 2_575_937.363_263_48,
