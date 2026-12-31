@@ -110,7 +110,7 @@ export const searchCommand: Command = command({
       .record(z.string(), z.unknown())
       .optional()
       .describe(
-        'The search as JSON, as the trade site\'s own API takes it: `query` with `name`, `type`, `stats` and `filters`, and `sort`. A group of the type `weight` holds the weights, its `value.min` the least sum. With such a group and no `sort` it is sorted by that sum. In place of an `id` a filter takes the words of its line, and `type` when it is not explicit: {"line": "# to maximum Life", "type": "rune", "value": {"min": 10}}. Either this or `link`',
+        'The search as JSON, as the trade site\'s own API takes it: `query` with `name`, `type`, `stats` and `filters`, and `sort`. A group of the type `weight` holds the weights, its `value.min` the least sum. With such a group and no `sort` it is sorted by that sum. In place of an `id` a filter takes the words of its line, and `type` when it is not explicit: {"line": "# to maximum Life", "type": "implicit", "value": {"min": 10}}. Either this or `link`',
       ),
     link: z
       .string()
