@@ -150,12 +150,12 @@ const block = (text: string): Change => ({
   ...{ kind: 'custom-mods', act: 'set', title: 'What the character lacks', text, on: 'on' },
 });
 
-/** p2-made-two-sets with a curse, regeneration and resistances just over their caps: nothing on a waystone passes it by. */
+/** p2-made-two-sets with a curse, regeneration and resistances just over their caps: nothing on a waystone passes it by. A curse of a low level does not apply to the enemy, so no line about curses would move anything. */
 const OPEN_TO_ALL: readonly Change[] = [
   {
     kind: 'skill-group',
     gems: [
-      { gem: 'Metadata/Items/Gems/SkillGemElementalWeakness', level: 10, quality: 0, on: 'on' },
+      { gem: 'Metadata/Items/Gems/SkillGemElementalWeakness', level: 20, quality: 0, on: 'on' },
     ],
   },
   block(

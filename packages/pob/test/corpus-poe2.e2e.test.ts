@@ -313,8 +313,9 @@ describe.concurrent('the PoE2 corpus', () => {
 
         const unknownTree = good.replaceAll('treeVersion="1_0"', 'treeVersion="99_9"');
         expect(await measure(unknownTree)).toEqual(refused('Unknown Passive Tree Version'));
-        // PoB is spent after this one: the next good build is refused too, never answered with old numbers.
-        expect(await measure(good)).toMatchObject({ ok: false, code: 'refused-by-pob' });
+        // The next good build is read as itself, never answered with the numbers of one before.
+        const next = measuredOf(await measure(xmlOf('p2-flameblast')));
+        expect(outputDifferences(expectedOutputs('p2-flameblast'), next.outputs)).toEqual([]);
       });
     },
     ENGINE_MS,
