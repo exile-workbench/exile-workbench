@@ -27,6 +27,18 @@ const ringWorld = ({ moved, told }: Pick<World, 'moved' | 'told'>): World => ({
   named: () => ({ rows: [], note: null }),
 });
 
+/** Of each item tried where the option is set, how many of its changes were told to the engine as the state. */
+export const stateCounts = ({ requests }: Bench, option: string): ReadonlySet<number | undefined> =>
+  new Set(
+    requests.flatMap((each) =>
+      each.op === 'try' &&
+      each.changes.some((change) => change.kind === 'config' && change.option === option) &&
+      each.changes.some(({ kind }) => kind === 'item')
+        ? [each.stateChanges]
+        : [],
+    ),
+  );
+
 /** `moved` = what the items are worth, in place of that. */
 export const marketCommands = ({
   moved = better,

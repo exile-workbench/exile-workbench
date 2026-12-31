@@ -1,7 +1,7 @@
 // @layer unit. `search` and `upgrades` with `also_in`: each found listing is measured in other states of the build too.
 import { describe, expect, it } from 'vitest';
 import type { World } from './commands.testkit.ts';
-import { marketCommands } from './upgrades.testkit.ts';
+import { marketCommands, stateCounts } from './upgrades.testkit.ts';
 
 const SHOCKED = [[{ kind: 'config', option: 'conditionEnemyShocked', value: true }]] as const;
 const QUERY = {
@@ -47,6 +47,7 @@ describe('upgrades in other states', () => {
     expect(await told({ also_in: SHOCKED })).toContain(
       'the slot must keep 20% cold resistance, in every state the most of what the worn item gives',
     );
+    expect(stateCounts(t, 'conditionEnemyShocked')).toEqual(new Set([1]));
   });
 
   it('names the best of all the slots among those that hold in each of them', async () => {
