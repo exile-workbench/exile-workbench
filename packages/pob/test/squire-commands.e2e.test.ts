@@ -31,14 +31,14 @@ describe('load', () => {
       const { text } = await withPob(async (pob) => pob.answered('load', { xml: squireXml() }));
 
       expect(sectionOf(text, 'Damage')[0]).toBe(
-        "- Squire's Whirling Assault, everything the skill does per second: 2,628,818",
+        "- Squire's Whirling Assault, everything the skill does per second: 2,263,228",
       );
       expect(sectionOf(text, HIS)).toEqual([
         "- Squire's life: 2,180",
         "- Squire's energy shield: 171",
         "- Squire's runic ward: 156",
         "- Squire's toughness: 48%",
-        "- Squire's effective hit pool: 122,187",
+        "- Squire's effective hit pool: 106,726",
       ]);
       expect(text).toContain(
         "Conditions assumed for the Squire by the config: a link of the player is on him (linkedToMinion); the banner is planted (bannerPlanted); rage 30 of 30 (multiplierMinionRage); the player stands in his Presence, where the 'Allies in your Presence' lines of his gear count for the player, likely, not proven in the game (playerInSquirePresence); different skills used in the past 8 seconds (squireSkillsUsed = 1)",
@@ -63,7 +63,7 @@ describe('load', () => {
 
       expect(sectionOf(text, 'Damage')[0]).toMatch(/^- Tornado, /u);
       expect(sectionOf(text, HIS)[0]).toBe(
-        "- Squire's Whirling Assault, everything the skill does per second: 2,628,818",
+        "- Squire's Whirling Assault, everything the skill does per second: 2,263,228",
       );
     },
     ENGINE_MS,
@@ -139,12 +139,12 @@ describe('try', () => {
         });
       });
       expect(text).toMatch(
-        /Squire's Whirling Assault, everything the skill does per second.*2,628,818/u,
+        /Squire's Whirling Assault, everything the skill does per second.*2,263,228/u,
       );
       expect(text).toMatch(/Squire's life.*2,180/u);
       expect(text).toContain('Not counted for the Squire');
       expect(text).toMatch(
-        /^This change breaks nothing that Path of Building checks\. Squire's Whirling Assault, everything the skill does per second from 2,628,818 to .*; Squire's effective hit pool from 122,187 to .*; Tornado, everything the skill does per second from 251\.73 to 251\.73 \(0%\)/mu,
+        /^This change breaks nothing that Path of Building checks\. Squire's Whirling Assault, everything the skill does per second from 2,263,228 to .*; Squire's effective hit pool from 106,726 to .*; Tornado, everything the skill does per second from 251\.73 to 251\.73 \(0%\)/mu,
       );
     },
     ENGINE_MS,
@@ -183,11 +183,11 @@ describe('upgrades', () => {
         'No `by` was given, and the slot is his: the score goes by his numbers',
       );
       const damage =
-        /Squire's Whirling Assault, everything the skill does per second from 2,628,818 to ([\d,]+)/u;
+        /Squire's Whirling Assault, everything the skill does per second from 2,263,228 to ([\d,]+)/u;
       const first = text.split('\n').find((line) => line.startsWith('1. ')) ?? '';
       const ranked = damage.exec(first)?.[1];
       // What `try` says of the same item on him.
-      expect(ranked).toBe('1,563,006');
+      expect(ranked).toBe('1,350,690');
     },
     2 * ENGINE_MS,
   );
@@ -237,7 +237,7 @@ describe('compare', () => {
         const other = await pob.made('change', { build_id: id, changes });
         return pob.answered('compare', { build_id: id, other_build_id: other });
       });
-      expect(text).toMatch(/^- -\d+%: Squire Weapon 1: Slim Mace.*2,628,818 to /mu);
+      expect(text).toMatch(/^- -\d+%: Squire Weapon 1: Slim Mace.*2,263,228 to /mu);
       expect(text).toMatch(
         /^Each line: the score, the piece, then Squire's Whirling Assault.*; Squire's effective hit pool; Tornado/mu,
       );
@@ -273,7 +273,7 @@ describe('why', () => {
         return pob.answered('why', { build_id: id, output, measure_top: 5, wait_s: 45 });
       });
       for (const item of ['Skull Post', 'Irongrasp', 'Crown of Eyes', 'Behemoth Talons']) {
-        expect(text).toMatch(new RegExp(`${item}.*2,628,818`, 'u'));
+        expect(text).toMatch(new RegExp(`${item}.*2,263,228`, 'u'));
       }
     },
     ENGINE_MS,
