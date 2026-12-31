@@ -33,7 +33,7 @@ const change = {
 } as const satisfies Readonly<Record<string, readonly Change[]>>;
 
 const whyIn = (given: BuildFacts, there: BuildFacts) => (changes: readonly Change[]) => {
-  const placed = placedIn({ given, there }, [])(changes);
+  const placed = placedIn({ given, there }, { changes: [] })({ changes });
   return 'why' in placed ? placed.why : null;
 };
 
@@ -94,7 +94,7 @@ describe('a gem behind one the state takes out', () => {
   const inState = (...changes: readonly Change[]) => {
     const gems = [first, second, third].filter((each) => each !== undefined);
     const facts = withGroups(group([gem('Arc'), ...gems]));
-    return placedIn({ given: facts, there: facts }, [removed(2)])(changes);
+    return placedIn({ given: facts, there: facts }, { changes: [removed(2)] })({ changes });
   };
 
   it('is changed at the place it has there, also after a change of the same group', () => {
@@ -106,5 +106,63 @@ describe('a gem behind one the state takes out', () => {
     expect(inState(replaced(2))).toEqual({
       why: 'the gem it changes is not in its skill group in this state',
     });
+  });
+});
+
+describe('a change behind one that took a group out', () => {
+  const HELMET_OFF = { kind: 'empty', slot: 'Helmet' } as const;
+  const switched = (at: number, on: 'on' | 'off'): Change => ({
+    ...{ kind: 'skill-choices', group: at, skill: 1, on },
+  });
+  const outOf = (at: number, place: number): Change => ({
+    ...{ kind: 'gem', act: 'remove', group: at, place, gem: 'x' },
+  });
+  /** The helmet grants the first of four groups, so the others stand one place lower without it. */
+  const facts = (): BuildFacts =>
+    withGroups(
+      { ...group([gem('Link')]), slot: 'Helmet' },
+      group([gem('Banner'), gem('a')]),
+      group([gem('Mark')]),
+      group([gem('Arc'), gem('b'), gem('c')]),
+    );
+  const inState = (state: Change, change: Change, of: number) =>
+    placedIn(
+      { given: facts(), there: facts() },
+      { changes: [state] },
+    )({
+      ...{ changes: [HELMET_OFF, change], groups: [0, of] },
+    });
+
+  it('is held against the group it is about, which undoes the state', () => {
+    expect(inState(switched(2, 'off'), switched(1, 'on'), 2)).toEqual({
+      why: 'it sets whether the skill group 2 is on otherwise than this state does',
+    });
+  });
+
+  it('is made where it is about another group than the one that had its number', () => {
+    expect(inState(switched(2, 'off'), switched(2, 'on'), 3)).toEqual({
+      changes: [HELMET_OFF, switched(2, 'on')],
+    });
+  });
+
+  it('finds its gem in the group it is about, and keeps the number the engine needs', () => {
+    expect(inState(switched(2, 'off'), outOf(3, 3), 4)).toEqual({
+      changes: [HELMET_OFF, outOf(3, 3)],
+    });
+    expect(inState(outOf(4, 2), outOf(3, 3), 4)).toEqual({ changes: [HELMET_OFF, outOf(3, 2)] });
+  });
+
+  it('is told of the state too where the state itself took the group out before', () => {
+    const state = { changes: [HELMET_OFF, switched(1, 'off')], groups: [0, 2] };
+    const placed = placedIn({ given: facts(), there: facts() }, state);
+
+    expect(placed({ changes: [switched(2, 'on')] })).toHaveProperty('why');
+  });
+
+  it('that puts a group in is refused where the state put one in as well', () => {
+    const more = withGroups(...facts().skillGroups, group([gem('New')]));
+    const placed = placedIn({ given: facts(), there: more }, { changes: [] });
+
+    expect(placed({ changes: [switched(5, 'off')], groups: [0] })).toHaveProperty('why');
   });
 });

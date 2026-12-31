@@ -40,7 +40,12 @@ describe('list', () => {
             ok: true,
             value: {
               rows: [
-                { name: 'behind a moved group', changes: [emptied, mainSkill(3)], marks: [] },
+                {
+                  name: 'behind a moved group',
+                  changes: [emptied, mainSkill(3)],
+                  marks: [],
+                  groups: [0, 2],
+                },
                 {
                   name: 'no such group',
                   refused: { code: 'unknown-skill', message: 'the build has no skill group 99' },

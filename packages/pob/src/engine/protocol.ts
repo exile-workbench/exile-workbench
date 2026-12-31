@@ -520,6 +520,8 @@ export type ListRow =
       readonly changes: readonly Change[];
       /** What the list knows of it, for example 'allocated already'. */
       readonly marks: readonly string[];
+      /** For each change the position of its group in the build as it is given, 0 = none there. Absent = that is the one the change names. */
+      readonly groups?: readonly number[];
     }
   | { readonly name: string; readonly refused: ChangeRefusal };
 

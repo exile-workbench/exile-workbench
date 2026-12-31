@@ -54,7 +54,7 @@ export const statesIn = async (
         error: { ...refusal, ...(names.length === 0 ? {} : { hint: names.join(', ') }) },
       };
     }
-    states.push({ name: candidate.name, changes: candidate.changes });
+    states.push(candidate);
   }
   return { ok: true, value: states };
 };
