@@ -87,6 +87,24 @@ describe('try in other states', () => {
 });
 
 describe('rank in other states', () => {
+  it('has a state stand before the change is made, and refuses there a change that would undo it', async () => {
+    const t = bench({ world: world() });
+    const calm = [{ kind: 'config', option: 'conditionEnemyShocked', value: false }];
+    const candidates = [take('Blood Rush'), { name: 'calm', changes: calm }];
+    const text = await t.text('rank', {
+      ...{ build_id: await t.load(), candidates, also_in: [SHOCKED] },
+    });
+
+    expect(text).toMatch(
+      /calm: .*\n(?: {3}.*\n)*? {3}In the state "conditionEnemyShocked = true": refused, it sets the option conditionEnemyShocked otherwise than this state does/u,
+    );
+    expect(
+      t.requests.flatMap((each) =>
+        each.op === 'try' && each.changes.length === 2 ? [each.stateChanges] : [],
+      ),
+    ).toEqual([1]);
+  });
+
   it('sets back what breaks in one of them, and says so in its first line', async () => {
     const t = bench({ world: world() });
     const candidates = ['Heavy Buffer', 'Blood Rush'].map(take);

@@ -193,7 +193,10 @@ const blankOutputs = async (
       blank,
       ...alsoIn.flatMap(({ name, changes }) => [
         { name, changes, marks: [] },
-        { ...blank, changes: [...changes, ...blank.changes] },
+        {
+          ...{ ...blank, changes: [...changes, ...blank.changes] },
+          stateChanges: changes.length,
+        },
       ]),
     ],
     ...{ build, signal },

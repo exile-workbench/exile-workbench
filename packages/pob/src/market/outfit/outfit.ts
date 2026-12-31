@@ -147,6 +147,7 @@ class OutfitSearch {
           const set = book.changedBy(items);
           return states.map(({ asked: { changes } }) => ({
             ...{ ...set, changes: [...changes, ...set.changes] },
+            stateChanges: changes.length,
           }));
         }),
       );

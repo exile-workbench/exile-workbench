@@ -18,14 +18,18 @@ import type {
 import { RunEnd } from '../runs/runs.ts';
 import { namesText, reasonOf, refusedAs, stateRefusal, without } from './no-numbers.ts';
 import type { RefusedChange, Unanswered, Unread, Whole } from './no-numbers.ts';
-import { misplacedIn } from './place.ts';
-import type { AskedState, StateMeasured } from './place.ts';
+import { leavesState, placedIn } from './place.ts';
+import type { AskedState, ChangesThere, StateMeasured } from './place.ts';
 import type { MeasuredRow, PathParts, Row, RowParts, StateRow, UnmeasuredRow } from './row.ts';
 import { rulerOf, squireRulers } from './score.ts';
 import type { By, Ruler, RulerWords } from './score.ts';
 
+/** The first `stateChanges` of its changes make a state of the build the others are made in. It is told against the build as it is given all the same. */
+type OfState = Whole & { readonly stateChanges?: number };
+
 /** A row of `list`, or one that was refused before any engine saw it, so it has codes `list` does not. */
 export type Candidate =
+  | OfState
   | ListRow
   | {
       readonly name: string;
@@ -175,8 +179,7 @@ type Place = {
   readonly base: Measurement;
   /** The ruler of a candidate, by its own changes. */
   readonly rulerFor: (changes: readonly Change[]) => Ruler;
-  /** Why a list of changes cannot be made there, null when it can. */
-  readonly misplaced: ReturnType<typeof misplacedIn>;
+  readonly placed: (changes: readonly Change[]) => ChangesThere;
 };
 
 type StatePlace = Place & Pick<AskedState, 'name'>;
@@ -190,16 +193,21 @@ type Bench = {
   readonly others: readonly StatePlace[];
 };
 
-/** The given build after `changes`, or why there are no numbers of it. */
+/** The given build after `changes`, or why there are no numbers of it. The first `stateChanges` of them make the state the others are made in. */
 const triedWith = async (
   changes: readonly Change[],
   { deps, ask: { build, signal, runId }, given: { base } }: Omit<Bench, 'others'>,
+  stateChanges = 0,
 ): Promise<TriedState | Unread> => {
   let other: readonly string[] = [];
   const { xml, pointsAtLeast } = build;
   const reply = await deps.ask(
     build.game,
-    { op: 'try', xml, changes, ...(pointsAtLeast === undefined ? {} : { pointsAtLeast }) },
+    {
+      ...{ op: 'try', xml, changes },
+      ...(stateChanges === 0 ? {} : { stateChanges }),
+      ...(pointsAtLeast === undefined ? {} : { pointsAtLeast }),
+    },
     {
       ...{ signal, ...(runId === undefined ? {} : { runId }) },
       accept: (value) => {
@@ -217,21 +225,29 @@ const triedWith = async (
   return 'refused' in tried ? refusedAs(tried.refused) : tried;
 };
 
-const measureOne = async (candidate: Whole, bench: Bench, place: Place): Promise<Row> => {
+/** The changes as the state names them, or why they are not measured there: `from` = where the candidate's own ones begin. */
+const inState = (placed: ChangesThere, state: readonly Change[], from: number): ChangesThere => {
+  const why = 'why' in placed ? null : leavesState(state, placed.changes.slice(from));
+  return why === null ? placed : { why };
+};
+
+const measureOne = async (candidate: OfState, bench: Bench, place: Place): Promise<Row> => {
   const { deps, ask } = bench;
   const { build, options } = ask;
   const { base } = place;
-  const misplaced = place.misplaced(candidate.changes);
-  if (misplaced !== null) {
-    const reason = { code: 'does-not-fit', message: misplaced };
+  const { stateChanges = 0 } = candidate;
+  const state = [...place.changes, ...candidate.changes.slice(0, stateChanges)];
+  const placed = inState(place.placed(candidate.changes), state, stateChanges);
+  if ('why' in placed) {
+    const reason = { code: 'does-not-fit', message: placed.why };
     return without(candidate, { status: 'refused', reason });
   }
   const { changes, assumed } = deps.prepare(
     { game: build.game, facts: base.facts, options },
-    candidate.changes,
+    placed.changes,
   );
   const whole = { ...candidate, changes };
-  const tried = await triedWith([...place.changes, ...changes], bench);
+  const tried = await triedWith([...place.changes, ...changes], bench, state.length);
   if ('status' in tried) {
     return without(whole, tried);
   }
@@ -382,7 +398,7 @@ const placeOf = async (
         value: {
           ...{ name, changes, base, rulerFor: rulers.value.rulerFor },
           assumed: [...assumed, ...own.assumed],
-          misplaced: misplacedIn(facts, base.facts),
+          placed: placedIn({ given: facts, there: base.facts }, changes),
         },
       }
     : refused(stateRefusal(name, rulers.error.message));
@@ -421,7 +437,13 @@ export const createMeasure =
       return rulers;
     }
     const { own, rulerFor } = rulers.value;
-    const given = { changes: [], assumed: [], base, rulerFor, misplaced: () => null };
+    const given = {
+      changes: [],
+      assumed: [],
+      base,
+      rulerFor,
+      placed: (changes: readonly Change[]) => ({ changes }),
+    };
     const { alsoIn = [] } = ask;
     const others: Awaited<ReturnType<typeof placesOf>> =
       alsoIn.length === 0

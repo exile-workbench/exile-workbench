@@ -50,6 +50,40 @@ describe('an item in place of one that grants the same skill', () => {
   );
 
   it(
+    'leaves its slot in a state of the build that names the skill, all of them or their switch',
+    async () => {
+      await onEngine('pob2', async (ask) => {
+        const xml = linkOnSecondSetXml();
+        const { facts } = measuredOf(await ask({ op: 'measure', xml, changes: [] }));
+        const link = facts.skillGroups.find(({ slot }) => slot === 'Helmet')?.position ?? 0;
+        const onFirst = { kind: 'weapon-sets', group: 'all', sets: [1] } as const;
+        const off = { kind: 'skill-choices', group: link, skill: 1, on: 'off' } as const;
+        const bare = put('Helmet', crown());
+        const triedIn = async (state: Change, ...changes: readonly Change[]) =>
+          toldOf(await ask({ op: 'try', xml, changes: [state, ...changes], stateChanges: 1 }))
+            .after;
+
+        // The same build made the other way about: the item first, then what is left of the state.
+        const wanted = toldOf(await ask({ op: 'try', xml, changes: [bare, onFirst] })).after;
+        const without = toldOf(await ask({ op: 'try', xml, changes: [bare] })).after;
+        const moved = await triedIn(onFirst, bare);
+        expect(outputDifferences(wanted.outputs, moved.outputs)).toEqual([]);
+        expect(moved.facts.skillGroups.some(({ skills }) => skills.includes(LINK))).toBe(false);
+        const switched = await triedIn(off, bare);
+        expect(outputDifferences(without.outputs, switched.outputs)).toEqual([]);
+        const empties = await triedIn(
+          onFirst,
+          empty('Body Armour'),
+          empty('Belt'),
+          empty('Helmet'),
+        );
+        expect(empties.facts.items.some(({ slot }) => slot === 'Helmet')).toBe(false);
+      });
+    },
+    ENGINE_MS,
+  );
+
+  it(
     'takes the level of the new item, and names the gems it has no place for',
     async () => {
       await onEngine('pob2', async (ask) => {
