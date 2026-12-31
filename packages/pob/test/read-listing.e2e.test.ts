@@ -32,6 +32,21 @@ const ringNamed = (name: string): Item => {
   return found.item;
 };
 
+const SkillSchema = z.looseObject({ values: z.array(z.tuple([z.string(), z.number()])) });
+const GrantingSchema = z.object({ item: z.looseObject({ grantedSkills: z.array(SkillSchema) }) });
+/** The recorded items that grant a skill: a spear, a sceptre, staves, shields and a wand. */
+const granting = (): readonly z.infer<typeof GrantingSchema>['item'][] =>
+  readFixture(`${LISTINGS}/poe2/listings/items-1-0.ndjson`)
+    .split('\n')
+    .filter((line) => line.includes('"grantedSkills"'))
+    .map((line) => {
+      const parsed = parseJson(line, GrantingSchema, 'a recorded item');
+      if (!parsed.ok) {
+        throw new Error('a recorded item has another shape');
+      }
+      return parsed.value.item;
+    });
+
 type From = Extract<EngineRequest, { readonly op: 'read-listing' }>['from'];
 type Asked = { readonly xml: string; readonly slot: string; readonly from: From };
 type Read = Exclude<ReadListing, { readonly refused: unknown }>;
@@ -141,7 +156,8 @@ describe('a recorded listing', () => {
           from: json(itemOf('poe2/listings/cursecarver-acrid-wand.fetch.json')),
         });
         expect(wand.fits).toBe(false);
-        expect(wand.notRead).toEqual(['Grants Skill: Level 14 Decompose']);
+        expect(wand.notRead).toEqual([]);
+        expect(wand.text).toContain('\nImplicits: 1\nGrants Skill: Level 14 Decompose\n');
 
         const ring = ringNamed('Gloom Loop');
         // No sockets: the reader writes an empty line of them, and a try of that text would report it.
@@ -176,6 +192,33 @@ describe('a recorded listing', () => {
           'unknown-item',
         );
         expect(await codeOf('Ring 1', json(ring))).toBe('taken');
+      });
+    },
+    ENGINE_MS,
+  );
+
+  it(
+    'PoE2: carries each skill its base grants, first among the implicits',
+    async () => {
+      await withEngine('pob2', async (ask) => {
+        const xml = xmlOf('p2-made-two-sets');
+        for (const item of granting()) {
+          const read = await readOf(ask, {
+            xml,
+            slot: 'Weapon 1',
+            from: { json: JSON.stringify(item) },
+          });
+
+          const lines = item.grantedSkills.map(
+            ({ values }) => `Grants Skill: ${values[0]?.[0] ?? 'none'}`,
+          );
+          const all = read.text.split('\n');
+          const header = all.findIndex((line) => line.startsWith('Implicits: '));
+          expect(all.slice(header + 1, header + 1 + lines.length)).toEqual(lines);
+          expect(read.notRead.filter((line) => line.startsWith('Grants Skill'))).toEqual([]);
+          const implicits = read.item.lines.filter(({ section }) => section === 'implicit');
+          expect(implicits.map(({ text }) => text)).toEqual(expect.arrayContaining(lines));
+        }
       });
     },
     ENGINE_MS,
