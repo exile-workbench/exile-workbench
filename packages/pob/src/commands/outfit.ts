@@ -6,10 +6,10 @@ import { createOutfit } from '../market/outfit/outfit.ts';
 import { outfitData, outfitRows } from '../market/outfit/text.ts';
 import type { Outfit, OutfitAsk } from '../market/outfit/types.ts';
 import { BySchema } from '../measure/score.ts';
-import { alsoInArgument, statesIn } from './also-in.ts';
+import { alsoInArgument, statesOfBuild } from './also-in.ts';
 import { itemIdsOf } from './candidates.ts';
 import { buildIdArgument, command, type Call, type Command } from './command.ts';
-import { heldBuild, readNow } from './held-build.ts';
+import { heldBuild } from './held-build.ts';
 import { answerOfRun, waitArgument, type RunText } from './held-run.ts';
 import { marketRunText, searchedFor } from './market-answer.ts';
 import { HoldsSchema, MARKET_LIMIT } from './market-run.ts';
@@ -86,11 +86,7 @@ export const outfitCommand: Command = command({
                 if (states === undefined) {
                   return search({ ...ask, alsoIn: null }, run);
                 }
-                const read = await readNow(ask.build, own);
-                if (!read.ok) {
-                  return read;
-                }
-                const alsoIn = await statesIn(read.value, states, own);
+                const alsoIn = await statesOfBuild(ask.build, states, own);
                 return alsoIn.ok ? search({ ...ask, alsoIn: alsoIn.value }, run) : alsoIn;
               },
               foundIn: ({ found }) => found,

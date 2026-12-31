@@ -1,7 +1,7 @@
 // The answer of `search` as text and as data: the best row first, how it was searched with the link of the query, then every measured listing in its part. It advises no purchase.
 import { numberText } from '../answers/value.ts';
 import { after } from '../commands/words.ts';
-import { changeText, rulerText, rowText } from '../measure/order.ts';
+import { changeText, holdsEverywhere, rulerText, rowText } from '../measure/order.ts';
 import type { MeasuredRow } from '../measure/row.ts';
 import { apartOf, mainRows, partsOf, type SlotGain } from './gains.ts';
 import {
@@ -14,6 +14,7 @@ import {
   ratesText,
   type TextParts,
 } from './head.ts';
+import { notHeldTitle, stateNotes } from './in-states.ts';
 import { lookLinkText } from './link.ts';
 import { floorsBroken } from './outfit/rules.ts';
 import { askedWords } from './own-groups.ts';
@@ -168,7 +169,7 @@ const rowParts = (shown: Printer): readonly string[] => {
   const ranks = new Map(kept.map((gain, i) => [gain, i + 1]));
   const ranked = (wanted: (gain: SlotGain) => boolean): readonly string[] =>
     kept.filter(wanted).map((gain) => printed(gain, ranks.get(gain) ?? null));
-  const breaks = ({ row: { losses } }: SlotGain): boolean => losses.some((loss) => loss.breaks);
+  const breaks = ({ row }: SlotGain): boolean => !holdsEverywhere(row);
   const apart = (rows: readonly Found[]): readonly string[] =>
     rows.map((found) => printed(found, null));
   return [
@@ -178,7 +179,7 @@ const rowParts = (shown: Printer): readonly string[] => {
       ranked((gain) => gain.score > 0 && !breaks(gain)),
     ),
     ...titled(
-      'Better by the score, and they break something',
+      notHeldTitle(answer),
       ranked((gain) => gain.score > 0 && breaks(gain)),
     ),
     ...titled(
@@ -247,6 +248,7 @@ export const ownSearchRows = (answer: OwnSearch, parts: TextParts): readonly str
   return [
     ...answer.guide.first,
     ...guideRows(shown),
+    ...stateNotes(answer),
     'How it was searched:',
     ...searchedLines(answer, parts),
     '',

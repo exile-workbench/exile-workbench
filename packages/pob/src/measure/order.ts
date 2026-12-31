@@ -2,7 +2,7 @@
 import { numberText, valueText } from '../answers/value.ts';
 import { ordinal } from '../builds/build-id.ts';
 import { firstOf } from '../commands/words.ts';
-import type { Column, MeasuredRow, Row, RowNumber, StateRow, UnmeasuredRow } from './row.ts';
+import type { Column, Loss, MeasuredRow, Row, RowNumber, StateRow, UnmeasuredRow } from './row.ts';
 import type { RulerWords } from './score.ts';
 
 /** The parts of a table, in its order. */
@@ -25,12 +25,19 @@ type Counts = Readonly<
   Record<'offered' | 'measured' | 'refused' | 'notModelled' | 'notMeasured' | 'notShown', number>
 >;
 
-const partAlone = ({ status, losses }: Pick<StateRow, 'status' | 'losses'>): Part => {
+export const partAlone = ({ status, losses }: Pick<StateRow, 'status' | 'losses'>): Part => {
   if (status !== 'measured') {
     return status;
   }
   return losses.some(({ breaks }) => breaks) ? 'breaks' : 'clean';
 };
+
+/** What the row breaks in the build as it is given. */
+export const breaksAlone = ({ losses }: Pick<Row, 'losses'>): readonly Loss[] =>
+  losses.filter(({ breaks }) => breaks);
+
+/** Whether it breaks nothing where it was measured, in every state of the build. */
+export const holdsEverywhere = (row: Row): boolean => partOf(row) === 'clean';
 
 /** The worst part of the row over every state it was measured in: one without numbers in a state is not said to hold there. */
 const partOf = (row: Row): Part => {

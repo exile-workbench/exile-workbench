@@ -1,5 +1,5 @@
 // The measured listings of `upgrades` sorted into what they are for the build: what gains, what gains and breaks, what does not gain, and what has no rank with the reason.
-import { orderRows } from '../measure/order.ts';
+import { holdsEverywhere, orderRows } from '../measure/order.ts';
 import type { MeasuredRow, Row } from '../measure/row.ts';
 import type { LookListing, MeasuredListing } from './slot-looks.ts';
 import type { FoundRows, FoundSlot } from './upgrade-types.ts';
@@ -13,7 +13,7 @@ type Gain = Omit<MeasuredListing, 'row'> & {
 /** Each part in their order. */
 export type SlotParts = {
   readonly clean: readonly Gain[];
-  /** Gains, and loses a cap, an immunity or the means to pay a main skill. */
+  /** Gains, and loses a cap, an immunity or the means to pay a main skill, or does so in another state asked for. */
   readonly breaking: readonly Gain[];
   readonly noGain: readonly Gain[];
   readonly notWearable: readonly Gain[];
@@ -30,8 +30,6 @@ const scoreOf = ({ score }: Pick<Row, 'score'>): number | null => {
   return score === 'infinite' ? Infinity : -Infinity;
 };
 
-const breaksSomething = ({ losses }: MeasuredRow): boolean => losses.some(({ breaks }) => breaks);
-
 export const partsOf = ({ looks }: Pick<FoundSlot, 'looks'>): SlotParts => {
   const foundAs = new Map(looks.rows.map((found) => [found.row, found]));
   const ordered = orderRows(looks.rows.map(({ row }) => row)).flatMap(({ row }) => {
@@ -46,8 +44,8 @@ export const partsOf = ({ looks }: Pick<FoundSlot, 'looks'>): SlotParts => {
   const wearable = ranked.filter(({ row }) => row.wearable?.ok !== false);
   const gaining = wearable.filter(({ score }) => score > 0);
   return {
-    clean: gaining.filter(({ row }) => !breaksSomething(row)),
-    breaking: gaining.filter(({ row }) => breaksSomething(row)),
+    clean: gaining.filter(({ row }) => holdsEverywhere(row)),
+    breaking: gaining.filter(({ row }) => !holdsEverywhere(row)),
     noGain: wearable.filter(({ score }) => score <= 0),
     notWearable: ranked.filter(({ row }) => row.wearable?.ok === false),
     // A measured row with no score has a stat of `by` that cannot be compared: it has no rank either.

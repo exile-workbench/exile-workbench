@@ -2,6 +2,7 @@
 import type { Result } from '@exile-workbench/contracts';
 import { z } from 'zod';
 import type { Refusal } from '../answers/answer.ts';
+import type { PobBuild } from '../builds/build.ts';
 import { ChangesSchema } from '../changes/change.ts';
 import type { AskedChange } from '../changes/change.ts';
 import { stateRefusal } from '../measure/no-numbers.ts';
@@ -9,6 +10,7 @@ import type { AskedState } from '../measure/place.ts';
 import { resolveCandidates } from './candidates.ts';
 import { candidateName } from './change-words.ts';
 import type { Call } from './command.ts';
+import { readNow } from './held-build.ts';
 import type { Read } from './held-build.ts';
 
 const MAX_STATES = 4;
@@ -55,4 +57,17 @@ export const statesIn = async (
     states.push({ name: candidate.name, changes: candidate.changes });
   }
   return { ok: true, value: states };
+};
+
+/** The same for a command whose own run reads the build. */
+export const statesOfBuild = async (
+  build: PobBuild,
+  asked: readonly (readonly AskedChange[])[],
+  call: Call,
+): Promise<Result<readonly AskedState[], Refusal>> => {
+  if (asked.length === 0) {
+    return { ok: true, value: [] };
+  }
+  const read = await readNow(build, call);
+  return read.ok ? statesIn(read.value, asked, call) : read;
 };

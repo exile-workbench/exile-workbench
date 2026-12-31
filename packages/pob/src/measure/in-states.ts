@@ -1,6 +1,6 @@
 // A row in the other states of the build, in words: a line for each state, and the state in which it breaks most of what it leaves whole as the build is given.
 import { listOf } from '../commands/words.ts';
-import { breaksText, changeText, columnText } from './order.ts';
+import { breaksText, changeText, columnText, partAlone } from './order.ts';
 import type { StateMeasured } from './place.ts';
 import type { MeasuredRow, Row, StateRow } from './row.ts';
 
@@ -29,6 +29,12 @@ export const worstState = ({ losses, inStates = [] }: MeasuredRow): Worst | null
     ? null
     : { state: worst.row.state, what: breaksText({ losses: worst.own }).join('; ') };
 };
+
+/** A state in which the row does not hold, the worst one first. Null = it holds in all of them. */
+export const stateNotHeld = (row: MeasuredRow): string | null =>
+  worstState(row)?.state ??
+  row.inStates?.find((each) => partAlone(each) !== 'clean')?.state ??
+  null;
 
 /** The hit pool of a table's row beside its score, or every main number. */
 type Shown = 'pools' | 'all';

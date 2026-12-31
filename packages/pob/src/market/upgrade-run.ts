@@ -92,7 +92,7 @@ export const openRun = async (
   parts: UpgradeParts,
   { ask, run, scope, purpose, limits, slots, bySlots = () => slots }: OpenAsk,
 ): Promise<Result<Opened, Refusal>> => {
-  const { build, by, must, top, later, skipGuide } = ask;
+  const { build, by, must, top, later, skipGuide, alsoIn = [] } = ask;
   const { signal } = run;
   const caller = { purpose, build: build.id, game: build.game };
   run.step('reading the rates and the build');
@@ -108,13 +108,13 @@ export const openRun = async (
     return guide;
   }
   const measured = await parts.measure({
-    ...{ build, candidates: [], guide: guide.value.candidates, signal },
+    ...{ build, candidates: [], guide: guide.value.candidates, alsoIn, signal },
     by: by ?? ((state) => squireBy(state, bySlots(state))?.by),
   });
   if (!measured.ok) {
     return measured;
   }
-  const { base, control, ruler, guide: rows } = measured.value;
+  const { base, control, ruler, states, guide: rows } = measured.value;
   const noGear = noGearRefusal(base, bySlots(base));
   if (noGear !== null) {
     return { ok: false, error: noGear };
@@ -136,7 +136,7 @@ export const openRun = async (
       },
       head: {
         ...{ scope, build: { id: build.id, game: build.game }, top, cap, must },
-        ...{ rates, ratesRefused, base, control, ruler },
+        ...{ rates, ratesRefused, base, control, ruler, states },
         bySquire: his?.reason ?? null,
         guide: { first: guideLines(guide.value, rows), rows },
       },
@@ -209,21 +209,28 @@ type SearchOf = {
 };
 
 const searchFor = (
-  { ask: { build, by, top, must }, run, parts, asker }: Opened,
+  { ask: { build, by, top, must, alsoIn = [] }, run, parts, asker }: Opened,
   { slot, caller, report }: SearchOf,
   { plan, worn, notes }: Extract<PlannedSlot, { readonly kind: 'planned' }>,
 ): ReturnType<typeof createSlotSearch> => {
-  const measure: MeasureRows = async (candidates, signal) =>
-    parts.measure({ ...{ build, candidates, signal }, ...(by === undefined ? {} : { by }) });
+  const measureIn =
+    (states: typeof alsoIn): MeasureRows =>
+    async (candidates, signal) =>
+      parts.measure({
+        ...{ build, candidates, signal, alsoIn: states },
+        ...(by === undefined ? {} : { by }),
+      });
   return createSlotSearch({
-    ...{ plan, caller, asker, top, worn, measure, report, signal: run.signal },
+    ...{ plan, caller, asker, top, worn, report, signal: run.signal },
+    measure: measureIn(alsoIn),
     onlyUniques: notes.mustNotOfKind.length > 0,
     read: async (listing, signal) => parts.read(build, { slot, listing }, signal),
     uniques: async (signal) => {
       run.step(`measuring the uniques for ${slot}`);
       const list = await parts.uniqueList(build, slot, signal);
       const prices = uniquePrices({ port: parts.port, caller });
-      const entries = { prices, measure, plan, must };
+      // By name alone: the ones that are looked up are found as listings.
+      const entries = { prices, measure: measureIn([]), plan, must };
       return list.ok ? bestUniques({ ...entries, entries: list.value }, signal) : list;
     },
   });
