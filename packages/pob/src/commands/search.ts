@@ -69,13 +69,13 @@ type Given = {
 const ownQuery = (
   { query, link }: Given,
   { game }: PobBuild,
-  { market: { site } }: Call,
+  { market: { site, siteStats } }: Call,
 ): Result<OwnQuery, Refusal> => {
   if (query !== undefined && link === undefined) {
-    return queryOfJson(query);
+    return queryOfJson(query, siteStats(game));
   }
   if (link !== undefined && query === undefined) {
-    return queryOfLink(link, { site, game });
+    return queryOfLink(link, { site, game, lines: siteStats(game) });
   }
   return refuse(
     'bad-arguments',
@@ -100,7 +100,7 @@ export const searchCommand: Command = command({
       .record(z.string(), z.unknown())
       .optional()
       .describe(
-        "The search as JSON, as the trade site's own API takes it: `query` with `name`, `type`, `stats` and `filters`, and `sort`. A group of the type `weight` holds the weights, its `value.min` the least sum. With such a group and no `sort` it is sorted by that sum. Either this or `link`",
+        'The search as JSON, as the trade site\'s own API takes it: `query` with `name`, `type`, `stats` and `filters`, and `sort`. A group of the type `weight` holds the weights, its `value.min` the least sum. With such a group and no `sort` it is sorted by that sum. In place of an `id` a filter takes the words of its line, and `type` when it is not explicit: {"line": "# to maximum Life", "type": "rune", "value": {"min": 10}}. Either this or `link`',
       ),
     link: z
       .string()

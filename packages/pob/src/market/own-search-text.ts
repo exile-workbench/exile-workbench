@@ -16,6 +16,7 @@ import {
 } from './head.ts';
 import { lookLinkText } from './link.ts';
 import { floorsBroken } from './outfit/rules.ts';
+import { askedWords } from './own-groups.ts';
 import type { OwnSearch } from './own-search.ts';
 import { outputsAfter } from './plan/slot-plan.ts';
 import { askedText } from './price/answer.ts';
@@ -90,6 +91,8 @@ const searchedLines = (answer: OwnSearch, parts: TextParts): readonly string[] =
   const [look] = looks.looks;
   return [
     `Searched: ${listed(look?.league)}, by the query you gave${after('. Changed in it: ', own.changed.join('; '))}`,
+    // The first line of the answer says it when nothing was found.
+    ...(found === 0 || own.asked.length === 0 ? [] : [`It asks for ${askedWords(own.asked)}`]),
     `Listings: found ${numberText(found)}, read ${String(fetched)} in the order of the search, measured ${String(measured)}, without numbers ${String(refused)}${look === undefined ? '' : keptOutText(look.keptOut)}`,
     ...looks.leftOut.map((left) => `Left out: ${leftText(left)}`),
     ...linkLines(answer, parts),
@@ -209,7 +212,7 @@ const firstLine = (shown: Printer): string => {
     return bestText(best, shown);
   }
   if (found === 0) {
-    return `${slot}: the trade site has no listing for this query`;
+    return `${slot}: the trade site has no listing for this query${after('. It asks for ', askedWords(answer.own.asked))}`;
   }
   if (measured === 0) {
     const [why] = partsOf(slots[0]).noNumbers;
@@ -262,7 +265,12 @@ export const ownSearchData = (answer: OwnSearch, parts: TextParts): object => {
   const [look] = looks.looks;
   return {
     ...{ build: build.id, game: build.game, slot, done, ended },
-    ...{ query: own.body, changed_in_query: own.changed, league: look?.league ?? null },
+    ...{
+      query: own.body,
+      changed_in_query: own.changed,
+      asked: own.asked,
+      league: look?.league ?? null,
+    },
     link: look === undefined ? null : lookLinkText(parts.site, build.game, look),
     ...{ counts: countsOf(slots), not_read: look?.keptOut ?? null },
     counted_to_the_end: !looks.countedOut,
