@@ -48,6 +48,26 @@ describe('upgrades in other states', () => {
       'the slot must keep 20% cold resistance, in every state the most of what the worn item gives',
     );
   });
+
+  it('names the best of all the slots among those that hold in each of them', async () => {
+    const t = marketCommands({
+      moved: ({ items, config }) => {
+        const found = (of: string): boolean =>
+          items.some(({ slot, name }) => slot.startsWith(of) && name.endsWith('x0'));
+        const isShocked = config.input.get('conditionEnemyShocked') === true;
+        return {
+          CombinedDPS: 1000 + (found('Ring') ? 500 : 0) + (found('Helmet') ? 300 : 0),
+          ...(found('Ring') && isShocked ? { ColdResist: -60, MissingColdResist: 65 } : {}),
+        };
+      },
+    });
+    const text = await t.text('upgrades', {
+      ...{ build_id: await t.load(), all: true, also_in: SHOCKED },
+    });
+
+    expect(text).toMatch(/^Helmet: the best measured listing is .*\+30%.*breaks nothing/mu);
+    expect(text).toMatch(/"conditionEnemyShocked = true": BREAKS Cold/u);
+  });
 });
 
 describe.each(COMMANDS)('%s in other states', (command, args) => {
